@@ -96,20 +96,348 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ActivationService\ActivationService.disco" />
+    <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
+    <None Include="Connected Services\ActivationService\configuration.svcinfo" />
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.AccountDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.AvailableNumber.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.BaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.City.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CommissionReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CountryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.CustomerSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.DealerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.DeliveryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ErrorLog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.GenderContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.IdTypeContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.IMSIStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.NumberInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.OTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.RequesterClass.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ReservationInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.TelecomProvider.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.TerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.UmrahOperationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VanityRatePlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VASCOActivationDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.ActivationService.VirginKitStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ActivationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.MGM.PromotionService.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.MGM.PromotionService.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\PromotionService\PromotionService.disco" />
+    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
+    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="CodeGenerator\CodeGenerator.cs" />
+    <Compile Include="Connected Services\ActivationService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\PromotionService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\MGMController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="MGMOperation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
+    <None Include="Connected Services\ActivationService\ActivationService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -143,6 +471,17 @@
       <Project>{87da9247-efad-4c41-be9a-5e7e17d23f1b}</Project>
       <Name>LP.WSC.Micro.DataContract.MGM</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\ActivationService\" />
+    <WCFMetadataStorage Include="Connected Services\PromotionService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -14,6 +14,8 @@
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsApplicable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsAppliedPromotionWithSameServiceType" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsIncludedWithOtherPromotion" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
@@ -33,6 +35,7 @@
   <xs:element name="ArrayOfPlanPriceDiscount" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
   <xs:complexType name="PlanPriceDiscount">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CustomCounterConfig" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
       <xs:element minOccurs="0" name="ExcludedFromRefund" type="xs:boolean" />
       <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
@@ -51,11 +54,13 @@
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionClass" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:long" />
       <xs:element minOccurs="0" name="WalletTopupTriggerValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WalletTopupTriggerValueV2" nillable="true" type="xs:decimal" />
       <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>

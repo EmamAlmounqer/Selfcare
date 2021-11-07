@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.MGM.API.ActivationService {
+namespace LP.WSC.Micro.MGM.ActivationService {
     using System.Runtime.Serialization;
     using System;
     
@@ -32,13 +32,13 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private int ActivationProcessIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ActivationSource ActivationSourceField;
+        private LP.WSC.Micro.MGM.ActivationService.ActivationSource ActivationSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string BundleVoucherCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.DealerAppOnboardedDetailsDTO DealerAppOnboardedDetailsDTOField;
+        private LP.WSC.Micro.MGM.ActivationService.DealerAppOnboardedDetailsDTO DealerAppOnboardedDetailsDTOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string FamilyMemberMSISDNField;
@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string KitIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage LanguageField;
+        private LP.WSC.Micro.MGM.ActivationService.EngineLanguage LanguageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LatitudeField;
@@ -83,7 +83,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string LongitudeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.MNPPortIn MNPPortInField;
+        private LP.WSC.Micro.MGM.ActivationService.MNPPortIn MNPPortInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
@@ -95,13 +95,13 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string PlanVoucherNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PortInRequest PortInRequestField;
+        private LP.WSC.Micro.MGM.ActivationService.PortInRequest PortInRequestField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ProductIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.VirginSubscriptionType RatePlanField;
+        private LP.WSC.Micro.MGM.ActivationService.VirginSubscriptionType RatePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RechargeAmountField;
@@ -122,7 +122,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string VoucherPinCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfoField;
+        private LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfoField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationSource ActivationSource {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationSource ActivationSource {
             get {
                 return this.ActivationSourceField;
             }
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.DealerAppOnboardedDetailsDTO DealerAppOnboardedDetailsDTO {
+        public LP.WSC.Micro.MGM.ActivationService.DealerAppOnboardedDetailsDTO DealerAppOnboardedDetailsDTO {
             get {
                 return this.DealerAppOnboardedDetailsDTOField;
             }
@@ -343,7 +343,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage Language {
+        public LP.WSC.Micro.MGM.ActivationService.EngineLanguage Language {
             get {
                 return this.LanguageField;
             }
@@ -395,7 +395,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.MNPPortIn MNPPortIn {
+        public LP.WSC.Micro.MGM.ActivationService.MNPPortIn MNPPortIn {
             get {
                 return this.MNPPortInField;
             }
@@ -447,7 +447,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PortInRequest PortInRequest {
+        public LP.WSC.Micro.MGM.ActivationService.PortInRequest PortInRequest {
             get {
                 return this.PortInRequestField;
             }
@@ -473,7 +473,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.VirginSubscriptionType RatePlan {
+        public LP.WSC.Micro.MGM.ActivationService.VirginSubscriptionType RatePlan {
             get {
                 return this.RatePlanField;
             }
@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo {
+        public LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo {
             get {
                 return this.customerInfoField;
             }
@@ -602,7 +602,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails VanityTypeDetailsField;
+        private LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails VanityTypeDetailsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -641,7 +641,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails VanityTypeDetails {
+        public LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails VanityTypeDetails {
             get {
                 return this.VanityTypeDetailsField;
             }
@@ -856,7 +856,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Document[] CustomerDocumentsField;
+        private LP.WSC.Micro.MGM.ActivationService.Document[] CustomerDocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private byte[] DealerSignatureField;
@@ -868,7 +868,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerPrintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerPrintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string HijriDoBField;
@@ -969,7 +969,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Document[] CustomerDocuments {
+        public LP.WSC.Micro.MGM.ActivationService.Document[] CustomerDocuments {
             get {
                 return this.CustomerDocumentsField;
             }
@@ -1021,7 +1021,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerPrint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerPrint {
             get {
                 return this.FingerPrintField;
             }
@@ -1372,10 +1372,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string DeviceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FP_Type FP_TypeField;
+        private LP.WSC.Micro.MGM.ActivationService.FP_Type FP_TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPosition FingerPositionField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPosition FingerPositionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string FingerPrintTextField;
@@ -1416,7 +1416,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FP_Type FP_Type {
+        public LP.WSC.Micro.MGM.ActivationService.FP_Type FP_Type {
             get {
                 return this.FP_TypeField;
             }
@@ -1429,7 +1429,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPosition FingerPosition {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPosition FingerPosition {
             get {
                 return this.FingerPositionField;
             }
@@ -1532,7 +1532,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.DocumentType TypeField;
+        private LP.WSC.Micro.MGM.ActivationService.DocumentType TypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1571,7 +1571,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.DocumentType Type {
+        public LP.WSC.Micro.MGM.ActivationService.DocumentType Type {
             get {
                 return this.TypeField;
             }
@@ -1703,7 +1703,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ESIMData ESIMDataField;
+        private LP.WSC.Micro.MGM.ActivationService.ESIMData ESIMDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
@@ -1719,7 +1719,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ESIMData ESIMData {
+        public LP.WSC.Micro.MGM.ActivationService.ESIMData ESIMData {
             get {
                 return this.ESIMDataField;
             }
@@ -1887,7 +1887,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.AvailableSubscription[] AvailableSubscriptionField;
+        private LP.WSC.Micro.MGM.ActivationService.AvailableSubscription[] AvailableSubscriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CRMDiscountPlanIDField;
@@ -1939,7 +1939,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.AvailableSubscription[] AvailableSubscription {
+        public LP.WSC.Micro.MGM.ActivationService.AvailableSubscription[] AvailableSubscription {
             get {
                 return this.AvailableSubscriptionField;
             }
@@ -2535,16 +2535,16 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private int ActivationIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.IdentityVerificationStatus IdentityVerificationStatusField;
+        private LP.WSC.Micro.MGM.ActivationService.IdentityVerificationStatus IdentityVerificationStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        private LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2570,7 +2570,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -2583,7 +2583,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.IdentityVerificationStatus IdentityVerificationStatus {
+        public LP.WSC.Micro.MGM.ActivationService.IdentityVerificationStatus IdentityVerificationStatus {
             get {
                 return this.IdentityVerificationStatusField;
             }
@@ -2609,7 +2609,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionType {
             get {
                 return this.SubscriptionTypeField;
             }
@@ -3583,7 +3583,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerRequest[] lstChangeOfOwnerField;
+        private LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerRequest[] lstChangeOfOwnerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int totalCountField;
@@ -3599,7 +3599,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerRequest[] lstChangeOfOwner {
+        public LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerRequest[] lstChangeOfOwner {
             get {
                 return this.lstChangeOfOwnerField;
             }
@@ -3647,7 +3647,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private int ActivationIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChannelField;
@@ -3703,7 +3703,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -3859,7 +3859,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ProductSellingRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest))]
     public partial class ProductSellingRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -3896,7 +3896,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string ReferenceNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SourceLanguageField;
@@ -4042,7 +4042,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrand {
             get {
                 return this.SourceBrandField;
             }
@@ -4082,7 +4082,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="ProductSellingBySubscriptionTypeRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts.ProductSelling")]
     [System.SerializableAttribute()]
-    public partial class ProductSellingBySubscriptionTypeRequest : LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest {
+    public partial class ProductSellingBySubscriptionTypeRequest : LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionTypeIdField;
@@ -4120,7 +4120,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ProductDC[] ProductsField;
+        private LP.WSC.Micro.MGM.ActivationService.ProductDC[] ProductsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4172,7 +4172,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductDC[] Products {
+        public LP.WSC.Micro.MGM.ActivationService.ProductDC[] Products {
             get {
                 return this.ProductsField;
             }
@@ -4216,7 +4216,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PlanInfo[] NewPropositionDetailsField;
+        private LP.WSC.Micro.MGM.ActivationService.PlanInfo[] NewPropositionDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private double OldPriceField;
@@ -4228,10 +4228,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private double PriceWithoutVATField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PlanInfo[] PromotionsField;
+        private LP.WSC.Micro.MGM.ActivationService.PlanInfo[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PromotionsDTO[] PromotionsDTOField;
+        private LP.WSC.Micro.MGM.ActivationService.PromotionsDTO[] PromotionsDTOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ValidityField;
@@ -4299,7 +4299,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PlanInfo[] NewPropositionDetails {
+        public LP.WSC.Micro.MGM.ActivationService.PlanInfo[] NewPropositionDetails {
             get {
                 return this.NewPropositionDetailsField;
             }
@@ -4351,7 +4351,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PlanInfo[] Promotions {
+        public LP.WSC.Micro.MGM.ActivationService.PlanInfo[] Promotions {
             get {
                 return this.PromotionsField;
             }
@@ -4364,7 +4364,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PromotionsDTO[] PromotionsDTO {
+        public LP.WSC.Micro.MGM.ActivationService.PromotionsDTO[] PromotionsDTO {
             get {
                 return this.PromotionsDTOField;
             }
@@ -4413,7 +4413,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string DescriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ServiceType TypeField;
+        private LP.WSC.Micro.MGM.ActivationService.ServiceType TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UnitField;
@@ -4445,7 +4445,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ServiceType Type {
+        public LP.WSC.Micro.MGM.ActivationService.ServiceType Type {
             get {
                 return this.TypeField;
             }
@@ -4768,7 +4768,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerprintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerprintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LatitudeField;
@@ -4787,7 +4787,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint Fingerprint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint Fingerprint {
             get {
                 return this.FingerprintField;
             }
@@ -5226,10 +5226,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Document[] DocumentsField;
+        private LP.WSC.Micro.MGM.ActivationService.Document[] DocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerprintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerprintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IDNumberField;
@@ -5256,7 +5256,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string SIMCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrandField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5282,7 +5282,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Document[] Documents {
+        public LP.WSC.Micro.MGM.ActivationService.Document[] Documents {
             get {
                 return this.DocumentsField;
             }
@@ -5295,7 +5295,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint Fingerprint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint Fingerprint {
             get {
                 return this.FingerprintField;
             }
@@ -5412,7 +5412,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrand {
             get {
                 return this.SourceBrandField;
             }
@@ -5658,10 +5658,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private byte[] DealerSignatureField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Document[] DocumentsField;
+        private LP.WSC.Micro.MGM.ActivationService.Document[] DocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerprintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerprintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LatitudeField;
@@ -5691,7 +5691,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private byte[] NewOwnerSignatureField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.OwnerShipProcess ProcessField;
+        private LP.WSC.Micro.MGM.ActivationService.OwnerShipProcess ProcessField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ReferenceNoField;
@@ -5788,7 +5788,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Document[] Documents {
+        public LP.WSC.Micro.MGM.ActivationService.Document[] Documents {
             get {
                 return this.DocumentsField;
             }
@@ -5801,7 +5801,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint Fingerprint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint Fingerprint {
             get {
                 return this.FingerprintField;
             }
@@ -5931,7 +5931,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.OwnerShipProcess Process {
+        public LP.WSC.Micro.MGM.ActivationService.OwnerShipProcess Process {
             get {
                 return this.ProcessField;
             }
@@ -6243,7 +6243,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerprintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerprintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IdNumberField;
@@ -6304,7 +6304,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint Fingerprint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint Fingerprint {
             get {
                 return this.FingerprintField;
             }
@@ -6532,7 +6532,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string ActivationPlanCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerPrintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerPrintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IdNumberField;
@@ -6570,7 +6570,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerPrint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerPrint {
             get {
                 return this.FingerPrintField;
             }
@@ -6654,16 +6654,16 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.None NoneField;
+        private LP.WSC.Micro.MGM.ActivationService.None NoneField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ProductAddOn ProductField;
+        private LP.WSC.Micro.MGM.ActivationService.ProductAddOn ProductField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Topup TopupField;
+        private LP.WSC.Micro.MGM.ActivationService.Topup TopupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.VoucherAddOn VoucherField;
+        private LP.WSC.Micro.MGM.ActivationService.VoucherAddOn VoucherField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -6676,7 +6676,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.None None {
+        public LP.WSC.Micro.MGM.ActivationService.None None {
             get {
                 return this.NoneField;
             }
@@ -6689,7 +6689,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductAddOn Product {
+        public LP.WSC.Micro.MGM.ActivationService.ProductAddOn Product {
             get {
                 return this.ProductField;
             }
@@ -6702,7 +6702,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Topup Topup {
+        public LP.WSC.Micro.MGM.ActivationService.Topup Topup {
             get {
                 return this.TopupField;
             }
@@ -6715,7 +6715,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.VoucherAddOn Voucher {
+        public LP.WSC.Micro.MGM.ActivationService.VoucherAddOn Voucher {
             get {
                 return this.VoucherField;
             }
@@ -6742,7 +6742,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="None", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class None : LP.WSC.Micro.MGM.API.ActivationService.AbstractAddOn {
+    public partial class None : LP.WSC.Micro.MGM.ActivationService.AbstractAddOn {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6750,7 +6750,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="ProductAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class ProductAddOn : LP.WSC.Micro.MGM.API.ActivationService.AbstractAddOn {
+    public partial class ProductAddOn : LP.WSC.Micro.MGM.ActivationService.AbstractAddOn {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6758,7 +6758,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="Topup", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class Topup : LP.WSC.Micro.MGM.API.ActivationService.AbstractAddOn {
+    public partial class Topup : LP.WSC.Micro.MGM.ActivationService.AbstractAddOn {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6766,7 +6766,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="VoucherAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class VoucherAddOn : LP.WSC.Micro.MGM.API.ActivationService.AbstractAddOn {
+    public partial class VoucherAddOn : LP.WSC.Micro.MGM.ActivationService.AbstractAddOn {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6774,10 +6774,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="AbstractAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
         "ts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductAddOn))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Topup))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VoucherAddOn))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.None))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductAddOn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Topup))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VoucherAddOn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.None))]
     public partial class AbstractAddOn : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -6900,7 +6900,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="MainResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse))]
     public partial class MainResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -6962,7 +6962,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="IdVerificationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    public partial class IdVerificationResponse : LP.WSC.Micro.MGM.API.ActivationService.MainResponse {
+    public partial class IdVerificationResponse : LP.WSC.Micro.MGM.ActivationService.MainResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CustomerStatusField;
@@ -7177,10 +7177,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Document CancelPortInDocumentField;
+        private LP.WSC.Micro.MGM.ActivationService.Document CancelPortInDocumentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IDNumberField;
@@ -7199,7 +7199,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -7212,7 +7212,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Document CancelPortInDocument {
+        public LP.WSC.Micro.MGM.ActivationService.Document CancelPortInDocument {
             get {
                 return this.CancelPortInDocumentField;
             }
@@ -7745,7 +7745,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse))]
     public partial class BaseResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -7839,13 +7839,13 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NotifyCustomerActionResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    public partial class NotifyCustomerActionResponse : LP.WSC.Micro.MGM.API.ActivationService.BaseResponse {
+    public partial class NotifyCustomerActionResponse : LP.WSC.Micro.MGM.ActivationService.BaseResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PersonResponse personField;
+        private LP.WSC.Micro.MGM.ActivationService.PersonResponse personField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PersonResponse person {
+        public LP.WSC.Micro.MGM.ActivationService.PersonResponse person {
             get {
                 return this.personField;
             }
@@ -8169,7 +8169,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DealerCodeField;
@@ -8191,7 +8191,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -8256,7 +8256,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PagedResultBase", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
     public partial class PagedResultBase : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -8350,13 +8350,13 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PagedResultOfShopAssociatedSIMsCHzowRbZ", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    public partial class PagedResultOfShopAssociatedSIMsCHzowRbZ : LP.WSC.Micro.MGM.API.ActivationService.PagedResultBase {
+    public partial class PagedResultOfShopAssociatedSIMsCHzowRbZ : LP.WSC.Micro.MGM.ActivationService.PagedResultBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ShopAssociatedSIMs[] ResultsField;
+        private LP.WSC.Micro.MGM.ActivationService.ShopAssociatedSIMs[] ResultsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ShopAssociatedSIMs[] Results {
+        public LP.WSC.Micro.MGM.ActivationService.ShopAssociatedSIMs[] Results {
             get {
                 return this.ResultsField;
             }
@@ -8475,7 +8475,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string AddressField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CityIDField;
@@ -8505,10 +8505,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string KitIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage LanguageField;
+        private LP.WSC.Micro.MGM.ActivationService.EngineLanguage LanguageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.MNPPortIn MNPPortInField;
+        private LP.WSC.Micro.MGM.ActivationService.MNPPortIn MNPPortInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
@@ -8517,7 +8517,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string ParentCRMAccountIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.SelfActivationProcess ProcessField;
+        private LP.WSC.Micro.MGM.ActivationService.SelfActivationProcess ProcessField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RatePlanField;
@@ -8546,7 +8546,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -8676,7 +8676,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage Language {
+        public LP.WSC.Micro.MGM.ActivationService.EngineLanguage Language {
             get {
                 return this.LanguageField;
             }
@@ -8689,7 +8689,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.MNPPortIn MNPPortIn {
+        public LP.WSC.Micro.MGM.ActivationService.MNPPortIn MNPPortIn {
             get {
                 return this.MNPPortInField;
             }
@@ -8728,7 +8728,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.SelfActivationProcess Process {
+        public LP.WSC.Micro.MGM.ActivationService.SelfActivationProcess Process {
             get {
                 return this.ProcessField;
             }
@@ -8787,7 +8787,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ESIMData ESIMDataField;
+        private LP.WSC.Micro.MGM.ActivationService.ESIMData ESIMDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsSuccessField;
@@ -8812,7 +8812,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ESIMData ESIMData {
+        public LP.WSC.Micro.MGM.ActivationService.ESIMData ESIMData {
             get {
                 return this.ESIMDataField;
             }
@@ -8896,7 +8896,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum BrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ProductCodeField;
@@ -8915,7 +8915,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum Brand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum Brand {
             get {
                 return this.BrandField;
             }
@@ -8976,7 +8976,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private bool IsValidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.PromotionDetails PromotionField;
+        private LP.WSC.Micro.MGM.ActivationService.PromotionDetails PromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ResponseCodeField;
@@ -9005,7 +9005,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.PromotionDetails Promotion {
+        public LP.WSC.Micro.MGM.ActivationService.PromotionDetails Promotion {
             get {
                 return this.PromotionField;
             }
@@ -9111,7 +9111,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.GenericCustomerService[] CustomerServicesField;
+        private LP.WSC.Micro.MGM.ActivationService.GenericCustomerService[] CustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RenewalDateField;
@@ -9127,7 +9127,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.GenericCustomerService[] CustomerServices {
+        public LP.WSC.Micro.MGM.ActivationService.GenericCustomerService[] CustomerServices {
             get {
                 return this.CustomerServicesField;
             }
@@ -9643,10 +9643,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private double AchievedPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double AchievedPercent_VMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AchievedTargetField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AchievedTarget_VMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ActivationTargetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ActivationTarget_VMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsPassedField;
@@ -9699,6 +9708,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public double AchievedPercent_VM {
+            get {
+                return this.AchievedPercent_VMField;
+            }
+            set {
+                if ((this.AchievedPercent_VMField.Equals(value) != true)) {
+                    this.AchievedPercent_VMField = value;
+                    this.RaisePropertyChanged("AchievedPercent_VM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string AchievedTarget {
             get {
                 return this.AchievedTargetField;
@@ -9712,6 +9734,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AchievedTarget_VM {
+            get {
+                return this.AchievedTarget_VMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AchievedTarget_VMField, value) != true)) {
+                    this.AchievedTarget_VMField = value;
+                    this.RaisePropertyChanged("AchievedTarget_VM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ActivationTarget {
             get {
                 return this.ActivationTargetField;
@@ -9720,6 +9755,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
                 if ((object.ReferenceEquals(this.ActivationTargetField, value) != true)) {
                     this.ActivationTargetField = value;
                     this.RaisePropertyChanged("ActivationTarget");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ActivationTarget_VM {
+            get {
+                return this.ActivationTarget_VMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActivationTarget_VMField, value) != true)) {
+                    this.ActivationTarget_VMField = value;
+                    this.RaisePropertyChanged("ActivationTarget_VM");
                 }
             }
         }
@@ -9891,7 +9939,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private decimal SimPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrandField;
+        private LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrandField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10034,7 +10082,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum SourceBrand {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum SourceBrand {
             get {
                 return this.SourceBrandField;
             }
@@ -10274,6 +10322,9 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private decimal CostVATIncludedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TotalActivationsCountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -10308,6 +10359,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
                 if ((this.CostVATIncludedField.Equals(value) != true)) {
                     this.CostVATIncludedField = value;
                     this.RaisePropertyChanged("CostVATIncluded");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Date {
+            get {
+                return this.DateField;
+            }
+            set {
+                if ((this.DateField.Equals(value) != true)) {
+                    this.DateField = value;
+                    this.RaisePropertyChanged("Date");
                 }
             }
         }
@@ -10733,7 +10797,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails vanityTypeDetailsField;
+        private LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails vanityTypeDetailsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10759,7 +10823,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails vanityTypeDetails {
+        public LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails vanityTypeDetails {
             get {
                 return this.vanityTypeDetailsField;
             }
@@ -10868,10 +10932,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber AvailableNumberField;
+        private LP.WSC.Micro.MGM.ActivationService.AvailableNumber AvailableNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.IDBookingStatus IDBookingStatusField;
+        private LP.WSC.Micro.MGM.ActivationService.IDBookingStatus IDBookingStatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10884,7 +10948,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber AvailableNumber {
+        public LP.WSC.Micro.MGM.ActivationService.AvailableNumber AvailableNumber {
             get {
                 return this.AvailableNumberField;
             }
@@ -10897,7 +10961,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.IDBookingStatus IDBookingStatus {
+        public LP.WSC.Micro.MGM.ActivationService.IDBookingStatus IDBookingStatus {
             get {
                 return this.IDBookingStatusField;
             }
@@ -11163,6 +11227,9 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string IMSIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MGM.ActivationService.IdentityDTO IdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsEsimField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11218,6 +11285,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MGM.ActivationService.IdentityDTO Identity {
+            get {
+                return this.IdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IdentityField, value) != true)) {
+                    this.IdentityField = value;
+                    this.RaisePropertyChanged("Identity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsEsim {
             get {
                 return this.IsEsimField;
@@ -11239,6 +11319,305 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
                 if ((this.IsVirginNumberField.Equals(value) != true)) {
                     this.IsVirginNumberField = value;
                     this.RaisePropertyChanged("IsVirginNumber");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IdentityDTO", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class IdentityDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BorderNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CityIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DOBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string GenderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDTypeIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Name_ARField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Name_ENField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BorderNumber {
+            get {
+                return this.BorderNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BorderNumberField, value) != true)) {
+                    this.BorderNumberField = value;
+                    this.RaisePropertyChanged("BorderNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> CityID {
+            get {
+                return this.CityIDField;
+            }
+            set {
+                if ((this.CityIDField.Equals(value) != true)) {
+                    this.CityIDField = value;
+                    this.RaisePropertyChanged("CityID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DOB {
+            get {
+                return this.DOBField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DOBField, value) != true)) {
+                    this.DOBField = value;
+                    this.RaisePropertyChanged("DOB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Gender {
+            get {
+                return this.GenderField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GenderField, value) != true)) {
+                    this.GenderField = value;
+                    this.RaisePropertyChanged("Gender");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNumber {
+            get {
+                return this.IDNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNumberField, value) != true)) {
+                    this.IDNumberField = value;
+                    this.RaisePropertyChanged("IDNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int IDTypeID {
+            get {
+                return this.IDTypeIDField;
+            }
+            set {
+                if ((this.IDTypeIDField.Equals(value) != true)) {
+                    this.IDTypeIDField = value;
+                    this.RaisePropertyChanged("IDTypeID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name_AR {
+            get {
+                return this.Name_ARField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Name_ARField, value) != true)) {
+                    this.Name_ARField = value;
+                    this.RaisePropertyChanged("Name_AR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name_EN {
+            get {
+                return this.Name_ENField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Name_ENField, value) != true)) {
+                    this.Name_ENField = value;
+                    this.RaisePropertyChanged("Name_EN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NationalityCode {
+            get {
+                return this.NationalityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
+                    this.NationalityCodeField = value;
+                    this.RaisePropertyChanged("NationalityCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActivationData", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMData" +
+        "Contracts")]
+    [System.SerializableAttribute()]
+    public partial class ActivationData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CancelRequestDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NumberStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubscriptionContractField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime SubscriptionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime SubscriptionRequestDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime TransferNumberDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CancelRequestDate {
+            get {
+                return this.CancelRequestDateField;
+            }
+            set {
+                if ((this.CancelRequestDateField.Equals(value) != true)) {
+                    this.CancelRequestDateField = value;
+                    this.RaisePropertyChanged("CancelRequestDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NumberStatus {
+            get {
+                return this.NumberStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NumberStatusField, value) != true)) {
+                    this.NumberStatusField = value;
+                    this.RaisePropertyChanged("NumberStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubscriptionContract {
+            get {
+                return this.SubscriptionContractField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubscriptionContractField, value) != true)) {
+                    this.SubscriptionContractField = value;
+                    this.RaisePropertyChanged("SubscriptionContract");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime SubscriptionDate {
+            get {
+                return this.SubscriptionDateField;
+            }
+            set {
+                if ((this.SubscriptionDateField.Equals(value) != true)) {
+                    this.SubscriptionDateField = value;
+                    this.RaisePropertyChanged("SubscriptionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime SubscriptionRequestDate {
+            get {
+                return this.SubscriptionRequestDateField;
+            }
+            set {
+                if ((this.SubscriptionRequestDateField.Equals(value) != true)) {
+                    this.SubscriptionRequestDateField = value;
+                    this.RaisePropertyChanged("SubscriptionRequestDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime TransferNumberDate {
+            get {
+                return this.TransferNumberDateField;
+            }
+            set {
+                if ((this.TransferNumberDateField.Equals(value) != true)) {
+                    this.TransferNumberDateField = value;
+                    this.RaisePropertyChanged("TransferNumberDate");
                 }
             }
         }
@@ -11404,10 +11783,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.AddOns AddOnsField;
+        private LP.WSC.Micro.MGM.ActivationService.AddOns AddOnsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Fields FieldsField;
+        private LP.WSC.Micro.MGM.ActivationService.Fields FieldsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsDataTypeField;
@@ -11419,7 +11798,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private bool IsPrepaidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.LoadedSIMDetails LoadedSIMDetailsField;
+        private LP.WSC.Micro.MGM.ActivationService.LoadedSIMDetails LoadedSIMDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SubscriptionNameField;
@@ -11438,7 +11817,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.AddOns AddOns {
+        public LP.WSC.Micro.MGM.ActivationService.AddOns AddOns {
             get {
                 return this.AddOnsField;
             }
@@ -11451,7 +11830,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Fields Fields {
+        public LP.WSC.Micro.MGM.ActivationService.Fields Fields {
             get {
                 return this.FieldsField;
             }
@@ -11503,7 +11882,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.LoadedSIMDetails LoadedSIMDetails {
+        public LP.WSC.Micro.MGM.ActivationService.LoadedSIMDetails LoadedSIMDetails {
             get {
                 return this.LoadedSIMDetailsField;
             }
@@ -11562,10 +11941,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Email EmailField;
+        private LP.WSC.Micro.MGM.ActivationService.Email EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.Promotion PromotionField;
+        private LP.WSC.Micro.MGM.ActivationService.Promotion PromotionField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -11578,7 +11957,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Email Email {
+        public LP.WSC.Micro.MGM.ActivationService.Email Email {
             get {
                 return this.EmailField;
             }
@@ -11591,7 +11970,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.Promotion Promotion {
+        public LP.WSC.Micro.MGM.ActivationService.Promotion Promotion {
             get {
                 return this.PromotionField;
             }
@@ -11618,7 +11997,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="Email", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class Email : LP.WSC.Micro.MGM.API.ActivationService.AbstractFields {
+    public partial class Email : LP.WSC.Micro.MGM.ActivationService.AbstractFields {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -11626,7 +12005,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class Promotion : LP.WSC.Micro.MGM.API.ActivationService.AbstractFields {
+    public partial class Promotion : LP.WSC.Micro.MGM.ActivationService.AbstractFields {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -11634,8 +12013,8 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="AbstractFields", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
         "ts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Promotion))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Email))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Promotion))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Email))]
     public partial class AbstractFields : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -11918,7 +12297,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string NationalityCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        private LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TokenField;
@@ -11986,7 +12365,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionType {
             get {
                 return this.SubscriptionTypeField;
             }
@@ -12026,7 +12405,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
     public partial class EligibilityServiceResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -12105,7 +12484,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckEligibilityServiceByMSISDNResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
-    public partial class CheckEligibilityServiceByMSISDNResponse : LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse {
+    public partial class CheckEligibilityServiceByMSISDNResponse : LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CityField;
@@ -12215,7 +12594,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage LanguageField;
+        private LP.WSC.Micro.MGM.ActivationService.EngineLanguage LanguageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
@@ -12224,7 +12603,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string NobillAccountNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        private LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -12237,7 +12616,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage Language {
+        public LP.WSC.Micro.MGM.ActivationService.EngineLanguage Language {
             get {
                 return this.LanguageField;
             }
@@ -12276,7 +12655,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType SubscriptionType {
             get {
                 return this.SubscriptionTypeField;
             }
@@ -12411,7 +12790,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private int OTPTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.ProductDetails ProductDetailsField;
+        private LP.WSC.Micro.MGM.ActivationService.ProductDetails ProductDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ProductIdField;
@@ -12420,7 +12799,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private int SubscriptionTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest TerminationRequestField;
+        private LP.WSC.Micro.MGM.ActivationService.TerminationRequest TerminationRequestField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TopupField;
@@ -12546,7 +12925,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductDetails ProductDetails {
+        public LP.WSC.Micro.MGM.ActivationService.ProductDetails ProductDetails {
             get {
                 return this.ProductDetailsField;
             }
@@ -12585,7 +12964,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest TerminationRequest {
+        public LP.WSC.Micro.MGM.ActivationService.TerminationRequest TerminationRequest {
             get {
                 return this.TerminationRequestField;
             }
@@ -12722,7 +13101,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.FingerPrint FingerprintField;
+        private LP.WSC.Micro.MGM.ActivationService.FingerPrint FingerprintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IdNumberField;
@@ -12778,7 +13157,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint Fingerprint {
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint Fingerprint {
             get {
                 return this.FingerprintField;
             }
@@ -13269,7 +13648,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MGM.API.ActivationService.EventParam[] EventParamField;
+        private LP.WSC.Micro.MGM.ActivationService.EventParam[] EventParamField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -13282,7 +13661,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MGM.API.ActivationService.EventParam[] EventParam {
+        public LP.WSC.Micro.MGM.ActivationService.EventParam[] EventParam {
             get {
                 return this.EventParamField;
             }
@@ -13431,10 +13810,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public interface IActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest);
+        LP.WSC.Micro.MGM.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateMerchant", ReplyAction="http://tempuri.org/IActivationService/ActivateMerchantResponse")]
         string ActivateMerchant(string imsi, string msisdn);
@@ -13443,39 +13822,39 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<string> ActivateMerchantAsync(string imsi, string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirgin", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginResponse ActivateVirgin(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse ActivateVirgin(LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirgin", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginResponse> ActivateVirginAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse> ActivateVirginAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginVanityNumberResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberResponse ActivateVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse ActivateVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginVanityNumberResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberResponse> ActivateVirginVanityNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse> ActivateVirginVanityNumberAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVASCOCustomer", ReplyAction="http://tempuri.org/IActivationService/ActivateVASCOCustomerResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerResponse ActivateVASCOCustomer(LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse ActivateVASCOCustomer(LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVASCOCustomer", ReplyAction="http://tempuri.org/IActivationService/ActivateVASCOCustomerResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerResponse> ActivateVASCOCustomerAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse> ActivateVASCOCustomerAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BatchActivation", ReplyAction="http://tempuri.org/IActivationService/BatchActivationResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.BatchActivationResponse BatchActivation(LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest request);
+        LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse BatchActivation(LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BatchActivation", ReplyAction="http://tempuri.org/IActivationService/BatchActivationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BatchActivationResponse> BatchActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse> BatchActivationAsync(LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/CheckCustomerSubscriptionsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsResponse CheckCustomerSubscriptions(LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest request);
+        LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse CheckCustomerSubscriptions(LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/CheckCustomerSubscriptionsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsResponse> CheckCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse> CheckCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelCustomerSIM", ReplyAction="http://tempuri.org/IActivationService/CancelCustomerSIMResponse")]
         string CancelCustomerSIM(string idNumber, string idTypeCode, string MSISDN, string imsi, string iccid, string MSISDNType, string dealerCode, string dealerIdNumber, int dealerIDType, string channel);
@@ -13484,10 +13863,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<string> CancelCustomerSIMAsync(string idNumber, string idTypeCode, string MSISDN, string imsi, string iccid, string MSISDNType, string dealerCode, string dealerIdNumber, int dealerIDType, string channel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ChangeSubscriptionTypeResponse ChangeSubscriptionType(string imsi, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode);
+        LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse ChangeSubscriptionType(string imsi, LP.WSC.Micro.MGM.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeSubscriptionTypeResponse> ChangeSubscriptionTypeAsync(string imsi, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse> ChangeSubscriptionTypeAsync(string imsi, LP.WSC.Micro.MGM.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckSematiAuthentication", ReplyAction="http://tempuri.org/IActivationService/CheckSematiAuthenticationResponse")]
         bool CheckSematiAuthentication(string fingerprintDeviceSerial);
@@ -13502,11 +13881,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> CheckProductSellingEligibilityAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DeliveryReport", ReplyAction="http://tempuri.org/IActivationService/DeliveryReportResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportResponse DeliveryReport(LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest request);
+        LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse DeliveryReport(LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DeliveryReport", ReplyAction="http://tempuri.org/IActivationService/DeliveryReportResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportResponse> DeliveryReportAsync(LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse> DeliveryReportAsync(LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonth", ReplyAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonthResponse" +
             "")]
@@ -13523,40 +13902,40 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<int> GetDealerActivationCountForTodayAsync(string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate);
+        LP.WSC.Micro.MGM.ActivationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[] GetIdTypeList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        LP.WSC.Micro.MGM.ActivationService.IdTypeContract[] GetIdTypeList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetCountryList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetCountryList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetCountryListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetCountryListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        LP.WSC.Micro.MGM.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GenderContract[]> GetGenderListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GenderContract[]> GetGenderListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetLoggedInUserClass", ReplyAction="http://tempuri.org/IActivationService/GetLoggedInUserClassResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.RequesterClass GetLoggedInUserClass();
+        LP.WSC.Micro.MGM.ActivationService.RequesterClass GetLoggedInUserClass();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetLoggedInUserClass", ReplyAction="http://tempuri.org/IActivationService/GetLoggedInUserClassResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RequesterClass> GetLoggedInUserClassAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RequesterClass> GetLoggedInUserClassAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
+        LP.WSC.Micro.MGM.ActivationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
         int[] GetActivationCounters(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
@@ -13565,23 +13944,23 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo);
+        LP.WSC.Micro.MGM.ActivationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVirginKitStatus", ReplyAction="http://tempuri.org/IActivationService/GetVirginKitStatusResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusResponse GetVirginKitStatus(LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest request);
+        LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse GetVirginKitStatus(LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVirginKitStatus", ReplyAction="http://tempuri.org/IActivationService/GetVirginKitStatusResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusResponse> GetVirginKitStatusAsync(LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse> GetVirginKitStatusAsync(LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionBrand", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionBrandResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum GetSubscriptionBrand(string imsi);
+        LP.WSC.Micro.MGM.ActivationService.BrandsEnum GetSubscriptionBrand(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionBrand", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionBrandResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum> GetSubscriptionBrandAsync(string imsi);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BrandsEnum> GetSubscriptionBrandAsync(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountBalance", ReplyAction="http://tempuri.org/IActivationService/GetAccountBalanceResponse")]
         float GetAccountBalance(string msisdn);
@@ -13590,48 +13969,48 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<float> GetAccountBalanceAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetNationalityList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetNationalityList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
+        LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerResponse> GetFailedOwnerChangeRequestAsync(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse> GetFailedOwnerChangeRequestAsync(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVASCOActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetVASCOActivationDetailsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsResponse GetVASCOActivationDetails(LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest request);
+        LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse GetVASCOActivationDetails(LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVASCOActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetVASCOActivationDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsResponse> GetVASCOActivationDetailsAsync(LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse> GetVASCOActivationDetailsAsync(LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsPhysicalFormDelivered", ReplyAction="http://tempuri.org/IActivationService/IsPhysicalFormDeliveredResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredResponse IsPhysicalFormDelivered(LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest request);
+        LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse IsPhysicalFormDelivered(LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsPhysicalFormDelivered", ReplyAction="http://tempuri.org/IActivationService/IsPhysicalFormDeliveredResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredResponse> IsPhysicalFormDeliveredAsync(LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse> IsPhysicalFormDeliveredAsync(LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LoginToSemati", ReplyAction="http://tempuri.org/IActivationService/LoginToSematiResponse")]
-        bool LoginToSemati(LP.WSC.Micro.MGM.API.ActivationService.SematiLoginRequest request);
+        bool LoginToSemati(LP.WSC.Micro.MGM.ActivationService.SematiLoginRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LoginToSemati", ReplyAction="http://tempuri.org/IActivationService/LoginToSematiResponse")]
-        System.Threading.Tasks.Task<bool> LoginToSematiAsync(LP.WSC.Micro.MGM.API.ActivationService.SematiLoginRequest request);
+        System.Threading.Tasks.Task<bool> LoginToSematiAsync(LP.WSC.Micro.MGM.ActivationService.SematiLoginRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
-        bool LogFingerprintNFIQTrials(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo[] trials);
+        bool LogFingerprintNFIQTrials(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo[] trials);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
-        System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo[] trials);
+        System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo[] trials);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/MobileTrasnfer", ReplyAction="http://tempuri.org/IActivationService/MobileTrasnferResponse")]
         void MobileTrasnfer(string idNumber, string idTypeCode, string msisdn, string hijriIdExpiryDate, string hijriVisaIssueDate, string countryCode, string APICallerId);
@@ -13646,28 +14025,28 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> NotifyFirstChargeableEventAsync(string phoneNumber, System.DateTime notificationTimeStamp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyPapersEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyPapersEventResponse")]
-        void NotifyPapersEvent(LP.WSC.Micro.MGM.API.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.API.ActivationService.QualityMetrics qualityMetrics);
+        void NotifyPapersEvent(LP.WSC.Micro.MGM.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.ActivationService.QualityMetrics qualityMetrics);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyPapersEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyPapersEventResponse")]
-        System.Threading.Tasks.Task NotifyPapersEventAsync(LP.WSC.Micro.MGM.API.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.API.ActivationService.QualityMetrics qualityMetrics);
+        System.Threading.Tasks.Task NotifyPapersEventAsync(LP.WSC.Micro.MGM.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.ActivationService.QualityMetrics qualityMetrics);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyActivate", ReplyAction="http://tempuri.org/IActivationService/NotifyActivateResponse")]
-        void NotifyActivate(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo);
+        void NotifyActivate(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyActivate", ReplyAction="http://tempuri.org/IActivationService/NotifyActivateResponse")]
-        System.Threading.Tasks.Task NotifyActivateAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo);
+        System.Threading.Tasks.Task NotifyActivateAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyChangeOwner", ReplyAction="http://tempuri.org/IActivationService/NotifyChangeOwnerResponse")]
-        void NotifyChangeOwner(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo);
+        void NotifyChangeOwner(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyChangeOwner", ReplyAction="http://tempuri.org/IActivationService/NotifyChangeOwnerResponse")]
-        System.Threading.Tasks.Task NotifyChangeOwnerAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo);
+        System.Threading.Tasks.Task NotifyChangeOwnerAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyRequestAction", ReplyAction="http://tempuri.org/IActivationService/NotifyRequestActionResponse")]
-        void NotifyRequestAction(string imsi, LP.WSC.Micro.MGM.API.ActivationService.RequestAction action, LP.WSC.Micro.MGM.API.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId);
+        void NotifyRequestAction(string imsi, LP.WSC.Micro.MGM.ActivationService.RequestAction action, LP.WSC.Micro.MGM.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyRequestAction", ReplyAction="http://tempuri.org/IActivationService/NotifyRequestActionResponse")]
-        System.Threading.Tasks.Task NotifyRequestActionAsync(string imsi, LP.WSC.Micro.MGM.API.ActivationService.RequestAction action, LP.WSC.Micro.MGM.API.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId);
+        System.Threading.Tasks.Task NotifyRequestActionAsync(string imsi, LP.WSC.Micro.MGM.ActivationService.RequestAction action, LP.WSC.Micro.MGM.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyFirstActivityEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyFirstActivityEventResponse")]
         bool NotifyFirstActivityEvent(string accountNo, System.DateTime notificationTimeStamp);
@@ -13700,25 +14079,25 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<int> ReSubmitFailedOwnershipChangeAsync(int[] FailedMethodSteps, int OwnerChangeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ReplaceSIMResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMResponse ReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse ReplaceSIM(LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ReplaceSIMResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMResponse> ReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse> ReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackActivationByForm", ReplyAction="http://tempuri.org/IActivationService/RollbackActivationByFormResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormResponse RollbackActivationByForm(LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest request);
+        LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse RollbackActivationByForm(LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackActivationByForm", ReplyAction="http://tempuri.org/IActivationService/RollbackActivationByFormResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormResponse> RollbackActivationByFormAsync(LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse> RollbackActivationByFormAsync(LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/RollbackOwnershipChangeResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeResponse RollbackOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest request);
+        LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse RollbackOwnershipChange(LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/RollbackOwnershipChangeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeResponse> RollbackOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse> RollbackOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendEmail", ReplyAction="http://tempuri.org/IActivationService/SendEmailResponse")]
         bool SendEmail(string from, string to, string title, string body, string APICallerId);
@@ -13727,22 +14106,22 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> SendEmailAsync(string from, string to, string title, string body, string APICallerId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details);
+        LP.WSC.Micro.MGM.ActivationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeResponse")]
-        bool SubmitOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
+        bool SubmitOwnershipChange(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeResponse")]
-        System.Threading.Tasks.Task<bool> SubmitOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
+        System.Threading.Tasks.Task<bool> SubmitOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
+        LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscription", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionResponse")]
         bool TerminateSubscription(string imsi);
@@ -13757,247 +14136,250 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> TerminateSubscriptionEXAsync(string imsi, string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UmrahBatchActivation", ReplyAction="http://tempuri.org/IActivationService/UmrahBatchActivationResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationResponse UmrahBatchActivation(LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest request);
+        LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse UmrahBatchActivation(LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UmrahBatchActivation", ReplyAction="http://tempuri.org/IActivationService/UmrahBatchActivationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationResponse> UmrahBatchActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse> UmrahBatchActivationAsync(LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginVanityNumberResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberResponse VerifyVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest request);
+        LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse VerifyVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginVanityNumberResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberResponse> VerifyVirginVanityNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse> VerifyVirginVanityNumberAsync(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange);
+        LP.WSC.Micro.MGM.ActivationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateUpateIdentityMaster", ReplyAction="http://tempuri.org/IActivationService/ValidateUpateIdentityMasterResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterResponse ValidateUpateIdentityMaster(LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse ValidateUpateIdentityMaster(LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateUpateIdentityMaster", ReplyAction="http://tempuri.org/IActivationService/ValidateUpateIdentityMasterResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterResponse> ValidateUpateIdentityMasterAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse> ValidateUpateIdentityMasterAsync(LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerIdResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdResponse VerifyCustomerId(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest request);
+        LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse VerifyCustomerId(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdResponse> VerifyCustomerIdAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse> VerifyCustomerIdAsync(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
-        System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
+        System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
+        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginCustomerIdResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdResponse VerifyVirginCustomerId(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest request);
+        LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse VerifyVirginCustomerId(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginCustomerIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdResponse> VerifyVirginCustomerIdAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse> VerifyVirginCustomerIdAsync(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/VerifyOwnershipChangeResponse")]
-        bool VerifyOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
+        bool VerifyOwnershipChange(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/VerifyOwnershipChangeResponse")]
-        System.Threading.Tasks.Task<bool> VerifyOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
+        System.Threading.Tasks.Task<bool> VerifyOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKey))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AvailableSubscription[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AvailableSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerAppOnboardedDetailsDTO))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PortInRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Document[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Document))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.FingerPrint))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerSubscription[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DeliveryContract[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DeliveryContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerActivation[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerActivation))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CountryContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.GenderContract[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.GenderContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationContract[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CommissionReport[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CommissionReport))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerRequest[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductDC[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductDC))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationDetail))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SematiLoginRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.QualityMetrics))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.UmrahActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.UmrahIMSIActivationResponse[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.UmrahIMSIActivationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumber))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerId))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AddOns))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.LoadedSIMDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.MainResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationGradeReportSummary))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationSummaryReportFPE))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.UpdateSematiServiceRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.BaseResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PersonResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ShopSimAssociationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ShopAssociatedSIMs[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ShopAssociatedSIMs))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PromotionDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivePlanDetailsResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.GenericCustomerService[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.GenericCustomerService))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.MTDataMTReportRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.MTDataCustomeMTReportResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumberRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IDBookingStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.BookNumberRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CancelBookingNumberRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AccountDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PlanInfo[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PlanInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PromotionsDTO[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PromotionsDTO))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.MNPPortIn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ESIMData))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Subscription[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Subscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.None))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Topup))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VoucherAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Fields))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Email))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.Promotion))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EsimReservationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.NumberInfo[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.NumberInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.OTPRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ProductDetails))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.OTPResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TerminationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AbstractAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.AbstractFields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ReservationInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AvailableSubscription[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AvailableSubscription))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerAppOnboardedDetailsDTO))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PortInRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Document[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Document))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.FingerPrint))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VASCOActivationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerSubscription[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerSubscription))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DeliveryContract[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DeliveryContract))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerActivation[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerActivation))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdTypeContract[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdTypeContract))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CountryContract[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CountryContract))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.GenderContract[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.GenderContract))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationContract[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationContract))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CommissionReport[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CommissionReport))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerRequest[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductDC[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductDC))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VASCOActivationDetail))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SematiLoginRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.QualityMetrics))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.UmrahActivationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumber))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IMSIStatus[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IMSIStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerId))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AddOns))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.LoadedSIMDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TelecomProvider[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TelecomProvider))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.UpdateSematiServiceRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.BaseResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PersonResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ShopSimAssociationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PagedResultBase))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ShopAssociatedSIMs[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ShopAssociatedSIMs))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PromotionDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.GenericCustomerService[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.GenericCustomerService))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ModernTradeRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MTDataMTReportRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerActivationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerActivation[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CustomerActivation))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AvailableNumberRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AvailableNumber[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AvailableNumber))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IDBookingStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.BookNumberRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CancelBookingNumberRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AccountDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdentityDTO))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationData))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PlanInfo[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PlanInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PromotionsDTO[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PromotionsDTO))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MNPPortIn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ESIMData))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Subscription[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Subscription))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.None))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Topup))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VoucherAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Fields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Email))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.Promotion))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VanityRatePlan[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VanityRatePlan))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EsimReservationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.NumberInfo[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.NumberInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.OTPRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ProductDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TerminationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.OTPResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TerminationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AbstractAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationSource))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VirginSubscriptionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DocumentType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.FP_Type))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.FingerPosition))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.IdentityVerificationStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationSubscriptionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PhysicalFormStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DeliveryDateFilter))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SortDeliveryOrder))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.RequesterClass))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.VirginKitStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ServiceType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DropFileAction))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.RequestAction))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.QualityGrade))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.OwnerShipProcess))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.UmrahOperationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.PropositionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.OnboardingType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ActivationTypePrivilege))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SearchCriteria))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SelfActivationProcess))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.NEPostEventData))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EventParam[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.EventParam))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ErrorLog[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ErrorLog))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.City[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.City))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.MNPQuarantineStatusRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.SubscriptionMigrationProcess))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.API.ActivationService.ChangeSubscriptionTypeResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationSource))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EngineLanguage))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VirginSubscriptionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DocumentType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.FP_Type))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.FingerPosition))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.BrandsEnum))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.IdentityVerificationStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationSubscriptionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PhysicalFormStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DeliveryDateFilter))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SortDeliveryOrder))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.RequesterClass))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.VirginKitStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ServiceType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DropFileAction))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.RequestAction))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.QualityGrade))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.OwnerShipProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.UmrahOperationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.PropositionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.OnboardingType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ActivationTypePrivilege))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SearchCriteria))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SelfActivationProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.NEPostEventData))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EventParam[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.EventParam))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ErrorLog[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ErrorLog))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.City))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.MNPQuarantineStatusRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.SubscriptionMigrationProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(string[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(byte[][]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<string, string>))]
@@ -14011,10 +14393,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<string> ValidateGeoLocationTestAsync(string dealerCode, object request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ValidateReplaceSIMResponse")]
-        bool ValidateReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request);
+        bool ValidateReplaceSIM(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ValidateReplaceSIMResponse")]
-        System.Threading.Tasks.Task<bool> ValidateReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request);
+        System.Threading.Tasks.Task<bool> ValidateReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/WriteToLocalFolder", ReplyAction="http://tempuri.org/IActivationService/WriteToLocalFolderResponse")]
         string WriteToLocalFolder();
@@ -14023,36 +14405,36 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<string> WriteToLocalFolderAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO[] dealerRights);
+        LP.WSC.Micro.MGM.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO[] dealerRights);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO[] dealerRights);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO[] dealerRights);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.API.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation);
+        LP.WSC.Micro.MGM.ActivationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.API.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType);
+        LP.WSC.Micro.MGM.ActivationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdVerified", ReplyAction="http://tempuri.org/IActivationService/IsIdVerifiedResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse IsIdVerified(string customerID);
+        LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse IsIdVerified(string customerID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdVerified", ReplyAction="http://tempuri.org/IActivationService/IsIdVerifiedResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse> IsIdVerifiedAsync(string customerID);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse> IsIdVerifiedAsync(string customerID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateEmail", ReplyAction="http://tempuri.org/IActivationService/UpdateEmailResponse")]
         void UpdateEmail(string MSISDN, string newEmail);
@@ -14061,65 +14443,65 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task UpdateEmailAsync(string MSISDN, string newEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsResponse GetActivationDetails(string MSISDN);
+        LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse GetActivationDetails(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationsByDealerList", ReplyAction="http://tempuri.org/IActivationService/GetActivationsByDealerListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate[] GetActivationsByDealerList(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo);
+        LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate[] GetActivationsByDealerList(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationsByDealerList", ReplyAction="http://tempuri.org/IActivationService/GetActivationsByDealerListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate[]> GetActivationsByDealerListAsync(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate[]> GetActivationsByDealerListAsync(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetServiceProviders", ReplyAction="http://tempuri.org/IActivationService/GetServiceProvidersResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider[] GetServiceProviders();
+        LP.WSC.Micro.MGM.ActivationService.TelecomProvider[] GetServiceProviders();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetServiceProviders", ReplyAction="http://tempuri.org/IActivationService/GetServiceProvidersResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider[]> GetServiceProvidersAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TelecomProvider[]> GetServiceProvidersAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/CancelPortInRequestResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse CancelPortInRequest(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request);
+        LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse CancelPortInRequest(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/CancelPortInRequestResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse> CancelPortInRequestAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse> CancelPortInRequestAsync(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequestResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse ValidateCancelPortInRequest(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request);
+        LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse ValidateCancelPortInRequest(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequestResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse> ValidateCancelPortInRequestAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse> ValidateCancelPortInRequestAsync(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateMSISDNInActivation", ReplyAction="http://tempuri.org/IActivationService/TerminateMSISDNInActivationResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationResponse TerminateMSISDNInActivation(LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest request);
+        LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse TerminateMSISDNInActivation(LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateMSISDNInActivation", ReplyAction="http://tempuri.org/IActivationService/TerminateMSISDNInActivationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationResponse> TerminateMSISDNInActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse> TerminateMSISDNInActivationAsync(LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReportResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationGradeReportSummary GetActivationGradeSummaryReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary GetActivationGradeSummaryReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReportResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationGradeReportSummary> GetActivationGradeSummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary> GetActivationGradeSummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReportResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationSummaryReportFPE GetActivationFPESummaryReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE GetActivationFPESummaryReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReportResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationSummaryReportFPE> GetActivationFPESummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE> GetActivationFPESummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetailsReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsReportResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport[] GetActivationDetailsReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport[] GetActivationDetailsReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetailsReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsReportResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport[]> GetActivationDetailsReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport[]> GetActivationDetailsReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCityList", ReplyAction="http://tempuri.org/IActivationService/GetCityListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.City[] GetCityList();
+        LP.WSC.Micro.MGM.ActivationService.City[] GetCityList();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCityList", ReplyAction="http://tempuri.org/IActivationService/GetCityListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.City[]> GetCityListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.City[]> GetCityListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerActivationCount", ReplyAction="http://tempuri.org/IActivationService/GetCustomerActivationCountResponse")]
         int GetCustomerActivationCount(string MSISDN);
@@ -14154,30 +14536,30 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> IsCustomerEligibleForDSTOnboardingAsync(string email);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MGM.API.ActivationService.UpdateSematiServiceRequest request);
+        LP.WSC.Micro.MGM.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MGM.ActivationService.UpdateSematiServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MGM.API.ActivationService.UpdateSematiServiceRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MGM.ActivationService.UpdateSematiServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
             "sponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel);
+        LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
             "sponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
-        bool AssociateScannedSim(LP.WSC.Micro.MGM.API.ActivationService.ShopSimAssociationRequest request);
+        bool AssociateScannedSim(LP.WSC.Micro.MGM.ActivationService.ShopSimAssociationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
-        System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MGM.API.ActivationService.ShopSimAssociationRequest request);
+        System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MGM.ActivationService.ShopSimAssociationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID);
+        LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelationR" +
             "esponse")]
@@ -14188,16 +14570,16 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> TerminateSubscriptionUponPortInCancelationAsync(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateByIAMToken", ReplyAction="http://tempuri.org/IActivationService/ActivateByIAMTokenResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateByIAMToken", ReplyAction="http://tempuri.org/IActivationService/ActivateByIAMTokenResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenResponse> ActivateByIAMTokenAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse> ActivateByIAMTokenAsync(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAndReserveESIM", ReplyAction="http://tempuri.org/IActivationService/GetAndReserveESIMResponse")]
-        string GetAndReserveESIM(LP.WSC.Micro.MGM.API.ActivationService.EsimReservationRequest esimReservationRequest);
+        string GetAndReserveESIM(LP.WSC.Micro.MGM.ActivationService.EsimReservationRequest esimReservationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAndReserveESIM", ReplyAction="http://tempuri.org/IActivationService/GetAndReserveESIMResponse")]
-        System.Threading.Tasks.Task<string> GetAndReserveESIMAsync(LP.WSC.Micro.MGM.API.ActivationService.EsimReservationRequest esimReservationRequest);
+        System.Threading.Tasks.Task<string> GetAndReserveESIMAsync(LP.WSC.Micro.MGM.ActivationService.EsimReservationRequest esimReservationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsActiveCustomer", ReplyAction="http://tempuri.org/IActivationService/IsActiveCustomerResponse")]
         bool IsActiveCustomer(string MSISDN);
@@ -14212,28 +14594,28 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> IsOwnerChangedAsync(string MSISDN, string IDNumberToCompare);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CallNotification", ReplyAction="http://tempuri.org/IActivationService/CallNotificationResponse")]
-        bool CallNotification(string code, LP.WSC.Micro.MGM.API.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds);
+        bool CallNotification(string code, LP.WSC.Micro.MGM.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CallNotification", ReplyAction="http://tempuri.org/IActivationService/CallNotificationResponse")]
-        System.Threading.Tasks.Task<bool> CallNotificationAsync(string code, LP.WSC.Micro.MGM.API.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds);
+        System.Threading.Tasks.Task<bool> CallNotificationAsync(string code, LP.WSC.Micro.MGM.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateSimCard", ReplyAction="http://tempuri.org/IActivationService/ValidateSimCardResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardResponse ValidateSimCard(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse ValidateSimCard(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateSimCard", ReplyAction="http://tempuri.org/IActivationService/ValidateSimCardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardResponse> ValidateSimCardAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse> ValidateSimCardAsync(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse CheckEligibilityService(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceRequest request);
+        LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse CheckEligibilityService(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
         bool ValidateCity(string MSISDN, string NobillAccountNumber);
@@ -14248,10 +14630,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> UpdateCityAsync(string MSISDN, string NobillAccountNumber, int CityId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, string idType);
+        LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, string idType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetBorderNumber", ReplyAction="http://tempuri.org/IActivationService/GetBorderNumberResponse")]
         string GetBorderNumber(string idNumber);
@@ -14266,22 +14648,22 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetActivationDateByAccountNoAsync(string NobillAccountNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber);
+        LP.WSC.Micro.MGM.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MGM.API.ActivationService.OTPRequest OTPRequest);
+        LP.WSC.Micro.MGM.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MGM.ActivationService.OTPRequest OTPRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MGM.API.ActivationService.OTPRequest OTPRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MGM.ActivationService.OTPRequest OTPRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType);
+        LP.WSC.Micro.MGM.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher", ReplyAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse")]
         bool IsIdTypeEligibleForAbsher(string idType);
@@ -14290,29 +14672,29 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> IsIdTypeEligibleForAbsherAsync(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest terminationRequest);
+        LP.WSC.Micro.MGM.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MGM.ActivationService.TerminationRequest terminationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest terminationRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MGM.ActivationService.TerminationRequest terminationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel[] GetTerminationReasonsList();
+        LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel[] GetTerminationReasonsList();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati", ReplyAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiResponse ChangeActivationSubtypeInSemati(LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse ChangeActivationSubtypeInSemati(LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati", ReplyAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN);
+        LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResendEsimQR", ReplyAction="http://tempuri.org/IActivationService/ResendEsimQRResponse")]
         string ResendEsimQR(string MSISDN);
@@ -14327,10 +14709,10 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<string> GetSMDPByMSISDNAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeResponse VerfityChangeSubscriptionType(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeRequest request);
+        LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse VerfityChangeSubscriptionType(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeResponse> VerfityChangeSubscriptionTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse> VerfityChangeSubscriptionTypeAsync(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDSTResponse")]
         bool ChangeSubscriptionTypeDST(string MSISDN, string AbshirOTPValue, string ReferanceNo, int TargetSubscriptionType, string idNumber, string idType, string NationalityCode, int BrandId, string Longitude, string Latitude, string Address, byte[] Signature, string LocationID);
@@ -14339,76 +14721,82 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<bool> ChangeSubscriptionTypeDSTAsync(string MSISDN, string AbshirOTPValue, string ReferanceNo, int TargetSubscriptionType, string idNumber, string idType, string NationalityCode, int BrandId, string Longitude, string Latitude, string Address, byte[] Signature, string LocationID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchModernTrade", ReplyAction="http://tempuri.org/IActivationService/SearchModernTradeResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ModernTradeResponse SearchModernTrade(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse SearchModernTrade(LP.WSC.Micro.MGM.ActivationService.ModernTradeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchModernTrade", ReplyAction="http://tempuri.org/IActivationService/SearchModernTradeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ModernTradeResponse> SearchModernTradeAsync(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse> SearchModernTradeAsync(LP.WSC.Micro.MGM.ActivationService.ModernTradeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementResponse SelfCareReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementRequest request);
+        LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse SelfCareReplaceSIM(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementResponse> SelfCareReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse> SelfCareReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection", ReplyAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollectionResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.MTDataCustomeMTReportResponse GetTotalSIMsCashCollection(LP.WSC.Micro.MGM.API.ActivationService.MTDataMTReportRequest request);
+        LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse[] GetTotalSIMsCashCollection(LP.WSC.Micro.MGM.ActivationService.MTDataMTReportRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection", ReplyAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollectionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.MTDataCustomeMTReportResponse> GetTotalSIMsCashCollectionAsync(LP.WSC.Micro.MGM.API.ActivationService.MTDataMTReportRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse[]> GetTotalSIMsCashCollectionAsync(LP.WSC.Micro.MGM.ActivationService.MTDataMTReportRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsNumberQuarantined", ReplyAction="http://tempuri.org/IActivationService/IsNumberQuarantinedResponse")]
-        bool IsNumberQuarantined(LP.WSC.Micro.MGM.API.ActivationService.MNPQuarantineStatusRequest request);
+        bool IsNumberQuarantined(LP.WSC.Micro.MGM.ActivationService.MNPQuarantineStatusRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsNumberQuarantined", ReplyAction="http://tempuri.org/IActivationService/IsNumberQuarantinedResponse")]
-        System.Threading.Tasks.Task<bool> IsNumberQuarantinedAsync(LP.WSC.Micro.MGM.API.ActivationService.MNPQuarantineStatusRequest request);
+        System.Threading.Tasks.Task<bool> IsNumberQuarantinedAsync(LP.WSC.Micro.MGM.ActivationService.MNPQuarantineStatusRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyMFSusers", ReplyAction="http://tempuri.org/IActivationService/VerifyMFSusersResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersResponse VerifyMFSusers(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersRequest request);
+        LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse VerifyMFSusers(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyMFSusers", ReplyAction="http://tempuri.org/IActivationService/VerifyMFSusersResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersResponse> VerifyMFSusersAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse> VerifyMFSusersAsync(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CustomerActivations", ReplyAction="http://tempuri.org/IActivationService/CustomerActivationsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation[] CustomerActivations(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivationRequest request);
+        LP.WSC.Micro.MGM.ActivationService.CustomerActivation[] CustomerActivations(LP.WSC.Micro.MGM.ActivationService.CustomerActivationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CustomerActivations", ReplyAction="http://tempuri.org/IActivationService/CustomerActivationsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation[]> CustomerActivationsAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CustomerActivation[]> CustomerActivationsAsync(LP.WSC.Micro.MGM.ActivationService.CustomerActivationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityTypes", ReplyAction="http://tempuri.org/IActivationService/GetVanityTypesResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails[] GetVanityTypes();
+        LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails[] GetVanityTypes();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityTypes", ReplyAction="http://tempuri.org/IActivationService/GetVanityTypesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails[]> GetVanityTypesAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails[]> GetVanityTypesAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableNumbers", ReplyAction="http://tempuri.org/IActivationService/GetAvailableNumbersResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber[] GetAvailableNumbers(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumberRequest request);
+        LP.WSC.Micro.MGM.ActivationService.AvailableNumber[] GetAvailableNumbers(LP.WSC.Micro.MGM.ActivationService.AvailableNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableNumbers", ReplyAction="http://tempuri.org/IActivationService/GetAvailableNumbersResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber[]> GetAvailableNumbersAsync(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumberRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.AvailableNumber[]> GetAvailableNumbersAsync(LP.WSC.Micro.MGM.ActivationService.AvailableNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateIDBooking", ReplyAction="http://tempuri.org/IActivationService/ValidateIDBookingResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingResponse ValidateIDBooking(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingRequest request);
+        LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse ValidateIDBooking(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateIDBooking", ReplyAction="http://tempuri.org/IActivationService/ValidateIDBookingResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingResponse> ValidateIDBookingAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse> ValidateIDBookingAsync(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BookNumber", ReplyAction="http://tempuri.org/IActivationService/BookNumberResponse")]
-        bool BookNumber(LP.WSC.Micro.MGM.API.ActivationService.BookNumberRequest request);
+        bool BookNumber(LP.WSC.Micro.MGM.ActivationService.BookNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BookNumber", ReplyAction="http://tempuri.org/IActivationService/BookNumberResponse")]
-        System.Threading.Tasks.Task<bool> BookNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.BookNumberRequest request);
+        System.Threading.Tasks.Task<bool> BookNumberAsync(LP.WSC.Micro.MGM.ActivationService.BookNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelBookingNumber", ReplyAction="http://tempuri.org/IActivationService/CancelBookingNumberResponse")]
-        bool CancelBookingNumber(LP.WSC.Micro.MGM.API.ActivationService.CancelBookingNumberRequest request);
+        bool CancelBookingNumber(LP.WSC.Micro.MGM.ActivationService.CancelBookingNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelBookingNumber", ReplyAction="http://tempuri.org/IActivationService/CancelBookingNumberResponse")]
-        System.Threading.Tasks.Task<bool> CancelBookingNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelBookingNumberRequest request);
+        System.Threading.Tasks.Task<bool> CancelBookingNumberAsync(LP.WSC.Micro.MGM.ActivationService.CancelBookingNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountDetails", ReplyAction="http://tempuri.org/IActivationService/GetAccountDetailsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.AccountDetails GetAccountDetails(string msisdn);
+        LP.WSC.Micro.MGM.ActivationService.AccountDetails GetAccountDetails(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountDetails", ReplyAction="http://tempuri.org/IActivationService/GetAccountDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.AccountDetails> GetAccountDetailsAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.AccountDetails> GetAccountDetailsAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRM", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMResponse")]
+        LP.WSC.Micro.MGM.ActivationService.ActivationData GetActivationDataForCRM(string msisdn, bool IsSubscriptionContractRequired);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRM", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationData> GetActivationDataForCRMAsync(string msisdn, bool IsSubscriptionContractRequired);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -14417,12 +14805,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class ActivateVirginRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest;
         
         public ActivateVirginRequest() {
         }
         
-        public ActivateVirginRequest(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest) {
+        public ActivateVirginRequest(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest) {
             this.activationRequest = activationRequest;
         }
     }
@@ -14433,15 +14821,15 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class ActivateVirginResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse ActivateVirginResult;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationResponse ActivateVirginResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails;
         
         public ActivateVirginResponse() {
         }
         
-        public ActivateVirginResponse(LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse ActivateVirginResult, LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+        public ActivateVirginResponse(LP.WSC.Micro.MGM.ActivationService.ActivationResponse ActivateVirginResult, LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
             this.ActivateVirginResult = ActivateVirginResult;
             this.objActivationPlanDetails = objActivationPlanDetails;
         }
@@ -14453,15 +14841,15 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class ActivateVirginVanityNumberRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest objActivationRequest;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationRequest objActivationRequest;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo objReservationInfo;
+        public LP.WSC.Micro.MGM.ActivationService.ReservationInfo objReservationInfo;
         
         public ActivateVirginVanityNumberRequest() {
         }
         
-        public ActivateVirginVanityNumberRequest(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest objActivationRequest, LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo objReservationInfo) {
+        public ActivateVirginVanityNumberRequest(LP.WSC.Micro.MGM.ActivationService.ActivationRequest objActivationRequest, LP.WSC.Micro.MGM.ActivationService.ReservationInfo objReservationInfo) {
             this.objActivationRequest = objActivationRequest;
             this.objReservationInfo = objReservationInfo;
         }
@@ -14476,12 +14864,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public bool ActivateVirginVanityNumberResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails;
         
         public ActivateVirginVanityNumberResponse() {
         }
         
-        public ActivateVirginVanityNumberResponse(bool ActivateVirginVanityNumberResult, LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+        public ActivateVirginVanityNumberResponse(bool ActivateVirginVanityNumberResult, LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
             this.ActivateVirginVanityNumberResult = ActivateVirginVanityNumberResult;
             this.objActivationPlanDetails = objActivationPlanDetails;
         }
@@ -14493,12 +14881,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class ActivateVASCOCustomerRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationRequest objVASCOActivationRequest;
+        public LP.WSC.Micro.MGM.ActivationService.VASCOActivationRequest objVASCOActivationRequest;
         
         public ActivateVASCOCustomerRequest() {
         }
         
-        public ActivateVASCOCustomerRequest(LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationRequest objVASCOActivationRequest) {
+        public ActivateVASCOCustomerRequest(LP.WSC.Micro.MGM.ActivationService.VASCOActivationRequest objVASCOActivationRequest) {
             this.objVASCOActivationRequest = objVASCOActivationRequest;
         }
     }
@@ -14545,12 +14933,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public int vanityLevel;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand;
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand;
         
         public BatchActivationRequest() {
         }
         
-        public BatchActivationRequest(long imsiRangeStart, long imsiRangeEnd, string nobillCustomerTempalte, int vanityLevel, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand) {
+        public BatchActivationRequest(long imsiRangeStart, long imsiRangeEnd, string nobillCustomerTempalte, int vanityLevel, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand) {
             this.imsiRangeStart = imsiRangeStart;
             this.imsiRangeEnd = imsiRangeEnd;
             this.nobillCustomerTempalte = nobillCustomerTempalte;
@@ -14585,7 +14973,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class CheckCustomerSubscriptionsRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo;
+        public LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool throwBizException;
@@ -14593,7 +14981,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public CheckCustomerSubscriptionsRequest() {
         }
         
-        public CheckCustomerSubscriptionsRequest(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, bool throwBizException) {
+        public CheckCustomerSubscriptionsRequest(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, bool throwBizException) {
             this.objCustomerInfo = objCustomerInfo;
             this.throwBizException = throwBizException;
         }
@@ -14608,7 +14996,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public bool CheckCustomerSubscriptionsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.MGM.API.ActivationService.CustomerSubscription[] lstCustomerSubscription;
+        public LP.WSC.Micro.MGM.ActivationService.CustomerSubscription[] lstCustomerSubscription;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public string responseCode;
@@ -14616,7 +15004,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public CheckCustomerSubscriptionsResponse() {
         }
         
-        public CheckCustomerSubscriptionsResponse(bool CheckCustomerSubscriptionsResult, LP.WSC.Micro.MGM.API.ActivationService.CustomerSubscription[] lstCustomerSubscription, string responseCode) {
+        public CheckCustomerSubscriptionsResponse(bool CheckCustomerSubscriptionsResult, LP.WSC.Micro.MGM.ActivationService.CustomerSubscription[] lstCustomerSubscription, string responseCode) {
             this.CheckCustomerSubscriptionsResult = CheckCustomerSubscriptionsResult;
             this.lstCustomerSubscription = lstCustomerSubscription;
             this.responseCode = responseCode;
@@ -14635,7 +15023,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public string DealerCode;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public LP.WSC.Micro.MGM.API.ActivationService.PhysicalFormStatus physicalFormStatus;
+        public LP.WSC.Micro.MGM.ActivationService.PhysicalFormStatus physicalFormStatus;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public string SalesPerson;
@@ -14647,7 +15035,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public System.DateTime DateTo;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
-        public LP.WSC.Micro.MGM.API.ActivationService.DeliveryDateFilter deliveryDateFilter;
+        public LP.WSC.Micro.MGM.ActivationService.DeliveryDateFilter deliveryDateFilter;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
         public int PageID;
@@ -14659,12 +15047,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public string SortBy;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=10)]
-        public LP.WSC.Micro.MGM.API.ActivationService.SortDeliveryOrder orderType;
+        public LP.WSC.Micro.MGM.ActivationService.SortDeliveryOrder orderType;
         
         public DeliveryReportRequest() {
         }
         
-        public DeliveryReportRequest(string IMSI, string DealerCode, LP.WSC.Micro.MGM.API.ActivationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Micro.MGM.API.ActivationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Micro.MGM.API.ActivationService.SortDeliveryOrder orderType) {
+        public DeliveryReportRequest(string IMSI, string DealerCode, LP.WSC.Micro.MGM.ActivationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Micro.MGM.ActivationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Micro.MGM.ActivationService.SortDeliveryOrder orderType) {
             this.IMSI = IMSI;
             this.DealerCode = DealerCode;
             this.physicalFormStatus = physicalFormStatus;
@@ -14685,7 +15073,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class DeliveryReportResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.DeliveryContract[] DeliveryReportResult;
+        public LP.WSC.Micro.MGM.ActivationService.DeliveryContract[] DeliveryReportResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public int totalCount;
@@ -14693,7 +15081,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public DeliveryReportResponse() {
         }
         
-        public DeliveryReportResponse(LP.WSC.Micro.MGM.API.ActivationService.DeliveryContract[] DeliveryReportResult, int totalCount) {
+        public DeliveryReportResponse(LP.WSC.Micro.MGM.ActivationService.DeliveryContract[] DeliveryReportResult, int totalCount) {
             this.DeliveryReportResult = DeliveryReportResult;
             this.totalCount = totalCount;
         }
@@ -14721,7 +15109,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class GetVirginKitStatusResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.VirginKitStatus GetVirginKitStatusResult;
+        public LP.WSC.Micro.MGM.ActivationService.VirginKitStatus GetVirginKitStatusResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public string primaryIMSI;
@@ -14729,7 +15117,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public GetVirginKitStatusResponse() {
         }
         
-        public GetVirginKitStatusResponse(LP.WSC.Micro.MGM.API.ActivationService.VirginKitStatus GetVirginKitStatusResult, string primaryIMSI) {
+        public GetVirginKitStatusResponse(LP.WSC.Micro.MGM.ActivationService.VirginKitStatus GetVirginKitStatusResult, string primaryIMSI) {
             this.GetVirginKitStatusResult = GetVirginKitStatusResult;
             this.primaryIMSI = primaryIMSI;
         }
@@ -14757,7 +15145,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class GetVASCOActivationDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationDetail GetVASCOActivationDetailsResult;
+        public LP.WSC.Micro.MGM.ActivationService.VASCOActivationDetail GetVASCOActivationDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public string responseMessage;
@@ -14765,7 +15153,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public GetVASCOActivationDetailsResponse() {
         }
         
-        public GetVASCOActivationDetailsResponse(LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationDetail GetVASCOActivationDetailsResult, string responseMessage) {
+        public GetVASCOActivationDetailsResponse(LP.WSC.Micro.MGM.ActivationService.VASCOActivationDetail GetVASCOActivationDetailsResult, string responseMessage) {
             this.GetVASCOActivationDetailsResult = GetVASCOActivationDetailsResult;
             this.responseMessage = responseMessage;
         }
@@ -14813,12 +15201,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class ReplaceSIMRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request;
+        public LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request;
         
         public ReplaceSIMRequest() {
         }
         
-        public ReplaceSIMRequest(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request) {
+        public ReplaceSIMRequest(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request) {
             this.request = request;
         }
     }
@@ -14929,12 +15317,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class UmrahBatchActivationRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.UmrahActivationRequest objUmrahActivationRequest;
+        public LP.WSC.Micro.MGM.ActivationService.UmrahActivationRequest objUmrahActivationRequest;
         
         public UmrahBatchActivationRequest() {
         }
         
-        public UmrahBatchActivationRequest(LP.WSC.Micro.MGM.API.ActivationService.UmrahActivationRequest objUmrahActivationRequest) {
+        public UmrahBatchActivationRequest(LP.WSC.Micro.MGM.ActivationService.UmrahActivationRequest objUmrahActivationRequest) {
             this.objUmrahActivationRequest = objUmrahActivationRequest;
         }
     }
@@ -14945,18 +15333,18 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class UmrahBatchActivationResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.UmrahOperationResponse UmrahBatchActivationResult;
+        public LP.WSC.Micro.MGM.ActivationService.UmrahOperationResponse UmrahBatchActivationResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public int totalRecharges;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public LP.WSC.Micro.MGM.API.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses;
+        public LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses;
         
         public UmrahBatchActivationResponse() {
         }
         
-        public UmrahBatchActivationResponse(LP.WSC.Micro.MGM.API.ActivationService.UmrahOperationResponse UmrahBatchActivationResult, int totalRecharges, LP.WSC.Micro.MGM.API.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
+        public UmrahBatchActivationResponse(LP.WSC.Micro.MGM.ActivationService.UmrahOperationResponse UmrahBatchActivationResult, int totalRecharges, LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
             this.UmrahBatchActivationResult = UmrahBatchActivationResult;
             this.totalRecharges = totalRecharges;
             this.lstUmrahIMSIActivationResponses = lstUmrahIMSIActivationResponses;
@@ -14969,12 +15357,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class VerifyVirginVanityNumberRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber;
+        public LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber;
         
         public VerifyVirginVanityNumberRequest() {
         }
         
-        public VerifyVirginVanityNumberRequest(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber) {
+        public VerifyVirginVanityNumberRequest(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber) {
             this.objVerifyVirginVanityNumber = objVerifyVirginVanityNumber;
         }
     }
@@ -14985,15 +15373,15 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class VerifyVirginVanityNumberResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo VerifyVirginVanityNumberResult;
+        public LP.WSC.Micro.MGM.ActivationService.ReservationInfo VerifyVirginVanityNumberResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails;
         
         public VerifyVirginVanityNumberResponse() {
         }
         
-        public VerifyVirginVanityNumberResponse(LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo VerifyVirginVanityNumberResult, LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+        public VerifyVirginVanityNumberResponse(LP.WSC.Micro.MGM.ActivationService.ReservationInfo VerifyVirginVanityNumberResult, LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
             this.VerifyVirginVanityNumberResult = VerifyVirginVanityNumberResult;
             this.objActivationPlanDetails = objActivationPlanDetails;
         }
@@ -15047,7 +15435,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public string idTypeCode;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public LP.WSC.Micro.MGM.API.ActivationService.FingerPrint fingerPrint;
+        public LP.WSC.Micro.MGM.ActivationService.FingerPrint fingerPrint;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public bool throwBizException;
@@ -15055,7 +15443,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public VerifyCustomerIdRequest() {
         }
         
-        public VerifyCustomerIdRequest(string idNumber, string idTypeCode, LP.WSC.Micro.MGM.API.ActivationService.FingerPrint fingerPrint, bool throwBizException) {
+        public VerifyCustomerIdRequest(string idNumber, string idTypeCode, LP.WSC.Micro.MGM.ActivationService.FingerPrint fingerPrint, bool throwBizException) {
             this.idNumber = idNumber;
             this.idTypeCode = idTypeCode;
             this.fingerPrint = fingerPrint;
@@ -15089,7 +15477,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     public partial class VerifyVirginCustomerIdRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId;
+        public LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool throwBizException;
@@ -15097,7 +15485,7 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public VerifyVirginCustomerIdRequest() {
         }
         
-        public VerifyVirginCustomerIdRequest(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId, bool throwBizException) {
+        public VerifyVirginCustomerIdRequest(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId, bool throwBizException) {
             this.objVerifyVirginCustomerId = objVerifyVirginCustomerId;
             this.throwBizException = throwBizException;
         }
@@ -15115,12 +15503,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         public string responseCode;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails;
+        public LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails;
         
         public VerifyVirginCustomerIdResponse() {
         }
         
-        public VerifyVirginCustomerIdResponse(bool VerifyVirginCustomerIdResult, string responseCode, LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+        public VerifyVirginCustomerIdResponse(bool VerifyVirginCustomerIdResult, string responseCode, LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
             this.VerifyVirginCustomerIdResult = VerifyVirginCustomerIdResult;
             this.responseCode = responseCode;
             this.objActivationPlanDetails = objActivationPlanDetails;
@@ -15248,12 +15636,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IActivationServiceChannel : LP.WSC.Micro.MGM.API.ActivationService.IActivationService, System.ServiceModel.IClientChannel {
+    public interface IActivationServiceChannel : LP.WSC.Micro.MGM.ActivationService.IActivationService, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class ActivationServiceClient : System.ServiceModel.ClientBase<LP.WSC.Micro.MGM.API.ActivationService.IActivationService>, LP.WSC.Micro.MGM.API.ActivationService.IActivationService {
+    public partial class ActivationServiceClient : System.ServiceModel.ClientBase<LP.WSC.Micro.MGM.ActivationService.IActivationService>, LP.WSC.Micro.MGM.ActivationService.IActivationService {
         
         public ActivationServiceClient() {
         }
@@ -15274,11 +15662,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
                 base(binding, remoteAddress) {
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest) {
             return base.Channel.Activate(activationRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest) {
             return base.Channel.ActivateAsync(activationRequest);
         }
         
@@ -15291,95 +15679,95 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ActivateVirgin(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ActivateVirgin(LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest request) {
             return base.Channel.ActivateVirgin(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationResponse ActivateVirgin(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest activationRequest, out LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest();
+        public LP.WSC.Micro.MGM.ActivationService.ActivationResponse ActivateVirgin(LP.WSC.Micro.MGM.ActivationService.ActivationRequest activationRequest, out LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+            LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest();
             inValue.activationRequest = activationRequest;
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ActivateVirgin(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ActivateVirgin(inValue);
             objActivationPlanDetails = retVal.objActivationPlanDetails;
             return retVal.ActivateVirginResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginResponse> ActivateVirginAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVirginResponse> ActivateVirginAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVirginRequest request) {
             return base.Channel.ActivateVirginAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ActivateVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ActivateVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest request) {
             return base.Channel.ActivateVirginVanityNumber(request);
         }
         
-        public bool ActivateVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.ActivationRequest objActivationRequest, LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo objReservationInfo, out LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest();
+        public bool ActivateVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.ActivationRequest objActivationRequest, LP.WSC.Micro.MGM.ActivationService.ReservationInfo objReservationInfo, out LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+            LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest();
             inValue.objActivationRequest = objActivationRequest;
             inValue.objReservationInfo = objReservationInfo;
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ActivateVirginVanityNumber(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ActivateVirginVanityNumber(inValue);
             objActivationPlanDetails = retVal.objActivationPlanDetails;
             return retVal.ActivateVirginVanityNumberResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberResponse> ActivateVirginVanityNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVirginVanityNumberRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberResponse> ActivateVirginVanityNumberAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVirginVanityNumberRequest request) {
             return base.Channel.ActivateVirginVanityNumberAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ActivateVASCOCustomer(LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ActivateVASCOCustomer(LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest request) {
             return base.Channel.ActivateVASCOCustomer(request);
         }
         
-        public bool ActivateVASCOCustomer(LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationRequest objVASCOActivationRequest, out string responseMessage, out string responseCategory) {
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest();
+        public bool ActivateVASCOCustomer(LP.WSC.Micro.MGM.ActivationService.VASCOActivationRequest objVASCOActivationRequest, out string responseMessage, out string responseCategory) {
+            LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest();
             inValue.objVASCOActivationRequest = objVASCOActivationRequest;
-            LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ActivateVASCOCustomer(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ActivateVASCOCustomer(inValue);
             responseMessage = retVal.responseMessage;
             responseCategory = retVal.responseCategory;
             return retVal.ActivateVASCOCustomerResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerResponse> ActivateVASCOCustomerAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateVASCOCustomerRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerResponse> ActivateVASCOCustomerAsync(LP.WSC.Micro.MGM.ActivationService.ActivateVASCOCustomerRequest request) {
             return base.Channel.ActivateVASCOCustomerAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.BatchActivationResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.BatchActivation(LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.BatchActivation(LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest request) {
             return base.Channel.BatchActivation(request);
         }
         
-        public System.Collections.Generic.Dictionary<string, string> BatchActivation(long imsiRangeStart, long imsiRangeEnd, string nobillCustomerTempalte, int vanityLevel, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, out string response) {
-            LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest();
+        public System.Collections.Generic.Dictionary<string, string> BatchActivation(long imsiRangeStart, long imsiRangeEnd, string nobillCustomerTempalte, int vanityLevel, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, out string response) {
+            LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest inValue = new LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest();
             inValue.imsiRangeStart = imsiRangeStart;
             inValue.imsiRangeEnd = imsiRangeEnd;
             inValue.nobillCustomerTempalte = nobillCustomerTempalte;
             inValue.vanityLevel = vanityLevel;
             inValue.brand = brand;
-            LP.WSC.Micro.MGM.API.ActivationService.BatchActivationResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).BatchActivation(inValue);
+            LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).BatchActivation(inValue);
             response = retVal.response;
             return retVal.BatchActivationResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BatchActivationResponse> BatchActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.BatchActivationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BatchActivationResponse> BatchActivationAsync(LP.WSC.Micro.MGM.ActivationService.BatchActivationRequest request) {
             return base.Channel.BatchActivationAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.CheckCustomerSubscriptions(LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.CheckCustomerSubscriptions(LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest request) {
             return base.Channel.CheckCustomerSubscriptions(request);
         }
         
-        public bool CheckCustomerSubscriptions(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, bool throwBizException, out LP.WSC.Micro.MGM.API.ActivationService.CustomerSubscription[] lstCustomerSubscription, out string responseCode) {
-            LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest();
+        public bool CheckCustomerSubscriptions(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, bool throwBizException, out LP.WSC.Micro.MGM.ActivationService.CustomerSubscription[] lstCustomerSubscription, out string responseCode) {
+            LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest();
             inValue.objCustomerInfo = objCustomerInfo;
             inValue.throwBizException = throwBizException;
-            LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).CheckCustomerSubscriptions(inValue);
+            LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).CheckCustomerSubscriptions(inValue);
             lstCustomerSubscription = retVal.lstCustomerSubscription;
             responseCode = retVal.responseCode;
             return retVal.CheckCustomerSubscriptionsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsResponse> CheckCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.API.ActivationService.CheckCustomerSubscriptionsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsResponse> CheckCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.ActivationService.CheckCustomerSubscriptionsRequest request) {
             return base.Channel.CheckCustomerSubscriptionsAsync(request);
         }
         
@@ -15391,11 +15779,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.CancelCustomerSIMAsync(idNumber, idTypeCode, MSISDN, imsi, iccid, MSISDNType, dealerCode, dealerIdNumber, dealerIDType, channel);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ChangeSubscriptionTypeResponse ChangeSubscriptionType(string imsi, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode) {
+        public LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse ChangeSubscriptionType(string imsi, LP.WSC.Micro.MGM.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode) {
             return base.Channel.ChangeSubscriptionType(imsi, subscriptionMigrationProcess, nationalityCode, AbshirOTP, changeSubscriptionTypeDealerHistoryId, dealerCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeSubscriptionTypeResponse> ChangeSubscriptionTypeAsync(string imsi, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeSubscriptionTypeResponse> ChangeSubscriptionTypeAsync(string imsi, LP.WSC.Micro.MGM.ActivationService.SubscriptionMigrationProcess subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode) {
             return base.Channel.ChangeSubscriptionTypeAsync(imsi, subscriptionMigrationProcess, nationalityCode, AbshirOTP, changeSubscriptionTypeDealerHistoryId, dealerCode);
         }
         
@@ -15416,12 +15804,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.DeliveryReport(LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.DeliveryReport(LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest request) {
             return base.Channel.DeliveryReport(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.DeliveryContract[] DeliveryReport(string IMSI, string DealerCode, LP.WSC.Micro.MGM.API.ActivationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Micro.MGM.API.ActivationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Micro.MGM.API.ActivationService.SortDeliveryOrder orderType, out int totalCount) {
-            LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest();
+        public LP.WSC.Micro.MGM.ActivationService.DeliveryContract[] DeliveryReport(string IMSI, string DealerCode, LP.WSC.Micro.MGM.ActivationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Micro.MGM.ActivationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Micro.MGM.ActivationService.SortDeliveryOrder orderType, out int totalCount) {
+            LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest inValue = new LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest();
             inValue.IMSI = IMSI;
             inValue.DealerCode = DealerCode;
             inValue.physicalFormStatus = physicalFormStatus;
@@ -15433,12 +15821,12 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             inValue.RecordCount = RecordCount;
             inValue.SortBy = SortBy;
             inValue.orderType = orderType;
-            LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).DeliveryReport(inValue);
+            LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).DeliveryReport(inValue);
             totalCount = retVal.totalCount;
             return retVal.DeliveryReportResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportResponse> DeliveryReportAsync(LP.WSC.Micro.MGM.API.ActivationService.DeliveryReportRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DeliveryReportResponse> DeliveryReportAsync(LP.WSC.Micro.MGM.ActivationService.DeliveryReportRequest request) {
             return base.Channel.DeliveryReportAsync(request);
         }
         
@@ -15458,51 +15846,51 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.GetDealerActivationCountForTodayAsync(dealerCode);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate) {
+        public LP.WSC.Micro.MGM.ActivationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate) {
             return base.Channel.GetDailyActivations(reportDate);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate) {
             return base.Channel.GetDailyActivationsAsync(reportDate);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[] GetIdTypeList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public LP.WSC.Micro.MGM.ActivationService.IdTypeContract[] GetIdTypeList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetIdTypeList(language);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetIdTypeListAsync(language);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetCountryList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetCountryList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetCountryList(language);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetCountryListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetCountryListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetCountryListAsync(language);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public LP.WSC.Micro.MGM.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetGenderList(language);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GenderContract[]> GetGenderListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GenderContract[]> GetGenderListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetGenderListAsync(language);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.RequesterClass GetLoggedInUserClass() {
+        public LP.WSC.Micro.MGM.ActivationService.RequesterClass GetLoggedInUserClass() {
             return base.Channel.GetLoggedInUserClass();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RequesterClass> GetLoggedInUserClassAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RequesterClass> GetLoggedInUserClassAsync() {
             return base.Channel.GetLoggedInUserClassAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivations(DealerCode, dtFrom, dtTo);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivationsAsync(DealerCode, dtFrom, dtTo);
         }
         
@@ -15514,36 +15902,36 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.GetActivationCountersAsync(Dates, DealerCode);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo) {
+        public LP.WSC.Micro.MGM.ActivationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetCommissionReport(dtFrom, dtTo);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetCommissionReportAsync(dtFrom, dtTo);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.GetVirginKitStatus(LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.GetVirginKitStatus(LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest request) {
             return base.Channel.GetVirginKitStatus(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VirginKitStatus GetVirginKitStatus(string kitId, out string primaryIMSI) {
-            LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest();
+        public LP.WSC.Micro.MGM.ActivationService.VirginKitStatus GetVirginKitStatus(string kitId, out string primaryIMSI) {
+            LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest inValue = new LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest();
             inValue.kitId = kitId;
-            LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).GetVirginKitStatus(inValue);
+            LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).GetVirginKitStatus(inValue);
             primaryIMSI = retVal.primaryIMSI;
             return retVal.GetVirginKitStatusResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusResponse> GetVirginKitStatusAsync(LP.WSC.Micro.MGM.API.ActivationService.GetVirginKitStatusRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusResponse> GetVirginKitStatusAsync(LP.WSC.Micro.MGM.ActivationService.GetVirginKitStatusRequest request) {
             return base.Channel.GetVirginKitStatusAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum GetSubscriptionBrand(string imsi) {
+        public LP.WSC.Micro.MGM.ActivationService.BrandsEnum GetSubscriptionBrand(string imsi) {
             return base.Channel.GetSubscriptionBrand(imsi);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum> GetSubscriptionBrandAsync(string imsi) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BrandsEnum> GetSubscriptionBrandAsync(string imsi) {
             return base.Channel.GetSubscriptionBrandAsync(imsi);
         }
         
@@ -15555,77 +15943,77 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.GetAccountBalanceAsync(msisdn);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetNationalityList(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetNationalityList(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetNationalityList(language);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language) {
             return base.Channel.GetNationalityListAsync(language);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand) {
+        public LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand) {
             return base.Channel.GetFailedOwnerChangeRequest(PageNumber, PageSize, DealerCode, MSISDN, Brand);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeOfOwnerResponse> GetFailedOwnerChangeRequestAsync(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeOfOwnerResponse> GetFailedOwnerChangeRequestAsync(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand) {
             return base.Channel.GetFailedOwnerChangeRequestAsync(PageNumber, PageSize, DealerCode, MSISDN, Brand);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request) {
             return base.Channel.GetAvailableProducts(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request) {
             return base.Channel.GetAvailableProductsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.GetVASCOActivationDetails(LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.GetVASCOActivationDetails(LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest request) {
             return base.Channel.GetVASCOActivationDetails(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VASCOActivationDetail GetVASCOActivationDetails(string imsi, out string responseMessage) {
-            LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest();
+        public LP.WSC.Micro.MGM.ActivationService.VASCOActivationDetail GetVASCOActivationDetails(string imsi, out string responseMessage) {
+            LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest inValue = new LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest();
             inValue.imsi = imsi;
-            LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).GetVASCOActivationDetails(inValue);
+            LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).GetVASCOActivationDetails(inValue);
             responseMessage = retVal.responseMessage;
             return retVal.GetVASCOActivationDetailsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsResponse> GetVASCOActivationDetailsAsync(LP.WSC.Micro.MGM.API.ActivationService.GetVASCOActivationDetailsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsResponse> GetVASCOActivationDetailsAsync(LP.WSC.Micro.MGM.ActivationService.GetVASCOActivationDetailsRequest request) {
             return base.Channel.GetVASCOActivationDetailsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.IsPhysicalFormDelivered(LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.IsPhysicalFormDelivered(LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest request) {
             return base.Channel.IsPhysicalFormDelivered(request);
         }
         
         public bool IsPhysicalFormDelivered(string imsi, out System.Nullable<System.DateTime> deliveryDate) {
-            LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest();
+            LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest inValue = new LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest();
             inValue.imsi = imsi;
-            LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).IsPhysicalFormDelivered(inValue);
+            LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).IsPhysicalFormDelivered(inValue);
             deliveryDate = retVal.deliveryDate;
             return retVal.IsPhysicalFormDeliveredResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredResponse> IsPhysicalFormDeliveredAsync(LP.WSC.Micro.MGM.API.ActivationService.IsPhysicalFormDeliveredRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredResponse> IsPhysicalFormDeliveredAsync(LP.WSC.Micro.MGM.ActivationService.IsPhysicalFormDeliveredRequest request) {
             return base.Channel.IsPhysicalFormDeliveredAsync(request);
         }
         
-        public bool LoginToSemati(LP.WSC.Micro.MGM.API.ActivationService.SematiLoginRequest request) {
+        public bool LoginToSemati(LP.WSC.Micro.MGM.ActivationService.SematiLoginRequest request) {
             return base.Channel.LoginToSemati(request);
         }
         
-        public System.Threading.Tasks.Task<bool> LoginToSematiAsync(LP.WSC.Micro.MGM.API.ActivationService.SematiLoginRequest request) {
+        public System.Threading.Tasks.Task<bool> LoginToSematiAsync(LP.WSC.Micro.MGM.ActivationService.SematiLoginRequest request) {
             return base.Channel.LoginToSematiAsync(request);
         }
         
-        public bool LogFingerprintNFIQTrials(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo[] trials) {
+        public bool LogFingerprintNFIQTrials(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo[] trials) {
             return base.Channel.LogFingerprintNFIQTrials(trials);
         }
         
-        public System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Micro.MGM.API.ActivationService.FingerprintNFIQTrialInfo[] trials) {
+        public System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Micro.MGM.ActivationService.FingerprintNFIQTrialInfo[] trials) {
             return base.Channel.LogFingerprintNFIQTrialsAsync(trials);
         }
         
@@ -15645,35 +16033,35 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.NotifyFirstChargeableEventAsync(phoneNumber, notificationTimeStamp);
         }
         
-        public void NotifyPapersEvent(LP.WSC.Micro.MGM.API.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.API.ActivationService.QualityMetrics qualityMetrics) {
+        public void NotifyPapersEvent(LP.WSC.Micro.MGM.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.ActivationService.QualityMetrics qualityMetrics) {
             base.Channel.NotifyPapersEvent(action, customerInfo, subscriptionInfo, qualityMetrics);
         }
         
-        public System.Threading.Tasks.Task NotifyPapersEventAsync(LP.WSC.Micro.MGM.API.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.API.ActivationService.QualityMetrics qualityMetrics) {
+        public System.Threading.Tasks.Task NotifyPapersEventAsync(LP.WSC.Micro.MGM.ActivationService.DropFileAction action, LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MGM.ActivationService.QualityMetrics qualityMetrics) {
             return base.Channel.NotifyPapersEventAsync(action, customerInfo, subscriptionInfo, qualityMetrics);
         }
         
-        public void NotifyActivate(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo) {
+        public void NotifyActivate(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo) {
             base.Channel.NotifyActivate(customerInfo, subscriptionInfo);
         }
         
-        public System.Threading.Tasks.Task NotifyActivateAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo) {
+        public System.Threading.Tasks.Task NotifyActivateAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo) {
             return base.Channel.NotifyActivateAsync(customerInfo, subscriptionInfo);
         }
         
-        public void NotifyChangeOwner(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo) {
+        public void NotifyChangeOwner(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo) {
             base.Channel.NotifyChangeOwner(customerInfo, subscriptionInfo);
         }
         
-        public System.Threading.Tasks.Task NotifyChangeOwnerAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.API.ActivationService.SubscriptionInfo subscriptionInfo) {
+        public System.Threading.Tasks.Task NotifyChangeOwnerAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo customerInfo, LP.WSC.Micro.MGM.ActivationService.SubscriptionInfo subscriptionInfo) {
             return base.Channel.NotifyChangeOwnerAsync(customerInfo, subscriptionInfo);
         }
         
-        public void NotifyRequestAction(string imsi, LP.WSC.Micro.MGM.API.ActivationService.RequestAction action, LP.WSC.Micro.MGM.API.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId) {
+        public void NotifyRequestAction(string imsi, LP.WSC.Micro.MGM.ActivationService.RequestAction action, LP.WSC.Micro.MGM.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId) {
             base.Channel.NotifyRequestAction(imsi, action, grade, actionPayLoad, nationalityId);
         }
         
-        public System.Threading.Tasks.Task NotifyRequestActionAsync(string imsi, LP.WSC.Micro.MGM.API.ActivationService.RequestAction action, LP.WSC.Micro.MGM.API.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId) {
+        public System.Threading.Tasks.Task NotifyRequestActionAsync(string imsi, LP.WSC.Micro.MGM.ActivationService.RequestAction action, LP.WSC.Micro.MGM.ActivationService.QualityGrade grade, string actionPayLoad, System.Nullable<int> nationalityId) {
             return base.Channel.NotifyRequestActionAsync(imsi, action, grade, actionPayLoad, nationalityId);
         }
         
@@ -15718,55 +16106,55 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ReplaceSIM(LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest request) {
             return base.Channel.ReplaceSIM(request);
         }
         
-        public bool ReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request, out bool needResubmission, out string SMDB) {
-            LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest();
+        public bool ReplaceSIM(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request, out bool needResubmission, out string SMDB) {
+            LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest();
             inValue.request = request;
-            LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ReplaceSIM(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ReplaceSIM(inValue);
             needResubmission = retVal.needResubmission;
             SMDB = retVal.SMDB;
             return retVal.ReplaceSIMResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMResponse> ReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.ReplaceSIMRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ReplaceSIMResponse> ReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.ReplaceSIMRequest request) {
             return base.Channel.ReplaceSIMAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.RollbackActivationByForm(LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.RollbackActivationByForm(LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest request) {
             return base.Channel.RollbackActivationByForm(request);
         }
         
         public bool RollbackActivationByForm(string formSerial, bool IsDataSim, out string errMsg) {
-            LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest();
+            LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest inValue = new LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest();
             inValue.formSerial = formSerial;
             inValue.IsDataSim = IsDataSim;
-            LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).RollbackActivationByForm(inValue);
+            LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).RollbackActivationByForm(inValue);
             errMsg = retVal.errMsg;
             return retVal.RollbackActivationByFormResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormResponse> RollbackActivationByFormAsync(LP.WSC.Micro.MGM.API.ActivationService.RollbackActivationByFormRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormResponse> RollbackActivationByFormAsync(LP.WSC.Micro.MGM.ActivationService.RollbackActivationByFormRequest request) {
             return base.Channel.RollbackActivationByFormAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.RollbackOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.RollbackOwnershipChange(LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest request) {
             return base.Channel.RollbackOwnershipChange(request);
         }
         
         public bool RollbackOwnershipChange(string formSerial, out string errMsg) {
-            LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest();
+            LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest inValue = new LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest();
             inValue.formSerial = formSerial;
-            LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).RollbackOwnershipChange(inValue);
+            LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).RollbackOwnershipChange(inValue);
             errMsg = retVal.errMsg;
             return retVal.RollbackOwnershipChangeResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeResponse> RollbackOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.RollbackOwnershipChangeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeResponse> RollbackOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.RollbackOwnershipChangeRequest request) {
             return base.Channel.RollbackOwnershipChangeAsync(request);
         }
         
@@ -15778,27 +16166,27 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.SendEmailAsync(from, to, title, body, APICallerId);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details) {
+        public LP.WSC.Micro.MGM.ActivationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details) {
             return base.Channel.SearchLogs(LogType, DealerCode, Description, Details);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details) {
             return base.Channel.SearchLogsAsync(LogType, DealerCode, Description, Details);
         }
         
-        public bool SubmitOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException) {
+        public bool SubmitOwnershipChange(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException) {
             return base.Channel.SubmitOwnershipChange(request, throwBizException);
         }
         
-        public System.Threading.Tasks.Task<bool> SubmitOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException) {
+        public System.Threading.Tasks.Task<bool> SubmitOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException) {
             return base.Channel.SubmitOwnershipChangeAsync(request, throwBizException);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
+        public LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
             return base.Channel.SubmitProductSelling(request, isDealerHasPlanChangeRight);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
             return base.Channel.SubmitProductSellingAsync(request, isDealerHasPlanChangeRight);
         }
         
@@ -15819,117 +16207,117 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.UmrahBatchActivation(LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.UmrahBatchActivation(LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest request) {
             return base.Channel.UmrahBatchActivation(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.UmrahOperationResponse UmrahBatchActivation(LP.WSC.Micro.MGM.API.ActivationService.UmrahActivationRequest objUmrahActivationRequest, out int totalRecharges, out LP.WSC.Micro.MGM.API.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
-            LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest();
+        public LP.WSC.Micro.MGM.ActivationService.UmrahOperationResponse UmrahBatchActivation(LP.WSC.Micro.MGM.ActivationService.UmrahActivationRequest objUmrahActivationRequest, out int totalRecharges, out LP.WSC.Micro.MGM.ActivationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
+            LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest inValue = new LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest();
             inValue.objUmrahActivationRequest = objUmrahActivationRequest;
-            LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).UmrahBatchActivation(inValue);
+            LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).UmrahBatchActivation(inValue);
             totalRecharges = retVal.totalRecharges;
             lstUmrahIMSIActivationResponses = retVal.lstUmrahIMSIActivationResponses;
             return retVal.UmrahBatchActivationResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationResponse> UmrahBatchActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.UmrahBatchActivationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationResponse> UmrahBatchActivationAsync(LP.WSC.Micro.MGM.ActivationService.UmrahBatchActivationRequest request) {
             return base.Channel.UmrahBatchActivationAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.VerifyVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.VerifyVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest request) {
             return base.Channel.VerifyVirginVanityNumber(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ReservationInfo VerifyVirginVanityNumber(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber, out LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest();
+        public LP.WSC.Micro.MGM.ActivationService.ReservationInfo VerifyVirginVanityNumber(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumber objVerifyVirginVanityNumber, out LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+            LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest inValue = new LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest();
             inValue.objVerifyVirginVanityNumber = objVerifyVirginVanityNumber;
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).VerifyVirginVanityNumber(inValue);
+            LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).VerifyVirginVanityNumber(inValue);
             objActivationPlanDetails = retVal.objActivationPlanDetails;
             return retVal.VerifyVirginVanityNumberResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberResponse> VerifyVirginVanityNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginVanityNumberRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberResponse> VerifyVirginVanityNumberAsync(LP.WSC.Micro.MGM.ActivationService.VerifyVirginVanityNumberRequest request) {
             return base.Channel.VerifyVirginVanityNumberAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange) {
+        public LP.WSC.Micro.MGM.ActivationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange) {
             return base.Channel.VerifyIMSI(fromIMSI, toIMSI, verifyRange);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange) {
             return base.Channel.VerifyIMSIAsync(fromIMSI, toIMSI, verifyRange);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ValidateUpateIdentityMaster(LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ValidateUpateIdentityMaster(LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest request) {
             return base.Channel.ValidateUpateIdentityMaster(request);
         }
         
         public bool ValidateUpateIdentityMaster(int identityMasterId, out string responseMessage) {
-            LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest();
+            LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest();
             inValue.identityMasterId = identityMasterId;
-            LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ValidateUpateIdentityMaster(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ValidateUpateIdentityMaster(inValue);
             responseMessage = retVal.responseMessage;
             return retVal.ValidateUpateIdentityMasterResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterResponse> ValidateUpateIdentityMasterAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateUpateIdentityMasterRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterResponse> ValidateUpateIdentityMasterAsync(LP.WSC.Micro.MGM.ActivationService.ValidateUpateIdentityMasterRequest request) {
             return base.Channel.ValidateUpateIdentityMasterAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.VerifyCustomerId(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.VerifyCustomerId(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest request) {
             return base.Channel.VerifyCustomerId(request);
         }
         
-        public bool VerifyCustomerId(string idNumber, string idTypeCode, LP.WSC.Micro.MGM.API.ActivationService.FingerPrint fingerPrint, bool throwBizException, out string responseCode) {
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest();
+        public bool VerifyCustomerId(string idNumber, string idTypeCode, LP.WSC.Micro.MGM.ActivationService.FingerPrint fingerPrint, bool throwBizException, out string responseCode) {
+            LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest inValue = new LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest();
             inValue.idNumber = idNumber;
             inValue.idTypeCode = idTypeCode;
             inValue.fingerPrint = fingerPrint;
             inValue.throwBizException = throwBizException;
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).VerifyCustomerId(inValue);
+            LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).VerifyCustomerId(inValue);
             responseCode = retVal.responseCode;
             return retVal.VerifyCustomerIdResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdResponse> VerifyCustomerIdAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerIdRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdResponse> VerifyCustomerIdAsync(LP.WSC.Micro.MGM.ActivationService.VerifyCustomerIdRequest request) {
             return base.Channel.VerifyCustomerIdAsync(request);
         }
         
-        public System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
+        public System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
             return base.Channel.VerifyCustomerSubscriptions(objCustomerInfo, lstVerifyCustomerSubscriptions);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.API.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
+        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Micro.MGM.ActivationService.CustomerInfo objCustomerInfo, LP.WSC.Micro.MGM.ActivationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
             return base.Channel.VerifyCustomerSubscriptionsAsync(objCustomerInfo, lstVerifyCustomerSubscriptions);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.VerifyVirginCustomerId(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.VerifyVirginCustomerId(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest request) {
             return base.Channel.VerifyVirginCustomerId(request);
         }
         
-        public bool VerifyVirginCustomerId(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId, bool throwBizException, out string responseCode, out LP.WSC.Micro.MGM.API.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest();
+        public bool VerifyVirginCustomerId(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerId objVerifyVirginCustomerId, bool throwBizException, out string responseCode, out LP.WSC.Micro.MGM.ActivationService.ActivationPlanDetails objActivationPlanDetails) {
+            LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest inValue = new LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest();
             inValue.objVerifyVirginCustomerId = objVerifyVirginCustomerId;
             inValue.throwBizException = throwBizException;
-            LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).VerifyVirginCustomerId(inValue);
+            LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).VerifyVirginCustomerId(inValue);
             responseCode = retVal.responseCode;
             objActivationPlanDetails = retVal.objActivationPlanDetails;
             return retVal.VerifyVirginCustomerIdResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdResponse> VerifyVirginCustomerIdAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyVirginCustomerIdRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdResponse> VerifyVirginCustomerIdAsync(LP.WSC.Micro.MGM.ActivationService.VerifyVirginCustomerIdRequest request) {
             return base.Channel.VerifyVirginCustomerIdAsync(request);
         }
         
-        public bool VerifyOwnershipChange(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException) {
+        public bool VerifyOwnershipChange(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException) {
             return base.Channel.VerifyOwnershipChange(request, throwBizException);
         }
         
-        public System.Threading.Tasks.Task<bool> VerifyOwnershipChangeAsync(LP.WSC.Micro.MGM.API.ActivationService.OwnerChangeRequest request, bool throwBizException) {
+        public System.Threading.Tasks.Task<bool> VerifyOwnershipChangeAsync(LP.WSC.Micro.MGM.ActivationService.OwnerChangeRequest request, bool throwBizException) {
             return base.Channel.VerifyOwnershipChangeAsync(request, throwBizException);
         }
         
@@ -15941,11 +16329,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.ValidateGeoLocationTestAsync(dealerCode, request);
         }
         
-        public bool ValidateReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request) {
+        public bool ValidateReplaceSIM(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request) {
             return base.Channel.ValidateReplaceSIM(request);
         }
         
-        public System.Threading.Tasks.Task<bool> ValidateReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.SIMReplacementRequest request) {
+        public System.Threading.Tasks.Task<bool> ValidateReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.SIMReplacementRequest request) {
             return base.Channel.ValidateReplaceSIMAsync(request);
         }
         
@@ -15957,43 +16345,43 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.WriteToLocalFolderAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO[] dealerRights) {
+        public LP.WSC.Micro.MGM.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO[] dealerRights) {
             return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode, dealerRights);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.API.ActivationService.DealerRightsDTO[] dealerRights) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode, LP.WSC.Micro.MGM.ActivationService.DealerRightsDTO[] dealerRights) {
             return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode, dealerRights);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest request) {
             return base.Channel.GetAvailableProductsBySubscriptionType(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.ProductSellingBySubscriptionTypeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Micro.MGM.ActivationService.ProductSellingBySubscriptionTypeRequest request) {
             return base.Channel.GetAvailableProductsBySubscriptionTypeAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.API.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation) {
+        public LP.WSC.Micro.MGM.ActivationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation) {
             return base.Channel.GetSubscriptionTypes(imsi, dealerCode, customerIdType, language, brand, onboardingType, activationTypePrivilege, hasActivateOnlyDigitalRight, productCode, isEsimActivation);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.API.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.API.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, LP.WSC.Micro.MGM.ActivationService.BrandsEnum brand, LP.WSC.Micro.MGM.ActivationService.OnboardingType onboardingType, LP.WSC.Micro.MGM.ActivationService.ActivationTypePrivilege activationTypePrivilege, bool hasActivateOnlyDigitalRight, string productCode, bool isEsimActivation) {
             return base.Channel.GetSubscriptionTypesAsync(imsi, dealerCode, customerIdType, language, brand, onboardingType, activationTypePrivilege, hasActivateOnlyDigitalRight, productCode, isEsimActivation);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType) {
+        public LP.WSC.Micro.MGM.ActivationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType) {
             return base.Channel.GetVanityActivationRatePlan(idType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType) {
             return base.Channel.GetVanityActivationRatePlanAsync(idType);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse IsIdVerified(string customerID) {
+        public LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse IsIdVerified(string customerID) {
             return base.Channel.IsIdVerified(customerID);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IdVerificationResponse> IsIdVerifiedAsync(string customerID) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IdVerificationResponse> IsIdVerifiedAsync(string customerID) {
             return base.Channel.IsIdVerifiedAsync(customerID);
         }
         
@@ -16005,94 +16393,94 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.UpdateEmailAsync(MSISDN, newEmail);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsResponse GetActivationDetails(string MSISDN) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse GetActivationDetails(string MSISDN) {
             return base.Channel.GetActivationDetails(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN) {
             return base.Channel.GetActivationDetailsAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate[] GetActivationsByDealerList(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo) {
+        public LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate[] GetActivationsByDealerList(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivationsByDealerList(DealerCodes, dtFrom, dtTo);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.DealerActivationByCreationDate[]> GetActivationsByDealerListAsync(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.DealerActivationByCreationDate[]> GetActivationsByDealerListAsync(string[] DealerCodes, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivationsByDealerListAsync(DealerCodes, dtFrom, dtTo);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider[] GetServiceProviders() {
+        public LP.WSC.Micro.MGM.ActivationService.TelecomProvider[] GetServiceProviders() {
             return base.Channel.GetServiceProviders();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TelecomProvider[]> GetServiceProvidersAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TelecomProvider[]> GetServiceProvidersAsync() {
             return base.Channel.GetServiceProvidersAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse CancelPortInRequest(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse CancelPortInRequest(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request) {
             return base.Channel.CancelPortInRequest(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse> CancelPortInRequestAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse> CancelPortInRequestAsync(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request) {
             return base.Channel.CancelPortInRequestAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse ValidateCancelPortInRequest(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse ValidateCancelPortInRequest(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request) {
             return base.Channel.ValidateCancelPortInRequest(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CancelPortInResponse> ValidateCancelPortInRequestAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelPortInRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CancelPortInResponse> ValidateCancelPortInRequestAsync(LP.WSC.Micro.MGM.ActivationService.CancelPortInRequest request) {
             return base.Channel.ValidateCancelPortInRequestAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.TerminateMSISDNInActivation(LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.TerminateMSISDNInActivation(LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest request) {
             return base.Channel.TerminateMSISDNInActivation(request);
         }
         
         public bool TerminateMSISDNInActivation(string msisdn, string idNumber, string imsi, out string message) {
-            LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest();
+            LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest inValue = new LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest();
             inValue.msisdn = msisdn;
             inValue.idNumber = idNumber;
             inValue.imsi = imsi;
-            LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).TerminateMSISDNInActivation(inValue);
+            LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).TerminateMSISDNInActivation(inValue);
             message = retVal.message;
             return retVal.TerminateMSISDNInActivationResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationResponse> TerminateMSISDNInActivationAsync(LP.WSC.Micro.MGM.API.ActivationService.TerminateMSISDNInActivationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationResponse> TerminateMSISDNInActivationAsync(LP.WSC.Micro.MGM.ActivationService.TerminateMSISDNInActivationRequest request) {
             return base.Channel.TerminateMSISDNInActivationAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationGradeReportSummary GetActivationGradeSummaryReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary GetActivationGradeSummaryReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationGradeSummaryReport(dealerCode, brand, from, to);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationGradeReportSummary> GetActivationGradeSummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationGradeReportSummary> GetActivationGradeSummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationGradeSummaryReportAsync(dealerCode, brand, from, to);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationSummaryReportFPE GetActivationFPESummaryReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE GetActivationFPESummaryReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationFPESummaryReport(dealerCode, brand, from, to);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationSummaryReportFPE> GetActivationFPESummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationSummaryReportFPE> GetActivationFPESummaryReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationFPESummaryReportAsync(dealerCode, brand, from, to);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport[] GetActivationDetailsReport(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport[] GetActivationDetailsReport(string dealerCode, LP.WSC.Micro.MGM.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationDetailsReport(dealerCode, searchCriteria, brand, from, to);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivationDetailsReport[]> GetActivationDetailsReportAsync(string dealerCode, LP.WSC.Micro.MGM.API.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.API.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationDetailsReport[]> GetActivationDetailsReportAsync(string dealerCode, LP.WSC.Micro.MGM.ActivationService.SearchCriteria searchCriteria, LP.WSC.Micro.MGM.ActivationService.DisplayBasedOnBrand brand, System.DateTime from, System.DateTime to) {
             return base.Channel.GetActivationDetailsReportAsync(dealerCode, searchCriteria, brand, from, to);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.City[] GetCityList() {
+        public LP.WSC.Micro.MGM.ActivationService.City[] GetCityList() {
             return base.Channel.GetCityList();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.City[]> GetCityListAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.City[]> GetCityListAsync() {
             return base.Channel.GetCityListAsync();
         }
         
@@ -16136,35 +16524,35 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.IsCustomerEligibleForDSTOnboardingAsync(email);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MGM.API.ActivationService.UpdateSematiServiceRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MGM.ActivationService.UpdateSematiServiceRequest request) {
             return base.Channel.UpdateNotification(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MGM.API.ActivationService.UpdateSematiServiceRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MGM.ActivationService.UpdateSematiServiceRequest request) {
             return base.Channel.UpdateNotificationAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel) {
+        public LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel) {
             return base.Channel.TerminateSubscriptionWithDetailedResponse(imsi, msisdn, channel);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel) {
             return base.Channel.TerminateSubscriptionWithDetailedResponseAsync(imsi, msisdn, channel);
         }
         
-        public bool AssociateScannedSim(LP.WSC.Micro.MGM.API.ActivationService.ShopSimAssociationRequest request) {
+        public bool AssociateScannedSim(LP.WSC.Micro.MGM.ActivationService.ShopSimAssociationRequest request) {
             return base.Channel.AssociateScannedSim(request);
         }
         
-        public System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MGM.API.ActivationService.ShopSimAssociationRequest request) {
+        public System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MGM.ActivationService.ShopSimAssociationRequest request) {
             return base.Channel.AssociateScannedSimAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID) {
+        public LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID) {
             return base.Channel.GetAssociatedShops(page, pageSize, dealerCode, KitID);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID) {
             return base.Channel.GetAssociatedShopsAsync(page, pageSize, dealerCode, KitID);
         }
         
@@ -16176,19 +16564,19 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.TerminateSubscriptionUponPortInCancelationAsync(imsi);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenRequest request) {
             return base.Channel.ActivateByIAMToken(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenResponse> ActivateByIAMTokenAsync(LP.WSC.Micro.MGM.API.ActivationService.ActivateByIAMTokenRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenResponse> ActivateByIAMTokenAsync(LP.WSC.Micro.MGM.ActivationService.ActivateByIAMTokenRequest request) {
             return base.Channel.ActivateByIAMTokenAsync(request);
         }
         
-        public string GetAndReserveESIM(LP.WSC.Micro.MGM.API.ActivationService.EsimReservationRequest esimReservationRequest) {
+        public string GetAndReserveESIM(LP.WSC.Micro.MGM.ActivationService.EsimReservationRequest esimReservationRequest) {
             return base.Channel.GetAndReserveESIM(esimReservationRequest);
         }
         
-        public System.Threading.Tasks.Task<string> GetAndReserveESIMAsync(LP.WSC.Micro.MGM.API.ActivationService.EsimReservationRequest esimReservationRequest) {
+        public System.Threading.Tasks.Task<string> GetAndReserveESIMAsync(LP.WSC.Micro.MGM.ActivationService.EsimReservationRequest esimReservationRequest) {
             return base.Channel.GetAndReserveESIMAsync(esimReservationRequest);
         }
         
@@ -16208,35 +16596,35 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.IsOwnerChangedAsync(MSISDN, IDNumberToCompare);
         }
         
-        public bool CallNotification(string code, LP.WSC.Micro.MGM.API.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds) {
+        public bool CallNotification(string code, LP.WSC.Micro.MGM.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds) {
             return base.Channel.CallNotification(code, NEPostEventData, uniqueDeviceIds);
         }
         
-        public System.Threading.Tasks.Task<bool> CallNotificationAsync(string code, LP.WSC.Micro.MGM.API.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds) {
+        public System.Threading.Tasks.Task<bool> CallNotificationAsync(string code, LP.WSC.Micro.MGM.ActivationService.NEPostEventData NEPostEventData, string[] uniqueDeviceIds) {
             return base.Channel.CallNotificationAsync(code, NEPostEventData, uniqueDeviceIds);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardResponse ValidateSimCard(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse ValidateSimCard(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardRequest request) {
             return base.Channel.ValidateSimCard(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardResponse> ValidateSimCardAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateSimCardRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateSimCardResponse> ValidateSimCardAsync(LP.WSC.Micro.MGM.ActivationService.ValidateSimCardRequest request) {
             return base.Channel.ValidateSimCardAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse CheckEligibilityService(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse CheckEligibilityService(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceRequest request) {
             return base.Channel.CheckEligibilityService(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MGM.API.ActivationService.EligibilityServiceRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MGM.ActivationService.EligibilityServiceRequest request) {
             return base.Channel.CheckEligibilityServiceAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
             return base.Channel.CheckEligibilityServiceByMSISDN(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MGM.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MGM.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
             return base.Channel.CheckEligibilityServiceByMSISDNAsync(request);
         }
         
@@ -16256,11 +16644,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.UpdateCityAsync(MSISDN, NobillAccountNumber, CityId);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, string idType) {
+        public LP.WSC.Micro.MGM.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, string idType) {
             return base.Channel.GetNationalityListByIDType(language, idType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.EngineLanguage language, string idType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MGM.ActivationService.EngineLanguage language, string idType) {
             return base.Channel.GetNationalityListByIDTypeAsync(language, idType);
         }
         
@@ -16280,27 +16668,27 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.GetActivationDateByAccountNoAsync(NobillAccountNumber);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber) {
+        public LP.WSC.Micro.MGM.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber) {
             return base.Channel.GetAllNumbersRealtedByNumberId(idNumber);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber) {
             return base.Channel.GetAllNumbersRealtedByNumberIdAsync(idNumber);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MGM.API.ActivationService.OTPRequest OTPRequest) {
+        public LP.WSC.Micro.MGM.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MGM.ActivationService.OTPRequest OTPRequest) {
             return base.Channel.SendOTP(OTPRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MGM.API.ActivationService.OTPRequest OTPRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MGM.ActivationService.OTPRequest OTPRequest) {
             return base.Channel.SendOTPAsync(OTPRequest);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType) {
+        public LP.WSC.Micro.MGM.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType) {
             return base.Channel.ValidateOTP(OTP, referanceNo, OTPType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType) {
             return base.Channel.ValidateOTPAsync(OTP, referanceNo, OTPType);
         }
         
@@ -16312,29 +16700,29 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.IsIdTypeEligibleForAbsherAsync(idType);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest terminationRequest) {
+        public LP.WSC.Micro.MGM.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MGM.ActivationService.TerminationRequest terminationRequest) {
             return base.Channel.SIMTermination(terminationRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MGM.API.ActivationService.TerminationRequest terminationRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MGM.ActivationService.TerminationRequest terminationRequest) {
             return base.Channel.SIMTerminationAsync(terminationRequest);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel[] GetTerminationReasonsList() {
+        public LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel[] GetTerminationReasonsList() {
             return base.Channel.GetTerminationReasonsList();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync() {
             return base.Channel.GetTerminationReasonsListAsync();
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiResponse LP.WSC.Micro.MGM.API.ActivationService.IActivationService.ChangeActivationSubtypeInSemati(LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
+        LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse LP.WSC.Micro.MGM.ActivationService.IActivationService.ChangeActivationSubtypeInSemati(LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
             return base.Channel.ChangeActivationSubtypeInSemati(request);
         }
         
         public string ChangeActivationSubtypeInSemati(string idNumber, string idTypeCode, string ActivationMSISDN, string CurrentMSISDN, string nationalityCode, int subscriptionType, string MSISDNType, string dealerCode, string dealerIdNumber, int dealerIDType, string channel, out string ErrorMessage) {
-            LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest inValue = new LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest();
+            LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest inValue = new LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest();
             inValue.idNumber = idNumber;
             inValue.idTypeCode = idTypeCode;
             inValue.ActivationMSISDN = ActivationMSISDN;
@@ -16346,20 +16734,20 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             inValue.dealerIdNumber = dealerIdNumber;
             inValue.dealerIDType = dealerIDType;
             inValue.channel = channel;
-            LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiResponse retVal = ((LP.WSC.Micro.MGM.API.ActivationService.IActivationService)(this)).ChangeActivationSubtypeInSemati(inValue);
+            LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse retVal = ((LP.WSC.Micro.MGM.ActivationService.IActivationService)(this)).ChangeActivationSubtypeInSemati(inValue);
             ErrorMessage = retVal.ErrorMessage;
             return retVal.ChangeActivationSubtypeInSematiResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MGM.API.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MGM.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
             return base.Channel.ChangeActivationSubtypeInSematiAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN) {
+        public LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN) {
             return base.Channel.GetCustomerSubscriptionInfo(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN) {
             return base.Channel.GetCustomerSubscriptionInfoAsync(MSISDN);
         }
         
@@ -16379,11 +16767,11 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.GetSMDPByMSISDNAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeResponse VerfityChangeSubscriptionType(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse VerfityChangeSubscriptionType(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeRequest request) {
             return base.Channel.VerfityChangeSubscriptionType(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeResponse> VerfityChangeSubscriptionTypeAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyChangeSubscriptionTypeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeResponse> VerfityChangeSubscriptionTypeAsync(LP.WSC.Micro.MGM.ActivationService.VerifyChangeSubscriptionTypeRequest request) {
             return base.Channel.VerfityChangeSubscriptionTypeAsync(request);
         }
         
@@ -16395,100 +16783,108 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.ChangeSubscriptionTypeDSTAsync(MSISDN, AbshirOTPValue, ReferanceNo, TargetSubscriptionType, idNumber, idType, NationalityCode, BrandId, Longitude, Latitude, Address, Signature, LocationID);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ModernTradeResponse SearchModernTrade(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse SearchModernTrade(LP.WSC.Micro.MGM.ActivationService.ModernTradeRequest request) {
             return base.Channel.SearchModernTrade(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ModernTradeResponse> SearchModernTradeAsync(LP.WSC.Micro.MGM.API.ActivationService.ModernTradeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ModernTradeResponse> SearchModernTradeAsync(LP.WSC.Micro.MGM.ActivationService.ModernTradeRequest request) {
             return base.Channel.SearchModernTradeAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementResponse SelfCareReplaceSIM(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse SelfCareReplaceSIM(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementRequest request) {
             return base.Channel.SelfCareReplaceSIM(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementResponse> SelfCareReplaceSIMAsync(LP.WSC.Micro.MGM.API.ActivationService.SelfCareSIMReplacementRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementResponse> SelfCareReplaceSIMAsync(LP.WSC.Micro.MGM.ActivationService.SelfCareSIMReplacementRequest request) {
             return base.Channel.SelfCareReplaceSIMAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.MTDataCustomeMTReportResponse GetTotalSIMsCashCollection(LP.WSC.Micro.MGM.API.ActivationService.MTDataMTReportRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse[] GetTotalSIMsCashCollection(LP.WSC.Micro.MGM.ActivationService.MTDataMTReportRequest request) {
             return base.Channel.GetTotalSIMsCashCollection(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.MTDataCustomeMTReportResponse> GetTotalSIMsCashCollectionAsync(LP.WSC.Micro.MGM.API.ActivationService.MTDataMTReportRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.MTDataCustomeMTReportResponse[]> GetTotalSIMsCashCollectionAsync(LP.WSC.Micro.MGM.ActivationService.MTDataMTReportRequest request) {
             return base.Channel.GetTotalSIMsCashCollectionAsync(request);
         }
         
-        public bool IsNumberQuarantined(LP.WSC.Micro.MGM.API.ActivationService.MNPQuarantineStatusRequest request) {
+        public bool IsNumberQuarantined(LP.WSC.Micro.MGM.ActivationService.MNPQuarantineStatusRequest request) {
             return base.Channel.IsNumberQuarantined(request);
         }
         
-        public System.Threading.Tasks.Task<bool> IsNumberQuarantinedAsync(LP.WSC.Micro.MGM.API.ActivationService.MNPQuarantineStatusRequest request) {
+        public System.Threading.Tasks.Task<bool> IsNumberQuarantinedAsync(LP.WSC.Micro.MGM.ActivationService.MNPQuarantineStatusRequest request) {
             return base.Channel.IsNumberQuarantinedAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersResponse VerifyMFSusers(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse VerifyMFSusers(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersRequest request) {
             return base.Channel.VerifyMFSusers(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersResponse> VerifyMFSusersAsync(LP.WSC.Micro.MGM.API.ActivationService.VerifyMFSusersRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersResponse> VerifyMFSusersAsync(LP.WSC.Micro.MGM.ActivationService.VerifyMFSusersRequest request) {
             return base.Channel.VerifyMFSusersAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation[] CustomerActivations(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivationRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.CustomerActivation[] CustomerActivations(LP.WSC.Micro.MGM.ActivationService.CustomerActivationRequest request) {
             return base.Channel.CustomerActivations(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.CustomerActivation[]> CustomerActivationsAsync(LP.WSC.Micro.MGM.API.ActivationService.CustomerActivationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.CustomerActivation[]> CustomerActivationsAsync(LP.WSC.Micro.MGM.ActivationService.CustomerActivationRequest request) {
             return base.Channel.CustomerActivationsAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails[] GetVanityTypes() {
+        public LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails[] GetVanityTypes() {
             return base.Channel.GetVanityTypes();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.VanityTypeDetails[]> GetVanityTypesAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.VanityTypeDetails[]> GetVanityTypesAsync() {
             return base.Channel.GetVanityTypesAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber[] GetAvailableNumbers(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumberRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.AvailableNumber[] GetAvailableNumbers(LP.WSC.Micro.MGM.ActivationService.AvailableNumberRequest request) {
             return base.Channel.GetAvailableNumbers(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.AvailableNumber[]> GetAvailableNumbersAsync(LP.WSC.Micro.MGM.API.ActivationService.AvailableNumberRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.AvailableNumber[]> GetAvailableNumbersAsync(LP.WSC.Micro.MGM.ActivationService.AvailableNumberRequest request) {
             return base.Channel.GetAvailableNumbersAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingResponse ValidateIDBooking(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingRequest request) {
+        public LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse ValidateIDBooking(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingRequest request) {
             return base.Channel.ValidateIDBooking(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingResponse> ValidateIDBookingAsync(LP.WSC.Micro.MGM.API.ActivationService.ValidateIDBookingRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingResponse> ValidateIDBookingAsync(LP.WSC.Micro.MGM.ActivationService.ValidateIDBookingRequest request) {
             return base.Channel.ValidateIDBookingAsync(request);
         }
         
-        public bool BookNumber(LP.WSC.Micro.MGM.API.ActivationService.BookNumberRequest request) {
+        public bool BookNumber(LP.WSC.Micro.MGM.ActivationService.BookNumberRequest request) {
             return base.Channel.BookNumber(request);
         }
         
-        public System.Threading.Tasks.Task<bool> BookNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.BookNumberRequest request) {
+        public System.Threading.Tasks.Task<bool> BookNumberAsync(LP.WSC.Micro.MGM.ActivationService.BookNumberRequest request) {
             return base.Channel.BookNumberAsync(request);
         }
         
-        public bool CancelBookingNumber(LP.WSC.Micro.MGM.API.ActivationService.CancelBookingNumberRequest request) {
+        public bool CancelBookingNumber(LP.WSC.Micro.MGM.ActivationService.CancelBookingNumberRequest request) {
             return base.Channel.CancelBookingNumber(request);
         }
         
-        public System.Threading.Tasks.Task<bool> CancelBookingNumberAsync(LP.WSC.Micro.MGM.API.ActivationService.CancelBookingNumberRequest request) {
+        public System.Threading.Tasks.Task<bool> CancelBookingNumberAsync(LP.WSC.Micro.MGM.ActivationService.CancelBookingNumberRequest request) {
             return base.Channel.CancelBookingNumberAsync(request);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.AccountDetails GetAccountDetails(string msisdn) {
+        public LP.WSC.Micro.MGM.ActivationService.AccountDetails GetAccountDetails(string msisdn) {
             return base.Channel.GetAccountDetails(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.AccountDetails> GetAccountDetailsAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.AccountDetails> GetAccountDetailsAsync(string msisdn) {
             return base.Channel.GetAccountDetailsAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.MGM.ActivationService.ActivationData GetActivationDataForCRM(string msisdn, bool IsSubscriptionContractRequired) {
+            return base.Channel.GetActivationDataForCRM(msisdn, IsSubscriptionContractRequired);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.ActivationData> GetActivationDataForCRMAsync(string msisdn, bool IsSubscriptionContractRequired) {
+            return base.Channel.GetActivationDataForCRMAsync(msisdn, IsSubscriptionContractRequired);
         }
     }
 }
