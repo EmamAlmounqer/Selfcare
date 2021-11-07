@@ -27,6 +27,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         private static string SCAPIConfirmationURL = ConfigurationManager.AppSettings["SCAPIConfirmationURL"];
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
+        private static Boolean STCEnableCancellation = Convert.ToBoolean(ConfigurationManager.AppSettings["STCEnableCancellation"]);
+        
 
         private string UPCOMING = CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         private string DRIVER_ASSIGNED = CallDeliveryAPIs.DeliverBookingStatus.DRIVER_ASSIGNED.ToString().ToLower();
@@ -288,6 +290,13 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             DisableCancelDelivery = false
 
                         };
+                        ///////////////////
+                       if(deliveryRequest.CourierID==3 && STCEnableCancellation==false)
+                        {
+                            GetDeliverSIMTripTrackingobj.DisableCancelDelivery = true;
+                        }
+
+                       //////////////////////////
                         responsecode = TrackInformationResponseobj.code;
                         if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now*/)
                         {
