@@ -309,11 +309,13 @@
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionClass" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:long" />
       <xs:element minOccurs="0" name="WalletTopupTriggerValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WalletTopupTriggerValueV2" nillable="true" type="xs:decimal" />
       <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>

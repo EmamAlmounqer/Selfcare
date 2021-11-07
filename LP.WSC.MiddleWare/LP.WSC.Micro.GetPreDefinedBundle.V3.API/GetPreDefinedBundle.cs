@@ -239,6 +239,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     else
                     {
                         List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<PromoCode> BTLList = db.PromoCode.ToList();
                         //if (list != null)
                         //{
                         CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
@@ -265,6 +266,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         {
                                             poPromo.PromotionId = Offerdetails.PromotionId;
                                             poPromo.PluginCode = Offerdetails.PluginCode;
+                                        }
+                                        else
+                                        {
+                                            var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now);
+                                            if (PromoDetails != null)
+                                            {
+                                                poPromo.PromotionId = PromoDetails.PromoID;
+                                                poPromo.PluginCode = PromoDetails.PluginCode;
+                                            }
                                         }
 
                                         if (simDetails != null && simDetails.IsESIM == true)
@@ -306,6 +316,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         {
                                             poPromo.PromotionId = Offerdetails.PromotionId;
                                             poPromo.PluginCode = Offerdetails.PluginCode;
+                                        }
+                                        else
+                                        {
+                                            var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now);
+                                            if (PromoDetails != null)
+                                            {
+                                                poPromo.PromotionId = PromoDetails.PromoID;
+                                                poPromo.PluginCode = PromoDetails.PluginCode;
+                                            }
                                         }
 
                                         if (simDetails != null && simDetails.IsESIM == true)
@@ -380,13 +399,25 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 {
                                     PromotionRequest poPromo = new PromotionRequest();
                                     var OfferDetails = list.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
-                                    poPromo.PromotionId = OfferDetails.PromotionId;
-                                    poPromo.PluginCode = OfferDetails.PluginCode;
+                                    if (OfferDetails != null)
+                                    {
+                                        poPromo.PromotionId = OfferDetails.PromotionId;
+                                        poPromo.PluginCode = OfferDetails.PluginCode;
+                                    }
+                                    else
+                                    {
+                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now);
+                                        if (PromoDetails != null)
+                                        {
+                                            poPromo.PromotionId = PromoDetails.PromoID;
+                                            poPromo.PluginCode = PromoDetails.PluginCode;
+                                        }
+                                    }
                                     poPromo.PromotionDetails = _PromotionDetails;
                                     Promotions.Add(poPromo);
 
                                 }
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId),Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                             else
@@ -465,8 +496,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Type = p.PromotionDTO.Type,
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                        
-                                        
+                                        IsMetrics = false
+
                                     });
                                 }
                             });

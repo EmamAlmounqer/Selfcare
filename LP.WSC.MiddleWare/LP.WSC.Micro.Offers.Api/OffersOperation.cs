@@ -899,10 +899,24 @@ namespace LP.WSC.Micro.Offers.Api
                             //if (oESimDetails != null)
                             int? nPromotionId = Convert.ToInt16(PromoDetailsList[0]);
                             List<CustomersOffers> lstOffersDetails = db.CustomersOffers.Where(x => x.RegId == nRegID && x.PromotionId == nPromotionId).ToList();
+
                             if (oESimDetails != null)
                                 OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId == null || x.BookedNumberId == oESimDetails.BookedNumberID);
                             else
-                                OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId == null);
+                            {
+
+                                OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId != null);
+                                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OffersDetails.BookedNumberId && x.BookingStatus == 1);
+                                if(NumberDetails!=null)
+                                {
+                                    OffersDetails= new CustomersOffers();
+                                }
+
+                            }
+
+
+
+
                             if (OffersDetails != null)
                                 SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
 

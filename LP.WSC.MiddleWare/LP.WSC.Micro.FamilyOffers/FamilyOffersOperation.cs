@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.FamilyOffers
             ResponseCode responseCode;
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers NumbersDetails = null;
-            CustomersOffers ApplayedOffer = null;
+            List<CustomersOffers> ApplayedOffer = null;
             ESimDetails SimType;
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         }
 
                         NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                        ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID);
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID).ToList();
                     }
 
 
@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
                         if (pendingNumber.SubRegId != RegID)
                         {
-                            ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == pendingNumber.SubRegId);
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.SubRegId).ToList();
                             SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingNumber.SubRegId && x.IsValid == true);
 
                             UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == pendingNumber.SubRegId);
@@ -95,14 +95,14 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             if (pendingNumber.BookedNumberId != null && pendingNumber.Booked_Numbers != null && (pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && pendingNumber.Booked_Numbers.BookingStatus == 0)
                             {
-                                ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == pendingNumber.BookedNumberId);
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == pendingNumber.BookedNumberId).ToList();
                                 SimType = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == pendingNumber.BookedNumberId && x.IsValid == true);
 
                                 UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == pendingNumber.BookedNumberId);
                             }
                             else
                             {
-                                ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == null);
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == null).ToList();
                                 SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID == null);
 
                                 UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == null);
@@ -157,9 +157,11 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
 
                             bool _IsApplied = false;
-                            if (ApplayedOffer != null)
+                            if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == OffersList.Select(x => x.PromotionId).FirstOrDefault())
+                                int? Promo = OffersList.Select(x => x.PromotionId).FirstOrDefault();
+
+                                if (ApplayedOffer.Where(x => x.PromotionId == Promo) != null && ApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -345,9 +347,9 @@ namespace LP.WSC.Micro.FamilyOffers
                         foreach (var Offer in OffersList)
                         {
 
-                            if (ApplayedOffer != null)
+                            if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == Offer.PromotionId)
+                                if (ApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId) != null && ApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -359,8 +361,8 @@ namespace LP.WSC.Micro.FamilyOffers
                             else
                             {
                                 _IsApplied = false;
-                            }
 
+                            }
                             if (MSISDN != null)
                             {
                                 //PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
@@ -434,9 +436,9 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             var promoDetails = BTLPromotions.FirstOrDefault(x => x.ID == promo.PromoCodeID);
                             bool _IsApplied = false;
-                            if (ApplayedOffer != null)
+                            if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == promoDetails.PromoID)
+                                if (ApplayedOffer.Where(x => x.PromotionId == promo.PromoCodeID) != null && ApplayedOffer.Where(x => x.PromotionId == promo.PromoCodeID).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -444,6 +446,11 @@ namespace LP.WSC.Micro.FamilyOffers
                                 {
                                     _IsApplied = false;
                                 }
+                            }
+                            else
+                            {
+                                _IsApplied = false;
+
                             }
 
 
@@ -495,8 +502,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
 
-                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
-                                    oNewOffer.IsApplied = true;
+
 
                                 Response.Offers.Add(oNewOffer);
                             }
@@ -522,8 +528,6 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.IsAdvertising = false;
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
 
-                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
-                                    oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
                             }

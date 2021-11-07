@@ -1924,6 +1924,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromotionClassField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionDurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1937,6 +1940,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueV2Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal WorthField;
@@ -2069,6 +2075,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromotionClass {
+            get {
+                return this.PromotionClassField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionClassField, value) != true)) {
+                    this.PromotionClassField = value;
+                    this.RaisePropertyChanged("PromotionClass");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionDuration {
             get {
                 return this.PromotionDurationField;
@@ -2129,6 +2148,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
                     this.WalletTopupTriggerValueField = value;
                     this.RaisePropertyChanged("WalletTopupTriggerValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValueV2 {
+            get {
+                return this.WalletTopupTriggerValueV2Field;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueV2Field.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueV2Field = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValueV2");
                 }
             }
         }

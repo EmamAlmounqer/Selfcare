@@ -2156,6 +2156,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                     {
                         List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<PromoCode> BTLList = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
                         ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
@@ -2166,8 +2167,21 @@ namespace LP.WSC.Micro.GetPlans.API
                                 PromotionRequest PoPromo = new PromotionRequest();
                                 var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
                                 Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                PoPromo.PluginCode = Offerdetails.PluginCode;
-                                PoPromo.PromotionId = Offerdetails.PromotionId;
+                                if(Offerdetails!=null)
+                                {
+                                    PoPromo.PluginCode = Offerdetails.PluginCode;
+                                    PoPromo.PromotionId = Offerdetails.PromotionId;
+                                }
+                                else
+                                {
+                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate>DateTime.Now);
+                                    if(PromoDetails!=null)
+                                    {
+                                        PoPromo.PluginCode = PromoDetails.PluginCode;
+                                        PoPromo.PromotionId = PromoDetails.PromoID;
+                                    }
+                                }
+                               
                                 ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
