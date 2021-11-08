@@ -396,3 +396,4 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.De
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache

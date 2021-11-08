@@ -73,7 +73,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID && z.ReservationStatus == 3 && z.BookingStatus == 1);
                         if (bookedNumber != null)
                         {
-
+                            NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+                            int customerDetails = NobillCustomerDetails.GetCustomerData(bookedNumber.BookedNumber, out customerDataDetails);
+                            if (customerDetails != 0)
+                            {
+                                logindata.Response = (new ValidationMsg())[ResponseCode.TheNumberBlocekdInNobile].Result;
+                                return logindata;
+                            }
                             Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID && z.AccessTypeID == 1);
                             if (Acces == null)
                             {
@@ -148,7 +154,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         {
                             userdata.JoiningDate = user.DateTime.ToWSCFormat();
                         }
-                        
+
                         userdata.AnyFrozenNumber = false;//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
                         userdata.FlowStatusFlages = null /*CommonUtilites.GetFlowStatusFlags(user.ID/*, out customerData)*/;
@@ -405,7 +411,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 //------------------------------------
 
                 Response.force_3ds = Convert.ToBoolean(Force_3ds);
-               
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

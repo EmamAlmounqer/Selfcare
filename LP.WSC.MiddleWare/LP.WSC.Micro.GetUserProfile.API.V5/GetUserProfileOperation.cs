@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID && z.ReservationStatus == 3 && z.BookingStatus == 1);
                         if (bookedNumber != null)
                         {
-
+                         
                             Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID && z.AccessTypeID == 1);
                             if (Acces == null)
                             {

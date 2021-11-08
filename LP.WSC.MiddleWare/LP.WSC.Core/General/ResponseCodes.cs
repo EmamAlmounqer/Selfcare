@@ -2698,8 +2698,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7248")]
         YouaretryingtoaddduplicateFriend,
 
+        [Description("The number blocked in nobile")]
+        [WSCEnumAttribute("-7249")]
+        TheNumberBlocekdInNobile,
 
-        
     }
 
     public class ValidationMsg
