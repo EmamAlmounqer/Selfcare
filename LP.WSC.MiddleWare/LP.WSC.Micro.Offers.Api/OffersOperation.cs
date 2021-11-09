@@ -906,21 +906,25 @@ namespace LP.WSC.Micro.Offers.Api
                             {
 
                                 OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId != null);
-                                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OffersDetails.BookedNumberId && x.BookingStatus == 1);
-                                if(NumberDetails!=null)
+                                if (OffersDetails != null)
                                 {
-                                    OffersDetails= new CustomersOffers();
+                                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OffersDetails.BookedNumberId && x.BookingStatus == 1);
+                                    if (NumberDetails != null)
+                                    {
+                                        OffersDetails = new CustomersOffers();
+                                    }
                                 }
-
+                                else
+                                    OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId == null);
                             }
 
 
 
 
-                            if (OffersDetails != null)
+                            if (OffersDetails != null && OffersDetails.PromotionId != null && OffersDetails.PromotionId != 0)
                                 SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
 
-                            if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                            if (oESimDetails != null && OffersDetails != null && SelectedOffer != null && SelectedOffer.PreRequisite == "Esim")
                             {
                                 if (oESimDetails.IsESIM == true)
                                 {
