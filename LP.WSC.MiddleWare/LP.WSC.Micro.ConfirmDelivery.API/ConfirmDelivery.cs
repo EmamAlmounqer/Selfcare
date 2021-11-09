@@ -423,7 +423,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     {
                         System.Diagnostics.Stopwatch sw_BookingCancellation = System.Diagnostics.Stopwatch.StartNew();
                         responseresultobj = Client.BookingCancellation(deliverybookingID, regId, reason);
-                        if (string.IsNullOrEmpty(responseresultobj.code))
+                        if (!string.IsNullOrEmpty(responseresultobj.code))
                         {
                             Response_Code = responseresultobj.code;
                             LP.WSC.Core.Logs.Logs.CourierErrorLogs("BookingCancellation", "Code=" + responseresultobj.code + ",Message=" + responseresultobj.message + ",Elapsed=" + sw_BookingCancellation.Elapsed.TotalMilliseconds, responseresultobj);
@@ -437,7 +437,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         sw_BookingCancellation.Stop();
 
                     }
-                    if (string.IsNullOrEmpty(responseresultobj.code))
+                    if (!string.IsNullOrEmpty(responseresultobj.code))
                     {
                         Response_Code = responseresultobj.code;
                         return ConfirmDeliverSIMNowCancellationobj;

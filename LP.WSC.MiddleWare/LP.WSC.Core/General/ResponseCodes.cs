@@ -2699,8 +2699,22 @@ namespace LP.WSC.Core.General
         YouaretryingtoaddduplicateFriend,
 
         [Description("The number blocked in nobile")]
-        [WSCEnumAttribute("-7249")]
+        [WSCEnumAttribute("-7253")]
         TheNumberBlocekdInNobile,
+
+
+        [Description("Invalid or missing ShipmentID ")]
+        [WSCEnumAttribute("-7249")]
+        InvalidormissingShipmentID,
+
+        [Description("You are not authorized to perform this request")]
+        [WSCEnumAttribute("-7250")]
+        Youarenotauthorizedtoperformthisrequest,
+
+        [Description("Illegal status update request")]
+        [WSCEnumAttribute("-7251")]
+        Illegalstatusupdaterequest,
+
 
     }
 

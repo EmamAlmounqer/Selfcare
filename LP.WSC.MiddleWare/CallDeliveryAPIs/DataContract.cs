@@ -17,6 +17,16 @@ namespace CallDeliveryAPIs
         public string message { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class CancelatioRequest
+    {
+        [DataMember]
+        public string shipment_id { set; get; }
+        [DataMember]
+        public string comment { set; get; }
+    }
+
 
 
     [Serializable]
@@ -663,5 +673,22 @@ namespace CallDeliveryAPIs.STCDataContracts
         Careem = 2,
         STC = 3
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class STCCancelationResponse : ResponseResult
+    {
+        [DataMember]
+        public bool is_successful { get; set; }
+        [DataMember]
+        public int error_code { get; set; }
+        [DataMember]
+        public string error_msg { get; set; }
+        [DataMember]
+        public dynamic response { get; set; }
+       
+    }
+
 
 }

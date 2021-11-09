@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.DeliverySTCCallBackService
 
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1} Step:{2}", "opertion", "100", CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString()));
+                LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} shipment_id:{1} Step:{2}", "opertion", shipment_id, CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString()));
                 results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return results;
             }
