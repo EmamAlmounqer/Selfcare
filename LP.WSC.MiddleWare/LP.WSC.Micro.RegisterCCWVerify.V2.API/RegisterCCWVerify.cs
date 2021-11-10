@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
-                        DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
+                        DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;

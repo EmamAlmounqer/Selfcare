@@ -209,6 +209,21 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
                     return Response;
                 }
+                else if(Response_Code == "2002")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidormissingShipmentID].Result;
+                    return Response;
+                }
+                else if (Response_Code == "2027")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Youarenotauthorizedtoperformthisrequest].Result;
+                    return Response;
+                }
+                else if (Response_Code == "2022")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Illegalstatusupdaterequest].Result;
+                    return Response;
+                }
                 else
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.CancelDeliveryNotAllowed].Result;
