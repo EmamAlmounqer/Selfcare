@@ -571,7 +571,6 @@ namespace LP.WSC.Micro.Offers.Api
                         if (oBooked_Numbers != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
-                            CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID);
 
                             foreach (string promo in PromosList)
                             {
@@ -582,7 +581,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 {
                                     PromoDetailsList.Add(strPromo[i].Trim());
                                 }
-                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                int nPromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID && x.PromotionId == nPromotionId);
+                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == nPromotionId);
                                 if (SelectedOffers != null && offer != null)
                                 {
 
@@ -603,7 +604,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     }
                                 }
 
-                                else if (offer != null)
+                                else if (offer != null && SelectedOffers == null)
                                 {
 
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
@@ -614,7 +615,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
-                                else if (offer == null)
+                                else if (offer == null && SelectedOffers == null)
                                 {
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
@@ -624,6 +625,11 @@ namespace LP.WSC.Micro.Offers.Api
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
+                                else if (SelectedOffers != null)
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
                                 else
                                 {
                                     Response.Response = (new ValidationMsg())[ResponseCode.InvalidPromoCode].Result;
@@ -632,7 +638,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                                if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                                if (offer != null && offer.PreRequisite != null && offer.PreRequisite == "Esim")
                                 {
                                     oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
                                     if (oESimDetails != null)
