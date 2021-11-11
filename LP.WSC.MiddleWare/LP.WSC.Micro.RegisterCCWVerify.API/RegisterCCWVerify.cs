@@ -3070,23 +3070,25 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-                        //PaymentRequest paymentRequest = new PaymentRequest();
-                        //paymentRequest.CardAlias = ALIAS;
-                        //paymentRequest.CVV = CVV;
-                        //paymentRequest.Items = lstpayment.ToArray();
-                        //paymentRequest.EmailAddresss = emailAddresss;
-                        //paymentRequest.UserIp = userIp;
-                        //paymentRequest.UID = userReg.AccountNumber;
-                        //paymentRequest.Channel = ChannelID;
-                        //paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                        //paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
-                        //paymentRequest.PaymentTransActionId = -1;
-                        //paymentRequest.IsOnlinePayment = true;
-                        //paymentRequest.Benefited_UID = userReg.AccountNumber;
-                        //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        PaymentRequest paymentRequest = new PaymentRequest();
+                        paymentRequest.CardAlias = ALIAS;
+                        paymentRequest.CVV = CVV;
+                        paymentRequest.Items = lstpayment.ToArray();
+                        paymentRequest.EmailAddresss = emailAddresss;
+                        paymentRequest.UserIp = userIp;
+                        paymentRequest.UID = userReg.AccountNumber;
+                        paymentRequest.Channel = ChannelID;
+                        paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                        paymentRequest.PaymentTransActionId = -1;
+                        paymentRequest.IsOnlinePayment = true;
+                        paymentRequest.Benefited_UID = userReg.AccountNumber;
+                        paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
 
-                        //paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, "Onboarding"/*Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() */+ "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
+                        paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
+
+                        //usedCardId
+                        //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, "Onboarding"/*Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() */+ "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                     }
 
                     int serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;

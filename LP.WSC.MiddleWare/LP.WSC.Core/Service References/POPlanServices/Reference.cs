@@ -4577,6 +4577,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CarbonFootprint = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OSN = 25,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

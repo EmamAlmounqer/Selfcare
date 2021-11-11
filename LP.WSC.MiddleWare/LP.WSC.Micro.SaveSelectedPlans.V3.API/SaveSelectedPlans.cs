@@ -493,8 +493,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
                                 if (responseResult.ErrorCode == "000")
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
-                            }
 
+                            }
+                            result.PlanCode = "Hero1";
 
                         }
 

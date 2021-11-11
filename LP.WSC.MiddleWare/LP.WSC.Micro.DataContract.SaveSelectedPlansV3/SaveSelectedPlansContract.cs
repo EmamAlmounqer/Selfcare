@@ -42,6 +42,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
+        public String PlanCode { set; get; }
+        [DataMember]
         public Promotion Promotion { set; get; }
         [DataMember]
         public List<Promotions> PlanPromotions { set; get; }
