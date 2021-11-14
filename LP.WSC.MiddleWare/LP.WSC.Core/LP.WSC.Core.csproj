@@ -62,10 +62,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
-      <HintPath>D:\DLL's\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>D:\DLL's\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -78,7 +78,7 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\External\Facebook.dll</HintPath>
+      <HintPath>..\External\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -112,7 +112,7 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>..\External\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <HintPath>..\External\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>

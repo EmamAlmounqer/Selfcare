@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
 
-                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate> DateTime.Now);
+                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
                                 var PoPromo = new PromotionRequest();
                                 if (Offerdetails != null)
                                 {
@@ -481,6 +481,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         }
 
                                     }
+
                                 });
                             }
 
@@ -495,7 +496,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
 
-
+                            result.PlanCode = "Hero1";
                         }
 
                     }
