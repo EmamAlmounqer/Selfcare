@@ -1033,6 +1033,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal ChangePlanDifferenceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CommitmentPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DeliveryCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1102,6 +1105,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ChangePlanDifferenceField.Equals(value) != true)) {
                     this.ChangePlanDifferenceField = value;
                     this.RaisePropertyChanged("ChangePlanDifference");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CommitmentPeriod {
+            get {
+                return this.CommitmentPeriodField;
+            }
+            set {
+                if ((this.CommitmentPeriodField.Equals(value) != true)) {
+                    this.CommitmentPeriodField = value;
+                    this.RaisePropertyChanged("CommitmentPeriod");
                 }
             }
         }
@@ -6071,6 +6087,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string CodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CommitmentPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6119,6 +6138,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.CodeField, value) != true)) {
                     this.CodeField = value;
                     this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CommitmentPeriod {
+            get {
+                return this.CommitmentPeriodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CommitmentPeriodField, value) != true)) {
+                    this.CommitmentPeriodField = value;
+                    this.RaisePropertyChanged("CommitmentPeriod");
                 }
             }
         }
@@ -9406,6 +9438,67 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanPricePerProduct", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanPricePerProduct : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> PlanPricesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> PlanPrices {
+            get {
+                return this.PlanPricesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanPricesField, value) != true)) {
+                    this.PlanPricesField = value;
+                    this.RaisePropertyChanged("PlanPrices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -10023,6 +10116,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse")]
         System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -10738,6 +10838,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId) {
             return base.Channel.GetCustomerSurchargeStatusAsync(MSISDN, surchargeId);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -211,6 +211,7 @@
   <xs:complexType name="PlanPrice">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangePlanDifference" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CommitmentPeriod" type="xs:int" />
       <xs:element minOccurs="0" name="DeliveryCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
@@ -1210,6 +1211,7 @@
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
       <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CommitmentPeriod" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
@@ -1757,4 +1759,17 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="MGMRefereeDetails" nillable="true" type="tns:MGMRefereeDetails" />
+  <xs:complexType name="ArrayOfPlanPricePerProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlanPricePerProduct" nillable="true" type="tns:ArrayOfPlanPricePerProduct" />
+  <xs:complexType name="PlanPricePerProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PlanPrices" nillable="true" type="tns:ArrayOfPlanPrice" />
+      <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
 </xs:schema>
