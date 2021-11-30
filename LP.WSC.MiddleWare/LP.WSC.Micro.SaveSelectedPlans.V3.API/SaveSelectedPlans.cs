@@ -307,6 +307,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
+                        ResultCode PredefinedResultCode;
                         //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
                         List<OffersDetail> list = db.OffersDetail.ToList();
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
@@ -362,10 +363,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
                         }
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+                        //Call PreDefiednPlan to get PlanCode 
+                        string _PlanCode = null;
+                        var Predefined = Client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ServiceIds = planID }, out PredefinedResultCode);
+                        if(PredefinedResultCode.ErrorCode=="000" && Predefined!= null && Predefined.Count>0)
+                        {
+                            _PlanCode = Predefined.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                        }
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0)
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0  && userSelectedPlan.PromotionId!=-1 && bookednumber != null && bookednumber.VanityLevelId != 0)
                             {
                                 result.DiscountedPrice = 0;
                                 result.DiscountPercentage = 0;
@@ -375,6 +383,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.VATPercentage = 0;
                                 result.DiscountedPriceVATExc = 0;
                                 result.PriceDetails = null;
+                                result.PlanCode= _PlanCode;
                             }
                             else
                             {
@@ -388,6 +397,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.VATPercentage = planprice.VATPercentage;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                result.PlanCode = _PlanCode;
                             }
 
                             result.PlanPromotions = new List<Promotions>();
@@ -495,7 +505,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
 
                             }
-                            result.PlanCode = "Hero1";
+                           
 
                         }
 

@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     customerPlanInfo= Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                     if(customerPlanInfo.CustomerServices.Select(x=>x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
                     {
-                       Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID,MSISDN) }, ServiceIds = servicesList  }, out resultCode);
+                       Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID,MSISDN) }, ServiceIds = servicesList }, out resultCode);
                     }
                     else
                     {

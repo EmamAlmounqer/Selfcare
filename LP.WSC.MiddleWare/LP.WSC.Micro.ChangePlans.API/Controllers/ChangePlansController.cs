@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
+                        audit.NotifyOutputParameters(outParam, "", "UpgradePlan");
 
                     }
                 }

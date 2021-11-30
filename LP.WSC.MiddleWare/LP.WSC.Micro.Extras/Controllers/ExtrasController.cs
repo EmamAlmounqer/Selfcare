@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                         listResult = ExtrasOperation.List();
                         outParam.Add("listResult", listResult);
                         audit.NotifyOutputParameters(outParam, "", "List");
-                        listResult.Response.Code = 8;
+                        //listResult.Response.Code = 8;
                     }
 
                 }

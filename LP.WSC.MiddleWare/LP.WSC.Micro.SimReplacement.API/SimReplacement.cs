@@ -161,10 +161,10 @@ namespace LP.WSC.Micro.SimReplacement.API
                         {
                             if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == false)
                             {
-                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                                int result = 0;//NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
                                 if (result == 0)
                                 {
-                                    UpdateSubscriptionResponse UpdateSubscription = Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
+                                    //UpdateSubscriptionResponse UpdateSubscription = Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
                                     //if (UpdateSubscription.StatusCode != (int)CRMEnums.CRM_Response.Success || UpdateSubscription.Data == null || string.IsNullOrEmpty(UpdateSubscription.Data.ContactId))
                                     //{
                                     //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateSubscription, in SimReplacement/block , Email=" + userDetails.Email, "ErrorCode: " + UpdateSubscription.StatusCode + " message: " + UpdateSubscription.Status, UpdateSubscription.Data);
@@ -228,10 +228,11 @@ namespace LP.WSC.Micro.SimReplacement.API
                             Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid && x.AccessTypeID == 1);
                             if (AccessDetails != null && BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == false)
                             {
-                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                                int result = 0;//NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
                                 if (result == 0)
                                 {
-                                    UpdateSubscriptionResponse DeactivateSIM = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
+                                    //UpdateSubscriptionResponse DeactivateSIM = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
+
                                     //if (DeactivateSIM.StatusCode != (int)CRMEnums.CRM_Response.Success || DeactivateSIM.Data == null || string.IsNullOrEmpty(DeactivateSIM.Data.ContactId))
                                     //{
                                     //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM, in SimReplacement/block API , Email=" + userDetails.Email, "ErrorCode: " + DeactivateSIM.StatusCode + " message: " + DeactivateSIM.Status, DeactivateSIM.Data);
@@ -293,10 +294,11 @@ namespace LP.WSC.Micro.SimReplacement.API
                         {
                             if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == true)
                             {
-                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                                int result = 0;//NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
                                 if (result == 0)
                                 {
-                                    ReactivateCustomerResponse ReactivateCustomer = Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new Core.CRMIntegration.ReactivateCustomerRequest() { contactid = userDetails.CustomerID, email = userDetails.Email });
+                                    //ReactivateCustomerResponse ReactivateCustomer = Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new Core.CRMIntegration.ReactivateCustomerRequest() { contactid = userDetails.CustomerID, email = userDetails.Email });
+
                                     //if (ReactivateCustomer.StatusCode != (int)CRMEnums.CRM_Response.Success || ReactivateCustomer.Data == null || string.IsNullOrEmpty(ReactivateCustomer.Data.contactid))
                                     //{
                                     //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer, in SimReplacement/block API , Email=" + userDetails.Email, "ErrorCode: " + ReactivateCustomer.StatusCode + " message: " + ReactivateCustomer.Status, ReactivateCustomer.Data);
@@ -359,10 +361,10 @@ namespace LP.WSC.Micro.SimReplacement.API
                             Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid && x.AccessTypeID == 1);
                             if (AccessDetails != null && BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == true)
                             {
-                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                                int result = 0;//NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
                                 if (result == 0)
                                 {
-                                    ReactivateCustomerResponse ReactivateCustomer = Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new Core.CRMIntegration.ReactivateCustomerRequest() { contactid = userDetails.CustomerID, email = userDetails.Email });
+                                    //ReactivateCustomerResponse ReactivateCustomer = Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new Core.CRMIntegration.ReactivateCustomerRequest() { contactid = userDetails.CustomerID, email = userDetails.Email });
                                     //if (ReactivateCustomer.StatusCode != (int)CRMEnums.CRM_Response.Success || ReactivateCustomer.Data == null || string.IsNullOrEmpty(ReactivateCustomer.Data.contactid))
                                     //{
                                     //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer, in SimReplacement/block API , Email=" + userDetails.Email, "ErrorCode: " + ReactivateCustomer.StatusCode + " message: " + ReactivateCustomer.Status, ReactivateCustomer.Data);
@@ -917,7 +919,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                 if (NumberDetails != null && NumberDetails.SimReplacement != null)
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
-                    AbsherDetails absherDetails = db.AbsherDetails.OrderByDescending(x => x.ExpiryTime).FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
+                    AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
                     if (absherDetails == null)
                     {
 
