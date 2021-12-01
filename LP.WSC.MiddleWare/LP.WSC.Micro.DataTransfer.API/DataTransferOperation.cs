@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> ListOfDenominiationHistorys = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, null, null,"out", out resultCode);
+                    List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> ListOfDenominiationHistorys = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, null, null,"Out", out resultCode);
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
 

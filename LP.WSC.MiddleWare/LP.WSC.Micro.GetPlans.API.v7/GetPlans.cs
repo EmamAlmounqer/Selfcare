@@ -2345,7 +2345,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var PredefinedPlan in PredefinedPlanService)
                         {
-                            
+
 
                             List<string> PacksCountries = new List<string>();
                             availablePacks pack = new availablePacks();
@@ -2378,10 +2378,38 @@ namespace LP.WSC.Micro.GetPlans.API
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
 
+                                PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(Convert.ToInt16(Service.Id)));
+                                if (freePlan != null)
+                                {
+                                    List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
 
+                                    if (freePlanService != null)
+                                    {
+                                        foreach (var _freePlanService in freePlanService)
+                                        {
+                                            LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
+                                            Freeservices.ID = _freePlanService.ID;
+                                            Freeservices.Name = _freePlanService.GroupName;
+                                            Freeservices.Price = 0;
+                                            Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
+                                            Freeservices.PriceVATExc = 0;
+                                            Freeservices.VATPercentage = 0;
+                                            Freeservices.ValidityInDays = _freePlanService.Duration;
+                                            Freeservices.Value = _freePlanService.Value;
+                                            Freeservices.Unit = _freePlanService.Unit;
+                                            Freeservices.CountryCode = null;//_freePlanService.CountryCode;
+                                            Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
+                                            Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
+                                            pack.Services.Add(Freeservices);
+                                        }
+
+
+                                    }
+                                }
 
 
                             }
+
 
                             pack.ID = PredefinedPlan.Id.ToString();
                             pack.Countries = PacksCountries.Distinct().ToList();
@@ -2395,9 +2423,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
 
-
                         }
                     }
+
                     //------------------fill AvailableService------------------------------------------
                     if (packType == 0 || packType == (int)epackType.Single)
                     {
@@ -2405,7 +2433,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             List<string> PackCountries = new List<string>();
                             List<string> PackZones = new List<string>();
-                           
+
                             availablePacks pack = new availablePacks();
                             pack.Services = new List<DataContract.GetPlans.Services>();
                             LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
