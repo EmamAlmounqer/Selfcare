@@ -5682,7 +5682,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities context = new WSCEntities())
             {
 
-                Registration UserReg = context.Registration.Include("Booked_Numbers").FirstOrDefault(x => x.Email == email && x.IsActive);
+                Registration UserReg = context.Registration/*.Include("Booked_Numbers")*/.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (UserReg == null)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
@@ -5694,7 +5694,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         expiredMSISDN = COUNTRY_CODE + expiredMSISDN;
                     }
-                    List<Booked_Numbers> UserBookedNumbers = UserReg.Booked_Numbers.Select(x => x).ToList<Booked_Numbers>();
+                    List<Booked_Numbers> UserBookedNumbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
                     if (UserBookedNumbers.Any(x => x.ReservationStatus == 3 && x.BookingStatus == 1))
                     {
                         if (UserBookedNumbers.Any(x => x.BookedNumber == expiredMSISDN))
