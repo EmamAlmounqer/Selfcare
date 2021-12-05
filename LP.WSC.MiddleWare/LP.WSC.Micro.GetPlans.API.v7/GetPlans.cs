@@ -2335,7 +2335,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, PackageTypeID = 7 }, out resultCode);
                             if (MSISDN != null)
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
-                            else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes }, out resultCode);
+                            else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs/*, ProductCode = productCodes*/ }, out resultCode);
                         }
                     }
 
@@ -2378,7 +2378,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
 
-                                PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(Convert.ToInt16(Service.Id)));
+                                var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id== Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
                                 {
                                     List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
