@@ -345,7 +345,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
             string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
-            if(MSISDN!=null) MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            if (MSISDN != null) MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
@@ -487,5 +487,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
             return RegisterCreditCardWithVerificationResults;
         }
+
+
+       
     }
 }

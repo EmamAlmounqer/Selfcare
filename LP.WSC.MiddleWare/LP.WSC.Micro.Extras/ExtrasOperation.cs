@@ -82,9 +82,9 @@ namespace LP.WSC.Micro.Extras
                     Cost = item.Cost;
                 }
                 //Add the root types
-                _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = (p.Value != null ? (p.Price!=0 ? Cost : p.Price) : p.Price), Type = p.AddOnType.Name, Value = p.Value }));
+                _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = (p.Value != null ? (p.Price != 0 ? Cost : p.Price) : p.Price), Type = p.AddOnType.Name, Value = p.Value }));
                 //Add the detailed types
-                _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = (p.Value != null ? (p.Price != 0 ? Cost : p.Price ): p.Price), Type = p.Name, Value = d.Value })));
+                _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = (p.Value != null ? (p.Price != 0 ? Cost : p.Price) : p.Price), Type = p.Name, Value = d.Value })));
 
             }
             List.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -595,6 +595,107 @@ namespace LP.WSC.Micro.Extras
 
         }
 
+        internal static SelectionResult Delete(SelectionRequest request)
+        {
+
+            Core.POPlanServices.ResultCode resultCode;
+            LP.WSC.Core.POPlanServices.eServiceType eserviceType = new Core.POPlanServices.eServiceType();
+            LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
+            List<Service> AvailableService = null;
+            double durationInDays = 0;
+
+            SelectionResult Selection = new SelectionResult();
+            if (ClientContext.Instance == null && ClientContext.Instance["Email"] == null)
+            {
+                Selection.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+
+                return Selection;
+            }
+
+            RefreshAddOns();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0);
+                if (bookedNumber == null)
+                {
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                }
+
+                if (request.Extras.Select(x => x.Value == "ANGHAMI" || x.Value == "Anghami").FirstOrDefault())
+                {
+                    List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "AnghamiTrial" || x.ServiceTypeName == "AnghamiPluse").Select(x => x.Value).ToList();
+
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                        {
+                            db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)));
+
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
+                        }
+                    }
+                }
+                if (request.Extras.Select(x => x.Value == "STARZPLAY" || x.Value == "StarzPlay").FirstOrDefault())
+                {
+                    List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "StarzPlayTrial" || x.ServiceTypeName == "StarzPlayPaid").Select(x => x.Value).ToList();
+
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                        {
+                            db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)));
+
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
+                        }
+                    }
+                }
+                if (request.Extras.Select(x => x.Value == "OSN" || x.Value == "osn").FirstOrDefault())
+                {
+                    List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "OSNPaid" || x.ServiceTypeName == "OSNTrial").Select(x => x.Value).ToList();
+
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                        {
+                            db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)));
+
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
+                        }
+                    }
+                }
+
+            }
+
+            Selection.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return Selection;
+        }
     }
 
 }

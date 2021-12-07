@@ -1015,6 +1015,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 return checkcceligibilityresult;
             }
         }
+        
         /// <summary>
         /// Is Eligibile to Register Credit Card
         /// </summary>
