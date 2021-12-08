@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
 
                         returnParam = opration.CheckEligibility(ALIAS, CardNumber, ExpiryDate);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CheckEligibilityWithoutfortResponse");
+                        audit.NotifyOutputParameters(outParam, "", "CheckEligibility");
                         // return returnParam;
                     }
                 }
