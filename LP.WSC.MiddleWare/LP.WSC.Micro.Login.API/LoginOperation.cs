@@ -1663,6 +1663,7 @@ namespace LP.WSC.Micro.Login.API
 
         public string GetEmailByMSISD(string MSISDN)
         {
+          
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -1717,6 +1718,11 @@ namespace LP.WSC.Micro.Login.API
 
                     }
                 }
+            }
+            else
+            {
+                logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
+                return logindata;
             }
 
             logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
