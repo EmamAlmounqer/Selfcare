@@ -2307,7 +2307,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             if (SaveCard)
                             {
 
-                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "","", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
 
                             else
@@ -2318,7 +2318,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 paymentRequest.UserIp = userIp;
                                 paymentRequest.UID = MainUaid;
                                 paymentRequest.Channel = ChannelID;
-                                paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                                paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
                                 paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
                                 paymentRequest.PaymentTransActionId = -1;
@@ -2356,9 +2356,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
 
                             int serviceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge;
-                            if(SaveCard)
+                            if (SaveCard)
                             {
-                                serviceId= (int)Core.Utilites.Services.VerifyCCWithRecharge;
+                                serviceId = (int)Core.Utilites.Services.VerifyCCWithRecharge;
                             }
                             var servicepayment = new ServicePayment
                             {

@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
 
-                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
+                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate> DateTime.Now);
                                 var PoPromo = new PromotionRequest();
                                 if (Offerdetails != null)
                                 {
@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0)
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && userSelectedPlan.PromotionId != -1 && bookednumber.VanityLevelId != 0)
                             {
                                 result.DiscountedPrice = 0;
                                 result.DiscountPercentage = 0;
@@ -481,7 +481,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         }
 
                                     }
-
                                 });
                             }
 
@@ -495,8 +494,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 if (responseResult.ErrorCode == "000")
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
-
                             result.PlanCode = "Hero1";
+
                         }
 
                     }

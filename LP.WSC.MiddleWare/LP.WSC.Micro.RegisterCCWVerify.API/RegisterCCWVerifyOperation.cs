@@ -428,7 +428,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         }
 
 
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false,bool AutoTopup=false)
         {
             ResponseCode responseCode;
             string Email = null;
@@ -445,7 +445,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             string MSISDN = ClientContext.Instance["MSISDN"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, out responseCode);
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, AutoTopup, out responseCode);
             if (responseCode == ResponseCode.WaitingPaymentIdentification)
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;

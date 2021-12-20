@@ -85,6 +85,28 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|x86'">
     <OutputPath>bin\x86\KSA_Prod\</OutputPath>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\KWA_UAT\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|x86'">
+    <OutputPath>bin\x86\KWA_UAT\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|x86'">
+    <OutputPath>bin\x86\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
+    <OutputPath>bin\KWA_Prod_2\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|x86'">
+    <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -274,6 +296,17 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Font\tajawal\OFL.txt" />
+    <Content Include="FriendiInvoiceImg\arabicTitle.PNG" />
+    <Content Include="FriendiInvoiceImg\EmailIcon.jpg" />
+    <Content Include="FriendiInvoiceImg\FooterImg.jpg" />
+    <Content Include="FriendiInvoiceImg\Group%402x %281%29.png" />
+    <Content Include="FriendiInvoiceImg\Group%402x.png" />
+    <Content Include="FriendiInvoiceImg\HomeIcon.jpg" />
+    <Content Include="FriendiInvoiceImg\PhoneNumberIcon.jpg" />
+    <Content Include="FriendiInvoiceImg\Tax-Invoice-Footer.jpg" />
+    <Content Include="FriendiInvoiceImg\virgin-logo.jpg" />
+    <Content Include="FriendiInvoiceImg\virginheader %281%29.jpg" />
+    <Content Include="FriendiInvoiceImg\virginheader.jpg" />
     <Content Include="InvoiceImg\EmailIcon.jpg" />
     <Content Include="InvoiceImg\FooterImg.jpg" />
     <Content Include="InvoiceImg\Group%402x.jpg" />

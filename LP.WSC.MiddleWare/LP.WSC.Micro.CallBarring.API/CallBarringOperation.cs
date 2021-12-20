@@ -665,7 +665,7 @@ namespace LP.WSC.Micro.CallBarring.API
                     ServiceTypes = new List<int>() { (int)eServiceType.CallBarring }
                 }, out resultCode);
 
-                return AvailableService.FirstOrDefault().CustomerServiceName;
+                return AvailableService.FirstOrDefault()?.CustomerServiceName??"";
             }
 
 

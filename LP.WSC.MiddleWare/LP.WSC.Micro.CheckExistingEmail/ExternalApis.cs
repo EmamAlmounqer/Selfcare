@@ -1372,7 +1372,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
-                    //number.IsPrimary = false;
+                    db.SaveChanges();
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
                     if (number.ProductCode == "1" && number.IsPrimary == true)
                     {
@@ -1380,9 +1380,29 @@ namespace LP.WSC.Micro.ExternalApis
                         if (UserBookedNumber != null)
                         {
                             UserBookedNumber.IsPrimary = true;
+                            db.SaveChanges();
+                        }
+                        else if(db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        {
+                            responseCode = 0;
+                            return true;
+                        }
+                        else if (db.Access.Any(x => x.RegID == number.RegId))
+                        {
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.RegID == number.RegId && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID==1);
+                            if (AccessDetails == null)
+                            {
+                                int TerminationAccountresponseCode = 0;
+                                TerminationAccount(number.Email, out TerminationAccountresponseCode, "TerminateMainnumber");
+                            }
+                        }
+                        else
+                        {
+                            int TerminationAccountresponseCode = 0;
+                            TerminationAccount(number.Email, out TerminationAccountresponseCode, "TerminateMainnumber");
                         }
                     }
-                    db.SaveChanges();
+
                     //----If Number is IOT we will Terminat from the traccer two--------------------------
                     //try
                     //{
@@ -5311,7 +5331,7 @@ namespace LP.WSC.Micro.ExternalApis
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
 
-                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && z.RegId== user.ID).ToList();
+                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && z.RegId == user.ID).ToList();
                 int responseCode = -1;
 
                 if (bookedNumber == null || bookedNumber.Count < 1)
@@ -5904,7 +5924,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties, out int responseCode)
         {
-            
+
             responseCode = 0;
             GetCustomerPropertiesResponse results = new GetCustomerPropertiesResponse();
 
@@ -5923,7 +5943,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (SimTypeDetail != null)
                                 {
                                     string _value;
-                                    if(SimTypeDetail.IsESIM==true)
+                                    if (SimTypeDetail.IsESIM == true)
                                     {
                                         _value = "eSim";
                                     }
@@ -5970,7 +5990,7 @@ namespace LP.WSC.Micro.ExternalApis
             return results;
         }
 
-      
+
 
 
 
