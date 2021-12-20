@@ -20,6 +20,7 @@ namespace LP.WSC.DataAccess
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int ID { get; set; }
@@ -49,5 +50,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedPlan> UserSelectedPlan { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

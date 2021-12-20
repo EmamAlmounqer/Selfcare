@@ -4023,7 +4023,8 @@ namespace LP.WSC.Core.Utilites
         Shop = 2,
         CreditCardPayPal = 3,
         ApplePay = 4,
-        COD = 5
+        COD = 5,
+        //KNet=6
 
     }
 
@@ -4056,7 +4057,8 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
         ANGHAMI = 18,
-        STARZPLAY = 19
+        STARZPLAY = 19,
+        OSN = 25,
     }
 
     [Serializable]

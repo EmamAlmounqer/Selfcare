@@ -35,6 +35,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             }
         }
 
-      
+        public CheckCCEligibilityResult CheckEligibility(string ALIAS, string CardNumber, string ExpiryDate)
+        {
+            CheckCCEligibilityResult CheckCCEligibilityResult = new CheckCCEligibilityResult();
+            ResponseCode responseCode;
+
+
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                CheckCCEligibilityResult = RegisterCCWVerify.CheckEligibility(ALIAS, CardNumber, ExpiryDate, out responseCode);
+                CheckCCEligibilityResult.Response = (new ValidationMsg())[responseCode].Result;
+                return CheckCCEligibilityResult;
+            }
+            else
+            {
+                CheckCCEligibilityResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return CheckCCEligibilityResult;
+
+            }
+        }
+
+
     }
 }

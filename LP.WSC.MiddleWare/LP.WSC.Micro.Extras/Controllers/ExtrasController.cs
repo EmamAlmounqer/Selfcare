@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                         listResult = ExtrasOperation.List();
                         outParam.Add("listResult", listResult);
                         audit.NotifyOutputParameters(outParam, "", "List");
-                        listResult.Response.Code = 8;
+                        //listResult.Response.Code = 8;
                     }
 
                 }
@@ -122,7 +122,7 @@ namespace LP.WSC.Micro.Extras.Controllers
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
             string SessionId = (string)HttpClientContext.Get("APISessionId");
-            param = new Dictionary<string, object> { { "SeesionID", SessionId } };
+            param = new Dictionary<string, object> { { "SeesionID", SessionId },{ "request", request } };
             SelectionResult boolResult = new SelectionResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
@@ -469,6 +469,96 @@ namespace LP.WSC.Micro.Extras.Controllers
                 }
 
                 if (boolResult.Response.IsSuccess)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
+
+
+            }
+
+        }
+
+
+        [Route("Delete")]
+        [HttpPost]
+        [APIResponse(400, "Bad request")]
+        public SelectionResult Delete(SelectionRequest request)
+        {
+
+            var param = new Dictionary<string, object>();
+            var outParam = new Dictionary<string, object>();
+            string SessionId = (string)HttpClientContext.Get("APISessionId");
+            param = new Dictionary<string, object> { { "SeesionID", SessionId }, { "request", request } };
+            SelectionResult boolResult = new SelectionResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => boolResult))
+            {
+                try
+                {
+                    using (ExtrasOperation Selection = new ExtrasOperation())
+                    {
+
+                        {
+                            boolResult = ExtrasOperation.Delete(request);
+                            outParam.Add("boolResult", boolResult);
+                            audit.NotifyOutputParameters(outParam, "", "DeleteExtra");
+                        }
+
+
+                    }
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (boolResult.Response.Code == 8)
                     return SendResponse(boolResult, HttpStatusCode.OK);
                 else
                 {

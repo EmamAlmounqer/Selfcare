@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="37">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="47">
         <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="7.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="14.75" PointY="4.5" />
         <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="17" PointY="4" />
@@ -324,29 +324,31 @@
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="56.5" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="25.375" PointY="30.25" />
         <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="27.625" PointY="29.875" />
         <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
         <EntityTypeShape EntityType="WSCModel.AgeRangeLookup" Width="1.5" PointX="27.125" PointY="33" />
         <EntityTypeShape EntityType="WSCModel.CustomerAgeRange" Width="1.5" PointX="29.375" PointY="50.125" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="29.375" PointY="7.75" />
         <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="29.375" PointY="20.75" />
         <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="30.75" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="56.25" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
-        <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
