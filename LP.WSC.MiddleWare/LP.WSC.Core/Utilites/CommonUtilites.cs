@@ -2211,7 +2211,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if ( db.UserSelectedPlan.Any(x=>x.RegId==RegId && x.ServicePaymentId!=null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2246,6 +2246,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
@@ -2533,7 +2534,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);

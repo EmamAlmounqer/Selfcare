@@ -657,10 +657,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 var cardid = pay.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
                                 pay.ConfirmPaymentByOrderId(payment.OrderID);
                                 var paymenttransaction = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
+                                Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
                                 if (cardid.ID != 0)
                                 {
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
-                                    Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
+                                    //Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
                                     Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                     using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
@@ -804,6 +805,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     #endregion ---------Home screen Notification for CC Expire----------
                                     db.SaveChanges();
                                 }
+                                else
+                                {
+                                    CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
+                                }
                             }
                             paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
                             result = true;
@@ -852,12 +857,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     bool IsEligibileCheck;
                     HttpClientContext.Add("VATApplied", VATApplied);
                     HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
-                    if (Response.PaymentChannel == LP.WSC.Core.wsPaymentGateWay.ePaymentChannelID.ApplePayPayFort)
-                    {
-                        IsEligibileCheck = true;
-                    }
-                    else
-                        IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
+                    //if (Response.PaymentChannel == LP.WSC.Core.wsPaymentGateWay.ePaymentChannelID.ApplePayPayFort)
+                    //{
+                    //    IsEligibileCheck = true;
+                    //}
+                    //else
+                    //    IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
+                    IsEligibileCheck = true;
                     if (IsEligibileCheck)
                     {
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding) && p.OrderID == orderId);
@@ -1024,7 +1030,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 return checkcceligibilityresult;
             }
         }
-        
+
         /// <summary>
         /// Is Eligibile to Register Credit Card
         /// </summary>
@@ -3076,28 +3082,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (paymentAmount <= 0 || isPlanPaid)
                             return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, CustomerName, out responseCode);
                         else
-                            paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
-
-                        if (AutoTopup && Convert.ToInt32(paymentresponse.Status) == 20 && paymentresponse.CARD_ID != 0)
                         {
+                            RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                            paymentRequest.CardAlias = ALIAS;
 
-                            Threshold objThreshold;
-                            objThreshold = new Threshold()
-                            {
-                                RegId = regId,
-                                Amount = Convert.ToDecimal(ConfigurationManager.AppSettings["TopUpAmount"]),
-                                MinimumRechargeBalance = Convert.ToDecimal(ConfigurationManager.AppSettings["TopUpMinimumRechargeBalance"]),
-                                IsActive = 0,
-                                LastUpdate = DateTime.Now,
-                                TypeID = 1,
-                                BookedNumberID = number.ID,
-                                TopUpPlanAmount = Convert.ToBoolean(ConfigurationManager.AppSettings["TopUpPlanAmount"]),
-                                CreationDate = DateTime.Now,
-                                CardId = paymentresponse.CARD_ID
-                            };
-                            db.Threshold.Add(objThreshold);
-                            db.SaveChanges();
+                            //paymentRequest.CVV = CVV;
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = userReg.AccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList;
+
+                            //paymentRequest.PaymentTransActionId = -1;
+                            //paymentRequest.IsOnlinePayment = true;
+                            paymentRequest.Benefited_UID = userReg.AccountNumber;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+
+                            paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
                         }
+                        // paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                     }
                     else
                     {
@@ -3379,12 +3384,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.UserIp = userIp;
                     paymentRequest.UID = userReg.AccountNumber;
                     paymentRequest.Channel = ChannelID;
-                    paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                    paymentRequest.PaymentMethodID = eMethodID.KNet;
                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
                     paymentRequest.PaymentTransActionId = -1;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = userReg.AccountNumber;
-                    paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.KNetTap;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
 

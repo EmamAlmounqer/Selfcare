@@ -1167,7 +1167,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool AutoTopup = false, bool SaveCard = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard },{ "AutoTopup", AutoTopup } };
+            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }/*,{ "AutoTopup", AutoTopup } */};
 
             RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
             WebAPIResponse faildresponse;
@@ -1247,7 +1247,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         }
 
 
-        [Route("PayOnboardingKnet")]
+        [Route("KnetOnboarding")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults KNet()
         {
@@ -1264,7 +1264,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     {
                         returnParam = opration.Knet();
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PayOnboardingKnet");
+                        audit.NotifyOutputParameters(outParam, "", "KnetOnboarding");
 
                         return returnParam;
                     }
