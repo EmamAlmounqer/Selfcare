@@ -346,7 +346,7 @@ namespace LP.WSC.Micro.Family
                 {
                     #region GetRandom
                     List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv1_ReserveRandomForMNP" ,(string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(email) ? email : null);
+                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv1_ReserveRandomForMNP", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(email) ? email : null);
                     if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                     {
                         AvailableNumberList = convertToList(numberCollection.Numbers);
@@ -571,7 +571,7 @@ namespace LP.WSC.Micro.Family
                 acces.AccessTypeID = 1;
                 acces.TagName = "";
                 db.Access.Add(acces);
-               
+
                 //add booked Number Id in user selected plan table 
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
                 if (UserPlan != null)
@@ -581,7 +581,7 @@ namespace LP.WSC.Micro.Family
 
                 //add booked Number Id in CustomerAgeRange table 
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
-                if(oCustomerAgeRange!=null)
+                if (oCustomerAgeRange != null)
                 {
                     oCustomerAgeRange.BookedNumberId = booked_id;
                     List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
@@ -592,7 +592,7 @@ namespace LP.WSC.Micro.Family
                     }
                 }
                 //add booked Number Id in EsimDetails table 
-                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid==true);
+                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
                 if (SimDetails != null)
                 {
                     SimDetails.BookedNumberID = booked_id;
@@ -602,40 +602,41 @@ namespace LP.WSC.Micro.Family
             else
             {
                 //add booked Number Id in EsimDetails table 
-               
+
                 //add booked Number Id in user selected plan table 
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
                 List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
 
-                if (UserPlan!=null && UserPlan.BookedNumberId==null)
+                if (UserPlan != null && UserPlan.BookedNumberId == null)
                 {
                     ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
                     if (SimDetails != null)
                         SimDetails.BookedNumberID = booked_id;
-                    UserPlan.BookedNumberId = booked_id;
                     oCustomerAgeRange.BookedNumberId = booked_id;
-                    if(Customeroffers != null)
+                    if (Customeroffers != null)
                     {
-                       foreach  (var Customeroffer  in Customeroffers)
+                        foreach (var Customeroffer in Customeroffers)
                         {
-                            if(Customeroffer.BookedNumberId==null)
+                            if (Customeroffer.BookedNumberId == null)
                             {
                                 Customeroffer.BookedNumberId = booked_id;
                             }
+                           
                         }
                     }
+                    UserPlan.BookedNumberId = booked_id;
 
                 }
-                else if (UserPlan!=null && UserPlan.BookedNumberId!=null)
+                else if (UserPlan != null && UserPlan.BookedNumberId != null)
                 {
-                    if(db.Booked_Numbers.Any(x=>x.ID == UserPlan.BookedNumberId&& x.BookingStatus==0))
+                    if (db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.BookingStatus == 0))
                     {
                         ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
                         if (SimDetails != null)
                             SimDetails.BookedNumberID = booked_id;
-                        UserPlan.BookedNumberId = booked_id;
+                        //UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
                         if (Customeroffers != null)
                         {
@@ -645,13 +646,18 @@ namespace LP.WSC.Micro.Family
                                 {
                                     Customeroffer.BookedNumberId = booked_id;
                                 }
+                                else if(db.Booked_Numbers.Any(x=>x.ID== Customeroffer.BookedNumberId && x.BookingStatus!=1))
+                                {
+                                    Customeroffer.BookedNumberId = booked_id;
+                                }
                             }
                         }
+                        UserPlan.BookedNumberId = booked_id;
                     }
                 }
-               
+
                 db.SaveChanges();
-                
+
             }
 
 
@@ -935,7 +941,7 @@ namespace LP.WSC.Micro.Family
                         }
                     }
                 }
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv1_ReserveRandom" , (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv1_ReserveRandom", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
                 if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)

@@ -1033,7 +1033,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 {
                     if (client.ClientCredentials != null)
                     {
-                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.UserName = "VIRGINKUWAIT" + "\" + "svc_sc" ;
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata

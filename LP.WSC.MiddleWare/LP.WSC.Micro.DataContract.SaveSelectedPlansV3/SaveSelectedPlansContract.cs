@@ -30,6 +30,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public float OriginalPrice { set; get; }
         [DataMember]
+        public string PlanCode { set; get; }
+        [DataMember]
         public float DiscountPercentage { set; get; }
         [DataMember]
         public float DiscountedPrice { set; get; }
@@ -41,6 +43,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal DiscountedPriceVATExc { set; get; }
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
+
         [DataMember]
         public Promotion Promotion { set; get; }
         [DataMember]

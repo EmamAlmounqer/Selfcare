@@ -164,12 +164,12 @@ namespace LP.WSC.WindowsHost
             //-------------old Table---------------
 
             //------------New Table--------------
-            var userSessionD= db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y=>y.APIValue == regLoginProviderItem.RegId.ToString())!=null  && z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "RegId")!=null);
+            var userSessionD= db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y=>y.APIValue == regLoginProviderItem.RegId.ToString())!=null  && z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "RegId")!=null);
             //var userSessionNew = db.WSCSession.FirstOrDefault(z => z.ID== userSessionD.SessionID);
             if (userSessionD != null)
             {
 
-                var SocialL = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCAPISessionID == userSessionD.WSCAPISessionID);
+                var SocialL = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCAPISessionID == userSessionD.WSCAPISessionID);
                 if (SocialL.WSCSessionData.FirstOrDefault(x => x.APIValue == "True") != null && SocialL.WSCSessionData.FirstOrDefault(x => x.APIKey == "IsSocialLogin") != null)
                 {
                     string LoginId = string.Empty;

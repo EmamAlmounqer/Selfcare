@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
 
+
         private string UPCOMING = CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         private string DRIVER_ASSIGNED = CallDeliveryAPIs.DeliverBookingStatus.DRIVER_ASSIGNED.ToString().ToLower();
         private string DRIVER_COMING = CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower();
@@ -138,7 +139,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                     GetDeliveryTripTrackingResponse GetDeliverSIMTripTrackingobj = new GetDeliveryTripTrackingResponse() { ETA = -1, Latitude = Convert.ToDouble(deliveryRequest?.Latitude), Longitude = Convert.ToDouble(deliveryRequest?.Longitude), Status = UIRequestStatus.NoDeliveryFound.ToString(), DisableCancelDelivery = false };
                     TimeSpan TimeOfDay = DateTime.Now.TimeOfDay;
-                    bool IsDeliveryWorkingHours = db.Courier.Any(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay)));
+                    List<Courier> lstCourier = db.Courier.Where(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay))).ToList();
+                    lstCourier.Add(new Courier() { ID = 3, Name = "STC", ArabicName = "ستسي", Prioirty = 3, WorkingEndTime = TimeSpan.Parse("022:00"), WorkingStartTime = TimeSpan.Parse("08:00"), IsEnabled = true, NumberOfRetries = 5, CourierWorkingTime = new List<CourierWorkingTime>() { new CourierWorkingTime() { Id = 11, CourierId = 3, WorkingStartTime = TimeSpan.Parse("10:00"), WorkingEndTime = TimeSpan.Parse("23:59") } } });
+                    bool IsDeliveryWorkingHours = lstCourier.Any(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay)));
 
                     if (deliveryRequest == null || ((deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.AutoCanceled || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) < DateTime.Now))
                     {
@@ -152,7 +155,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             {
                                 GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                 responsecode = "-856";
-                               
+
                             }
                             else
                             {
@@ -288,6 +291,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             DisableCancelDelivery = false
 
                         };
+
                         responsecode = TrackInformationResponseobj.code;
                         if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now*/)
                         {
@@ -449,11 +453,11 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                                 DriverName = TripInformationResponseobj.driver_details.driver_name,
                                 DriverPhoneNumber = TripInformationResponseobj.driver_details.driver_number
                             };
-                            if(DriverDetailsobj.DriverPhoneNumber == "unknown driver_number")
+                            if (DriverDetailsobj.DriverPhoneNumber == "unknown driver_number")
                             {
                                 DriverDetailsobj.DriverPhoneNumber = "966573996836";
                             }
-                            
+
                         }
                         if (TripInformationResponseobj.vehicle_details != null)
                         {

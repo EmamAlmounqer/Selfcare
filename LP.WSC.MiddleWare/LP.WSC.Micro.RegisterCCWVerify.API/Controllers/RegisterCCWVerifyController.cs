@@ -1159,15 +1159,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
-        
-        // Add new Subs
 
+        // Add new Subs
+        // AutoTopup change
         [Route("PayOnboarding")]
         [HttpPost]
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool AutoTopup = false, bool SaveCard = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard } };
+            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }/*,{ "AutoTopup", AutoTopup } */};
 
             RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
             WebAPIResponse faildresponse;
@@ -1177,7 +1177,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
-                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard);
+                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard, AutoTopup);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayOnboarding");
 
@@ -1246,12 +1246,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+
         [Route("KnetOnboarding")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults KNet()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> {  };
 
             RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
             WebAPIResponse faildresponse;
@@ -1329,6 +1330,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+
+        
 
     }
 }

@@ -43,13 +43,13 @@ namespace DeliveryService
             _Province province = new _Province();
             WSCEntities db = new WSCEntities();
             LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = db.DeliveryRequest.Where(x => x.RegID == regId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();
-            if(DeliveryInformation!=null)
+            if (DeliveryInformation != null)
             {
                 if (DeliveryInformation.AmountToCollect != null && DeliveryInformation.AmountToCollect != 0)
                     COD = true;
             }
 
-            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(),COD);
+            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(), COD);
             if (ProvinceId == -1)
             {
                 objProductsResponse = new ProductsResponse();
@@ -57,7 +57,7 @@ namespace DeliveryService
                 return objProductsResponse;
 
             }
-            var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString())&& x.IsEnabled==true);
+            var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
             if (COD == false && StcAllowedCOD == false && doublectcourier.Count() > 1)
             {
                 BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
@@ -105,7 +105,7 @@ namespace DeliveryService
             TripInformation = new TripInformationResponse();
             _Province province = new _Province();
             if (MobileNumber != null)
-                MobileNumber= MobileNumber.Replace("+", "").Replace(" ", "");
+                MobileNumber = MobileNumber.Replace("+", "").Replace(" ", "");
 
             WSCEntities WSCdb = new WSCEntities();
             LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = WSCdb.DeliveryRequest.Where(x => x.RegID == RegId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();
@@ -119,13 +119,32 @@ namespace DeliveryService
             int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(), COD);
             if (ProvinceId != -1)
             {
-                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true );
-                if (COD == false && StcAllowedCOD == false && doublectcourier.Count()>1)
+                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
+                if (StcAllowedCOD == false)
                 {
-                    BaseCourier  Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+                    if (COD == false && doublectcourier.Count() > 1)
+                    {
+                        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
 
-                    lstCouriers.Remove(Shipa);
+                        lstCouriers.Remove(Shipa);
+                    }
+                    else
+                    {
+                        BaseCourier STC = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.STC);
+
+                        lstCouriers.Remove(STC);
+                    }
                 }
+                else
+                {
+                    if (doublectcourier.Count() > 1)
+                    {
+                        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+
+                        lstCouriers.Remove(Shipa);
+                    }
+                }
+
                 List<BaseCourier> Couriers = lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList();
                 foreach (BaseCourier courier in Couriers)
                 //  lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && (p.WorkingStartTime <= DateTime.Now.TimeOfDay && p.WorkingEndTime >= DateTime.Now.TimeOfDay)).ToList().ForEach(courier =>
@@ -291,6 +310,7 @@ namespace DeliveryService
                     }
                     if (IsDummyDrive)
                         continue;
+                    break;
                 }
             }
             if (objBookingsResponse == null)
@@ -328,10 +348,10 @@ namespace DeliveryService
             int ProvinceId = province.GetProvinceID(start_latitude.ToString(), start_longitude.ToString(), COD);
             if (ProvinceId != -1)
             {
-                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString() ) && x.IsEnabled == true);
-                if (COD == false && StcAllowedCOD == false && doublectcourier.Count()>1)
+                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
+                if (COD == false && StcAllowedCOD == false && doublectcourier.Count() > 1)
                 {
-                   
+
                     BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
 
                     lstCouriers.Remove(Shipa);
@@ -449,10 +469,10 @@ namespace DeliveryService
                 if (deliveryRequest != null)
                     DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingId);//&& (p.Status.ToLower() == TRIP_ENDED || p.Status.ToLower() == TRIP_STARTED || p.Status.ToLower() == TRIP_STARTED));
 
-                if (DeliveryTracking==null && deliveryRequest != null) 
+                if (DeliveryTracking == null && deliveryRequest != null)
                 {
                     bool isTripEnded = false;
-                    if(TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
+                    if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
                     {
                         isTripEnded = true;
                     }
@@ -460,7 +480,7 @@ namespace DeliveryService
                     {
                         isTripEnded = true;
                     }
-                    if(TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
+                    if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
                     {
                         isTripEnded = true;
                     }
@@ -472,17 +492,17 @@ namespace DeliveryService
             if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
 
             {
-               
+
                 return true;
             }
             else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == DRIVER_HERE || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED) && DeliveryTracking.TripEndedDate.HasValue && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTime_TripEndedInMin) < DateTime.Now)
             {
-               
+
                 return true;
             }
             else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
             {
-               
+
                 return true;
             }
             return false;

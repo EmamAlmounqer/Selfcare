@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
 
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit&& x.BookingStatus==0)) );
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                 //if (bookednumber != null && bookednumber.PromotionID != null)
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
@@ -332,23 +332,54 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         ResultCode priceResultCode;
 
                         List<OffersDetail> list = db.OffersDetail.ToList();
-                        CustomersOffers ApplayedOffer = null;
+                        List<PromoCode> PromoCodes = db.PromoCode.ToList();
+                        List<CustomersOffers> ApplayedOffer = null;
+                        List<PromotionRequest> Promotions = new List<PromotionRequest>();
                         if (bookednumber != null)
-                            ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == bookednumber.ID);
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == bookednumber.ID).ToList();
                         if (ApplayedOffer != null)
                         {
-                            var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
                             Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID== bookednumber.ID);
-                            if (simDetails != null && simDetails.IsESIM == true)
+                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID == bookednumber.ID);
+                            foreach (var promo in ApplayedOffer)
                             {
-                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
+
+
+
+                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
+                                var PoPromo = new PromotionRequest();
+                                if (Offerdetails != null)
+                                {
+
+
+
+                                    PoPromo.PluginCode = Offerdetails.PluginCode;
+                                    PoPromo.PromotionId = Offerdetails.PromotionId;
+                                }
+                                else if (Promodetails != null)
+                                {
+
+
+
+                                    PoPromo.PluginCode = Promodetails.PluginCode;
+                                    PoPromo.PromotionId = Promodetails.PromoID;
+                                }
+
+
+
+                                if (simDetails != null && simDetails.IsESIM == true)
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                }
+                                else
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                }
+                                PoPromo.PromotionDetails = _PromotionDetails;
+                                Promotions.Add(PoPromo);
                             }
-                            else
-                            {
-                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                            }
-                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails } }, true, out priceResultCode);
+                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }/*, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails } */,Promotions = Promotions }, true, out priceResultCode);
                         }
                         else
                         {
@@ -358,7 +389,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, true, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
-                        if ( priceResultCode.ErrorCode == "000")
+                        if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
@@ -396,7 +427,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             }
 
 
-                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault())|| p.PluginCode==null))
+                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
 
 

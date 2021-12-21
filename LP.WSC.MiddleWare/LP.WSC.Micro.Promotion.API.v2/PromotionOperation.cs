@@ -237,17 +237,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (PromoDetails != null)
                 {
-                    if (MSISDN == null)
-                    {
-                        UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                        if (UserPlan == null)
-                        {
-                            Result.Response = (new ValidationMsg())[ResponseCode.YourPlanShouldBeSelected].Result;
-                            return Result;
-                        }
+                    //if (MSISDN == null)
+                    //{
+                    //    UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    //    if (UserPlan == null)
+                    //    {
+                    //        Result.Response = (new ValidationMsg())[ResponseCode.YourPlanShouldBeSelected].Result;
+                    //        return Result;
+                    //    }
 
 
-                    }
+                    //}
                     if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
                     {
 

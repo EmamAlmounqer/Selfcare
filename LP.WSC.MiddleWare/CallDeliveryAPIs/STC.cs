@@ -8,6 +8,9 @@ using LP.WSC.DataAccess;
 using Newtonsoft.Json;
 using System.Web.Script.Serialization;
 using System.Configuration;
+using RestSharp;
+using System.Net;
+using System.IO;
 
 namespace CallDeliveryAPIs
 {
@@ -20,7 +23,75 @@ namespace CallDeliveryAPIs
 
         public override ResponseResult BookingCancellation(string bookingId, int regId, string cancellationReason = "1")
         {
-            return new ResponseResult();
+
+            //ResponseResult objResponse = new ResponseResult();
+            //var client = new RestClient(ConfigurationManager.AppSettings.Get("STCCancelationUrl"));
+            //client.Timeout = -1;
+            //var request = new RestRequest(Method.POST);
+            //request.AddHeader("Api-Key", ConfigurationManager.AppSettings.Get("Api-Key"));
+            //request.AddHeader("User-Token", ConfigurationManager.AppSettings.Get("User-Token"));
+            //request.AddHeader("App-Version", ConfigurationManager.AppSettings.Get("App-Version"));
+            //request.AddHeader("Content-Type", ConfigurationManager.AppSettings.Get("Content-Type"));
+            //request.AlwaysMultipartFormData = true;
+            //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            //request.AddParameter("shipment_id", bookingId, ParameterType.RequestBody);
+            //request.AddParameter("comment", ConfigurationManager.AppSettings.Get("comment"), ParameterType.RequestBody);
+
+            //IRestResponse response = client.Execute(request);
+            //var CancelationResponse = JsonConvert.DeserializeObject<STCCancelationResponse>(response.Content);
+
+            ResponseResult objResponse = new ResponseResult();
+
+            STCDataContracts.BaseResponse STCResponse = new STCDataContracts.BaseResponse();
+            HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create(ConfigurationManager.AppSettings.Get("STCCancelationUrl"));
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "POST";
+            CancelatioRequest objRequest = new CancelatioRequest()
+            {
+                shipment_id = bookingId,
+                comment = ""
+            };
+
+
+
+            string json = new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(objRequest);
+
+            httpWebRequest.Headers.Add("Api-Key", ConfigurationManager.AppSettings.Get("Api-Key"));
+            httpWebRequest.Headers.Add("User-Token", ConfigurationManager.AppSettings.Get("User-Token"));
+            httpWebRequest.Headers.Add("lang", "en");
+            httpWebRequest.Headers.Add("App-Version", ConfigurationManager.AppSettings.Get("App-Version"));
+            //httpWebRequest.Headers.Add("Content-Type", ConfigurationManager.AppSettings.Get("Content-Type"));
+            httpWebRequest.UserAgent = "PostmanRuntime/7.26.8";
+
+            using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+            {
+                streamWriter.Write(json);
+                streamWriter.Flush();
+                streamWriter.Close();
+
+            }
+
+            string response = string.Empty;
+            var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+            using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+            {
+                response = streamReader.ReadToEnd();
+            }
+            var CancelationResponse = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<STCCancelationResponse>(response);
+
+            // Console.WriteLine(response.Content);
+
+            if (response != null && CancelationResponse.is_successful == true)
+            {
+                objResponse = new ResponseResult() { message = CancelationResponse.error_msg };
+            }
+            else
+            {
+                objResponse = new ResponseResult() { message = CancelationResponse.error_msg };
+                objResponse.code = CancelationResponse.error_code.ToString();
+            }
+
+            return objResponse;
         }
 
         public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect, int SaveDeliveryRequestId)

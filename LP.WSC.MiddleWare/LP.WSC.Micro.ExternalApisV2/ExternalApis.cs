@@ -2231,7 +2231,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
 
-                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == user.ID && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
                 int responseCode = -1;
 
                 if (bookedNumber == null || bookedNumber.Count < 1)

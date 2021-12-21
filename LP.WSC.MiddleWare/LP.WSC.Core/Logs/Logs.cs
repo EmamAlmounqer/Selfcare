@@ -113,7 +113,10 @@ namespace LP.WSC.Core.Logs
                 {
                     InvokedMethodName = methodName;
                 }
-
+                if(InvokedMethodName==null)
+                {
+                    InvokedMethodName = methodName;
+                }
                 LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
                 LogObj.DateTime = DateTime.Now;
                 LogObj.Server = GetCurrentHostIP();

@@ -295,7 +295,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 }
                                 else
                                 {
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = null }, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN, Promotion = null }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
                                 }
 

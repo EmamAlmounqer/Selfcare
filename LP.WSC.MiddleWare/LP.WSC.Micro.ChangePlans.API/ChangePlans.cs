@@ -53,12 +53,12 @@ namespace LP.WSC.Micro.ChangePlans.API
             List<PaymentMethod> PaymentMethodobj;
             using (WSCEntities db = new WSCEntities())
             {
-                
+
                 //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
                 //if (usercrdit != null)
                 //{
                 var bookedNumber = db.Booked_Numbers.Where(b => b.BookedNumber == MSISDN && b.RegId == regID && b.BookingStatus == 1).FirstOrDefault();
-
+                var Registration = db.Registration.Where(b => b.ID == regID).FirstOrDefault();
                 using (POPlanServices Client = new POPlanServices())
                 {
                     List<PromotionRequest> promotions = new List<PromotionRequest>();
@@ -74,18 +74,18 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    customerPlanInfo= Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if(customerPlanInfo.CustomerServices.Select(x=>x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
+                    customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                    if (customerPlanInfo.CustomerServices.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
                     {
-                       Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID,MSISDN) }, ServiceIds = servicesList  }, out resultCode);
+                        Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID, MSISDN) }, ServiceIds = servicesList }, out resultCode);
                     }
                     else
                     {
                         Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, promotions, out resultCode);
                     }
-                    
 
-                   
+
+
                     //Client.Subscribe(new SubscribeRequest() { ms})
                     //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
                     //}
@@ -151,7 +151,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                    () =>
                    {
 
-                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCodeByMSISDN(regID,MSISDN) }, out resultCode);
+                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCodeByMSISDN(regID, MSISDN) }, out resultCode);
                        getPackagesPricing = GetPackagesPricing(regID);
                    });
 
@@ -207,7 +207,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 Core.POPlanServices.ResultCode Result;
                 List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID),false ,out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID), false, out Result);
                 if (Result.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return packagePriceTables;
@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) },ProcessAction= eProcessAction.Renew },false, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew }, false, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;

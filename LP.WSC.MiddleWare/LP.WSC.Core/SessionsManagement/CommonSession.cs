@@ -26,8 +26,8 @@ namespace LP.WSC.Core.SessionsManagement
                 //-------------------------------------------
 
                 //-------------------New Table-------------------------
-                var userSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Any(c => c.APIValue == RegID) && z.WSCSessionData.Any(m=>m.APIKey == "RegId")).Select(si => si.WSCAPISessionID).ToList();
-                var userSessions_Channels = db.WSCSession.Include("WSCSessionData").Where(z => userSessions.Contains(z.WSCAPISessionID) && z.WSCSessionData.Any(x=>x.APIKey == "ChannelID")).ToList();
+                var userSessions = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Any(c => c.APIValue == RegID) && z.WSCSessionData.Any(m => m.APIKey == "RegId"))/*.Select(si => si.WSCAPISessionID)*/.ToList();
+                var userSessions_Channels = userSessions/*.Include("WSCSessionData")*/.Where(z => /*userSessions.Contains(z.WSCAPISessionID) &&*/ z.WSCSessionData.Any(x => x.APIKey == "ChannelID")).ToList();
                 var channel = db.SCChannels.Where(z => z.ID.ToLower() == Channel.ToLower()).FirstOrDefault();
                 var concurrentSessions_Channel = userSessions_Channels.Where(z => z.WSCSessionData.FirstOrDefault().APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
                 //-------------------------------------------
@@ -57,7 +57,7 @@ namespace LP.WSC.Core.SessionsManagement
                 //----------------------------------------------
 
                 //--------------New Table---------------------------
-                var UserSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(x=>x.APIValue== RegId)!=null).ToList();
+                var UserSessions = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Where(x => x.APIValue == RegId) != null).ToList();
                 foreach (var see in UserSessions)
                 {
                     LogOutSession(see.WSCAPISessionID);
@@ -80,8 +80,8 @@ namespace LP.WSC.Core.SessionsManagement
                 //}
                 //db.WSCSession.Remove(sessionOut);
                 //db.SaveChanges();
-                db.Database.ExecuteSqlCommand("delete from [VMWSC.Digital].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
-                db.Database.ExecuteSqlCommand("delete from [VMWSC.Digital].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
 
             }
             //------------------------------------------------
@@ -103,7 +103,7 @@ namespace LP.WSC.Core.SessionsManagement
                 // var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
                 //--------------------------------------------------
                 //-----------------New Table---------------------------------
-                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(c=>c.APIValue == Email)!=null && z.WSCSessionData.Where(y=>y.APIKey == "Email")!=null).Select(si => si.WSCAPISessionID).ToList();
+                var list = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Where(c => c.APIValue == Email) != null && z.WSCSessionData.Where(y => y.APIKey == "Email") != null).Select(si => si.WSCAPISessionID).ToList();
                 //--------------------------------------------------
                 foreach (var seOut in list)
                 {
@@ -126,9 +126,9 @@ namespace LP.WSC.Core.SessionsManagement
 
                 //    LogOutSession(seOut);
                 //}
-                
+
                 //-----------------New Table -----------
-                var list = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Any(x=>x.APIValue == Email) && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
+                var list = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Any(x => x.APIValue == Email) && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
                 foreach (var seOut in list)
                 {
@@ -199,7 +199,7 @@ namespace LP.WSC.Core.SessionsManagement
             //--------------New Table------------------------
             try
             {
-                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(x=>x.APIValue == email)!=null&& z.WSCSessionData.Where(x=>x.APIKey== "Email") !=null)/*.Select(si => si.WSCAPISessionID)*/.ToList();
+                var list = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Where(x => x.APIValue == email) != null && z.WSCSessionData.Where(x => x.APIKey == "Email") != null)/*.Select(si => si.WSCAPISessionID)*/.ToList();
                 foreach (var seOut in list)
                 {
 

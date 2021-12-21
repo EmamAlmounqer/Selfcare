@@ -19,6 +19,7 @@ namespace CallDeliveryAPIs
 
         public static STCDataContracts.BaseResponse CallAPI(CallDeliveryAPIs.STCDataContracts.Request objRequest)
         {
+
             STCDataContracts.BaseResponse STCResponse = new STCDataContracts.BaseResponse();
             HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create(STCurl);
             httpWebRequest.ContentType = "application/json";
@@ -27,7 +28,7 @@ namespace CallDeliveryAPIs
 
             string json = new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(objRequest);
 
-            httpWebRequest.Headers.Add("Api-Key", "6dff0f8bc505e3933da5cfa357a82444");
+            httpWebRequest.Headers.Add("Api-Key", STCAPIKey);
             httpWebRequest.Headers.Add("lang", "en");
             httpWebRequest.Headers.Add("App-Version", "100");
             httpWebRequest.UserAgent = "PostmanRuntime/7.26.8";
@@ -55,7 +56,7 @@ namespace CallDeliveryAPIs
             //int shipment_id = STCDResponse["response"]["shipment_id"];
             STCResponse.response = new STCDataContracts.response();
             if (STCResponse.is_successful)
-                STCResponse.response.shipment_id = STCDResponse["response"]["shipment_id"];
+                STCResponse.response.shipment_id = Convert.ToString(STCDResponse["response"]["shipment_id"]);
 
             return STCResponse;
 

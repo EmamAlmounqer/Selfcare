@@ -45,7 +45,11 @@ namespace LP.WSC.Micro.DataContract.RechargeByVoucher
         public float VAT { set; get; }
         [DataMember]
         public string BalanceCurrency { set; get; }
+        [DataMember]
+        public decimal AdvanceAmount { set; get; }
 
+
+        
     }
 
     [Serializable]

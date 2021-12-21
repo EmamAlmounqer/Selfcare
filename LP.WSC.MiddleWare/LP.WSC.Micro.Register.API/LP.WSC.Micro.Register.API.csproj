@@ -152,9 +152,6 @@
     <None Include="Web.KSA_Dev.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
-    <None Include="Web.KSA_Pord.config">
-      <DependentUpon>Web.config</DependentUpon>
-    </None>
     <None Include="Web.KSA_PreProd.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -167,7 +164,15 @@
     <None Include="Web.KSA_UAT.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
-    <None Include="Web.KWA_UAT.config" />
+    <None Include="Web.KWA_Prod.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KWA_Prod_2.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KWA_UAT.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -225,6 +230,13 @@
     <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
     <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

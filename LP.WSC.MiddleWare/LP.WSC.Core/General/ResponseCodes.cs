@@ -2698,17 +2698,23 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7248")]
         YouaretryingtoaddduplicateFriend,
 
-        [Description("You are not allowed to change the data for identity")]
+        [Description("The number blocked in nobile")]
+        [WSCEnumAttribute("-7253")]
+        TheNumberBlocekdInNobile,
+
+
+        [Description("Invalid or missing ShipmentID ")]
         [WSCEnumAttribute("-7249")]
-        NotAllowedToChangeIdentityData,
+        InvalidormissingShipmentID,
 
-        [Description("No identity data")]
+        [Description("You are not authorized to perform this request")]
         [WSCEnumAttribute("-7250")]
-        NoIdentityData,
+        Youarenotauthorizedtoperformthisrequest,
 
-        [Description("Identity is not added")]
+        [Description("Illegal status update request")]
         [WSCEnumAttribute("-7251")]
-        IdentityIsNotAdded,
+        Illegalstatusupdaterequest,
+
 
     }
 

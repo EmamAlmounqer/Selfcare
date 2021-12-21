@@ -29,7 +29,7 @@ namespace LP.WSC.Core.SecurityManagement
                 //-----------New Table-------------------
                 if (db.WSCSession.Any(x => x.WSCAPISessionID == sessionId))
                 {
-                    return db.WSCSession.Include("WSCSessionData").Any(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(z => z.APIValue == deviceId) != null);
+                    return db.WSCSession.Any(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(z => z.APIValue == deviceId) != null);
                 }
                 else
                 {

@@ -32,8 +32,18 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
         public Decimal ExpiringBonusAmount { set; get; }
         [DataMember]
         public string ExpiringBonusDate { set; get; }
-        
-
+        [DataMember]
+        public bool ShouldAllowAdvance { set; get; }
+        [DataMember]
+        public float AdvanceAllowance { set; get; }
+        [DataMember]
+        public float AdvanceCredit { set; get; }
+        [DataMember]
+        public float AdvanceFee { set; get; }
+        [DataMember]
+        public int AdvanceDuration { set; get; }
+        [DataMember]
+        public string AdvanceExpiryDate { set; get; }
     }
 
     public enum PromotionPluginCode

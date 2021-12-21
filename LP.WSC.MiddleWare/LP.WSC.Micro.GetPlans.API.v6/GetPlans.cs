@@ -917,7 +917,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (!CurrentPlansResponseobj.Local.SubscriptionPlans.Select(x => x.ServiceType).Contains(freePlanService.ServiceType.ToString().Replace("_", "-")) && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
                                 {
                                     var sameTypePlanPromo = CurrentPlansResponseobj.Local.SubscriptionPlans.Where(p => (p.NextRenew.Select(x => x.ChargingType) == null || p.NextRenew.Select(x => x.ChargingType).ToString() != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans != null && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                                    if (freePlanPromo != null && sameTypePlanPromo == null)
+                                    if (freePlanPromo != null && sameTypePlanPromo == null && freePlanPromo.FreePlan.Type != "OSN")
                                     {
                                         sameTypePlanPromo = new SubscriptionPlanV2();
                                         sameTypePlanPromo.CurrentPlans = new List<SubscribedPlan>();
@@ -925,7 +925,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                         CurrentPlansResponseobj.Local.SubscriptionPlans.Add(sameTypePlanPromo);
 
                                     }
-                                    var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
+                                    string purchasablePlan = null;
+
+                                    if (sameTypePlanPromo != null)
+                                        purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
 
                                     if (sameTypePlanPromo != null)
                                     {
@@ -1028,7 +1031,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {
@@ -1241,7 +1244,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
                                 {
 
-                                    if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString()))
+                                    if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString()))
                                     {
 
                                         List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
@@ -1427,7 +1430,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
                             {
 
-                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString()))
+                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString()))
                                 {
 
                                     List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
@@ -2029,6 +2032,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<Service> AvailableService = null;
             List<Service> AvailableAngamiService = null;
             List<Service> AvailableSTARZPLAYService = null;
+            List<Service> AvailableOSNService = null;
             bool ExtractStandAllownServesis = true;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -2052,7 +2056,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
 
-                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY))
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN))
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }
@@ -2083,6 +2087,16 @@ namespace LP.WSC.Micro.GetPlans.API
                             foreach (var STARZPLAY in AvailableSTARZPLAYService)
                             {
                                 AvailableService.Add(STARZPLAY);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.OSN))
+                        {
+                            AvailableOSNService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.OSN }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var OSN in AvailableOSNService)
+                            {
+                                AvailableService.Add(OSN);
                             }
 
                         }
@@ -2167,21 +2181,21 @@ namespace LP.WSC.Micro.GetPlans.API
                                 PromotionRequest PoPromo = new PromotionRequest();
                                 var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
                                 Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                if(Offerdetails!=null)
+                                if (Offerdetails != null)
                                 {
                                     PoPromo.PluginCode = Offerdetails.PluginCode;
                                     PoPromo.PromotionId = Offerdetails.PromotionId;
                                 }
                                 else
                                 {
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate>DateTime.Now);
-                                    if(PromoDetails!=null)
+                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate > DateTime.Now);
+                                    if (PromoDetails != null)
                                     {
                                         PoPromo.PluginCode = PromoDetails.PluginCode;
                                         PoPromo.PromotionId = PromoDetails.PromoID;
                                     }
                                 }
-                               
+
                                 ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
@@ -2194,7 +2208,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 PoPromo.PromotionDetails = _PromotionDetails;
                                 PoPromoList.Add(PoPromo);
                             }
-                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode,Promotions= PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
+                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotions = PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
                         else
                         {

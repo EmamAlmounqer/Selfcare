@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -62,17 +62,42 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
     <OutputPath>bin\KWA_UAT\</OutputPath>
-    <DefineConstants>BuiltForWCF</DefineConstants>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|x86'">
     <OutputPath>bin\x86\KWA_UAT\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|x86'">
+    <OutputPath>bin\x86\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
+    <OutputPath>bin\KWA_Prod_2\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|x86'">
+    <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
-      <HintPath>D:\DLL's\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>D:\DLL's\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -85,7 +110,7 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\External\Facebook.dll</HintPath>
+      <HintPath>..\External\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -119,7 +144,7 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>..\External\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <HintPath>..\External\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
@@ -161,8 +186,6 @@
     <Compile Include="CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
-    <Compile Include="eNETIntegration\eNETContract.cs" />
-    <Compile Include="eNETIntegration\eNetWrapper.cs" />
     <Compile Include="General\BaseSwaggerConfig.cs" />
     <Compile Include="General\CustomExceptions.cs" />
     <Compile Include="General\ActionMonitoringModule.cs" />
@@ -197,8 +220,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>LogsModel.edmx</DependentUpon>
     </Compile>
-    <Compile Include="MNPIntegration\MNPContract.cs" />
-    <Compile Include="MNPIntegration\MNPWrapper.cs" />
     <Compile Include="MNPValidation\MNPValidation.cs" />
     <Compile Include="NotificationIntegration\NotificationContract.cs" />
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
@@ -1201,6 +1222,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
@@ -1212,18 +1234,17 @@
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">

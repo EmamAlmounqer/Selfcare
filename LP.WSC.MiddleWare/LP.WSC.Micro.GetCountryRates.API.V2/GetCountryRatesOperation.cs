@@ -137,9 +137,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
             string Email = string.Empty;
             int regId;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null /*&& ClientContext.Instance["Email"] != null*/)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                //Email = ClientContext.Instance["Email"].Trim();
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else

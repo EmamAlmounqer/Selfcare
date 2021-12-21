@@ -30,7 +30,15 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
             Response = currentBalanceObj.GetCurrentBalance(MSISDN, RegID, out responseCode);
             if (responseCode == 0)
+            {
+                Response.AdvanceAllowance = 0;
+                Response.ShouldAllowAdvance = false;
+                Response.AdvanceCredit = 0;
+                Response.AdvanceFee = 0;
+                Response.AdvanceDuration = 0;
+                Response.AdvanceExpiryDate = "";
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
             else if (responseCode == -2)
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             else

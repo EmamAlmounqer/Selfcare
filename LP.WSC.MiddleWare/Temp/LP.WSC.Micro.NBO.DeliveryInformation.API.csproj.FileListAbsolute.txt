@@ -297,7 +297,6 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.De
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.ServiceLocation.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCP.exe
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe
@@ -360,11 +359,7 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContra
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\BasicAuthenticationUsingWCF.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.ServiceLocation.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Web.Infrastructure.dll
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Facebook.dll
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\jose-jwt.dll
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.Core.Utilities.pdb
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.Core.Utilities.dll.config
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\VMSA.Common.dll.config
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\CallDeliveryAPIs.dll.config
@@ -383,7 +378,6 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContra
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Gma.QrCodeNet.Encoding.xml
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.dll.config
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.dll.config
-C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.XmlSerializers.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.dll.config
@@ -396,3 +390,13 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.De
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll.config
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.pdb
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Facebook.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.XmlSerializers.dll

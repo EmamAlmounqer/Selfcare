@@ -1586,6 +1586,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagsList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
@@ -1995,7 +1996,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -2020,6 +2021,7 @@ namespace LP.WSC.Core.Utilites
                 DeliveryRequest delivery = new DeliveryRequest();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagsList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
                 delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
@@ -2250,7 +2252,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if ( db.UserSelectedPlan.Any(x=>x.RegId==RegId && x.ServicePaymentId!=null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2279,7 +2281,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
 
                                 break;
@@ -2305,6 +2307,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
@@ -2613,7 +2616,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -2678,7 +2681,7 @@ namespace LP.WSC.Core.Utilites
                 //    Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
                 //}
                 #region CheckDeliveryInfo
-                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+               // bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
                 bool IsTripEnded = false;
                 bool isSocialLogin = false;
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
@@ -3907,7 +3910,7 @@ namespace LP.WSC.Core.Utilites
             //var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
             //--------------------------------------------------
             //-------------------New Table----------------------
-            var userSession = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y => y.APIValue == regLoginProviderItem.RegId.ToString()) != null && z.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId") != null);
+            var userSession = db.WSCSession./*Include("WSCSessionData").*/FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y => y.APIValue == regLoginProviderItem.RegId.ToString()) != null && z.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId") != null);
             //--------------------------------------------------
 
             if (userSession != null)
@@ -4108,7 +4111,8 @@ namespace LP.WSC.Core.Utilites
         Shop = 2,
         CreditCardPayPal = 3,
         ApplePay = 4,
-        COD = 5
+        COD = 5,
+        //KNet=6
 
     }
 
@@ -4141,7 +4145,8 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
         ANGHAMI = 18,
-        STARZPLAY = 19
+        STARZPLAY = 19,
+        OSN = 25,
     }
 
     [Serializable]
