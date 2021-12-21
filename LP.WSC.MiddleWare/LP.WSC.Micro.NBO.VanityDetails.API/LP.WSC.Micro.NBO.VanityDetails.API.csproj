@@ -160,6 +160,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\PromotionService\Reference.cs" />
+    <Compile Include="Connected Services\PromotionService\Reference1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\VanityDetailsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -169,6 +175,13 @@
     <Compile Include="VanityManager.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
+    <None Include="Connected Services\PromotionService\PromotionService.disco" />
+    <None Include="Connected Services\PromotionService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference1.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -186,6 +199,24 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionBenefit.datasource" />
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionDetails.datasource" />
+    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\VanityDetails1.pubxml" />
     <None Include="Properties\PublishProfiles\VanityDetails3.pubxml" />

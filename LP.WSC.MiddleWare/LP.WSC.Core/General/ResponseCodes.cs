@@ -2715,6 +2715,17 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7251")]
         Illegalstatusupdaterequest,
 
+        [Description("You are not allowed to change the data for identity")]
+        [WSCEnumAttribute("-7254")]
+        NotAllowedToChangeIdentityData,
+
+        [Description("No identity data")]
+        [WSCEnumAttribute("-7255")]
+        NoIdentityData,
+
+        [Description("Identity is not added")]
+        [WSCEnumAttribute("-7256")]
+        IdentityIsNotAdded,
 
     }
 

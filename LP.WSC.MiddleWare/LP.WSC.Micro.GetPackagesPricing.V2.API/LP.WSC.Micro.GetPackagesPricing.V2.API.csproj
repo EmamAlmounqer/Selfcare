@@ -121,12 +121,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Controllers\GetPreDefinedBundleV3Controller.cs" />
-    <Compile Include="GetPreDefinedBundle.cs" />
-    <Compile Include="GetPreDefinedBundleOperation.cs" />
+    <Compile Include="Controllers\PackagesPricingController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="PackagesPricing.cs" />
+    <Compile Include="PackagesPricingOperation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -184,9 +184,9 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPreDefinedBundle\LP.WSC.Micro.DataContract.GetPreDefinedBundle.csproj">
-      <Project>{83caa408-c101-4ebd-9683-a39a8657ffba}</Project>
-      <Name>LP.WSC.Micro.DataContract.GetPreDefinedBundle</Name>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPackagesPricing\LP.WSC.Micro.DataContract.GetPackagesPricing.csproj">
+      <Project>{c5530e5e-c6ae-4cdf-894e-9cb367e1d8e2}</Project>
+      <Name>LP.WSC.Micro.DataContract.GetPackagesPricing</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
