@@ -2906,7 +2906,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         }
 
 
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard, int regId, bool AutoTopup, out ResponseCode responseCode)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard, int regId, /*bool AutoTopup,*/ out ResponseCode responseCode)
         {
             string deviceId = string.Empty;
             string Url = string.Empty;
@@ -2961,7 +2961,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
-                    CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
+                    //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                     if (number != null)
@@ -3022,8 +3022,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        plansList = summaryResponse.NumberDetails.Cateogry;
-                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null))
+                        {
+                            plansList = summaryResponse.NumberDetails.Cateogry;
+                            plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        }
 
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
@@ -3093,7 +3096,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.UID = userReg.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                            if (string.IsNullOrWhiteSpace(plansList))
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber;
+                            else
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList;
 
                             //paymentRequest.PaymentTransActionId = -1;
                             //paymentRequest.IsOnlinePayment = true;
@@ -3115,7 +3121,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.UID = userReg.AccountNumber;
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                        if (string.IsNullOrWhiteSpace(plansList))
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber;
+                        else
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
                         paymentRequest.PaymentTransActionId = -1;
                         paymentRequest.IsOnlinePayment = true;
                         paymentRequest.Benefited_UID = userReg.AccountNumber;
@@ -3326,8 +3335,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        plansList = summaryResponse.NumberDetails.Cateogry;
-                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null))
+                        {
+                            plansList = summaryResponse.NumberDetails.Cateogry;
+                            plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        }
 
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
@@ -3385,7 +3397,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.UID = userReg.AccountNumber;
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
-                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                    if (string.IsNullOrWhiteSpace(plansList))
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber;
+                    else
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
                     paymentRequest.PaymentTransActionId = -1;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = userReg.AccountNumber;

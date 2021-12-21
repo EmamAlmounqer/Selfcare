@@ -503,7 +503,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
 
 
-                                oNewOffer.Name = oPromotionDetails.PromotionBenefit.Name;
+                                oNewOffer.Name = promoDetails.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
 
 
                                 oNewOffer.Unit = "";
@@ -517,7 +517,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = null;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = false;
-                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
+                                if (oPromotionDetails != null)
+                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
+                                else oNewOffer.PromotionDuration = 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewOffer.IsApplied = true;
