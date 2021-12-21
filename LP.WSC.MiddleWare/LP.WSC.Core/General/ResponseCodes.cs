@@ -2698,8 +2698,18 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7248")]
         YouaretryingtoaddduplicateFriend,
 
+        [Description("You are not allowed to change the data for identity")]
+        [WSCEnumAttribute("-7249")]
+        NotAllowedToChangeIdentityData,
 
-        
+        [Description("No identity data")]
+        [WSCEnumAttribute("-7250")]
+        NoIdentityData,
+
+        [Description("Identity is not added")]
+        [WSCEnumAttribute("-7251")]
+        IdentityIsNotAdded,
+
     }
 
     public class ValidationMsg

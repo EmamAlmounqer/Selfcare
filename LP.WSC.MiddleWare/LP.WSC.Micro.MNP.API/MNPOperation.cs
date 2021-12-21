@@ -30,6 +30,8 @@ namespace LP.WSC.Micro.MNP.API
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
+        private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
+
 
         public MNPResponse GetMNPOTP(string MSISDN)
         {
@@ -212,12 +214,12 @@ namespace LP.WSC.Micro.MNP.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                // Convert from Arabic Digit to English 
-                MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
-                ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
-                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
-                ///////////////////////////////////////////////////////////////////////////////////
-                if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
+                //// Convert from Arabic Digit to English 
+                //MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
+                //ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
+                //OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                /////////////////////////////////////////////////////////////////////////////////////
+                //if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))
                     {
@@ -235,7 +237,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                            if (IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                             {
                                 if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                 {
@@ -262,6 +264,10 @@ namespace LP.WSC.Micro.MNP.API
 
                                 };
 
+                                if (string.IsNullOrEmpty(UserRegistration.Email))
+                                {
+                                    MNPBookedNumber.Email = UserRegistration.Email;
+                                }
 
                                 db.Booked_Numbers.Add(MNPBookedNumber);
                                 db.SaveChanges();
@@ -301,11 +307,11 @@ namespace LP.WSC.Micro.MNP.API
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                    return Result;
-                }
+                //else
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                //    return Result;
+                //}
             }
             else
             {

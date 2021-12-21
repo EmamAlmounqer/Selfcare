@@ -27,10 +27,14 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
 
             using (DataAccess.WSCEntities context = new DataAccess.WSCEntities())
             {
-                List<string> vanityLevelIDsList = vanityLevelIDs.Split(',').ToList();
-                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID.ToString()) && ( v.Version == VanityVersion || v.Version == null)).Select(v => v.VanityID.ToString()));
+                //List<string> vanityLevelIDsList = vanityLevelIDs.Split(',').ToList();
+                //vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID.ToString()) && ( v.Version == VanityVersion || v.Version == null)).Select(v => v.VanityID.ToString()));
                 //context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()).ToList();
-                if(vanityLevelIDs== null || vanityLevelIDs =="")
+                List<int> vanityLevelIDsList = vanityLevelIDs.Split(',').Select(int.Parse).ToList();
+
+                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID) && (v.Version == VanityVersion || v.Version == null)).Select(v => v.VanityID));
+
+                if (vanityLevelIDs== null || vanityLevelIDs =="")
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.InvalidvanityLevelIDsFormat].Result;
                     return response;

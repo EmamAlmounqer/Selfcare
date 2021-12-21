@@ -18,19 +18,19 @@ namespace LP.WSC.Core
         private static string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
-        private static bool IsProductB = Convert.ToBoolean( System.Configuration.ConfigurationManager.AppSettings["IsProductB"]);
+        private static bool IsProductB = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsProductB"]);
 
-        public static bool ValidateNumberWithPaidPlan(int regId,string msisdn)
+        public static bool ValidateNumberWithPaidPlan(int regId, string msisdn)
         {
             using (WSCEntities db = new WSCEntities())
             {
                 UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
-                if (userOldPlan!=null&& userOldPlan.ServicePaymentId != null)
+                if (userOldPlan != null && userOldPlan.ServicePaymentId != null)
                 {
                     NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
                     if (numberResponse.Message != Response_Code)
                     {
-                    
+
                         //numberResponse.Number.Category
                         List<Core.PlanServices.Service> services;
                         Core.PlanServices.PlanServices planServices = new Core.PlanServices.PlanServices();
@@ -61,8 +61,9 @@ namespace LP.WSC.Core
         {
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
-                if (userOldPlan!=null&&userOldPlan.ServicePaymentId == null)
+                UserSelectedPlan userOldPlan = db.UserSelectedPlan.OrderByDescending(x=> x.CreationDate).FirstOrDefault(p => p.RegId == regId && p.PromotionId != null);
+                int? promoID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial).VanityLevels.PromotionID;
+                if (userOldPlan != null && userOldPlan.ServicePaymentId == null && (userOldPlan.PromotionId != null && userOldPlan?.PromotionId == promoID))
                 {
                     db.UserSelectedPlan.Remove(userOldPlan);
                     db.SaveChanges();
@@ -106,7 +107,7 @@ namespace LP.WSC.Core
 
 
 
-        public static bool POSavePlanForTheVanityNumber(string productCode, string msisdn, int regId, WSCEntities db, string deviceId = "", bool isVip = false,int vanityLevel=0)
+        public static bool POSavePlanForTheVanityNumber(string productCode, string msisdn, int regId, WSCEntities db, string deviceId = "", bool isVip = false, int vanityLevel = 0)
         {
             POPlanServices.ResultCode resultCode;
             List<Service> services = new List<Service>();
@@ -137,7 +138,7 @@ namespace LP.WSC.Core
                             DeviceId = deviceId,
                             IsProductB = IsProductB,
                             IsDiscounted = true,
-                            SubscriptionTypeIDs =planIds //string.Join(",", string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList()))
+                            SubscriptionTypeIDs = planIds //string.Join(",", string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList()))
                         };
                         db.UserSelectedPlan.Add(userSelectedPlan);
                     }

@@ -75,8 +75,6 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                         MNPNumber.ReservationStatus = (int)ReservationType.cancel;
                         MNPNumber.CancelReservationTime = DateTime.Now;
                         db.SaveChanges();
-
-
                     }
                 }
 
@@ -85,8 +83,12 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                 //bool isNumberReserved = false;
                 foreach (var number in bookedNumber)
                 {
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     //Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId == regId))
+                    if ((number.ReservationStatus == (int)ReservationType.initial ||
+                        number.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+                        && (registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)
+                        || registration.DeviceId == DeviceID || number.RegId == regId))
                     {
                         if (number.DeliveryRequestId != null)
                         {
@@ -113,7 +115,9 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     number.ReservationStatus = (int)ReservationType.cancel;
                                     number.CancelReservationTime = DateTime.Now;
 
-                                    // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                    
+
+                                     ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                     //if (MNPNumber != null)
                                     //{
                                     //    MNPNumber.ReservationStatus = (int)ReservationType.cancel;

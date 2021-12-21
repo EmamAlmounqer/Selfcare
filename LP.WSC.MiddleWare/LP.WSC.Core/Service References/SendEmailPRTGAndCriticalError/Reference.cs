@@ -40,6 +40,9 @@ namespace LP.WSC.Core.SendEmailPRTGAndCriticalError {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DMS = 9,
+
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        eNET = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

@@ -123,5 +123,17 @@ namespace LP.WSC.Micro.DataContract.MNP
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class NumberDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public double Amount { set; get; }
 
+        [DataMember]
+        public string OperatorName { set; get; }
+
+        [DataMember]
+        public string OperatorId { set; get; }
+    }
 }

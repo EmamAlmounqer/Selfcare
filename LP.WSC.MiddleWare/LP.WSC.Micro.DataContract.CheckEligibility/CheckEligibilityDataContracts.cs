@@ -78,4 +78,16 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         [DataMember]
         public bool IsEligible { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public enum IdType
+    {
+        [EnumMember]
+        Passport = 1,
+        [EnumMember]
+        CivilID = 2,
+        [EnumMember]
+        GCCId = 3
+    }
 }

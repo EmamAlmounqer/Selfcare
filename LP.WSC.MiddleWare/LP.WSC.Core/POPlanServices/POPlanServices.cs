@@ -2377,6 +2377,36 @@ namespace LP.WSC.Core.POPlanServices
             }
             return IsSuccess;
         }
+
+        public List<PlanPricePerProduct> GetPackagePriceListByProductCodes(List<int> ProductCodes, bool includeOptionalPromotions, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PlanPricePerProduct> planPrice = new List<PlanPricePerProduct>();
+            
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetPackagePriceListByProductCodes(ProductCodes, includeOptionalPromotions);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByProductCodes", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByProductCodes", "", ex);
+            }
+            return planPrice;
+        }
     }
 }
 

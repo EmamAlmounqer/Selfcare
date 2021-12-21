@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0)
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0 && userSelectedPlan.PromotionId == bookednumber.VanityLevels.PromotionID)
                             {
                                 result.DiscountedPrice = 0;
                                 result.DiscountPercentage = 0;
@@ -1095,7 +1095,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = vanity.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", vanity.Id.ToString() } }, } }, out code);
                             if (services != null && services.Count > 0)
                             {
-                                string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                //back to adham or alaa
+                                //string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                string validty = "Month";
                                 foreach (Service service in services)
                                 {
 

@@ -91,6 +91,12 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|x86'">
     <OutputPath>bin\x86\KSA_Prod\</OutputPath>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\KWA_UAT\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|x86'">
+    <OutputPath>bin\x86\KWA_UAT\</OutputPath>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />

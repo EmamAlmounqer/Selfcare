@@ -25,6 +25,7 @@ using System.Web.Http;
 using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -63,7 +64,7 @@ namespace LP.WSC.Micro.ExternalApis
         private decimal FamilyESIMPrice = Convert.ToDecimal(ConfigurationManager.AppSettings.Get("FamilyESIMPrice"));
 
         //private string periodToGetInitialNumbers = System.Configuration.ConfigurationManager.AppSettings["periodToGetInitialNumbers"];
-
+        private static bool EnableEnet = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableEnet"]);
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -565,6 +566,18 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataContact.ExternalApis.BookedNumberV2> response = new List<DataContact.ExternalApis.BookedNumberV2>();
                 foreach (var number in numbers)
                 {
+                    int eNETTransactionCode = 0;
+
+                    if (EnableEnet)
+                    {
+                        if (number.IsMNP)
+                        {
+                            string MSISDN = number.BookedNumber.Replace(COUNTRY_CODE, "");
+                            eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
+                            eNETTransactionCode = res.TransactionId;
+                        }
+                    }
+                    
 
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
@@ -648,7 +661,13 @@ namespace LP.WSC.Micro.ExternalApis
                         _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.VanityID.ToString() } };
                     }
 
-
+                    //int eNETTransactionCode = 0;
+                    //if (number.IsMNP)
+                    //{
+                    //    string MSISDN = number.BookedNumber.Replace(COUNTRY_CODE, "0");
+                    //    eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
+                    //    eNETTransactionCode = res.TransactionId;
+                    //}
 
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
@@ -683,7 +702,8 @@ namespace LP.WSC.Micro.ExternalApis
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
-                        PromotedESIM = true
+                        PromotedESIM = true,
+                        eNETTransactionCode = eNETTransactionCode
 
                     };
                     if (bookedNumber.IsEsim)
@@ -1372,7 +1392,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
-                    //number.IsPrimary = false;
+                    db.SaveChanges();
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
                     if (number.ProductCode == "1" && number.IsPrimary == true)
                     {
@@ -1380,9 +1400,29 @@ namespace LP.WSC.Micro.ExternalApis
                         if (UserBookedNumber != null)
                         {
                             UserBookedNumber.IsPrimary = true;
+                            db.SaveChanges();
+                        }
+                        else if(db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        {
+                            responseCode = 0;
+                            return true;
+                        }
+                        else if (db.Access.Any(x => x.RegID == number.RegId))
+                        {
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.RegID == number.RegId && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID==1);
+                            if (AccessDetails == null)
+                            {
+                                int TerminationAccountresponseCode = 0;
+                                TerminationAccount(number.Email, out TerminationAccountresponseCode, "TerminateMainnumber");
+                            }
+                        }
+                        else
+                        {
+                            int TerminationAccountresponseCode = 0;
+                            TerminationAccount(number.Email, out TerminationAccountresponseCode, "TerminateMainnumber");
                         }
                     }
-                    db.SaveChanges();
+
                     //----If Number is IOT we will Terminat from the traccer two--------------------------
                     //try
                     //{
@@ -5311,7 +5351,7 @@ namespace LP.WSC.Micro.ExternalApis
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
 
-                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && z.RegId == user.ID).ToList();
                 int responseCode = -1;
 
                 if (bookedNumber == null || bookedNumber.Count < 1)
@@ -5662,7 +5702,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities context = new WSCEntities())
             {
 
-                Registration UserReg = context.Registration.Include("Booked_Numbers").FirstOrDefault(x => x.Email == email && x.IsActive);
+                Registration UserReg = context.Registration/*.Include("Booked_Numbers")*/.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (UserReg == null)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
@@ -5674,7 +5714,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         expiredMSISDN = COUNTRY_CODE + expiredMSISDN;
                     }
-                    List<Booked_Numbers> UserBookedNumbers = UserReg.Booked_Numbers.Select(x => x).ToList<Booked_Numbers>();
+                    List<Booked_Numbers> UserBookedNumbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
                     if (UserBookedNumbers.Any(x => x.ReservationStatus == 3 && x.BookingStatus == 1))
                     {
                         if (UserBookedNumbers.Any(x => x.BookedNumber == expiredMSISDN))
@@ -5904,7 +5944,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties, out int responseCode)
         {
-            
+
             responseCode = 0;
             GetCustomerPropertiesResponse results = new GetCustomerPropertiesResponse();
 
@@ -5923,7 +5963,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (SimTypeDetail != null)
                                 {
                                     string _value;
-                                    if(SimTypeDetail.IsESIM==true)
+                                    if (SimTypeDetail.IsESIM == true)
                                     {
                                         _value = "eSim";
                                     }
@@ -5970,12 +6010,9 @@ namespace LP.WSC.Micro.ExternalApis
             return results;
         }
 
-      
 
 
-
-
-
+        
     }
 }
 

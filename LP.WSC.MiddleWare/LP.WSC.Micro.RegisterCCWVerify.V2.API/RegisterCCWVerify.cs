@@ -147,7 +147,86 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             return Results;
         }
 
+        public CheckCCEligibilityResult CheckEligibility(string ALIAS, string CardNumber, string ExpiryDate, out ResponseCode responseCode)
+        {
+            CheckCCEligibilityResult checkcceligibilityresult = new CheckCCEligibilityResult();
+            var paymentgateway = new PaymentGateWayAPIs();
+            string decodedUrl = string.Empty;
+            Uri myUri = null;
+            try
+            {
 
+                string card_number = CardNumber;
+                string expiry_date = ExpiryDate;
+                if (card_number != null && expiry_date != null)
+                {
+                    DateTime expiry = DateTime.ParseExact(expiry_date, "yyMM", null);
+                    checkcceligibilityresult.IsEligibile = IsEligibile(card_number, expiry);
+                    checkcceligibilityresult.SupportRecurringPayment = paymentgateway.GetCardBlockingByBin(card_number.Substring(0, 6)) != 0 ? false : true;
+                    responseCode = ResponseCode.Success;
+                    return checkcceligibilityresult;
+                }
+                else
+                {
+                    responseCode = ResponseCode.FAILED;
+                    return checkcceligibilityresult;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, "CheckEligibilityWithoutfortResponse-CardNumber-ExpiryDate:" + CardNumber + ExpiryDate);
+                responseCode = ResponseCode.Success;
+                return checkcceligibilityresult;
+            }
+        }
+
+        private bool IsEligibile(string card_number, DateTime expiry_date)
+        {
+
+            string cardDetails = card_number + "|" + expiry_date.ToString("MM/yy", CultureInfo.InvariantCulture);
+            List<string> WhiteListedEmailCreditCardList = WhiteListedEmailCreditCard.ToStringList();
+            foreach (string item in WhiteListedEmailCreditCardList)
+            {
+                if (item == cardDetails)
+                {
+                    return true;
+                }
+            }
+            if (!Convert.ToBoolean(IsEligibileFlag))
+            {
+                return true;
+            }
+            using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
+            {
+                int count = 0;
+                string firstSixDigts = card_number.Substring(0, 6);
+                string lasFourDigits = card_number.Substring(Math.Max(0, card_number.Length - 4));
+                int[] cardId = paymentgateway.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry_date);
+                List<int> cardlist = cardId.ToList();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (cardlist.Count != 0)
+                    {
+                        foreach (int item in cardlist)
+                        {
+                            UserCreditCard usercard = db.UserCreditCard.FirstOrDefault(x => x.CreditID == item && x.IsActive);
+                            if (usercard != null)
+                            {
+                                count++;
+                            }
+                        }
+                        if (count >= NumberofCreditCard)
+                            return false;
+                        else
+                            return true;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
     }
 }
 

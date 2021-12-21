@@ -1658,6 +1658,44 @@ namespace LP.WSC.Micro.ExternalApis
             return Results;
         }
 
+
+        public static CustomerIdentityResponse CustomerIdentity(string email)
+        {
+            CustomerIdentityResponse result = new CustomerIdentityResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email);
+                if (registration == null)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                    return result;
+                }
+                else
+                {
+                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == registration.ID);
+
+                    if (userIdentity == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.NoIdentityData].Result;
+                        return result;
+                    }
+                    else
+                    {
+                        result.IDNumber = userIdentity.IDNumber;
+                        result.IDType = userIdentity.IDType;
+                        result.FirstName = userIdentity.FirstName;
+                        result.SecondName = userIdentity.SecondName;
+                        result.ThirdName = userIdentity.ThirdName;
+                        result.LastName = userIdentity.LastName;
+                        result.DateOfBirth = userIdentity.DateOfBirth;
+                        result.ExpiryDate = userIdentity.ExpiryDate;
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
+                }
+            }
+        }
+
     }
 }
 

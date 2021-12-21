@@ -610,6 +610,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public bool PromotedESIM { get; set; }
+
+        [DataMember]
+        public int eNETTransactionCode { get; set; }
     }
 
     [Serializable]
@@ -2346,5 +2349,23 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public bool? IsAdvertising { get; set; }
     }
-
+    public class CustomerIdentityResponse : ReturnResponse
+    {
+        [DataMember]
+        public string IDNumber { set; get; }
+        [DataMember]
+        public Nullable<int> IDType { set; get; }
+        [DataMember]
+        public string FirstName { set; get; }
+        [DataMember]
+        public string LastName { set; get; }
+        [DataMember]
+        public string SecondName { get; set; }
+        [DataMember]
+        public string ThirdName { get; set; }
+        [DataMember]
+        public Nullable<System.DateTime> DateOfBirth { set; get; }
+        [DataMember]
+        public Nullable<System.DateTime> ExpiryDate { set; get; }
+    }
 }

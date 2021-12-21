@@ -182,7 +182,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public List<SubscriptionType> Promotions { set; get; }
         [DataMember]
         public bool isPlanPaid { set; get; }
-
+        [DataMember]
+        public double OutstandingAmount { set; get; }
+        [DataMember]
+        public int PlanCommitmentPeriod { set; get; }
     }
 
     [Serializable]

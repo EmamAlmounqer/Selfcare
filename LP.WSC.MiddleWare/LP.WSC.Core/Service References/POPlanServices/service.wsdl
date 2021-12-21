@@ -779,6 +779,15 @@
   <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q84="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q84:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByProductCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByProductCodes" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByProductCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByProductCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByProductCodes_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q85="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q85:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1205,6 +1214,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus" message="tns:IPlanService_GetCustomerSurchargeStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse" message="tns:IPlanService_GetCustomerSurchargeStatus_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByProductCodes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes" message="tns:IPlanService_GetPackagePriceListByProductCodes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse" message="tns:IPlanService_GetPackagePriceListByProductCodes_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePriceListByProductCodes_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2220,6 +2234,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerSurchargeStatus">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByProductCodes">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
