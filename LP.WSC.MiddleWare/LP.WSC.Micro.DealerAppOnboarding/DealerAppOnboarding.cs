@@ -68,37 +68,33 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         public OnboardingDetailsResponse GetOnboardingDetails(string Email, out int responseCode)
         {
             OnboardingDetailsResponse OnboardingDetailsResponseobj = new OnboardingDetailsResponse();
+
+            OnboardingDetailsResponseobj.BookedNumber = new List<BookedNumberV2>();
+            OnboardingDetailsResponseobj.SavedPlan = new SavedPlanResponse();
+            OnboardingDetailsResponseobj.CustomerDetails = new CustomerDetailsResponse();
+
             int responseCode1 = -1;
             int responseCode2 = -1;
             int responseCode3 = -1;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
-                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                 if (UserReg != null)
                 {
+                    Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                    OnboardingDetailsResponseobj.CustomerDetails = GetCustomerDetails(Email, out responseCode2);
                     if (userbookingNumber != null)
                     {
                         OnboardingDetailsResponseobj.BookedNumber = GetUserBookedNumbersV2(Email, out responseCode1);
-                        OnboardingDetailsResponseobj.CustomerDetails = GetCustomerDetails(Email, out responseCode2);
                         OnboardingDetailsResponseobj.SavedPlan = GetSavedPlan(userbookingNumber.BookedNumber, out responseCode3);
-
-                        if (responseCode1 != 0 || responseCode2 != 0 || responseCode3 != 0)
-                        {
-                            responseCode = -3;
-                            return OnboardingDetailsResponseobj;
-                        }
-                        else
-                        {
-                            responseCode = 0;
-                            return OnboardingDetailsResponseobj;
-                        }
                     }
-                    else
-                    {
-                        responseCode = -2;
-                        return OnboardingDetailsResponseobj;
-                    }
+                    //else
+                    //{
+                    //    responseCode = -2;
+                    //    return OnboardingDetailsResponseobj;
+                    //}
+                    responseCode = 0;
+                    return OnboardingDetailsResponseobj;
                 }
                 else
                 {
