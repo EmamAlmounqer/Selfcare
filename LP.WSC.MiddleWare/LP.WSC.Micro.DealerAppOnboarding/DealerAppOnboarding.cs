@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
 
 
-                                        if (saveplan.PromotionIDs != null)
+                                        if (!string.IsNullOrEmpty(saveplan.PromotionIDs))
                                         {
                                             SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                             saveplan.PromotionIDs.Trim();
@@ -1212,7 +1212,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
 
 
-                            if (saveplan.PromotionIDs != null)
+                            if (!string.IsNullOrEmpty(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
