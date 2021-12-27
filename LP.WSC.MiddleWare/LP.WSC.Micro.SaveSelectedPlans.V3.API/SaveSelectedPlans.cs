@@ -1095,9 +1095,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = vanity.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", vanity.Id.ToString() } }, } }, out code);
                             if (services != null && services.Count > 0)
                             {
-                                //back to adham or alaa
-                                //string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
-                                string validty = "Month";
+                                
+                                string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                
                                 foreach (Service service in services)
                                 {
 

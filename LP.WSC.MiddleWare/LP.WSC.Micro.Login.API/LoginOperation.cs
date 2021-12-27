@@ -180,23 +180,24 @@ namespace LP.WSC.Micro.Login.API
                     }
 
                     //add this code for checking, if the email  had commited or initial numbers
+                    //to avoid infinte loop and prevent code to call registeration more than 1 time
 
-                    //if (hadbookednumber == false)
-                    //{
+                    if (hadbookednumber == false)
+                    {
 
-                    //    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
 
-                    //    if (bookednumber == null)
-                    //    {
-                    //        hadbookednumber = true;
-                    //    }
+                        if (bookednumber == null)
+                        {
+                            hadbookednumber = true;
+                        }
 
+                    }
                     //}
-                    ////}
-                    //else
-                    //{
-                    //    hadbookednumber = true;
-                    //}
+                    else
+                    {
+                        hadbookednumber = true;
+                    }
                 }
                 else
                 {
