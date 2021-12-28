@@ -224,7 +224,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
-                            if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
+                            //if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
                             if (!IfUserHasBookedNumber || Email == null)
                             {
                                 Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));

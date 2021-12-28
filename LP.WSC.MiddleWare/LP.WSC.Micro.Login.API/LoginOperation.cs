@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.Login.API
             bool TakingPassword = false;
             UserProfileData = null;
             string OwnerEmail;
-            string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
+            string NewSessionId = HttpClientContext.Get("APISessionId");
             using (WSCEntities db = new WSCEntities())
             {
 

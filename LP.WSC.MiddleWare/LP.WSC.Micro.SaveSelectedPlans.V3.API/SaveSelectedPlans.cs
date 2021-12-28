@@ -336,13 +336,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     PoPromo.PluginCode = Promodetails.PluginCode;
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
-
-
-
-
-
-
-
+                                
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };

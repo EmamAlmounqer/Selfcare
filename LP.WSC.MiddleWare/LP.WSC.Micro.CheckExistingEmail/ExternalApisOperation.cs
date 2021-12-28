@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.ExternalApis;
 using LP.WSC.Core.Utilites;
