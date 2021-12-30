@@ -1181,7 +1181,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayOnboarding");
 
-                        return returnParam;
+                        //return returnParam;
                     }
 
 

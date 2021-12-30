@@ -386,6 +386,10 @@ namespace LP.WSC.Micro.FamilyOffers
 
                             if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
                             {
+                                if(Response.Offers==null)
+                                {
+                                    Response.Offers = new List<FamilyOffer>();
+                                }
                                 FamilyOffer oNewFamilyOffer = new FamilyOffer();
                                 oNewFamilyOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
                                 if (Offer.OfferType == "UNLIMITED_MINUTES")
@@ -408,7 +412,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.PromoCode = null;
                                 oNewFamilyOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
-                                if ((ApplayedOffer == null || ApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((ApplayedOffer == null || ApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewFamilyOffer.IsApplied = true;
                                 Response.Offers.Add(oNewFamilyOffer);
 

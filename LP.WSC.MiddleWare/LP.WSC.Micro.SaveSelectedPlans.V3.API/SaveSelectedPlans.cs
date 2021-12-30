@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
 
-                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate> DateTime.Now);
+                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
                                 var PoPromo = new PromotionRequest();
                                 if (Offerdetails != null)
                                 {
@@ -336,7 +336,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     PoPromo.PluginCode = Promodetails.PluginCode;
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
-                                
+
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                     }
 
-                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = "Selected Plan", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                    //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = "Selected Plan", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                     responseCode = 0;
                     SavedPlans.Add(result);
                     return SavedPlans;
@@ -1079,7 +1079,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
                         if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0))) && number.ServicePaymentId != null)
                             isPlanPaid = true;
-                        else isPlanPaid = false;
+
+                        //else isPlanPaid = false;
                     }
                     if (vanity.PromotionID != 0)
                     {
@@ -1089,9 +1090,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = vanity.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", vanity.Id.ToString() } }, } }, out code);
                             if (services != null && services.Count > 0)
                             {
-                                
+
                                 string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
-                                
+
                                 foreach (Service service in services)
                                 {
 

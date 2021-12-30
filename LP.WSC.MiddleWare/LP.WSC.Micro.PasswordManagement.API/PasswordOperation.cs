@@ -187,10 +187,10 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
-                    if (code != null)
-                        code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
+
                     if (string.IsNullOrWhiteSpace(code))
                     {
+
                         if (ClientContext.Instance["Email"] == email)
                         {
                             if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
@@ -218,7 +218,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                     }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                        string APISessionId = ClientContext.APISessionId();
+                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId));
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }

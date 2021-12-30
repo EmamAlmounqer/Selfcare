@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-                if (Response.NumberDetails.IsMNP)
+                if (Response.NumberDetails!=null && Response.NumberDetails.IsMNP)
                 {
                     Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
                     if (IseNET)

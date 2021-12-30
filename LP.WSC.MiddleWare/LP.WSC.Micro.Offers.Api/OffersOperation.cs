@@ -380,6 +380,10 @@ namespace LP.WSC.Micro.Offers.Api
 
                             if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null || (NumbersDetails != null && NumbersDetails.BookingStatus != 1)))
                             {
+                                if (Response.Offers == null)
+                                {
+                                    Response.Offers = new List<Offer>();
+                                }
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
                                 if (Offer.OfferType == "UNLIMITED_MINUTES")
@@ -404,7 +408,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -492,7 +496,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -521,7 +525,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
                                 else oNewOffer.PromotionDuration = 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);

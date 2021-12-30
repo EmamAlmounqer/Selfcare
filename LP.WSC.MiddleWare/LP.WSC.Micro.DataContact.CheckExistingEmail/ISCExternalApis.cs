@@ -103,6 +103,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         bool IsCustomerDownloadedApp(string MSISDN);
         [OperationContract]
         PaymentTestToolResponse PaymentTestTool(string Regids);
+       
 
         /// <summary>
         /// Get registration info
