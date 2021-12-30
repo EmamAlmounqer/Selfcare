@@ -577,7 +577,7 @@ namespace LP.WSC.Micro.ExternalApis
                             eNETTransactionCode = res.TransactionId;
                         }
                     }
-                    
+
 
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
@@ -590,7 +590,7 @@ namespace LP.WSC.Micro.ExternalApis
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
-                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
+                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan.Ids != null && SavedPlanResponse.Plan != null)
                     {
                         if (SavedPlanResponse.Plan != null)
                         {
@@ -1402,14 +1402,14 @@ namespace LP.WSC.Micro.ExternalApis
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
-                        else if(db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
                         {
                             responseCode = 0;
                             return true;
                         }
                         else if (db.Access.Any(x => x.RegID == number.RegId))
                         {
-                            Access AccessDetails = db.Access.FirstOrDefault(x => x.RegID == number.RegId && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID==1);
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.RegID == number.RegId && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID == 1);
                             if (AccessDetails == null)
                             {
                                 int TerminationAccountresponseCode = 0;
@@ -6010,9 +6010,9 @@ namespace LP.WSC.Micro.ExternalApis
             return results;
         }
 
+       
 
 
-        
     }
 }
 
