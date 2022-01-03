@@ -26,6 +26,7 @@ namespace LP.WSC.DataAccess
             this.Threshold = new HashSet<Threshold>();
             this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
             this.PromoCode1 = new HashSet<PromoCode>();
+            this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
         }
     
         public int ID { get; set; }
@@ -108,5 +109,7 @@ namespace LP.WSC.DataAccess
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual Province Province1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
     }
 }

@@ -103,7 +103,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         bool IsCustomerDownloadedApp(string MSISDN);
         [OperationContract]
         PaymentTestToolResponse PaymentTestTool(string Regids);
-       
+        [OperationContract]
+        booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId);
+
 
         /// <summary>
         /// Get registration info

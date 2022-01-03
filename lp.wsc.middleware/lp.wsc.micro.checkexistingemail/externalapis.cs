@@ -26,6 +26,7 @@ using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -1393,6 +1394,13 @@ namespace LP.WSC.Micro.ExternalApis
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
                     db.SaveChanges();
+
+                    try
+                    {
+                        NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
+                        Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { MSISDN = new List<string> { MSISDN }, OperationType = "UNREGISTER" }));
+                    }
+                    catch (Exception ex) { }
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
                     if (number.ProductCode == "1" && number.IsPrimary == true)
                     {
@@ -6010,7 +6018,161 @@ namespace LP.WSC.Micro.ExternalApis
             return results;
         }
 
-       
+        public bool ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                string IMSI = string.Empty;
+               
+                var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                if (number != null)
+                {
+                    string cRMAccountId = number.CRMAccountID;
+                    number.ReservationStatus = (int)ReservationType.Termination;
+                    number.TerminationTime = DateTime.Now;
+                    db.SaveChanges();
+
+                    try
+                    {
+                        NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
+                        Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { MSISDN = new List<string> { MSISDN }, OperationType = "UNREGISTER" }));
+                    }
+                    catch (Exception ex) { }
+
+                    //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
+                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    {
+                       
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
+                        if(UserDetails!=null)
+                        {
+                            cRMAccountId = UserDetails.AccountNumber;
+                        }
+
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                       
+                        if (UserBookedNumber != null)
+                        {
+                            UserBookedNumber.IsPrimary = true;
+
+                            ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                            ChageOwnerDetails.MSISDN = MSISDN;
+                            ChageOwnerDetails.NobillAccountId = UId;
+                            ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                            ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                            ChageOwnerDetails.BookedNumberId = number.ID;
+                            ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                            ChageOwnerDetails.CreationDate = DateTime.Now;
+                            db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+
+                            db.SaveChanges();
+
+                        }
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        {
+                            ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                            ChageOwnerDetails.MSISDN = MSISDN;
+                            ChageOwnerDetails.NobillAccountId = UId;
+                            ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                            ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                            ChageOwnerDetails.BookedNumberId = number.ID;
+                            ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                            ChageOwnerDetails.CreationDate = DateTime.Now;
+                            db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+
+                            db.SaveChanges();
+                            responseCode = 0;
+                            return true;
+                        }
+                        else if (db.Access.Any(x => x.RegID == number.RegId))
+                        {
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.RegID == number.RegId && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID == 1);
+                            if (AccessDetails == null)
+                            {
+                                int TerminationAccountresponseCode = 0;
+                                TerminationAccount(number.Email, out TerminationAccountresponseCode, "ChangeOwner");
+
+                                ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                                ChageOwnerDetails.MSISDN = MSISDN;
+                                ChageOwnerDetails.NobillAccountId = UId;
+                                ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                                ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                                ChageOwnerDetails.BookedNumberId = number.ID;
+                                ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                                ChageOwnerDetails.CreationDate = DateTime.Now;
+                                db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+                                db.SaveChanges();
+                            }
+                        }
+                        else
+                        {
+
+                            int TerminationAccountresponseCode = 0;
+                            TerminationAccount(number.Email, out TerminationAccountresponseCode, "ChangeOwner");
+
+                            ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                            ChageOwnerDetails.MSISDN = MSISDN;
+                            ChageOwnerDetails.NobillAccountId = UId;
+                            ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                            ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                            ChageOwnerDetails.BookedNumberId = number.ID;
+                            ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                            ChageOwnerDetails.CreationDate = DateTime.Now;
+                            db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+                            db.SaveChanges();
+                        }
+                    }
+                    else if (number.ProductCode == "2")
+                    {
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
+                        if (UserDetails != null)
+                        {
+                            cRMAccountId = UserDetails.AccountNumber;
+                        }
+
+                        int TerminationAccountresponseCode = 0;
+                        TerminationAccount(number.Email, out TerminationAccountresponseCode, "ChangeOwner");
+
+                        ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                        ChageOwnerDetails.MSISDN = MSISDN;
+                        ChageOwnerDetails.NobillAccountId = UId;
+                        ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                        ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                        ChageOwnerDetails.BookedNumberId = number.ID;
+                        ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                        ChageOwnerDetails.CreationDate = DateTime.Now;
+                        db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
+                        ChageOwnerDetails.MSISDN = MSISDN;
+                        ChageOwnerDetails.NobillAccountId = UId;
+                        ChageOwnerDetails.OldCustomerId = OldCustomerId;
+                        ChageOwnerDetails.NewCustomerId = NewCustomerId;
+                        ChageOwnerDetails.BookedNumberId = number.ID;
+                        ChageOwnerDetails.CRMAccountId = cRMAccountId;
+                        ChageOwnerDetails.CreationDate = DateTime.Now;
+                        db.ChangeOwnerHistory.Add(ChageOwnerDetails);
+                        db.SaveChanges();
+
+
+                    }
+
+
+                    responseCode = 0;
+                    return true;
+                }
+                else
+                {
+                    responseCode = -1;
+                    return true;
+                }
+            }
+        }
+
 
 
     }
