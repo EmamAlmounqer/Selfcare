@@ -37,7 +37,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="sourceMsisdn" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="destinationMsisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="amountRiyal" type="xs:int" />
+        <xs:element minOccurs="0" name="amountRiyal" type="xs:decimal" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -54,7 +54,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="sourceMsisdn" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="destinationMsisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="amountRiyal" type="xs:int" />
+        <xs:element minOccurs="0" name="amountRiyal" type="xs:decimal" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

@@ -84,6 +84,17 @@ namespace LP.WSC.Core.General
                 required = false
             });
 
+            if(operation.operationId== "GetUsageHistory_DownloadUsageSummary")
+            {
+               
+               
+                operation.produces.Clear();
+                operation.produces.Add("application/octet-stream");
+            }
+
+          
+            
+
         }
     }
     public class BaseSwaggerConfig : AddRequiredHeaderParameter

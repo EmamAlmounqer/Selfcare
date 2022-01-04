@@ -647,49 +647,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         returnParam = wscOperation.LoginByOTP(MSISDN, Email, OTP, Lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByMsisdnUsingOTP");
-                        //----------------------------------------------------------------------------
-                        //returnParam.Profile.UID = 86838;
-                        //returnParam.Profile.MaximumCreditTransferAmount = 0.0m;
-                        //returnParam.Profile.EmailAddress = "uattest15116@mailinator.com";
-                        //returnParam.Profile.AlternatePhone = null;
-                        //returnParam.Profile.PUK1Code = null;
-                        //returnParam.Profile.IncludeInDirectoryListings = null;
-                        //returnParam.Profile.AcceptPromotionalEmail = null;
-                        //returnParam.Profile.AcceptPromotionalSMS = null;
-                        //returnParam.Profile.MessagingLanguagePreference = null;
-                        //returnParam.Profile.SpokenLanguage = "1";
-                        //returnParam.Profile.BalanceInformation = null;
-                        //returnParam.Profile.MissedCallNotificationStatus = null;
-                        //returnParam.Profile.FirstName = "تامر";
-                        //returnParam.Profile.LastName = "تفاحه";
-                        //returnParam.Profile.BirthDate = "1979-04-07T00:00:00";
-                        //returnParam.Profile.AccountNumber = null;
-                        //returnParam.Profile.PhotoURL = null;
-                        //returnParam.Profile.isPasswordSet = true;
-                        //returnParam.Profile.isSocialLogin = false;
-                        //returnParam.Profile.isSubscribed = true;
-                        //returnParam.Profile.JoiningDate = "2020-08-02T15:46:17Z";
-                        //returnParam.Profile.AnyFrozenNumber = false;
-                        //returnParam.Profile.OwnerEmail = "uattest15116@mailinator.com";
-                        //returnParam.Profile.FlowStatus = 11;
-                        //returnParam.Profile.nationality = "102";
-                        //returnParam.Profile.gender = null;
-                        //returnParam.Profile.ScheduledAction = 0;
-                        //returnParam.Profile.ScheduledActionDate = null;
-                        //returnParam.Profile.force_3ds = true;
-                        //returnParam.Profile.IsUnderRecurringPaymentAge = false;
-                        //returnParam.Profile.RefererCode = null;
-                        //returnParam.Profile.VATDetails.CompanyName = "";
-                        //returnParam.Profile.VATDetails.CompanyAddress = "";
-                        //returnParam.Profile.VATDetails.TaxRegistrationNumber = "";
-                        //returnParam.Profile.IsEmailVerified = false;
-                        //returnParam.Profile.CardExpiryDate = "30-05-2021 21:00:00";
-                        //returnParam.Profile.AccountStatus = 8;
-                        //returnParam.SessionID = "0f6284ce-7eee-426e-9ca8-f27aedab90dc";
-                        //returnParam.ReleaseBlockedTime = null;
 
-                        //returnParam.Response.Code = 8;
-                        //-------------------------------------------------------------------------------------------------
                     }
                 }
                 catch (FaultException ex)
@@ -752,7 +710,102 @@ namespace LP.WSC.Micro.Login.API.Controllers
             }
         }
 
-       
+
+        [Route("RegisterAndLogin")]
+        [HttpPost]
+        public LoginData RegisterAndLoginByMSISDN(string MSISDN, string Email, string OTP, string lang)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
+            param.Add("Email", Email);
+            param.Add("lang", lang ?? string.Empty);
+            param.Add("OTP", OTP);
+          
+            LoginData returnParam = new LoginData();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    LoginOperation wscOperation = new LoginOperation();
+
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "RegisterAndLogin");
+                    bool registrationResults= wscOperation.RegisterAndLogin(MSISDN, Email, OTP, lang);
+                    if(registrationResults)
+                    {
+                        returnParam = LoginByMsisdnUsingOTP(MSISDN,  OTP, lang);
+                    }
+                    else
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                    
+                   
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                {
+                    returnParam.Profile.AccountStatus = returnParam.Response.Code;
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
+                else if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
     }
 }
 

@@ -127,17 +127,6 @@
     </Content>
     <None Include="Connected Services\CreditTransferService\configuration91.svcinfo" />
     <None Include="Connected Services\CreditTransferService\configuration.svcinfo" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.disco" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.wsdl" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService31.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService32.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Connected Services\CreditTransferNewService\CreditTransferService.disco" />
     <None Include="Connected Services\CreditTransferNewService\configuration91.svcinfo" />
     <None Include="Connected Services\CreditTransferNewService\configuration.svcinfo" />
@@ -145,9 +134,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.CreditTransferForSpecialPurposeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.disco" />
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -157,9 +144,16 @@
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ValidateTransferInputsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.wsdl" />
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\CreditTransferService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

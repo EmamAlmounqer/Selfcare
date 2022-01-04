@@ -1,6 +1,8 @@
-﻿using LP.WSC.Micro.DataContract.PaymentHistoryV2;
+﻿using LP.WSC.Micro.DataContract.GetUsageHistory;
+using LP.WSC.Micro.DataContract.PaymentHistoryV2;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
@@ -185,4 +187,29 @@ namespace DocumentsGenerator
         VOICE_OUT_ROM = 9,
         DATA_SOCIAL = 10
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class UsageSummaryPDFDetails
+    {
+        [DataMember]
+        public List<Calls_Details> Calls { set; get; }
+        [DataMember]
+        public List<Data_Details> Data { set; get; }
+        [DataMember]
+        public List<SMS_Details> SMS { set; get; }
+
+    }
+
+    
+    [Serializable]
+    [DataContract]
+    public class UsageSummaryPDFResponse
+    {
+        [DataMember]
+        public byte[]  dataBytes { get; set; }
+    }
+
+    
 }

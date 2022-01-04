@@ -2219,9 +2219,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
+                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -2245,9 +2245,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationFailed:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
+                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
@@ -3950,6 +3950,7 @@ namespace LP.WSC.Core.Utilites
 
     public class CheckIdStatus
     {
+
         [DataMember]
         public int IDStatus { get; set; }
         [DataMember]
@@ -4389,7 +4390,8 @@ namespace LP.WSC.Core.Utilites
         Roaming,
         HibernateCharge,
         Other,
-        CreditTransfer
+        CreditTransfer,
+        DataTransfer
     }
 
     public enum ePaymentGatewayMethodServiceType
@@ -4559,6 +4561,15 @@ namespace LP.WSC.Core.Utilites
 
             return intList;
         }
+        public static List<double> ToDoubleList(this String str)
+        {
+            string[] strList = str.Split(',');
+            List<double> intList = new List<double>();
+
+            for (int i = 0; i < strList.Length; i++)
+            {
+                intList.Add(double.Parse(strList[i].Trim()));
+            }
 
         public static List<double> ToDoubleList(this String str)
         {

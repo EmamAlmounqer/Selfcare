@@ -463,6 +463,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         }
 
+
         private SizeType GetSizeType(double byteCount)
         {
             SizeType data = new SizeType() { Type = "GB", Size = 0 };

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
+using System.IO;
 
 namespace LP.WSC.Micro.DataContract.GetUsageHistory
 {
@@ -93,6 +94,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string SourceChannel { get; set; }
         [DataMember]
         public double Duration { get; set; }
+
     }
 
     [Serializable]
@@ -120,7 +122,10 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string TrafficRecordType { get; set; }
         [DataMember]
+        public string SourceChannel { get; set; }
+        [DataMember]
         public double Duration { get; set; }
+
 
     }
     [Serializable]
@@ -261,5 +266,36 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string  DownloadPDFLink { get; set; }
 
     }
-    
+
+    [DataContract]
+    public class UsageSummaryResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<ServiceSummary> ServicesSummary { get; set; }
+
+    }
+
+    [DataContract]
+    public class ServiceSummary
+    {
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public long Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public Double PeriodInDays { get; set; }
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class UsageSummaryPDFResponse
+    {
+        [DataMember]
+        public byte[] dataBytes { get; set; }
+    }
 }

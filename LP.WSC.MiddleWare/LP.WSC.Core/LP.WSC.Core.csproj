@@ -1031,7 +1031,7 @@
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service21.xsd">
+    <None Include="Service References\POPlanServices\service1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">

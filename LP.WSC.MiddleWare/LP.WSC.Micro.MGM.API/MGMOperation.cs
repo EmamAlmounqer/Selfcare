@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.MGM.API
     {
         private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DefaultProduct") ?? "1");
         private int PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID"));
+
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 
         public MGMCodeDetailsResponse CodeDetails(string MSISDN)
@@ -37,7 +38,7 @@ namespace LP.WSC.Micro.MGM.API
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(p =>/* p.RegId == RegID &&*/ p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                     }
                     if (NumbersDetails != null)
                     {
@@ -46,10 +47,13 @@ namespace LP.WSC.Micro.MGM.API
                         if (NobillResult == 0)
                         {
                             string accountNumber = subscribtionDetails.account_number;
-                            ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                            ActivationService.GetClient Client = new ActivationService.GetClient();
                             try
                             {
-                                UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                               var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                UserActivationDateTime = ActivationDetails.ActivationDate;
+
+
                             }
                             catch
                             {
@@ -120,7 +124,8 @@ namespace LP.WSC.Micro.MGM.API
                         }
                         else
                         {
-                            Response.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
+                            Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
                         }
                     }
@@ -176,10 +181,12 @@ namespace LP.WSC.Micro.MGM.API
                                 }
                             }
                             Response.Limits = new Limits();
+                            //Limits oLimits = new Limits();
                             if (currents != null)
                             {
                                 Response.Limits.Remaining = currents.RemainingReferees;
                                 Response.Limits.MaxAllowed = currents.MGMConfigurations.MaxAllowedReferees;
+                                //Response.Limits.Add(oLimits);
                             }
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
@@ -320,16 +327,17 @@ namespace LP.WSC.Micro.MGM.API
                 int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                 if (NobillResult == 0)
                 {
-                    string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    int accountNumber = Convert.ToInt32(subscribtionDetails.account_number);
+                    ActivationService.GetClient Client = new ActivationService.GetClient();
                     try
                     {
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(accountNumber);
+                        UserActivationDateTime = ActivationDetails.ActivationDate;
                     }
                     catch
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                         return Result;
                     }
                 }
@@ -360,8 +368,8 @@ namespace LP.WSC.Micro.MGM.API
             HttpClientContext.Add("MSISDN", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------
-            // NotificationEngine notification = new NotificationEngine();
-            // notification.CallNotification("MGM/Code", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+           // NotificationEngine notification = new NotificationEngine();
+           // notification.CallNotification("MGM/Code", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

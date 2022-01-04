@@ -25,6 +25,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
+
+
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             // RetryCreditTransfer response = new RetryCreditTransfer();
@@ -48,16 +50,6 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 string Email = null;
                 //string amountSt = request.Amount.ToString();
                 verificationResult = new VerificationResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-
-                //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-                //{
-                //    Email = ClientContext.Instance["Email"].Trim();
-                //}
-                //else
-                //{
-                //    verificationResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                //    return verificationResult;
-                //}
                 string statusMessage;
                 string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -80,6 +72,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                         else
                         {
                             verificationResult.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                            HttpClientContext.Add("ResponseCode", "Failed");
                             return verificationResult;
                         }
 
@@ -215,17 +208,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     HttpClientContext.Add("VerficationCode", verficationCode);
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
 
-                    //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                    //{
-                    //    Lang = HttpClientContext.Get("Lang"),
-                    //    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
-                    //    Email = Email,
-                    //    OperationType = "UPDATELANG",
-                    //    WaitResponse = false
 
 
-                    //}
 
                     #endregion ---------Generate Deeplink & Notification Parameters----------
 
@@ -377,14 +361,16 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 }
             }
 
-            int AmountRiyal = Convert.ToInt32(request.Amount);
+            decimal AmountRiyal = request.Amount;
 
-            //format the number of the transfer to
+            request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
+            request.TransferTo = request.TransferTo.Replace("+", string.Empty);
             if (!request.TransferTo.StartsWith(COUNTRY_CODE))
             {
                 request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
             }
 
+            
             string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
@@ -591,6 +577,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public submitInternatiolDenomination submitInternatiolDenomination(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue, string OTP)
         {
+            string destCurrency = "";
+            LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
             submitInternatiolDenomination results = new DataContract.CreditTransfer.V2.submitInternatiolDenomination();
             int regId = 0;
             AccountData accountData = null;
@@ -617,13 +605,20 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
                 if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && verficationTbl.Code == TestEnviromentRegisterationOTP))
                 {
-                    results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                    return results;
+                    if (!(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                    {
+                        results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return results;
+                    }
+
                 }
                 else
                 {
+
                     verficationTbl.Status = 0;
                     db.SaveChanges();
+
+
                 }
 
 
@@ -634,10 +629,15 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
                 {
+                    int clientResult = client.GetDenominations(destinationMSISDN, out products);
+                    if (clientResult == 0 && products != null)
+                    {
+                        destCurrency = products.FirstOrDefault().destCurrency;
+                    }
 
                     string denomination = destinationAmount.ToString();
                     string localvalue = localTransferValue.ToString();
-                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue, "");
+                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue, destCurrency);
 
 
                     if (result != 0)
@@ -652,6 +652,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                             case 27:
                             case 33:
+                            case 1:
                                 results.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
                                 return results;
                             case 40:
@@ -702,6 +703,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
         {
+
             InternatiolDenominationsResponse Results = new InternatiolDenominationsResponse();
             Results.Denominations = new List<InternatiolDenomination>();
             List<InternatiolDenomination> ListofDenominations = new List<InternatiolDenomination>();
@@ -750,15 +752,24 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
                 }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.Transferringcreditfortheselectedcountryisnotsupportedatthemoment].Result;
+                    return Results;
+                }
 
 
             }
 
-            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Results;
+            //Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            //return Results;
         }
     }
 }
+
+
+
+
 
 
 

@@ -1582,6 +1582,9 @@ namespace LP.WSC.Core.POPlanServices
                             CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                         }
 
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                         product = client.SelectProduct(CustomerParameters);
                     }
                 }

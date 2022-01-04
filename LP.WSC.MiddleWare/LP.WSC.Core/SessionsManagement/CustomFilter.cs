@@ -23,9 +23,13 @@ namespace LP.WSC.Core.SessionsManagement
 
     {
 
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://nobill-seta.apps.vmmea.local";
+        private string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"] ?? "api/v1/nobill-service/sendNotificationByApiName";
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
+        public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
+        public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,Request";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb";
 
         public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
 
@@ -107,12 +111,13 @@ namespace LP.WSC.Core.SessionsManagement
                 //if (filterContext.Request.Headers.Contains("Content-Type"))
                 //    if (filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Content-Type").Value.ToString().ToUpper().Contains("XML"))
                 //    {
-                //        ClientContext.ContantType(ContantType.Xml);
+                //        ClientContext.ContantType(ContantType.);
                 //    }
                 //    else
                 //    {
-                ClientContext.ContantType(ContantType.Json);
-                //}
+                
+                        ClientContext.ContantType(ContantType.Json);
+                    //}
 
                 //WebOperationContext context = WebOperationContext.Current;
                 //if (context != null)
@@ -146,6 +151,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
+
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
             var ControllerName = string.Empty;
             try
@@ -156,6 +162,10 @@ namespace LP.WSC.Core.SessionsManagement
             { }
 
             AfterCall(MethodName, ControllerName);
+
+
+
+
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
             //CallContext.FreeNamedDataSlot("apisessionid");
             //CallContext.FreeNamedDataSlot("IsSuccess");
@@ -191,8 +201,11 @@ namespace LP.WSC.Core.SessionsManagement
 
             if (!filterContext.Request.Headers.Contains("Sectokn"))
             {
+
                 HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
+
+
             }
             else
             {
@@ -260,9 +273,11 @@ namespace LP.WSC.Core.SessionsManagement
             }
             if (!filterContext.Request.Headers.Contains("Userip"))
             {
+
                 HttpClientContext.Add("UserIP", "Unauthorized");
                 ClientContext.InvokedMethodName(operationName);
                 return new object();
+
             }
             else
             {
@@ -612,6 +627,7 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     using (var client = new HttpClient())
                     {
+                        //client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

@@ -13,6 +13,13 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using System.Data.SqlClient;
+using LP.WSC.Core.POPlanServices;
+//using LP.WSC.NobillCommunicator.VMNobillAPIs;
+//using LP.WSC.NobillCommunicator;
+using System.Data.SqlClient;
+using LP.WSC.NobillCommunicator;
+using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -442,37 +449,225 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     Reward reward = new Reward();
 
-                    if (promo.adjustmenttype == adjustmenttypeForAutoTopUp)
+        public booleanResult RedeemEventPromotion(string EventName, string MSISDN, string Code)
+        {
+            booleanResult Response = new booleanResult();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                PromotionRequest promoRequest = new PromotionRequest();
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                if (Code != null)
+                {
+
+                    string[] strList = Code.Split('_');
+
+                    List<string> PromoDetailsList = new List<string>();
+                    for (int i = 0; i < strList.Length; i++)
+                    {
+                        PromoDetailsList.Add(strList[i].Trim());
+                    }
+
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                    {
+                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null);
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    };
+
+
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                    return Response;
+                }
+
+
+
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+        }
+
+        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName, string MSISDN, out ResponseResult ListResult)
+        {
+            List<AvailableEventsPromotionResponse> Response = new List<AvailableEventsPromotionResponse>();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                if (EventName == "OpenDashboard")
+                {
+                    int promoId = 16;
+                    string plugincode = "dashboard";
+
+                    int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    //--------------------------------------Number Detail -------------------------------------------
+                    WSCEntities db = new WSCEntities();
+                    MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                    if (numberDetails == null)
+                    {
+                        ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                    //-----------------------------------------------------------------------------------------------
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                    {
+                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null);
+
+                        if (promo != null && promo.PromotionDTO != null)
+                        {
+                            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+                            {
+                                Type = promo.PromotionDTO.Type,
+                                DTO = promo.PromotionDTO.Value,
+                                Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
+                            };
+                            Response.Add(AvEvents);
+
+                        }
+                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    };
+                }
+                else
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
+        {
+            int RegID = 0;
+            try
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                RegID = 0;
+            }
+            List<GetAdjustmentDetails_Result> PromoHistory = new List<GetAdjustmentDetails_Result>();
+            RewardsHistoryRespons Response = new RewardsHistoryRespons();
+            if (ClientContext.Instance != null && RegID != 0)
+            {
+
+                //----------------------------------------------Number details----------------------------------------------------------
+                WSCEntities db = new WSCEntities();
+                MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                if (numberDetails == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+                //----------------------------------------------------------------------------------------------------------------------
+                //MSISDN = "966570001122";
+                //------------------------DWH Call---------------------------------------------------------------------------------------
+
+                DateTime fromDateWH = DateTime.Now.AddMonths(-3);
+                //DateTime fromDateWH = DateTime.Now;
+                DateTime ToDateWH = DateTime.Now;
+
+                /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
+                using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
+                                                                                                                                                                                                                                                                                                                                                                  // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+
+                // -------------------------------------------Nobill call------------------------------------------------------------ -
+                DateTime toDateNobill = DateTime.Now;
+                NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+                request.MSISDN = MSISDN;
+                request.fromDate = toDateNobill.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                request.toDate = toDateNobill;
+                List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
+                foreach (NobilAccountHistory.UserAccountHistory item in finalData)
+                {
+                    if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
+                    {
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
+                    }
+                }
+                // --------------------------------------------------------------------------------------------------------------------------------------------------------
+                // ------------------------------Reomve Dublicated------------------------------------------------------------------------
+                PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
+                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+
+                double totalAmount = 0;
+                Response.Rewards = new List<Reward>();
+                foreach (var promo in PromoHistory)
+                {
+
+                    Reward reward = new Reward();
+
+                    if (promo.adjustment_reason == adjustmenttypeForAutoTopUp)
                     {
                         reward.Amount = Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.15;
+                        reward.Percentage = 15;
                         reward.Type = "AutoTopUp";
+
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustmenttype == adjustmenttypeForTopUp)
+                    else if (promo.adjustment_reason == adjustmenttypeForTopUp)
                     {
-                        reward.Amount = Convert.ToDouble(promo.amount);
+                        double IntAmount = 0;
+                        string Amount = promo.additional_info;
+                        String StrAmount = Regex.Match(Amount, @"\d+").Value;
+                        if (StrAmount == "0")
+                        {
+                            Match Amountest = Regex.Match(Amount, "^.*([0-9]+\\.[0-9]+).*$");//Regex.Match(Amount, @"\d+").Value;
+                            IntAmount = Convert.ToDouble(Amountest.Groups[1].Value, CultureInfo.InvariantCulture);
+                        }
+                        else
+                        {
+                            IntAmount = Convert.ToDouble(StrAmount);
+                        }
+
+                        reward.Amount = Convert.ToDouble(IntAmount * 0.05);
+                        reward.Amount = Math.Round(reward.Amount, 2);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.05;
-                        reward.Type = "TopUp";
-                        totalAmount += Convert.ToDouble(promo.amount);
+                        reward.Percentage = 5;
+                        reward.Type = "Topup";
+                        totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustmenttype == "voucher")
-                    {
-                        reward.Amount = Convert.ToDouble(promo.amount);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.05;
-                        reward.Type = "TopUp";
-                        totalAmount += Convert.ToDouble(promo.amount);
-                        Response.Rewards.Add(reward);
-                    }
+                    //else if (promo.adjustmenttype == "voucher")
+                    //{
+                    //    reward.Amount = Convert.ToDouble(promo.amount);
+                    //    reward.Datetime = promo.timestamp.ToWSCFormat();
+                    //    reward.Percentage = 0.05;
+                    //    reward.Type = "TopUp";
+                    //    totalAmount += Convert.ToDouble(promo.amount);
+                    //    Response.Rewards.Add(reward);
+                    //}
 
 
                 }
-
+                totalAmount = Math.Round(totalAmount, 2);
                 Response.TotalRewards = totalAmount;
                 Response.Currency = Currency;
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -488,4 +683,3 @@ namespace LP.WSC.Micro.Promotion.API.v2
         }
     }
 }
-

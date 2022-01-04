@@ -448,7 +448,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
             var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
-
+            var EsimDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == registration.ID);
             if (SavedPlan != null)
             {
 
@@ -461,6 +461,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 db.SaveChanges();
 
+            }
+            if (EsimDetails != null)
+            {
+                EsimDetails.BookedNumberID = booked_numbers.ID;
+                db.SaveChanges();
             }
 
             var SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);

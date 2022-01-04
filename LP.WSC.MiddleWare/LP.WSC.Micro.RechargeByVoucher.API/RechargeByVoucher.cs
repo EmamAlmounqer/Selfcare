@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
                         rechargeResponse.RefillAmount = (float)Math.Round(Convert.ToDouble(voucherRefillDetails.refilled_amount) / (1 + Convert.ToDouble(ConfigurationManager.AppSettings["VATPercent"])), 2);
                         rechargeResponse.BalanceCurrency = voucherRefillDetails.balance_currency;
                         rechargeResponse.Balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
-                        rechargeResponse.VAT = (float)Math.Round(Convert.ToDouble(voucherRefillDetails.refilled_amount)) - rechargeResponse.RefillAmount;//(float)Convert.ToDouble(rechargeResponse.RefillAmount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));
+                        rechargeResponse.VAT = (float)Convert.ToDouble(rechargeResponse.RefillAmount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));//(float)Math.Round(Convert.ToDouble(voucherRefillDetails.refilled_amount)) - rechargeResponse.RefillAmount;//(float)Convert.ToDouble(rechargeResponse.RefillAmount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));
                         HttpClientContext.Add("Amount", voucherRefillDetails.refilled_amount);
                         HttpClientContext.Add("ResponseCode", "Voucher");
                     }

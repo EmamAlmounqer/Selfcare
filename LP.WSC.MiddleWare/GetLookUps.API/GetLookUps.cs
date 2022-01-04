@@ -133,6 +133,12 @@ namespace LP.WSC.Micro.GetLookUps.API
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
                 zones = client.GetZones(null);
+                if (string.IsNullOrEmpty(zoneIds))
+                {
+                    zoneIds = "2"; // GCC
+
+                }
+
                 if (!string.IsNullOrEmpty(zoneIds))
                 {
                     List<int> zoneIds_Int = zoneIds.Split(',').Select(p => int.Parse(p)).ToList();

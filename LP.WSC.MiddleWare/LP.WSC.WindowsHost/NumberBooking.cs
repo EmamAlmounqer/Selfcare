@@ -243,6 +243,7 @@ namespace LP.WSC.WindowsHost
         private void CancelReservationFree(WSCEntities context, Booked_Numbers number, string BookedMSISDN1, string BookedMSISDN2, out int responseCode)
         {
             responseCode = -1;
+          
             Booked_Numbers bookedNumberLatest = context.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID);
             Booked_Numbers activeNumber = null;
             if (bookedNumberLatest.ReservationStatus == (int)ReservationType.MNPInitial || bookedNumberLatest.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
@@ -269,6 +270,7 @@ namespace LP.WSC.WindowsHost
                     {
                         try
                         {
+                            
                             if (activeNumber != null)
                             {
                                 UpdatePromoCode(activeNumber.PromotionID ?? 0);
