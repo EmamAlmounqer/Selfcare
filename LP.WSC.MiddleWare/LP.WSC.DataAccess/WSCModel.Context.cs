@@ -238,5 +238,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
         public virtual DbSet<IdentityImages> IdentityImages { get; set; }
         public virtual DbSet<UserIdentity> UserIdentity { get; set; }
+        public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
+        public virtual DbSet<Governorates> Governorates { get; set; }
+        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
     }
 }

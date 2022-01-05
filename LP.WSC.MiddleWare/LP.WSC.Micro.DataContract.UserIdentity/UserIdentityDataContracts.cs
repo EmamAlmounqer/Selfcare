@@ -59,6 +59,38 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         public bool IsEligible { set; get; }
     }
 
+
+
+    [Serializable]
+    [DataContract]
+    public class GovernoratesAreasResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public List<Area> Areas { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Area : ReturnResponse
+    {
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubmitAddressResponse : ReturnResponse
+    {
+
+    }
+    
+
     [Serializable]
     [DataContract]
     public enum IdentityImageType

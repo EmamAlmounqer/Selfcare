@@ -7,6 +7,7 @@ using System.Linq;
 using System.Configuration;
 using RestSharp;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -35,6 +36,12 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
+                //if (string.IsNullOrEmpty(Signature))
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
+                //    return Result;
+                //}
+
                 if (db.UserIdentity.Any(x => x.RegId == regId))
                 {
                     if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
@@ -56,11 +63,24 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.ExpiryDate = ExpiryDate;
                     identity.Gender = Gender;
 
-                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
+                    if (!string.IsNullOrEmpty(Signature))
                     {
-                        IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
-                        image.Base64String = Signature;
+                        if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
+                        {
+                            IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
+                            image.Base64String = Signature;
+                        }
+                        else
+                        {
+                            db.IdentityImages.Add(new IdentityImages()
+                            {
+                                Type = (int)IdentityImageType.SignatureOnID,
+                                Base64String = Signature,
+                                UserIdentityID = identity.ID
+                            });
+                        }
                     }
+
 
                     db.SaveChanges();
                 }
@@ -84,13 +104,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                     db.UserIdentity.Add(userIdentityObj);
                     db.SaveChanges();
 
-
-                    db.IdentityImages.Add(new IdentityImages()
+                    if (!string.IsNullOrEmpty(Signature))
                     {
-                        Type = (int)IdentityImageType.SignatureOnID,
-                        Base64String = Signature,
-                        UserIdentityID = userIdentityObj.ID
-                    });
+                        db.IdentityImages.Add(new IdentityImages()
+                        {
+                            Type = (int)IdentityImageType.SignatureOnID,
+                            Base64String = Signature,
+                            UserIdentityID = userIdentityObj.ID
+                        });
+                    }
+
                     db.SaveChanges();
                 }
             }
@@ -145,6 +168,12 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
+                if (string.IsNullOrEmpty(FrontPageDocument))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
+                    return Result;
+                }
+
                 if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
@@ -153,7 +182,7 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                 DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
 
-                if(userIdentity == null)
+                if (userIdentity == null)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
                     return Result;
@@ -175,22 +204,23 @@ namespace LP.WSC.Micro.UserIdentity.API
                     });
                 }
 
-
-                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument))
+                if (!string.IsNullOrEmpty(BackPageDocument))
                 {
-                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument);
-                    image.Base64String = BackPageDocument;
-                }
-                else
-                {
-                    db.IdentityImages.Add(new IdentityImages()
+                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument))
                     {
-                        Type = (int)IdentityImageType.BackPageDocument,
-                        Base64String = BackPageDocument,
-                        UserIdentityID = userIdentity.ID
-                    });
+                        IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument);
+                        image.Base64String = BackPageDocument;
+                    }
+                    else
+                    {
+                        db.IdentityImages.Add(new IdentityImages()
+                        {
+                            Type = (int)IdentityImageType.BackPageDocument,
+                            Base64String = BackPageDocument,
+                            UserIdentityID = userIdentity.ID
+                        });
+                    }
                 }
-
 
                 db.SaveChanges();
             }
@@ -214,6 +244,12 @@ namespace LP.WSC.Micro.UserIdentity.API
                 catch
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                if (string.IsNullOrEmpty(UserSignature))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
                     return Result;
                 }
 
@@ -340,5 +376,124 @@ namespace LP.WSC.Micro.UserIdentity.API
             return Result;
         }
 
+
+        public List<GovernoratesAreasResponse> GetGovernoratesAreas(out ResponseResult ListResult)
+        {
+            List<GovernoratesAreasResponse> Result = new List<GovernoratesAreasResponse>();
+
+            int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                List<Governorates> governorates = db.Governorates.ToList();
+
+                foreach (var gov in governorates)
+                {
+                    GovernoratesAreasResponse obj = new GovernoratesAreasResponse();
+                    obj.Code = gov.Code;
+                    obj.Name = gov.Name;
+                    obj.Areas = new List<Area>();
+
+                    foreach (var area in gov.GovernorateAreas)
+                    {
+                        obj.Areas.Add(new Area()
+                        {
+                            Code = area.Code,
+                            Name = area.Name
+                        });
+                    }
+                    Result.Add(obj);
+                }
+
+            }
+
+            ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
+
+
+        public SubmitAddressResponse SubmitAddress(string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor, string Direction)
+        {
+            SubmitAddressResponse Result = new SubmitAddressResponse();
+
+            int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+                    return Result;
+                }
+
+                DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                if (userIdentity == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
+                    return Result;
+                }
+
+
+                int governorateID = 0;
+                int areaID = 0;
+
+                if (db.GovernorateAreas.Any(x => x.Code == AreaID))
+                {
+                    GovernorateAreas governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Code == AreaID);
+                    areaID = governorateAreas.ID;
+                    governorateID = governorateAreas.GovernorateID;
+                }
+
+                if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                {
+                    IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
+                    address.GovernorateID = governorateID;
+                    address.AreaID = areaID;
+                    address.Block = Block;
+                    address.Street = Street;
+                    address.Building = Building;
+                    address.Floor = (string.IsNullOrEmpty(Floor) ? address.Floor : Floor);
+                    address.Direction = (string.IsNullOrEmpty(Direction) ? address.Direction : Direction);
+                }
+                else
+                {
+                    db.IdentityAddresses.Add(new IdentityAddresses()
+                    {
+                        UserIdentityID = userIdentity.ID,
+                        GovernorateID = governorateID,
+                        AreaID = areaID,
+                        Block = Block,
+                        Street = Street,
+                        Building = Building,
+                        Floor = Floor,
+                        Direction = Direction
+                    });
+                }
+
+                db.SaveChanges();
+            }
+
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
     }
 }

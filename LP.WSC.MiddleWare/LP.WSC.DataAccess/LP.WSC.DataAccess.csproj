@@ -432,6 +432,12 @@
     <Compile Include="GetVoucherRefills_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
+    <Compile Include="GovernorateAreas.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Governorates.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="HDPActivationArea.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -457,6 +463,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="HomeScreenNotificationButton.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IdentityAddresses.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="IdentityImages.cs">

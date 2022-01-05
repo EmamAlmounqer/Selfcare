@@ -913,6 +913,23 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ActionStateId" Type="int" />
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="GovernorateAreas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="GovernorateID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Governorates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
         <EntityType Name="HDPActivationArea">
           <Key>
             <PropertyRef Name="Id" />
@@ -1008,6 +1025,20 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Screen" Type="nvarchar" MaxLength="100" />
           <Property Name="ActionParams" Type="nvarchar(max)" />
           <Property Name="ActionParamsMapID" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="IdentityAddresses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserIdentityID" Type="int" Nullable="false" />
+          <Property Name="GovernorateID" Type="int" Nullable="false" />
+          <Property Name="AreaID" Type="int" Nullable="false" />
+          <Property Name="Block" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Street" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Building" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Floor" Type="nvarchar" MaxLength="50" />
+          <Property Name="Direction" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <EntityType Name="IdentityImages">
           <Key>
@@ -3062,6 +3093,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_GovernorateAreas_Governorates">
+          <End Role="Governorates" Type="Self.Governorates" Multiplicity="1" />
+          <End Role="GovernorateAreas" Type="Self.GovernorateAreas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Governorates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GovernorateAreas">
+              <PropertyRef Name="GovernorateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo">
           <End Role="HDPAllowedPhoneNo" Type="Self.HDPAllowedPhoneNo" Multiplicity="1" />
           <End Role="HDPGeneratedPin" Type="Self.HDPGeneratedPin" Multiplicity="*" />
@@ -3083,6 +3126,42 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="HomeScreenNotificationButton">
               <PropertyRef Name="HSNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_GovernorateAreas">
+          <End Role="GovernorateAreas" Type="Self.GovernorateAreas" Multiplicity="1" />
+          <End Role="IdentityAddresses" Type="Self.IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GovernorateAreas">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="AreaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_Governorates">
+          <End Role="Governorates" Type="Self.Governorates" Multiplicity="1" />
+          <End Role="IdentityAddresses" Type="Self.IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Governorates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="GovernorateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_UserIdentity">
+          <End Role="UserIdentity" Type="Self.UserIdentity" Multiplicity="1" />
+          <End Role="IdentityAddresses" Type="Self.IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="UserIdentityID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4120,6 +4199,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FulfillmentPreRequisites" EntityType="Self.FulfillmentPreRequisites" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GovernorateAreas" EntityType="Self.GovernorateAreas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Governorates" EntityType="Self.Governorates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPActivationArea" EntityType="Self.HDPActivationArea" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPAllowedPhoneNo" EntityType="Self.HDPAllowedPhoneNo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPAuditLog" EntityType="Self.HDPAuditLog" Schema="dbo" store:Type="Tables" />
@@ -4129,6 +4210,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="HomeDeliveryStatus" EntityType="Self.HomeDeliveryStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotification" EntityType="Self.HomeScreenNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotificationButton" EntityType="Self.HomeScreenNotificationButton" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="IdentityAddresses" EntityType="Self.IdentityAddresses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IdentityImages" EntityType="Self.IdentityImages" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IDType" EntityType="Self.IDType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="Self.IncreaseCreditLimitByCardLog" Schema="dbo" store:Type="Tables" />
@@ -4534,6 +4616,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="RegistrationLoginProvider" EntitySet="RegistrationLoginProvider" />
             <End Role="RegistrationLoginProviderDetails" EntitySet="RegistrationLoginProviderDetails" />
           </AssociationSet>
+          <AssociationSet Name="FK_GovernorateAreas_Governorates" Association="Self.FK_GovernorateAreas_Governorates">
+            <End Role="Governorates" EntitySet="Governorates" />
+            <End Role="GovernorateAreas" EntitySet="GovernorateAreas" />
+          </AssociationSet>
           <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="Self.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
             <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
             <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
@@ -4541,6 +4627,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="Self.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
             <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_GovernorateAreas" Association="Self.FK_IdentityAddresses_GovernorateAreas">
+            <End Role="GovernorateAreas" EntitySet="GovernorateAreas" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_Governorates" Association="Self.FK_IdentityAddresses_Governorates">
+            <End Role="Governorates" EntitySet="Governorates" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_UserIdentity" Association="Self.FK_IdentityAddresses_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
           </AssociationSet>
           <AssociationSet Name="FK_IdentityImages_UserIdentity" Association="Self.FK_IdentityImages_UserIdentity">
             <End Role="UserIdentity" EntitySet="UserIdentity" />
@@ -5588,6 +5686,25 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_UserIdentity_Registration" Association="WSCModel.FK_UserIdentity_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserIdentity" EntitySet="UserIdentity" />
+          </AssociationSet>
+          <EntitySet Name="GovernorateAreas" EntityType="WSCModel.GovernorateAreas" />
+          <EntitySet Name="Governorates" EntityType="WSCModel.Governorates" />
+          <EntitySet Name="IdentityAddresses" EntityType="WSCModel.IdentityAddresses" />
+          <AssociationSet Name="FK_GovernorateAreas_Governorates" Association="WSCModel.FK_GovernorateAreas_Governorates">
+            <End Role="Governorates" EntitySet="Governorates" />
+            <End Role="GovernorateAreas" EntitySet="GovernorateAreas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_GovernorateAreas" Association="WSCModel.FK_IdentityAddresses_GovernorateAreas">
+            <End Role="GovernorateAreas" EntitySet="GovernorateAreas" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_Governorates" Association="WSCModel.FK_IdentityAddresses_Governorates">
+            <End Role="Governorates" EntitySet="Governorates" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_UserIdentity" Association="WSCModel.FK_IdentityAddresses_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
@@ -9819,6 +9936,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Gender" Type="Int32" />
           <NavigationProperty Name="IdentityImages" Relationship="WSCModel.FK_IdentityImages_UserIdentity" FromRole="UserIdentity" ToRole="IdentityImages" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="UserIdentity" ToRole="Registration" />
+          <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="UserIdentity" ToRole="IdentityAddresses" />
         </EntityType>
         <Association Name="FK_IdentityImages_UserIdentity">
           <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="0..1" />
@@ -9841,6 +9959,92 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="UserIdentity">
               <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GovernorateAreas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GovernorateID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Governorates" Relationship="WSCModel.FK_GovernorateAreas_Governorates" FromRole="GovernorateAreas" ToRole="Governorates" />
+          <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_GovernorateAreas" FromRole="GovernorateAreas" ToRole="IdentityAddresses" />
+        </EntityType>
+        <EntityType Name="Governorates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GovernorateAreas" Relationship="WSCModel.FK_GovernorateAreas_Governorates" FromRole="Governorates" ToRole="GovernorateAreas" />
+          <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_Governorates" FromRole="Governorates" ToRole="IdentityAddresses" />
+        </EntityType>
+        <EntityType Name="IdentityAddresses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserIdentityID" Type="Int32" Nullable="false" />
+          <Property Name="GovernorateID" Type="Int32" Nullable="false" />
+          <Property Name="AreaID" Type="Int32" Nullable="false" />
+          <Property Name="Block" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Street" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Building" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Floor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Direction" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GovernorateAreas" Relationship="WSCModel.FK_IdentityAddresses_GovernorateAreas" FromRole="IdentityAddresses" ToRole="GovernorateAreas" />
+          <NavigationProperty Name="Governorates" Relationship="WSCModel.FK_IdentityAddresses_Governorates" FromRole="IdentityAddresses" ToRole="Governorates" />
+          <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="IdentityAddresses" ToRole="UserIdentity" />
+        </EntityType>
+        <Association Name="FK_GovernorateAreas_Governorates">
+          <End Type="WSCModel.Governorates" Role="Governorates" Multiplicity="1" />
+          <End Type="WSCModel.GovernorateAreas" Role="GovernorateAreas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Governorates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GovernorateAreas">
+              <PropertyRef Name="GovernorateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_GovernorateAreas">
+          <End Type="WSCModel.GovernorateAreas" Role="GovernorateAreas" Multiplicity="1" />
+          <End Type="WSCModel.IdentityAddresses" Role="IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GovernorateAreas">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="AreaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_Governorates">
+          <End Type="WSCModel.Governorates" Role="Governorates" Multiplicity="1" />
+          <End Type="WSCModel.IdentityAddresses" Role="IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Governorates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="GovernorateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityAddresses_UserIdentity">
+          <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="1" />
+          <End Type="WSCModel.IdentityAddresses" Role="IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="UserIdentityID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -12543,6 +12747,40 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
                 <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GovernorateAreas">
+            <EntityTypeMapping TypeName="WSCModel.GovernorateAreas">
+              <MappingFragment StoreEntitySet="GovernorateAreas">
+                <ScalarProperty Name="GovernorateID" ColumnName="GovernorateID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Governorates">
+            <EntityTypeMapping TypeName="WSCModel.Governorates">
+              <MappingFragment StoreEntitySet="Governorates">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IdentityAddresses">
+            <EntityTypeMapping TypeName="WSCModel.IdentityAddresses">
+              <MappingFragment StoreEntitySet="IdentityAddresses">
+                <ScalarProperty Name="Direction" ColumnName="Direction" />
+                <ScalarProperty Name="Floor" ColumnName="Floor" />
+                <ScalarProperty Name="Building" ColumnName="Building" />
+                <ScalarProperty Name="Street" ColumnName="Street" />
+                <ScalarProperty Name="Block" ColumnName="Block" />
+                <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+                <ScalarProperty Name="GovernorateID" ColumnName="GovernorateID" />
+                <ScalarProperty Name="UserIdentityID" ColumnName="UserIdentityID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

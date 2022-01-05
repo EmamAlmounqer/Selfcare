@@ -3540,14 +3540,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                         if (resp.StatusID == 4)
                         {
-                            servicePayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == transactionID && x.PaymentStatus != (int)Core.Utilites.PaymentStatus.PaymentConfirmed);
-                            if (servicePayment != null)
-                            {
-                                servicePayment.IsConfirmed = true;
-                                servicePayment.IsServiceDelivered = true;
-                                servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                            }
-                            else
+                            servicePayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == transactionID);
+                            if (servicePayment == null)
                             {
                                 servicePayment = new ServicePayment
                                 {

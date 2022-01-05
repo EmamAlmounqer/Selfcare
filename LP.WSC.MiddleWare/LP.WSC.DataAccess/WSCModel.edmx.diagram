@@ -354,6 +354,13 @@
         <EntityTypeShape EntityType="WSCModel.UserIdentity" Width="1.5" PointX="5.25" PointY="129.625" />
         <AssociationConnector Association="WSCModel.FK_IdentityImages_UserIdentity" />
         <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" />
+        <EntityTypeShape EntityType="WSCModel.GovernorateAreas" Width="1.5" PointX="32.625" PointY="24.625" />
+        <EntityTypeShape EntityType="WSCModel.Governorates" Width="1.5" PointX="30.375" PointY="24.625" />
+        <EntityTypeShape EntityType="WSCModel.IdentityAddresses" Width="1.5" PointX="34.875" PointY="77.5" />
+        <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_Governorates" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_UserIdentity" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
