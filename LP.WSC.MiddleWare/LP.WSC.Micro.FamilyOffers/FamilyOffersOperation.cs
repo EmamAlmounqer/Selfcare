@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.FamilyOffers
             bool isApplied = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
-
+            Response.Offers = new List<FamilyOffer>();
             if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);

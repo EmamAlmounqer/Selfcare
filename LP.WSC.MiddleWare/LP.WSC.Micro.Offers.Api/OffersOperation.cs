@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.Offers.Api
             bool ActiveNumber = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
+            Response.Offers = new List<Offer>();
             if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);

@@ -435,7 +435,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         }
                                         else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
                                         {
-                                            var PromoDetails = db.OffersDetail.FirstOrDefault(x => x.PromotionId == ApplayedOffer.FirstOrDefault().PromotionId);
+                                           List< OffersDetail> OfferList = db.OffersDetail.ToList();
+                                            var PromoDetails = OfferList.FirstOrDefault(x => x.PromotionId == ApplayedOffer.FirstOrDefault().PromotionId);
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && (string.IsNullOrEmpty(PromoDetails.PluginCode) || PromoDetails.PluginCode.Contains(p.PluginCode) || p.PluginCode == null) && PromoDetails.PromotionId == p.PromotionId)
                                             {
                                                 //if(!userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))

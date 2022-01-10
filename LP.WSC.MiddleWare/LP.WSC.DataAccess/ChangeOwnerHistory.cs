@@ -12,13 +12,17 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class IdentityImages
+    public partial class ChangeOwnerHistory
     {
-        public int ID { get; set; }
-        public Nullable<int> UserIdentityID { get; set; }
-        public Nullable<int> Type { get; set; }
-        public string Base64String { get; set; }
+        public int Id { get; set; }
+        public string NobillAccountId { get; set; }
+        public string MSISDN { get; set; }
+        public Nullable<int> BookedNumberId { get; set; }
+        public string OldCustomerId { get; set; }
+        public string NewCustomerId { get; set; }
+        public string CRMAccountId { get; set; }
+        public Nullable<System.DateTime> CreationDate { get; set; }
     
-        public virtual UserIdentity UserIdentity { get; set; }
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

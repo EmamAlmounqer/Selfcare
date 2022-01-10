@@ -236,10 +236,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomersOffers> CustomersOffers { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<IdentityImages> IdentityImages { get; set; }
-        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
-        public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
-        public virtual DbSet<Governorates> Governorates { get; set; }
-        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
+        public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
     }
 }
