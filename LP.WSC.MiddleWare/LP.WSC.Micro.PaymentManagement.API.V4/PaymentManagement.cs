@@ -877,35 +877,51 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 
                     if (SaveCard)
                     {
+                        RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                        paymentRequest.Items = lstpayment.ToArray();
+                        paymentRequest.EmailAddresss = emailAddresss;
+                        paymentRequest.UserIp = userIp;
+                        paymentRequest.UID = MainUaid;
+                        paymentRequest.Channel = ChannelID;
+                        paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                        paymentRequest.CardAlias = Alias;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+                        //paymentRequest.PaymentTransActionId = -1;
+                        //paymentRequest.IsOnlinePayment = true;
+                        paymentRequest.Benefited_UID = MainUaid;
+                        paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        //paymentRequest.CVV = "";
 
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                        paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+
+                        //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                     }
 
                     else
                     {
-                        //PaymentRequest paymentRequest = new PaymentRequest();
-                        //paymentRequest.Items = lstpayment.ToArray();
-                        //paymentRequest.EmailAddresss = emailAddresss;
-                        //paymentRequest.UserIp = userIp;
-                        //paymentRequest.UID = MainUaid;
-                        //paymentRequest.Channel = ChannelID;
-                        //paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
-                        //paymentRequest.CardAlias = Alias;
-                        //paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
-                        //paymentRequest.PaymentTransActionId = -1;
-                        //paymentRequest.IsOnlinePayment = true;
-                        //paymentRequest.Benefited_UID = MainUaid;
-                        //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        PaymentRequest paymentRequest = new PaymentRequest();
+                        paymentRequest.Items = lstpayment.ToArray();
+                        paymentRequest.EmailAddresss = emailAddresss;
+                        paymentRequest.UserIp = userIp;
+                        paymentRequest.UID = MainUaid;
+                        paymentRequest.Channel = ChannelID;
+                        paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                        paymentRequest.CardAlias = Alias;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+                        paymentRequest.PaymentTransActionId = -1;
+                        paymentRequest.IsOnlinePayment = true;
+                        paymentRequest.Benefited_UID = MainUaid;
+                        paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                         //paymentRequest.CVV = CVV;
 
 
 
 
 
-                        //paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
+                        paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
 
 
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                        //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                     }
                     //--------------------------------------------------------------------------
                     ////--------------------------------------------------------------------------

@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.FamilyOffers
             bool isApplied = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
-
+            Response.Offers = new List<FamilyOffer>();
             if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -386,6 +386,10 @@ namespace LP.WSC.Micro.FamilyOffers
 
                             if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
                             {
+                                if(Response.Offers==null)
+                                {
+                                    Response.Offers = new List<FamilyOffer>();
+                                }
                                 FamilyOffer oNewFamilyOffer = new FamilyOffer();
                                 oNewFamilyOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
                                 if (Offer.OfferType == "UNLIMITED_MINUTES")
@@ -408,7 +412,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.PromoCode = null;
                                 oNewFamilyOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
-                                if ((ApplayedOffer == null || ApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((ApplayedOffer == null || ApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewFamilyOffer.IsApplied = true;
                                 Response.Offers.Add(oNewFamilyOffer);
 
@@ -757,7 +761,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus!=0) || x.ReservationStatus == (int)ReservationType.initial));
                         if (oBooked_Numbers != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();

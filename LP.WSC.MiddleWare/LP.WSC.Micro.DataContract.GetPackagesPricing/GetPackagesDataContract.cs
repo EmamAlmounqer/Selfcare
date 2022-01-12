@@ -29,6 +29,9 @@ namespace LP.WSC.Micro.DataContract.GetPackagesPricing
         public decimal DiscountedPriceVATExc { set; get; }
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public int CommitmentPeriod { set; get; }
+
 
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
@@ -41,5 +44,15 @@ namespace LP.WSC.Micro.DataContract.GetPackagesPricing
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetPackagesByProductCodesData : ReturnResponse
+    {
+        [DataMember]
+        public List<PackagesPricingTable> PackagesPricingTable { set; get; }
+
+        [DataMember]
+        public int ProductCode { set; get; }
     }
 }

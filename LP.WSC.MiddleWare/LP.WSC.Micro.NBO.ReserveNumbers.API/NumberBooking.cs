@@ -473,7 +473,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             }
             List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
-            if(Customeroffer!=null && Customeroffer.Count>0)
+            if (Customeroffer != null && Customeroffer.Count > 0)
             {
                 Customeroffer.ForEach(x => x.BookedNumberId = booked_numbers.ID);
                 db.SaveChanges();
@@ -481,6 +481,52 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
+
+            
+            try
+            {
+                using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
+                {
+                    int productCode = productList.FirstOrDefault().ProductCode;
+                    PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
+                    if (promotionDetails.PromotionBenefit.RenewablePackage != null)
+                    {
+                        string servicesIDs = string.Join(",", promotionDetails.PromotionBenefit.RenewablePackage.ServiceIDs);
+
+                        db.UserSelectedPlan.Add(new UserSelectedPlan()
+                        {
+                            RegId = registration.ID,
+                            MSISDN = MSISDN,
+                            BookedNumberId = booked_numbers.ID,
+                            CreationDate = DateTime.Now,
+                            SubscriptionTypeIDs = servicesIDs,
+                            ProductCode = productCode.ToString(),
+                            PromotionId = vanityDetails.PromotionID
+                        });
+
+
+                        Booked_Numbers booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_numbers.ID && x.RegId == registration.ID);
+                        if (booked_number != null)
+                        {
+                            booked_number.ProductCode = productCode.ToString();
+                        }
+
+                        Registration reg = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
+                        if (reg != null)
+                        {
+                            registration.ProductCode = productCode.ToString();
+                        }
+
+
+                        db.SaveChanges();
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+
             return 0;
         }
 

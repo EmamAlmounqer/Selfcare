@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
             else
             {
                 searchPattern = searchPattern.Replace(PATTERN_SYMBOL, ".");
-                
+
             }
 
             numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
                 Last3Digits = searchPattern.Substring(searchPattern.Length - 3);
             else
                 Last3Digits = searchPattern;
-            if (Last3Digits.Distinct().Count() == 1)
+            if (Last3Digits.Distinct().Count() == 1 /*&& Last3Digits.Count() > 1*/)
             {
                 searchPattern = Last3Digits.Remove(Last3Digits.Length - 1, 1);
                 searchPattern = First3DigitsForClosestNumber + searchPattern + STAR;

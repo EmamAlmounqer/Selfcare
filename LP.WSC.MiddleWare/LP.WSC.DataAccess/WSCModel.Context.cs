@@ -228,6 +228,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
         public virtual DbSet<AddOn> AddOn { get; set; }
+        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
         public virtual DbSet<CustomersAllowanceRequests> CustomersAllowanceRequests { get; set; }
         public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
@@ -235,6 +236,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomersOffers> CustomersOffers { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
+        public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
+        public virtual DbSet<Governorates> Governorates { get; set; }
+        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
+        public virtual DbSet<IdentityImages> IdentityImages { get; set; }
+        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
     }
 }

@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -186,6 +186,8 @@
     <Compile Include="CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
+    <Compile Include="eNETIntegration\eNETContract.cs" />
+    <Compile Include="eNETIntegration\eNetWrapper.cs" />
     <Compile Include="General\BaseSwaggerConfig.cs" />
     <Compile Include="General\CustomExceptions.cs" />
     <Compile Include="General\ActionMonitoringModule.cs" />
@@ -220,6 +222,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>LogsModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="MNPIntegration\MNPContract.cs" />
+    <Compile Include="MNPIntegration\MNPWrapper.cs" />
     <Compile Include="MNPValidation\MNPValidation.cs" />
     <Compile Include="NotificationIntegration\NotificationContract.cs" />
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
@@ -1222,6 +1226,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
@@ -1233,18 +1238,17 @@
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">

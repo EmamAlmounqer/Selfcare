@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.Login.API
             bool TakingPassword = false;
             UserProfileData = null;
             string OwnerEmail;
-            string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
+            string NewSessionId = HttpClientContext.Get("APISessionId");
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -180,6 +180,7 @@ namespace LP.WSC.Micro.Login.API
                     }
 
                     //add this code for checking, if the email  had commited or initial numbers
+                    //to avoid infinte loop and prevent code to call registeration more than 1 time
 
                     if (hadbookednumber == false)
                     {
@@ -1639,7 +1640,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null) user.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                    if (user.ProductCode == null) user.ProductCode =  productList.FirstOrDefault().ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

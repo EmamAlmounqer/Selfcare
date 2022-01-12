@@ -13,6 +13,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -196,6 +197,43 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Response.TotalAmountVatExcluded += summary.CostVATex;
                         Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
                         Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
+                    }
+                }
+
+                if (Response.NumberDetails!=null && Response.NumberDetails.IsMNP)
+                {
+                    Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                    if (IseNET)
+                    {
+                        if (Response.NumberDetails.MSISDN != null)
+                        {
+                            string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                            var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                            Dictionary<string, string> dict = new Dictionary<string, string>();
+                            foreach (var item in prefixesList)
+                            {
+                                dict.Add(item[0], item[1]);
+                            }
+
+                            List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                            var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
+                            eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = Response.NumberDetails.MSISDN, DonorId = donor.DonorId.ToString() });
+                            Response.OutstandingAmount = accountVerification.CurrentBalance;
+                        }
+                    }
+                }
+
+                using (POPlanServices client = new POPlanServices())
+                {
+                    string prodCode = (Response.SavedPlans.Any() ? Response.SavedPlans.FirstOrDefault().ProductCode : "1");
+                    ResultCode Result;
+                    List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), isIncludePromotion, out Result);
+
+                    if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        if (packagePriceList.Count() > 0)
+                            Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
                     }
                 }
 
@@ -562,7 +600,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                                 if (promoForLater != null)
                                 {
-                                    
+
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                     if (promoCode != null && promoCode.PluginCode != null)
                                     {

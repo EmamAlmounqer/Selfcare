@@ -29,6 +29,11 @@ namespace LP.WSC.Micro.MNP.API
         private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
+
+        private static int MNP_Length_With_COUNTRY_CODE = Convert.ToInt16(ConfigurationManager.AppSettings["MNP_Length_With_COUNTRY_CODE"]);
+        private static int MNP_Length_WithOut_COUNTRY_CODE = Convert.ToInt16(ConfigurationManager.AppSettings["MNP_Length_WithOut_COUNTRY_CODE"]);
+
 
 
         public MNPResponse GetMNPOTP(string MSISDN)
@@ -217,7 +222,7 @@ namespace LP.WSC.Micro.MNP.API
                 ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
                 OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
                 ///////////////////////////////////////////////////////////////////////////////////
-                if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
+                if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == MNP_Length_With_COUNTRY_CODE) || (MNPNumber.StartsWith("05") && MNPNumber.Length == MNP_Length_WithOut_COUNTRY_CODE))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))
                     {
@@ -235,7 +240,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                            if ( IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                             {
                                 if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                 {
@@ -261,6 +266,11 @@ namespace LP.WSC.Micro.MNP.API
                                     NumberBookingCode = bookingCode
 
                                 };
+
+                                if(string.IsNullOrEmpty(UserRegistration.Email))
+                                {
+                                    MNPBookedNumber.Email = UserRegistration.Email;
+                                }
 
 
                                 db.Booked_Numbers.Add(MNPBookedNumber);

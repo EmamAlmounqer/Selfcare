@@ -203,8 +203,9 @@ namespace LP.WSC.Micro.ShipaCallBack
                 //string RequestDevice = db.WSCAPISession.FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.APIKey == "DeviceID").APIValue;
                 //-------------------------------------------
                 //----------------------New Table-------------
-                string RequestSessionid = db.WSCSession.Include("WSCSessionData").OrderByDescending(s => s.ID).FirstOrDefault(s => s.WSCSessionData.FirstOrDefault(x => x.APIValue == UserInformation.ID.ToString()) != null && s.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null).WSCAPISessionID;
-                string RequestDevice = db.WSCSession.Include("WSCSessionData").FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID") != null).WSCSessionData.FirstOrDefault().APIValue;
+                int SessionId = db.WSCSessionData.OrderByDescending(s => s.ID).FirstOrDefault(s => s.APIKey == "RegId" && s.APIValue == UserInformation.ID.ToString()).SessionID;
+                WSCSession RequestSession = db.WSCSession.FirstOrDefault(s => s.ID == SessionId);
+                string RequestDevice = db.WSCSessionData.FirstOrDefault(s => s.SessionID == RequestSession.ID && s.APIKey == "DeviceID").APIValue;
                 //-------------------------------------------
 
                 if (!ActiveNumber)//------- Main Account to Activate ------------------------
@@ -217,7 +218,7 @@ namespace LP.WSC.Micro.ShipaCallBack
                     ConfirmationRequest.AddHeader("Content-Type", "application/json");
                     ConfirmationRequest.AddHeader("Virgin-Device-Id", RequestDevice /*HttpClientContext.Get("Virgin-Device-Id")*/);
                     ConfirmationRequest.AddHeader("Channelid", "Android" /*HttpClientContext.Get("ChannelID")*/);
-                    ConfirmationRequest.AddHeader("Sessionid", RequestSessionid /*HttpClientContext.Get("APISessionId")*/);
+                    ConfirmationRequest.AddHeader("Sessionid", RequestSession.WSCAPISessionID /*HttpClientContext.Get("APISessionId")*/);
                     ConfirmationRequest.AddHeader("Userip", "1.1.1.1"/*HttpClientContext.Get("UserIP")*/);
                     ConfirmationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
@@ -284,7 +285,7 @@ namespace LP.WSC.Micro.ShipaCallBack
                     SummaryRequest.AddHeader("Content-Type", "application/json");
                     SummaryRequest.AddHeader("Virgin-Device-Id", RequestDevice/*HttpClientContext.Get("Virgin-Device-Id")*/);
                     SummaryRequest.AddHeader("Channelid", "Android"/* HttpClientContext.Get("ChannelID")*/);
-                    SummaryRequest.AddHeader("Sessionid", RequestSessionid/*HttpClientContext.Get("APISessionId")*/);
+                    SummaryRequest.AddHeader("Sessionid", RequestSession.WSCAPISessionID/*HttpClientContext.Get("APISessionId")*/);
                     SummaryRequest.AddHeader("Userip", "1.1.1.1"/*HttpClientContext.Get("UserIP")*/);
                     SummaryRequest.AddParameter("UIProcess", "family,iot", ParameterType.QueryString);
                     SummaryRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);

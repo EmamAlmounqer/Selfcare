@@ -230,7 +230,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 oneTimeRechargeByCardLog.ServicePaymentId = obj.ID;
                                 db.SaveChanges();
-                                if (Convert.ToInt32(paymentresponse.Status) == 9)
+                                if (Convert.ToInt32(paymentresponse.Status) == 9 || Convert.ToInt32(paymentresponse.Status) == 14)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);

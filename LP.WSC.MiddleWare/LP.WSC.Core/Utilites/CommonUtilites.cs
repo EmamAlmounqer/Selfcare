@@ -1544,7 +1544,42 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.OCRSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SignatureSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                         }
                     }
                     catch (Exception ex)
@@ -1566,6 +1601,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagsList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
@@ -1611,7 +1647,7 @@ namespace LP.WSC.Core.Utilites
                 //Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
-                List <Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
                     try
@@ -1947,14 +1983,50 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.EsimSelected:
-                               
+
                                 if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.OCRSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SignatureSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -1979,6 +2051,7 @@ namespace LP.WSC.Core.Utilites
                 DeliveryRequest delivery = new DeliveryRequest();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagsList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
                 delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
@@ -2054,7 +2127,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PlanSelected:
                                 if (SimActivated == true)
                                     break;
-                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId && (p.SubscriptionTypeIDs!="2,1" && p.SubscriptionTypeIDs != "1,2")))
+                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId && (p.SubscriptionTypeIDs != "2,1" && p.SubscriptionTypeIDs != "1,2")))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2209,16 +2282,51 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if ( db.UserSelectedPlan.Any(x=>x.RegId==RegId && x.ServicePaymentId!=null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
-                           
+                            case (int)FlowStatusFlags.OCRSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SignatureSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
 
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
 
                                 break;
@@ -2244,6 +2352,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<CustomerFlowStatusFlags> CustomerFlowStatusFlagList = db.CustomerFlowStatusFlags.Where(x => x.RegId == RegId).ToList();
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
@@ -2288,7 +2397,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 //Response = readCustomerResponse;
                 #endregion
-                List<Booked_Numbers> number = db.Booked_Numbers.Where(x=>x.RegId== RegId).ToList();
+                List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == RegId).ToList();
                 CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
@@ -2327,7 +2436,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment|| p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
                                 foreach (ServicePayment payment in payments)
                                 {
                                     if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
@@ -2406,7 +2515,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now || (p.ReservationStatus == (int)ReservationType.commit && p.BookingExpiryDate > DateTime.Now && p.BookingStatus==0) ) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && p.Booked_Numbers.BookingStatus == 0)))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now || (p.ReservationStatus == (int)ReservationType.commit && p.BookingExpiryDate > DateTime.Now && p.BookingStatus == 0)) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && p.Booked_Numbers.BookingStatus == 0)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2520,7 +2629,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.SimAttached:
                                 if (AgeRange != null && AgeRange.Booked_Numbers != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                 {
-                                    if (db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IsESIM == true && p.IsValid == true&& p.BookedNumberID== AgeRange.BookedNumberId) || db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IMSI != null && p.IsValid == true && p.BookedNumberID == AgeRange.BookedNumberId))
+                                    if (db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IsESIM == true && p.IsValid == true && p.BookedNumberID == AgeRange.BookedNumberId) || db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IMSI != null && p.IsValid == true && p.BookedNumberID == AgeRange.BookedNumberId))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -2529,9 +2638,30 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.OCRSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SignatureSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -2596,7 +2726,7 @@ namespace LP.WSC.Core.Utilites
                 //    Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
                 //}
                 #region CheckDeliveryInfo
-                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+               // bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
                 bool IsTripEnded = false;
                 bool isSocialLogin = false;
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
@@ -3586,7 +3716,12 @@ namespace LP.WSC.Core.Utilites
         IsAgeRangeSelected = 68,
         [EnumMember]
         IsFamilyPlanSelected = 69,
-
+        [EnumMember]
+        OCRSubmitted = 70,
+        [EnumMember]
+        SignatureSubmitted = 71,
+        [EnumMember]
+        AddressSubmitted = 72
     }
     public enum ScannedDocumentPageID
     {
@@ -3822,7 +3957,7 @@ namespace LP.WSC.Core.Utilites
             //var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
             //--------------------------------------------------
             //-------------------New Table----------------------
-            var userSession = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y => y.APIValue == regLoginProviderItem.RegId.ToString()) != null && z.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId") != null);
+            var userSession = db.WSCSession./*Include("WSCSessionData").*/FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y => y.APIValue == regLoginProviderItem.RegId.ToString()) != null && z.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId") != null);
             //--------------------------------------------------
 
             if (userSession != null)
@@ -4425,6 +4560,20 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         CashBack = 4
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdentityImageType
+    {
+        [EnumMember]
+        SignatureOnID = 1,
+        [EnumMember]
+        FrontPageDocument = 2,
+        [EnumMember]
+        BackPageDocument = 3,
+        [EnumMember]
+        UserSignature = 4
     }
 
     public static class SREPaymentActions

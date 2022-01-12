@@ -939,6 +939,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             if (services != null && services.Count > 0)
                             {
                                 string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+
+                                
                                 foreach (Service service in services)
                                 {
 

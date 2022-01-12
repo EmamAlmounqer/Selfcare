@@ -56,7 +56,7 @@ namespace LP.WSC.WindowsHost
                     Stopwatch sw = new Stopwatch();
                     sw.Start();
                     List<Booked_Numbers> reservedNumbers =
-                        context.Booked_Numbers.Include("Registration").Where(
+                        context.Booked_Numbers/*.Include("Registration")*/.Where(
                             x =>
                                 x.BookingExpiryDate < DateTime.Now &&
                                (x.ReservationStatus == (int)ReservationType.initial ||
@@ -178,6 +178,10 @@ namespace LP.WSC.WindowsHost
                             bool IsSendEmailNeeded = (number.ReservationStatus == (int)ReservationType.commit || number.ReservationStatus == (int)ReservationType.CommitedWaitingPayment);
                             number.ReservationStatus = (int)ReservationType.autoCancel;
                             number.CancelReservationTime = DateTime.Now;
+
+                            
+                            CancelUserSelectedPlanWithVanityNumber(number.RegId);
+
                             //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
                             context.SaveChanges();
                             //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
@@ -200,9 +204,36 @@ namespace LP.WSC.WindowsHost
                 {
                     number.ReservationStatus = (int)ReservationType.autoCancel;
                     number.CancelReservationTime = DateTime.Now;
+                    
+                    CancelUserSelectedPlanWithVanityNumber(number.RegId);
                     context.SaveChanges();
                 }
             }
+        }
+
+        public static bool CancelUserSelectedPlanWithVanityNumber(int? regId)
+        {
+            try
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    UserSelectedPlan userOldPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && p.PromotionId != null);
+                    
+                    int? promoID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial).VanityLevels.PromotionID;
+                    
+                    if (userOldPlan != null && userOldPlan.ServicePaymentId == null && (userOldPlan.PromotionId != null && userOldPlan?.PromotionId == promoID))
+                    {
+                        db.UserSelectedPlan.Remove(userOldPlan);
+                        db.SaveChanges();
+                    }
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                return true;
+            }
+
         }
 
         #endregion Method :: CancelReservation
@@ -245,6 +276,8 @@ namespace LP.WSC.WindowsHost
                             }
                             number.ReservationStatus = (int)ReservationType.autoCancel;
                             number.CancelReservationTime = DateTime.Now;
+                            
+                            CancelUserSelectedPlanWithVanityNumber(number.RegId);
                             //UpdatePromoCode(number.PromotionID ?? 0);
                             //that was Commited becuse the Change that Happend On the App Flow Select plan first 
                             //if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
@@ -268,6 +301,8 @@ namespace LP.WSC.WindowsHost
                 {
                     number.ReservationStatus = (int)ReservationType.autoCancel;
                     number.CancelReservationTime = DateTime.Now;
+                    
+                    CancelUserSelectedPlanWithVanityNumber(number.RegId);
                     context.SaveChanges();
                     using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                     {

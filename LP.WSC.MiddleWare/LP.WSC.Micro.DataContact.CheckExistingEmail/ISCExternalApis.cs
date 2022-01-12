@@ -103,6 +103,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         bool IsCustomerDownloadedApp(string MSISDN);
         [OperationContract]
         PaymentTestToolResponse PaymentTestTool(string Regids);
+        [OperationContract]
+        booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId);
+
 
         /// <summary>
         /// Get registration info
@@ -224,5 +227,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         //bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode);
         //[OperationContract]
         //bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, int DeliveryCount, out int responseCode);
+
+        [OperationContract]
+        CustomerIdentityResponse CustomerIdentity(string email);
     }
 }

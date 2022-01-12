@@ -11,6 +11,7 @@ using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -151,17 +152,35 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             //    return Response;
             //}
-
-
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
-            int responseCode = -1;
-            bool isPlansPaid;
-            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
-
             BookedNumber details = new BookedNumber();
             List<SubscriptionType> Promotions = new List<SubscriptionType>();
+            int responseCode = -1;
+            bool isPlansPaid;
             bool isPlanPaid = false;
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
+            var summary = new SummaryResult();
+            Parallel.Invoke(() =>
+            {
+                Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
+
+            },
+                       () =>
+                       {
+                           Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
+                       },
+                       () =>
+                       {
+                           summary = GetSummary();
+                       }
+                       );
+
+
+
+            //Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
+
+
+
+           // Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
             Response.Promotions = Promotions;
             Response.isPlanPaid = isPlanPaid;
             if (Response.NumberDetails == null)
@@ -185,7 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
                 // Get Extras
 
-                var summary = GetSummary();
+                //var summary = GetSummary();
                 if (summary != null)
                 {
                     Response.Extras = summary.Extras;
@@ -530,10 +549,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     if (PromoDetailsList[0] == "Mix" || PromoDetailsList[0] == "Pack") Code = PromoDetailsList[1];
                     else planId = Convert.ToInt16(PromoDetailsList[1]);
-                    
+
                     //------------------------------
                     var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus==3|| x.ReservationStatus==1));
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
                     if (bookednumber == null)
                     {
                         return new DataContract.SaveSelectedPlansV3.booleanResult
