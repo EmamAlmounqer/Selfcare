@@ -411,4 +411,78 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal Value { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class PackSubscribeResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<AddedPromotions> AddedPromotions { set; get; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class AddedPromotions
+    {
+        [DataMember]
+        public string Type { get; set; }
+        
+        [DataMember]
+        public string Value { set; get; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class PromotionsValue
+    {
+        [DataMember]
+        public int ID { get; set; }
+        
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public string Unit { get; set; }
+        
+        [DataMember]
+        public long Value { get; set; }
+
+        [DataMember]
+        public double Duration { get; set; }
+
+        [DataMember]
+        public int Commitment { get; set; }
+        
+        [DataMember]
+        public int PromotionDuration { get; set; }
+        
+        [DataMember]
+        public bool AlreadyUsed { get; set; }
+        
+        [DataMember]
+        public bool AlreadyStarted { get; set; }
+        
+        [DataMember]
+        public double Worth { get; set; }
+        
+        [DataMember]
+        public bool IsOptional { get; set; }
+        
+        [DataMember]
+        public bool IsSelected { get; set; }
+        
+        [DataMember]
+        public string GroupName { get; set; }
+        
+        [DataMember]
+        public string WalletTopupTriggerValue { get; set; }
+
+        [DataMember]
+        public bool IsDouble { get; set; }
+    
+}
+
 }
