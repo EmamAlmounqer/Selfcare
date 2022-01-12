@@ -23,6 +23,7 @@ namespace LP.WSC.DataAccess
         public int Id { get; set; }
         public int AgeRangeId { get; set; }
         public string AgeRange { get; set; }
+        public bool IsPreselected { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }

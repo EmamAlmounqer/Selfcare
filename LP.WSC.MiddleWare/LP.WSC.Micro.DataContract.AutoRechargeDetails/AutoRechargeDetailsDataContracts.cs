@@ -123,9 +123,9 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
     [DataContract]
     public class AvailableTopupDenominationsResponse : ReturnResponse
     {
+
         [DataMember(EmitDefaultValue = false)]
         public List<denomination> DenominationsAutoTopUp { set; get; }
-
         [DataMember(EmitDefaultValue = false)]
         public List<denomination> DenominationsTopUp { set; get; }
     }
@@ -141,6 +141,35 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
 
         [DataMember]
         public decimal WalletTopupTriggerValue{ set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailableTopupDenominationsResponseV2 : ReturnResponse
+    {
+       
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<denominationV2> DenominationsTopUp { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class denominationV2
+    {
+        [DataMember]
+        public double Value { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+
+        [DataMember]
+        public decimal WalletTopupTriggerValue { set; get; }
+
+        [DataMember]
+        public decimal BonusTopup { set; get; }
+
+        
 
     }
 }

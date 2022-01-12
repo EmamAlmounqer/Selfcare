@@ -241,6 +241,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Governorates> Governorates { get; set; }
         public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
         public virtual DbSet<IdentityImages> IdentityImages { get; set; }
+        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
         public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
         public virtual DbSet<InstantCommissionRequest> InstantCommissionRequest { get; set; }
     }
