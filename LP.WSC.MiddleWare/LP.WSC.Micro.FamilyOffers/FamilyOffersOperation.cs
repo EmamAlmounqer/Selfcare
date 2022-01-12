@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             bool _IsApplied = false;
                             if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
                             {
-                                int? Promo = OffersList.Select(x => x.PromotionId).FirstOrDefault();
+                                int? Promo = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId;
 
                                 if (ApplayedOffer.Where(x => x.PromotionId == Promo) != null && ApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {
@@ -185,17 +185,17 @@ namespace LP.WSC.Micro.FamilyOffers
                                 new FamilyOffer()
                                 {
                                     PromotionId=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
-                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    NavigationKey=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan.Unit,
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable = true,
-                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    GroupName=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
@@ -209,17 +209,17 @@ namespace LP.WSC.Micro.FamilyOffers
                                 new FamilyOffer()
                                 {
                                     PromotionId=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
-                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    NavigationKey=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
                                     Name = "eSim Double Plan",
                                     Unit = "BYTES",
                                     Value=0,
                                     IsApplied=_IsApplied,//SimType?.IsESIM??false,
                                     IsEligible=false,
                                     IsOfferRemovable = true,
-                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    GroupName=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
@@ -244,17 +244,17 @@ namespace LP.WSC.Micro.FamilyOffers
                                 new FamilyOffer()
                                 {
                                     PromotionId=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
-                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    NavigationKey=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan?.Unit,
                                     Value=0,//promotionBenefit.FreePlan?.Value,
                                     IsApplied=_IsApplied,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable = true,
-                                    GroupName = OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    GroupName = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
@@ -301,17 +301,17 @@ namespace LP.WSC.Micro.FamilyOffers
                                 new FamilyOffer()
                                 {
                                     PromotionId=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
-                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    NavigationKey=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan.Unit,
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//SimType?.IsESIM ?? false,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable = true,
-                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    GroupName=OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
