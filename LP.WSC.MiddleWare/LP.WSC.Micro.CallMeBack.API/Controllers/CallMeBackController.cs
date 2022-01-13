@@ -15,12 +15,12 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
     public class CallMeBackController : ApiControllerMaster
     {
 
-        [Route("DestionationNumber")]
+        [Route("Submit")]
         [HttpPost]
-        public AddDestionationNumbersResponse AddDestionationNumbers(string MSISDN)
+        public AddDestionationNumbersResponse Submit(string DestionationNumber)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", DestionationNumber } };
             AddDestionationNumbersResponse returnParam = new AddDestionationNumbersResponse();
             WebAPIResponse faildresponse;
             //using (Audit audit = new Audit(param, () => returnParam))
@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
         }
 
         [Route("History")]
-        [HttpPost]
+        [HttpGet]
         public CallMeBackHistoryResponse CallMeBackHistory()
         {
             var outParam = new Dictionary<string, object>();
@@ -111,8 +111,8 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
 
                 //}
                 returnParam.CallMeBackHistory = new List<string>();
-                returnParam.CallMeBackHistory.Add("966XXXXXXXX1");
-                returnParam.CallMeBackHistory.Add("966XXXXXXXX2");
+                returnParam.CallMeBackHistory.Add("966571234561");
+                returnParam.CallMeBackHistory.Add("966571234552");
                 returnParam.Response.Code = 8;
                 outParam.Add("returnParam", returnParam);
             }
