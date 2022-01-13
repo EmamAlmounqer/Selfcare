@@ -422,6 +422,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<string> Zones { set; get; }
 
+        
+
+
 
 
 
@@ -485,8 +488,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Zones { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
-        [DataMember]
-        public SocialChannels SocialChannels { get; set; }
+       
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
         [DataMember]
@@ -495,10 +497,26 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionClass { get; set; }
 
         [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public bool IsVocherPlan { get; set; }
 
+
+
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+       
+
+        [DataMember]
+        public decimal? WalletTopupTriggerValueV2 { get; set; }
+        [DataMember]
+        public string PromotionClass { get; set; }
+
+        [DataMember]
+        public bool IsVocherPlan { get; set; }
 
 
     }
@@ -938,4 +956,17 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal Value { get; set; }
     }
+
+    public enum ServiceFilter
+    {
+        [EnumMember]
+        NoFilter = 0,
+        [EnumMember]
+        HotOffers = 1,
+        [EnumMember]
+        BestSellers = 2,
+        [EnumMember]
+        BestValue = 3,
+    }
+
 }

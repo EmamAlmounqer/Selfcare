@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
                 if (user != null)
                 {
-                    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId==regId && p.BookingStatus==1);
+                    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.BookingStatus == 1);
                     if (number == null)
                     {
                         Access accessrecord = db.Access.FirstOrDefault(a => a.Booked_Numbers.BookedNumber == MSISDN && a.AccessTypeID == 1);
@@ -109,41 +109,52 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     return Response;
                 }
                 parentNumber = number.Access.FirstOrDefault(x => x.AccessTypeID == 1)?.Registration.Booked_Numbers.FirstOrDefault(p => p.IsPrimary);
-            }
-            //using (WSCEntities db = new WSCEntities())
-            //{
-            //    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
-            //    if (number == null)
-            //    {
-            //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            //        return Response;
-            //    }
-            //}
 
-            //string accountNumber = subscribtionDetails.account_number;
-            SubscribtionData subscribtionDetails = null;
-            int NobillResult = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+                //using (WSCEntities db = new WSCEntities())
+                //{
+                //    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+                //    if (number == null)
+                //    {
+                //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                //        return Response;
+                //    }
+                //}
 
-            if (NobillResult == 0)
-            {
                 //string accountNumber = subscribtionDetails.account_number;
-                //ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
-                //try
-                //{
-                //    UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
-                //}
-                //catch
-                //{
-                //    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                //    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                //    return Response;
-                //}
-            }
-            else
-            {
-                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                return Response;
+                SubscribtionData subscribtionDetails = null;
+                int NobillResult = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+                if (NobillResult == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        if (ChangeOwnerHistoryDetails != null)
+                        {
+                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                            {
+                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                            }
+                        }
+                        //------------------------------------------------------------------------------------------------------------------------
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
             }
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));

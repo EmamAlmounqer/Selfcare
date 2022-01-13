@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="97">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="72">
         <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="7.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="14.75" PointY="4.5" />
         <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="17" PointY="4" />
@@ -350,10 +350,20 @@
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-        <EntityTypeShape EntityType="WSCModel.IdentityImages" Width="1.5" PointX="7.5" PointY="130.625" />
-        <EntityTypeShape EntityType="WSCModel.UserIdentity" Width="1.5" PointX="5.25" PointY="129.625" />
+        <EntityTypeShape EntityType="WSCModel.ChangeOwnerHistory" Width="1.5" PointX="7.5" PointY="90.5" />
+        <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.GovernorateAreas" Width="1.5" PointX="5.25" PointY="134.5" />
+        <EntityTypeShape EntityType="WSCModel.Governorates" Width="1.5" PointX="3" PointY="134.625" />
+        <EntityTypeShape EntityType="WSCModel.IdentityAddresses" Width="1.5" PointX="7.5" PointY="129.875" />
+        <EntityTypeShape EntityType="WSCModel.IdentityImages" Width="1.5" PointX="7.5" PointY="134.625" />
+        <EntityTypeShape EntityType="WSCModel.UserIdentity" Width="1.5" PointX="5.25" PointY="129.5" />
+        <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_Governorates" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_UserIdentity" />
         <AssociationConnector Association="WSCModel.FK_IdentityImages_UserIdentity" />
         <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" />
+        <EntityTypeShape EntityType="WSCModel.ImagesLookup" Width="1.5" PointX="13.375" PointY="30.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

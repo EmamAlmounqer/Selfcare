@@ -2707,6 +2707,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             packs.CanBuyAgain = true;
 
                     }
+                    else packs.CanBuyAgain = false;
+
                     if (PackCountries.Count > 0)
                     {
                         packs.Countries = PackCountries.Distinct().ToList();
@@ -2727,7 +2729,6 @@ namespace LP.WSC.Micro.GetPlans.API
             responseCode = "000";
             return CurrentPacksResponseobj;
         }
-
         //public CurrentPacksResponse GetCurrentPacks(string MSISDN, int regId, bool isIncludePromotion, out string responseCode)
         //{
         //    NextRenewalDetails nextrenewaldetails = new NextRenewalDetails();

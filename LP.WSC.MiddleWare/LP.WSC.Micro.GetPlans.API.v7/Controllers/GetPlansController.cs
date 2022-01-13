@@ -18,7 +18,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     public class GetPlansController : ApiControllerMaster
     {
 
-       
+    
 
         [Route("AvailablePacks")]
         [HttpGet]

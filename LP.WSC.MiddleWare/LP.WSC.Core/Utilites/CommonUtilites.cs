@@ -1565,6 +1565,21 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                         }
                     }
                     catch (Exception ex)
@@ -1995,6 +2010,21 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2269,6 +2299,21 @@ namespace LP.WSC.Core.Utilites
                                     UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
                                     if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -3674,7 +3719,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         OCRSubmitted = 70,
         [EnumMember]
-        SignatureSubmitted = 71
+        SignatureSubmitted = 71,
+        [EnumMember]
+        AddressSubmitted = 72
     }
     public enum ScannedDocumentPageID
     {

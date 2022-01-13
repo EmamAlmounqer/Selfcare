@@ -202,6 +202,9 @@
     <Compile Include="ChangeNumberLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ChangeOwnerHistory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ChangeSpendingLimitLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -430,6 +433,12 @@
     <Compile Include="GetVoucherRefills_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
+    <Compile Include="GovernorateAreas.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Governorates.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="HDPActivationArea.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -457,13 +466,22 @@
     <Compile Include="HomeScreenNotificationButton.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="IdentityAddresses.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="IdentityImages.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="IDType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ImagesLookup.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="IncreaseCreditLimitByCardLog.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstantCommissionRequest.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Latency.cs">

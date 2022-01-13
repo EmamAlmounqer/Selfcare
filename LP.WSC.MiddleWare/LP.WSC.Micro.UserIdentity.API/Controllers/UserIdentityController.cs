@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
                 {
                     using (UserIdentityOperation userIdentityOperation = new UserIdentityOperation())
                     {
-                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName,SecondName,ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature);
+                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserIdentityOCRData");
@@ -291,8 +291,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
                         //returnParam.Age = "30";
 
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CheckEligiiblityStatus");
-                        returnParam.Response.Code = 8;
+                        audit.NotifyOutputParameters(outParam, "", "UserIdentityCheckEligiiblityStatus");
                     }
                 }
                 catch (FaultException ex)
@@ -353,7 +352,169 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
+        [Route("GetGovernoratesAreas")]
+        [HttpGet]
+        public List<GovernoratesAreasResponse> GetGovernoratesAreas()
+        {
+            var param = new Dictionary<string, object>();
 
+            var outParam = new Dictionary<string, object>();
+            List<GovernoratesAreasResponse> returnParam = new List<GovernoratesAreasResponse>();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                ResponseResult ListResult = new ResponseResult();
 
+                try
+                {
+                    using (UserIdentityOperation userIdentityOperation = new UserIdentityOperation())
+                    {
+                        returnParam = userIdentityOperation.GetGovernoratesAreas(out ListResult);
+
+                        outParam.Add("ListResult", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "UserIdentityGetGovernoratesAreas");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    ListResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    ListResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    ListResult = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (ListResult.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("SubmitAddress")]
+        [HttpPost]
+        public SubmitAddressResponse SubmitAddress(string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor = "", string Direction = "")
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("GovernorateID ", GovernorateID);
+            param.Add("AreaID", AreaID);
+            param.Add("Area", Area);
+            param.Add("Block", Block);
+            param.Add("Street", Street);
+            param.Add("Building", Building);
+            param.Add("Floor", Floor);
+            param.Add("Direction", Direction);
+
+            var outParam = new Dictionary<string, object>();
+            SubmitAddressResponse returnParam = new SubmitAddressResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (UserIdentityOperation userIdentityOperation = new UserIdentityOperation())
+                    {
+                        returnParam = userIdentityOperation.SubmitAddress(GovernorateID, AreaID, Area, Block, Street, Building, Floor, Direction);
+
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "UserIdentitySubmitAdress");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
     }
 }

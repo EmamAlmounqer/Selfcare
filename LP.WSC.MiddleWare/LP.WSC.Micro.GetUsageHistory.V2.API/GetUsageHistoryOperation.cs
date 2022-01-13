@@ -1293,6 +1293,16 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     try
                     {
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        if (ChangeOwnerHistoryDetails != null)
+                        {
+                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                            {
+                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                            }
+                        }
+                        //------------------------------------------------------------------------------------------------------------------------
                     }
                     catch
                     {
@@ -1611,7 +1621,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Destination = call.ano,
                         Cost = call.amount,
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
-                        SourceChannel= "OTHER"
+                        SourceChannel = "OTHER"
 
                     });
                     Id = Id + 1;
@@ -1681,7 +1691,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
                     Timestamp = record.localtimestamp.ToWSCFormat(),
-                     SourceChannel = "OTHER"
+                    SourceChannel = "OTHER"
                 });
                 Id = Id + 1;
             }
@@ -2153,6 +2163,41 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
 
 
+
+                if (result == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+
+                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        if (ChangeOwnerHistoryDetails != null)
+                        {
+                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                            {
+                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                            }
+                        }
+                       //------------------------------------------------------------------------------------------------------------------------
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+                //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
                 DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime ?? DateTime.Now;
@@ -2198,29 +2243,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         var lastDayOfMonth = FromDate.AddMonths(1).AddDays(-1);
                         ToDate = lastDayOfMonth;
                     }
-                    //else if (filterId == (int)FilterIdType.LastHalfHour)
-                    //{
-                    //    UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
-                    //    UserAccountHistoryRequest request = new UserAccountHistoryRequest();
-                    //    UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
-                    //    GetUsageHistory getUsageHistory = new GetUsageHistory();
-                    //    History NobillData = null;
-                    //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                    //    request.MSISDN = MSISDN;
-                    //    NobillRequest.MSISDN = request.MSISDN;
-                    //    DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                    //    if (varTime < DateTime.Now)
-                    //    {
-
-                    //        NobillRequest.fromDate = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                    //        NobillRequest.toDate = DateTime.Now;
-                    //        NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
-                    //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    //        return Response;
-                    //    }
-
-                    //}
-
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
                         FromDate = UserActivationDateTime;
@@ -2703,12 +2725,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             DownloadUsageSummary results = new DownloadUsageSummary();
             results.DownloadPDFLink = "";
 
-           // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
+            // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
 
 
             string pdfFilePath = @"C:/TestChangesEn.pdf";
             byte[] bytes = System.IO.File.ReadAllBytes(pdfFilePath);
-           // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
+            // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
 
             return results;
 

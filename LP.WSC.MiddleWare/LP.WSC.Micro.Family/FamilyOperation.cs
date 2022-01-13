@@ -1932,7 +1932,7 @@ namespace LP.WSC.Micro.Family
                     Results.AgeRanges = new List<AgeRanges>();
                     foreach (AgeRangeLookup item in lstAgeRangeLookup)
                     {
-                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange });
+                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange,IsPreselected=item.IsPreselected });
                     }
                 }
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
