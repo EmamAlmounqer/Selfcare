@@ -56,10 +56,10 @@ namespace LP.WSC.Micro.Login.API.V2
             using (WSCEntities db = new WSCEntities())
             {
                 //----------------------OldTable---------------
-               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
                 //-------------------------------------
                 //----------------------NewTable---------------
-                userSessions = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(p=>p.APIKey == "RegId")!=null);
+                userSessions = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(p => p.APIKey == "RegId") != null);
                 //-------------------------------------
 
             }
@@ -160,31 +160,31 @@ namespace LP.WSC.Micro.Login.API.V2
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(Password))
                 {
-                    //if (!isSocial)
-                    //{
-                    if (user != null)
+                    if (!isSocial)
                     {
-                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
-                    }
-
-                    //add this code for checking, if the email  had commited or initial numbers
-
-                    if (hadbookednumber == false)
-                    {
-
-                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
-
-                        if (bookednumber == null)
+                        if (user != null)
                         {
-                            hadbookednumber = true;
+                            hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
                         }
 
+                        //add this code for checking, if the email  had commited or initial numbers
+
+                        if (hadbookednumber == false)
+                        {
+
+                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+
+                            if (bookednumber == null)
+                            {
+                                hadbookednumber = true;
+                            }
+
+                        }
                     }
-                    //}
-                    //else
-                    //{
-                    //    hadbookednumber = true;
-                    //}
+                    else
+                    {
+                        hadbookednumber = true;
+                    }
                 }
                 else
                 {
@@ -612,7 +612,6 @@ namespace LP.WSC.Micro.Login.API.V2
 
         public LoginData SocialLogin(string token, string tokenSecret, SocialMediaType socialMediaType, string lang)
         {
-
             LoginData logindata = new LoginData();
             int registrationID;
             int socialRegistrationID;
