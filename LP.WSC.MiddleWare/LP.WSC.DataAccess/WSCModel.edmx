@@ -155,6 +155,7 @@ warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a pr
           <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
           <Property Name="AgeRangeId" Type="int" Nullable="false" />
           <Property Name="AgeRange" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="IsPreselected" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="AllowanceRequestTypes">
           <Key>
@@ -1070,6 +1071,13 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ArabicDescription" Type="nvarchar" MaxLength="100" />
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="ImagesLookup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="IncreaseCreditLimitByCardLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -1081,6 +1089,21 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="PaymentTransactionID" Type="int" />
           <Property Name="CheckPaymentDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="InstantCommissionRequest">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="IMSI" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="InstantCommissionType" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="RequestDetails" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="EventRegistered" Type="bit" Nullable="false" />
+          <Property Name="Evaluated" Type="bit" Nullable="false" />
+          <Property Name="IsPaymentTransferred" Type="bit" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="LogID" Type="int" />
         </EntityType>
         <EntityType Name="Latency">
           <Key>
@@ -2734,6 +2757,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Booked_Numbers_SimReplacement">
           <End Role="SimReplacement" Type="Self.SimReplacement" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
@@ -4215,7 +4250,9 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="IdentityAddresses" EntityType="Self.IdentityAddresses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IdentityImages" EntityType="Self.IdentityImages" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IDType" EntityType="Self.IDType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ImagesLookup" EntityType="Self.ImagesLookup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="Self.IncreaseCreditLimitByCardLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="InstantCommissionRequest" EntityType="Self.InstantCommissionRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Latency" EntityType="Self.Latency" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Log" EntityType="Self.Log" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LoginProvider" EntityType="Self.LoginProvider" Schema="dbo" store:Type="Tables" />
@@ -4492,6 +4529,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
+            <End Role="Registration" EntitySet="Registration" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="Self.FK_Booked_Numbers_SimReplacement">
@@ -5709,6 +5750,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserIdentity" EntitySet="UserIdentity" />
           </AssociationSet>
+          <EntitySet Name="ImagesLookup" EntityType="WSCModel.ImagesLookup" />
+          <EntitySet Name="InstantCommissionRequest" EntityType="WSCModel.InstantCommissionRequest" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -9778,6 +9821,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="AgeRangeId" Type="Int32" Nullable="false" />
           <Property Name="AgeRange" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CustomerAgeRange" Relationship="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" FromRole="AgeRangeLookup" ToRole="CustomerAgeRange" />
+          <Property Name="IsPreselected" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="CustomerAgeRange">
           <Key>
@@ -10078,6 +10122,28 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="ImagesLookup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="InstantCommissionRequest">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="IMSI" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="InstantCommissionType" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDetails" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EventRegistered" Type="Boolean" Nullable="false" />
+          <Property Name="Evaluated" Type="Boolean" Nullable="false" />
+          <Property Name="IsPaymentTransferred" Type="Boolean" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LogID" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12697,6 +12763,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="AgeRangeLookup">
             <EntityTypeMapping TypeName="WSCModel.AgeRangeLookup">
               <MappingFragment StoreEntitySet="AgeRangeLookup">
+                <ScalarProperty Name="IsPreselected" ColumnName="IsPreselected" />
                 <ScalarProperty Name="AgeRange" ColumnName="AgeRange" />
                 <ScalarProperty Name="AgeRangeId" ColumnName="AgeRangeId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -12825,6 +12892,30 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
                 <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ImagesLookup">
+            <EntityTypeMapping TypeName="WSCModel.ImagesLookup">
+              <MappingFragment StoreEntitySet="ImagesLookup">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InstantCommissionRequest">
+            <EntityTypeMapping TypeName="WSCModel.InstantCommissionRequest">
+              <MappingFragment StoreEntitySet="InstantCommissionRequest">
+                <ScalarProperty Name="LogID" ColumnName="LogID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="IsPaymentTransferred" ColumnName="IsPaymentTransferred" />
+                <ScalarProperty Name="Evaluated" ColumnName="Evaluated" />
+                <ScalarProperty Name="EventRegistered" ColumnName="EventRegistered" />
+                <ScalarProperty Name="RequestDetails" ColumnName="RequestDetails" />
+                <ScalarProperty Name="InstantCommissionType" ColumnName="InstantCommissionType" />
+                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

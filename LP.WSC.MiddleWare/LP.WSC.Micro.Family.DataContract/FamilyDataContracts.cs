@@ -231,6 +231,11 @@ namespace LP.WSC.Micro.Family.DataContract
         public int ID { set; get; }
         [DataMember]
         public string Value { set; get; }
+
+        [DataMember]
+        public bool IsPreselected { set; get; }
+
+        
     }
 
     [Serializable]

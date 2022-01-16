@@ -556,7 +556,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 }
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, POPromotions,true, out resultCode);
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, POPromotions,false, out resultCode);
                     
                     if (resultCode.ErrorCode == "000" )
                     {

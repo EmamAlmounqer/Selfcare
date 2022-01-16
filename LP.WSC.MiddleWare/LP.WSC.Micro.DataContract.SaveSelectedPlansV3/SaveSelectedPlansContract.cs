@@ -411,4 +411,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal Value { get; set; }
     }
 
+    
+
+
+
+   
+
 }

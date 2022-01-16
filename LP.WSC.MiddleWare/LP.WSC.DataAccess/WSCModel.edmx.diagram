@@ -363,6 +363,7 @@
         <AssociationConnector Association="WSCModel.FK_IdentityAddresses_UserIdentity" />
         <AssociationConnector Association="WSCModel.FK_IdentityImages_UserIdentity" />
         <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" />
+        <EntityTypeShape EntityType="WSCModel.ImagesLookup" Width="1.5" PointX="13.375" PointY="30.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

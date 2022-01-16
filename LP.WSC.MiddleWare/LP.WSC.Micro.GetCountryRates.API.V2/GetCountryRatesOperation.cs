@@ -5,6 +5,7 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.GetCountryRates.API.V2
 {
@@ -188,6 +189,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
 
             //string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
             //if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
