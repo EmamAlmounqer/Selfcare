@@ -12,12 +12,20 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class BQErrorLog
+    public partial class MethodTrace_Archive
     {
         public int ID { get; set; }
-        public string MethodName { get; set; }
-        public string StackTrace { get; set; }
+        public string Name { get; set; }
+        public string ConversationID { get; set; }
+        public string Headers { get; set; }
+        public string Request { get; set; }
+        public string Response { get; set; }
+        public string Application { get; set; }
+        public int TimeElapsed { get; set; }
+        public System.DateTime Timestamp { get; set; }
+        public bool IsSuccess { get; set; }
+        public Nullable<int> ResponseCode { get; set; }
         public string ErrorMessage { get; set; }
-        public Nullable<System.DateTime> Date { get; set; }
+        public Nullable<int> RegID { get; set; }
     }
 }

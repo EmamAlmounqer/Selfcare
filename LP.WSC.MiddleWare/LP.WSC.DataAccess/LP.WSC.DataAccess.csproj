@@ -145,9 +145,6 @@
     <Compile Include="ActivationModules.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ActivationNumbers_BK.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="AddOn.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -181,18 +178,6 @@
     <Compile Include="BoostersHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="BQDetails.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BQErrorLog.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BQMovingAudit.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BQUser.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="BusinessProcess.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -212,6 +197,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ClosingReasons.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigurationKey.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="connected.cs">
@@ -508,6 +496,9 @@
     <Compile Include="MethodTrace.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="MethodTrace_Archive.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="MNPChangeNumberLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -530,9 +521,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MSISDNValidation.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Najd_SMS_List.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Nationality.cs">
@@ -622,13 +610,19 @@
     <Compile Include="Preference.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Prepaid20150409.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="ProAdsParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProcessFulfuilments.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Product.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductSelling.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductSellingException.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromoCode.cs">
@@ -666,9 +660,6 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Province.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Province_BackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RechargServicestatus.cs">
@@ -790,9 +781,6 @@
     </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>

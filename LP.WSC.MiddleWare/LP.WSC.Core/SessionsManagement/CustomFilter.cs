@@ -31,13 +31,10 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb";
 
-        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
-
-        public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
-        public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
+        
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"]; 
+       
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {

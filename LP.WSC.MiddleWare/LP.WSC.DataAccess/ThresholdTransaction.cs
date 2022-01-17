@@ -21,7 +21,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> StatusId { get; set; }
         public Nullable<System.DateTime> CheckPaymentDate { get; set; }
     
-        public virtual TransactionStatus TransactionStatus { get; set; }
         public virtual Threshold Threshold { get; set; }
+        public virtual TransactionStatus TransactionStatus { get; set; }
     }
 }

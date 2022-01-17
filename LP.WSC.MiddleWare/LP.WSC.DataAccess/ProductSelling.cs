@@ -12,10 +12,18 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class ActivationNumbers_BK
+    public partial class ProductSelling
     {
+        public long ID { get; set; }
+        public long TransactionId { get; set; }
+        public System.Guid ReferenceID { get; set; }
+        public int ActivationCommissionDataID { get; set; }
+        public int ProductID { get; set; }
         public string MSISDN { get; set; }
-        public string CRMCustomerID { get; set; }
-        public string NobillCustomerID { get; set; }
+        public string AccountNo { get; set; }
+        public System.DateTime TransactionDate { get; set; }
+        public System.DateTime CreationDate { get; set; }
+    
+        public virtual Product Product { get; set; }
     }
 }

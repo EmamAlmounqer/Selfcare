@@ -9,10 +9,10 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPaymentAPIs_GetSavedCardById_InputMessage">
@@ -266,12 +266,6 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_OutputMessage">
     <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackV2Response" />
-  </wsdl:message>
-  <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackTap_InputMessage">
-    <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackTap" />
-  </wsdl:message>
-  <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackTap_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackTapResponse" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransaction_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransaction" />
@@ -603,10 +597,6 @@
     <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackV2">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2Response" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackTap">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTap" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackTap_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTapResponse" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackTap_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetPaymentTransaction">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction" message="tns:IPaymentAPIs_GetPaymentTransaction_InputMessage" />
@@ -1098,15 +1088,6 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackTap">
-      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTap" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="GetPaymentTransaction">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction" style="document" />
       <wsdl:input>
@@ -1353,7 +1334,7 @@
   </wsdl:binding>
   <wsdl:service name="PaymentAPIs">
     <wsdl:port name="BasicHttpBinding_IPaymentAPIs" binding="tns:BasicHttpBinding_IPaymentAPIs">
-      <soap:address location="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
+      <soap:address location="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

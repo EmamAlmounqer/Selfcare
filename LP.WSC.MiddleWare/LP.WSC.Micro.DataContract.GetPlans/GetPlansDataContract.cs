@@ -510,14 +510,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<SocialChannels> SocialChannels { get; set; }
        
 
-        [DataMember]
-        public decimal? WalletTopupTriggerValueV2 { get; set; }
-        [DataMember]
-        public string PromotionClass { get; set; }
-
-        [DataMember]
-        public bool IsVocherPlan { get; set; }
-
+       
 
     }
 
@@ -957,16 +950,5 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal Value { get; set; }
     }
 
-    public enum ServiceFilter
-    {
-        [EnumMember]
-        NoFilter = 0,
-        [EnumMember]
-        HotOffers = 1,
-        [EnumMember]
-        BestSellers = 2,
-        [EnumMember]
-        BestValue = 3,
-    }
-
+   
 }

@@ -103,7 +103,7 @@ namespace LP.WSC.Core.General
         }
 
         public PaymentClientResponse PaymentV2(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
-town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel,string benefited_UID)
+town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel, string benefited_UID)
         {
             try
             {
@@ -874,27 +874,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             return paymenttransactions;
         }
 
-        public PaymentClientResponse RefundPayment(int paymenttransactionid,decimal Amount, string Reason, string UserName )
+
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string OrderID)
         {
+            LP.WSC.Core.wsPaymentGateWay.PaymentTransaction paymenttransactions = new LP.WSC.Core.wsPaymentGateWay.PaymentTransaction();
             try
             {
-                using (var client = new PaymentAPIsClient())
-                {
-                    if (client.ClientCredentials != null)
-                    {
-                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
-                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
-                    }
-                    var response = client.RefundPayment(paymenttransactionid,Amount, Reason, UserName);
-                    return response;
-                }
-            }
-            catch (Exception ex)
-            {
-                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RefundByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-                return new PaymentClientResponse();
-            }
-        }
 
                 using (var client = new PaymentAPIsClient())
                 {
@@ -1105,7 +1090,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             }
         }
 
-       public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string OrderId,string status)
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string OrderId, string status)
         {
             try
             {
@@ -1117,7 +1102,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
                     var response = client.ProcessDebitCardPaymentResponse(OrderId);
-                    if (response == null || response.response.IsSuccess==false)
+                    if (response == null || response.response.IsSuccess == false)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + OrderId + ",status=" + status);
                     }

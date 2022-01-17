@@ -12,18 +12,17 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class BQDetails
+    public partial class ProductSellingException
     {
-        public int ID { get; set; }
-        public string RegId { get; set; }
+        public long ID { get; set; }
+        public int LogID { get; set; }
+        public Nullable<long> TransactionId { get; set; }
+        public Nullable<System.Guid> ReferenceID { get; set; }
+        public Nullable<int> ActivationCommissionDataID { get; set; }
+        public Nullable<int> ProductID { get; set; }
         public string MSISDN { get; set; }
-        public string Email { get; set; }
-        public System.DateTime QueueJoiningDate { get; set; }
-        public int NumberOfInvitations { get; set; }
-        public int NumberOfShares { get; set; }
-        public int QueueLevel { get; set; }
-        public string Status { get; set; }
-        public System.DateTime LastUpdateDate { get; set; }
-        public Nullable<System.DateTime> MovingToQ1Date { get; set; }
+        public string AccountNo { get; set; }
+        public Nullable<System.DateTime> TransactionDate { get; set; }
+        public Nullable<System.DateTime> CreationDate { get; set; }
     }
 }

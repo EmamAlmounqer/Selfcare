@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="CreditCardRegistrationResponse">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:ReturnResponse">
@@ -50,9 +50,6 @@
       <xs:enumeration value="POD" />
       <xs:enumeration value="ApplePayPayFort" />
       <xs:enumeration value="AMAZON" />
-      <xs:enumeration value="CardTap" />
-      <xs:enumeration value="ApplePayTap" />
-      <xs:enumeration value="KNetTap" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentChannelID" nillable="true" type="tns:ePaymentChannelID" />
@@ -413,13 +410,6 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">49</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="ANGHAMI">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">50</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -1033,13 +1023,6 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="ANGHAMI">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">50</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="Services" nillable="true" type="tns:Services" />
@@ -1194,7 +1177,6 @@
       <xs:enumeration value="REFUND" />
       <xs:enumeration value="PAID_SIM" />
       <xs:enumeration value="AMAZON_PAYMENT" />
-      <xs:enumeration value="KNet" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMethodID" nillable="true" type="tns:eMethodID" />

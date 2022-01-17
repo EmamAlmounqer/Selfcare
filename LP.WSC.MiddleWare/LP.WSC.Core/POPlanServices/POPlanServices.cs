@@ -1471,37 +1471,37 @@ namespace LP.WSC.Core.POPlanServices
             }
             return _promotionDetails;
         }
-        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
-        {
-            resultCode = _resultCode;
-            int _addCustomerPromotion = 0;
-            try
-            {
-                using (PlanServiceClient client = new PlanServiceClient())
-                {
-                    using (new OperationContextScope(client.InnerChannel))
-                    {
-                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        _addCustomerPromotion = client.AddCustomerPromotion(new AddCustomerPromotionRequest() { MSISDN = MSISDN, AccountNumber = AccountNumber, Email = Email, SourceChannel = SourceChannel, PluginId = PluginInstanceId, PromotionBenefit = PromotionBenefit });
+        //public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
+        //{
+        //    resultCode = _resultCode;
+        //    int _addCustomerPromotion = 0;
+        //    try
+        //    {
+        //        using (PlanServiceClient client = new PlanServiceClient())
+        //        {
+        //            using (new OperationContextScope(client.InnerChannel))
+        //            {
+        //                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+        //                _addCustomerPromotion = client.AddCustomerPromotion(new AddCustomerPromotionRequest() { MSISDN = MSISDN, AccountNumber = AccountNumber, Email = Email, SourceChannel = SourceChannel, PluginId = PluginInstanceId, PromotionBenefit = PromotionBenefit });
 
-                        //MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit
-                        return _addCustomerPromotion;
-                    }
-                }
-            }
-            catch (FaultException<ResultCode> ex)
-            {
-                resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
-            }
-            catch (Exception ex)
-            {
-                resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
-            }
-            return _addCustomerPromotion;
-        }
+        //                //MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit
+        //                return _addCustomerPromotion;
+        //            }
+        //        }
+        //    }
+        //    catch (FaultException<ResultCode> ex)
+        //    {
+        //        resultCode = ex.Detail;
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        resultCode.ErrorCode = "-999";
+        //        resultCode.MessageDetails = "Renewal-GeneralError";
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
+        //    }
+        //    return _addCustomerPromotion;
+        //}
 
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, List<PromotionRequest> POPromotions,bool SkipRecurringLogic, out ResultCode resultCode)
         {
@@ -1582,10 +1582,6 @@ namespace LP.WSC.Core.POPlanServices
                             CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                         }
 
-                    using (new OperationContextScope(client.InnerChannel))
-                    {
-                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        product = client.SelectProduct(CustomerParameters);
                     }
                 }
             }
