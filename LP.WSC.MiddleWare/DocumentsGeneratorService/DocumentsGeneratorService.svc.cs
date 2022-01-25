@@ -23,5 +23,11 @@ namespace DocumentsGeneratorService
             AccountStatementPDF documentGenerator = new AccountStatementPDF();
             return documentGenerator.AccountStatement_AR(accountStatementData);
         }
+
+        public UsageSummaryPDFResponse UsageSummarypdf(UsageSummaryPDFDetails UsageSummaryPDFData)
+        {
+            UsageSummaryPDF documentGenerator = new UsageSummaryPDF();
+            return documentGenerator.UsageSummarypdf(UsageSummaryPDFData);
+        }
     }
 }

@@ -2727,6 +2727,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7256")]
         IdentityIsNotAdded,
 
+        [Description("Invalid Base64, please make sure to send image")]
+        [WSCEnumAttribute("-7257")]
+        InvalidBase64,
     }
 
     public class ValidationMsg

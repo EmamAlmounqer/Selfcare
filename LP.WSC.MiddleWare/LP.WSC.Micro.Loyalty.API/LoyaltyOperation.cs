@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -154,7 +154,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("feedbackContent", feedbackContent);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -253,7 +253,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("favStatus", favStatus);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("offerSort", offerSort);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -394,7 +394,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("offerID", offerID);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -489,7 +489,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -603,7 +603,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("searchKey", searchKey);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -665,7 +665,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("offerID", offerID);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
 
             string response = await PostURL(param);
@@ -721,7 +721,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("outletPin", outletPin);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -772,7 +772,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -826,7 +826,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("review", review);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apiKey", apikey);
+            param.Add("apikey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);

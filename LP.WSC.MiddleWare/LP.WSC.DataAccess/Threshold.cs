@@ -33,9 +33,9 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> TopUpPlanAmount { get; set; }
         public Nullable<System.DateTime> CreationDate { get; set; }
     
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual ThresholdType ThresholdType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ThresholdTransaction> ThresholdTransaction { get; set; }
-        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

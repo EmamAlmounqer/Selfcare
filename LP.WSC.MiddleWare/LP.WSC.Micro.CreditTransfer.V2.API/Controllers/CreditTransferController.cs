@@ -219,7 +219,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError
+                        ].Result;
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = boolResult.Response.Code;
                     faildresponse.ErrorMessage = ex.Message;

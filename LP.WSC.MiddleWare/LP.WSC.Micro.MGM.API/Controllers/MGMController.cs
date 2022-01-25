@@ -26,12 +26,6 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 {
                     using (MGMOperation oMGMOperation = new MGMOperation())
                     {
-                        //returnParam = new MGMCodeDetailsResponse()
-                        //{
-                        //    Code = "CODE1234",
-                        //    CanGenerateAfter = Convert.ToDateTime("2021-09-15"),
-
-                        //};
                         returnParam = oMGMOperation.CodeDetails(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "MGMCodeDetails ");
@@ -91,6 +85,7 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 }
             }
         }
+
         [HttpGet]
         [Route("RecentReferees")]
         public MGMRecentRefereesResponse MGM_RecentReferees(string MSISDN)
@@ -184,6 +179,7 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 }
             }
         }
+
         [HttpGet]
         [Route("Check")]
         public MGMPromoResponse MGMCheck(string MSISDN)
@@ -262,7 +258,6 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 }
             }
         }
-
 
         [Route("Code")]
         [HttpPost]

@@ -335,6 +335,11 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             servicepayment.IsServiceDelivered = true;
                             
                         }
+                        if(servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                        }
                         //---ask Adham
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                         {

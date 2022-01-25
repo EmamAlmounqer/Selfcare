@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public UserIdentity()
         {
+            this.IdentityAddresses = new HashSet<IdentityAddresses>();
             this.IdentityImages = new HashSet<IdentityImages>();
         }
     
@@ -34,6 +35,8 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> ExpiryDate { get; set; }
         public Nullable<int> Gender { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<IdentityAddresses> IdentityAddresses { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<IdentityImages> IdentityImages { get; set; }
         public virtual Registration Registration { get; set; }

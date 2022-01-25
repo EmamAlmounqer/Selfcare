@@ -8,7 +8,7 @@
         <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryServiceTransactionLog" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DeliveryServiceModel.Countries" Width="1.5" PointX="0.75" PointY="3.75" />
         <EntityTypeShape EntityType="DeliveryServiceModel.CustomerPreferencesLogs" Width="1.875" PointX="5.375" PointY="4.75" />
-        <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryRequestTracking" Width="1.5" PointX="3" PointY="8.25" />
+        <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryRequestTracking" Width="1.5" PointX="3.375" PointY="8.25" />
         <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryTrackingStatus" Width="1.5" PointX="3" PointY="11.875" />
         <EntityTypeShape EntityType="DeliveryServiceModel.Courier" Width="1.5" PointX="5.375" PointY="8.875" />
         <EntityTypeShape EntityType="DeliveryServiceModel.CourierWorkingTime" Width="1.5" PointX="7.625" PointY="10.625" />

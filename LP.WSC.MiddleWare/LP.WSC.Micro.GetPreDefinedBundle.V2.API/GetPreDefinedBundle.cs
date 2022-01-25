@@ -208,13 +208,31 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel }, out resultCode);
-                        responseCode1 = resultCode.ErrorCode;
+                        if(Channel==4)
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel, MSISDN = MSISDN }, out resultCode);
+                            responseCode1 = resultCode.ErrorCode;
+                        }
+                        else
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel}, out resultCode);
+                            responseCode1 = resultCode.ErrorCode;
+                        }
+                       
                     }
                     else
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel }, out resultCode);
-                        responseCode1 = resultCode.ErrorCode;
+                        if (Channel == 4)
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel, MSISDN = MSISDN }, out resultCode);
+                            responseCode1 = resultCode.ErrorCode;
+                        }
+                        else
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel }, out resultCode);
+                            responseCode1 = resultCode.ErrorCode;
+                        }
+                           
                     }
                 }
 

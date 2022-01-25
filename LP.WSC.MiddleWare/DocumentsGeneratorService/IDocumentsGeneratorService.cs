@@ -16,5 +16,8 @@ namespace DocumentsGeneratorService
 
         [OperationContract]
         AccountStatementResponse AccountStatementPDF_AR(AccountStatementData accountStatementData);
+
+        [OperationContract]
+        UsageSummaryPDFResponse UsageSummarypdf(UsageSummaryPDFDetails UsageSummaryPDFData);
     }
 }

@@ -96,7 +96,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
         public GetCountriesRatesResponse CountriesRates(string isoCodes)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "iso3", isoCodes } };
+            var param = new Dictionary<string, object> { { "isoCodes", isoCodes } };
             GetCountriesRatesResponse returnParam = new GetCountriesRatesResponse();
             WebAPIResponse faildresponse;
             GetCountryRatesResponse CountiesRates;
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
                     {
                         returnParam = opration.GetCountriesRates(isoCodes);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetCountryRates");
+                        audit.NotifyOutputParameters(outParam, "", "GetCountriesRates");
                         // return returnParam;
                     }
                 }

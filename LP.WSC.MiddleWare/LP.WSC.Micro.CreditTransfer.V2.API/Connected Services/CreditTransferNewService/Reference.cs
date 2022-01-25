@@ -107,12 +107,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public int amountRiyal;
+        public decimal amountRiyal;
         
         public TransferCreditWithoutPinforSCRequest() {
         }
         
-        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
+        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -151,12 +151,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public int amountRiyal;
+        public decimal amountRiyal;
         
         public ValidateTransferInputsRequest() {
         }
         
-        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
+        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService {
             return base.Channel.TransferCreditWithoutPinforSC(request);
         }
         
-        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
+        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.TransferCreditWithoutPinforSCRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.TransferCreditWithoutPinforSCRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
@@ -263,7 +263,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService {
             return base.Channel.ValidateTransferInputs(request);
         }
         
-        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
+        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.ValidateTransferInputsRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.ValidateTransferInputsRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;

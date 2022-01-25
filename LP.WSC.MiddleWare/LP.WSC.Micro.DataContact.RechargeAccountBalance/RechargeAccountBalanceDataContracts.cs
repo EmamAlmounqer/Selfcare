@@ -66,7 +66,9 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         Auto_Refill = 5,
         Plan_Price_Auto_Refill = 6,
         Quick_Refill = 7,
-        OneTime_Refill = 8
+        OneTime_Refill = 8,
+        Debit_OneTime_Refill = 9
+
     }
 
 

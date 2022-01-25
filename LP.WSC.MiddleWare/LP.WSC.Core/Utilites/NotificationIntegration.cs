@@ -54,6 +54,7 @@ namespace LP.WSC.Core.Utilites
                 {
                     using (var client = new HttpClient())
                     {
+                        // client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

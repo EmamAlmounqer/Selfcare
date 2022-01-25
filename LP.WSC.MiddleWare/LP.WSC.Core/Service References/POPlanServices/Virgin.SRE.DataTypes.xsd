@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -14,7 +14,6 @@
       <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionRequest" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionRequest" />
       <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q1:ArrayOfint" />
-      <xs:element minOccurs="0" name="SkipRecurringLogic" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="SkipSpendLimit" type="xs:boolean" />
       <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SubscriptionID" type="xs:int" />
@@ -211,7 +210,6 @@
   <xs:complexType name="PlanPrice">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangePlanDifference" type="xs:decimal" />
-      <xs:element minOccurs="0" name="CommitmentPeriod" type="xs:int" />
       <xs:element minOccurs="0" name="DeliveryCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
@@ -362,8 +360,6 @@
       <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
       <xs:element minOccurs="0" name="PromotionStatus" type="tns:ePromotionStatus" />
       <xs:element minOccurs="0" name="RedeemProcceses" nillable="true" type="tns:ArrayOfeProcessAction" />
-      <xs:element minOccurs="0" name="ReferrerCustomerId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="RelatedCustomerPromotionID" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="SkipPromotionValidation" type="xs:boolean" />
       <xs:element minOccurs="0" name="SourceChannel" type="tns:eChannel" />
     </xs:sequence>
@@ -767,7 +763,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="SharedData">
+      <xs:enumeration value="SharedPlan">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
@@ -937,20 +933,6 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">23</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="CarbonFootprint">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">24</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="OSN">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">25</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -1211,7 +1193,6 @@
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
       <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CommitmentPeriod" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
@@ -1384,7 +1365,6 @@
   <xs:element name="ArrayOfTransferDenominiationHistory" nillable="true" type="tns:ArrayOfTransferDenominiationHistory" />
   <xs:complexType name="TransferDenominiationHistory">
     <xs:sequence>
-      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -1727,49 +1707,4 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SharerStatus" nillable="true" type="tns:SharerStatus" />
-  <xs:complexType name="MGMConfigurations">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="CurrentCycleEndDate" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="CurrentCycleStartDate" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="DurationType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="DurationValue" type="xs:double" />
-      <xs:element minOccurs="0" name="MaxAllowedReferees" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="MGMConfigurations" nillable="true" type="tns:MGMConfigurations" />
-  <xs:complexType name="MGMDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="MGMConfigurations" nillable="true" type="tns:MGMConfigurations" />
-      <xs:element minOccurs="0" name="RefereeDetails" nillable="true" type="tns:ArrayOfMGMRefereeDetails" />
-      <xs:element minOccurs="0" name="RemainingReferees" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="MGMDetails" nillable="true" type="tns:MGMDetails" />
-  <xs:complexType name="ArrayOfMGMRefereeDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="MGMRefereeDetails" nillable="true" type="tns:MGMRefereeDetails" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfMGMRefereeDetails" nillable="true" type="tns:ArrayOfMGMRefereeDetails" />
-  <xs:complexType name="MGMRefereeDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Date" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionDetails" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="MGMRefereeDetails" nillable="true" type="tns:MGMRefereeDetails" />
-  <xs:complexType name="ArrayOfPlanPricePerProduct">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfPlanPricePerProduct" nillable="true" type="tns:ArrayOfPlanPricePerProduct" />
-  <xs:complexType name="PlanPricePerProduct">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="PlanPrices" nillable="true" type="tns:ArrayOfPlanPrice" />
-      <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
 </xs:schema>

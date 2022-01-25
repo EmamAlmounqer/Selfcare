@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         /// <returns></returns>
         public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out Core.POPlanServices.ResultCode result, out int code)
         {
+            List<PromotionRequest> promotions = new List<PromotionRequest>();
             CustomerSubscriptionInfo customerPlanInfo = new CustomerSubscriptionInfo();
             if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
             {

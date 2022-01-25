@@ -1400,6 +1400,8 @@ namespace LP.WSC.Core.POPlanServices {
             }
         }
         
+       
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal DiscountValue {
             get {
@@ -2666,6 +2668,8 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+   
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ePromotionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum ePromotionStatus : int {
@@ -3533,6 +3537,8 @@ namespace LP.WSC.Core.POPlanServices {
                 }
             }
         }
+        
+        
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long ActualRemainingBalance {
@@ -4750,6 +4756,8 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+   
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CustomerRoamingSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
@@ -5770,6 +5778,8 @@ namespace LP.WSC.Core.POPlanServices {
                 }
             }
         }
+        
+        
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> Promotions {

@@ -39,6 +39,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        //client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -52,12 +53,15 @@ namespace LP.WSC.Core.NotificationIntegration
                         log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
+                        //var response2 = await response;
+                        //response.await
                         if (response2.IsSuccessStatusCode)
                         {
                             var result = response2.Content.ReadAsStringAsync();
                             result.Wait();
+
+                            log.Response = new JavaScriptSerializer().Serialize(result?.Result);
                             NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
-                            log.Response = new JavaScriptSerializer().Serialize(Result);
                             if (Result.Code == "0")
                             {
                                 db.CustomerPreferencesLogs.Add(log);
@@ -85,16 +89,16 @@ namespace LP.WSC.Core.NotificationIntegration
                 }
                 catch (HttpRequestException e)
                 {
-
                     log.Exception = e.ToString();
-                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
                     return false;
                 }
                 catch (Exception ex)
                 {
-
                     log.Exception = ex.ToString();
-                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
                     return false;
                 }
 

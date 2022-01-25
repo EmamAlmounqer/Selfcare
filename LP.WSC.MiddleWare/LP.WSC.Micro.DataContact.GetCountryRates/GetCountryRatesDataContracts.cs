@@ -111,13 +111,16 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 
         [DataMember]
         public Price SMSPriceOffPeak { set; get; }
-        
+
+
+
+
     }
 
-	[Serializable]
-	[DataContract]
-	public class Price
-	{
+    [Serializable]
+    [DataContract]
+    public class Price
+    {
         [DataMember]
         public Nullable<float> Amount = null;
 
@@ -128,27 +131,27 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         public string Currency { set; get; }
     }
 
-	[Serializable]
-	[DataContract]
-	public class Roamingcallsrates
-	{
-		[DataMember]
-		public List<string> PreferedCarriers { get; set; }
+    [Serializable]
+    [DataContract]
+    public class Roamingcallsrates
+    {
+        [DataMember]
+        public List<string> PreferedCarriers { get; set; }
 
-		[DataMember]
-		public CarrierRating PreferedCarriersRating { get; set; }
+        [DataMember]
+        public CarrierRating PreferedCarriersRating { get; set; }
 
-		[DataMember]
-		public CarrierRating OtherCarriersRating { get; set; }
+        [DataMember]
+        public CarrierRating OtherCarriersRating { get; set; }
 
-		[DataMember]
-		public List<string> OtherCarriers { get; set; }
-	}
+        [DataMember]
+        public List<string> OtherCarriers { get; set; }
+    }
 
-	[Serializable]
-	[DataContract  ]
-	public class CarrierRating
-	{
+    [Serializable]
+    [DataContract]
+    public class CarrierRating
+    {
         [DataMember]
         public Price InsideCountryPrice { get; set; }
 
@@ -168,36 +171,36 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         public Price SMSReceivingPrice { get; set; }
     }
 
-	[Serializable]
-	[DataContract]
-	public class GetInternationalPlanCountriesResponse : ReturnResponse
-	{
-		[DataMember]
-		public List<includeCountry> Country { set; get; }
-	}
+    [Serializable]
+    [DataContract]
+    public class GetInternationalPlanCountriesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<includeCountry> Country { set; get; }
+    }
 
-	[Serializable]
-	[DataContract]
-	public enum eRomingState
-	{
-		[EnumMember]
-		Call_back_to_UAE = 1,
+    [Serializable]
+    [DataContract]
+    public enum eRomingState
+    {
+        [EnumMember]
+        Call_back_to_UAE = 1,
 
-		[EnumMember]
-		Call_inside_visited_country = 2,
+        [EnumMember]
+        Call_inside_visited_country = 2,
 
-		[EnumMember]
-		Call_to_another_country = 3,
+        [EnumMember]
+        Call_to_another_country = 3,
 
-		[EnumMember]
-		Inbound_calls = 4,
+        [EnumMember]
+        Inbound_calls = 4,
 
-		[EnumMember]
-		Sending_SMS = 5,
+        [EnumMember]
+        Sending_SMS = 5,
 
-		[EnumMember]
-		Receiving_SMS = 6
-	}
+        [EnumMember]
+        Receiving_SMS = 6
+    }
 
     [Serializable]
     [DataContract]
@@ -209,7 +212,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         [EnumMember]
         International = 6,
 
-        
+
     }
 
     public class RegionsandCountries
@@ -428,7 +431,8 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     }
     [Serializable]
     [DataContract]
-    public class CacheModel {
+    public class CacheModel
+    {
         public GetCountryRatesResponse GetCountryRatesResponse { get; set; }
         public Int32 CacheTimestamp { get; set; }
     }

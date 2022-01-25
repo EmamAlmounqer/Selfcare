@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
+        private static bool IsOmanOperation= Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -310,8 +311,35 @@ namespace LP.WSC.Micro.CheckEmail.API
                         {
                             status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                         }
-                        else if (!string.IsNullOrEmpty(user.Password))
+                        else if (!string.IsNullOrEmpty(user.Password) || IsOmanOperation)
                         {
+                            if (sendOTP)
+                            {
+                                VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
+                                if (ExistVerification != null)
+                                    verficationCode = ExistVerification.Code;
+                                else
+                                {
+                                    verficationCode = CommonUtilites.GeneratePin();
+                                    //ADD RECORD TO VERFICATION TABLE
+                                    VerificationOTP verficationOTPTbl = (new VerificationOTP
+                                    {
+                                        MSISDN = MSISDN,
+                                        Code = verficationCode,
+                                        CodeDateTime = DateTime.Now,
+                                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                        Status = 1
+                                    });
+                                    db.VerificationOTP.Add(verficationOTPTbl);
+                                    db.SaveChanges();
+                                }
+
+                                HttpClientContext.Add("ResponseCode", "OTP");
+                                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                                HttpClientContext.Add("VerficationCode", verficationCode);
+
+                                status = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
                             status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                         }
                         else

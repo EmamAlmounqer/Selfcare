@@ -48,6 +48,11 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             RegID = BookedNumbersDetails.RegId ?? 0;
 
                         }
+                        else
+                        {
+                            responseCode = -2;// phone number not found
+                            return result;
+                        }
                     }
                 }
                 else

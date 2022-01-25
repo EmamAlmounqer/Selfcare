@@ -45,8 +45,7 @@ namespace LP.WSC.Micro.Login.API
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
-        internal LoginOperation()
-            : base()
+        internal LoginOperation() : base()
         {
             Result = new ResponseResult();
             validationMsg = new ValidationMsg();
@@ -534,69 +533,14 @@ namespace LP.WSC.Micro.Login.API
                     return Response;
                 }
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                //if (string.IsNullOrWhiteSpace(OTP))
-                //{
-                //    //if (!isSocial)
-                //    //{
-                //    if (user != null)
-                //    {
-                //        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
 
-                //    }
-
-                //    //add this code for checking, if the email  had commited or initial numbers
-
-                //    if (hadbookednumber == false)
-                //    {
-
-                //        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
-
-                //        if (bookednumber == null)
-                //        {
-                //            hadbookednumber = true;
-                //        }
-
-                //    }
-                //    //}
-                //    else
-                //    {
-                //        hadbookednumber = true;
-                //    }
-                //}
-                //else
-                //{
-                //    if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))))
-                //    {
-
-                //        TakingPassword = true;
-                //        hadbookednumber = false;
-                //    }
-                //    else { hadbookednumber = true; }
-
-                //}
-                //if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
-                //{
-                //    Response.loginStatus = LoginStatus.Terminated;
-                //    Response.Email = null;
-                //    return Response;
-                //}
-                //-------------------------------------------------------
-                //if (user != null && hadbookednumber)
-                //{
-                //    int blockDurationInMin = 0;
-                //    if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
-                //    {
-                //        if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                //            ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
-                //        Response.Email = null;
-                //        Response.loginStatus = LoginStatus.NumberBlockedDueToFailureRetry;
-                //        Response.Email = null;
-                //        return Response;
-                //    }
-                //}
                 //-------------------------------------------------------
                 if (user != null)
                 {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
                     if (OTPValidation || OTP == testOTP)
                     {
@@ -1870,6 +1814,11 @@ namespace LP.WSC.Micro.Login.API
                     }
                 }
             }
+            else
+            {
+                logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
+                return logindata;
+            }
 
             logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
@@ -1986,6 +1935,69 @@ namespace LP.WSC.Micro.Login.API
             }
             logindata.Response = validationMsg[ResponseCode.Failure].Result;
             return logindata;
+        }
+
+
+        internal bool RegisterAndLogin(string MSISDN, string Email, string OTP, string lang)
+        {
+            bool SkipPassword = true;
+            bool isSocial = false;
+            string parentNumber = null;
+            UserProfileData userdata = new UserProfileData();
+            bool logindata = false;
+            RegexUtilities regUtil = new RegexUtilities();
+            using (var db = new WSCEntities())
+            {
+                var CheckMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit);
+                if (CheckMSISDN == null)
+                {
+                    string ChannelID = "Android";
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+                    {
+                        ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+                    }
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                    {
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                    }
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], Method.POST);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Channelid", ChannelID);
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+                    request.AddParameter("Email", Email, ParameterType.QueryString);
+                    request.AddParameter("password", "", ParameterType.QueryString);
+                    request.AddParameter("OTP", OTP, ParameterType.QueryString);
+                    request.AddParameter("lang", lang, ParameterType.QueryString);
+
+                    response = client.Execute(request);
+
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                    {
+
+                        logindata = true;
+
+                        return logindata;
+                    }
+                    else
+                    {
+                        logindata = false;
+                        return logindata;
+                    }
+                }
+                else
+                {
+                    logindata = true;
+                    return logindata;
+                }
+            }
         }
 
         //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)

@@ -921,7 +921,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (Response.Acquirer_Response_Code == "00")
                             return true;
                         else
+                        {
+                            responseCode = -30;
                             return false;
+                        }
                     }
                     else
                     {

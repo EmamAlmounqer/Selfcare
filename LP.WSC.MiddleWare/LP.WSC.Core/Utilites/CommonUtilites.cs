@@ -1565,6 +1565,21 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                         }
                     }
                     catch (Exception ex)
@@ -1995,6 +2010,21 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2219,9 +2249,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
+                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -2245,9 +2275,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationFailed:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
+                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
@@ -2269,6 +2299,21 @@ namespace LP.WSC.Core.Utilites
                                     UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
                                     if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.AddressSubmitted:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -3674,7 +3719,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         OCRSubmitted = 70,
         [EnumMember]
-        SignatureSubmitted = 71
+        SignatureSubmitted = 71,
+        [EnumMember]
+        AddressSubmitted = 72
     }
     public enum ScannedDocumentPageID
     {
@@ -3950,6 +3997,7 @@ namespace LP.WSC.Core.Utilites
 
     public class CheckIdStatus
     {
+
         [DataMember]
         public int IDStatus { get; set; }
         [DataMember]
@@ -4389,7 +4437,8 @@ namespace LP.WSC.Core.Utilites
         Roaming,
         HibernateCharge,
         Other,
-        CreditTransfer
+        CreditTransfer,
+        DataTransfer
     }
 
     public enum ePaymentGatewayMethodServiceType
@@ -4559,18 +4608,19 @@ namespace LP.WSC.Core.Utilites
 
             return intList;
         }
+        
 
         public static List<double> ToDoubleList(this String str)
         {
             string[] strList = str.Split(',');
-            List<double> intList = new List<double>();
+            List<double> DoubleList = new List<double>();
 
             for (int i = 0; i < strList.Length; i++)
             {
-                intList.Add(double.Parse(strList[i].Trim()));
+                DoubleList.Add(double.Parse(strList[i].Trim()));
             }
 
-            return intList;
+            return DoubleList;
         }
 
         public static List<string> ToStringList(this String str)
