@@ -453,122 +453,122 @@ namespace LP.WSC.Micro.Family
             return ExpiryreservationDate;
         }
 
-        public bool ConfirmCommitReservationPaymentCallBack(int PaymentTransactionId, string orderId, ePaymentStatus status, out int responseCode)
-        {
-            PaymentsManagement paymentsManagement = new PaymentsManagement();
-            string MSISDN = "";
-            string bookingCode = "";
-            string period = "";
-            bool result = false;
-            responseCode = 0;
-            Booked_Numbers booked_numbers = null;
-            if (status == ePaymentStatus.COMPLETED)
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
-                    Booked_Numbers booked_NumbersObj = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID);
-                    if (booked_NumbersObj != null)
-                    {
-                        bookingCode = booked_NumbersObj.NumberBookingCode;
-                        booked_numbers = db.Booked_Numbers.FirstOrDefault(n => n.NumberBookingCode == bookingCode && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination));
-                        if (booked_numbers != null && paymentsManagement.ConfirmPaymentByPaymentTransactionId(booked_numbers.ServicePayment.PaymentTransactionId ?? -1, db))
-                        {
-                            using (var pay = new PaymentGateWayAPIs())
-                            {
-                                var payment = (pay.GetPaymentTransactionById(PaymentTransactionId));
-                                using (WSCEntities db1 = new WSCEntities())
-                                {
-                                    var _MSISDN = db1.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
+        //public bool ConfirmCommitReservationPaymentCallBack(int PaymentTransactionId, string orderId, ePaymentStatus status, out int responseCode)
+        //{
+        //    PaymentsManagement paymentsManagement = new PaymentsManagement();
+        //    string MSISDN = "";
+        //    string bookingCode = "";
+        //    string period = "";
+        //    bool result = false;
+        //    responseCode = 0;
+        //    Booked_Numbers booked_numbers = null;
+        //    if (status == ePaymentStatus.COMPLETED)
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+        //            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
+        //            Booked_Numbers booked_NumbersObj = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID);
+        //            if (booked_NumbersObj != null)
+        //            {
+        //                bookingCode = booked_NumbersObj.NumberBookingCode;
+        //                booked_numbers = db.Booked_Numbers.FirstOrDefault(n => n.NumberBookingCode == bookingCode && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination));
+        //                if (booked_numbers != null && paymentsManagement.ConfirmPaymentByPaymentTransactionId(booked_numbers.ServicePayment.PaymentTransactionId ?? -1, db))
+        //                {
+        //                    using (var pay = new PaymentGateWayAPIs())
+        //                    {
+        //                        var payment = (pay.GetPaymentTransactionById(PaymentTransactionId));
+        //                        using (WSCEntities db1 = new WSCEntities())
+        //                        {
+        //                            var _MSISDN = db1.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
 
-                                    var regId = booked_numbers.RegId ?? 0;
-                                    paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name", booked_NumbersObj.Registration.AccountNumber);
-                                }
-                                period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
-                                int resType = (int)ReservationType.initial;
-                                int CommitResType = (int)ReservationType.commit;
-                                if (booked_numbers != null)
-                                {
-                                    if (booked_numbers.ReservationStatus == resType)
-                                    {
-                                        try
-                                        {
-                                            Commit(booked_numbers, db, out MSISDN);
-                                            booked_numbers.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentConfirmed;
-                                            booked_numbers.ServicePayment.IsConfirmed = true;
-                                            booked_numbers.ServicePayment.IsServiceDelivered = true;
-                                            responseCode = 0;
-                                            result = true;
-                                            CommonUtilites EmailObj = new CommonUtilites();
-                                            EmailObj.SendConfirmationEmail(MSISDN, false, payment.CardBrand, payment.CardNumber);
-                                        }
-                                        catch (Exception)
-                                        {
+        //                            var regId = booked_numbers.RegId ?? 0;
+        //                            paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name", booked_NumbersObj.Registration.AccountNumber);
+        //                        }
+        //                        period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
+        //                        int resType = (int)ReservationType.initial;
+        //                        int CommitResType = (int)ReservationType.commit;
+        //                        if (booked_numbers != null)
+        //                        {
+        //                            if (booked_numbers.ReservationStatus == resType)
+        //                            {
+        //                                try
+        //                                {
+        //                                    Commit(booked_numbers, db, out MSISDN);
+        //                                    booked_numbers.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentConfirmed;
+        //                                    booked_numbers.ServicePayment.IsConfirmed = true;
+        //                                    booked_numbers.ServicePayment.IsServiceDelivered = true;
+        //                                    responseCode = 0;
+        //                                    result = true;
+        //                                    CommonUtilites EmailObj = new CommonUtilites();
+        //                                    EmailObj.SendConfirmationEmail(MSISDN, false, payment.CardBrand, payment.CardNumber);
+        //                                }
+        //                                catch (Exception)
+        //                                {
 
-                                            booked_numbers.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.Initiated;
-                                            booked_numbers.ServicePayment.IsConfirmed = false;
-                                            booked_numbers.ServicePayment.IsServiceDelivered = false;
-                                            result = false;
-                                        }
-                                        db.SaveChanges();
-                                    }
-                                    else if (booked_numbers.ReservationStatus == CommitResType)
-                                    {
-                                        if (booked_numbers.BookingStatus == 1)
-                                        {
-                                            responseCode = 13;
-                                            result = true;
-                                        }
-                                        else
-                                        {
-                                            responseCode = 3;
-                                            result = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        responseCode = 2;
-                                        result = true;
-                                    }
-                                }
-                            }
-                        }
-                        else
-                        {
-                            responseCode = 0;
-                            result = true;
-                        }
-                    }
-                    else
-                    {
+        //                                    booked_numbers.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.Initiated;
+        //                                    booked_numbers.ServicePayment.IsConfirmed = false;
+        //                                    booked_numbers.ServicePayment.IsServiceDelivered = false;
+        //                                    result = false;
+        //                                }
+        //                                db.SaveChanges();
+        //                            }
+        //                            else if (booked_numbers.ReservationStatus == CommitResType)
+        //                            {
+        //                                if (booked_numbers.BookingStatus == 1)
+        //                                {
+        //                                    responseCode = 13;
+        //                                    result = true;
+        //                                }
+        //                                else
+        //                                {
+        //                                    responseCode = 3;
+        //                                    result = true;
+        //                                }
+        //                            }
+        //                            else
+        //                            {
+        //                                responseCode = 2;
+        //                                result = true;
+        //                            }
+        //                        }
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    responseCode = 0;
+        //                    result = true;
+        //                }
+        //            }
+        //            else
+        //            {
 
-                        LP.Core.Utilities.Logging.LPLogger.Information("there is no booking number have payment transation=" + PaymentTransactionId.ToString());
-                        responseCode = 0;
-                        result = true;
-                    }
-                    return result;
-                }
-            }
-            else
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
-                    bookingCode = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID).NumberBookingCode;
-                    Booked_Numbers bookedNumberLatest = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.BookingStatus == 0 && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.extend || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.CommitedWaitingPayment));
-                    if (bookedNumberLatest != null)
-                    {
-                        DateTime ReservePeriodDate = Intervalfun(ExtendReservePeriod_paymentfalid);
-                        bookedNumberLatest.BookingExpiryDate = ReservePeriodDate;
-                        bookedNumberLatest.ServicePaymentId = null;
-                        bookedNumberLatest.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentDeclined;
-                        db.SaveChanges();
-                    }
-                }
-                result = true;
-            }
-            return result;
-        }
+        //                LP.Core.Utilities.Logging.LPLogger.Information("there is no booking number have payment transation=" + PaymentTransactionId.ToString());
+        //                responseCode = 0;
+        //                result = true;
+        //            }
+        //            return result;
+        //        }
+        //    }
+        //    else
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+        //            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
+        //            bookingCode = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID).NumberBookingCode;
+        //            Booked_Numbers bookedNumberLatest = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.BookingStatus == 0 && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.extend || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.CommitedWaitingPayment));
+        //            if (bookedNumberLatest != null)
+        //            {
+        //                DateTime ReservePeriodDate = Intervalfun(ExtendReservePeriod_paymentfalid);
+        //                bookedNumberLatest.BookingExpiryDate = ReservePeriodDate;
+        //                bookedNumberLatest.ServicePaymentId = null;
+        //                bookedNumberLatest.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentDeclined;
+        //                db.SaveChanges();
+        //            }
+        //        }
+        //        result = true;
+        //    }
+        //    return result;
+        //}
         /// <summary>
         /// to check if the customer uesed social paln or booster data 
         /// </summary>

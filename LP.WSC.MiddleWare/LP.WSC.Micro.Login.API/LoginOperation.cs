@@ -123,7 +123,6 @@ namespace LP.WSC.Micro.Login.API
                 }
 
             }
-
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
             ValidationMsg validationMsg = new ValidationMsg();

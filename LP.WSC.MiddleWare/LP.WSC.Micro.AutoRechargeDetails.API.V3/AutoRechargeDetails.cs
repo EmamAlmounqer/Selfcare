@@ -80,8 +80,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
                     };
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
-                    if (objThreshold != null && objThreshold.Amount > 0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
-                    else PromoDetails = db.PromotionDenominations.FirstOrDefault();
+                    if (objThreshold != null && objThreshold.Amount > 0)
+                        PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
+                    else 
+                        PromoDetails = db.PromotionDenominations.FirstOrDefault();
                     if (objThreshold != null)
                     {
 
@@ -1378,7 +1380,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 new denomination
                                 {
-                                    Value = PromotionDenomination.Value ?? 0,
+                                    Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
                                     BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
 
                                     WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0

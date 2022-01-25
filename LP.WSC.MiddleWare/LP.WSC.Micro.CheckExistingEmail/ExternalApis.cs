@@ -2593,7 +2593,7 @@ namespace LP.WSC.Micro.ExternalApis
                     userCreditcard.IsActive = false;
                 }
                 db.SaveChanges();
-                //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
                 CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
                 CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;

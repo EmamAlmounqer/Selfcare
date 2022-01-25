@@ -29,7 +29,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ModuleDialogues> ModuleDialogues { get; set; }
         public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
         public virtual DbSet<CVMPromo> CVMPromo { get; set; }
-        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
@@ -240,5 +239,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
+        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
     }
 }

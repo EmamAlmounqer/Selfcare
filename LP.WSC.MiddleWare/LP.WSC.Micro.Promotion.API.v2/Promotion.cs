@@ -96,10 +96,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             if (NobillResult == 0)
                             {
                                 string accountNumber = subscribtionDetails.account_number;
-                                ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                ActivationService.GetClient Client = new ActivationService.GetClient();
                                 try
                                 {
-                                    UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                    var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                    UserActivationDateTime = ActivationDetails.ActivationDate;
                                 }
                                 catch
                                 {
@@ -147,7 +148,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             return Results;
                         }
 
-                        if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses != 0)
+                        if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
@@ -159,15 +160,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
                                 //-------------------------------------------Promo Details---------------------------------------------------
-                                //PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
-                                string PromoID = AddPromoresult.PromotionDTO.Value;
+                                PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
+                                string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
                                 string PromoSize = PromoID.Split(':')[4].Split(',')[0];
                                 PromoSize = PromoSize.Replace("}", "");
                                 string INTPromoSize = PromoSize;
                                 string PromoType = PromoID.Split(':')[2].Split(',')[0];
                                 PromoType = PromoType.Replace("\"", "");
                                 //------------------------geting the Expiry Data for the Promo Code ---------------------------------
-                                int PromoCurrentId = AddPromoresult.FreeServiceId;
+                                int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
                                 CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
                                 var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
 
@@ -288,7 +289,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     return promotion;
                 }
 
-                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 
@@ -296,7 +297,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 }
                 if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
-                    if (promocode.MaxNumberOfUses != 0)
+                    if (promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1)
                     {
 
                         responseCode = ResponseCode.PromoNotValidAnyMore;
@@ -328,24 +329,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     using (POPlanServices client = new POPlanServices())
                     {
-                        
-                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus==1 && promocode.IsMGM != true)
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
                         {
                             promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
-                            var CustomerSubscripthioninfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                            if(resultCode.ErrorCode=="000" && CustomerSubscripthioninfo != null )
-                            {
-                             List<CustomerService>  promos   = CustomerSubscripthioninfo.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.Promotion).ToList();
-
-                                foreach(var promo in promos)
-                                {
-                                    if(promo.FreePlanSubscription!=null && promo.FreePlanSubscription.PromotionId== promocode.PromoID)
-                                    {
-                                        responseCode = ResponseCode.YouAluradyhavethispromo;
-                                        return promotion;
-                                    }
-                                }
-                            }
                         }
                         else
                         {
@@ -358,10 +344,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 if (NobillResult == 0)
                                 {
                                     string accountNumber = subscribtionDetails.account_number;
-                                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                    ActivationService.GetClient Client = new ActivationService.GetClient();
                                     try
                                     {
-                                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                        UserActivationDateTime = ActivationDetails.ActivationDate;
                                     }
                                     catch
                                     {
@@ -413,16 +400,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
 
                         }
-                       
 
                         if (resultCode.ErrorCode == "000")
                         {
-                            bool _IsPromotion = true;
-                            OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
-                            if (Offers != null)
-                            {
-                                _IsPromotion = false;
-                            }
                             if (bookednumber != null)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
@@ -430,13 +410,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 string Promo = PromoID.Split(':')[1].Split(',')[0];
                                 int IntPromo = Convert.ToInt16(Promo);
                                 promotion.Value = IntPromo;
-                                promotion.IsPromotion = _IsPromotion;
                             }
                             else
                             {
                                 promotion.Type = promotionBenefit.PromotionDTO.Type;
                                 promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
-                                promotion.IsPromotion = _IsPromotion;
                             }
 
                             responseCode = ResponseCode.Success;

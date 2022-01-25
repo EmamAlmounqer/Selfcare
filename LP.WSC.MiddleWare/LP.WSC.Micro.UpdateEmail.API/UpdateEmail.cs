@@ -397,7 +397,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         var currentSession = db.WSCSession/*.Include("WSCSessionData")*/.OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null && currentSession.WSCSessionData.Count > 0)
                         {
-                            currentSession.WSCSessionData.FirstOrDefault(x=>x.APIKey== "Email").APIValue = updateEmailRequest.NewEmail;
+                            currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = updateEmailRequest.NewEmail;
                         }
                         db.SaveChanges();
 
@@ -767,7 +767,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             //------------------------------------------------------------
                             //-------------------------New Table-----------------------------------
                             var currentSession = db.WSCSession/*.Include("WSCSessionData")*/.OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
-                            if (currentSession != null && currentSession.WSCSessionData.Count>0)
+                            if (currentSession != null && currentSession.WSCSessionData.Count > 0)
                             {
                                 currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = newEmail;
                             }

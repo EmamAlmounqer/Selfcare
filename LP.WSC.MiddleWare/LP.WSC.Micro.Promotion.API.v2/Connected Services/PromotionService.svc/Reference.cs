@@ -358,6 +358,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.PromotionService.svc {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDoubleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -465,6 +468,19 @@ namespace LP.WSC.Micro.Promotion.API.v2.PromotionService.svc {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDouble {
+            get {
+                return this.IsDoubleField;
+            }
+            set {
+                if ((this.IsDoubleField.Equals(value) != true)) {
+                    this.IsDoubleField = value;
+                    this.RaisePropertyChanged("IsDouble");
                 }
             }
         }

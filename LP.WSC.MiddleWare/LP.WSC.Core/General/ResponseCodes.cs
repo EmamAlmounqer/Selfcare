@@ -2644,6 +2644,8 @@ namespace LP.WSC.Core.General
         LoyaltyInvalidAPIKey,
 
 
+
+
         //---------------Dont use -7209 Adham request---------------// 
         [Description("Exceeded the limit of daily duplicated tickets at the same source. ")]
         [WSCEnumAttribute("-7210")]
@@ -2665,6 +2667,10 @@ namespace LP.WSC.Core.General
         [Description("you  Dont have pending Request.")]
         [WSCEnumAttribute("-7214")]
         youDonthavependingRequest,
+
+        [Description("Transferring credit for the selected country is not supported at the moment!")]
+        [WSCEnumAttribute("-7215")]
+        Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
 
         [Description("Your Plan Should Be Selected")]
         [WSCEnumAttribute("-7222")]

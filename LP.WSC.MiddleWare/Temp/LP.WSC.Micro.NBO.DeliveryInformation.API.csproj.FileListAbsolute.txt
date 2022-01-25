@@ -400,3 +400,4 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContra
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.XmlSerializers.dll
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
