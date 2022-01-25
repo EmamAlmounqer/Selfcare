@@ -2730,6 +2730,16 @@ namespace LP.WSC.Core.General
         [Description("Invalid Base64, please make sure to send image")]
         [WSCEnumAttribute("-7257")]
         InvalidBase64,
+
+        [Description("No UserSignature data")]
+        [WSCEnumAttribute("-7258")]
+        NoUserSignatureData,
+
+        [Description("Customer Not Eligible For AdvanceCredit")]
+        [WSCEnumAttribute("-7259")]
+        CustomerNotEligibleForAdvanceCredit,
+
+        
     }
 
     public class ValidationMsg

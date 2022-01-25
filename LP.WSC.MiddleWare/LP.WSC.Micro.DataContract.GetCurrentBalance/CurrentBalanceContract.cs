@@ -45,7 +45,6 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
         [DataMember]
         public string AdvanceExpiryDate { set; get; }
 
-
     }
 
     public class CurrentBalanceV3Response : ReturnResponse

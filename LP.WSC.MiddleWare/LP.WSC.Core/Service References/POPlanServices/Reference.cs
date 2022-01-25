@@ -1400,8 +1400,6 @@ namespace LP.WSC.Core.POPlanServices {
             }
         }
         
-       
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal DiscountValue {
             get {
@@ -2668,8 +2666,6 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
-   
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ePromotionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum ePromotionStatus : int {
@@ -3447,6 +3443,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RemainingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3537,8 +3536,6 @@ namespace LP.WSC.Core.POPlanServices {
                 }
             }
         }
-        
-        
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long ActualRemainingBalance {
@@ -3887,6 +3884,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PromotionIdField.Equals(value) != true)) {
                     this.PromotionIdField = value;
                     this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfo {
+            get {
+                return this.QuotaInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.QuotaInfoField, value) != true)) {
+                    this.QuotaInfoField = value;
+                    this.RaisePropertyChanged("QuotaInfo");
                 }
             }
         }
@@ -4437,6 +4447,67 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="QuotaInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class QuotaInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double FrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long LimitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Frequency {
+            get {
+                return this.FrequencyField;
+            }
+            set {
+                if ((this.FrequencyField.Equals(value) != true)) {
+                    this.FrequencyField = value;
+                    this.RaisePropertyChanged("Frequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eMeasurementUnit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum eMeasurementUnit : int {
@@ -4602,6 +4673,15 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         OSN = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UFC = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Discovery = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BluTV = 28,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4755,8 +4835,6 @@ namespace LP.WSC.Core.POPlanServices {
             }
         }
     }
-    
-   
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5348,6 +5426,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string ProviderCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoamingRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5779,8 +5860,6 @@ namespace LP.WSC.Core.POPlanServices {
             }
         }
         
-        
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> Promotions {
             get {
@@ -5803,6 +5882,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.ProviderCodeField, value) != true)) {
                     this.ProviderCodeField = value;
                     this.RaisePropertyChanged("ProviderCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfo {
+            get {
+                return this.QuotaInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.QuotaInfoField, value) != true)) {
+                    this.QuotaInfoField = value;
+                    this.RaisePropertyChanged("QuotaInfo");
                 }
             }
         }

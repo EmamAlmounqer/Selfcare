@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="MSISDN"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-     
+
 
         /// <summary>
         /// Get Activated Number
@@ -270,11 +270,27 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 }
+                                if (Service.QuotaInfo != null)
+                                {
+                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                    {
+                                        Frequency = Service.QuotaInfo.Frequency,
+                                        Limit = Service.QuotaInfo.Limit,
+                                    };
+                                }
+                                else
+                                {
+                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                    {
+                                        Frequency = 1.0,
+                                        Limit = 3758096384,
+                                    };
+                                }
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
 
-                                var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id== Convert.ToInt16(Service.Id));
+                                var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
                                 {
                                     List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
@@ -345,6 +361,23 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.CountryCode = availableService.CountryCode;
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
+
+                            if (availableService.QuotaInfo != null)
+                            {
+                                services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                {
+                                    Frequency = availableService.QuotaInfo.Frequency,
+                                    Limit = availableService.QuotaInfo.Limit,
+                                };
+                            }
+                            else
+                            {
+                                services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                {
+                                    Frequency = 1.0,
+                                    Limit = 3758096384,
+                                };
+                            }
                             if (availableService.ZoneIds != null)
                             {
                                 services.Countries = new List<string>();
@@ -390,20 +423,23 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     foreach (var _freePlanService in freePlanService)
                                     {
-                                        LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
-                                        Freeservices.ID = _freePlanService.ID;
-                                        Freeservices.Name = _freePlanService.GroupName;
-                                        Freeservices.Price = 0;
-                                        Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
-                                        Freeservices.PriceVATExc = 0;
-                                        Freeservices.VATPercentage = 0;
-                                        Freeservices.ValidityInDays = _freePlanService.Duration;
-                                        Freeservices.Value = _freePlanService.Value;
-                                        Freeservices.Unit = _freePlanService.Unit;
-                                        Freeservices.CountryCode = null;//_freePlanService.CountryCode;
-                                        Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
-                                        Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
-                                        pack.Services.Add(Freeservices);
+                                        if (_freePlanService != null)
+                                        {
+                                            LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
+                                            Freeservices.ID = _freePlanService.ID;
+                                            Freeservices.Name = _freePlanService.GroupName;
+                                            Freeservices.Price = 0;
+                                            Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
+                                            Freeservices.PriceVATExc = 0;
+                                            Freeservices.VATPercentage = 0;
+                                            Freeservices.ValidityInDays = _freePlanService.Duration;
+                                            Freeservices.Value = _freePlanService.Value;
+                                            Freeservices.Unit = _freePlanService.Unit;
+                                            Freeservices.CountryCode = null;//_freePlanService.CountryCode;
+                                            Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
+                                            Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
+                                            pack.Services.Add(Freeservices);
+                                        }
                                     }
 
 

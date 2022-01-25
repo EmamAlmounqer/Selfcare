@@ -115,7 +115,7 @@
         <EntityTypeShape EntityType="WSCModel.Log" Width="1.5" PointX="26.75" PointY="4.75" />
         <EntityTypeShape EntityType="WSCModel.LoginProvider" Width="1.5" PointX="3.75" PointY="6" />
         <EntityTypeShape EntityType="WSCModel.LookUps" Width="1.5" PointX="16" PointY="3.875" />
-        <EntityTypeShape EntityType="WSCModel.LookUpsTypes" Width="1.5" PointX="13.75" PointY="4.25" />
+        <EntityTypeShape EntityType="WSCModel.LookUpsTypes" Width="1.5" PointX="12.375" PointY="3.5" />
         <EntityTypeShape EntityType="WSCModel.LostSIMsLogs" Width="1.5" PointX="6" PointY="25.875" />
         <EntityTypeShape EntityType="WSCModel.MessagesTemplates" Width="1.5" PointX="26.75" PointY="8.75" />
         <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="26.75" PointY="11.75" />
@@ -315,8 +315,6 @@
         <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" />
         <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
-        <AssociationConnector Association="WSCModel.FK_ProductSelling_Product" />
-        <AssociationConnector Association="WSCModel.FK_PromoCode_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
         <AssociationConnector Association="WSCModel.FK_RedemptionType_RedemptionType" />
@@ -358,6 +356,8 @@
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="29.375" PointY="32.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

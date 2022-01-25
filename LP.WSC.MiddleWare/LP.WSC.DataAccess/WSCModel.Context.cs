@@ -240,5 +240,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
+        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
     }
 }

@@ -380,6 +380,11 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Is-Push-Notification-Blocked-By-User", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Is-Push-Notification-Blocked-By-User").Value.FirstOrDefault());
             }
 
+            if (filterContext.Request.Headers.Contains("brand"))
+            {
+                HttpClientContext.Add("brand", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "brand").Value.FirstOrDefault());
+            }
+
 
             //ClientContext.SetAuthInfo(auth);
 
@@ -557,6 +562,15 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("PromoRedeem")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
+
+
+                   
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityLevelId")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "VanityLevelId", Value = HttpClientContext.Get("VanityLevelId") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityName")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "VanityName", Value = HttpClientContext.Get("VanityName") });
+                
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {

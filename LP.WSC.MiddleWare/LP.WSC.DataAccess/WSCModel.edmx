@@ -117,6 +117,8 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="TypeID" Type="int" Nullable="false" />
           <Property Name="Price" Type="decimal" Precision="18" Scale="3" Nullable="false" />
           <Property Name="IsRootItem" Type="bit" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="ServiceTypeName" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="AddOnDetails">
           <Key>
@@ -134,6 +136,14 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AdvanceCreditFeeLookups">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Value" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="Fee" Type="decimal" Precision="18" Scale="3" />
         </EntityType>
         <EntityType Name="AgeRangeLookup">
           <Key>
@@ -1388,6 +1398,9 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
           <Property Name="OfferType" Type="nvarchar" MaxLength="50" />
           <Property Name="NavigationKey" Type="nvarchar" MaxLength="50" />
+          <Property Name="PreRequisite" Type="nvarchar" MaxLength="50" />
+          <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsAdvertising" Type="bit" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -2713,6 +2726,18 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="PromotionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Province">
+          <End Role="Province" Type="Self.Province" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Province">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="Province" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4134,6 +4159,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AdvanceCreditFeeLookups" EntityType="Self.AdvanceCreditFeeLookups" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AgeRangeLookup" EntityType="Self.AgeRangeLookup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="Self.AllowanceRequestTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
@@ -4472,6 +4498,10 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
+            <End Role="Province" EntitySet="Province" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="Self.FK_Booked_Numbers_SimReplacement">
@@ -5679,6 +5709,11 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="Registration" EntitySet="Registration" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
+            <End Role="Province" EntitySet="Province" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <EntitySet Name="AdvanceCreditFeeLookups" EntityType="WSCModel.AdvanceCreditFeeLookups" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -5890,6 +5925,8 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <NavigationProperty Name="AddOnType" Relationship="WSCModel.FK_AddOn_AddOn" FromRole="AddOn" ToRole="AddOnType" />
           <NavigationProperty Name="AddOnDetails" Relationship="WSCModel.FK_AddOnDetails_AddOn" FromRole="AddOn" ToRole="AddOnDetails" />
           <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServiceTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="AddOnDetails">
           <Key>
@@ -6031,6 +6068,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="Registration" />
+          <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -7133,6 +7171,9 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -7472,6 +7513,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Courier" Relationship="WSCModel.CourierProvince" FromRole="Province" ToRole="Courier" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Province" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="RechargServicestatus">
           <Key>
@@ -9992,6 +10034,26 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_Province">
+          <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Province">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="Province" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AdvanceCreditFeeLookups">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Value" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="3" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10190,6 +10252,8 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySetMapping Name="AddOn">
             <EntityTypeMapping TypeName="WSCModel.AddOn">
               <MappingFragment StoreEntitySet="AddOn">
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="IsRootItem" ColumnName="IsRootItem" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="TypeID" ColumnName="TypeID" />
@@ -11433,6 +11497,9 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySetMapping Name="OffersDetail">
             <EntityTypeMapping TypeName="WSCModel.OffersDetail">
               <MappingFragment StoreEntitySet="OffersDetail">
+                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
                 <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
                 <ScalarProperty Name="OfferType" ColumnName="OfferType" />
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
@@ -12729,6 +12796,15 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="AdvanceCreditFeeLookups">
+            <EntityTypeMapping TypeName="WSCModel.AdvanceCreditFeeLookups">
+              <MappingFragment StoreEntitySet="AdvanceCreditFeeLookups">
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

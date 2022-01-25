@@ -267,29 +267,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
 
     }
 
-    [DataContract]
-    public class UsageSummaryResponse : ReturnResponse
-    {
-        [DataMember]
-        public List<ServiceSummary> ServicesSummary { get; set; }
-
-    }
-
-    [DataContract]
-    public class ServiceSummary
-    {
-        [DataMember]
-        public string ServiceType { get; set; }
-        [DataMember]
-        public long Value { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public Double PeriodInDays { get; set; }
-
-
-    }
-
+    
 
     [Serializable]
     [DataContract]

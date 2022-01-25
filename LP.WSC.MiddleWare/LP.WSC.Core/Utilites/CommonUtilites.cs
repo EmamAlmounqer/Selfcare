@@ -4195,6 +4195,9 @@ namespace LP.WSC.Core.Utilites
         ANGHAMI = 18,
         STARZPLAY = 19,
         OSN = 25,
+        UFC = 26,
+        Discovery = 27,
+        BluTV = 28,
     }
 
     [Serializable]

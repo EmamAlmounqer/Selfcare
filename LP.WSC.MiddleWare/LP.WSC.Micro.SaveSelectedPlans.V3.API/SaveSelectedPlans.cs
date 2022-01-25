@@ -369,6 +369,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.VATPercentage = 0;
                                 result.DiscountedPriceVATExc = 0;
                                 result.PriceDetails = null;
+                                
                             }
                             else
                             {

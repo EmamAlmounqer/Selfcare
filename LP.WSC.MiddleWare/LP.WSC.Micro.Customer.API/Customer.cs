@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.Customer.API
         {
             using (WSCEntities db = new WSCEntities())
             {
-                if(string.IsNullOrEmpty(productCode) || string.IsNullOrWhiteSpace(productCode))
+                if (string.IsNullOrEmpty(productCode) || string.IsNullOrWhiteSpace(productCode))
                 {
                     productCode = "1";
                 }
@@ -239,13 +239,23 @@ namespace LP.WSC.Micro.Customer.API
                 {
 
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
-                    if (registration.ProductCode == null) registration.ProductCode = "1";
+
+                    if (registration.ProductCode == null)
+                    {
+                        string brand = HttpClientContext.Get("brand");
+                        if (brand != null && brand.ToLower() == "friendi")
+                            registration.ProductCode = "5";
+
+                        else
+                            registration.ProductCode = "1";
+
+                    }
                     if (registration != null && registration.ProductCode != null)
                     {
                         Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
                         System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
                         ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
-                        if (product != null) 
+                        if (product != null)
                         {
                             List<string> productResctrections = product?.ProcessRestriction;
                             List<string> OverridedRestrections = new List<string>();
@@ -282,13 +292,13 @@ namespace LP.WSC.Micro.Customer.API
 
 
 
-                               
+
 
                             };
 
-                           if(ProductFeaturesTree.Count>0&& ProductFeaturesTree!=null)
+                            if (ProductFeaturesTree.Count > 0 && ProductFeaturesTree != null)
                             {
-                                foreach(var ProductFeatures in ProductFeaturesTree)
+                                foreach (var ProductFeatures in ProductFeaturesTree)
                                 {
                                     allowedFeature = new AllowedFeature();
                                     allowedFeature.Code = ProductFeatures.Code;

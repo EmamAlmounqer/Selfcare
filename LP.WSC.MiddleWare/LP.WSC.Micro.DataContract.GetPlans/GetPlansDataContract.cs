@@ -422,7 +422,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<string> Zones { set; get; }
 
-        
+
 
 
 
@@ -488,7 +488,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Zones { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
-       
+
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
         [DataMember]
@@ -508,11 +508,26 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
-       
 
-       
+        [DataMember]
+        public QuotaInfo QuotaInfo { get; set; }
+
 
     }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class QuotaInfo
+    {
+        [DataMember]
+        public double Frequency { set; get; }
+        [DataMember]
+        public long Limit { set; get; }
+    }
+
 
 
     [Serializable]
@@ -903,7 +918,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class StopSubscriptionRenewalResponse : ReturnResponse
     {
-        
+
 
     }
 
@@ -950,5 +965,5 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal Value { get; set; }
     }
 
-   
+
 }
