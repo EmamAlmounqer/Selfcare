@@ -12,12 +12,12 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class SMSLog
+    public partial class BQMovingAudit
     {
-        public int Id { get; set; }
-        public string Msisdn { get; set; }
-        public string UserIp { get; set; }
-        public Nullable<System.DateTime> CreatedDate { get; set; }
-        public Nullable<bool> Status { get; set; }
+        public int ID { get; set; }
+        public string UserName { get; set; }
+        public System.DateTime MoveDate { get; set; }
+        public int NumberOfCustomer { get; set; }
+        public bool IsCount { get; set; }
     }
 }

@@ -12,18 +12,18 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class SettingsCategory
+    public partial class BQDetails
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public SettingsCategory()
-        {
-            this.Settings = new HashSet<Settings>();
-        }
-    
         public int ID { get; set; }
-        public string Name { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Settings> Settings { get; set; }
+        public string RegId { get; set; }
+        public string MSISDN { get; set; }
+        public string Email { get; set; }
+        public System.DateTime QueueJoiningDate { get; set; }
+        public int NumberOfInvitations { get; set; }
+        public int NumberOfShares { get; set; }
+        public int QueueLevel { get; set; }
+        public string Status { get; set; }
+        public System.DateTime LastUpdateDate { get; set; }
+        public Nullable<System.DateTime> MovingToQ1Date { get; set; }
     }
 }

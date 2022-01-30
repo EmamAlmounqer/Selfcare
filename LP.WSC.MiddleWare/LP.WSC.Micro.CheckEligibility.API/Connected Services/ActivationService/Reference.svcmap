@@ -19,7 +19,7 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.125.9.102/cas.family.uat/services/activationservice.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://api-gateway-seta.apps-prod.virginkuwait.local/cas-service/services/ActivationService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="68492092-19f5-4796-a232-cc34619969d6" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" />

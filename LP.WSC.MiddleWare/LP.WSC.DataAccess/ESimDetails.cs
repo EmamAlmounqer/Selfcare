@@ -20,6 +20,6 @@ namespace LP.WSC.DataAccess
         public bool IsValid { get; set; }
         public Nullable<bool> IsESIM { get; set; }
         public Nullable<int> BookedNumberID { get; set; }
-        public Nullable<bool> IsQSA { get; set; }
+        public bool IsQSA { get; set; }
     }
 }

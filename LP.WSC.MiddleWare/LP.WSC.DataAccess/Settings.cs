@@ -18,7 +18,5 @@ namespace LP.WSC.DataAccess
         public string Name { get; set; }
         public string Value { get; set; }
         public int CategoryID { get; set; }
-    
-        public virtual SettingsCategory SettingsCategory { get; set; }
     }
 }

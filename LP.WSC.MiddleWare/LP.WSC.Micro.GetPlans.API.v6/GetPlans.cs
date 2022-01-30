@@ -532,6 +532,17 @@ namespace LP.WSC.Micro.GetPlans.API
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
                         CurrentPlansResponseobj.Local.HasBasePlan = false;
+
+                        CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
+                        {
+                            StartDate = DateTime.Now,
+                            ExpiryDate = DateTime.Now,
+                            RemaningSuspenssionsCount = 3,
+                            Status = "NotActive",
+                            Cost = 10.0m,
+                            Duration = 30.0m
+                        };
+
                         if (bookedNumber != null && bookedNumber.VanityLevels.VanityID >= (int)VanityLevelId.Bronze)
                         {
 
@@ -2118,7 +2129,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.Discovery))
                         {
-                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.Discovery }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var Discovery in AvailableDiscoveryService)
                             {
                                 AvailableService.Add(Discovery);
@@ -2128,7 +2139,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.BluTV))
                         {
-                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.BluTV }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var BluTV in AvailableBluTVService)
                             {
                                 AvailableService.Add(BluTV);

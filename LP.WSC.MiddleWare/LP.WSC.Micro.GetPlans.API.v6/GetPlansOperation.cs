@@ -421,8 +421,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
                                 var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable }, MSISDN = MSISDN }, out resultCode);
-                                if (availablePlans.Count > 0)
-                                    Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService).DurationInDays;
+                                if (availablePlans.Count > 0 )
+                                    Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService)?.DurationInDays??0;
                                 else Response.DaysOfTrailLeft = 30;
 
                             }

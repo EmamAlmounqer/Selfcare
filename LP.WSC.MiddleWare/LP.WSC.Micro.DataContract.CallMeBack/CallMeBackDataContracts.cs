@@ -23,4 +23,13 @@ namespace LP.WSC.Micro.DataContract.CallMeBack
         public List<string> CallMeBackHistory { get; set; }
       
     }
+
+    [Serializable]
+    [DataContract]
+    public class CheckLimitReachedResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool LimitReached { get; set; }
+
+    }
 }

@@ -11,7 +11,7 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="4000" Nullable="false" />
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
         </EntityType>
@@ -136,14 +136,6 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
-        </EntityType>
-        <EntityType Name="AdvanceCreditFeeLookups">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Value" Type="decimal" Precision="18" Scale="3" />
-          <Property Name="Fee" Type="decimal" Precision="18" Scale="3" />
         </EntityType>
         <EntityType Name="AgeRangeLookup">
           <Key>
@@ -292,6 +284,52 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="RegId" Type="int" />
           <Property Name="DateTime" Type="datetime" />
         </EntityType>
+        <EntityType Name="BQDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="QueueJoiningDate" Type="datetime" Nullable="false" />
+          <Property Name="NumberOfInvitations" Type="int" Nullable="false" />
+          <Property Name="NumberOfShares" Type="int" Nullable="false" />
+          <Property Name="QueueLevel" Type="int" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="LastUpdateDate" Type="datetime" Nullable="false" />
+          <Property Name="MovingToQ1Date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BQErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MethodName" Type="nvarchar" MaxLength="500" />
+          <Property Name="StackTrace" Type="nvarchar(max)" />
+          <Property Name="ErrorMessage" Type="nvarchar(max)" />
+          <Property Name="Date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BQMovingAudit">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MoveDate" Type="datetime" Nullable="false" />
+          <Property Name="NumberOfCustomer" Type="int" Nullable="false" />
+          <Property Name="IsCount" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BQUser">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PhotoURl" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
         <EntityType Name="BusinessProcess">
           <Key>
             <PropertyRef Name="ID" />
@@ -357,13 +395,6 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
-        </EntityType>
-        <EntityType Name="ConfigurationKey">
-          <Key>
-            <PropertyRef Name="Key" />
-          </Key>
-          <Property Name="Key" Type="varchar" MaxLength="255" Nullable="false" />
-          <Property Name="Value" Type="varchar(max)" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -463,18 +494,6 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Status" Type="int" />
           <Property Name="CreationDate" Type="datetime" />
         </EntityType>
-        <EntityType Name="CRM_LogTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="SarviceName" Type="nvarchar" MaxLength="50" />
-          <Property Name="MethodName" Type="nvarchar" MaxLength="50" />
-          <Property Name="CreationDate" Type="datetime" />
-          <Property Name="Request" Type="nvarchar(max)" />
-          <Property Name="Response" Type="nvarchar(max)" />
-          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-        </EntityType>
         <EntityType Name="CustomerAdsConsumption">
           <Key>
             <PropertyRef Name="RegID" />
@@ -498,12 +517,9 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="BookedNumberId" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="CustomerContactInfo">
           <Key>
             <PropertyRef Name="Id" />
-            
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" Nullable="false" />
@@ -829,18 +845,6 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="dev_category_6" Type="nvarchar" MaxLength="255" />
           <Property Name="IncludedInPaymentHistory" Type="bit" Nullable="false" />
         </EntityType>
-        <EntityType Name="DWHJobMoniter">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Table" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="FileName" Type="nvarchar" MaxLength="400" Nullable="false" />
-          <Property Name="FromDate" Type="datetime" Nullable="false" />
-          <Property Name="ToDate" Type="datetime" Nullable="false" />
-          <Property Name="Count" Type="int" Nullable="false" />
-          <Property Name="SyncDate" Type="datetime" Nullable="false" />
-        </EntityType>
         <EntityType Name="ESimDetails">
           <Key>
             <PropertyRef Name="ID" />
@@ -851,7 +855,7 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="IsESIM" Type="bit" />
           <Property Name="BookedNumberID" Type="int" />
-          <Property Name="IsQSA" Type="bit" />
+          <Property Name="IsQSA" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -1158,24 +1162,6 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
           <Property Name="RegID" Type="int" />
         </EntityType>
-        <EntityType Name="MethodTrace_Archive">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="ConversationID" Type="varchar" MaxLength="50" />
-          <Property Name="Headers" Type="nvarchar" MaxLength="2000" />
-          <Property Name="Request" Type="nvarchar(max)" Nullable="false" />
-          <Property Name="Response" Type="nvarchar(max)" Nullable="false" />
-          <Property Name="Application" Type="varchar" MaxLength="50" />
-          <Property Name="TimeElapsed" Type="int" Nullable="false" />
-          <Property Name="Timestamp" Type="datetime" Nullable="false" />
-          <Property Name="IsSuccess" Type="bit" Nullable="false" />
-          <Property Name="ResponseCode" Type="int" />
-          <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
-          <Property Name="RegID" Type="int" />
-        </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -1238,22 +1224,6 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-        </EntityType>
-        <EntityType Name="MonitoringType">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
-        </EntityType>
-        <EntityType Name="MSISDNValidation">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
-          <Property Name="RegPin" Type="nvarchar" MaxLength="50" />
-          <Property Name="ExpiryDate" Type="datetime" />
         </EntityType>
         <EntityType Name="Nationality">
           <Key>
@@ -1353,41 +1323,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Card" Type="nvarchar" MaxLength="100" />
           <Property Name="UserIP" Type="nvarchar" MaxLength="100" />
           <Property Name="Rating" Type="int" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="NumberSwap">
-          <Key>
-            <PropertyRef Name="NumberSwapRequestID" />
-            <PropertyRef Name="MSISDNOld" />
-            <PropertyRef Name="MSISDNNew" />
-            <PropertyRef Name="IMSIOld" />
-            <PropertyRef Name="IMSINew" />
-            <PropertyRef Name="ProvisioningStepID" />
-            <PropertyRef Name="CreationDate" />
-            <PropertyRef Name="NobilCreationDate" />
-            <PropertyRef Name="RetryCount" />
-          </Key>
-          <Property Name="NumberSwapRequestID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ReferenceNumber" Type="varchar" MaxLength="25" />
-          <Property Name="MSISDNOld" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="MSISDNNew" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="IMSIOld" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="IMSINew" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="ICCIDOld" Type="varchar" MaxLength="20" />
-          <Property Name="ICCIDNew" Type="varchar" MaxLength="20" />
-          <Property Name="ProvisioningStepID" Type="int" Nullable="false" />
-          <Property Name="CreationDate" Type="datetime" Nullable="false" />
-          <Property Name="NobilCreationDate" Type="datetime" Nullable="false" />
-          <Property Name="AckDate" Type="datetime" />
-          <Property Name="ResponseDate" Type="datetime" />
-          <Property Name="RetryCount" Type="int" Nullable="false" />
-          <Property Name="LastRetryDate" Type="datetime" />
-          <Property Name="ReturnCode" Type="varchar" MaxLength="50" />
-          <Property Name="ReturnMessage" Type="varchar" MaxLength="500" />
-          <Property Name="ResubmitFlag" Type="bit" />
-          <Property Name="OrderNo" Type="varchar" MaxLength="50" />
-          <Property Name="RequestID" Type="varchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="OffersDetail">
           <Key>
@@ -1683,7 +1618,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Value" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Value" Type="int" />
           <Property Name="AutoTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="OneOffTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
@@ -1787,6 +1722,45 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="InviteeRewaredStatus" Type="int" />
           <Property Name="InviterRewaredStatus" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.reg_bkp_today' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="reg_bkp_today">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Email" />
+            <PropertyRef Name="IsActive" />
+            <PropertyRef Name="WeightDeliveryQueue" />
+            <PropertyRef Name="IsEmailVerified" />
+            <PropertyRef Name="IsDealerReg" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="150" />
+          <Property Name="IDNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="PrimaryMSISDN" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateTime" Type="datetime" />
+          <Property Name="AcountStatus" Type="int" />
+          <Property Name="IDType" Type="int" />
+          <Property Name="AccountType" Type="int" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="20" />
+          <Property Name="AccountNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="ChannelID" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsSubscribed" Type="bit" />
+          <Property Name="WeightDeliveryQueue" Type="int" Nullable="false" />
+          <Property Name="IsEmailVerified" Type="bit" Nullable="false" />
+          <Property Name="DeviceId" Type="nvarchar" MaxLength="100" />
+          <Property Name="TerminationDate" Type="datetime" />
+          <Property Name="TerminationReason" Type="nvarchar" MaxLength="250" />
+          <Property Name="IsTerminationScheduled" Type="bit" />
+          <Property Name="ScheduledActionDate" Type="datetime" />
+          <Property Name="IsPlanPaused" Type="bit" />
+          <Property Name="RefererCode" Type="int" />
+          <Property Name="AccountStatus" Type="int" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
+          <Property Name="TrackingToken" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsDealerReg" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Registration">
           <Key>
@@ -2004,7 +1978,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MethodName" Type="nvarchar" MaxLength="100" />
           <Property Name="POFunctionKey" Type="nvarchar" MaxLength="100" />
-          <Property Name="POFeatureKey" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -2077,13 +2050,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Value" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="CategoryID" Type="int" Nullable="false" />
         </EntityType>
-        <EntityType Name="SettingsCategory">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
-        </EntityType>
         <EntityType Name="SevereErrorNotification">
           <Key>
             <PropertyRef Name="ID" />
@@ -2124,16 +2090,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="IsActivated" Type="bit" />
           <Property Name="ReplacementOperation" Type="varchar" MaxLength="50" />
           <Property Name="SkipPayment" Type="bit" />
-        </EntityType>
-        <EntityType Name="SMSLog">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Msisdn" Type="nvarchar" MaxLength="50" />
-          <Property Name="UserIp" Type="nvarchar" MaxLength="50" />
-          <Property Name="CreatedDate" Type="datetime" />
-          <Property Name="Status" Type="bit" />
         </EntityType>
         <EntityType Name="SocialQueueHistory">
           <Key>
@@ -2195,13 +2151,37 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Data" Type="nvarchar" MaxLength="50" />
           <Property Name="CounterID" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Temp_ActiveSIMCAS_BL">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="IMSI" />
+            <PropertyRef Name="ActivationDate" />
+          </Key>
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IMSI" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ActivationDate" Type="datetime" Nullable="false" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="Threshold">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
-          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="0" />
           <Property Name="IsActive" Type="int" />
           <Property Name="LastUpdate" Type="datetime" />
           <Property Name="CardId" Type="int" />
@@ -2706,14 +2686,14 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="Booked_Numbers1" Type="Self.Booked_Numbers" Multiplicity="0..1" />
           <ReferentialConstraint>
-            <Principal Role="Registration">
+            <Principal Role="Booked_Numbers">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
+            <Dependent Role="Booked_Numbers1">
+              <PropertyRef Name="ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2729,15 +2709,27 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Role="Province" Type="Self.Province" Multiplicity="0..1" />
+        <Association Name="FK_Booked_Numbers_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_ServicePayment">
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="ServicePaymentId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3245,18 +3237,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_MonitoredProcess_MonitoringType">
-          <End Role="MonitoringType" Type="Self.MonitoringType" Multiplicity="1" />
-          <End Role="MonitoredProcess" Type="Self.MonitoredProcess" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MonitoringType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="MonitoredProcess">
-              <PropertyRef Name="MonitoringTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_MonitoredProcessBlocking_MonitoredProcess">
           <End Role="MonitoredProcess" Type="Self.MonitoredProcess" Multiplicity="1" />
           <End Role="MonitoredProcessBlocking" Type="Self.MonitoredProcessBlocking" Multiplicity="*" />
@@ -3470,18 +3450,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Principal>
             <Dependent Role="PlanTransactionHistory">
               <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PostPaidBillPayments_CRM_LogTransaction">
-          <End Role="CRM_LogTransaction" Type="Self.CRM_LogTransaction" Multiplicity="0..1" />
-          <End Role="PostPaidBillPayments" Type="Self.PostPaidBillPayments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PostPaidBillPayments">
-              <PropertyRef Name="CRMLogId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3749,18 +3717,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Settings_CategoryId">
-          <End Role="SettingsCategory" Type="Self.SettingsCategory" Multiplicity="1" />
-          <End Role="Settings" Type="Self.Settings" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SettingsCategory">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Settings">
-              <PropertyRef Name="CategoryID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ShipmentDetails_Booked_Numbers">
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
           <End Role="ShipmentDetails" Type="Self.ShipmentDetails" Multiplicity="*" />
@@ -3854,18 +3810,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Principal>
             <Dependent Role="SubscribeBilling">
               <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_SubscribeBillingTransaction_CRM_LogTransaction">
-          <End Role="CRM_LogTransaction" Type="Self.CRM_LogTransaction" Multiplicity="0..1" />
-          <End Role="SubscribeBillingTransaction" Type="Self.SubscribeBillingTransaction" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="SubscribeBillingTransaction">
-              <PropertyRef Name="CRMLogId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4159,7 +4103,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="AdvanceCreditFeeLookups" EntityType="Self.AdvanceCreditFeeLookups" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AgeRangeLookup" EntityType="Self.AgeRangeLookup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="Self.AllowanceRequestTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
@@ -4167,6 +4110,10 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BookingStatus" EntityType="Self.BookingStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BoostersHistory" EntityType="Self.BoostersHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BQDetails" EntityType="Self.BQDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BQErrorLog" EntityType="Self.BQErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BQMovingAudit" EntityType="Self.BQMovingAudit" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BQUser" EntityType="Self.BQUser" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BusinessProcess" EntityType="Self.BusinessProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BusinessSettings" EntityType="Self.BusinessSettings" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChangeNumberLog" EntityType="Self.ChangeNumberLog" Schema="dbo" store:Type="Tables" />
@@ -4174,7 +4121,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="ChangeSpendingLimitLog" EntityType="Self.ChangeSpendingLimitLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ClosingReasons" EntityType="Self.ClosingReasons" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ConfigurationKey" EntityType="Self.ConfigurationKey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ConnectedUsers" EntityType="Self.ConnectedUsers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
@@ -4183,9 +4129,9 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="CourierWorkingTime" EntityType="Self.CourierWorkingTime" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditCardRegistration" EntityType="Self.CreditCardRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="Self.CustomerAdsConsumption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAgeRange" EntityType="Self.CustomerAgeRange" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -4212,7 +4158,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ESimDetails" EntityType="Self.ESimDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -4242,15 +4187,12 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="MethodTrace_Archive" EntityType="Self.MethodTrace_Archive" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ModuleDialogues" EntityType="Self.ModuleDialogues" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcess" EntityType="Self.MonitoredProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcessBlocking" EntityType="Self.MonitoredProcessBlocking" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="MonitoringType" EntityType="Self.MonitoringType" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="MSISDNValidation" EntityType="Self.MSISDNValidation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NETrigger" EntityType="Self.NETrigger" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationChannels" EntityType="Self.NotificationChannels" Schema="dbo" store:Type="Tables" />
@@ -4316,16 +4258,15 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="ServicePayment" EntityType="Self.ServicePayment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Settings" EntityType="Self.Settings" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="SettingsCategory" EntityType="Self.SettingsCategory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SevereErrorNotification" EntityType="Self.SevereErrorNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ShipmentDetails" EntityType="Self.ShipmentDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SimReplacement" EntityType="Self.SimReplacement" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="SMSLog" EntityType="Self.SMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SocialQueueHistory" EntityType="Self.SocialQueueHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="StarterPlan" EntityType="Self.StarterPlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscribeBilling" EntityType="Self.SubscribeBilling" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="Self.SubscribeBillingTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscripthionPlan" EntityType="Self.SubscripthionPlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Threshold" EntityType="Self.Threshold" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
@@ -4388,15 +4329,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [CustomerContactInfo].[Id] AS [Id], 
-    [CustomerContactInfo].[RegId] AS [RegId], 
-    [CustomerContactInfo].[ContactNumber] AS [ContactNumber], 
-    [CustomerContactInfo].[Name] AS [Name], 
-    [CustomerContactInfo].[SubmitTime] AS [SubmitTime]
-    FROM [dbo].[CustomerContactInfo] AS [CustomerContactInfo]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [NobillRechargeConfiguration].[ID] AS [ID], 
@@ -4405,35 +4337,42 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
     [NobillRechargeConfiguration].[Process] AS [Process]
     FROM [dbo].[NobillRechargeConfiguration] AS [NobillRechargeConfiguration]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="NumberSwap" EntityType="Self.NumberSwap" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [NumberSwap].[NumberSwapRequestID] AS [NumberSwapRequestID], 
-    [NumberSwap].[ReferenceNumber] AS [ReferenceNumber], 
-    [NumberSwap].[MSISDNOld] AS [MSISDNOld], 
-    [NumberSwap].[MSISDNNew] AS [MSISDNNew], 
-    [NumberSwap].[IMSIOld] AS [IMSIOld], 
-    [NumberSwap].[IMSINew] AS [IMSINew], 
-    [NumberSwap].[ICCIDOld] AS [ICCIDOld], 
-    [NumberSwap].[ICCIDNew] AS [ICCIDNew], 
-    [NumberSwap].[ProvisioningStepID] AS [ProvisioningStepID], 
-    [NumberSwap].[CreationDate] AS [CreationDate], 
-    [NumberSwap].[NobilCreationDate] AS [NobilCreationDate], 
-    [NumberSwap].[AckDate] AS [AckDate], 
-    [NumberSwap].[ResponseDate] AS [ResponseDate], 
-    [NumberSwap].[RetryCount] AS [RetryCount], 
-    [NumberSwap].[LastRetryDate] AS [LastRetryDate], 
-    [NumberSwap].[ReturnCode] AS [ReturnCode], 
-    [NumberSwap].[ReturnMessage] AS [ReturnMessage], 
-    [NumberSwap].[ResubmitFlag] AS [ResubmitFlag], 
-    [NumberSwap].[OrderNo] AS [OrderNo], 
-    [NumberSwap].[RequestID] AS [RequestID]
-    FROM [dbo].[NumberSwap] AS [NumberSwap]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [ProcessFulfuilments].[ID] AS [ID], 
     [ProcessFulfuilments].[Key] AS [Key]
     FROM [dbo].[ProcessFulfuilments] AS [ProcessFulfuilments]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="reg_bkp_today" EntityType="Self.reg_bkp_today" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [reg_bkp_today].[ID] AS [ID], 
+    [reg_bkp_today].[Email] AS [Email], 
+    [reg_bkp_today].[Password] AS [Password], 
+    [reg_bkp_today].[IDNumber] AS [IDNumber], 
+    [reg_bkp_today].[PrimaryMSISDN] AS [PrimaryMSISDN], 
+    [reg_bkp_today].[DateTime] AS [DateTime], 
+    [reg_bkp_today].[AcountStatus] AS [AcountStatus], 
+    [reg_bkp_today].[IDType] AS [IDType], 
+    [reg_bkp_today].[AccountType] AS [AccountType], 
+    [reg_bkp_today].[CustomerID] AS [CustomerID], 
+    [reg_bkp_today].[AccountNumber] AS [AccountNumber], 
+    [reg_bkp_today].[IsActive] AS [IsActive], 
+    [reg_bkp_today].[ChannelID] AS [ChannelID], 
+    [reg_bkp_today].[IsSubscribed] AS [IsSubscribed], 
+    [reg_bkp_today].[WeightDeliveryQueue] AS [WeightDeliveryQueue], 
+    [reg_bkp_today].[IsEmailVerified] AS [IsEmailVerified], 
+    [reg_bkp_today].[DeviceId] AS [DeviceId], 
+    [reg_bkp_today].[TerminationDate] AS [TerminationDate], 
+    [reg_bkp_today].[TerminationReason] AS [TerminationReason], 
+    [reg_bkp_today].[IsTerminationScheduled] AS [IsTerminationScheduled], 
+    [reg_bkp_today].[ScheduledActionDate] AS [ScheduledActionDate], 
+    [reg_bkp_today].[IsPlanPaused] AS [IsPlanPaused], 
+    [reg_bkp_today].[RefererCode] AS [RefererCode], 
+    [reg_bkp_today].[AccountStatus] AS [AccountStatus], 
+    [reg_bkp_today].[ProductCode] AS [ProductCode], 
+    [reg_bkp_today].[TrackingToken] AS [TrackingToken], 
+    [reg_bkp_today].[IsDealerReg] AS [IsDealerReg]
+    FROM [dbo].[reg_bkp_today] AS [reg_bkp_today]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -4447,6 +4386,15 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
     [RegLogDetails].[Datetime] AS [Datetime], 
     [RegLogDetails].[Token] AS [Token]
     FROM [dbo].[RegLogDetails] AS [RegLogDetails]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Temp_ActiveSIMCAS_BL].[MSISDN] AS [MSISDN], 
+    [Temp_ActiveSIMCAS_BL].[IMSI] AS [IMSI], 
+    [Temp_ActiveSIMCAS_BL].[ActivationDate] AS [ActivationDate], 
+    [Temp_ActiveSIMCAS_BL].[CustomerID] AS [CustomerID], 
+    [Temp_ActiveSIMCAS_BL].[Email] AS [Email]
+    FROM [dbo].[Temp_ActiveSIMCAS_BL] AS [Temp_ActiveSIMCAS_BL]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_Access_AccessType" Association="Self.FK_Access_AccessType">
             <End Role="AccessType" EntitySet="AccessType" />
@@ -4493,15 +4441,19 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="AddOnDetails" EntitySet="AddOnDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
-            <End Role="Registration" EntitySet="Registration" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
-            <End Role="Province" EntitySet="Province" />
+          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="Self.FK_Booked_Numbers_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="Self.FK_Booked_Numbers_SimReplacement">
@@ -4672,10 +4624,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="BusinessProcess" EntitySet="BusinessProcess" />
             <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
           </AssociationSet>
-          <AssociationSet Name="FK_MonitoredProcess_MonitoringType" Association="Self.FK_MonitoredProcess_MonitoringType">
-            <End Role="MonitoringType" EntitySet="MonitoringType" />
-            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
-          </AssociationSet>
           <AssociationSet Name="FK_MonitoredProcessBlocking_MonitoredProcess" Association="Self.FK_MonitoredProcessBlocking_MonitoredProcess">
             <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
             <End Role="MonitoredProcessBlocking" EntitySet="MonitoredProcessBlocking" />
@@ -4747,10 +4695,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <AssociationSet Name="FK_PlanTransactionHistory_Registration" Association="Self.FK_PlanTransactionHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="PlanTransactionHistory" EntitySet="PlanTransactionHistory" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PostPaidBillPayments_CRM_LogTransaction" Association="Self.FK_PostPaidBillPayments_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
           </AssociationSet>
           <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="Self.FK_ProAdsParams_PromotionalAds">
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
@@ -4840,10 +4784,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="Services" EntitySet="Services" />
             <End Role="ServicePayment" EntitySet="ServicePayment" />
           </AssociationSet>
-          <AssociationSet Name="FK_Settings_CategoryId" Association="Self.FK_Settings_CategoryId">
-            <End Role="SettingsCategory" EntitySet="SettingsCategory" />
-            <End Role="Settings" EntitySet="Settings" />
-          </AssociationSet>
           <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="Self.FK_ShipmentDetails_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="ShipmentDetails" EntitySet="ShipmentDetails" />
@@ -4875,10 +4815,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <AssociationSet Name="FK_SubscribeBilling_Registration" Association="Self.FK_SubscribeBilling_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="SubscribeBilling" EntitySet="SubscribeBilling" />
-          </AssociationSet>
-          <AssociationSet Name="FK_SubscribeBillingTransaction_CRM_LogTransaction" Association="Self.FK_SubscribeBillingTransaction_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
           </AssociationSet>
           <AssociationSet Name="FK_tblLookUps_tblLookUps" Association="Self.FK_tblLookUps_tblLookUps">
             <End Role="LookUpsTypes" EntitySet="LookUpsTypes" />
@@ -5008,6 +4944,10 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
           <EntitySet Name="BookingStatus" EntityType="WSCModel.BookingStatus" />
           <EntitySet Name="BoostersHistory" EntityType="WSCModel.BoostersHistory" />
+          <EntitySet Name="BQDetails" EntityType="WSCModel.BQDetails" />
+          <EntitySet Name="BQErrorLog" EntityType="WSCModel.BQErrorLog" />
+          <EntitySet Name="BQMovingAudit" EntityType="WSCModel.BQMovingAudit" />
+          <EntitySet Name="BQUser" EntityType="WSCModel.BQUser" />
           <EntitySet Name="BusinessProcess" EntityType="WSCModel.BusinessProcess" />
           <EntitySet Name="BusinessSettings" EntityType="WSCModel.BusinessSettings" />
           <EntitySet Name="ChangeNumberLog" EntityType="WSCModel.ChangeNumberLog" />
@@ -5015,7 +4955,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="ChangeSpendingLimitLog" EntityType="WSCModel.ChangeSpendingLimitLog" />
           <EntitySet Name="City" EntityType="WSCModel.City" />
           <EntitySet Name="ClosingReasons" EntityType="WSCModel.ClosingReasons" />
-          <EntitySet Name="ConfigurationKey" EntityType="WSCModel.ConfigurationKey" />
           <EntitySet Name="ConnectedUsers" EntityType="WSCModel.ConnectedUsers" />
           <EntitySet Name="Countries" EntityType="WSCModel.Countries" />
           <EntitySet Name="Country" EntityType="WSCModel.Country" />
@@ -5023,7 +4962,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="CourierWorkingTime" EntityType="WSCModel.CourierWorkingTime" />
           <EntitySet Name="CreditCardRegistration" EntityType="WSCModel.CreditCardRegistration" />
           <EntitySet Name="CreditTransferLog" EntityType="WSCModel.CreditTransferLog" />
-          <EntitySet Name="CRM_LogTransaction" EntityType="WSCModel.CRM_LogTransaction" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="WSCModel.CustomerAdsConsumption" />
           <EntitySet Name="CustomerAgeRange" EntityType="WSCModel.CustomerAgeRange" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="WSCModel.CustomerDelivaryErrors" />
@@ -5051,7 +4989,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="DeviceRegistration" EntityType="WSCModel.DeviceRegistration" />
           <EntitySet Name="DocumentationPage" EntityType="WSCModel.DocumentationPage" />
           <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
-          <EntitySet Name="DWHJobMoniter" EntityType="WSCModel.DWHJobMoniter" />
           <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           <EntitySet Name="ExchangePricePlan" EntityType="WSCModel.ExchangePricePlan" />
           <EntitySet Name="FlowStatusFlags" EntityType="WSCModel.FlowStatusFlags" />
@@ -5073,7 +5010,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="ImagesLookup" EntityType="WSCModel.ImagesLookup" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="WSCModel.IncreaseCreditLimitByCardLog" />
           <EntitySet Name="InstantCommissionRequest" EntityType="WSCModel.InstantCommissionRequest" />
-          <EntitySet Name="Latency" EntityType="WSCModel.Latency" />
           <EntitySet Name="Log" EntityType="WSCModel.Log" />
           <EntitySet Name="LoginProvider" EntityType="WSCModel.LoginProvider" />
           <EntitySet Name="LookUps" EntityType="WSCModel.LookUps" />
@@ -5081,14 +5017,9 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="LostSIMsLogs" EntityType="WSCModel.LostSIMsLogs" />
           <EntitySet Name="MessagesTemplates" EntityType="WSCModel.MessagesTemplates" />
           <EntitySet Name="MethodTrace" EntityType="WSCModel.MethodTrace" />
-          <EntitySet Name="MethodTrace_Archive" EntityType="WSCModel.MethodTrace_Archive" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="WSCModel.MNPChangeNumberLog" />
           <EntitySet Name="MNPStaging" EntityType="WSCModel.MNPStaging" />
           <EntitySet Name="MNPStatuses" EntityType="WSCModel.MNPStatuses" />
-          <EntitySet Name="MonitoredProcess" EntityType="WSCModel.MonitoredProcess" />
-          <EntitySet Name="MonitoredProcessBlocking" EntityType="WSCModel.MonitoredProcessBlocking" />
-          <EntitySet Name="MonitoringType" EntityType="WSCModel.MonitoringType" />
-          <EntitySet Name="MSISDNValidation" EntityType="WSCModel.MSISDNValidation" />
           <EntitySet Name="Nationality" EntityType="WSCModel.Nationality" />
           <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
           <EntitySet Name="NotificationChannels" EntityType="WSCModel.NotificationChannels" />
@@ -5153,15 +5084,14 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="ServicePayment" EntityType="WSCModel.ServicePayment" />
           <EntitySet Name="Services" EntityType="WSCModel.Services" />
           <EntitySet Name="Settings" EntityType="WSCModel.Settings" />
-          <EntitySet Name="SettingsCategory" EntityType="WSCModel.SettingsCategory" />
           <EntitySet Name="SevereErrorNotification" EntityType="WSCModel.SevereErrorNotification" />
           <EntitySet Name="ShipmentDetails" EntityType="WSCModel.ShipmentDetails" />
-          <EntitySet Name="SMSLog" EntityType="WSCModel.SMSLog" />
           <EntitySet Name="SocialQueueHistory" EntityType="WSCModel.SocialQueueHistory" />
           <EntitySet Name="StarterPlan" EntityType="WSCModel.StarterPlan" />
           <EntitySet Name="SubscribeBilling" EntityType="WSCModel.SubscribeBilling" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="WSCModel.SubscribeBillingTransaction" />
           <EntitySet Name="SubscripthionPlan" EntityType="WSCModel.SubscripthionPlan" />
+          <EntitySet Name="sysdiagrams" EntityType="WSCModel.sysdiagrams" />
           <EntitySet Name="Threshold" EntityType="WSCModel.Threshold" />
           <EntitySet Name="ThresholdTransaction" EntityType="WSCModel.ThresholdTransaction" />
           <EntitySet Name="ThresholdType" EntityType="WSCModel.ThresholdType" />
@@ -5194,9 +5124,10 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySet Name="AuditLogBackUp" EntityType="WSCModel.AuditLogBackUp" />
           <EntitySet Name="connected" EntityType="WSCModel.connected" />
           <EntitySet Name="NobillRechargeConfiguration" EntityType="WSCModel.NobillRechargeConfiguration" />
-          <EntitySet Name="NumberSwap" EntityType="WSCModel.NumberSwap" />
           <EntitySet Name="ProcessFulfuilments" EntityType="WSCModel.ProcessFulfuilments" />
+          <EntitySet Name="reg_bkp_today" EntityType="WSCModel.reg_bkp_today" />
           <EntitySet Name="RegLogDetails" EntityType="WSCModel.RegLogDetails" />
+          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="WSCModel.Temp_ActiveSIMCAS_BL" />
           <AssociationSet Name="FK_Access_AccessType" Association="WSCModel.FK_Access_AccessType">
             <End Role="AccessType" EntitySet="AccessType" />
             <End Role="Access" EntitySet="Access" />
@@ -5249,6 +5180,14 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="WSCModel.FK_Booked_Numbers_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="WSCModel.FK_Booked_Numbers_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="WSCModel.FK_Booked_Numbers_SimReplacement">
             <End Role="SimReplacement" EntitySet="SimReplacement" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -5297,10 +5236,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="Registration" EntitySet="Registration" />
             <End Role="BoostersHistory" EntitySet="BoostersHistory" />
           </AssociationSet>
-          <AssociationSet Name="FK_MonitoredProcess_BusinessProcess" Association="WSCModel.FK_MonitoredProcess_BusinessProcess">
-            <End Role="BusinessProcess" EntitySet="BusinessProcess" />
-            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
-          </AssociationSet>
           <AssociationSet Name="FK_ChangeNumberLog_Registration" Association="WSCModel.FK_ChangeNumberLog_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="ChangeNumberLog" EntitySet="ChangeNumberLog" />
@@ -5324,14 +5259,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <AssociationSet Name="FK_SubscribeBilling_CreditCardRegistration" Association="WSCModel.FK_SubscribeBilling_CreditCardRegistration">
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
             <End Role="SubscribeBilling" EntitySet="SubscribeBilling" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PostPaidBillPayments_CRM_LogTransaction" Association="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
-          </AssociationSet>
-          <AssociationSet Name="FK_SubscribeBillingTransaction_CRM_LogTransaction" Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
           </AssociationSet>
           <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds1" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1">
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
@@ -5436,14 +5363,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <AssociationSet Name="FK_MNPChangeNumberLog_Registration" Association="WSCModel.FK_MNPChangeNumberLog_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="MNPChangeNumberLog" EntitySet="MNPChangeNumberLog" />
-          </AssociationSet>
-          <AssociationSet Name="FK_MonitoredProcess_MonitoringType" Association="WSCModel.FK_MonitoredProcess_MonitoringType">
-            <End Role="MonitoringType" EntitySet="MonitoringType" />
-            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
-          </AssociationSet>
-          <AssociationSet Name="FK_MonitoredProcessBlocking_MonitoredProcess" Association="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess">
-            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
-            <End Role="MonitoredProcessBlocking" EntitySet="MonitoredProcessBlocking" />
           </AssociationSet>
           <AssociationSet Name="FK_NotificationTypesChannels_NotificationChannels" Association="WSCModel.FK_NotificationTypesChannels_NotificationChannels">
             <End Role="NotificationChannels" EntitySet="NotificationChannels" />
@@ -5649,10 +5568,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
-          <AssociationSet Name="FK_Settings_CategoryId" Association="WSCModel.FK_Settings_CategoryId">
-            <End Role="SettingsCategory" EntitySet="SettingsCategory" />
-            <End Role="Settings" EntitySet="Settings" />
-          </AssociationSet>
           <AssociationSet Name="FK_SubscribBillingTransaction_SubscribBilling" Association="WSCModel.FK_SubscribBillingTransaction_SubscribBilling">
             <End Role="SubscribeBilling" EntitySet="SubscribeBilling" />
             <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
@@ -5705,15 +5620,17 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers1" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers1">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          <EntitySet Name="Latency" EntityType="WSCModel.Latency" />
+          <EntitySet Name="MonitoredProcess" EntityType="WSCModel.MonitoredProcess" />
+          <EntitySet Name="MonitoredProcessBlocking" EntityType="WSCModel.MonitoredProcessBlocking" />
+          <AssociationSet Name="FK_MonitoredProcess_BusinessProcess" Association="WSCModel.FK_MonitoredProcess_BusinessProcess">
+            <End Role="BusinessProcess" EntitySet="BusinessProcess" />
+            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
-            <End Role="Province" EntitySet="Province" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          <AssociationSet Name="FK_MonitoredProcessBlocking_MonitoredProcess" Association="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess">
+            <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
+            <End Role="MonitoredProcessBlocking" EntitySet="MonitoredProcessBlocking" />
           </AssociationSet>
-          <EntitySet Name="AdvanceCreditFeeLookups" EntityType="WSCModel.AdvanceCreditFeeLookups" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -5829,7 +5746,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
           <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
         </EntityType>
@@ -5922,11 +5839,11 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="TypeID" Type="Int32" Nullable="false" />
           <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
           <Property Name="IsRootItem" Type="Boolean" Nullable="false" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServiceTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="AddOnType" Relationship="WSCModel.FK_AddOn_AddOn" FromRole="AddOn" ToRole="AddOnType" />
           <NavigationProperty Name="AddOnDetails" Relationship="WSCModel.FK_AddOnDetails_AddOn" FromRole="AddOn" ToRole="AddOnDetails" />
           <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
-          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ServiceTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="AddOnDetails">
           <Key>
@@ -6056,6 +5973,8 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
           <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
           <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
           <NavigationProperty Name="VanityLevels" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
           <NavigationProperty Name="ChangeOwnerHistory" Relationship="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ChangeOwnerHistory" />
@@ -6067,8 +5986,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <NavigationProperty Name="PromoCode1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="Registration" />
-          <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -6087,6 +6004,52 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="RegId" Type="Int32" />
           <Property Name="DateTime" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_BoostersHistory_Registration" FromRole="BoostersHistory" ToRole="Registration" />
+        </EntityType>
+        <EntityType Name="BQDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="QueueJoiningDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NumberOfInvitations" Type="Int32" Nullable="false" />
+          <Property Name="NumberOfShares" Type="Int32" Nullable="false" />
+          <Property Name="QueueLevel" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="MovingToQ1Date" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="BQErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MethodName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="StackTrace" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="BQMovingAudit">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MoveDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NumberOfCustomer" Type="Int32" Nullable="false" />
+          <Property Name="IsCount" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BQUser">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhotoURl" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="BusinessProcess">
           <Key>
@@ -6156,13 +6119,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="ConfigurationKey">
-          <Key>
-            <PropertyRef Name="Key" />
-          </Key>
-          <Property Name="Key" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="ConnectedUsers">
           <Key>
@@ -6248,20 +6204,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="DestinationIdNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Status" Type="Int32" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
-        </EntityType>
-        <EntityType Name="CRM_LogTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="SarviceName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-          <Property Name="Request" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <NavigationProperty Name="PostPaidBillPayments" Relationship="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" FromRole="CRM_LogTransaction" ToRole="PostPaidBillPayments" />
-          <NavigationProperty Name="SubscribeBillingTransaction" Relationship="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" FromRole="CRM_LogTransaction" ToRole="SubscribeBillingTransaction" />
         </EntityType>
         <EntityType Name="CustomerAdsConsumption">
           <Key>
@@ -6619,18 +6561,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="dev_category_6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="IncludedInPaymentHistory" Type="Boolean" Nullable="false" />
         </EntityType>
-        <EntityType Name="DWHJobMoniter">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Table" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="FileName" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
-          <Property Name="FromDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="ToDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Count" Type="Int32" Nullable="false" />
-          <Property Name="SyncDate" Type="DateTime" Nullable="false" Precision="3" />
-        </EntityType>
         <EntityType Name="ESimDetails">
           <Key>
             <PropertyRef Name="ID" />
@@ -6641,7 +6571,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
           <Property Name="IsESIM" Type="Boolean" />
           <Property Name="BookedNumberID" Type="Int32" />
-          <Property Name="IsQSA" Type="Boolean" />
+          <Property Name="IsQSA" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -6870,18 +6800,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="LogID" Type="Int32" />
         </EntityType>
-        <EntityType Name="Latency">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TotalTime" Type="Int32" />
-          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Hosting" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ModuleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ExecuteCount" Type="Int32" />
-          <Property Name="NonExecuteCount" Type="Int32" />
-        </EntityType>
         <EntityType Name="Log">
           <Key>
             <PropertyRef Name="ID" />
@@ -6966,24 +6884,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="RegID" Type="Int32" />
         </EntityType>
-        <EntityType Name="MethodTrace_Archive">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
-          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
-          <Property Name="ResponseCode" Type="Int32" />
-          <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="RegID" Type="Int32" />
-        </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -7017,50 +6917,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Value" Type="Int32" />
-        </EntityType>
-        <EntityType Name="MonitoredProcess">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="BusinessProcessID" Type="Int32" Nullable="false" />
-          <Property Name="MonitoringTypeID" Type="Int32" Nullable="false" />
-          <Property Name="MonitorDurationMinutes" Type="Int32" Nullable="false" />
-          <Property Name="BlockDurationMinutes" Type="Int32" Nullable="false" />
-          <Property Name="CheckSequenceActions" Type="Boolean" Nullable="false" />
-          <Property Name="MaxActionOccurrences" Type="Int32" Nullable="false" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="BusinessProcess" Relationship="WSCModel.FK_MonitoredProcess_BusinessProcess" FromRole="MonitoredProcess" ToRole="BusinessProcess" />
-          <NavigationProperty Name="MonitoringType" Relationship="WSCModel.FK_MonitoredProcess_MonitoringType" FromRole="MonitoredProcess" ToRole="MonitoringType" />
-          <NavigationProperty Name="MonitoredProcessBlocking" Relationship="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" FromRole="MonitoredProcess" ToRole="MonitoredProcessBlocking" />
-        </EntityType>
-        <EntityType Name="MonitoredProcessBlocking">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MonitoredProcessID" Type="Int32" Nullable="false" />
-          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="MonitoredProcess" Relationship="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" FromRole="MonitoredProcessBlocking" ToRole="MonitoredProcess" />
-        </EntityType>
-        <EntityType Name="MonitoringType">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="MonitoredProcess" Relationship="WSCModel.FK_MonitoredProcess_MonitoringType" FromRole="MonitoringType" ToRole="MonitoredProcess" />
-        </EntityType>
-        <EntityType Name="MSISDNValidation">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RegPin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="Nationality">
           <Key>
@@ -7319,7 +7175,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="PaymentTransactionID" Type="Int32" />
           <Property Name="CheckPaymentDate" Type="DateTime" Precision="3" />
           <Property Name="CRMLogId" Type="Int32" />
-          <NavigationProperty Name="CRM_LogTransaction" Relationship="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" FromRole="PostPaidBillPayments" ToRole="CRM_LogTransaction" />
           <NavigationProperty Name="PaymentTransactions" Relationship="WSCModel.FK_PayPostPaidBillLog_PaymentTransactions" FromRole="PostPaidBillPayments" ToRole="PaymentTransactions" />
           <NavigationProperty Name="TransactionStatus" Relationship="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" FromRole="PostPaidBillPayments" ToRole="TransactionStatus" />
         </EntityType>
@@ -7513,7 +7368,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Courier" Relationship="WSCModel.CourierProvince" FromRole="Province" ToRole="Courier" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Province" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="RechargServicestatus">
           <Key>
@@ -7617,6 +7471,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="IsEmailValidated" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
           <NavigationProperty Name="AccountStatementHistory" Relationship="WSCModel.FK_AccountStatementHistory_Registration" FromRole="Registration" ToRole="AccountStatementHistory" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
           <NavigationProperty Name="BoostersHistory" Relationship="WSCModel.FK_BoostersHistory_Registration" FromRole="Registration" ToRole="BoostersHistory" />
           <NavigationProperty Name="ChangeNumberLog" Relationship="WSCModel.FK_ChangeNumberLog_Registration" FromRole="Registration" ToRole="ChangeNumberLog" />
           <NavigationProperty Name="CreditCardRegistration" Relationship="WSCModel.FK_CreditCardRegistration_Registration" FromRole="Registration" ToRole="CreditCardRegistration" />
@@ -7644,7 +7499,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <NavigationProperty Name="UserSignature" Relationship="WSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="WSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers1" FromRole="Registration" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -7821,7 +7675,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="POFeatureKey" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -7879,6 +7732,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Status" Type="Int32" />
           <Property Name="UpdateStatusDate" Type="DateTime" Precision="3" />
           <Property Name="PaymentStatus" Type="Int32" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="ServicePayment" ToRole="Booked_Numbers" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_ServicePayment" FromRole="ServicePayment" ToRole="DeliveryRequest" />
           <NavigationProperty Name="OneTimeRechargeByCardLog" Relationship="WSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" FromRole="ServicePayment" ToRole="OneTimeRechargeByCardLog" />
           <NavigationProperty Name="PaymentStatus1" Relationship="WSCModel.FK_ServicePayment_PaymentStatus" FromRole="ServicePayment" ToRole="PaymentStatus" />
@@ -7903,15 +7757,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Value" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="CategoryID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="SettingsCategory" Relationship="WSCModel.FK_Settings_CategoryId" FromRole="Settings" ToRole="SettingsCategory" />
-        </EntityType>
-        <EntityType Name="SettingsCategory">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Settings" Relationship="WSCModel.FK_Settings_CategoryId" FromRole="SettingsCategory" ToRole="Settings" />
         </EntityType>
         <EntityType Name="SevereErrorNotification">
           <Key>
@@ -7942,16 +7787,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="PreferableTime" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="CopyCustomersID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="ShipmentDetails" ToRole="Booked_Numbers" />
-        </EntityType>
-        <EntityType Name="SMSLog">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="UserIp" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
-          <Property Name="Status" Type="Boolean" />
         </EntityType>
         <EntityType Name="SocialQueueHistory">
           <Key>
@@ -8003,7 +7838,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="StatusId" Type="Int32" />
           <Property Name="CheckPaymentDate" Type="DateTime" Precision="0" />
           <Property Name="CRMLogId" Type="Int32" />
-          <NavigationProperty Name="CRM_LogTransaction" Relationship="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" FromRole="SubscribeBillingTransaction" ToRole="CRM_LogTransaction" />
           <NavigationProperty Name="PaymentTransactions" Relationship="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" FromRole="SubscribeBillingTransaction" ToRole="PaymentTransactions" />
           <NavigationProperty Name="SubscribeBilling" Relationship="WSCModel.FK_SubscribBillingTransaction_SubscribBilling" FromRole="SubscribeBillingTransaction" ToRole="SubscribeBilling" />
           <NavigationProperty Name="TransactionStatus" Relationship="WSCModel.FK_SubscribBillingTransaction_TransactionStatus" FromRole="SubscribeBillingTransaction" ToRole="TransactionStatus" />
@@ -8022,13 +7856,23 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Data" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CounterID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
         <EntityType Name="Threshold">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="0" />
           <Property Name="IsActive" Type="Int32" />
           <Property Name="LastUpdate" Type="DateTime" Precision="3" />
           <Property Name="CardId" Type="Int32" />
@@ -8457,39 +8301,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Adjustment_Type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Process" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="NumberSwap">
-          <Key>
-            <PropertyRef Name="NumberSwapRequestID" />
-            <PropertyRef Name="MSISDNOld" />
-            <PropertyRef Name="MSISDNNew" />
-            <PropertyRef Name="IMSIOld" />
-            <PropertyRef Name="IMSINew" />
-            <PropertyRef Name="ProvisioningStepID" />
-            <PropertyRef Name="CreationDate" />
-            <PropertyRef Name="NobilCreationDate" />
-            <PropertyRef Name="RetryCount" />
-          </Key>
-          <Property Name="NumberSwapRequestID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ReferenceNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
-          <Property Name="MSISDNOld" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="MSISDNNew" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="IMSIOld" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="IMSINew" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="ICCIDOld" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="ICCIDNew" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="ProvisioningStepID" Type="Int32" Nullable="false" />
-          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="NobilCreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="AckDate" Type="DateTime" Precision="3" />
-          <Property Name="ResponseDate" Type="DateTime" Precision="3" />
-          <Property Name="RetryCount" Type="Int32" Nullable="false" />
-          <Property Name="LastRetryDate" Type="DateTime" Precision="3" />
-          <Property Name="ReturnCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ReturnMessage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ResubmitFlag" Type="Boolean" />
-          <Property Name="OrderNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="RequestID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="ProcessFulfuilments">
           <Key>
             <PropertyRef Name="ID" />
@@ -8497,6 +8308,43 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Key" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="reg_bkp_today">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Email" />
+            <PropertyRef Name="IsActive" />
+            <PropertyRef Name="WeightDeliveryQueue" />
+            <PropertyRef Name="IsEmailVerified" />
+            <PropertyRef Name="IsDealerReg" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IDNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PrimaryMSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateTime" Type="DateTime" Precision="3" />
+          <Property Name="AcountStatus" Type="Int32" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="AccountType" Type="Int32" />
+          <Property Name="CustomerID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="ChannelID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsSubscribed" Type="Boolean" />
+          <Property Name="WeightDeliveryQueue" Type="Int32" Nullable="false" />
+          <Property Name="IsEmailVerified" Type="Boolean" Nullable="false" />
+          <Property Name="DeviceId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TerminationDate" Type="DateTime" Precision="3" />
+          <Property Name="TerminationReason" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IsTerminationScheduled" Type="Boolean" />
+          <Property Name="ScheduledActionDate" Type="DateTime" Precision="3" />
+          <Property Name="IsPlanPaused" Type="Boolean" />
+          <Property Name="RefererCode" Type="Int32" />
+          <Property Name="AccountStatus" Type="Int32" />
+          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="RegLogDetails">
           <Key>
@@ -8513,6 +8361,18 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="AvatarURL" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
           <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Token" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Temp_ActiveSIMCAS_BL">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="IMSI" />
+            <PropertyRef Name="ActivationDate" />
+          </Key>
+          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IMSI" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Access_AccessType">
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="1" />
@@ -8670,6 +8530,30 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Booked_Numbers_SimReplacement">
           <End Type="WSCModel.SimReplacement" Role="SimReplacement" Multiplicity="0..1" />
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
@@ -8814,18 +8698,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_MonitoredProcess_BusinessProcess">
-          <End Type="WSCModel.BusinessProcess" Role="BusinessProcess" Multiplicity="1" />
-          <End Type="WSCModel.MonitoredProcess" Role="MonitoredProcess" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BusinessProcess">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="MonitoredProcess">
-              <PropertyRef Name="BusinessProcessID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ChangeNumberLog_Registration">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
           <End Type="WSCModel.ChangeNumberLog" Role="ChangeNumberLog" Multiplicity="*" />
@@ -8895,30 +8767,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Principal>
             <Dependent Role="SubscribeBilling">
               <PropertyRef Name="CardId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PostPaidBillPayments_CRM_LogTransaction">
-          <End Type="WSCModel.CRM_LogTransaction" Role="CRM_LogTransaction" Multiplicity="0..1" />
-          <End Type="WSCModel.PostPaidBillPayments" Role="PostPaidBillPayments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PostPaidBillPayments">
-              <PropertyRef Name="CRMLogId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_SubscribeBillingTransaction_CRM_LogTransaction">
-          <End Type="WSCModel.CRM_LogTransaction" Role="CRM_LogTransaction" Multiplicity="0..1" />
-          <End Type="WSCModel.SubscribeBillingTransaction" Role="SubscribeBillingTransaction" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="SubscribeBillingTransaction">
-              <PropertyRef Name="CRMLogId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9231,30 +9079,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Principal>
             <Dependent Role="MNPChangeNumberLog">
               <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_MonitoredProcess_MonitoringType">
-          <End Type="WSCModel.MonitoringType" Role="MonitoringType" Multiplicity="1" />
-          <End Type="WSCModel.MonitoredProcess" Role="MonitoredProcess" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MonitoringType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="MonitoredProcess">
-              <PropertyRef Name="MonitoringTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_MonitoredProcessBlocking_MonitoredProcess">
-          <End Type="WSCModel.MonitoredProcess" Role="MonitoredProcess" Multiplicity="1" />
-          <End Type="WSCModel.MonitoredProcessBlocking" Role="MonitoredProcessBlocking" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MonitoredProcess">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="MonitoredProcessBlocking">
-              <PropertyRef Name="MonitoredProcessID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9870,18 +9694,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Settings_CategoryId">
-          <End Type="WSCModel.SettingsCategory" Role="SettingsCategory" Multiplicity="1" />
-          <End Type="WSCModel.Settings" Role="Settings" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SettingsCategory">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Settings">
-              <PropertyRef Name="CategoryID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_SubscribBillingTransaction_SubscribBilling">
           <End Type="WSCModel.SubscribeBilling" Role="SubscribeBilling" Multiplicity="0..1" />
           <End Type="WSCModel.SubscribeBillingTransaction" Role="SubscribeBillingTransaction" Multiplicity="*" />
@@ -10022,38 +9834,68 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <End Type="WSCModel.AccessOption" Role="AccessOption" Multiplicity="*" />
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="*" />
         </Association>
-        <Association Name="FK_Booked_Numbers_Booked_Numbers1">
-          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+        <EntityType Name="Latency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TotalTime" Type="Int32" />
+          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Hosting" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModuleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ExecuteCount" Type="Int32" />
+          <Property Name="NonExecuteCount" Type="Int32" />
+        </EntityType>
+        <EntityType Name="MonitoredProcess">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BusinessProcessID" Type="Int32" Nullable="false" />
+          <Property Name="MonitoringTypeID" Type="Int32" Nullable="false" />
+          <Property Name="MonitorDurationMinutes" Type="Int32" Nullable="false" />
+          <Property Name="BlockDurationMinutes" Type="Int32" Nullable="false" />
+          <Property Name="CheckSequenceActions" Type="Boolean" Nullable="false" />
+          <Property Name="MaxActionOccurrences" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="BusinessProcess" Relationship="WSCModel.FK_MonitoredProcess_BusinessProcess" FromRole="MonitoredProcess" ToRole="BusinessProcess" />
+          <NavigationProperty Name="MonitoredProcessBlocking" Relationship="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" FromRole="MonitoredProcess" ToRole="MonitoredProcessBlocking" />
+        </EntityType>
+        <EntityType Name="MonitoredProcessBlocking">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MonitoredProcessID" Type="Int32" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="MonitoredProcess" Relationship="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" FromRole="MonitoredProcessBlocking" ToRole="MonitoredProcess" />
+        </EntityType>
+        <Association Name="FK_MonitoredProcess_BusinessProcess">
+          <End Type="WSCModel.BusinessProcess" Role="BusinessProcess" Multiplicity="1" />
+          <End Type="WSCModel.MonitoredProcess" Role="MonitoredProcess" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Registration">
+            <Principal Role="BusinessProcess">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
+            <Dependent Role="MonitoredProcess">
+              <PropertyRef Name="BusinessProcessID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+        <Association Name="FK_MonitoredProcessBlocking_MonitoredProcess">
+          <End Type="WSCModel.MonitoredProcess" Role="MonitoredProcess" Multiplicity="1" />
+          <End Type="WSCModel.MonitoredProcessBlocking" Role="MonitoredProcessBlocking" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
+            <Principal Role="MonitoredProcess">
+              <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
+            <Dependent Role="MonitoredProcessBlocking">
+              <PropertyRef Name="MonitoredProcessID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="AdvanceCreditFeeLookups">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Value" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="Fee" Type="Decimal" Precision="18" Scale="3" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10409,6 +10251,56 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="BQDetails">
+            <EntityTypeMapping TypeName="WSCModel.BQDetails">
+              <MappingFragment StoreEntitySet="BQDetails">
+                <ScalarProperty Name="MovingToQ1Date" ColumnName="MovingToQ1Date" />
+                <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="QueueLevel" ColumnName="QueueLevel" />
+                <ScalarProperty Name="NumberOfShares" ColumnName="NumberOfShares" />
+                <ScalarProperty Name="NumberOfInvitations" ColumnName="NumberOfInvitations" />
+                <ScalarProperty Name="QueueJoiningDate" ColumnName="QueueJoiningDate" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BQErrorLog">
+            <EntityTypeMapping TypeName="WSCModel.BQErrorLog">
+              <MappingFragment StoreEntitySet="BQErrorLog">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="StackTrace" ColumnName="StackTrace" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BQMovingAudit">
+            <EntityTypeMapping TypeName="WSCModel.BQMovingAudit">
+              <MappingFragment StoreEntitySet="BQMovingAudit">
+                <ScalarProperty Name="IsCount" ColumnName="IsCount" />
+                <ScalarProperty Name="NumberOfCustomer" ColumnName="NumberOfCustomer" />
+                <ScalarProperty Name="MoveDate" ColumnName="MoveDate" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BQUser">
+            <EntityTypeMapping TypeName="WSCModel.BQUser">
+              <MappingFragment StoreEntitySet="BQUser">
+                <ScalarProperty Name="PhotoURl" ColumnName="PhotoURl" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="BusinessProcess">
             <EntityTypeMapping TypeName="WSCModel.BusinessProcess">
               <MappingFragment StoreEntitySet="BusinessProcess">
@@ -10479,14 +10371,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               <MappingFragment StoreEntitySet="ClosingReasons">
                 <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ConfigurationKey">
-            <EntityTypeMapping TypeName="WSCModel.ConfigurationKey">
-              <MappingFragment StoreEntitySet="ConfigurationKey">
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="Key" ColumnName="Key" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10572,19 +10456,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
                 <ScalarProperty Name="SourcePin" ColumnName="SourcePin" />
                 <ScalarProperty Name="SourcePhoneNumber" ColumnName="SourcePhoneNumber" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CRM_LogTransaction">
-            <EntityTypeMapping TypeName="WSCModel.CRM_LogTransaction">
-              <MappingFragment StoreEntitySet="CRM_LogTransaction">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="Response" ColumnName="Response" />
-                <ScalarProperty Name="Request" ColumnName="Request" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
-                <ScalarProperty Name="SarviceName" ColumnName="SarviceName" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10945,19 +10816,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DWHJobMoniter">
-            <EntityTypeMapping TypeName="WSCModel.DWHJobMoniter">
-              <MappingFragment StoreEntitySet="DWHJobMoniter">
-                <ScalarProperty Name="SyncDate" ColumnName="SyncDate" />
-                <ScalarProperty Name="Count" ColumnName="Count" />
-                <ScalarProperty Name="ToDate" ColumnName="ToDate" />
-                <ScalarProperty Name="FromDate" ColumnName="FromDate" />
-                <ScalarProperty Name="FileName" ColumnName="FileName" />
-                <ScalarProperty Name="Table" ColumnName="Table" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ESimDetails">
             <EntityTypeMapping TypeName="WSCModel.ESimDetails">
               <MappingFragment StoreEntitySet="ESimDetails">
@@ -11204,19 +11062,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Latency">
-            <EntityTypeMapping TypeName="WSCModel.Latency">
-              <MappingFragment StoreEntitySet="Latency">
-                <ScalarProperty Name="NonExecuteCount" ColumnName="NonExecuteCount" />
-                <ScalarProperty Name="ExecuteCount" ColumnName="ExecuteCount" />
-                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
-                <ScalarProperty Name="Hosting" ColumnName="Hosting" />
-                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
-                <ScalarProperty Name="TotalTime" ColumnName="TotalTime" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Log">
             <EntityTypeMapping TypeName="WSCModel.Log">
               <MappingFragment StoreEntitySet="Log">
@@ -11303,25 +11148,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="MethodTrace_Archive">
-            <EntityTypeMapping TypeName="WSCModel.MethodTrace_Archive">
-              <MappingFragment StoreEntitySet="MethodTrace_Archive">
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
-                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
-                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
-                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
-                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
-                <ScalarProperty Name="Application" ColumnName="Application" />
-                <ScalarProperty Name="Response" ColumnName="Response" />
-                <ScalarProperty Name="Request" ColumnName="Request" />
-                <ScalarProperty Name="Headers" ColumnName="Headers" />
-                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="MNPChangeNumberLog">
             <EntityTypeMapping TypeName="WSCModel.MNPChangeNumberLog">
               <MappingFragment StoreEntitySet="MNPChangeNumberLog">
@@ -11354,49 +11180,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
                 <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MonitoredProcess">
-            <EntityTypeMapping TypeName="WSCModel.MonitoredProcess">
-              <MappingFragment StoreEntitySet="MonitoredProcess">
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="MaxActionOccurrences" ColumnName="MaxActionOccurrences" />
-                <ScalarProperty Name="CheckSequenceActions" ColumnName="CheckSequenceActions" />
-                <ScalarProperty Name="BlockDurationMinutes" ColumnName="BlockDurationMinutes" />
-                <ScalarProperty Name="MonitorDurationMinutes" ColumnName="MonitorDurationMinutes" />
-                <ScalarProperty Name="MonitoringTypeID" ColumnName="MonitoringTypeID" />
-                <ScalarProperty Name="BusinessProcessID" ColumnName="BusinessProcessID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MonitoredProcessBlocking">
-            <EntityTypeMapping TypeName="WSCModel.MonitoredProcessBlocking">
-              <MappingFragment StoreEntitySet="MonitoredProcessBlocking">
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MonitoringType">
-            <EntityTypeMapping TypeName="WSCModel.MonitoringType">
-              <MappingFragment StoreEntitySet="MonitoringType">
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MSISDNValidation">
-            <EntityTypeMapping TypeName="WSCModel.MSISDNValidation">
-              <MappingFragment StoreEntitySet="MSISDNValidation">
-                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
-                <ScalarProperty Name="RegPin" ColumnName="RegPin" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -12113,7 +11896,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <EntitySetMapping Name="SCMethods">
             <EntityTypeMapping TypeName="WSCModel.SCMethods">
               <MappingFragment StoreEntitySet="SCMethods">
-                <ScalarProperty Name="POFeatureKey" ColumnName="POFeatureKey" />
                 <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -12197,14 +11979,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="SettingsCategory">
-            <EntityTypeMapping TypeName="WSCModel.SettingsCategory">
-              <MappingFragment StoreEntitySet="SettingsCategory">
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="SevereErrorNotification">
             <EntityTypeMapping TypeName="WSCModel.SevereErrorNotification">
               <MappingFragment StoreEntitySet="SevereErrorNotification">
@@ -12233,17 +12007,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
                 <ScalarProperty Name="Landmark" ColumnName="Landmark" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SMSLog">
-            <EntityTypeMapping TypeName="WSCModel.SMSLog">
-              <MappingFragment StoreEntitySet="SMSLog">
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="UserIp" ColumnName="UserIp" />
-                <ScalarProperty Name="Msisdn" ColumnName="Msisdn" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -12309,6 +12072,17 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
                 <ScalarProperty Name="MonthlyFees" ColumnName="MonthlyFees" />
                 <ScalarProperty Name="SubscriptionType" ColumnName="SubscriptionType" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="WSCModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -12731,36 +12505,43 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="NumberSwap">
-            <EntityTypeMapping TypeName="WSCModel.NumberSwap">
-              <MappingFragment StoreEntitySet="NumberSwap">
-                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
-                <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
-                <ScalarProperty Name="ResubmitFlag" ColumnName="ResubmitFlag" />
-                <ScalarProperty Name="ReturnMessage" ColumnName="ReturnMessage" />
-                <ScalarProperty Name="ReturnCode" ColumnName="ReturnCode" />
-                <ScalarProperty Name="LastRetryDate" ColumnName="LastRetryDate" />
-                <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
-                <ScalarProperty Name="ResponseDate" ColumnName="ResponseDate" />
-                <ScalarProperty Name="AckDate" ColumnName="AckDate" />
-                <ScalarProperty Name="NobilCreationDate" ColumnName="NobilCreationDate" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="ProvisioningStepID" ColumnName="ProvisioningStepID" />
-                <ScalarProperty Name="ICCIDNew" ColumnName="ICCIDNew" />
-                <ScalarProperty Name="ICCIDOld" ColumnName="ICCIDOld" />
-                <ScalarProperty Name="IMSINew" ColumnName="IMSINew" />
-                <ScalarProperty Name="IMSIOld" ColumnName="IMSIOld" />
-                <ScalarProperty Name="MSISDNNew" ColumnName="MSISDNNew" />
-                <ScalarProperty Name="MSISDNOld" ColumnName="MSISDNOld" />
-                <ScalarProperty Name="ReferenceNumber" ColumnName="ReferenceNumber" />
-                <ScalarProperty Name="NumberSwapRequestID" ColumnName="NumberSwapRequestID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ProcessFulfuilments">
             <EntityTypeMapping TypeName="WSCModel.ProcessFulfuilments">
               <MappingFragment StoreEntitySet="ProcessFulfuilments">
                 <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="reg_bkp_today">
+            <EntityTypeMapping TypeName="WSCModel.reg_bkp_today">
+              <MappingFragment StoreEntitySet="reg_bkp_today">
+                <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
+                <ScalarProperty Name="TrackingToken" ColumnName="TrackingToken" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
+                <ScalarProperty Name="RefererCode" ColumnName="RefererCode" />
+                <ScalarProperty Name="IsPlanPaused" ColumnName="IsPlanPaused" />
+                <ScalarProperty Name="ScheduledActionDate" ColumnName="ScheduledActionDate" />
+                <ScalarProperty Name="IsTerminationScheduled" ColumnName="IsTerminationScheduled" />
+                <ScalarProperty Name="TerminationReason" ColumnName="TerminationReason" />
+                <ScalarProperty Name="TerminationDate" ColumnName="TerminationDate" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="IsEmailVerified" ColumnName="IsEmailVerified" />
+                <ScalarProperty Name="WeightDeliveryQueue" ColumnName="WeightDeliveryQueue" />
+                <ScalarProperty Name="IsSubscribed" ColumnName="IsSubscribed" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="AcountStatus" ColumnName="AcountStatus" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="PrimaryMSISDN" ColumnName="PrimaryMSISDN" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -12780,6 +12561,17 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Temp_ActiveSIMCAS_BL">
+            <EntityTypeMapping TypeName="WSCModel.Temp_ActiveSIMCAS_BL">
+              <MappingFragment StoreEntitySet="Temp_ActiveSIMCAS_BL">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="ActivationDate" ColumnName="ActivationDate" />
+                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <AssociationSetMapping Name="CourierProvince" TypeName="WSCModel.CourierProvince" StoreEntitySet="CourierProvince">
             <EndProperty Name="Province">
               <ScalarProperty Name="Id" ColumnName="ProvinceID" />
@@ -12796,12 +12588,41 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
               <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
             </EndProperty>
           </AssociationSetMapping>
-          <EntitySetMapping Name="AdvanceCreditFeeLookups">
-            <EntityTypeMapping TypeName="WSCModel.AdvanceCreditFeeLookups">
-              <MappingFragment StoreEntitySet="AdvanceCreditFeeLookups">
-                <ScalarProperty Name="Fee" ColumnName="Fee" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
+          <EntitySetMapping Name="Latency">
+            <EntityTypeMapping TypeName="WSCModel.Latency">
+              <MappingFragment StoreEntitySet="Latency">
+                <ScalarProperty Name="NonExecuteCount" ColumnName="NonExecuteCount" />
+                <ScalarProperty Name="ExecuteCount" ColumnName="ExecuteCount" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="Hosting" ColumnName="Hosting" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="TotalTime" ColumnName="TotalTime" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MonitoredProcess">
+            <EntityTypeMapping TypeName="WSCModel.MonitoredProcess">
+              <MappingFragment StoreEntitySet="MonitoredProcess">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="MaxActionOccurrences" ColumnName="MaxActionOccurrences" />
+                <ScalarProperty Name="CheckSequenceActions" ColumnName="CheckSequenceActions" />
+                <ScalarProperty Name="BlockDurationMinutes" ColumnName="BlockDurationMinutes" />
+                <ScalarProperty Name="MonitorDurationMinutes" ColumnName="MonitorDurationMinutes" />
+                <ScalarProperty Name="MonitoringTypeID" ColumnName="MonitoringTypeID" />
+                <ScalarProperty Name="BusinessProcessID" ColumnName="BusinessProcessID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MonitoredProcessBlocking">
+            <EntityTypeMapping TypeName="WSCModel.MonitoredProcessBlocking">
+              <MappingFragment StoreEntitySet="MonitoredProcessBlocking">
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

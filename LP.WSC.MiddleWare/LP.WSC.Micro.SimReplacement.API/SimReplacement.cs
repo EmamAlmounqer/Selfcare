@@ -918,7 +918,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                 if (NumberDetails != null && NumberDetails.SimReplacement != null)
                 {
-                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
+                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
                     AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
                     if (absherDetails == null)
                     {
@@ -991,8 +991,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 IsESIM = IMSIDetails.IsESIM ?? false,
                                 MSISDN = NumberDetails.BookedNumber,
                                 SIMCode = IMSIDetails.IMSI,
-                                IDType = UserRegistrationDetails.CustomerEligibililty.IDType,
-                                IDNumber = UserRegistrationDetails.CustomerEligibililty.IDNumber,
+                                IDType = UserRegistrationDetails.CustomerEligibililty?.IDType,
+                                IDNumber = UserRegistrationDetails.CustomerEligibililty?.IDNumber,
                                 SourceBrand = ActivationService.BrandsEnum.Virgin,
                                 CountryCode = COUNTRY_CODE,
                                 CRMAccountId = UserRegistrationDetails.CustomerID,

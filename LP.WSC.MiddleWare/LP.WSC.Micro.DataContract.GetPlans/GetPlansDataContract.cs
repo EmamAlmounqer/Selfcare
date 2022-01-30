@@ -302,9 +302,32 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool HasBasePlan { get; set; }
 
+        [DataMember]
+        public PlanSuspension PlanSuspension { get; set; }
+
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class PlanSuspension
+    {
+        [DataMember]
+        public DateTime StartDate { get; set; }
+        [DataMember]
+        public DateTime ExpiryDate { get; set; }
+        [DataMember]
+        public int RemaningSuspenssionsCount { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
+        public decimal Cost { set; get; }
+        [DataMember]
+        public decimal Duration { set; get; }
+
+    }
+
 
     [Serializable]
     [DataContract]

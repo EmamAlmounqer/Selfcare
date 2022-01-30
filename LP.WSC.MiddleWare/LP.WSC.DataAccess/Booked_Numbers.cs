@@ -88,6 +88,8 @@ namespace LP.WSC.DataAccess
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual PromoCode PromoCode { get; set; }
+        public virtual Registration Registration { get; set; }
+        public virtual ServicePayment ServicePayment { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -108,7 +110,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual Registration Registration { get; set; }
-        public virtual Province Province1 { get; set; }
     }
 }
