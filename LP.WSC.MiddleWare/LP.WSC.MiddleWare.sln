@@ -216,6 +216,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.esbAddToQueue", "LP.WSC.Micro.DataContract.esbAddToQueue\LP.WSC.Micro.DataContract.esbAddToQueue.csproj", "{708706FF-56DF-4C94-9BE9-DCE3D463F5A0}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebSiteAPIs", "WebSiteAPIs", "{C7B410B7-522E-493A-9BB1-9DC3C64273A0}"
+	ProjectSection(SolutionItems) = preProject
+		LP.WSC.Micro.SaveSelectedPlans.V3.API\LoggingConfiguration.config = LP.WSC.Micro.SaveSelectedPlans.V3.API\LoggingConfiguration.config
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataContract.WebSiteAPIs", "DataContract.WebSiteAPIs\DataContract.WebSiteAPIs.csproj", "{DF9BEE83-5752-42C0-A8C7-E4F8B4E402E2}"
 EndProject
@@ -17914,8 +17917,8 @@ Global
 		{C3A15DA4-9F1C-4618-B047-C263004BEED3} = {32199D2B-9A38-4B2D-A3AA-074E6C540E1F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal
