@@ -1826,7 +1826,7 @@ namespace LP.WSC.Micro.Family
                                        
                                     }
                                 }
-                                db.CustomerAgeRange.Remove(PendingCustomer);
+                                
 
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);

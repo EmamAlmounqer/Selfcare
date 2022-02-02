@@ -8,23 +8,25 @@ using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.DataContract.PAYGManagement
 {
-    
-        [Serializable]
-        [DataContract]
-        public class PAYGManagementDataResult : ReturnResponse
-        {
+
+    [Serializable]
+    [DataContract]
+    public class PAYGManagementDataResult : ReturnResponse
+    {
 
 
-        }
-   
+    }
 
-        [Serializable]
-        [DataContract]
-        public class PAYGDataResult : ReturnResponse
-        {
-            [DataMember]
-            public bool IsPAYGDataActive { get; set; }
 
-        }
-    
+
+    [Serializable]
+    [DataContract]
+    public class PAYGDataResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPAYGDataActive { get; set; }
+
+    }
+
+
 }

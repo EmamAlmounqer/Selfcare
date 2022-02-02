@@ -14,6 +14,7 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
 {
     public class PlanSuspenssionOperation : OperationBase
     {
+
       
     }
 }

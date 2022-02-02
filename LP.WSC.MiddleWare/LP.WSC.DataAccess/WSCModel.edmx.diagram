@@ -349,6 +349,7 @@
         <EntityTypeShape EntityType="WSCModel.MonitoredProcessBlocking" Width="1.5" PointX="22.625" PointY="35.5" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" />
+        <EntityTypeShape EntityType="WSCModel.CallMeBackHistory" Width="1.5" PointX="33.375" PointY="4.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

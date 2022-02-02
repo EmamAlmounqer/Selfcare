@@ -346,6 +346,16 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="Key" Type="nvarchar" MaxLength="200" />
           <Property Name="Value" Type="nvarchar" MaxLength="200" />
         </EntityType>
+        <EntityType Name="CallMeBackHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
+          <Property Name="DestionationNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="RequestDate" Type="datetime" />
+        </EntityType>
         <EntityType Name="ChangeNumberLog">
           <Key>
             <PropertyRef Name="ID" />
@@ -1018,6 +1028,8 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Building" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Floor" Type="nvarchar" MaxLength="50" />
           <Property Name="Direction" Type="nvarchar" MaxLength="200" />
+          <Property Name="PACINumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactNumber" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="IdentityImages">
           <Key>
@@ -4116,6 +4128,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="BQUser" EntityType="Self.BQUser" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BusinessProcess" EntityType="Self.BusinessProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BusinessSettings" EntityType="Self.BusinessSettings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CallMeBackHistory" EntityType="Self.CallMeBackHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChangeNumberLog" EntityType="Self.ChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChangeOwnerHistory" EntityType="Self.ChangeOwnerHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChangeSpendingLimitLog" EntityType="Self.ChangeSpendingLimitLog" Schema="dbo" store:Type="Tables" />
@@ -5631,6 +5644,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="MonitoredProcess" EntitySet="MonitoredProcess" />
             <End Role="MonitoredProcessBlocking" EntitySet="MonitoredProcessBlocking" />
           </AssociationSet>
+          <EntitySet Name="CallMeBackHistory" EntityType="WSCModel.CallMeBackHistory" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -6745,6 +6759,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="GovernorateAreas" Relationship="WSCModel.FK_IdentityAddresses_GovernorateAreas" FromRole="IdentityAddresses" ToRole="GovernorateAreas" />
           <NavigationProperty Name="Governorates" Relationship="WSCModel.FK_IdentityAddresses_Governorates" FromRole="IdentityAddresses" ToRole="Governorates" />
           <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="IdentityAddresses" ToRole="UserIdentity" />
+          <Property Name="PACINumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="IdentityImages">
           <Key>
@@ -9896,6 +9912,16 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CallMeBackHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DestionationNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDate" Type="DateTime" Precision="3" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10994,6 +11020,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="IdentityAddresses">
             <EntityTypeMapping TypeName="WSCModel.IdentityAddresses">
               <MappingFragment StoreEntitySet="IdentityAddresses">
+                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
+                <ScalarProperty Name="PACINumber" ColumnName="PACINumber" />
                 <ScalarProperty Name="Direction" ColumnName="Direction" />
                 <ScalarProperty Name="Floor" ColumnName="Floor" />
                 <ScalarProperty Name="Building" ColumnName="Building" />
@@ -12623,6 +12651,17 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CallMeBackHistory">
+            <EntityTypeMapping TypeName="WSCModel.CallMeBackHistory">
+              <MappingFragment StoreEntitySet="CallMeBackHistory">
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="DestionationNumber" ColumnName="DestionationNumber" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

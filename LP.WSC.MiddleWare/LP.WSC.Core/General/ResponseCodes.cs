@@ -2739,7 +2739,18 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7259")]
         CustomerNotEligibleForAdvanceCredit,
 
-        
+        [Description("Invalid IN Service.")]
+        [WSCEnumAttribute("-7260")]
+        InvalidINService,
+
+        [Description("Seems you have sufficient funds in your wallet for call.")]
+        [WSCEnumAttribute("-7261")]
+        Seemsyouhavesufficientfundsinyourwalletforcall,
+
+        [Description("Customer Reached The Limit.")]
+        [WSCEnumAttribute("-7262")]
+        CustomerReachedTheLimit,
+
     }
 
     public class ValidationMsg

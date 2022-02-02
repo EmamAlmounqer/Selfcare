@@ -23,6 +23,8 @@ namespace LP.WSC.DataAccess
         public string Building { get; set; }
         public string Floor { get; set; }
         public string Direction { get; set; }
+        public string PACINumber { get; set; }
+        public string ContactNumber { get; set; }
     
         public virtual GovernorateAreas GovernorateAreas { get; set; }
         public virtual Governorates Governorates { get; set; }

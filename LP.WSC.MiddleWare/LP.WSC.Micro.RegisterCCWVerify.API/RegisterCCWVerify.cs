@@ -1880,7 +1880,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //{
                     //    currentCreditCardId = credit.CreditID;
                     //}
-
+                    //-----------------
                     RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
                     paymentRequest.Apple_Header = new AppleHeader();
                     paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();

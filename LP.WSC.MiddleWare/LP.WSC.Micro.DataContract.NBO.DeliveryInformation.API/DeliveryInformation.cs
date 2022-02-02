@@ -12,6 +12,8 @@ using System.Linq;
 using RestSharp;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using System.Threading.Tasks;
+
 namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 {
     public class DeliveryInformation
@@ -560,7 +562,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
-                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
+                        Task.Run(() => notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult());
 
 
                     }
@@ -581,7 +583,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                         delivery.ClosedDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+                        Task.Run(() => notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryCancelledByDriver").GetAwaiter().GetResult());
                         if (!string.IsNullOrEmpty(DriverCancelationReason))
                         {
                             delivery.DriverCancelationReason = DriverCancelationReason;

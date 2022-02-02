@@ -238,5 +238,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Latency> Latency { get; set; }
         public virtual DbSet<MonitoredProcess> MonitoredProcess { get; set; }
         public virtual DbSet<MonitoredProcessBlocking> MonitoredProcessBlocking { get; set; }
+        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
     }
 }

@@ -1164,7 +1164,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         // AutoTopup change
         [Route("PayOnboarding")]
         [HttpPost]
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool AutoTopup = false, bool SaveCard = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool? AutoTopup = false, bool SaveCard = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "AutoTopup", AutoTopup } };
@@ -1177,7 +1177,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
-                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard, AutoTopup);
+                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard, AutoTopup??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayOnboarding");
 
