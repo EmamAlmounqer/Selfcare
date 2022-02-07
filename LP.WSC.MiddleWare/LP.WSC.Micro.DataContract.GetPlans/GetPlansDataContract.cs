@@ -520,7 +520,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionClass { get; set; }
 
         [DataMember]
-        public bool IsEligible { set; get; }
+        public bool? IsEligible { set; get; }
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }

@@ -2732,9 +2732,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             bool BuyAgain = false;
                             if (group.Any(x => x.PackCode != null))
-                                BuyAgain = lstService.Any(x => x.Id == Services.Id);
+                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID);
                             else
-                                BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
+                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
                             if (BuyAgain)
                             {
                                 packs.CanBuyAgain = true;
@@ -2762,7 +2762,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var Services in group)
                         {
                             bool BuyAgain = false;
-                            BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
+                            BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
                             if (BuyAgain)
                             {
                                 packs.CanBuyAgain = true;

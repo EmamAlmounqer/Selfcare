@@ -216,6 +216,7 @@
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
       <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
+      <xs:element minOccurs="0" name="IsEnabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PaymentComment" nillable="true" type="xs:string" />
@@ -1116,6 +1117,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsEnabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsTrialService" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
@@ -1125,7 +1127,6 @@
       <xs:element minOccurs="0" name="PriceDetails" nillable="true" type="tns:ArrayOfPriceDetail" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="ProviderCode" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="QuotaInfo" nillable="true" type="tns:QuotaInfo" />
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />

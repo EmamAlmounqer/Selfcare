@@ -270,22 +270,22 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 }
-                                if (Service.QuotaInfo != null)
-                                {
-                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                    {
-                                        Frequency = Service.QuotaInfo.Frequency,
-                                        Limit = Service.QuotaInfo.Limit,
-                                    };
-                                }
-                                else
-                                {
+                                //if (Service.QuotaInfo != null)
+                                //{
+                                //    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                //    {
+                                //        Frequency = Service.QuotaInfo.Frequency,
+                                //        Limit = Service.QuotaInfo.Limit,
+                                //    };
+                                //}
+                                //else
+                                //{
                                     services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
                                     {
                                         Frequency = 1.0,
                                         Limit = 3758096384,
                                     };
-                                }
+                                //}
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
