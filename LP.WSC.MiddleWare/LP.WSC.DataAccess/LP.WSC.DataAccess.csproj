@@ -358,6 +358,9 @@
     <Compile Include="DocumentationPage.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="DWHJobMoniter.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DWH_Events.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -520,6 +523,15 @@
     <Compile Include="MonitoredProcessBlocking.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="MonitoringType.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MSISDNValidation.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Najd_SMS_List.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Nationality.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -545,6 +557,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="NPSLogs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NumberSwap.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OffersDetail.cs">
@@ -656,6 +671,9 @@
     <Compile Include="Province.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Province_BackUp.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="RechargServicestatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -693,9 +711,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegLogDetails.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="reg_bkp_today.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ReportCoverage.cs">
@@ -746,6 +761,9 @@
     <Compile Include="Settings.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="SettingsCategory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SevereErrorNotification.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -753,6 +771,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SimReplacement.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMSLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SocialQueueHistory.cs">
@@ -775,9 +796,6 @@
     </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>

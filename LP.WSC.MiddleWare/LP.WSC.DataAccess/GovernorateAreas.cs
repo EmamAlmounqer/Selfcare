@@ -23,6 +23,7 @@ namespace LP.WSC.DataAccess
         public int ID { get; set; }
         public string Code { get; set; }
         public string Name { get; set; }
+        public string NameAr { get; set; }
         public int GovernorateID { get; set; }
     
         public virtual Governorates Governorates { get; set; }

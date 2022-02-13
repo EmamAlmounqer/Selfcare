@@ -31,11 +31,12 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-                       
+
+                        returnParam = opration.Suspend(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostSuspend");
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
+                        //returnParam.Response.Code = 8;
+                        
                     }
                 }
                 catch (FaultException ex)

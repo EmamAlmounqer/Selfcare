@@ -709,6 +709,23 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                     }
                                                 }
                                                 //---------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                try
+                                                {
+                                                    NotificationEngine notification = new NotificationEngine();
+                                                    List<EventParam> parameterList = new List<EventParam>();
+
+                                                    parameterList = new List<EventParam>();
+                                                    parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
+                                                    parameterList.Add(new EventParam() { Name = "VanityLevel", Value = bookednumber.VanityLevels.Description });
+                                                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
+
+                                                    notification.CallNotification("CreditCard/ConfirmRegistrationPayFort", bookednumber.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    LP.WSC.Core.Logs.Logs.Error(ex, "NEMRegisterCardWithRecharge");
+
+                                                };
                                                 db.SaveChanges();
                                             }
                                             responseCode = 10;
@@ -3110,8 +3127,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
 
                             paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+                            //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                         }
-                        // paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
+
                         if (AutoTopup && Convert.ToInt32(paymentresponse.Status) == 20 && paymentresponse.CARD_ID != 0)
                         {
 
@@ -3210,6 +3228,24 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                             };
                         }
+                        try
+                        {
+                            NotificationEngine notification = new NotificationEngine();
+                            List<EventParam> parameterList = new List<EventParam>();
+
+                            parameterList = new List<EventParam>();
+                            parameterList.Add(new EventParam() { Name = "Amount", Value = paymentAmount.ToString() });
+                            parameterList.Add(new EventParam() { Name = "VanityLevel", Value = number.VanityLevels.Description });
+                            parameterList.Add(new EventParam() { Name = "MSISDN", Value = number.BookedNumber });
+
+                            notification.CallNotification("CreditCard/PayOnboarding", userReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "NEMRegisterCardWithRecharge");
+
+                        };
+
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 5)

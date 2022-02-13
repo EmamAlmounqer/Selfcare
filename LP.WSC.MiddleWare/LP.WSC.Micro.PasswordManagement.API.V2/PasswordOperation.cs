@@ -718,16 +718,16 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
                     
                     var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
-                    // Extra Check 
-                    if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
-                    {
-                        user = db.Registration.FirstOrDefault(y => y.ID == MSISDNEmail.RegId);
-                        if (user != null && string.IsNullOrEmpty(user.Email))
-                        {
-                            user.Email = MSISDNEmail.Email;
-                            db.SaveChanges();
-                        }
-                    }
+                    //// Extra Check 
+                    //if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
+                    //{
+                    //    user = db.Registration.FirstOrDefault(y => y.ID == MSISDNEmail.RegId);
+                    //    if (user != null && string.IsNullOrEmpty(user.Email))
+                    //    {
+                    //        user.Email = MSISDNEmail.Email;
+                    //        db.SaveChanges();
+                    //    }
+                    //}
                     Booked_Numbers PrimaryNumber = null;
                     if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                     if (PrimaryNumber == null)

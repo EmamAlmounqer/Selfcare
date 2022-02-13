@@ -14,7 +14,59 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
 {
     public class PlanSuspenssionOperation : OperationBase
     {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        public booleanResult Suspend(string MSISDN)
+        {
+            booleanResult Response = new booleanResult();
+            Core.POPlanServices.ResultCode resultCode;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
 
-      
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    client.SuspendCustomerPlan(MSISDN , 0 , out resultCode);
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return Response;
+                    }
+
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
     }
 }

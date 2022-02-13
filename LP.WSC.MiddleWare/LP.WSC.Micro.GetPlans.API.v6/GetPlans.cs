@@ -2650,22 +2650,22 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
 
-                            if(Service.QuotaInfo!=null)
-                            {
-                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = Service.QuotaInfo.Frequency,
-                                    Limit = Service.QuotaInfo.Limit,
-                                };
-                            }
-                            else
-                            {
-                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = 1.0,
-                                    Limit = 3758096384,
-                                };
-                            }
+                            //if(Service.QuotaInfo!=null)
+                            //{
+                            //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                            //    {
+                            //        Frequency = Service.QuotaInfo.Frequency,
+                            //        Limit = Service.QuotaInfo.Limit,
+                            //    };
+                            //}
+                            //else
+                            //{
+                            //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                            //    {
+                            //        Frequency = 1.0,
+                            //        Limit = 3758096384,
+                            //    };
+                            //}
 
                             packs.Services.Add(Services);
 

@@ -500,7 +500,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs
         /// <remarks/>
         public NobillCalls()
         {
-            this.Url = "http://api-gateway-seta.apps.friendisaudi.internal/nobill-integration-service/services/nobill";
+            this.Url = "http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true))
             {
                 this.UseDefaultCredentials = true;

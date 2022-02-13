@@ -57,6 +57,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<BQUser> BQUser { get; set; }
         public virtual DbSet<BusinessProcess> BusinessProcess { get; set; }
         public virtual DbSet<BusinessSettings> BusinessSettings { get; set; }
+        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
         public virtual DbSet<ChangeNumberLog> ChangeNumberLog { get; set; }
         public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
         public virtual DbSet<ChangeSpendingLimitLog> ChangeSpendingLimitLog { get; set; }
@@ -96,6 +97,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeviceRegistration> DeviceRegistration { get; set; }
         public virtual DbSet<DocumentationPage> DocumentationPage { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
+        public virtual DbSet<DWHJobMoniter> DWHJobMoniter { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<ExchangePricePlan> ExchangePricePlan { get; set; }
         public virtual DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
@@ -117,6 +119,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
         public virtual DbSet<IncreaseCreditLimitByCardLog> IncreaseCreditLimitByCardLog { get; set; }
         public virtual DbSet<InstantCommissionRequest> InstantCommissionRequest { get; set; }
+        public virtual DbSet<Latency> Latency { get; set; }
         public virtual DbSet<Log> Log { get; set; }
         public virtual DbSet<LoginProvider> LoginProvider { get; set; }
         public virtual DbSet<LookUps> LookUps { get; set; }
@@ -127,6 +130,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         public virtual DbSet<MNPStaging> MNPStaging { get; set; }
         public virtual DbSet<MNPStatuses> MNPStatuses { get; set; }
+        public virtual DbSet<MonitoredProcess> MonitoredProcess { get; set; }
+        public virtual DbSet<MonitoredProcessBlocking> MonitoredProcessBlocking { get; set; }
+        public virtual DbSet<MonitoringType> MonitoringType { get; set; }
+        public virtual DbSet<MSISDNValidation> MSISDNValidation { get; set; }
+        public virtual DbSet<Najd_SMS_List> Najd_SMS_List { get; set; }
         public virtual DbSet<Nationality> Nationality { get; set; }
         public virtual DbSet<NETrigger> NETrigger { get; set; }
         public virtual DbSet<NotificationChannels> NotificationChannels { get; set; }
@@ -191,8 +199,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ServicePayment> ServicePayment { get; set; }
         public virtual DbSet<Services> Services { get; set; }
         public virtual DbSet<Settings> Settings { get; set; }
+        public virtual DbSet<SettingsCategory> SettingsCategory { get; set; }
         public virtual DbSet<SevereErrorNotification> SevereErrorNotification { get; set; }
         public virtual DbSet<ShipmentDetails> ShipmentDetails { get; set; }
+        public virtual DbSet<SMSLog> SMSLog { get; set; }
         public virtual DbSet<SocialQueueHistory> SocialQueueHistory { get; set; }
         public virtual DbSet<StarterPlan> StarterPlan { get; set; }
         public virtual DbSet<SubscribeBilling> SubscribeBilling { get; set; }
@@ -231,13 +241,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
         public virtual DbSet<NobillRechargeConfiguration> NobillRechargeConfiguration { get; set; }
+        public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
-        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
+        public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
-        public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<Latency> Latency { get; set; }
-        public virtual DbSet<MonitoredProcess> MonitoredProcess { get; set; }
-        public virtual DbSet<MonitoredProcessBlocking> MonitoredProcessBlocking { get; set; }
-        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
     }
 }

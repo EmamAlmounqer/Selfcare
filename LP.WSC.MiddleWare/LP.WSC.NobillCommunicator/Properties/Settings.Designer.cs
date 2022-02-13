@@ -26,8 +26,7 @@ namespace LP.WSC.NobillCommunicator.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://api-gateway-seta.apps.friendisaudi.internal/nobill-integration-service/ser" +
-            "vices/nobill")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx")]
         public string LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls {
             get {
                 return ((string)(this["LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls"]));

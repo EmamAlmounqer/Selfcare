@@ -99,6 +99,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             if (responseCode == 0)
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+               
             }
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
