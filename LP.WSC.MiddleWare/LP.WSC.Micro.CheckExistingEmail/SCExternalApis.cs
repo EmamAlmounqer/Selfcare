@@ -146,7 +146,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.GetCustomerDetails(Email);
+                    //returnParam = opration.GetCustomerDetails(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
                     return returnParam;
@@ -309,7 +309,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.GetSavesdPlan(MSISDN);
+                   // returnParam = opration.GetSavesdPlan(MSISDN);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetSavesdPlan");
                     return returnParam;
@@ -363,7 +363,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.GetUserBookedNumbers(Email);
+                    //returnParam = opration.GetUserBookedNumbers(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
                     return returnParam;
@@ -413,7 +413,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.GetUserBookedNumbersV2(Email);
+                    //returnParam = opration.GetUserBookedNumbersV2(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
                     return returnParam;
@@ -3526,7 +3526,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.GetAllUserBookedNumbers(Email);
+                    //returnParam = opration.GetAllUserBookedNumbers(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
                     return returnParam;
@@ -3979,55 +3979,55 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult DeleteActiveNumber(string MSISDN)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {
-            { "MSISDN", MSISDN } };
-            booleanResult returnParam = new booleanResult();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.DeleteActiveNumber(MSISDN);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "DeleteActiveNumber");
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //public booleanResult DeleteActiveNumber(string MSISDN)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> {
+        //    { "MSISDN", MSISDN } };
+        //    booleanResult returnParam = new booleanResult();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            returnParam = opration.DeleteActiveNumber(MSISDN);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "DeleteActiveNumber");
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
 
         //    public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, int DeliveryCount, out int responseCode)

@@ -302,9 +302,32 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool HasBasePlan { get; set; }
 
+        [DataMember]
+        public PlanSuspension PlanSuspension { get; set; }
+
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class PlanSuspension
+    {
+        [DataMember]
+        public DateTime StartDate { get; set; }
+        [DataMember]
+        public DateTime ExpiryDate { get; set; }
+        [DataMember]
+        public int RemaningSuspenssionsCount { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
+        public decimal Cost { set; get; }
+        [DataMember]
+        public decimal Duration { set; get; }
+
+    }
+
 
     [Serializable]
     [DataContract]
@@ -422,7 +445,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<string> Zones { set; get; }
 
-        
+
 
 
 
@@ -488,7 +511,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Zones { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
-       
+
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
         [DataMember]
@@ -508,11 +531,26 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
-       
 
-       
+        [DataMember]
+        public QuotaInfo QuotaInfo { get; set; }
+
 
     }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class QuotaInfo
+    {
+        [DataMember]
+        public double Frequency { set; get; }
+        [DataMember]
+        public long Limit { set; get; }
+    }
+
 
 
     [Serializable]
@@ -903,7 +941,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class StopSubscriptionRenewalResponse : ReturnResponse
     {
-        
+
 
     }
 
@@ -950,5 +988,5 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal Value { get; set; }
     }
 
-   
+
 }

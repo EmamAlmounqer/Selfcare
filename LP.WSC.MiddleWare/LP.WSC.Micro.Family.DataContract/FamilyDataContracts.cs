@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.Family.DataContract
         [DataMember]
         public bool IsPreselected { set; get; }
 
-        
+
     }
 
     [Serializable]

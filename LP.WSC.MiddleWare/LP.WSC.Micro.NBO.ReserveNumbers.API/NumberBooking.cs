@@ -443,6 +443,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             if (UserRegistration.ProductCode == null) UserRegistration.ProductCode = "1";
 
             db.SaveChanges();
+            HttpClientContext.Add("VanityLevelId", vanityDetails.VanityID.ToString());
+            HttpClientContext.Add("VanityName", vanityDetails.Description.ToString());
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
             //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));

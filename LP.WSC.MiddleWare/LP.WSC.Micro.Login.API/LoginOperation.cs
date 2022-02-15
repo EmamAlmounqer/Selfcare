@@ -880,7 +880,7 @@ namespace LP.WSC.Micro.Login.API
                         block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
                     if (block)
                     {
-                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        Task.Run(()=>UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                         {
 
                             OperationType = "CHANGECHANNELPERMISSIONS",
@@ -890,7 +890,7 @@ namespace LP.WSC.Micro.Login.API
                             DeviceId = new List<string>() { DeviceId },
 
                         }
-                        );
+                        ));
                     }
 
                 }
@@ -1583,7 +1583,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null) user.ProductCode =  productList.FirstOrDefault().ProductCode.ToString();
+                    if (user.ProductCode == null) user.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());
@@ -1659,7 +1659,7 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
 
                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                 {
                     Lang = HttpClientContext.Get("Lang"),
                     DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
@@ -1668,8 +1668,8 @@ namespace LP.WSC.Micro.Login.API
                     WaitResponse = false,
 
                 }
-                    );
-
+                ));
+                
                 //-----------------------Block Push Notification
                 string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
                 var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);

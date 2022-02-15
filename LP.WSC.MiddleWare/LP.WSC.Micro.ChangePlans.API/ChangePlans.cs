@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 var Registration = db.Registration.Where(b => b.ID == regID).FirstOrDefault();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    List<PromotionRequest> promotions = new List<PromotionRequest>();
+                    promotions = new List<PromotionRequest>();
                     // code to fix IOT to be removed later -- Adham 
                     List<int> servicesList = newID.ToIntegerList();
                     List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(bookedNumber.ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);

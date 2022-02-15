@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.MGM.API
                             ActivationService.GetClient Client = new ActivationService.GetClient();
                             try
                             {
-                               var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
                                 UserActivationDateTime = ActivationDetails.ActivationDate;
 
 
@@ -71,8 +71,8 @@ namespace LP.WSC.Micro.MGM.API
                         int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
                         if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
                         {
-                            PromoCode oPromoCode = db.PromoCode.FirstOrDefault(e => e.IsMGM == true && e.BookedNumberId == NumbersDetails.ID);
-                            if (oPromoCode != null && oPromoCode.ExpiryDate > DateTime.Now)
+                            PromoCode oPromoCode = db.PromoCode.FirstOrDefault(e => e.IsMGM == true && e.BookedNumberId == NumbersDetails.ID && e.ExpiryDate > DateTime.Now);
+                            if (oPromoCode != null )
                             {
                                 Response.Code = oPromoCode.Code;
                                 Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
@@ -239,7 +239,7 @@ namespace LP.WSC.Micro.MGM.API
                         var currents = POclient.GetRecentMGMReferees(MSISDN, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
-                            if (currents.RefereeDetails != null)
+                            if (currents.RefereeDetails != null && currents.RefereeDetails.Count() > 0)
                             {
                                 PromotionDetails oPromotionDetails = currents.RefereeDetails.FirstOrDefault().Promotion;
                                 if (oPromotionDetails != null && oPromotionDetails.PromotionSubscription != null && oPromotionDetails.PromotionSubscription.PromotionDTO != null)

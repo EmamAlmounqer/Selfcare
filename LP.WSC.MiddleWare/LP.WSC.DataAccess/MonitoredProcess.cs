@@ -30,7 +30,6 @@ namespace LP.WSC.DataAccess
         public bool IsActive { get; set; }
     
         public virtual BusinessProcess BusinessProcess { get; set; }
-        public virtual MonitoringType MonitoringType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MonitoredProcessBlocking> MonitoredProcessBlocking { get; set; }
     }

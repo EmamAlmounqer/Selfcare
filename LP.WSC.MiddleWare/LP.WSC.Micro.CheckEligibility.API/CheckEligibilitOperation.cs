@@ -10,11 +10,14 @@ using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CheckEligibility;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
+using System.Configuration;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
     public class CheckEligibilitOperation : OperationBase
     {
+        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
@@ -159,8 +162,11 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
+
                             try
                             {
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
                                 ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
                                 checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
                                 Result.IsEligible = checkEligibility.IsEligible;

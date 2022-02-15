@@ -31,13 +31,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.V3
             Response = currentBalanceObj.GetCurrentBalance(MSISDN, RegID, out responseCode);
             if (responseCode == 0)
             {
-                Response.AdvanceAllowance = 0;
-                Response.ShouldAllowAdvance = false;
-                Response.AdvanceCredit = 0;
-                Response.AdvanceFee = 0;
-                Response.AdvanceDuration = 0;
-                Response.AdvanceExpiryDate = "";
-                Response.BonusesHistory = new List<Bonuses> { new Bonuses() { BonusAmount = 10, BonusDate = Convert.ToDateTime("2021-07-28T09:57:06Z") }, new Bonuses() { BonusAmount = 10, BonusDate = Convert.ToDateTime("2021-07-28T09:57:06Z") } };
+
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             else if (responseCode == -2)

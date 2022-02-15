@@ -428,7 +428,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         }
 
 
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false/*,bool AutoTopup=false*/)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false, bool AutoTopup = false)
         {
             ResponseCode responseCode;
             string Email = null;
@@ -445,7 +445,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             string MSISDN = ClientContext.Instance["MSISDN"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId/*, AutoTopup*/, out responseCode);
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, AutoTopup, out responseCode);
             if (responseCode == ResponseCode.WaitingPaymentIdentification)
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
@@ -458,35 +458,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return RegisterCreditCardWithVerificationResults;
         }
 
-        public RegisterCreditCardWithVerificationResults Knet()
-        {
-            ResponseCode responseCode;
-            string Email = null;
-            var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                Email = ClientContext.Instance["Email"].Trim();
-            }
-            else
-            {
-                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return RegisterCreditCardWithVerificationResults;
-            }
-            string MSISDN = ClientContext.Instance["MSISDN"];
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.KNet(regId, out responseCode);
-            if (responseCode == ResponseCode.WaitingPaymentIdentification)
-            {
-                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
-                RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
-            }
-            else
-            {
-                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
-            }
-            return RegisterCreditCardWithVerificationResults;
-        }
+        //public RegisterCreditCardWithVerificationResults Knet()
+        //{
+        //    ResponseCode responseCode;
+        //    string Email = null;
+        //    var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"].Trim();
+        //    }
+        //    else
+        //    {
+        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return RegisterCreditCardWithVerificationResults;
+        //    }
+        //    string MSISDN = ClientContext.Instance["MSISDN"];
+        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+        //    RegisterCreditCardWithVerificationResults = RegisterCCWVerify.KNet(regId, out responseCode);
+        //    if (responseCode == ResponseCode.WaitingPaymentIdentification)
+        //    {
+        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+        //        RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+        //    }
+        //    else
+        //    {
+        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+        //    }
+        //    return RegisterCreditCardWithVerificationResults;
+        //}
 
 
        

@@ -532,6 +532,17 @@ namespace LP.WSC.Micro.GetPlans.API
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
                         CurrentPlansResponseobj.Local.HasBasePlan = false;
+
+                        CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
+                        {
+                            StartDate = DateTime.Now,
+                            ExpiryDate = DateTime.Now,
+                            RemaningSuspenssionsCount = 3,
+                            Status = "NotActive",
+                            Cost = 10.0m,
+                            Duration = 30.0m
+                        };
+
                         if (bookedNumber != null && bookedNumber.VanityLevels.VanityID >= (int)VanityLevelId.Bronze)
                         {
 
@@ -1031,7 +1042,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {
@@ -1245,7 +1256,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
                                 {
 
-                                    if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString()))
+                                    if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString()))
                                     {
 
                                         List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
@@ -1431,7 +1442,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
                             {
 
-                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString()))
+                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString()))
                                 {
 
                                     List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
@@ -2034,6 +2045,9 @@ namespace LP.WSC.Micro.GetPlans.API
             List<Service> AvailableAngamiService = null;
             List<Service> AvailableSTARZPLAYService = null;
             List<Service> AvailableOSNService = null;
+            List<Service> AvailableUFCService = null;
+            List<Service> AvailableDiscoveryService = null;
+            List<Service> AvailableBluTVService = null;
             bool ExtractStandAllownServesis = true;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -2057,7 +2071,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
 
-                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN))
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN) && !ListIDs.Contains((int)eServiceType.UFC) && !ListIDs.Contains((int)eServiceType.Discovery) &&  !ListIDs.Contains((int)eServiceType.BluTV))
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }
@@ -2098,6 +2112,37 @@ namespace LP.WSC.Micro.GetPlans.API
                             foreach (var OSN in AvailableOSNService)
                             {
                                 AvailableService.Add(OSN);
+                            }
+
+                        }
+
+
+                        if (ListIDs.Contains((int)eServiceType.UFC))
+                        {
+                            AvailableUFCService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var UFC in AvailableUFCService)
+                            {
+                                AvailableService.Add(UFC);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.Discovery))
+                        {
+                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.Discovery }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var Discovery in AvailableDiscoveryService)
+                            {
+                                AvailableService.Add(Discovery);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.BluTV))
+                        {
+                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.BluTV }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var BluTV in AvailableBluTVService)
+                            {
+                                AvailableService.Add(BluTV);
                             }
 
                         }
@@ -2389,7 +2434,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
 
 
-            if (currents.CustomerServices.Count > 0)
+            if (currents.CustomerServices != null && currents.CustomerServices.Count > 0)
             {
                 var GroubServeses = currents.CustomerServices.Where(y => y.SubscriptionServiceId != 0).GroupBy(x => x.SubscriptionId).ToList();
 
@@ -2603,6 +2648,23 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 Services.IsVocherPlan = true;
 
+                            }
+
+                            if(Service.QuotaInfo!=null)
+                            {
+                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                {
+                                    Frequency = Service.QuotaInfo.Frequency,
+                                    Limit = Service.QuotaInfo.Limit,
+                                };
+                            }
+                            else
+                            {
+                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                {
+                                    Frequency = 1.0,
+                                    Limit = 3758096384,
+                                };
                             }
 
                             packs.Services.Add(Services);

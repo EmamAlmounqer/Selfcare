@@ -84,7 +84,15 @@ namespace LP.WSC.Core.General
                 required = false
             });
 
-            if(operation.operationId== "GetUsageHistory_DownloadUsageSummary")
+            operation.parameters.Add(new Parameter
+            {
+                name = "brand",
+                @in = "header",
+                type = "string",
+                required = false
+            });
+
+            if (operation.operationId== "GetUsageHistory_DownloadUsageSummary")
             {
                
                

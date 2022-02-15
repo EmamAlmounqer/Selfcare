@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using System.Web.Mvc;
+
 using System.IO;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API
@@ -2720,21 +2720,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             }
         }
 
-        public DownloadUsageSummary DownloadUsageSummary(string MSISDN)
-        {
-            DownloadUsageSummary results = new DownloadUsageSummary();
-            results.DownloadPDFLink = "";
-
-            // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
-
-
-            string pdfFilePath = @"C:/TestChangesEn.pdf";
-            byte[] bytes = System.IO.File.ReadAllBytes(pdfFilePath);
-            // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
-
-            return results;
-
-        }
+      
 
         public UsageHistoryDetailsResponse GetUsageHistoryDetailsForOmanwithRegId(string planTypes, string MSISDN, int filterId, int regId)
         {

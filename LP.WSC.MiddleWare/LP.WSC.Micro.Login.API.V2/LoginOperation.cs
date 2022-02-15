@@ -1237,7 +1237,7 @@ namespace LP.WSC.Micro.Login.API.V2
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
 
                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                 {
                     Lang = HttpClientContext.Get("Lang"),
                     DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
@@ -1246,7 +1246,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     WaitResponse = false,
 
                 }
-                    );
+                    ));
 
                 return logindata;
             }

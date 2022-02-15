@@ -31,12 +31,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             Response = currentBalanceObj.GetCurrentBalance(MSISDN, RegID, out responseCode);
             if (responseCode == 0)
             {
-                Response.AdvanceAllowance = 0;
-                Response.ShouldAllowAdvance = false;
-                Response.AdvanceCredit = 0;
-                Response.AdvanceFee = 0;
-                Response.AdvanceDuration = 0;
-                Response.AdvanceExpiryDate = "";
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             else if (responseCode == -2)
@@ -45,5 +40,6 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
+
     }
 }
