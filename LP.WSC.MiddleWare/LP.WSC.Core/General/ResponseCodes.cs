@@ -2751,6 +2751,23 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7262")]
         CustomerReachedTheLimit,
 
+        [Description("Customer Has No Suspended Plan.")]
+        [WSCEnumAttribute("-7263")]
+        CustomerHasNoSuspendedPlan,
+
+        [Description("Customer Has No Scheduled Extend Suspension Action.")]
+        [WSCEnumAttribute("-7264")]
+        CustomerHasNoScheduledExtendSuspensionAction,
+
+        [Description("Customer Reached Max Limit Allowed To Pause Plan.")]
+        [WSCEnumAttribute("-7265")]
+        CustomerReachedMaxLimitAllowedToPausePlan,
+
+        [Description("Customer Doeas No tAllowed ToDo Extend Suspension.")]
+        [WSCEnumAttribute("-7266")]
+        CustomerDoeasNotAllowedToDoExtendSuspension,
+
+
     }
 
     public class ValidationMsg

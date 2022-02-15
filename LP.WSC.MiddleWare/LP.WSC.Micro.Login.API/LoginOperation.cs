@@ -319,7 +319,8 @@ namespace LP.WSC.Micro.Login.API
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
                                 LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login" + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
-                                UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                                if (creditcardregistrationresponse.ExpiryDate != null)
+                                    UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
                         if (user.ScheduledActionDate != null)
@@ -881,7 +882,7 @@ namespace LP.WSC.Micro.Login.API
                         block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
                     if (block)
                     {
-                        Task.Run(()=>UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                         {
 
                             OperationType = "CHANGECHANNELPERMISSIONS",
@@ -1670,7 +1671,7 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                 ));
-                
+
                 //-----------------------Block Push Notification
                 string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
                 var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);

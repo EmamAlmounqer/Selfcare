@@ -2410,6 +2410,8 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
+
+
         public bool SuspendCustomerPlan(string MSISDN, int SubscriptionId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -2439,6 +2441,133 @@ namespace LP.WSC.Core.POPlanServices
             }
             return IsSuccess;
         }
+
+        public bool ExtendCurrentSuspension(string MSISDN, int SubscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.ExtendCurrentSuspension(MSISDN, SubscriptionId);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return IsSuccess;
+        }
+
+        public bool CancelScheduledPlanSuspension(string MSISDN, int SubscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.CancelScheduledPlanSuspension(MSISDN, SubscriptionId);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return IsSuccess;
+        }
+
+        
+
+        public bool ResumeSuspendedSubscription(string MSISDN, int SubscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.ResumeSuspendedSubscription(MSISDN, SubscriptionId);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return IsSuccess;
+        }
+
+        public LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN,  out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.PlanSuspensionDetails Results = new PlanSuspensionDetails();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        Results = client.GetPlanSuspensionDetails(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return Results;
+        }
+
+        
+
+
+
 
     }
 }

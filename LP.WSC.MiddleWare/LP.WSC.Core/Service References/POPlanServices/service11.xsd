@@ -1336,7 +1336,7 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="SuspendSubscriptionExpiry">
+  <xs:element name="ExtendCurrentSuspension">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -1344,14 +1344,14 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="SuspendSubscriptionExpiryResponse">
+  <xs:element name="ExtendCurrentSuspensionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="SuspendSubscriptionExpiryResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="ExtendCurrentSuspensionResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="ExtendSuspension">
+  <xs:element name="CancelScheduledPlanSuspension">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -1359,10 +1359,25 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="ExtendSuspensionResponse">
+  <xs:element name="CancelScheduledPlanSuspensionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="ExtendSuspensionResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="CancelScheduledPlanSuspensionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResumeSuspendedSubscription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="subscriptionId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResumeSuspendedSubscriptionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ResumeSuspendedSubscriptionResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

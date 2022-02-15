@@ -260,6 +260,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 services.Value = Service.InitialValue;
                                 services.Unit = UnitMaping(Service.Unit);
                                 services.CountryCode = Service.CountryCode;
+                                services.IsEligible = Service.IsEnabled;
                                 if (Service.ZoneIds != null)
                                 {
                                     services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
@@ -270,22 +271,15 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 }
-                                //if (Service.QuotaInfo != null)
-                                //{
-                                //    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                //    {
-                                //        Frequency = Service.QuotaInfo.Frequency,
-                                //        Limit = Service.QuotaInfo.Limit,
-                                //    };
-                                //}
-                                //else
-                                //{
+                                if (Service.QuotaInfo != null)
+                                {
                                     services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
                                     {
-                                        Frequency = 1.0,
-                                        Limit = 3758096384,
+                                        Frequency = Service.QuotaInfo.Frequency,
+                                        Limit = Service.QuotaInfo.Limit,
                                     };
-                                //}
+                                }
+
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
@@ -361,6 +355,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.CountryCode = availableService.CountryCode;
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
+                            services.IsEligible = availableService.IsEnabled;
 
                             if (availableService.QuotaInfo != null)
                             {
@@ -370,14 +365,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Limit = availableService.QuotaInfo.Limit,
                                 };
                             }
-                            else
-                            {
-                                services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = 1.0,
-                                    Limit = 3758096384,
-                                };
-                            }
+
                             if (availableService.ZoneIds != null)
                             {
                                 services.Countries = new List<string>();

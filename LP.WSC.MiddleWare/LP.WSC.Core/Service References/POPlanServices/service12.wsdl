@@ -815,23 +815,32 @@
   <wsdl:message name="IPlanService_SuspendCustomerPlan_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q88="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q88:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_SuspendSubscriptionExpiry_InputMessage">
-    <wsdl:part name="parameters" element="tns:SuspendSubscriptionExpiry" />
+  <wsdl:message name="IPlanService_ExtendCurrentSuspension_InputMessage">
+    <wsdl:part name="parameters" element="tns:ExtendCurrentSuspension" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_SuspendSubscriptionExpiry_OutputMessage">
-    <wsdl:part name="parameters" element="tns:SuspendSubscriptionExpiryResponse" />
+  <wsdl:message name="IPlanService_ExtendCurrentSuspension_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ExtendCurrentSuspensionResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_SuspendSubscriptionExpiry_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_ExtendCurrentSuspension_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q89="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q89:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ExtendSuspension_InputMessage">
-    <wsdl:part name="parameters" element="tns:ExtendSuspension" />
+  <wsdl:message name="IPlanService_CancelScheduledPlanSuspension_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelScheduledPlanSuspension" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ExtendSuspension_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ExtendSuspensionResponse" />
+  <wsdl:message name="IPlanService_CancelScheduledPlanSuspension_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelScheduledPlanSuspensionResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ExtendSuspension_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_CancelScheduledPlanSuspension_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q90="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q90:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ResumeSuspendedSubscription_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResumeSuspendedSubscription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ResumeSuspendedSubscription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResumeSuspendedSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ResumeSuspendedSubscription_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q91="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q91:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
@@ -1280,15 +1289,20 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SuspendCustomerPlanResponse" message="tns:IPlanService_SuspendCustomerPlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SuspendCustomerPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SuspendCustomerPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="SuspendSubscriptionExpiry">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/SuspendSubscriptionExpiry" message="tns:IPlanService_SuspendSubscriptionExpiry_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SuspendSubscriptionExpiryResponse" message="tns:IPlanService_SuspendSubscriptionExpiry_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SuspendSubscriptionExpiryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SuspendSubscriptionExpiry_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="ExtendCurrentSuspension">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ExtendCurrentSuspension" message="tns:IPlanService_ExtendCurrentSuspension_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ExtendCurrentSuspensionResponse" message="tns:IPlanService_ExtendCurrentSuspension_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ExtendCurrentSuspensionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ExtendCurrentSuspension_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="ExtendSuspension">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ExtendSuspension" message="tns:IPlanService_ExtendSuspension_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ExtendSuspensionResponse" message="tns:IPlanService_ExtendSuspension_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ExtendSuspensionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ExtendSuspension_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="CancelScheduledPlanSuspension">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspension" message="tns:IPlanService_CancelScheduledPlanSuspension_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspensionResponse" message="tns:IPlanService_CancelScheduledPlanSuspension_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspensionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CancelScheduledPlanSuspension_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResumeSuspendedSubscription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscription" message="tns:IPlanService_ResumeSuspendedSubscription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResponse" message="tns:IPlanService_ResumeSuspendedSubscription_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ResumeSuspendedSubscription_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2362,8 +2376,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="SuspendSubscriptionExpiry">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/SuspendSubscriptionExpiry" style="document" />
+    <wsdl:operation name="ExtendCurrentSuspension">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ExtendCurrentSuspension" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2374,8 +2388,20 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="ExtendSuspension">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/ExtendSuspension" style="document" />
+    <wsdl:operation name="CancelScheduledPlanSuspension">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CancelScheduledPlanSuspension" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ResumeSuspendedSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ResumeSuspendedSubscription" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

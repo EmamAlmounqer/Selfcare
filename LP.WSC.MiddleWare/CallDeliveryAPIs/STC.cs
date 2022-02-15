@@ -49,7 +49,8 @@ namespace CallDeliveryAPIs
             CancelatioRequest objRequest = new CancelatioRequest()
             {
                 shipment_id = bookingId,
-                comment = ""
+                comment = "",
+                
             };
 
 
