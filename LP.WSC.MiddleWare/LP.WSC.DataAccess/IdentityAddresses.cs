@@ -18,6 +18,7 @@ namespace LP.WSC.DataAccess
         public int UserIdentityID { get; set; }
         public int GovernorateID { get; set; }
         public int AreaID { get; set; }
+        public string Area { get; set; }
         public string Block { get; set; }
         public string Street { get; set; }
         public string Building { get; set; }

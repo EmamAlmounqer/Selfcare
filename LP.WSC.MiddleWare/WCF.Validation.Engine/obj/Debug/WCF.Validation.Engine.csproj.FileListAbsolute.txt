@@ -54,9 +54,11 @@ D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.p
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.AssemblyReference.cache
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb

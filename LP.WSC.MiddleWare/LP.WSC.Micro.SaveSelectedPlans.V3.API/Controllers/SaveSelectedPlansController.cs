@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                     {
                         returnParam = opration.SaveSelectedPlans(selectedSubscriptionTypeIDs, PromotionCodes);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlansv2");
+                        audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlansv3");
                         // return returnParam;
                     }
                 }

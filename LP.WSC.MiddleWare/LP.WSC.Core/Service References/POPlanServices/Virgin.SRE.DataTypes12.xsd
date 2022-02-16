@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -98,6 +98,14 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="Suspend">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ExtendSuspension" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
@@ -149,6 +157,10 @@
       <xs:enumeration value="AddShadowSubscriptionForExistingContentService" />
       <xs:enumeration value="PlanTransfer" />
       <xs:enumeration value="PlanShare" />
+      <xs:enumeration value="SuspendPlan" />
+      <xs:enumeration value="ExtendSuspension" />
+      <xs:enumeration value="CancelScheduledExtension" />
+      <xs:enumeration value="ActivateSuspenedPlan" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -559,6 +571,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="Suspended">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionStatus" nillable="true" type="tns:eSubscriptionStatus" />
@@ -572,6 +591,7 @@
       <xs:element minOccurs="0" name="IsHibernateRequested" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSuspensionRequested" type="xs:boolean" />
       <xs:element minOccurs="0" name="NextRenewalDetails" nillable="true" type="tns:NextRenewalDetails" />
+      <xs:element minOccurs="0" name="SuspensionDetails" nillable="true" type="tns:PlanSuspensionDetails" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CustomerSubscriptionInfo" nillable="true" type="tns:CustomerSubscriptionInfo" />
@@ -780,6 +800,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PausePlan">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -1029,6 +1056,30 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="FUPDetails" nillable="true" type="tns:FUPDetails" />
+  <xs:complexType name="PlanSuspensionDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CanBeExtended" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Cost" type="xs:double" />
+      <xs:element minOccurs="0" name="Duration" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Extension" nillable="true" type="tns:PlanSuspensionExtension" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="RemainingActiveDaysAfterResume" type="xs:int" />
+      <xs:element minOccurs="0" name="RemainingSuspensions" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanSuspensionDetails" nillable="true" type="tns:PlanSuspensionDetails" />
+  <xs:complexType name="PlanSuspensionExtension">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanSuspensionExtension" nillable="true" type="tns:PlanSuspensionExtension" />
   <xs:complexType name="ArrayOfCustomerRoamingSubscription">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomerRoamingSubscription" nillable="true" type="tns:CustomerRoamingSubscription" />

@@ -25,6 +25,9 @@ namespace CallDeliveryAPIs
         public string shipment_id { set; get; }
         [DataMember]
         public string comment { set; get; }
+
+        public string bill_reference_no { set; get; }
+        
     }
 
 

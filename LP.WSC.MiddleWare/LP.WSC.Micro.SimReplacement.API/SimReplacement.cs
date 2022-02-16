@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     //    code = -2;
                                     //    return false;
                                     //}
-                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated==true)
+                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated == true)
                                     {
                                         DataAccess.SimReplacement log = new DataAccess.SimReplacement() { IsBlocked = true };
                                         db.SimReplacement.Add(log);
@@ -910,6 +910,8 @@ namespace LP.WSC.Micro.SimReplacement.API
             int PaymentTransactionId = 0;
             int PaymentId = 0;
             ServicePayment PaymentDetails = new ServicePayment();
+
+
             ReplacmentSimActivationResponse Results = new ReplacmentSimActivationResponse();
             using (WSCEntities db = new WSCEntities())
             {
@@ -983,6 +985,8 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                     if (NumberDetails.RegId == Regid && NumberDetails.SimReplacement.IsBlocked == true)
                     {
+
+
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
                             LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = client.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
@@ -991,8 +995,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 IsESIM = IMSIDetails.IsESIM ?? false,
                                 MSISDN = NumberDetails.BookedNumber,
                                 SIMCode = IMSIDetails.IMSI,
-                                IDType = UserRegistrationDetails.CustomerEligibililty?.IDType,
-                                IDNumber = UserRegistrationDetails.CustomerEligibililty?.IDNumber,
+                                IDType = string.Empty,
+                                IDNumber = string.Empty,
                                 SourceBrand = ActivationService.BrandsEnum.Virgin,
                                 CountryCode = COUNTRY_CODE,
                                 CRMAccountId = UserRegistrationDetails.CustomerID,

@@ -52,27 +52,25 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
         /// <returns></returns>
    
 
-        public AvailableTopupDenominationsResponse AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
+        public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            AvailableTopupDenominationsResponse Results = new AvailableTopupDenominationsResponse();
+            AvailableTopupDenominationsResponseV2 Results = new AvailableTopupDenominationsResponseV2();
             if (regId == 0)
             {
                 ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
-            Results.DenominationsAutoTopUp = new List<denomination>();
-            Results.DenominationsTopUp = new List<denomination>();
+          
+            Results.DenominationsTopUp = new List<denominationV2>();
             bool IsInPeriod = true;
             List<PromotionDenominations> Denominations = new List<PromotionDenominations>();
-            //AvailableTopupDenominationsResponse AutoTopUpList = new AvailableTopupDenominationsResponse();
-            denomination AutoTopUpListDenomination = new denomination();
-            denomination OneOffDenomination = new denomination();
+          
+           
+            denominationV2 OneOffDenomination = new denominationV2();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new PromotionService.PromotionBenefit();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new PromotionService.PromotionBenefit();
-            // AvailableTopupDenominationsResponse OneOffTopUp = new AvailableTopupDenominationsResponse();
-            //AutoTopUpList. = new DataContract.AutoRechargeDetails.Denominations();
-            //AutoTopUpList.DenominationsAutoTopUp = new List<denomination>();
+          
 
             //OneOffTopUp.Denominations = new DataContract.AutoRechargeDetails.Denominations();
             //OneOffTopUp.DenominationsTopUp = new List<denomination>();
@@ -94,75 +92,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.ToList();
+                Denominations = db.PromotionDenominations.Where(x=>x.Brand== "FRiENDi").ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
-                    if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
+                    OneOffDenomination = new denominationV2()
                     {
-                        if (PromotionDenomination.Value > 50)
-                        {
-
-                            AutoTopUpListDenomination =
-
-                                new denomination
-                                {
-                                    Value = PromotionDenomination.Value ?? 0,
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-
-                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-
-
-
-
-                                };
-
-
-                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        }
-
-
-                        OneOffDenomination =
-                            new denomination
-                            {
-                                Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
-                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                            };
-
-                        Results.DenominationsTopUp.Add(OneOffDenomination);
-
-
-                    }
-                    else
-                    {
-                        if (PromotionDenomination.Value > 50)
-                        {
-                            AutoTopUpListDenomination =
-
-                                    new denomination
-                                    {
-                                        Value = PromotionDenomination.Value ?? 0,
-                                        BonusPercentage = 0,
-                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                                    };
-
-                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        }
-
-                        OneOffDenomination =
-                            new denomination
-                            {
-                                Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = 0,
-                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                            };
-
-                        Results.DenominationsTopUp.Add(OneOffDenomination);
-                    }
+                        Value= PromotionDenomination.Value??0,
+                        BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion??0,
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion??0))
+                    };
+                    Results.DenominationsTopUp.Add(OneOffDenomination);
                 }
-
-                //Results.Add(AutoTopUpList);
-                //Results.Add(OneOffTopUp);
+                
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;
             }

@@ -35,64 +35,64 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        //returnParam = opration.AvailableTopupDenominations(MSISDN, out ListResult);
-                        returnParam.DenominationsTopUp = new List<denominationV2>()
-                        {
-                            new denominationV2
-                            {
-                               Value=10,
-                               BonusPercentage=0.20m,
-                               BonusTopup=2,
-                               WalletTopupTriggerValue=2,
+                        returnParam = opration.AvailableTopupDenominations(MSISDN, out ListResult);
+                        //returnParam.DenominationsTopUp = new List<denominationV2>()
+                        //{
+                        //    new denominationV2
+                        //    {
+                        //       Value=10,
+                        //       BonusPercentage=0.20m,
+                        //       BonusTopup=2,
+                        //       WalletTopupTriggerValue=2,
 
 
-                            },
-                            new denominationV2
-                            {
-                               Value=15,
-                               BonusPercentage=0.20m,
-                               BonusTopup=3,
-                               WalletTopupTriggerValue=3,
+                        //    },
+                        //    new denominationV2
+                        //    {
+                        //       Value=15,
+                        //       BonusPercentage=0.20m,
+                        //       BonusTopup=3,
+                        //       WalletTopupTriggerValue=3,
 
 
-                            },
-                            new denominationV2
-                            {
-                               Value=20,
-                               BonusPercentage=0.50m,
-                               BonusTopup=10,
-                               WalletTopupTriggerValue=10,
+                        //    },
+                        //    new denominationV2
+                        //    {
+                        //       Value=20,
+                        //       BonusPercentage=0.50m,
+                        //       BonusTopup=10,
+                        //       WalletTopupTriggerValue=10,
 
 
-                            },
-                            new denominationV2
-                            {
-                               Value=30,
-                               BonusPercentage=0.50m,
-                               BonusTopup=15,
-                               WalletTopupTriggerValue=15,
+                        //    },
+                        //    new denominationV2
+                        //    {
+                        //       Value=30,
+                        //       BonusPercentage=0.50m,
+                        //       BonusTopup=15,
+                        //       WalletTopupTriggerValue=15,
 
 
-                            },
-                             new denominationV2
-                            {
-                               Value=50,
-                               BonusPercentage=1.0m,
-                               BonusTopup=50,
-                               WalletTopupTriggerValue=50,
+                        //    },
+                        //     new denominationV2
+                        //    {
+                        //       Value=50,
+                        //       BonusPercentage=1.0m,
+                        //       BonusTopup=50,
+                        //       WalletTopupTriggerValue=50,
 
 
-                            },
-                               new denominationV2
-                            {
-                               Value=100,
-                               BonusPercentage=1.0m,
-                               BonusTopup=100,
-                               WalletTopupTriggerValue=100,
+                        //    },
+                        //       new denominationV2
+                        //    {
+                        //       Value=100,
+                        //       BonusPercentage=1.0m,
+                        //       BonusTopup=100,
+                        //       WalletTopupTriggerValue=100,
 
 
-                            },
-                        };
+                        //    },
+                        //};
 
 
                         outParam.Add("returnParam", returnParam);

@@ -12,12 +12,14 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class Temp_ActiveSIMCAS_BL
+    public partial class DWHJobMoniter
     {
-        public string MSISDN { get; set; }
-        public string IMSI { get; set; }
-        public System.DateTime ActivationDate { get; set; }
-        public string CustomerID { get; set; }
-        public string Email { get; set; }
+        public int ID { get; set; }
+        public string Table { get; set; }
+        public string FileName { get; set; }
+        public System.DateTime FromDate { get; set; }
+        public System.DateTime ToDate { get; set; }
+        public int Count { get; set; }
+        public System.DateTime SyncDate { get; set; }
     }
 }

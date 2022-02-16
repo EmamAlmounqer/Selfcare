@@ -1368,7 +1368,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.ToList();
+                Denominations = db.PromotionDenominations.Where(x=>x.Brand == "Virgin").ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
                     //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)

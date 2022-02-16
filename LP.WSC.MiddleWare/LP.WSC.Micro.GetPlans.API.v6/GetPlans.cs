@@ -533,15 +533,23 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
                         CurrentPlansResponseobj.Local.HasBasePlan = false;
 
-                        CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
+                        if (currents.SuspensionDetails != null )
                         {
-                            StartDate = DateTime.Now,
-                            ExpiryDate = DateTime.Now,
-                            RemaningSuspenssionsCount = 3,
-                            Status = "NotActive",
-                            Cost = 10.0m,
-                            Duration = 30.0m
-                        };
+
+                            CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
+                            {
+                                StartDate = currents.SuspensionDetails.StartDate ?? DateTime.Now,
+                                ExpiryDate = currents.SuspensionDetails.EndDate ?? DateTime.Now,
+                                RemaningSuspenssionsCount = currents.SuspensionDetails.RemainingSuspensions,
+                                Status = currents.SuspensionDetails.Status,
+                                Cost = Convert.ToDecimal(currents.SuspensionDetails.Cost),
+                                Duration = currents.SuspensionDetails.Duration
+                            };
+                        }
+                        else
+                        {
+                            CurrentPlansResponseobj.Local.PlanSuspension = null;
+                        }
 
                         if (bookedNumber != null && bookedNumber.VanityLevels.VanityID >= (int)VanityLevelId.Bronze)
                         {
@@ -1042,7 +1050,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString()|| service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {
@@ -2071,7 +2079,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
 
-                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN) && !ListIDs.Contains((int)eServiceType.UFC) && !ListIDs.Contains((int)eServiceType.Discovery) &&  !ListIDs.Contains((int)eServiceType.BluTV))
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN) && !ListIDs.Contains((int)eServiceType.UFC) && !ListIDs.Contains((int)eServiceType.Discovery) && !ListIDs.Contains((int)eServiceType.BluTV))
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }
@@ -2650,22 +2658,23 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
 
-                            if(Service.QuotaInfo!=null)
-                            {
-                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = Service.QuotaInfo.Frequency,
-                                    Limit = Service.QuotaInfo.Limit,
-                                };
-                            }
-                            else
-                            {
-                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = 1.0,
-                                    Limit = 3758096384,
-                                };
-                            }
+                       
+                            //if(Service.QuotaInfo!=null)
+                            //{
+                            //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                            //    {
+                            //        Frequency = Service.QuotaInfo.Frequency,
+                            //        Limit = Service.QuotaInfo.Limit,
+                            //    };
+                            //}
+                            //else
+                            //{
+                            //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                            //    {
+                            //        Frequency = 1.0,
+                            //        Limit = 3758096384,
+                            //    };
+                            //}
 
                             packs.Services.Add(Services);
 
@@ -2732,9 +2741,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             bool BuyAgain = false;
                             if (group.Any(x => x.PackCode != null))
-                                BuyAgain = lstService.Any(x => x.Id == Services.Id);
+                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID);
                             else
-                                BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
+                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
                             if (BuyAgain)
                             {
                                 packs.CanBuyAgain = true;
@@ -2762,7 +2771,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var Services in group)
                         {
                             bool BuyAgain = false;
-                            BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
+                            BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
                             if (BuyAgain)
                             {
                                 packs.CanBuyAgain = true;

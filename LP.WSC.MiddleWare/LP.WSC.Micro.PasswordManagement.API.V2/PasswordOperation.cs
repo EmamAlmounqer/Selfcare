@@ -11,6 +11,7 @@ using LP.WSC.Micro.DataContact.PasswordManagement;
 using System.Configuration;
 using System.Runtime.Remoting.Messaging;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.PasswordManagement.API.V2
 {
@@ -245,7 +246,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                     if (ChannelID.ToLower() != "web")
                                     {
                                         string APISessionId = ClientContext.APISessionId();
-                                        /*System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId/*)*/);
+                                        /*System.Threading.Tasks.Task.Run(() =>*/
+                                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId/*)*/);
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -325,7 +327,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
                 return (new ValidationMsg())[ResponseCode.Success].Result;
-                CommonUtilites.CallNotification("Set", null, _MSISDNOrEmail, "Remind_Set_Payment");
+                Task.Run(() => CommonUtilites.CallNotification("Set", null, _MSISDNOrEmail, "Remind_Set_Payment"));
             }
         }
 
@@ -405,7 +407,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = BookedNumber });
                         postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
 
-                        notification.CallNotification("Password/ResetPasswordEmail", Email, postEventData, HttpClientContext.Get("ResponseCode")).GetAwaiter().GetResult();
+                        Task.Run(() => notification.CallNotification("Password/ResetPasswordEmail", Email, postEventData, HttpClientContext.Get("ResponseCode")).GetAwaiter().GetResult());
 
                     }
                     else
@@ -684,6 +686,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             {
                 bool IsEmail = false;
                 string _MSISDNOrEmail;
+                Booked_Numbers MSISDNEmail = null;
                 using (WSCEntities db = new WSCEntities())
                 {
                     // Convert from Arabic Digit to English 
@@ -697,7 +700,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         {
                             MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
                         }
-                        Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                        MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
                         if (MSISDNEmail == null)
                         {
                             return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -712,16 +715,26 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     int regId;
                     string verficationCode = string.Empty;
                     ResponseResult Response = new ResponseResult();
-                    // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+
+                    
                     var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
+                    //// Extra Check 
+                    //if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
+                    //{
+                    //    user = db.Registration.FirstOrDefault(y => y.ID == MSISDNEmail.RegId);
+                    //    if (user != null && string.IsNullOrEmpty(user.Email))
+                    //    {
+                    //        user.Email = MSISDNEmail.Email;
+                    //        db.SaveChanges();
+                    //    }
+                    //}
                     Booked_Numbers PrimaryNumber = null;
                     if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                     if (PrimaryNumber == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     }
-                    //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
-                    //{
+
                     regId = user.ID;
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
                     if (ExistVerification != null)

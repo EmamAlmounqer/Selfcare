@@ -864,6 +864,15 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AMAZON = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CardTap = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ApplePayTap = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        KNetTap = 12,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1109,6 +1118,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CREDIT_SHARING = 49,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ANGHAMI = 50,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2455,6 +2467,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CREDIT_SHARING = 49,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ANGHAMI = 50,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2573,6 +2588,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AMAZON_PAYMENT = 17,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        KNet = 18,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5378,11 +5396,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2Respons" +
             "e")]
-        bool ProcessPaymentResponseFromDirectFeedbackV2(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string acquirerResponseCode, string processorResponseCode);
+        bool ProcessPaymentResponseFromDirectFeedbackV2(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string ResponseCode, string processorResponseCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2Respons" +
             "e")]
-        System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackV2Async(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string acquirerResponseCode, string processorResponseCode);
+        System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackV2Async(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string ResponseCode, string processorResponseCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTap", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTapRespon" +
+            "se")]
+        bool ProcessPaymentResponseFromDirectFeedbackTap(string payID, string status);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTap", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTapRespon" +
+            "se")]
+        System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackTapAsync(string payID, string status);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransaction(int paymentTransactionID);
@@ -5936,12 +5962,20 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.ProcessPaymentResponseFromDirectFeedbackAsync(orderId, payID, status, card_number, expiry_date, card_type, alias, response_code, response_message, command);
         }
         
-        public bool ProcessPaymentResponseFromDirectFeedbackV2(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string acquirerResponseCode, string processorResponseCode) {
-            return base.Channel.ProcessPaymentResponseFromDirectFeedbackV2(orderId, payID, status, card_number, expiry_date, card_type, alias, response_code, response_message, command, acquirerResponseCode, processorResponseCode);
+        public bool ProcessPaymentResponseFromDirectFeedbackV2(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string ResponseCode, string processorResponseCode) {
+            return base.Channel.ProcessPaymentResponseFromDirectFeedbackV2(orderId, payID, status, card_number, expiry_date, card_type, alias, response_code, response_message, command, ResponseCode, processorResponseCode);
         }
         
-        public System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackV2Async(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string acquirerResponseCode, string processorResponseCode) {
-            return base.Channel.ProcessPaymentResponseFromDirectFeedbackV2Async(orderId, payID, status, card_number, expiry_date, card_type, alias, response_code, response_message, command, acquirerResponseCode, processorResponseCode);
+        public System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackV2Async(string orderId, string payID, string status, string card_number, string expiry_date, string card_type, string alias, string response_code, string response_message, string command, string ResponseCode, string processorResponseCode) {
+            return base.Channel.ProcessPaymentResponseFromDirectFeedbackV2Async(orderId, payID, status, card_number, expiry_date, card_type, alias, response_code, response_message, command, ResponseCode, processorResponseCode);
+        }
+        
+        public bool ProcessPaymentResponseFromDirectFeedbackTap(string payID, string status) {
+            return base.Channel.ProcessPaymentResponseFromDirectFeedbackTap(payID, status);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ProcessPaymentResponseFromDirectFeedbackTapAsync(string payID, string status) {
+            return base.Channel.ProcessPaymentResponseFromDirectFeedbackTapAsync(payID, status);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransaction(int paymentTransactionID) {

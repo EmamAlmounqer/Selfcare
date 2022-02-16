@@ -12,6 +12,8 @@ using System.Linq;
 using RestSharp;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using System.Threading.Tasks;
+
 namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 {
     public class DeliveryInformation
@@ -560,7 +562,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
-                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
+                        Task.Run(() => notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult());
 
 
                     }
@@ -581,7 +583,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                         delivery.ClosedDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+                        Task.Run(() => notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryCancelledByDriver").GetAwaiter().GetResult());
                         if (!string.IsNullOrEmpty(DriverCancelationReason))
                         {
                             delivery.DriverCancelationReason = DriverCancelationReason;
@@ -792,7 +794,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if (savedPlan != null)
                             {
                                 savedPlan.ServicePayment = servicePayment;
-                                number.ServicePayment = servicePayment;
+                                number.ServicePaymentId = servicePayment.ID;
 
                                 var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == number.VanityLevelId);
                                 string commitPeriod = "";
@@ -812,7 +814,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             List<Booked_Numbers> paidNumbers = db.Booked_Numbers.Where(n => FamilyNumbers.Contains(n.BookedNumber) && n.ReservationStatus == 1 && n.BookingStatus == 0).ToList<Booked_Numbers>();
                             foreach (var paidNumber in paidNumbers)
                             {
-                                paidNumber.ServicePayment = servicePayment;
+                                paidNumber.ServicePaymentId = servicePayment.ID;
                                 var vanitylevel = vanitylevels.FirstOrDefault(x => x.Id == paidNumber.VanityLevelId);
                                 string commitPeriod = "";
                                 commitPeriod = vanitylevel.CommitPeriod;

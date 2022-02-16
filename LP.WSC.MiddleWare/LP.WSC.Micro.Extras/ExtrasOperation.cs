@@ -321,8 +321,8 @@ namespace LP.WSC.Micro.Extras
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
-                                    AddOnID = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "BlueTVTrial").ID,
-                                    Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "BlueTVTrial").Value
+                                    AddOnID = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "BluTVTrial").ID,
+                                    Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "BluTVTrial").Value
                                 });
                                 db.UserSelectedAddOns.Add(userAddOn);
                                 db.SaveChanges();
@@ -490,7 +490,7 @@ namespace LP.WSC.Micro.Extras
                         {
                             eserviceType = LP.WSC.Core.POPlanServices.eServiceType.Discovery;
                         }
-                        else if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && y.AddOn.ServiceTypeName == "BlueTVTrial")))
+                        else if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && y.AddOn.ServiceTypeName == "BluTVTrial")))
                         {
                             eserviceType = LP.WSC.Core.POPlanServices.eServiceType.BluTV;
                         }
@@ -509,7 +509,7 @@ namespace LP.WSC.Micro.Extras
                     }
 
                     decimal rechargeValue = 0m;
-                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = (d.AddOn.TypeID == 3) ? (d.AddOn.ServiceTypeName == "StarzPlayTrial" || d.AddOn.ServiceTypeName == "StarzPlayPaid") ? "STARZPLAY" : (d.AddOn.ServiceTypeName == "OSNPaid" || d.AddOn.ServiceTypeName == "OSNTrial") ? "OSN" : d.AddOn.ServiceTypeName == "DiscoveryTrial" ? "Discovery" : d.AddOn.ServiceTypeName == "BlueTVTrial" ? "BlueTV" : d.AddOn.ServiceTypeName == "UFCPaid" ? "UFC" : "ANGHAMI" : d.Value, Price = (d.AddOn.Price == 0 && d.AddOn.Value==null &&  decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
+                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = (d.AddOn.TypeID == 3) ? (d.AddOn.ServiceTypeName == "StarzPlayTrial" || d.AddOn.ServiceTypeName == "StarzPlayPaid") ? "STARZPLAY" : (d.AddOn.ServiceTypeName == "OSNPaid" || d.AddOn.ServiceTypeName == "OSNTrial") ? "OSN" : d.AddOn.ServiceTypeName == "DiscoveryTrial" ? "Discovery" : d.AddOn.ServiceTypeName == "BluTVTrial" ? "BluTV" : d.AddOn.ServiceTypeName == "UFCPaid" ? "UFC" : "ANGHAMI" : d.Value, Price = (d.AddOn.Price == 0 && d.AddOn.Value==null &&  decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
 
                     ////    paied Service 
                     //AddOn AddOnDetails = db.AddOn.FirstOrDefault(x => x.ServiceTypeName == "UFCPaid");
@@ -585,7 +585,7 @@ namespace LP.WSC.Micro.Extras
                                 {
                                     eserviceType = LP.WSC.Core.POPlanServices.eServiceType.Discovery;
                                 }
-                                else if (objSingupAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && y.AddOn.ServiceTypeName == "BlueTVTrial")))
+                                else if (objSingupAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && y.AddOn.ServiceTypeName == "BluTVTrial")))
                                 {
                                     eserviceType = LP.WSC.Core.POPlanServices.eServiceType.BluTV;
                                 }
@@ -876,7 +876,7 @@ namespace LP.WSC.Micro.Extras
                 }
                 if (request.Extras.Select(x => x.Value.ToLower() == "blutv").FirstOrDefault())
                 {
-                    List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "BlueTVTrial").Select(x => x.Value).ToList();
+                    List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "BluTVTrial").Select(x => x.Value).ToList();
 
                     UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)

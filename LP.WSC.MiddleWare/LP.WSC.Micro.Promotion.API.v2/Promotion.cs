@@ -125,7 +125,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
 
 
-                            PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
+                            PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId && x.PromoCodeID == promocode.ID);
                             foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != promocode.ID).ToList())
                             {
                                 code.IsReserved = false;
@@ -137,8 +137,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     BookedNumberID = bookednumber?.ID ?? 0,
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
-                                    RegID = regId
-
+                                    RegID = regId                                    
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();

@@ -16,9 +16,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
 
      
 
-        public AvailableTopupDenominationsResponse AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
+        public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
-            AvailableTopupDenominationsResponse result = new AvailableTopupDenominationsResponse();
+            AvailableTopupDenominationsResponseV2 result = new AvailableTopupDenominationsResponseV2();
             int responseCode = -1;
             //ResponseResult ListResult = new ResponseResult();
             AutoRechargeDetails AvailableTopupDenominations = new AutoRechargeDetails();

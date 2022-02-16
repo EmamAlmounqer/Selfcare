@@ -1164,7 +1164,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         // AutoTopup change
         [Route("PayOnboarding")]
         [HttpPost]
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool AutoTopup = false, bool SaveCard = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool? AutoTopup = false, bool SaveCard = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "AutoTopup", AutoTopup } };
@@ -1177,7 +1177,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
-                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard, AutoTopup);
+                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV , SaveCard, AutoTopup??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayOnboarding");
 
@@ -1247,92 +1247,92 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         }
 
 
-        //[Route("KnetOnboarding")]
-        //[HttpPost]
-        //public RegisterCreditCardWithVerificationResults KNet()
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object> {  };
+        [Route("KnetOnboarding")]
+        [HttpPost]
+        public RegisterCreditCardWithVerificationResults KNet()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
 
-        //    RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
-        //    WebAPIResponse faildresponse;
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
-        //            {
-        //                returnParam = opration.Knet();
-        //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "KnetOnboarding");
+            RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        returnParam = opration.Knet();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "KnetOnboarding");
 
-        //                return returnParam;
-        //            }
-
-
-        //            //outParam.Add("returnParam", returnParam);
-        //            //audit.NotifyOutputParameters(outParam, "", "RegisterCCWVerify");
-        //            //returnParam.Status = "2";
-        //            //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-        //            //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-        //            //returnParam.Response.Code = 8;
-        //        }
-        //        catch (FaultException ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = ex.Message;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //        }
-        //        catch (SessionTimeOutException stoe)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //        }
-
-        //        if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
-        //            return SendResponse(returnParam, HttpStatusCode.OK);
-        //        else
-        //        {
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //            return returnParam;
-        //        }
-        //    }
-        //}
+                        return returnParam;
+                    }
 
 
-        
+                    //outParam.Add("returnParam", returnParam);
+                    //audit.NotifyOutputParameters(outParam, "", "RegisterCCWVerify");
+                    //returnParam.Status = "2";
+                    //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                    //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                    //returnParam.Response.Code = 8;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
+
 
     }
 }

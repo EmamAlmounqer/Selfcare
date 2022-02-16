@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.V3
         public CurrentBalanceV3Response GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
         {
             //LP.WSC.Core.POPlanServices.PromotionBenefit  _evaluatePromotionOneOff = new   LP.WSC.Core.POPlanServices.PromotionBenefit ();
-            LP.WSC.Micro.GetCurrentBalance.API.V3.PromotionService1.PromotionBenefit  _evaluatePromotionOneOff = new LP.WSC.Micro.GetCurrentBalance.API.V3.PromotionService1.PromotionBenefit ();
+            LP.WSC.Micro.GetCurrentBalance.API.V3.PromotionService1.PromotionBenefit _evaluatePromotionOneOff = new LP.WSC.Micro.GetCurrentBalance.API.V3.PromotionService1.PromotionBenefit();
             responseCode = 0;
             CurrentBalanceV3Response result = new CurrentBalanceV3Response();
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -70,7 +70,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.V3
                         using (V3.PromotionService1.PromotionServiceClient client = new V3.PromotionService1.PromotionServiceClient())
                         {
 
-                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null,null);
+                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
                         };
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
@@ -93,11 +93,20 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.V3
                                     result.BounsWallet = 0;
                                 }
                                 result.Currency = BalanceCurrency;
-                                
+
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
-                                result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
+                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString()).ExpiryDate;
+                                result.BonusesHistory = new List<Bonuses>()
+                                {
+                                    new Bonuses()
+                                    {
+                                        BonusAmount= Convert.ToDecimal(BonusWalletCounter.CounterValue),
+                                         BonusDate=Convert.ToDateTime(counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString()).ExpiryDate),
+                                    }
+                                };
+
 
                                 if (ThreSholdDetails != null)
                                 {

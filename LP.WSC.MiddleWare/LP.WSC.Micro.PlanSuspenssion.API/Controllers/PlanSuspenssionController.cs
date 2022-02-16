@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
         public booleanResult Suspend(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }};
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -31,11 +31,12 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-                       
+
+                        returnParam = opration.Suspend(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostSuspend");
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
+                        //returnParam.Response.Code = 8;
+
                     }
                 }
                 catch (FaultException ex)
@@ -107,20 +108,10 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-
+                        returnParam = opration.GetSuspend(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSuspend");
 
-                        returnParam.Cost = 10.0m;
-                        returnParam.Duration = 30.0m;
-                        returnParam.ExpiryDate = DateTime.Now;
-                        returnParam.StartDate = DateTime.Now;
-                        returnParam.RemaningSuspenssionsCount = 3;
-                        returnParam.Status = "NotActive";
-
-
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -192,11 +183,10 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-
+                        returnParam = opration.DelteSuspend(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "DelteSuspend");
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
+                        audit.NotifyOutputParameters(outParam, "", "DeleteSuspend");
+
                     }
                 }
                 catch (FaultException ex)
@@ -268,11 +258,11 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-
+                        returnParam = opration.Extention(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostExtention");
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
+                        
+                       
                     }
                 }
                 catch (FaultException ex)
@@ -344,10 +334,10 @@ namespace LP.WSC.Micro.PlanSuspenssion.API.Controllers
                 {
                     using (PlanSuspenssionOperation opration = new PlanSuspenssionOperation())
                     {
-
+                        returnParam = opration.DeleteExtention(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DeleteExtention");
-                        returnParam.Response.Code = 8;
+                        
                         //return returnParam;
                     }
                 }

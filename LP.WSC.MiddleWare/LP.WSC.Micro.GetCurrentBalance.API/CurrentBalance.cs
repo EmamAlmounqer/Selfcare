@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
-                                result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
+                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString()).ExpiryDate;
 
                                 if (ThreSholdDetails != null)
                                 {

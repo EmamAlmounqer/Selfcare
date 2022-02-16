@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 else
                 {
-                    if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
+                    if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
                         TakingPassword = true;
@@ -318,7 +318,8 @@ namespace LP.WSC.Micro.Login.API
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
                                 LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login" + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
-                                UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                                if (creditcardregistrationresponse.ExpiryDate != null)
+                                    UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
                         if (user.ScheduledActionDate != null)
@@ -880,7 +881,7 @@ namespace LP.WSC.Micro.Login.API
                         block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
                     if (block)
                     {
-                        Task.Run(()=>UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                         {
 
                             OperationType = "CHANGECHANNELPERMISSIONS",
@@ -1669,7 +1670,7 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                 ));
-                
+
                 //-----------------------Block Push Notification
                 string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
                 var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
