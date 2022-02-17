@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
     {
         [Route("OCRData")]
         [HttpPost]
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature)
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "")
         {
             var param = new Dictionary<string, object>();
             param.Add("IDNumber", IDNumber);
@@ -31,6 +31,8 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             param.Add("ExpiryDate", ExpiryDate);
             param.Add("Gender", Gender);
             param.Add("Signature", Signature);
+            param.Add("PACINumber", PACINumber);
+            param.Add("ContactNumber", ContactNumber);
 
             var outParam = new Dictionary<string, object>();
             OCRDataResponse returnParam = new OCRDataResponse();
@@ -41,7 +43,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
                 {
                     using (UserIdentityOperation userIdentityOperation = new UserIdentityOperation())
                     {
-                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature);
+                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, PACINumber, ContactNumber);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserIdentityOCRData");
@@ -456,7 +458,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
                         returnParam = userIdentityOperation.SubmitAddress(GovernorateID, AreaID, Area, Block, Street, Building, Floor, Direction);
 
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "UserIdentitySubmitAdress");
+                        audit.NotifyOutputParameters(outParam, "", "UserIdentitySubmitAddress");
                     }
                 }
                 catch (FaultException ex)

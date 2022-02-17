@@ -18,6 +18,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
     public class OnboardingDetailsResponse : ReturnResponse
     {
         [DataMember]
+        public bool IsMobileApp { set; get; }
+
+        [DataMember]
         public List<BookedNumberV2> BookedNumber { set; get; }
 
         [DataMember]
@@ -25,6 +28,85 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [DataMember]
         public CustomerDetailsResponse CustomerDetails { set; get; }
+
+        [DataMember]
+        public CustomerIdentity CustomerIdentityDetails { set; get; }
+
+        [DataMember]
+        public CustomerAddress CustomerAddressDetails { set; get; }
+    }
+
+    public class CustomerIdentity
+    {
+        [DataMember]
+        public string IDNumber { set; get; }
+        [DataMember]
+        public Nullable<int> IDType { set; get; }
+        [DataMember]
+        public string FirstName { set; get; }
+        [DataMember]
+        public string LastName { set; get; }
+        [DataMember]
+        public string SecondName { get; set; }
+        [DataMember]
+        public string ThirdName { get; set; }
+        [DataMember]
+        public Nullable<System.DateTime> DateOfBirth { set; get; }
+        [DataMember]
+        public Nullable<System.DateTime> ExpiryDate { set; get; }
+        public string PACINumber { get; set; }
+        public string ContactNumber { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdType
+    {
+        [EnumMember]
+        Passport = 1,
+        [EnumMember]
+        CivilID = 2,
+        [EnumMember]
+        GCCId = 3
+    }
+
+    public class CustomerAddress
+    {
+        public int GovernorateID { get; set; }
+        public int AreaID { get; set; }
+        public string Area { get; set; }
+        public string Block { get; set; }
+        public string Street { get; set; }
+        public string Building { get; set; }
+        public string Floor { get; set; }
+        public string Direction { get; set; }
+        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GovernoratesAreasResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string NameAr { set; get; }
+        [DataMember]
+        public List<Area> Areas { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Area : ReturnResponse
+    {
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string NameAr { set; get; }
     }
 
     [Serializable]

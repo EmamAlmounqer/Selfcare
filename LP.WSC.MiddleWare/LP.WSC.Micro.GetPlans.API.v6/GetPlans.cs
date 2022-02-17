@@ -2156,6 +2156,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             //}
 
                             purchasablePlan.Commitment = 1;
+                            purchasablePlan.isEligible = service.IsEnabled;
+
                             plans.Add(purchasablePlan);
                         }
                     }

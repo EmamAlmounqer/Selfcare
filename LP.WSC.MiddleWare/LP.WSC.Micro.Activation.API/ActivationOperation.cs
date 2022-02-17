@@ -873,6 +873,7 @@ namespace LP.WSC.Micro.Activation.API
             POPlanServices POPlanServices = new POPlanServices();
             int userServicePaymentId = 0;
             bool isPlansPaid = false;
+            string absherToken;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
@@ -888,9 +889,10 @@ namespace LP.WSC.Micro.Activation.API
                             selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return selfActivation;
                         }
-                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        var CheckIdentity = CheckUserIdentity(regId);
 
-                        if (absherToken != "")
+                        if (/*absherToken != ""*/CheckIdentity.Response.IsSuccess == true && CheckIdentity.Response.Code == 8)
                         {
                             ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                             if (_eSimDetails != null)
@@ -929,6 +931,7 @@ namespace LP.WSC.Micro.Activation.API
                                             string lang = HttpClientContext.Get("Lang").ToLower();
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                             else language = ActivationService.EngineLanguage.Local;
+                                            absherToken = CheckIdentity.AbsherToken;
                                             var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                             {
                                                 Email = UserRegistrationDetails.Email,
@@ -977,8 +980,11 @@ namespace LP.WSC.Micro.Activation.API
                                                 //LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
-                                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
-                                                    db.SaveChanges();
+                                                    if (absherToken != null)
+                                                    {
+                                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                                        db.SaveChanges();
+                                                    }
                                                 }
 
                                                 return selfActivation;
@@ -1012,7 +1018,8 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            //selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            selfActivation.Response = CheckIdentity.Response;
                             return selfActivation;
                         }
                     }
@@ -1465,6 +1472,7 @@ namespace LP.WSC.Micro.Activation.API
             POPlanServices POPlanServices = new POPlanServices();
             int userServicePaymentId = 0;
             bool isPlansPaid = false;
+            string absherToken;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
@@ -1482,9 +1490,10 @@ namespace LP.WSC.Micro.Activation.API
                             requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return requestActivation;
                         }
-                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        var CheckIdentity = CheckUserIdentity(regId);
 
-                        if (absherToken != "")
+                        if (/*absherToken != ""*/ CheckIdentity.Response.IsSuccess == true && CheckIdentity.Response.Code == 8)
                         {
                             ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                             if (_eSimDetails != null)
@@ -1517,6 +1526,7 @@ namespace LP.WSC.Micro.Activation.API
                                     {
                                         UserCommitNumber.ActivationState = 1;
                                         db.SaveChanges();
+                                        absherToken = CheckIdentity.AbsherToken;
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return requestActivation;
@@ -1545,7 +1555,8 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            //requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            requestActivation.Response = CheckIdentity.Response;
                             return requestActivation;
                         }
                     }
@@ -1569,6 +1580,11 @@ namespace LP.WSC.Micro.Activation.API
             RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
+                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                client.ClientCredentials.UserName.UserName = _activationUsername;
+                client.ClientCredentials.UserName.Password = _activationPassword;
+
                 ActivationService.EngineLanguage language;
                 string lang = HttpClientContext.Get("Lang").ToLower();
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
@@ -1615,7 +1631,8 @@ namespace LP.WSC.Micro.Activation.API
                             catch { };
 
                             BookedNumber.ActivationState = 2;
-                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            if (absherToken != null)
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                         }
                     }
@@ -1625,7 +1642,8 @@ namespace LP.WSC.Micro.Activation.API
                         if (BookedNumber != null)
                         {
                             BookedNumber.ActivationState = 3;
-                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            if (absherToken != null)
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                             requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                             LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
@@ -1690,7 +1708,55 @@ namespace LP.WSC.Micro.Activation.API
 
 
 
+        public DataContract.Activations.UserIdentity CheckUserIdentity(int RegId)
+        {
+            DataContract.Activations.UserIdentity _userIdentity = new DataContract.Activations.UserIdentity();
+            using (WSCEntities db = new WSCEntities())
+            {
+                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                if (AbsherToken != null)
+                {
+                    _userIdentity.AbsherToken = AbsherToken.Token;
+                    _userIdentity.IsValid = true;
+                }
+                else if (db.UserIdentity.Any(x => x.RegId == RegId))
+                {
+                    DataAccess.UserIdentity _userIdentityDetails = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                    IdentityImages image = _userIdentityDetails.IdentityImages.FirstOrDefault(x => x.UserIdentityID == _userIdentityDetails.ID && x.Type == (int)IdentityImageType.UserSignature);
+                    if (image != null)
+                    {
+                        _userIdentity.IsValid = true;
+                        _userIdentity.AbsherToken = null;
+                        _userIdentity.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
+
+
+                    }
+                    else
+                    {
+                        _userIdentity.IsValid = false;
+                        _userIdentity.AbsherToken = null;
+                        _userIdentity.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
+                    }
+
+
+
+                }
+                else
+                {
+                    _userIdentity.IsValid = false;
+                    _userIdentity.AbsherToken = null;
+                    _userIdentity.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                }
+
+
+
+            }
+
+
+
+            return _userIdentity;
+        }
 
 
     }

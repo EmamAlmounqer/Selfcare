@@ -106,6 +106,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
 
+        [DataMember]
+        public bool? isEligible { get; set; }
     }
     [Serializable]
     [DataContract]

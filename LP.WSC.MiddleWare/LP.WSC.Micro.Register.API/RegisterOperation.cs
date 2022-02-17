@@ -60,6 +60,7 @@ namespace LP.WSC.Micro.Register.API
                     var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
                     if (registration != null)
                     {
+
                         List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
                         if (bookednumber == null || bookednumber.Count <= 0)
                         {
@@ -230,8 +231,8 @@ namespace LP.WSC.Micro.Register.API
                             {
                                 ListOfPlanIds.Add(Servic.Name);
                             }
-                           string strListOfPlan = string.Join(",", ListOfPlanIds);
-                           CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                            string strListOfPlan = string.Join(",", ListOfPlanIds);
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
                         }
                         else
                             CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
@@ -240,6 +241,20 @@ namespace LP.WSC.Micro.Register.API
                         CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
 
                     #endregion Update CRM Onboarding Status 
+
+                    #region Update CRM Customer
+                    var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == reg.ID);
+                    if (identity != null)
+                    {
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        {
+                            contactid = reg.CustomerID,
+                            emailaddress = reg.Email,
+                            IDNumber = identity.IDNumber,
+                            //IDType = identity.IDType.ToString()
+                        });
+                    }
+                    #endregion
 
                     RegistarionId = reg.ID;
 

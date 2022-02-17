@@ -414,7 +414,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             HttpClientContext.Add("uniqueDeviceId", user.Email);
                         }
 
-                        if (flagCode.ToLower() == "isstorepickup" || flagCode.ToLower() == "isstorepickup_family" || flagCode.ToLower() == "isstorepickup_iot")
+                        if (flagCode.ToLower() == "isstorepickup" || flagCode.ToLower() == "isstorepickup_family" || flagCode.ToLower() == "isstorepickup_iot" || flagCode.ToLower() == "pick_up_in_store")
                         {
                             Registration user = db.Registration.Include("Booked_Numbers").FirstOrDefault(r => r.ID == regId && r.IsActive);
                             // Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1);

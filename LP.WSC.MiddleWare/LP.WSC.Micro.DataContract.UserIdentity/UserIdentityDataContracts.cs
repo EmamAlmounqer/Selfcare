@@ -70,6 +70,8 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         [DataMember]
         public string Name { set; get; }
         [DataMember]
+        public string NameAr { set; get; }
+        [DataMember]
         public List<Area> Areas { set; get; }
     }
 
@@ -81,6 +83,8 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         public string Code { set; get; }
         [DataMember]
         public string Name { set; get; }
+        [DataMember]
+        public string NameAr { set; get; }
     }
 
     [Serializable]

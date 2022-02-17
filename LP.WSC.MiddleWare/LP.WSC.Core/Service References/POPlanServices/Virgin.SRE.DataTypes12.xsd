@@ -216,6 +216,7 @@
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
       <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
+      <xs:element minOccurs="0" name="IsEnabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PaymentComment" nillable="true" type="xs:string" />
@@ -610,6 +611,7 @@
       <xs:element minOccurs="0" name="PausedRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="PlanRefundAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="QuotaInfo" nillable="true" type="tns:QuotaInfo" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
       <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="RoamingPlanActivationDate" nillable="true" type="xs:dateTime" />
@@ -665,6 +667,13 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
+  <xs:complexType name="QuotaInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Frequency" type="xs:double" />
+      <xs:element minOccurs="0" name="Limit" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="QuotaInfo" nillable="true" type="tns:QuotaInfo" />
   <xs:simpleType name="ePlanStatus">
     <xs:restriction base="xs:string">
       <xs:enumeration value="NA" />
@@ -954,6 +963,27 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="UFC">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">26</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Discovery">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">27</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BluTV">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">28</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -1087,6 +1117,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsEnabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsTrialService" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />

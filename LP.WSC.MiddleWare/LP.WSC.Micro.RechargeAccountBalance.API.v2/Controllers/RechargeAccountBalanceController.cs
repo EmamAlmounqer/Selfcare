@@ -664,7 +664,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
 
         [Route("PaySelfcare")]
         [HttpPost]
-        public PaymentOneTimeResults PaySelfcare(string MSISDN, decimal Amount, string Alias, string CustomerName, string CVV, bool skipPendingPaymentCheck, bool SaveCard = false)
+        public PaymentOneTimeResults PaySelfcare(string MSISDN, decimal Amount, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", Amount }, { "Alias", Alias }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "skipPendingPaymentCheck", skipPendingPaymentCheck } };

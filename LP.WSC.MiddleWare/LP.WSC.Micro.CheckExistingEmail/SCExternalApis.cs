@@ -4374,7 +4374,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    //returnParam = ExternalApisOperation.CustomerIdentity(email);
+                    returnParam = ExternalApisOperation.CustomerIdentity(email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "CustomerIdentity");
                     return returnParam;

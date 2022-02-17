@@ -29,6 +29,7 @@ using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json;
+using LP.WSC.Core.ITgmaDMSIntegration;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -86,6 +87,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     {
                         Booked_Numbers bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         var paymentgateway = new PaymentGateWayAPIs();
+
+                        #region "Mobile App Flag"
+                        if (UserReg.ChannelID.ToLower() == "android" || UserReg.ChannelID.ToLower() == "ios")
+                        {
+                            OnboardingDetailsResponseobj.IsMobileApp = true;
+                        }
+                        else
+                        {
+                            OnboardingDetailsResponseobj.IsMobileApp = false;
+                        }
+                        #endregion
+
+
 
                         #region "CustomerDetails"
 
@@ -483,6 +497,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                     if (saveplan != null)
                                     {
+                                        ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(x => x.ID == saveplan.ServicePaymentId);
+                                        if (servicePayment != null)
+                                        {
+                                            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                        }
+
                                         //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
                                         SavedPlanResponseObj.Plan = new Plan
                                         {
@@ -767,6 +787,43 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             }
 
                         }
+
+
+                        #region "CustomerIdentityDetails + CustomerAddressDetails"
+                        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserReg.ID);
+                        if (userIdentity != null)
+                        {
+                            OnboardingDetailsResponseobj.CustomerIdentityDetails = new CustomerIdentity
+                            {
+                                IDNumber = userIdentity.IDNumber,
+                                IDType = userIdentity.IDType,
+                                FirstName = userIdentity.FirstName,
+                                SecondName = userIdentity.SecondName,
+                                ThirdName = userIdentity.ThirdName,
+                                LastName = userIdentity.LastName,
+                                DateOfBirth = userIdentity.DateOfBirth,
+                                ExpiryDate = userIdentity.ExpiryDate,
+                                PACINumber = userIdentity.PACINumber,
+                                ContactNumber = userIdentity.ContactNumber
+                            };
+
+                            IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
+                            if (address != null)
+                            {
+                                OnboardingDetailsResponseobj.CustomerAddressDetails = new CustomerAddress()
+                                {
+                                    GovernorateID = address.GovernorateID,
+                                    AreaID = address.AreaID,
+                                    Area = address.Area,
+                                    Block = address.Block,
+                                    Street = address.Street,
+                                    Building = address.Building,
+                                    Floor = address.Floor,
+                                    Direction = address.Direction
+                                };
+                            }
+                        }
+                        #endregion
 
 
 
@@ -1150,6 +1207,13 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         if (saveplan != null)
                         {
+                            ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(x => x.ID == saveplan.ServicePaymentId);
+                            if (servicePayment != null)
+                            {
+                                SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                            }
+
+
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
                             SavedPlanResponseObj.Plan = new Plan
                             {
@@ -1424,6 +1488,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 //}
                             }
                         }
+
+
+
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -3840,6 +3907,361 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     return PaymentResponseobj;
                 }
             }
+        }
+
+        public List<GovernoratesAreasResponse> GetGovernoratesAreas(out int responseCodeOut)
+        {
+            List<GovernoratesAreasResponse> GovernoratesAreasResponseobj = new List<GovernoratesAreasResponse>();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Governorates> governorates = db.Governorates.ToList();
+
+                foreach (var gov in governorates)
+                {
+                    GovernoratesAreasResponse obj = new GovernoratesAreasResponse();
+                    obj.Code = gov.Code;
+                    obj.Name = gov.Name;
+                    obj.NameAr = gov.NameAr;
+                    obj.Areas = new List<Area>();
+
+                    foreach (var area in gov.GovernorateAreas)
+                    {
+                        obj.Areas.Add(new Area()
+                        {
+                            Code = area.Code,
+                            Name = area.Name,
+                            NameAr = area.NameAr
+                        });
+                    }
+                    GovernoratesAreasResponseobj.Add(obj);
+                }
+
+                responseCodeOut = 0;
+                return GovernoratesAreasResponseobj;
+            }
+        }
+
+        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber, out int responseCodeOut)
+        {
+            booleanResult PaymentResponseobj = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+
+                if (user != null)
+                {
+                    int regId = user.ID;
+
+                    if (!Enum.IsDefined(typeof(DataContact.DealerAppOnboarding.IdType), IDType))
+                    {
+                        responseCodeOut = -2;
+                        return PaymentResponseobj;
+                    }
+
+                    if (db.UserIdentity.Any(x => x.RegId == regId))
+                    {
+                        if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                        {
+                            responseCodeOut = -3;
+                            return PaymentResponseobj;
+                        }
+
+                        DataAccess.UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                        identity.IDNumber = IDNumber;
+                        identity.IDType = IDType;
+                        identity.FirstName = FirstName;
+                        identity.SecondName = SecondName;
+                        identity.ThirdName = ThirdName;
+                        identity.LastName = LastName;
+                        identity.NationalityID = NationalityID;
+                        identity.NationalityName = NationalityName;
+                        identity.DateOfBirth = DateOfBirth;
+                        identity.ExpiryDate = ExpiryDate;
+                        identity.Gender = Gender;
+                        identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
+                        identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
+
+                        if (!string.IsNullOrEmpty(Signature))
+                        {
+                            string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                            {
+                                Base64 = Signature,
+                                FileName = "image_" + regId,
+                                Extention = "jpg",
+                                Tags = new List<string>() { "UID", "CONTACTID" }
+                            }).DocumentId;
+
+                            if (string.IsNullOrEmpty(SignatureDocumentId))
+                            {
+                                responseCodeOut = -4;
+                                return PaymentResponseobj;
+                            }
+
+                            if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
+                            {
+                                IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
+                                image.Base64String = SignatureDocumentId;
+                            }
+                            else
+                            {
+                                db.IdentityImages.Add(new IdentityImages()
+                                {
+                                    Type = (int)IdentityImageType.SignatureOnID,
+                                    Base64String = SignatureDocumentId,
+                                    UserIdentityID = identity.ID
+                                });
+                            }
+                        }
+
+
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        var userIdentityObj = new DataAccess.UserIdentity
+                        {
+                            IDNumber = IDNumber,
+                            IDType = IDType,
+                            FirstName = FirstName,
+                            SecondName = SecondName,
+                            ThirdName = ThirdName,
+                            LastName = LastName,
+                            NationalityID = NationalityID,
+                            NationalityName = NationalityName,
+                            DateOfBirth = DateOfBirth,
+                            ExpiryDate = ExpiryDate,
+                            Gender = Gender,
+                            PACINumber = PACINumber,
+                            ContactNumber = ContactNumber,
+                            RegId = regId
+                        };
+                        db.UserIdentity.Add(userIdentityObj);
+                        db.SaveChanges();
+
+                        if (!string.IsNullOrEmpty(Signature))
+                        {
+                            string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                            {
+                                Base64 = Signature,
+                                FileName = "image_" + regId,
+                                Extention = "jpg",
+                                Tags = new List<string>() { "UID", "CONTACTID" }
+                            }).DocumentId;
+
+                            if (string.IsNullOrEmpty(SignatureDocumentId))
+                            {
+                                responseCodeOut = -4;
+                                return PaymentResponseobj;
+                            }
+
+                            db.IdentityImages.Add(new IdentityImages()
+                            {
+                                Type = (int)IdentityImageType.SignatureOnID,
+                                Base64String = SignatureDocumentId,
+                                UserIdentityID = userIdentityObj.ID
+                            });
+                        }
+
+                        db.SaveChanges();
+                    }
+
+
+                    #region Update Customer CRM
+                    Registration reg_user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (!string.IsNullOrEmpty(reg_user.CustomerID))
+                    {
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        {
+                            contactid = reg_user.CustomerID,
+                            emailaddress = reg_user.Email,
+                            IDNumber = IDNumber
+                            //IDType = IDType.ToString()
+                        });
+                    }
+                    #endregion
+
+                    responseCodeOut = 0;
+                    return PaymentResponseobj;
+                }
+                else
+                {
+                    responseCodeOut = -1;
+                    return PaymentResponseobj;
+                }
+            }
+        }
+
+        public booleanResult SubmitAddress(string Email, string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor, string Direction, out int responseCodeOut)
+        {
+            booleanResult SubmitAddressResponseobj = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+
+                if (user != null)
+                {
+                    int regId = user.ID;
+
+                    if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                    {
+                        responseCodeOut = -2;
+                        return SubmitAddressResponseobj;
+                    }
+
+                    DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                    if (userIdentity == null)
+                    {
+                        responseCodeOut = -3;
+                        return SubmitAddressResponseobj;
+                    }
+
+
+                    int governorateID = 0;
+                    int areaID = 0;
+                    GovernorateAreas governorateAreas = null;
+                    List<string> governorateAreasList = new List<string>();
+
+
+                    if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    {
+                        governorateAreasList = db.GovernorateAreas.Select(x => x.NameAr).ToList();
+                    }
+                    else
+                    {
+                        governorateAreasList = db.GovernorateAreas.Select(x => x.Name).ToList();
+                    }
+
+                    Dictionary<string, int> dict = new Dictionary<string, int>();
+
+                    foreach (string item in governorateAreasList)
+                    {
+                        dict.Add(item, Compute(Area, item));
+                    }
+
+                    int maxLength = governorateAreasList.OrderByDescending(s => s.Length).First().Length;
+                    int count = 0;
+                    while (count < maxLength)
+                    {
+                        if (dict.ContainsValue(count))
+                            break;
+
+                        count++;
+                    }
+
+                    if (count == maxLength)
+                    {
+                        responseCodeOut = -4;
+                        return SubmitAddressResponseobj;
+                    }
+                    string closet = dict.FirstOrDefault(x => x.Value == count).Key;
+
+                    if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    {
+                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closet);
+                    }
+                    else
+                    {
+                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closet);
+                    }
+
+
+                    if (governorateAreas == null)
+                    {
+                        responseCodeOut = -4;
+                        return SubmitAddressResponseobj;
+                    }
+                    areaID = governorateAreas.ID;
+                    governorateID = governorateAreas.GovernorateID;
+
+
+
+                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                    {
+                        IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
+                        address.GovernorateID = governorateID;
+                        address.AreaID = areaID;
+                        address.Area = closet;
+                        address.Block = Block;
+                        address.Street = Street;
+                        address.Building = Building;
+                        address.Floor = (string.IsNullOrEmpty(Floor) ? address.Floor : Floor);
+                        address.Direction = (string.IsNullOrEmpty(Direction) ? address.Direction : Direction);
+                    }
+                    else
+                    {
+                        db.IdentityAddresses.Add(new IdentityAddresses()
+                        {
+                            UserIdentityID = userIdentity.ID,
+                            GovernorateID = governorateID,
+                            AreaID = areaID,
+                            Area = closet,
+                            Block = Block,
+                            Street = Street,
+                            Building = Building,
+                            Floor = Floor,
+                            Direction = Direction
+                        });
+                    }
+
+                    db.SaveChanges();
+                    responseCodeOut = 0;
+                    return SubmitAddressResponseobj;
+                }
+                else
+                {
+                    responseCodeOut = -1;
+                    return SubmitAddressResponseobj;
+                }
+            }
+        }
+
+        public int Compute(string s, string t)
+        {
+            int n = s.Length;
+            int m = t.Length;
+            int[,] d = new int[n + 1, m + 1];
+
+            // Step 1
+            if (n == 0)
+            {
+                return m;
+            }
+
+            if (m == 0)
+            {
+                return n;
+            }
+
+            // Step 2
+            for (int i = 0; i <= n; d[i, 0] = i++)
+            {
+            }
+
+            for (int j = 0; j <= m; d[0, j] = j++)
+            {
+            }
+
+            // Step 3
+            for (int i = 1; i <= n; i++)
+            {
+                //Step 4
+                for (int j = 1; j <= m; j++)
+                {
+                    // Step 5
+                    int cost = (t[j - 1] == s[i - 1]) ? 0 : 1;
+
+                    // Step 6
+                    d[i, j] = Math.Min(
+                        Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1),
+                        d[i - 1, j - 1] + cost);
+                }
+            }
+            // Step 7
+            return d[n, m];
         }
     }
 }
