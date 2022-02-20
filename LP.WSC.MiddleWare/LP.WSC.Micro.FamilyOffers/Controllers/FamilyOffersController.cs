@@ -15,6 +15,10 @@ namespace LP.WSC.Micro.FamilyOffers.Controllers
     [RoutePrefix("")]
     public class FamilyOffersController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-7214, "you  Dont have pending Request.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("List")]
         public FamilyOffersListResponse OffersList(string MSISDN)
@@ -90,6 +94,10 @@ namespace LP.WSC.Micro.FamilyOffers.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-329, "Invalid Promo Code.")]
+        [APIResponse(-7214, "you  Dont have pending Request.")]
+        #endregion
         [HttpPost]
         [Route("Apply")]
         public FamilyApplyOfferResponse Apply(string MSISDN, string PromotionId)
@@ -164,6 +172,10 @@ namespace LP.WSC.Micro.FamilyOffers.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-7214, "you  Dont have pending Request.")]
+        #endregion
         [HttpDelete]
         [Route("Remove")]
         public FamilyRemoveOfferResponse Remove(string MSISDN, string PromotionId)

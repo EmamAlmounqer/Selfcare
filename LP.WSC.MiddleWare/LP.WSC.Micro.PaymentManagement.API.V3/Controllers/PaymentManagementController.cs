@@ -312,6 +312,27 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
         //        }
         //    }
         //}
+
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-551, "Customer Not Allowed To Subscribe Service.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SubmitFamilyTransOnlinePayment")]
         [HttpPost]
         public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransOnlinePayment(string CVV, string process)
@@ -391,6 +412,27 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-426, "The Credit Card Is Not Eligibile..")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-551, "Customer Not Allowed To Subscribe Service.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SubmitFamilyTransApplePay")]
         [HttpPost]
         public ConfirmOnlinePaymentTransactionResult SubmitFamilyTransApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, string process)

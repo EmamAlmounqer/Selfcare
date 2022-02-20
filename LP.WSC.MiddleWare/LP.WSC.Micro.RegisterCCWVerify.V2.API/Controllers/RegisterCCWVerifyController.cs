@@ -15,7 +15,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
     [RoutePrefix("")]
     public class RegisterCCWVerifyController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("UserPaymentMethods")]
         [HttpGet]
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN)
@@ -108,7 +110,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CheckEligibility")]
         [HttpPost]
         public CheckCCEligibilityResult CheckEligibility(string ALIAS, string CardNumber, string ExpiryDate)

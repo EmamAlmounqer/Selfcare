@@ -4037,8 +4037,9 @@ namespace LP.WSC.Core.Utilites
         VerifyCCWithRecharge = 23,
         QuickRecharge = 24,
         EsimPayment = 25,
-        Onboarding = 26
-
+        Onboarding = 26,
+        KNetOnboarding = 27,
+        KNetPayment = 28
     }
 
 
@@ -4159,7 +4160,7 @@ namespace LP.WSC.Core.Utilites
         CreditCardPayPal = 3,
         ApplePay = 4,
         COD = 5,
-        //KNet=6
+        KNet=6
 
     }
 

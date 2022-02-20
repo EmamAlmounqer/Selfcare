@@ -15,7 +15,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
     [RoutePrefix("")]
     public class CustomerController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetCustomerNumbers")]
         [HttpGet]
         public CustomerNumbersResponse GetCustomerNumbers()
@@ -89,6 +92,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetCustomerPromotions")]
         [HttpGet]
         public CustomerPromotionsResponse GetCustomerPromotions(string MSISDN)
@@ -163,6 +170,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SavedProduct")]
         [HttpGet]
         public GetCustomerSavedProductResponse SavedProduct()
@@ -236,6 +247,11 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(560, "General Error From CAS.")]
+        [APIResponse(-561, "This Account Is Not Terminated.")]
+        #endregion
         [Route("GetTerminatedAccountMSISDN")]
         [HttpGet]
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
@@ -310,6 +326,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SaveProduct")]
         [HttpPost]
         public SaveCustomerProductResponse SaveProduct(string productCode)
@@ -384,6 +404,12 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SaveVATDetails")]
         [HttpGet]
         public SaveVATDetailsResponse SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber)
@@ -465,7 +491,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Route("ValidateMSISDN")]
+        /// 
+        #region API Validation MSG
+        [APIResponse(-575, "Transfer to is not a VM customer.")]
+        #endregion
         [HttpPost]
         public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
         {

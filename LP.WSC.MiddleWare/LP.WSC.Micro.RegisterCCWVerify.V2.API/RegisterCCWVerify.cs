@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN, int regId)
         {
             int PaymentMethodId = 0;
-           
+
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
             Results.PaymentMethods = new List<PaymentMethod>();
@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                 if (UserPaymentMethod.Count != 0)
                 {
-                   
+
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
                         bool SupportRecurringPayment = false;
@@ -106,14 +106,23 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
-                        DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
+                        if (!string.IsNullOrEmpty(creditCard.ExpiryDate))
+                        {
+                            DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
+                            _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+                        }
+                        else
+                        {
+                            _paymentmethode.ExpiryDate = string.Empty;
+                        }
+
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
                         _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
-                        _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+
                         _paymentmethode.SupportRecurringPayment = SupportRecurringPayment;
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
@@ -142,7 +151,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     Results.PaymentMethods = new List<PaymentMethod>();
                 }
 
+
+                //bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
+                //bool AddKnetCardPayment = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AddKnetCardPayment"] ?? "false");
+
+                //if (IsKWT && AddKnetCardPayment)
+                //{
+                //    var knetCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.CreditID == 0 && x.IsActive);
+
+
+                //    if (knetCreditCard == null)
+                //    {
+                //        db.UserCreditCard.Add(new UserCreditCard()
+                //        {
+                //            RegID = regId,
+                //            CreditID = 0,
+                //            IsActive = true,
+                //            PaymentType = 1,
+                //            CreationDate = DateTime.Now,
+                //            IsDefaultForTopUp = false,
+                //            IsDefultforRecurringPayment = false,
+                //            SupportRecurringPayment = false
+                //        });
+                //        db.SaveChanges();
+                //    }
+
+                //    Results.PaymentMethods.Add(new PaymentMethod
+                //    {
+                //        Id = 0,
+                //        method = "KNET",
+                //        info = "",
+                //        IsDefaultForNonRecurring = false,
+                //        IsDefultforRecurringPayment = false,
+                //        SupportRecurringPayment = false,
+                //        CARDNO = "KNET",
+                //        HolderName = "KNET",
+                //        CardType = "KNET",
+                //        //ExpiryDate = "2021-05-30T21:00:00Z",
+                //    });
+                //}
+
             }
+
+
 
             return Results;
         }
@@ -155,7 +206,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             Uri myUri = null;
             try
             {
-                
+
                 string card_number = CardNumber;
                 string expiry_date = ExpiryDate;
                 if (card_number != null && expiry_date != null)

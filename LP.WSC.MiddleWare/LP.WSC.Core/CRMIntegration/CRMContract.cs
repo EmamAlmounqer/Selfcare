@@ -378,6 +378,8 @@ namespace LP.WSC.Core.CRMIntegration
         public string mobilephone { get; set; }
         public string verificationstatus { get; set; }
         public VATDetails VATDetails { get; set; }
+        public string IDNumber { get; set; }
+        //public string IDType { get; set; }
     }
 
 

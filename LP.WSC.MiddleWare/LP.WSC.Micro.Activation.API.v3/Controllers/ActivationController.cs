@@ -13,6 +13,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
 {
     public class ActivationController : ApiControllerMaster
     {
+        [APIResponse(-27, "Please call login first.")]
         [Route("Modules")]
         [HttpGet]
         public ModulesResponse Modules(bool IncludeCustomerData)

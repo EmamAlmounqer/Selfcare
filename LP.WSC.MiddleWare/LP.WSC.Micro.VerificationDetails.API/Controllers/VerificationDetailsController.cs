@@ -15,6 +15,11 @@ namespace LP.WSC.Micro.VerificationDetails.API.Controllers
     [RoutePrefix("")]
     public class VerificationDetailsController : ApiControllerMaster
     {
+
+        #region API Validation MSG
+        [APIResponse(-41, "id verified is expired.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SaveSignature")]
         [HttpPost]
         public booleanResult SaveSignature(string MSISDN, int operation, SignatureId SignatureId)
@@ -91,6 +96,21 @@ namespace LP.WSC.Micro.VerificationDetails.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-10009, "All fields are required.")]
+        [APIResponse(-10010, "Invalid IdType.")]
+        [APIResponse(-10011, "Invalid Scanned Document Page ID.")]
+        [APIResponse(-358, "Invalid Input Value ContentBase64.")]
+        [APIResponse(-363, "Failed to add account CASservice.")]
+        [APIResponse(-424, "ID Expiry.")]
+        [APIResponse(-425, "The IdNumber is empty.")]
+        [APIResponse(-441, "Maximum Sims For This Id Was Reached.")]
+        [APIResponse(-442, "Maximum Sims For This CustomerId Was Reached.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SaveVerificationDetails")]
         [HttpPost]
         public booleanResult SaveVerificationDetails(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, List<Documents> Documents)
@@ -173,6 +193,12 @@ namespace LP.WSC.Micro.VerificationDetails.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("UpdateNumberTagName")]
         [HttpPost]
         public booleanResult UpdateNumberTagName(string MSISDN, string TagName)
@@ -246,6 +272,5 @@ namespace LP.WSC.Micro.VerificationDetails.API.Controllers
                 }
             }
         }
-
     }
 }

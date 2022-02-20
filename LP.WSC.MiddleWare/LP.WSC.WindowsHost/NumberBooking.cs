@@ -179,7 +179,7 @@ namespace LP.WSC.WindowsHost
                             number.ReservationStatus = (int)ReservationType.autoCancel;
                             number.CancelReservationTime = DateTime.Now;
 
-                            
+
                             CancelUserSelectedPlanWithVanityNumber(number.RegId);
 
                             //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
@@ -204,7 +204,7 @@ namespace LP.WSC.WindowsHost
                 {
                     number.ReservationStatus = (int)ReservationType.autoCancel;
                     number.CancelReservationTime = DateTime.Now;
-                    
+
                     CancelUserSelectedPlanWithVanityNumber(number.RegId);
                     context.SaveChanges();
                 }
@@ -218,9 +218,9 @@ namespace LP.WSC.WindowsHost
                 using (WSCEntities db = new WSCEntities())
                 {
                     UserSelectedPlan userOldPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && p.PromotionId != null);
-                    
+
                     int? promoID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial).VanityLevels.PromotionID;
-                    
+
                     if (userOldPlan != null && userOldPlan.ServicePaymentId == null && (userOldPlan.PromotionId != null && userOldPlan?.PromotionId == promoID))
                     {
                         db.UserSelectedPlan.Remove(userOldPlan);
@@ -276,7 +276,7 @@ namespace LP.WSC.WindowsHost
                             }
                             number.ReservationStatus = (int)ReservationType.autoCancel;
                             number.CancelReservationTime = DateTime.Now;
-                            
+
                             CancelUserSelectedPlanWithVanityNumber(number.RegId);
                             //UpdatePromoCode(number.PromotionID ?? 0);
                             //that was Commited becuse the Change that Happend On the App Flow Select plan first 
@@ -285,9 +285,28 @@ namespace LP.WSC.WindowsHost
                             //    CancelUserSelectedPlan(number.Registration);
                             //}
                             context.SaveChanges();
-                            using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
+                            //using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
+                            //{
+                            //    notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                            //}
+
+                            bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
+                            if (IsKWT)
                             {
-                                notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
+                                {
+                                    if (String.IsNullOrEmpty(number.Email))
+                                        notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                    else
+                                        notification.CallNotification("CancelReservationAfterSingUp", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                }
+                            }
+                            else
+                            {
+                                using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
+                                {
+                                    notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                }
                             }
 
                         }
@@ -301,7 +320,7 @@ namespace LP.WSC.WindowsHost
                 {
                     number.ReservationStatus = (int)ReservationType.autoCancel;
                     number.CancelReservationTime = DateTime.Now;
-                    
+
                     CancelUserSelectedPlanWithVanityNumber(number.RegId);
                     context.SaveChanges();
                     using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())

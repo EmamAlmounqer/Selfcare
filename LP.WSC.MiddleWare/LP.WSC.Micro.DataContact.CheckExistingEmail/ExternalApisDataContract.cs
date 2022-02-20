@@ -1917,6 +1917,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<Fulfilment> Fulfilments { set; get; }
+        [DataMember]
+        public List<CustomerDocuments> CustomerDocuments { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -1934,6 +1936,55 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public bool IsFulfilled { set; get; }
+    }
+
+    public class CustomerIdentity
+    {
+        public string IDNumber { get; set; }
+        public Nullable<int> IDType { get; set; }
+        public string FirstName { get; set; }
+        public string SecondName { get; set; }
+        public string ThirdName { get; set; }
+        public string LastName { get; set; }
+        public string NationalityID { get; set; }
+        public string NationalityName { get; set; }
+        public Nullable<System.DateTime> DateOfBirth { get; set; }
+        public Nullable<System.DateTime> ExpiryDate { get; set; }
+        public Nullable<int> Gender { get; set; }
+        public string PACINumber { get; set; }
+        public string ContactNumber { get; set; }
+    }
+
+    public class CustomerDocuments
+    {
+        public string Type { get; set; }
+        public string DocumentId { get; set; }
+    }
+
+    public  class CustomerAddress
+    {
+        public int GovernorateID { get; set; }
+        public int AreaID { get; set; }
+        public string Area { get; set; }
+        public string Block { get; set; }
+        public string Street { get; set; }
+        public string Building { get; set; }
+        public string Floor { get; set; }
+        public string Direction { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdentityImageType
+    {
+        [EnumMember]
+        SignatureOnID = 1,
+        [EnumMember]
+        FrontPageDocument = 2,
+        [EnumMember]
+        BackPageDocument = 3,
+        [EnumMember]
+        UserSignature = 4
     }
 
     //[Serializable]
@@ -2367,5 +2418,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public Nullable<System.DateTime> DateOfBirth { set; get; }
         [DataMember]
         public Nullable<System.DateTime> ExpiryDate { set; get; }
+
+        public string PACINumber { get; set; }
+        public string ContactNumber { get; set; }
     }
 }

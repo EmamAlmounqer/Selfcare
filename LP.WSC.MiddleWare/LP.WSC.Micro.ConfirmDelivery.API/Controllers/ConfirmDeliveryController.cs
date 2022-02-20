@@ -22,6 +22,32 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         /// <param name="deliverybookingID">delivery request Id</param>
         /// <param name="reason">cancel delivery reason</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-344, "Invalid Booking Id.")]
+        [APIResponse(-330, "An error occurred while processing the booking, please try again in a short while.")]
+        [APIResponse(-335, "You have not enough rights to cancel this booking.")]
+        [APIResponse(-336, "Booking can not be cancelled. The trip has either started or ended.")]
+        [APIResponse(-337, "Booking already cancelled.")]
+        [APIResponse(-331, "Application can not access requested booking.")]
+        [APIResponse(-345, "Booking does not exist.")]
+        [APIResponse(-416, "Carry - General Error.")]
+        [APIResponse(-419, "Carry - Wrong Action.")]
+        [APIResponse(-420, "Carry - Empty External Id.")]
+        [APIResponse(-422, "Carry - Invalid cancelation reason.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-7011, "INSUFFICIENT FUND.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7249, "Invalid or missing ShipmentID.")]
+        [APIResponse(-7250, "You are not authorized to perform this request.")]
+        [APIResponse(-7251, "Illegal status update request.")]
+        [APIResponse(-137, "Cancel delivery not allowed.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Cancel")]
         [HttpPost]
         public ConfirmdelivernowcancellationResponse ConfirmDeliverSIMNowCancellation(string deliverybookingID, string reason)
@@ -86,14 +112,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
 
                 if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
-                    
+
                 else
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                   
+
                     return returnParam;
                 }
             }
@@ -108,6 +134,16 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         /// <param name="customerName">customer Name</param>
         /// <param name="operation">type of operation</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-112, "Invalid OperationType.")]
+        [APIResponse(-116, "this user is black list.")]
+        [APIResponse(-114, "There is no delivery for this location.")]
+        [APIResponse(-115, "No driver available,please try again later.")]
+        [APIResponse(-7177, "There Is No Active Absher Token.")]
+        [APIResponse(-400, "no driver found for delivery now. Try again later.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("DeliverSIMNow")]
         [HttpPost]
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM)
@@ -189,6 +225,27 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         /// <param name="CVV">CVV</param>
         /// <param name="reason">cancel delivery reason</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-344, "Invalid Booking Id.")]
+        [APIResponse(-345, "Booking does not exist.")]
+        [APIResponse(-330, "An error occurred while processing the booking, please try again in a short while.")]
+        [APIResponse(-335, "You have not enough rights to cancel this booking.")]
+        [APIResponse(-336, "Booking can not be cancelled. The trip has either started or ended.")]
+        [APIResponse(-337, "Booking already cancelled.")]
+        [APIResponse(-331, "Application can not access requested booking.")]
+        [APIResponse(-416, "Carry - General Error.")]
+        [APIResponse(-419, "Carry - Wrong Action.")]
+        [APIResponse(-420, "Carry - Empty External Id.")]
+        [APIResponse(-422, "Carry - Invalid cancelation reason.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-7011, "INSUFFICIENT FUND.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("CancelOnlinePayment")]
         [HttpPost]
         public CancelDeliveryOnlinePaymentResponse CancelDeliveryOnlinePayment(string deliverybookingID, string CVV, string reason)

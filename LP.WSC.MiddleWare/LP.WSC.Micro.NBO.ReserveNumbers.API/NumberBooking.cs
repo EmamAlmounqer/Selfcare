@@ -355,7 +355,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
-            if (registration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
+            if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId== registration.ID))
             {
                 return responseCode = 6;
             }
@@ -403,7 +403,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
                 else
                 {
-                    if (registration.Email != null/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                    if (!string.IsNullOrEmpty(registration.Email)/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
                     else InitialexpiryDate = Intervalfun(InitialReservePeriod);
                 }

@@ -17,6 +17,13 @@ namespace LP.WSC.Micro.RechargeByVoucher.API.Controllers
     [RoutePrefix("")]
     public class RechargeByVoucherController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-7055, "Voucher has already been used or not found.")]
+        [APIResponse(-9052, "Refill not allowed.")]
+        [APIResponse(-180, "Unknown Error.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RechargeByVoucher")]
         [HttpPost]
         public RechargeByVoucherResponse RechargeByVoucher(string voucherCode, string MSISDN)

@@ -301,6 +301,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             }
         }
 
+        [APIResponse(-27, "Please call login first.")]
         [Route("ValidateCity")]
         [HttpGet]
         public UserCityResponse GetUserCity()
@@ -383,6 +384,8 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
 
 
         [APIResponse(-7108, "there is no Activated Number For This User.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
         [Route("City")]
         [HttpPost]
         public booleanResult UserCity(string CityId)
@@ -461,6 +464,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             }
         }
 
+        [APIResponse(-27, "Please call login first.")]
         [Route("Modules")]
         [HttpGet]
         public ModulesResponse Modules(bool IncludeCustomerData)
@@ -612,6 +616,8 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             }
         }
 
+
+        [APIResponse(-27, "Please call login first.")]
         [Route("SubmitSimRequest")]
         [HttpPost]
         public booleanResult SubmitSimRequest(string fullName, string email, string number, string address)
@@ -690,6 +696,10 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             }
         }
 
+
+        [APIResponse(-7127, "The Number For This Account Is Not Paid.")]
+        [APIResponse(-7178, "There Is No Active IMSI.")]
+        [APIResponse(-2000, "No Available Phone Numbers Found.")]
         [HttpPost]
         [Route("RequestActivation")]
         public RequestActivation RequestActivation(string MSISDN)

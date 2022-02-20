@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -435,7 +435,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         }
                                         else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
                                         {
-                                           List< OffersDetail> OfferList = db.OffersDetail.ToList();
+                                            List<OffersDetail> OfferList = db.OffersDetail.ToList();
                                             var PromoDetails = OfferList.FirstOrDefault(x => x.PromotionId == ApplayedOffer.FirstOrDefault().PromotionId);
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && (string.IsNullOrEmpty(PromoDetails.PluginCode) || PromoDetails.PluginCode.Contains(p.PluginCode) || p.PluginCode == null) && PromoDetails.PromotionId == p.PromotionId)
                                             {

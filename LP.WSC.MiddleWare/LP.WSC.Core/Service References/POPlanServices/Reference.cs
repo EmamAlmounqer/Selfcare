@@ -1048,6 +1048,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> DiscountsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal NetCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1170,6 +1173,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
                     this.DiscountsField = value;
                     this.RaisePropertyChanged("Discounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsEnabled {
+            get {
+                return this.IsEnabledField;
+            }
+            set {
+                if ((this.IsEnabledField.Equals(value) != true)) {
+                    this.IsEnabledField = value;
+                    this.RaisePropertyChanged("IsEnabled");
                 }
             }
         }
@@ -2814,64 +2830,6 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
-    [System.SerializableAttribute()]
-    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        private string keyField;
-        
-        private int valueField;
-        
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public string key {
-            get {
-                return this.keyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.keyField, value) != true)) {
-                    this.keyField = value;
-                    this.RaisePropertyChanged("key");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public int value {
-            get {
-                return this.valueField;
-            }
-            set {
-                if ((this.valueField.Equals(value) != true)) {
-                    this.valueField = value;
-                    this.RaisePropertyChanged("value");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NextRenewalDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class NextRenewalDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3443,6 +3401,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RemainingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3881,6 +3842,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PromotionIdField.Equals(value) != true)) {
                     this.PromotionIdField = value;
                     this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.QuotaInfo QuotaInfo {
+            get {
+                return this.QuotaInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.QuotaInfoField, value) != true)) {
+                    this.QuotaInfoField = value;
+                    this.RaisePropertyChanged("QuotaInfo");
                 }
             }
         }
@@ -4431,6 +4405,67 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="QuotaInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class QuotaInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double FrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long LimitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Frequency {
+            get {
+                return this.FrequencyField;
+            }
+            set {
+                if ((this.FrequencyField.Equals(value) != true)) {
+                    this.FrequencyField = value;
+                    this.RaisePropertyChanged("Frequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eMeasurementUnit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum eMeasurementUnit : int {
@@ -4596,6 +4631,15 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         OSN = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UFC = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Discovery = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BluTV = 28,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5313,6 +5357,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsActiveField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsHotOfferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5676,6 +5723,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsActiveField.Equals(value) != true)) {
                     this.IsActiveField = value;
                     this.RaisePropertyChanged("IsActive");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsEnabled {
+            get {
+                return this.IsEnabledField;
+            }
+            set {
+                if ((this.IsEnabledField.Equals(value) != true)) {
+                    this.IsEnabledField = value;
+                    this.RaisePropertyChanged("IsEnabled");
                 }
             }
         }
@@ -9573,16 +9633,6 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
-            "se")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResult" +
-            "CodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
-            "se")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Core.POPlanServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId);
@@ -9845,13 +9895,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPromotionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPromotionDetailsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ClearCustomerPlan(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -10123,6 +10166,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAbilityToChangePlan(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
+        System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -10230,14 +10280,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN) {
             return base.Channel.GetSubscriptionRecommendedPlansAsync(MSISDN);
-        }
-        
-        public LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans) {
-            return base.Channel.CalculateAndNotifyPlanRecommendationTesting(MSISDN, plans);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans) {
-            return base.Channel.CalculateAndNotifyPlanRecommendationTestingAsync(MSISDN, plans);
         }
         
         public LP.WSC.Core.POPlanServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId) {
@@ -10534,14 +10576,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode) {
             return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
-        }
-        
-        public void ClearCustomerPlan(string msisdn) {
-            base.Channel.ClearCustomerPlan(msisdn);
-        }
-        
-        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
-            return base.Channel.ClearCustomerPlanAsync(msisdn);
         }
         
         public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id) {
@@ -10846,6 +10880,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
             return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
+        }
+        
+        public bool CheckAbilityToChangePlan(string MSISDN) {
+            return base.Channel.CheckAbilityToChangePlan(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN) {
+            return base.Channel.CheckAbilityToChangePlanAsync(MSISDN);
         }
     }
 }

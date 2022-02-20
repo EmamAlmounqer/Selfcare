@@ -2378,7 +2378,7 @@ namespace LP.WSC.Core.POPlanServices
             return IsSuccess;
         }
 
-        public List<PlanPricePerProduct> GetPackagePriceListByProductCodes(List<int> ProductCodes, bool includeOptionalPromotions, out ResultCode resultCode)
+        public List<PlanPricePerProduct> CheckAbilityToUpdatePlan(List<int> ProductCodes, bool includeOptionalPromotions, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPricePerProduct> planPrice = new List<PlanPricePerProduct>();
@@ -2406,6 +2406,36 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByProductCodes", "", ex);
             }
             return planPrice;
+        }
+
+        public bool CheckAbilityToChangePlan(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.CheckAbilityToChangePlan(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAbilityToChangePlan", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAbilityToChangePlan", "", ex);
+            }
+            return IsSuccess;
         }
     }
 }

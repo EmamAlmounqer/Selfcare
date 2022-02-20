@@ -15,7 +15,11 @@ namespace LP.WSC.Micro.Customer.API.Controllers
     [RoutePrefix("")]
     public class CustomerController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetCustomerNumbers")]
         [HttpGet]
         public CustomerNumbersResponseV2 GetCustomerNumbers()
@@ -136,7 +140,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SetNumberAvatar")]
         [HttpPost]
         public SetNumberAvatarResponse SetNumberAvatar(string MSISDN,string AvatarName)
@@ -213,9 +220,5 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 }
             }
         }
-
-
     }
-
-
 }

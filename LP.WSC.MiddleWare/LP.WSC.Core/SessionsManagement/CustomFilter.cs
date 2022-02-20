@@ -405,7 +405,10 @@ namespace LP.WSC.Core.SessionsManagement
                 if (!string.IsNullOrEmpty(items))
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
-
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityLevel")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "VanityLevel", Value = HttpClientContext.Get("VanityLevel") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("MSISDN")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "MSISDN", Value = HttpClientContext.Get("MSISDN") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("BookedNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = HttpClientContext.Get("BookedNumber") });

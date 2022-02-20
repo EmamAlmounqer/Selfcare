@@ -16,7 +16,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
     [RoutePrefix("")]
     public class AutoRechargeDetailsController : ApiControllerMaster
     {
-
+        #region API validation MSG
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("AutoRechargeDetails")]
         [HttpGet]
         public GetAutoRechargeDetailsV2Response AutoRechargeDetails(string MSISDN)
@@ -93,6 +97,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-7186, "Payment Method Not Supporting the Recurring Payment.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AutoRechargeDetails")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool autoRechargeStatus, bool TopUpPlanAmount, int PaymentMethodId)
@@ -170,6 +187,29 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7180, "Bank doesnt allow online transactions.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ApplePayTopup")]
         [HttpPost]
         public ConfirmRechargeResponse ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal TopupAmount, string MSISDN)
@@ -247,6 +287,20 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-7186, "Payment Method Not Supporting the Recurring Payment.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ScheduleRecharge")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount, int ?PaymentMethodId = 0)
@@ -324,6 +378,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("AvailableTopupDenominations")]
         [HttpGet]
         public AvailableTopupDenominationsResponse  AvailableTopupDenominations(string MSISDN)

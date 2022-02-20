@@ -277,4 +277,17 @@ namespace LP.WSC.Micro.DataContract.Activations
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class UserIdentity : ReturnResponse
+    {
+        [DataMember]
+        public bool IsValid { get; set; }
+
+
+
+        [DataMember]
+        public string AbsherToken { get; set; }
+    }
+
 }

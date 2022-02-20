@@ -2730,6 +2730,22 @@ namespace LP.WSC.Core.General
         [Description("Invalid Base64, please make sure to send image")]
         [WSCEnumAttribute("-7257")]
         InvalidBase64,
+
+        [Description("No UserSignature data")]
+        [WSCEnumAttribute("-7258")]
+        NoUserSignatureData,
+
+        [Description("Failed DMS Integration")]
+        [WSCEnumAttribute("-7259")]
+        FailedDMSIntegration,
+
+        [Description("Invalid NationalityID")]
+        [WSCEnumAttribute("-7260")]
+        InvalidNationalityID,
+
+        [Description("No area matched")]
+        [WSCEnumAttribute("-7261")]
+        NoAreaMatched,
     }
 
     public class ValidationMsg

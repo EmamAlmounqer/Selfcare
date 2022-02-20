@@ -11,6 +11,10 @@ namespace LP.WSC.Micro.Family.Cart.V3.Controllers
 {
     public class CartController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Summary")]
         [HttpGet]
         public CartSummary Summary(string UIProcess)
@@ -85,6 +89,10 @@ namespace LP.WSC.Micro.Family.Cart.V3.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("PendingReservation")]
         public List<FamilyBookedNumber> FamilyPendingReservation(string process)

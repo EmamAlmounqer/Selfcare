@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
+            MSISDN = MSISDN.Replace(" ", "");
             bool initialreservation = numberBookingObj.InitialReservation(Email, MSISDN, lang, out _bookingCode, out ReservationDate, out result);
             Result.bookingCode = _bookingCode;
             Result.ReservationDate = ReservationDate;

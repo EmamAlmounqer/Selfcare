@@ -70,4 +70,12 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class HasEligiblePlanForUpdateResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool HasEligiblePlanForUpdate{ set; get; }
+    }
 }
