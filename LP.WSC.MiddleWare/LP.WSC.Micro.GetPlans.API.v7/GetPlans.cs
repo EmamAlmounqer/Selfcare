@@ -271,7 +271,15 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 }
-                                //if (Service.QuotaInfo != null)
+                                if (Service.QuotaInfo != null)
+                                {
+                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                    {
+                                        Frequency = Service.QuotaInfo.Frequency,
+                                        Limit = Service.QuotaInfo.Limit,
+                                    };
+                                }
+                                //else
                                 //{
                                 //    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
                                 //    {
@@ -279,14 +287,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //        Limit = Service.QuotaInfo.Limit,
                                 //    };
                                 //}
-                                //else
-                                //{
-                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                    {
-                                        Frequency = Service.QuotaInfo.Frequency,
-                                        Limit = Service.QuotaInfo.Limit,
-                                    };
-                                }
                                 else
                                 {
                                     services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
@@ -371,6 +371,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
                             services.IsEligible = availableService.IsEnabled;
+                            services.PriceDetails = availableService.PriceDetails == null ? null : availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
 
                             if (availableService.QuotaInfo != null)
                             {
@@ -380,14 +381,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Limit = availableService.QuotaInfo.Limit,
                                 };
                             }
-                            else
-                            {
-                                services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                {
-                                    Frequency = 1.0,
-                                    Limit = 3758096384,
-                                };
-                            }
+                           
                             if (availableService.ZoneIds != null)
                             {
                                 services.Countries = new List<string>();
