@@ -22,6 +22,10 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API.Controllers
         /// <param name="pageNumber">page number</param>
         /// <param name="containClosetNumbers"></param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+
+        #endregion
         [Route("SearchNumber")]
         [HttpGet]
         public SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageSize, int pageNumber, string vanityLevelIDs, bool containClosetNumbers = false)

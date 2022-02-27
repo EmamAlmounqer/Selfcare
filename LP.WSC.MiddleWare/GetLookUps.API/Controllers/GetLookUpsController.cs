@@ -21,12 +21,16 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
         /// </summary>
         /// <param name="lang">language</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Country")]
         [HttpGet]
         public GetCountryResponse Country()
         {
             var param = new Dictionary<string, object>();
-            
+
             GetCountryResponse countryResponse = new GetCountryResponse();
             var outParam = new Dictionary<string, object>();
             GetCountryResponse boolResult = new GetCountryResponse();
@@ -102,6 +106,11 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
         /// get change number fee
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ChangeNumberFees")]
         [HttpGet]
         public GetChangeNumberFeesResponse ChangeNumberFees()
@@ -119,7 +128,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                     {
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "GetChangeNumberFees");
-                        ChangeNumberFees= getLookUpsOperation.GetChangeNumberFees();
+                        ChangeNumberFees = getLookUpsOperation.GetChangeNumberFees();
                     }
 
                 }
@@ -184,6 +193,11 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
         /// get cancellation delivery fee
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("DeliveryCancellationFees")]
         [HttpGet]
         public GetdeliveryCancellationFeesResponse DeliveryCancellationFees()
@@ -259,18 +273,22 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                     return DeliveryCancellationFees;
                 }
 
-                
+
             }
         }
         /// <summary>
         /// get server datetime
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CurrentTime")]
         [HttpGet]
         public GetCurrentDateTimeResponse Current()
         {
-   
+
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
             GetCurrentDateTimeResponse getCurrentDateTimeResponse = new GetCurrentDateTimeResponse();
@@ -285,7 +303,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                         getCurrentDateTimeResponse = getLookUpsOperation.GetCurrentDateTime();
                         outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentDateTime");
-                      // return getCurrentDateTimeResponse;
+                        // return getCurrentDateTimeResponse;
                     }
                 }
                 catch (FaultException ex)
@@ -344,6 +362,10 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Zones")]
         [HttpGet]
         public GetzonesResponse GetZones(string zoneIds)
@@ -360,7 +382,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                     using (GetLookUpsOperation getLookUpsOperation = new GetLookUpsOperation())
                     {
 
-                        getCurrentDateTimeResponse = getLookUpsOperation.GetZones(zoneIds??null);
+                        getCurrentDateTimeResponse = getLookUpsOperation.GetZones(zoneIds ?? null);
                         outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetZones");
                         // return getCurrentDateTimeResponse;

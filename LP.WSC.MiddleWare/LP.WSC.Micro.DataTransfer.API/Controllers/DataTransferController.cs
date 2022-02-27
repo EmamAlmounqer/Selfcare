@@ -19,6 +19,11 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
     public class DataTransferController : ApiControllerMaster
     {
         private ValidationMsg validationMsg = new ValidationMsg();
+
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Denominations")]
         [HttpGet]
         public DenominationsResponse Denominations(string MSISDN)
@@ -120,6 +125,10 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("History")]
         [HttpGet]
         public HistoryResponse History(string MSISDN)
@@ -197,6 +206,9 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ValidateDataTransferDestination")]
         [HttpPost]
         public ValidateDataTransferDestinationResponse ValidateDataTransferDestination(string MSISDN)
@@ -278,6 +290,11 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SubmitDataTransferDestination")]
         [HttpPost]
         public SubmitDataTransferDestinationResponse SubmitDataTransferDestination(string MSISDN, string DestinationMSISDN, int transferDenominationId)

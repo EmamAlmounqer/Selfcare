@@ -22,6 +22,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get committed reservation for specific user
         /// </summary>
         /// <returns></returns>
+        /// 
+         #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Commited")]
         [HttpGet]
         public CommitedBookingNumbersResponse GetUserCommitedBookingNumbers()
@@ -99,6 +103,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get initial reservation for specific user
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        #endregion
         [Route("Initial")]
         [HttpGet]
         public InitialBookingNumbersResponse GetUserInitialBookingNumbers()
@@ -177,6 +185,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get the number reserved for MNP process
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("RandomMNP")]
         [HttpGet]
         public GetRandomNumberDetailsResponse GetRandomNumberForMNP()
@@ -255,6 +267,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to check if the user has any committed number
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-5018, "No booking reservation found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("IsCommited")]
         [HttpGet]
         public IsUserCommitedBookingNumbers IsUserCommitedBookingNumbers()
@@ -333,7 +350,12 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// </summary>
         /// <param name="reservationTypes">type of reservation</param>
         /// <returns></returns>
-         [Route("Reservation")]
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-207, "Invalid ID Format , please enter the ID separated by comma(,).")]
+        #endregion
+        [Route("Reservation")]
          [HttpGet]
          public GetMyNumbersResponse Reservation(string reservationTypes)
         {

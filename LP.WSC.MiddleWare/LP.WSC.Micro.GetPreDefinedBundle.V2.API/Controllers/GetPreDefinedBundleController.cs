@@ -14,6 +14,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API.Controllers
     [RoutePrefix("")]
     public class GetPreDefinedBundleController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Bundles")]
         [HttpGet]
         public GetPreDefinedBundlesResponse Bundles([FromUri]string MSISDN)
@@ -78,7 +83,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API.Controllers
                 }
             }
         }
-
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PreDefined")]
         [HttpGet]
         public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes,string MSISDN , bool? isIncludePromotion = false)

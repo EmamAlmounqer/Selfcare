@@ -17,6 +17,13 @@ namespace LP.WSC.Micro.friendManagement.Controllers
     [RoutePrefix("")]
     public class friendManagementController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-7118, "Invalid OTP.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-7248, "You are trying to addduplicate Friend.")]
+        #endregion
         [Route("confirmtionWithDataShare")]
         [HttpPost]
         public confirmtionWithDataShareResponse confirmtionWithDataShare(string MSISDN, string FriendName, string FriendMSISDN, string otp)
@@ -105,6 +112,10 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-9002, "Incorrect Phone Number.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Request")]
         [HttpPost]
         public booleanResult Request(string MSISDN, string FriendName, string FriendMSISDN)
@@ -192,6 +203,10 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Delete")]
         [HttpDelete]
         public booleanResult Delete(string MSISDN, string FreindMSISDN)

@@ -22,6 +22,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3.Controllers
         /// to get committed reservation for specific user
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Commited")]
         [HttpGet]
         public CommitedBookingNumbersResponseV3 GetUserCommitedBookingNumbers()
@@ -99,6 +103,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3.Controllers
         /// to get initial reservation for specific user
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        #endregion
         [Route("Initial")]
         [HttpGet]
         public InitialBookingNumbersResponseV3 GetUserInitialBookingNumbers()
@@ -333,6 +341,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3.Controllers
         /// </summary>
         /// <param name="reservationTypes">type of reservation</param>
         /// <returns></returns>
+        /// 
+         #region API Validation MSG
+        [APIResponse(-207, "Invalid ID Format , please enter the ID separated by comma(,).")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Reservation")]
         [HttpGet]
         public GetMyNumbersResponseV3 Reservation(string reservationTypes)

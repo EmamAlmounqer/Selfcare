@@ -18,7 +18,11 @@ namespace LP.WSC.Micro.PAYGManagement.API.Controllers
     {
         [Route("PAYGData")]
         [HttpGet]
+        #region API Validation MSG
         [APIResponse(-7114, "There Is No PAYG Serves For This Custoumer.")]
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         public PAYGDataResult PAYGData()
         {
             var param = new Dictionary<string, object>();
@@ -94,9 +98,14 @@ namespace LP.WSC.Micro.PAYGManagement.API.Controllers
 
         [Route("PAYGData")]
         [HttpPost]
+        #region API Validation MSG
         [APIResponse(-7116, "Your Service Already Not Active.")]
         [APIResponse(-7115, "Your Service Already Active.")]
         [APIResponse(-7114, "There Is No PAYG Serves For This Custoumer.")]
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         public PAYGManagementDataResult PAYGData(bool IsActivate)
         {
             var param = new Dictionary<string, object>();

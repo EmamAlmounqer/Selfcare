@@ -16,6 +16,10 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
     [RoutePrefix("")]
     public class AvailableNumbersController : ApiControllerMaster
     {
+        //#region API Validation MSG
+        //[APIResponse(-200, "Invalid Email.")]
+        //[APIResponse(-180, "FAILED.")]
+        //#endregion
         [Route("Available")]
         [HttpGet]
         public AvailableNumbersWithVanityLevelResponse Available( int? pageNumber , int pageSize , string vanityLevelIDs)

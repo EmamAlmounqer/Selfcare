@@ -17,6 +17,10 @@ namespace LP.WSC.Micro.Ads.API.Controllers
     [RoutePrefix("")]
     public class AdsController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-2, "Invalid mobile number.")]
+        [APIResponse(-110, "Invalid Parameter.")]
+        #endregion
         [HttpPost]
         [Route("Consume")]
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
@@ -91,7 +95,9 @@ namespace LP.WSC.Micro.Ads.API.Controllers
                 }
             }
         }
-
+        #region API Validation MSG
+        [APIResponse(-2, "Invalid mobile number.")]
+        #endregion
         [HttpGet]
         [Route("Available")]
         public GetAdSResponse GetAds(string MSISDN)
