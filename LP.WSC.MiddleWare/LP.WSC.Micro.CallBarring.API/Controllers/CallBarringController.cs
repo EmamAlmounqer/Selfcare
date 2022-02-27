@@ -23,6 +23,12 @@ namespace LP.WSC.Micro.CallBarring.Controllers
     [RoutePrefix("")]
     public class CallBarringController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("GetServices")]
         [HttpGet]
         public GetServicesResponse GetServices(string MSISDN)
@@ -103,6 +109,12 @@ namespace LP.WSC.Micro.CallBarring.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Current")]
         [HttpGet]
         public CurrentResponse Current(string MSISDN)
@@ -186,6 +198,13 @@ namespace LP.WSC.Micro.CallBarring.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Subscription")]
         [HttpPost]
         public SubscriptionResponse SubscriptionPost(string MSISDN, int serviceId, string Numbers = "", string Countries = "")
@@ -269,6 +288,12 @@ namespace LP.WSC.Micro.CallBarring.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Subscription")]
         [HttpPut]
         public SubscriptionResponse SubscriptionPut(string MSISDN, int serviceId, string Numbers = "", string Countries = "")
@@ -352,6 +377,12 @@ namespace LP.WSC.Micro.CallBarring.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Subscription")]
         [HttpPatch]
         public SubscriptionResponse SubscriptionPatch(string MSISDN, int serviceId, string action, string Numbers = "", string Countries = "")
@@ -436,6 +467,13 @@ namespace LP.WSC.Micro.CallBarring.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Subscription")]
         [HttpDelete]
         public SubscriptionResponse SubscriptionDelete(string MSISDN, int serviceId)
