@@ -15,6 +15,12 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
     [RoutePrefix("")]
     public class PasswordManagementController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-20, "Registered password invalid ,the Password should have LowerCase,UpperCase,Numbers. and its Length should be More than 8 Characters.")]
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-201, "Invalid Code.")]
+        #endregion
         [Route("Set")]
         [HttpPost]
         public booleanResult Set(string email, string code, string newPassword, string lang)
@@ -94,6 +100,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
 
         }
 
+        #region API Validation MSG
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-108, "Blocked.")]
+        [APIResponse(-43, "Failed to generate deepLinking.")]
+        #endregion
         [Route("ResetPasswordEmail")]
         [HttpPost]
         public booleanResult ResetPasswordEmail(string email)
@@ -169,6 +180,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-6, "Blocked.")]
+        #endregion
         [Route("VerificationCode")]
         [HttpPost]
         public booleanResult VerificationCode(string email)
@@ -244,6 +259,12 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
         }
 
+
+        #region API Validation MSG
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-6, "Blocked.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        #endregion
         [Route("VerificationCodeVVIP")]
         [HttpPost]
         public booleanResult VerificationCodeVVIP(string email)
@@ -326,6 +347,13 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
         //{
         //    validationmsg = new validationmsg();
         //}
+        #region API Validation MSG
+        [APIResponse(-1001, "Data validation error.")]
+        [APIResponse(-20, "Registered password invalid ,the Password should have LowerCase,UpperCase,Numbers. and its Length should be More than 8 Characters.")]
+        [APIResponse(-433, "Old and new password cannot be same.")]
+        [APIResponse(-38, "Incorrect Old Password.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        #endregion
         [Route("Change")]
         [HttpPost]
         public booleanResult Change(string newPassword, string oldPassword)
@@ -402,6 +430,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-38, "Incorrect Old Password.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        #endregion
         [Route("Verify")]
         [HttpPost]
         public booleanResult Verify(string Password)
@@ -477,6 +509,12 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-201, "Invalid Code.")]
+        [APIResponse(-200, "Invalid Email.")]
+        #endregion
         [Route("ValidateVerificationCode")]
         [HttpPost]
         public booleanResult ValidateVerificationCode(string code, string MSISDNOrEmail)
@@ -557,6 +595,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ResetPasswordOTP")]
         [HttpPost]
         public booleanResult ResetPasswordOTP(string MSISDN)

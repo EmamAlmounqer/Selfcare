@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.BusinessSettings.API.Controllers
     [RoutePrefix("")]
     public class BusinessSettingsController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetBusinessConfiguration")]
         [HttpGet]
         public SettingsResponse GetBusinessConfiguration()

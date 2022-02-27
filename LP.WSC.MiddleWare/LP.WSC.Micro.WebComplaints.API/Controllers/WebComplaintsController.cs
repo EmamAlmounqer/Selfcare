@@ -18,6 +18,9 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
     [RoutePrefix("")]
     public class WebComplaintsController : ApiControllerMaster
     {
+        #region API Validation MSG       
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("CheckCustomerWithOTP")]
         [HttpPost]
         public booleanResult CheckCustomerWithOTP(string MSISDN)
@@ -97,6 +100,10 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-7118, "Invalid OTP.")]
+        #endregion
         [Route("VerifyOTP")]
         [HttpPost]
         public booleanResult VerifyOTP(string MSISDN, string OTP)
@@ -176,6 +183,14 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-7210, "Exceeded the limit of daily duplicated tickets at the same source.")]
+        [APIResponse(-7211, "Same Ticket has been reported. Duplicated Tickets are not allowed.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-7118, "Invalid OTP.")]
+        #endregion
         [Route("SubmitTicket")]
         [HttpPost]
         public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory,string Email,string ContactPhone, string OTP)
@@ -255,6 +270,10 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
             }
         }
 
+
+        #region API Validation MSG       
+     
+        #endregion
         [Route("GetCategoires")]
         [HttpGet]
         public List<CategoiresResponse> GetCategoires()

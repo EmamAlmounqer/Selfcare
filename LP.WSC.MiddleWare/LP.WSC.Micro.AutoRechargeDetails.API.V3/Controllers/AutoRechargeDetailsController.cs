@@ -206,7 +206,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         [APIResponse(-7105, "Wrong Card Info.")]
         [APIResponse(-7106, "Card Expired.")]
         [APIResponse(-7180, "Bank doesnt allow online transactions.")]
-        [APIResponse(-7103, "Transaction blocked by fraud check.")]
         [APIResponse(-8, "Failure.")]
         [APIResponse(-27, "Please call login first.")]
         #endregion

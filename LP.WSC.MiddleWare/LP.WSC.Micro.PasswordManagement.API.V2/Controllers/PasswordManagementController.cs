@@ -15,6 +15,13 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2.Controllers
     [RoutePrefix("")]
     public class PasswordManagementController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-20, "Registered password invalid ,the Password should have LowerCase,UpperCase,Numbers. and its Length should be More than 8 Characters.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-201, "Invalid Code.")]
+        #endregion
         [Route("Set")]
         [HttpPost]
         public booleanResult Set (string MSISDNOrEmail, string code, string newPassword, string lang)
@@ -94,7 +101,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2.Controllers
             }
 
         }
-        
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("ResetPasswordOTP")]
         [HttpPost]
         public booleanResult ResetPasswordOTP(string MSISDNOrEmail)
