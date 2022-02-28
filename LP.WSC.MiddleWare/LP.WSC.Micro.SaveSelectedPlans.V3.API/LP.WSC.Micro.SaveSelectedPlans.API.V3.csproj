@@ -363,6 +363,7 @@
     <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService\configuration.svcinfo" />
     <None Include="Connected Services\PromotionService\PromotionService1.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService11.wsdl" />
     <None Include="Connected Services\PromotionService\PromotionService5.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -378,11 +379,27 @@
     <None Include="Connected Services\PromotionService\PromotionService54.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\PromotionService\PromotionService55.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService56.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService57.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService58.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService59.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Connected Services\PromotionService\PromotionService1.disco" />
+    <None Include="Connected Services\PromotionService\PromotionService11.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
