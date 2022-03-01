@@ -13,6 +13,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
     [RoutePrefix("")]
     public class GetCountryRatesController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CountryRates")]
         [HttpGet]
         public GetCountryRatesResponse CountryRates(string iso3)
@@ -90,6 +94,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
         /// Get list of Countries Rates With ISO3 Comma Separated.
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CountriesRates")]
         [HttpGet]
         public GetCountriesRatesResponse CountriesRates(string isoCodes)
@@ -164,6 +173,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PlanCountries")]
         [HttpGet]
         public GetInternationalPlanCountriesResponse PlanCountries(string lang)

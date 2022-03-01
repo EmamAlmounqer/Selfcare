@@ -12,6 +12,12 @@ namespace LP.WSC.Micro.MGM.API.Controllers
     [RoutePrefix("")]
     public class MGMController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("CodeDetails")]
         public MGMCodeDetailsResponse MGM_CodeDetails(string MSISDN)
@@ -91,6 +97,11 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("RecentReferees")]
         public MGMRecentRefereesResponse MGM_RecentReferees(string MSISDN)
@@ -184,6 +195,11 @@ namespace LP.WSC.Micro.MGM.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("Check")]
         public MGMPromoResponse MGMCheck(string MSISDN)
@@ -263,7 +279,14 @@ namespace LP.WSC.Micro.MGM.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Code")]
         [HttpPost]
         public MGMCodeResponse Code(string MSISDN, string Code)
@@ -345,6 +368,11 @@ namespace LP.WSC.Micro.MGM.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Promotions")]
         [HttpGet]
         public List<MGMPromotionsResponse> Promotions(string MSISDN)

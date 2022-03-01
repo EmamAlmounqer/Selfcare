@@ -19,6 +19,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
     [RoutePrefix("")]
     public class ChangePlansController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Plan")]
         [HttpPost]
         public ChangePlanResponse Plan(string MSISDN, string newID, string PromotionCodes)
@@ -107,6 +125,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("IsUpgradePlan")]
         [HttpGet]
         public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds)
@@ -200,6 +236,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PlanUpgradeCost")]
         [HttpGet]
         public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds)
@@ -294,6 +348,26 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7182, "there is no upgrade plan for this user.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-9017, "You don't have enough balance to proceed with Price Plan Upgrade.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("UpgradePlan")]
         [HttpPost]
         public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes)
@@ -379,6 +453,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7240, "Renew their plan within 12 hours.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ReNewNow")]
         [HttpPost]
         public RenewNow ReNewNow(string MSISDN, string PromotionCodes)
@@ -453,8 +532,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
-
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-203, "The specified password is not corrects.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ConfirmRenewNow")]
         [HttpPost]
         public ConfirmRenewNow ConfirmRenewNow(string MSISDN, string PromotionCodes,string Password)
@@ -528,7 +610,10 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("HasEligiblePlanForUpdate")]
         [HttpGet]
         public HasEligiblePlanForUpdateResponse HasEligiblePlanForUpdate(string MSISDN)

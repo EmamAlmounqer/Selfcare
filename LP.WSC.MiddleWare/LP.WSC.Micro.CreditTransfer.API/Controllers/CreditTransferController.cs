@@ -22,10 +22,15 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         /// <returns></returns>
         [Route("Verification")]
         [HttpPost]
+        #region API Validation MSG
         [APIResponse(575, "Transfer to is not a VM customer")]
         [APIResponse(576, "Amount to be transfered is greated than wallet")]
         [APIResponse(577, "Amount is not allowed")]
         [APIResponse(578, "Invalid sender subscription number status")]
+        [APIResponse(-4, "InValid Phone Number.")]
+        [APIResponse(-7066, "Invalid Source Phone Number.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")] 
+        #endregion
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -100,6 +105,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                 }
             }
         }
+
         /// <summary>
         /// Validate the credit transfer params without sending OTP. Its input is optional, so the passed values would be validated.
         /// </summary>
@@ -189,12 +195,16 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         ///// </summary>
         ///// <param name="request"></param>
         ///// <returns></returns>
+        ///
         [Route("Transfer")]
         [HttpPost]
+        #region API VAlidation MSG
         [APIResponse(575, "Transfer to is not a VM customer")]
         [APIResponse(576, "Amount to be transfered is greated than wallet")]
         [APIResponse(577, "Amount is not allowed")]
         [APIResponse(7076, "Verification code has been expired.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")] 
+        #endregion
         public TransferResult Transfer(CreditTransferRequest request)
         {
             var param = new Dictionary<string, object>();

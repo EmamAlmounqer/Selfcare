@@ -23,6 +23,9 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// Get list of available extra lookup.
         /// </summary>
         /// <returns></returns>
+        /// 
+          #region API Validation MSG
+             #endregion
         [Route("List")]
         [HttpGet]
         public ListResult ListExtras()
@@ -113,6 +116,11 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-7111, "This Type Of Extras Already Paid.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Selection")]
         [HttpPost]
         [APIResponse(400, "Bad request")]
@@ -299,9 +307,13 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// Get the summary of the customer selected extras, including payment details
         /// </summary>
         /// <returns></returns>
+        /// 
+          #region API Validation MSG
+        [APIResponse(-579, "No selected extras")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Summary")]
         [HttpGet]
-        [APIResponse(579, "No selected extras")]
         public SummaryResult Summary()
         {
 
@@ -395,10 +407,27 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// Submit the payment of the selected extras. Payment would be 3D Secure.
         /// </summary>
         /// <returns></returns>
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-579, "No selected extras.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Payment")]
         [HttpPost]
-        [APIResponse(579, "No selected extras")]
-        [APIResponse(7099, "No credit card registered")]
         public PaymentResult Payment(string cvv)
         {
 
@@ -484,7 +513,10 @@ namespace LP.WSC.Micro.Extras.Controllers
 
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-7111, "This Type Of Extras Already Paid.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Delete")]
         [HttpPost]
         [APIResponse(400, "Bad request")]

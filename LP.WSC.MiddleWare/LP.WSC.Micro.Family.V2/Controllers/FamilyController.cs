@@ -73,6 +73,23 @@ namespace LP.WSC.Micro.Family.V2.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2015, "Phone Number Already Reserved But Not Commitd.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-101, "This Email already Exists.")]
+        [APIResponse(-7203, "There is No Main Number for this User.")]
+        [APIResponse(-362, "This Customer Has Active Number.")]
+        [APIResponse(-1000, "Unknown error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpPost]
         [Route("RandomNumber")]
         public ReservationRandomDetailsResponse ReserveRandom(string Email, string process)
@@ -151,6 +168,22 @@ namespace LP.WSC.Micro.Family.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-557, "the vanity number is not match with the paid plan.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-101, "This Email already Exists.")]
+        [APIResponse(-362, "This Customer Has Active Number.")]
+        [APIResponse(-1000, "Unknown error.")]
+        #endregion
         [HttpPost]
         [Route("ReserveNumber")]
         public ReservationResponse Reservation(string MSISDN, string Email, string process)
@@ -516,6 +549,9 @@ namespace LP.WSC.Micro.Family.V2.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+
+        #endregion
         [HttpGet]
         [Route("IoTDevicesPricingList")]
         public List<IOTDvice> GetIoTDevicesPricingList()

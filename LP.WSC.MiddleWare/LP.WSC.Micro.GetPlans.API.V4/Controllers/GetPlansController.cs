@@ -17,7 +17,12 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     [RoutePrefix("")]
     public class GetPlansController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Current")]
         [HttpGet]
         public CurrentPlansResponseV2 Current(string MSISDN)
@@ -93,6 +98,12 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7113, "There Is No Plans For This Zones Id’s.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Plans")]
         [HttpGet]
         public AvailablePlansResponse Plans(string MSISDN, string serviceTypes, bool includeVanityPlan/*, string zonesIds*/)
@@ -169,6 +180,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-210, "Invalid SubscriptionTypeIDs Format , please enter the planTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PackagePrice")]
         [HttpGet]
         public PackagePriceResponse PackagePrice(string MSISDN, string subscriptionTypeIDs)
@@ -243,6 +259,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AvailablePlansWithBundles")]
         [HttpGet]
         public AvailablePlansWithBundlesResponse AvailablePlansWithBundles(string MSISDN, string serviceTypes)
@@ -318,6 +339,13 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("NextRenewal")]
         [HttpGet]
         public NextPlansRenewal NextRenewal(string MSISDN)
@@ -393,6 +421,13 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("IsApplicableForDataDoubling")]
         [HttpGet]
         public IsEligibleForDoublingDataOffer IsApplicableForDataDoubling(string MSISDN)
@@ -468,6 +503,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
         public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan)
@@ -542,6 +582,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("RetryRenewal")]
         [HttpPost]
         public RetryRenewal RenewCurrent(string MSISDN)

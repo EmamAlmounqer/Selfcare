@@ -22,6 +22,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
         /// Get list of Countries Rates With ISO3 Comma Separated.
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(7200, "Use Device Cache.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CountriesRates")]
         [HttpGet]
         public GetCountriesRatesResponse CountriesRates(string isoCodes)

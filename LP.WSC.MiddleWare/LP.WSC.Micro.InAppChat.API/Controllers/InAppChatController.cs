@@ -27,6 +27,13 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="subject"></param>
         /// <param name="nickname"></param>
         /// <param name="emailAddress"></param>
+        /// 
+         #region API Validation MSG
+        [APIResponse(-4, "InValid Phone Number.")]
+        [APIResponse(-7208, "No Agents Available.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RequestChat")]
         [HttpPost]
         public RequestChatResponse RequestChat(string nickname, string firstname, string lastname, string subject, string emailAddress, string userDataKey1, string userDataValue1,
@@ -115,6 +122,11 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="userId"></param>
         /// <param name="secureKey"></param>
         /// <param name="alias"></param>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Track")]
         [HttpPost]
         public RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int? transcriptPosition, string message)
@@ -196,6 +208,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        #endregion
         /// <summary>
         /// Disconnect
         /// </summary>

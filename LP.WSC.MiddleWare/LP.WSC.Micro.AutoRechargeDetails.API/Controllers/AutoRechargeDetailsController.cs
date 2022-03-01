@@ -16,6 +16,15 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
     [RoutePrefix("")]
     public class AutoRechargeDetailsController : ApiControllerMaster
     {
+        #region API validation MSG
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-7091, "Paid but not charged.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7186, "Payment Method Not Supporting the Recurring Payment.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AutomaticRechargeFromCard")]
         [HttpGet]
         public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN)
@@ -93,6 +102,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ConfirmRecharge")]
         [HttpPost]
         public ConfirmRechargeResponse ConfirmRecharge(int TransactionNumber)
@@ -169,6 +183,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [Route("AutoRechargeDetails")]
         [HttpGet]
         public GetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN)
@@ -245,6 +264,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AutoRechargeDetails")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool autoRechargeStatus)
@@ -321,6 +352,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ScheduleRecharge")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount)
@@ -397,6 +440,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("OneTime")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse OneTime(string MSISDN, decimal amount)
@@ -473,6 +528,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("Scheduled")]
         [HttpGet]
         public Scheduled Scheduled(string MSISDN)

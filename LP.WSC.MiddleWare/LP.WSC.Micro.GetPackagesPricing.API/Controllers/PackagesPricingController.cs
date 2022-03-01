@@ -15,6 +15,10 @@ namespace LP.WSC.Micro.GetPackagesPricing.API.Controllers
     [RoutePrefix("")]
     public class PackagesPricingController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Pricing")]
         [HttpGet]
         public GetPackagesData Pricing([FromUri]string MSISDN , bool ? isIncludePromotion = false)

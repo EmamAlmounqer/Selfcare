@@ -15,6 +15,9 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
     [RoutePrefix("")]
     public class OffersController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("List")]
         public OffersListResponse OffersList(string MSISDN)
@@ -108,6 +111,11 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-329, "Invalid Promo Code.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("Apply")]
         public ApplyOfferResponse Apply(string MSISDN, string PromotionId)
@@ -182,6 +190,10 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpDelete]
         [Route("Remove")]
         public RemoveOfferResponse Remove(string MSISDN, string PromotionId)

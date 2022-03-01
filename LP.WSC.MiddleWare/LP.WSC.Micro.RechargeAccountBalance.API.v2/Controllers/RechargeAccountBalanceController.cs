@@ -15,7 +15,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
     [RoutePrefix("")]
     public class RechargeAccountBalanceController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found..")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("RechargeOnlinePayment")]
         [HttpPost]
         public PaymentOneTimeResults RechargeOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck, int PaymentMethodId)
@@ -101,6 +118,21 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Recharge")]
         [HttpPost]
         public booleanResult Recharge(string MSISDN, decimal amount, int PaymentMethodId)
@@ -178,7 +210,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found..")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("OnlineOneOff")]
         [HttpPost]
         public PaymentOneTimeResults OnlineOneOff(string alias, decimal amount, string MSISDN)
@@ -264,6 +312,26 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
         [Route("OnlineOneOffConfirmation")]
         [HttpPost]
         public OnlineOneOffConfirmationResponse OnlineOneOffConfirmation(string Orderid, string Statusid, string MSISDN)
@@ -349,6 +417,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("OnlineOneOffApplePay")]
         [HttpPost]
         public OnlineOneOffApplePayResponse OnlineOneOffApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
@@ -430,6 +515,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7185, "Invalid Payment MethodId.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SetOneOffPaymentMethod")]
         [HttpPost]
         public booleanResult SetOneOffPaymentMethod(int PaymentMethodId)
@@ -505,6 +594,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                 }
             }
         }
+
 
         [Route("RechargeUsingDebitCardWeb")]
         [HttpPost]
@@ -585,6 +675,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
+
         [Route("ConfirmRechargeUsingDebitCardWeb")]
         [HttpPost]
         public booleanResult ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID, string Status)
@@ -661,7 +752,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found..")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PaySelfcare")]
         [HttpPost]
         public PaymentOneTimeResults PaySelfcare(string MSISDN, decimal Amount, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")

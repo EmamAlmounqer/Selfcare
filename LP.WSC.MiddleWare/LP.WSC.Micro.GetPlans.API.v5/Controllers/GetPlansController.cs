@@ -18,7 +18,12 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     public class GetPlansController : ApiControllerMaster
     {
 
-
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Current")]
         [HttpGet]
         public LocalAndRoamingAndInternationalResponse Current(string MSISDN/*, bool IncludeExpiredPromo*//*, bool? isIncludePromotion = false*/)
@@ -469,6 +474,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //        }
         //    }
         //}
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
         public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN/*, bool? isIncludePromotion = false*/)
@@ -599,6 +609,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("StopSubscriptionRenewal")]
         [HttpPost]
         public StopSubscriptionRenewalResponse StopSubscriptionRenewal(string MSISDN, int  SubscriptionId)
@@ -676,6 +691,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("GetContentSubscriptionStatus")]
         [HttpGet]
         public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string  ServiceType)

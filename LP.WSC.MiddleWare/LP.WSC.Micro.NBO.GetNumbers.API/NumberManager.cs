@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
             }
             if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
             {
-                if (searchPattern.Replace(".", "").Replace(STAR, "").Length == 6 && !IsRecommendedNumber)
+                if (searchPattern.Replace(".", "").Replace(STAR, "").Length == 7 && !IsRecommendedNumber)
                 {
                     var number = convertToList(numberCollection.Numbers).FirstOrDefault();
                     SearchResult.AvailableNumber = new AvailableNumbersWithVanityLevel

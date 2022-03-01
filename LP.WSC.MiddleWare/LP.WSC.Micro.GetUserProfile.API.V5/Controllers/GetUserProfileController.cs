@@ -99,6 +99,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
         /// to get user flow status
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        #endregion
         [HttpGet]
         [Route("FlowStatus")]
         public GetFlowStatusV4Response FlowStatus()

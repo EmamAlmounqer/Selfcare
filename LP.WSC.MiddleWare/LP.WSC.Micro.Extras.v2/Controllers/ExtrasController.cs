@@ -21,10 +21,28 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// Submit the payment of the selected extras. Payment would be 3D Secure.
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-579, "No selected extras.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Payment")]
         [HttpPost]
-        [APIResponse(579, "No selected extras")]
-        [APIResponse(7099, "No credit card registered")]
         public PaymentResult Payment(string cvv, int? PaymentMethodId=0)
         {
 
@@ -112,7 +130,28 @@ namespace LP.WSC.Micro.Extras.Controllers
 
         }
 
-
+        #region API Validation MSG
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-579, "No selected extras.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("PayForExtraApplePay")]
         [HttpPost]
         public booleanResult PayForExtraApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)

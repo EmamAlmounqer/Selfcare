@@ -15,6 +15,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
     [RoutePrefix("")]
     public class RegisterCCWVerifyController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RegisterWVerifyPayFort")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults RegisterWVerifyPayFort(string ALIAS, string customerName)
@@ -90,6 +97,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-426, "The Credit Card Is Not Eligibile.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
         [Route("ConfirmRegistrationPayFort")]
         [HttpPost]
         public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationPayFort(string orderId, string status)
@@ -165,6 +184,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+
+        #endregion
         [Route("RegisterWVerifyPayPal")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults RegisterWVerifyPayPal(bool addNewCreditCard)
@@ -240,6 +263,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+
+        #endregion
         [Route("ConfirmRegistrationPayPal")]
         [HttpPost]
         public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationPayPal(string payerID)
@@ -315,6 +342,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Info")]
         [HttpGet]
         public CreditCardInfo GetCreditCardInfo()
@@ -389,6 +421,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CheckEligibility")]
         [HttpPost]
         public CheckCCEligibilityResult CheckEligibility(string ALIAS, string fortResponse)
@@ -464,6 +501,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7104, "your credit card already registered.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PayWRegistration")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults PayWRegistration(string ALIAS, string CVV, string customerName)
@@ -539,12 +588,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+
+        #endregion
         [Route("CheckPaymentStatusWithConfirmRegisterCC")]
         [HttpGet]
         public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
         {
             throw new NotImplementedException();
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RemoveCreditCard")]
         [HttpPost]
         public booleanResult RemoveCreditCard()
@@ -620,6 +678,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RegisterCardWithRecharge")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults RegisterCardWithRecharge(string ALIAS, string CVV, string customerName)
@@ -773,6 +840,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-7185, "Invalid Payment MethodId.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RemovePaymentMethod")]
         [HttpPost]
         public booleanResult RemovePaymentMethod(int PaymentMethodID)
@@ -849,6 +921,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RegisterAndPayApple")]
         [HttpPost]
         public booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
@@ -926,6 +1006,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("UserPaymentMethods")]
         [HttpGet]
         public PaymentMethodsResponse UserPaymentMethods()
@@ -1002,6 +1085,28 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-10000, "Waiting Payment Identification.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-7180, "Invalid amount.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-10015, "Pending Payments.")]
+        [APIResponse(-556, "Customer reached the Maximum Allowed Wallet Amount.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7180, "Bank doesnt allow online transactions.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-8, "Failure.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("PayForEsimApplePay")]
         [HttpPost]
         public booleanResult PayForEsimApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation, string MSISDN)
@@ -1080,6 +1185,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PayForEsim")]
         [HttpPost]
         public PayForEsimResponse PayForEsim(string CVV, int PaymentMethodId, string MSISDN)
@@ -1162,6 +1277,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
 
         // Add new Subs
         // AutoTopup change
+
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7104, "your credit card already registered.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PayOnboarding")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, /*bool AutoTopup = false,*/ bool SaveCard = false)
@@ -1246,7 +1373,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7104, "your credit card already registered.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("KnetOnboarding")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults KNet()
@@ -1331,7 +1468,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+      
+        #endregion
         [Route("KNETPayment")]
         [HttpPost]
         public KNETPaymentResults KNETPayment(string MSISDN, string Process, string Amount)

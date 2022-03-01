@@ -26,6 +26,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
         [APIResponse(576, "Amount to be transfered is greated than wallet")]
         [APIResponse(577, "Amount is not allowed")]
         [APIResponse(578, "Invalid sender subscription number status")]
+        [APIResponse(-4, "InValid Phone Number.")]
+        [APIResponse(-7066, "Invalid Source Phone Number.")]
+        [APIResponse(-7247, "You can not transfer credit to yourself.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")]
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -195,6 +199,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
         [APIResponse(576, "Amount to be transfered is greated than wallet")]
         [APIResponse(577, "Amount is not allowed")]
         [APIResponse(7076, "Verification code has been expired.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")]
+        [APIResponse(-7066, "Invalid Source Phone Number.")]
+        [APIResponse(-27, "Please call login first.")]
         public TransferResult Transfer(CreditTransferRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -270,6 +277,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
             }
         }
 
+        [APIResponse(-27, "Please call login first.")]
         [HttpGet]
         [Route("InternatiolDenominations")]
         public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
@@ -350,6 +358,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
             }
 
         }
+
+
+        [APIResponse(-7066, "Invalid Source Phone Number.")]
+        [APIResponse(-575, "Transfer to is not a VM customer.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")]
+        [APIResponse(-27, "Please call login first.")]
         [HttpPost]
         [Route("RequestOTPForInternational")]
         public requestOTPForInternational requestOTPForInternational(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue)
@@ -430,6 +444,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
 
 
         }
+
+        [APIResponse(-7066, "Invalid Source Phone Number.")]
+        [APIResponse(-575, "Transfer to is not a VM customer.")]
+        [APIResponse(-7181, "only 50% of your Credit can be transferred to other number.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-27, "Please call login first.")]
         [HttpPost]
         [Route("SubmitInternatiolDenomination")]
         public submitInternatiolDenomination submitInternatiolDenomination(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue, string OTP)

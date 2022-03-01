@@ -14,6 +14,9 @@ namespace LP.WSC.Micro.Promotion.API.Controllers
     [RoutePrefix("")]
     public class PromotionController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [HttpGet]
         [Route("RedeemPromoCode")]
         public ValidatePromoCode RedeemPromoCode([FromUri]string promoCode)
@@ -67,6 +70,17 @@ namespace LP.WSC.Micro.Promotion.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-6, "Blocked.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        [APIResponse(-449, "You already used this promo code.")]
+        [APIResponse(-447, "You have to be over 21 years old to sign up.")]
+        [APIResponse(-448, "You need a valid Saudi ID to validate the promo cod.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpPost]
         [Route("ValidateAndReserve")]
         public ValidateAndReservePromoCodeResponse ValidateAndReserve([FromUri]string promoCode, [FromUri]string idNumber)
@@ -141,6 +155,11 @@ namespace LP.WSC.Micro.Promotion.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("Validate")]
         public ValidatePromoCode Validate([FromUri]string promoCode)

@@ -22,6 +22,20 @@ namespace LP.WSC.Micro.Login.API.Controllers
             validationMsg = new ValidationMsg();
 
         }
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-427, "It looks like you registered through Facebook before, click on the Facebook icon to Continue.")]
+        [APIResponse(-428, "It looks like you registered through Google before, click on the Google icon to Continue.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(98, "the user loggedin but his Email address still not verifyed.")]
+        [APIResponse(-107, "Wrong user name or password.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-108, "Blocked.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
         [Route("Login")]
         [HttpPost]
         public LoginData Login(string Email, string Password, string Lang)
@@ -104,6 +118,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
         [Route("LogOut")]
         [HttpPost]
         public booleanResult LogOut(bool AllSessions)
@@ -179,6 +194,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+
         [Route("LogOutSession")]
         [HttpPost]
         public booleanResult LogOutSession(string sessionId)
@@ -256,6 +273,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-4016, "Invalid Username or Password.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("UnRegistr")]
         [HttpGet]
         public booleanResult UnRegistr(string Email, string Password)
@@ -312,6 +336,11 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-107, "Wrong user name or password.")]
+        #endregion
         [Route("DeviceID")]
         [HttpPost]
         public LoginData DeviceID(string password)
@@ -391,6 +420,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
 
             }
         }
+
+
+        #region API Validation MSG
+        [APIResponse(-199, "Email not found.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        #endregion
         [Route("Social")]
         [HttpPost]
         public LoginData Social(string token, SocialMediaType socialMediaType, string lang)
@@ -473,6 +509,10 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-197, "Failed to integrated.")]
+        #endregion
         [Route("EmailByToken")]
         [HttpGet]
         public GetEmailByTokenResponse EmailByToken(string token, SocialMediaType socialMediaType)
@@ -548,6 +588,21 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-427, "It looks like you registered through Facebook before, click on the Facebook icon to Continue.")]
+        [APIResponse(-428, "It looks like you registered through Google before, click on the Google icon to Continue.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(98, "the user loggedin but his Email address still not verifyed.")]
+        [APIResponse(-107, "Wrong user name or password.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-108, "Blocked.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
         [Route("LoginByMsisdn")]
         [HttpPost]
         public LoginData LoginMsisdn(string MSISDN, string Password, string Lang)
@@ -629,6 +684,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-107, "Wrong user name or password.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-108, "Blocked.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
         [Route("LoginByMsisdnUsingOTP")]
         [HttpPost]
         public LoginData LoginByMsisdnUsingOTP(string MSISDN, string OTP, string Lang)
@@ -752,7 +814,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
             }
         }
 
-       
+
     }
 }
 

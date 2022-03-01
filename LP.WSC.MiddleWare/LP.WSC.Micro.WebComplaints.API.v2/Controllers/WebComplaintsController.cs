@@ -18,8 +18,11 @@ namespace LP.WSC.Micro.WebComplaints.API.v2.Controllers
     [RoutePrefix("")]
     public class WebComplaintsController : ApiControllerMaster
     {
-        
 
+
+        #region API Validation MSG       
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("GetCategoires")]
         [HttpGet]
         public List<CategoiresResponse> GetCategoires(string MSISDN)

@@ -92,6 +92,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         //        }
         //    }
         //}
+
+        #region API Validation MSG
+        [APIResponse(-209, "Invalid selectedSubscriptionTypeIDs Format , please enter the planTypes separated by comma(,).")]
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-2044, "Invalid number of plans.")]
+        [APIResponse(-444, "This User Paying And Saved A Plan From Before.")]
+        [APIResponse(-554, "The Number Vanity Not the Same Vanity Plan Selected.")]
+        [APIResponse(-555, "The Promo Is Not Applicable With Social Plan.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SaveSelected")]
         [HttpPost]
         public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs, string PromotionCodes)
@@ -169,6 +182,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
             }
 
         }
+
+        #region API Validation MSG
+        [APIResponse(-211, "No saved plan for this user.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Confirmation")]
         [HttpGet]
         public ConfirmationResponse Confirmation(bool? isIncludePromotion = false)
@@ -244,6 +263,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-346, "In Correct Service IDs.")]
+        [APIResponse(-347, "Customer plan status incorrect.")]
+        [APIResponse(-348, "Customer plan not paid.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Subscription")]
         [HttpPost]
         public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID, string PromotionCodes)
@@ -546,7 +587,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         //        }
         //    }
         //}
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-346, "In Correct Service IDs.")]
+        [APIResponse(-347, "Customer plan status incorrect.")]
+        [APIResponse(-348, "Customer plan not paid.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PackSubscribe")]
         [HttpPost]
         public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
@@ -654,6 +716,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ActivatePromotionNow")]
         [HttpPost]
         public booleanResult ActivatePromotionNow(string MSISDN, string PromotionId)
@@ -731,6 +798,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RetrySubscriptionRenewal")]
         [HttpPost]
         public booleanResult RetrySubscriptionRenewal(string MSISDN, int SubscriptionId)

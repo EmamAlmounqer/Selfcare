@@ -24,6 +24,11 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="Email">email address</param>
         /// <param name="Key">code</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-201, "Invalid Code.")]
+        #endregion
         [Route("ConfirmRegistrationEmail")]
         [HttpGet]
         public booleanResult ConfirmRegistrationEmail(string Email, string Key)
@@ -103,6 +108,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                 }
             }
         }
+
         /// <summary>
         /// to register new user
         /// </summary>
@@ -113,6 +119,13 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="DeviceID">DeviceID</param>
         /// <param name="isSocial">isSocial</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-6001, "This email already exist in CRM.")]
+        [APIResponse(-101, "This Email already Exists.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Register")]
         [HttpPost]
         public booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
@@ -166,12 +179,17 @@ namespace LP.WSC.Micro.Register.API.Controllers
                 }
             }
         }
+
         /// <summary>
         /// to send verification code
         /// </summary>
         /// <param name="Email">email address</param>
         /// <param name="RegistarionId">registration Id</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        #endregion
         [Route("SendVerifyCodeToEmail")]
         [HttpPost]
         public booleanResult SendVerifyCodeToEmail(string Email, int? RegistarionId)
@@ -394,6 +412,13 @@ namespace LP.WSC.Micro.Register.API.Controllers
         //        }
         //    }
         //}
+        #region API Validation MSG
+        [APIResponse(-1, "Phone number already registered.")]
+        [APIResponse(2, "This email is registered in WSC.")]
+        [APIResponse(-7112, "This MSISDN can't singup as digital customer.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("RegisterByMSISDN")]
         [HttpPost]
         public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang)
@@ -458,6 +483,9 @@ namespace LP.WSC.Micro.Register.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("GenerateEmailByMSISDN")]
         [HttpGet]
         public GenerateEmailByMSISDNResponse GenerateEmailByMSISDN(string MSISDN)

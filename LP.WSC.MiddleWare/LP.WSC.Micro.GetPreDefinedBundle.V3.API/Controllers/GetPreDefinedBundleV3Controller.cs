@@ -14,6 +14,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
     [RoutePrefix("")]
     public class GetPreDefinedBundleV3Controller : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PreDefined")]
         [HttpGet]
         public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false)

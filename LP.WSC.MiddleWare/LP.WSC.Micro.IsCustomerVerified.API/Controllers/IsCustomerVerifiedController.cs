@@ -15,6 +15,10 @@ namespace LP.WSC.Micro.IsCustomerVerified.API.Controllers
     [RoutePrefix("")]
     public class IsCustomerVerifiedController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-41, "id verified is expired.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("CheckCustomerVerified")]
         [HttpGet]
         public CheckCustomerVerifiedResponse CheckCustomerVerified()

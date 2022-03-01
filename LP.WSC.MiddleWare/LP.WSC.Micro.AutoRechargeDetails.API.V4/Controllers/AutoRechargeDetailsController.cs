@@ -16,6 +16,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4.Controllers
     [RoutePrefix("")]
     public class AutoRechargeDetailsController : ApiControllerMaster
     {
+        #region API validation MSG
+        [APIResponse(-7057, "you are already not subscribed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-366, "Failed to Add AutoRecharge Service.")]
+        [APIResponse(-365, "Failed to Remove AutoRecharge Service.")]
+        [APIResponse(-7091, "Paid but not charged.")]
+        [APIResponse(-7186, "Payment Method Not Supporting the Recurring Payment.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AutomaticRechargefromCardForFailedRenewal")]
         [HttpGet]
         public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN , decimal Amount )

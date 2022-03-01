@@ -15,6 +15,12 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.Controllers
     [RoutePrefix("")]
     public class FamilyCheckEligibilityController : ApiControllerMaster
     {
+        #region API validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-7108, "there is no Activated Number For This User.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("FamilyCheckEligibility")]
         [HttpPost]
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()

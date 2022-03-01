@@ -16,6 +16,10 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
     [RoutePrefix("")]
     public class BoosterController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Available")]
         [HttpGet]
         public GetBoostersResponse Available(string MSISDN, string serviceType)
@@ -90,6 +94,10 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("GetBoosterByIDs")]
         [HttpGet]
         public GetBoostersResponse GetBoosterByIDs(string planIds)
@@ -164,6 +172,12 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-431, "Invalid Service Type.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RecommendedBooster")]
         [HttpGet]
         public GetRecommendedBoosterResponse RecommendedBooster(string MSISDN, string serviceTypes)
@@ -238,6 +252,12 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-431, "Invalid Service Type.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("LowBalanceFlag")]
         [HttpGet]
         public ServiceTypesLowBalanceLevelsResponse LowBalanceFlag(string MSISDN)
@@ -316,6 +336,31 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-346, "In Correct Service IDs.")]
+        [APIResponse(-347, "Customer plan status incorrect.")]
+        [APIResponse(-348, "Customer plan not paid.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-431, "Invalid Service Type.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Subscribe")]
         [HttpPost]
         public SubscribeBoosterResponse Subscribe(string MSISDN, string planID)
@@ -390,6 +435,10 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("UpSellingBooster")]
         [HttpGet]
         public GetUpSellingBoosterResponse UpSellingBooster(string MSISDN)
@@ -464,7 +513,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [Route("ExpieryDate")]
         [HttpGet]
         public BoosterExpieryDateResponse ExpieryDate(int boosterId, string MSISDN)

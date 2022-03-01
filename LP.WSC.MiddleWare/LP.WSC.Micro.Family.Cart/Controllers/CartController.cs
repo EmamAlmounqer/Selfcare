@@ -13,7 +13,10 @@ namespace LP.WSC.Micro.Family.Cart.Controllers
 {
     public class CartController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Summary")]
         [HttpGet]
         public CartSummary Summary()

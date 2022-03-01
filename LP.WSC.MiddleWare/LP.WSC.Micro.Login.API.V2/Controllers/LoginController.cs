@@ -15,6 +15,11 @@ namespace LP.WSC.Micro.Login.API.V2.Controllers
     [RoutePrefix("")]
     public class LoginController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-199, "Email not found.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        #endregion
         [Route("Social")]
         [HttpPost]
         public LoginData Social(string token, string tokenSecret, SocialMediaType socialMediaType, string lang)

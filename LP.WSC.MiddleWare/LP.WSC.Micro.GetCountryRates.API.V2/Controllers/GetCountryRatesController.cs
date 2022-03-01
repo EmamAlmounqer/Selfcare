@@ -13,6 +13,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
     [RoutePrefix("")]
     public class GetCountryRatesController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CountryRates")]
         [HttpGet]
         public GetCountryRatesResponse CountryRates(string iso3)
@@ -91,6 +95,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
         /// Get list of Countries Rates With ISO3 Comma Separated.
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CountriesRates")]
         [HttpGet]
         public GetCountriesRatesResponse CountriesRates(string isoCodes)
@@ -166,6 +175,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PlanCountries")]
         [HttpGet]
         public GetInternationalPlanCountriesResponse PlanCountries(string lang)
@@ -240,6 +252,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-413, "Invalid ISO3.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SearchHistory")]
         [HttpGet]
         public GetSearchHistoryResponse SearchHistory(string Process)
@@ -314,6 +330,13 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PreDefined")]
         [HttpGet]
         public AvailableInternationalPack PreDefined( string process,string ProductCode)
@@ -387,6 +410,13 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Available")]
         [HttpGet]
         public AvailableInternationalPack Available(string process, string ProductCode, string CountryCode)
@@ -460,6 +490,29 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-346, "InCorrect Service IDs.")]
+        [APIResponse(-347, "Customer plan status incorrect.")]
+        [APIResponse(-348, "Customer plan not paid.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("subscription")]
         [HttpPost]
         public SubscripeInternationalResponse subscription(string packCode,  string CountryCode,string MSISDN)

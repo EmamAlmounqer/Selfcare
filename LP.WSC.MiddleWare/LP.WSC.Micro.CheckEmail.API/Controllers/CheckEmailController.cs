@@ -20,6 +20,18 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
         /// <param name="email">email address</param>
         /// <returns></returns>
         /// 
+
+        #region API Validation MSG
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-196, "Email not verified.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-7188, "Primary Terminated And Had Another Active Numbe.")]
+        [APIResponse(2, "This email is registered in WSC.")]
+        [APIResponse(11, "VVIP Password is not Set.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        #endregion
         [Route("Email")]
         [HttpPost]
         public CheckEmailResponse Email(string email)
@@ -106,6 +118,16 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-196, "Email not verified.")]
+        [APIResponse(2, "This email is registered in WSC.")]
+        [APIResponse(11, "VVIP Password is not Set.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-7112, "This MSISDN can't singup as digital customer.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        #endregion
         [Route("MSISDN")]
         [HttpPost]
         public CheckMSISDNResponse MSISDN(string msisdn)
@@ -192,6 +214,18 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
             }
         }
 
+
+        #region API Validation MSG
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-196, "Email not verified.")]
+        [APIResponse(2, "This email is registered in WSC.")]
+        [APIResponse(11, "VVIP Password is not Set.")]
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-7112, "This MSISDN can't singup as digital customer.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SendOTP")]
         [HttpPost]
         public CheckMSISDNResponse MSISDNWithOTP(string msisdn)
@@ -278,6 +312,12 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
             }
         }
 
+
+        #region API Validation MSG
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-107, "Wrong user name or password.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        #endregion
         [Route("Credentials")]
         [HttpPost]
         public CheckCredentialsResponse Credentials(string email, string password)
@@ -356,6 +396,10 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
             }
         }
 
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [Route("MSISDNByIMSI")]
         [HttpGet]
         public MSISDNByIMSIResponse MSISDNByIMSI(string IMSI)

@@ -11,6 +11,9 @@ namespace LP.WSC.Micro.GetCountryTranslation.API.Controllers
 {
 	public class GetCountryTranslationController : ApiControllerMaster
 	{
+		#region API Validation MSG
+		[APIResponse(-7058, "Not found any data.")]
+		#endregion
 		[Route("CountryTranslation")]
 		[HttpGet]
 		public GetCountryTranslationResponse CountryTranslation(string iso3, string language)

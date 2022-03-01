@@ -14,6 +14,13 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
     [RoutePrefix("")]
     public class UserIdentityController : ApiControllerMaster
     {
+        #region API Validation MSG       
+        [APIResponse(-7150, "Invalid ID Type.")]
+        [APIResponse(-7260, "Invalid NationalityID.")]
+        [APIResponse(-7254, "You are not allowed to change the data for identity.")]
+        [APIResponse(-7259, "Failed DMS Integration.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("OCRData")]
         [HttpPost]
         public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "")
@@ -107,6 +114,13 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-7257, "Invalid Base64, please make sure to send image.")]
+        [APIResponse(-7254, "You are not allowed to change the data for identity.")]
+        [APIResponse(-7256, "Identity is not added.")]
+        [APIResponse(-7259, "Failed DMS Integration.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("OCRImages")]
         [HttpPost]
         public OCRImagesResponse OCRImages(OCRImagesAttr obj)
@@ -188,7 +202,13 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
-
+        #region API Validation MSG       
+        [APIResponse(-7257, "Invalid Base64, please make sure to send image.")]
+        [APIResponse(-7254, "You are not allowed to change the data for identity.")]
+        [APIResponse(-7256, "Identity is not added.")]
+        [APIResponse(-7259, "Failed DMS Integration.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Signature")]
         [HttpPost]
         public SignatureResponse Signature([FromBody] string UserSignature)
@@ -269,6 +289,12 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-7258, "No UserSignature data.")]
+        [APIResponse(-7255, "No identity data.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("CheckEligiiblityStatus")]
         [HttpGet]
         public CheckEligiiblityStatusResponse CheckEligiiblityStatus()
@@ -354,6 +380,9 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetGovernoratesAreas")]
         [HttpGet]
         public List<GovernoratesAreasResponse> GetGovernoratesAreas()
@@ -432,6 +461,12 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             }
         }
 
+        #region API Validation MSG       
+        [APIResponse(-7254, "You are not allowed to change the data for identity.")]
+        [APIResponse(-7256, "Identity is not added.")]
+        [APIResponse(-7261, "No area matched.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SubmitAddress")]
         [HttpPost]
         public SubmitAddressResponse SubmitAddress(string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor = "", string Direction = "")
