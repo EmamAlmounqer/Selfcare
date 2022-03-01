@@ -638,7 +638,10 @@ namespace LP.WSC.Core.POPlanServices {
         Suspend = 7,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        ExtendSuspension = 7,
+        ResumeSuspendedPlan = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExtendSuspension = 9,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3430,7 +3433,7 @@ namespace LP.WSC.Core.POPlanServices {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int RemainingActiveDaysAfterResumeField;
+        private double RemainingActiveDaysAfterResumeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RemainingSuspensionsField;
@@ -3533,7 +3536,7 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int RemainingActiveDaysAfterResume {
+        public double RemainingActiveDaysAfterResume {
             get {
                 return this.RemainingActiveDaysAfterResumeField;
             }

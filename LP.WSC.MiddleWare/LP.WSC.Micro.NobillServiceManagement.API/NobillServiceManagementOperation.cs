@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
 
                             if (returnValue == 0)
                             {
-                                if (IsActivate)
+                                if (IsActivate )
                                 {
                                     if (!serviceStatus)
                                     {

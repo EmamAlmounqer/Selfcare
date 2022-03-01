@@ -403,7 +403,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
                 else
                 {
-                    if (registration.Email != null/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                    if (!string.IsNullOrEmpty(registration.Email)/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
                     else InitialexpiryDate = Intervalfun(InitialReservePeriod);
                 }

@@ -1557,9 +1557,21 @@ namespace LP.WSC.Micro.Login.API
                     logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
                     return logindata;
                 }
+                //---------------Prodact Type ---------------------
+                string brand = HttpClientContext.Get("brand");
+                string process = "Virgin";
+                if (brand != null && brand.ToLower() == "friendi")
+                    process = "Friendi";
+
+                else
+                    process = "Virgin";
                 POPlanServices client = new POPlanServices();
                 List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+
+                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                dicSelectorConfig["Brand"] = process;
+
+                productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                 if (user == null)
                 {
 

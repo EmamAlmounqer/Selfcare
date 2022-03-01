@@ -21,9 +21,9 @@ namespace LP.WSC.Micro.DataContract.PlanSuspenssion
     public class GetPlanSuspenssion : ReturnResponse
     {
         [DataMember]
-        public DateTime StartDate { get; set; }
+        public string StartDate { get; set; }
         [DataMember]
-        public DateTime ExpiryDate { get; set; }
+        public string ExpiryDate { get; set; }
         [DataMember]
         public int RemaningSuspenssionsCount { get; set; }
         [DataMember]

@@ -314,9 +314,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     public class PlanSuspension
     {
         [DataMember]
-        public DateTime StartDate { get; set; }
+        public string StartDate { get; set; }
         [DataMember]
-        public DateTime ExpiryDate { get; set; }
+        public string ExpiryDate { get; set; }
         [DataMember]
         public int RemaningSuspenssionsCount { get; set; }
         [DataMember]
@@ -444,6 +444,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Countries { set; get; }
         [DataMember]
         public List<string> Zones { set; get; }
+
+        [DataMember]
+        public bool? IsEligible { set; get; }
 
 
 

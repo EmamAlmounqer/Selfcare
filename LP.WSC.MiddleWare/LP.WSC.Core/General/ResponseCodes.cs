@@ -775,6 +775,7 @@ namespace LP.WSC.Core.General
         [Description("Transaction blocked by fraud check.")]
         [WSCEnumAttribute("-7103")]
         TransactionBlockedByFraud,
+
         [Description("your credit card already registered.")]
         [WSCEnumAttribute("-7104")]
         YourCreditCardAlreadyRegistered,
@@ -2714,57 +2715,73 @@ namespace LP.WSC.Core.General
         [Description("Illegal status update request")]
         [WSCEnumAttribute("-7251")]
         Illegalstatusupdaterequest,
-
+                
         [Description("You are not allowed to change the data for identity")]
         [WSCEnumAttribute("-7254")]
         NotAllowedToChangeIdentityData,
-
+        
         [Description("No identity data")]
         [WSCEnumAttribute("-7255")]
         NoIdentityData,
-
+        
         [Description("Identity is not added")]
         [WSCEnumAttribute("-7256")]
         IdentityIsNotAdded,
-
+        
         [Description("Invalid Base64, please make sure to send image")]
         [WSCEnumAttribute("-7257")]
         InvalidBase64,
-
+        
         [Description("No UserSignature data")]
         [WSCEnumAttribute("-7258")]
         NoUserSignatureData,
-
-        [Description("Customer Not Eligible For AdvanceCredit")]
+        
+        [Description("Failed DMS Integration")]
         [WSCEnumAttribute("-7259")]
-        CustomerNotEligibleForAdvanceCredit,
-
-        [Description("Invalid IN Service.")]
+        FailedDMSIntegration,
+        
+        [Description("Invalid NationalityID")]
         [WSCEnumAttribute("-7260")]
-        InvalidINService,
-
-        [Description("Seems you have sufficient funds in your wallet for call.")]
+        InvalidNationalityID,
+        
+        [Description("No area matched")]
         [WSCEnumAttribute("-7261")]
-        Seemsyouhavesufficientfundsinyourwalletforcall,
-
-        [Description("Customer Reached The Limit.")]
+        NoAreaMatched,
+        
+        [Description("Invalid Image Type")]
         [WSCEnumAttribute("-7262")]
-        CustomerReachedTheLimit,
-
-        [Description("Customer Has No Suspended Plan.")]
+        InvalidImageType,
+        
+        [Description("Customer Not Eligible For AdvanceCredit")]
         [WSCEnumAttribute("-7263")]
-        CustomerHasNoSuspendedPlan,
-
-        [Description("Customer Has No Scheduled Extend Suspension Action.")]
+        CustomerNotEligibleForAdvanceCredit,
+        
+        [Description("Invalid IN Service.")]
         [WSCEnumAttribute("-7264")]
-        CustomerHasNoScheduledExtendSuspensionAction,
-
-        [Description("Customer Reached Max Limit Allowed To Pause Plan.")]
+        InvalidINService,
+        
+        [Description("Seems you have sufficient funds in your wallet for call.")]
         [WSCEnumAttribute("-7265")]
-        CustomerReachedMaxLimitAllowedToPausePlan,
-
-        [Description("Customer Doeas No tAllowed ToDo Extend Suspension.")]
+        Seemsyouhavesufficientfundsinyourwalletforcall,
+        
+        [Description("Customer Reached The Limit.")]
         [WSCEnumAttribute("-7266")]
+        CustomerReachedTheLimit,
+        
+        [Description("Customer Has No Suspended Plan.")]
+        [WSCEnumAttribute("-7267")]
+        CustomerHasNoSuspendedPlan,
+        
+        [Description("Customer Has No Scheduled Extend Suspension Action.")]
+        [WSCEnumAttribute("-7268")]
+        CustomerHasNoScheduledExtendSuspensionAction,
+        
+        [Description("Customer Reached Max Limit Allowed To Pause Plan.")]
+        [WSCEnumAttribute("-7269")]
+        CustomerReachedMaxLimitAllowedToPausePlan,
+        
+        [Description("Customer Does Not Allowed To Do Extend Suspension.")]
+        [WSCEnumAttribute("-7270")]
         CustomerDoeasNotAllowedToDoExtendSuspension,
 
 

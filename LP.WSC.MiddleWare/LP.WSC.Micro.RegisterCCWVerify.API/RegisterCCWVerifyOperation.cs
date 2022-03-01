@@ -99,8 +99,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             if (responseCode == 0)
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-               
             }
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
@@ -430,7 +428,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         }
 
 
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false, bool AutoTopup = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false/*,bool AutoTopup=false*/)
         {
             ResponseCode responseCode;
             string Email = null;
@@ -447,7 +445,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             string MSISDN = ClientContext.Instance["MSISDN"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, AutoTopup, out responseCode);
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId/*, AutoTopup*/, out responseCode);
             if (responseCode == ResponseCode.WaitingPaymentIdentification)
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
@@ -490,7 +488,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return RegisterCreditCardWithVerificationResults;
         }
 
+        //public KNETPaymentResults KNETPayment(string MSISDN, string Process, string Amount)
+        //{
+        //    ResponseCode responseCode;
+        //    string Email = null;
+        //    var KNETPaymentResults = new KNETPaymentResults();
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"].Trim();
+        //    }
+        //    else
+        //    {
+        //        KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return KNETPaymentResults;
+        //    }
 
+        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+        //    KNETPaymentResults = RegisterCCWVerify.KNETPayment(regId, MSISDN, Process, decimal.Parse(Amount), out responseCode);
+        //    if (responseCode == ResponseCode.WaitingPaymentIdentification)
+        //    {
+        //        KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+        //        KNETPaymentResults.Response.IsSuccess = true;
+        //    }
+        //    else
+        //    {
+        //        KNETPaymentResults.Response = (new ValidationMsg())[responseCode].Result;
+        //    }
+        //    return KNETPaymentResults;
+        //}
 
     }
 }

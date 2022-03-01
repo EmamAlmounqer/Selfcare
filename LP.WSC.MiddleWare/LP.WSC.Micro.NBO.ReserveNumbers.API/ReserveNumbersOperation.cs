@@ -294,33 +294,35 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 //int RegidInt = int.Parse(Regid);
                 int RegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var bookedNumber = context.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == RegidInt && x.ReservationStatus == 1);
-                if(bookedNumber == null) {
+                if (bookedNumber == null)
+                {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Result;
                 }
                 Registration RegistrationDetails = context.Registration.FirstOrDefault(x => x.ID == RegidInt);
                 string userEmail = RegistrationDetails.Email;
                 string UsePassword = RegistrationDetails.Password;
-                if(userEmail !=null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
+                if (userEmail != null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {
-                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);
+                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x => x.RegID == RegidInt && x.IsValid == true);
                     if (IMSE_Details != null)
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
-                        context.SaveChanges();
-                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+
+                        HttpClientContext.Add("BookedNumber", bookedNumber);
                         HttpClientContext.Add("ResponseCode", "QuickActivation");
                     }
-                    else {
+                    else
+                    {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
                         context.SaveChanges();
-                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                        HttpClientContext.Add("BookedNumber", bookedNumber);
                         HttpClientContext.Add("ResponseCode", "8");
                     }
-                    
+
                 }
-               
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

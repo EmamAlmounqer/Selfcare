@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "ChangePlan");
+                        audit.NotifyOutputParameters(outParam, "", "ChangePlanV2");
                         //boolResult.Response.Code = 8;
                         // return boolResult;
                     }
@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         boolResult = subscribePlansOperation.IsUpgradePlan(MSISDN, DistinationPlanIds.Trim());
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "IsUpgradePlan");
+                        audit.NotifyOutputParameters(outParam, "", "IsUpgradePlanV2");
 
                         //boolResult = new booleanResult
                         //{
@@ -220,7 +220,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         boolResult = subscribePlansOperation.PlanUpgradeCost(MSISDN, DistinationPlanIds);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
+                        audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCostV2");
 
                         //boolResult = new RefundResponse
                         //{
@@ -313,7 +313,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds, PromotionCodes);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "UpgradePlan");
+                        audit.NotifyOutputParameters(outParam, "", "UpgradePlanV2");
                         boolResult.Response.Code = 8;
 
                     }
@@ -395,7 +395,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     {
                         returnParam = opration.ReNewNow(MSISDN, PromotionCodes);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "RenewNow");
+                        audit.NotifyOutputParameters(outParam, "", "RenewNowV2");
                         //return returnParam;
                     }
                 }

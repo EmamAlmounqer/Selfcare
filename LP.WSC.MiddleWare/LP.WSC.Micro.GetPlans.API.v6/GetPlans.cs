@@ -538,8 +538,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
                             {
-                                StartDate = currents.SuspensionDetails.StartDate ?? DateTime.Now,
-                                ExpiryDate = currents.SuspensionDetails.EndDate ?? DateTime.Now,
+                                StartDate = currents.SuspensionDetails.StartDate.ToWSCFormat() ?? null,
+                                ExpiryDate = currents.SuspensionDetails.EndDate.ToWSCFormat() ?? null,
                                 RemaningSuspenssionsCount = currents.SuspensionDetails.RemainingSuspensions,
                                 Status = currents.SuspensionDetails.Status,
                                 Cost = Convert.ToDecimal(currents.SuspensionDetails.Cost),
@@ -1051,7 +1051,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {

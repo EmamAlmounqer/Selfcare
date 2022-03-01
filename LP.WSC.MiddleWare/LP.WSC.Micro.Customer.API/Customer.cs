@@ -212,11 +212,16 @@ namespace LP.WSC.Micro.Customer.API
 
         public void SaveCustomerProduct(string productCode, int regID, out ResponseCode responseCode)
         {
+            string brand = HttpClientContext.Get("brand");
             using (WSCEntities db = new WSCEntities())
             {
                 if (string.IsNullOrEmpty(productCode) || string.IsNullOrWhiteSpace(productCode))
                 {
-                    productCode = "1";
+                    if (brand != null && brand.ToLower() == "friendi")
+                        productCode = "5";
+
+                    else
+                        productCode = "1";
                 }
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
                 if (registration != null)

@@ -625,7 +625,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                         if (itemThreshold != null)
                         {
-                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                            int CreditId = 0;
+                            if(itemThreshold.CardId != null && itemThreshold.CardId !=0)
+                            {
+                                CreditId = itemThreshold.CardId??0;
+                            }
+                            else
+                            {
+                                CreditId = userCreditCard.CreditID;
+                            }
+                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(CreditId);
                             if (AllowedRecurringPayment != 0)
                             {
                                 HttpClientContext.Add("uniqueDeviceId", emailAddresss);
@@ -648,7 +657,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     if (amount != 0)
                                     {
                                         // var paymentgateway = new PaymentGateWayAPIs();
-                                        if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
+                                        if (paymentgateway.CheckAndDeleteExpiredCreditCard(CreditId) != 3)
                                         {
                                             responseCode = -15;
                                             HttpClientContext.Add("uniqueDeviceId", emailAddresss);
@@ -664,11 +673,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                         paymentRequest.UID = user.AccountNumber;
                                         paymentRequest.Channel = ChannelID;
                                         paymentRequest.PaymentMethodID = eMethodID.RECURRING;
-                                        var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                        var cardInfo = paymentgateway.GetCreditCardInfo(CreditId);
                                         if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                         else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString();
-                                        paymentRequest.CardId = userCreditCard.CreditID;
+                                        paymentRequest.CardId = CreditId;
                                         paymentRequest.PaymentTransActionId = -1;
                                         paymentRequest.IsOnlinePayment = false;
 

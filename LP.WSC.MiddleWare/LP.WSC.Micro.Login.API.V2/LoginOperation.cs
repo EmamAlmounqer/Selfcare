@@ -486,7 +486,12 @@ namespace LP.WSC.Micro.Login.API.V2
             }
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
-                userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
+            {
+                logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
+                if (string.IsNullOrEmpty(userdata?.EmailAddress))
+                    userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email }; 
+            }
+                
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
                 logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;

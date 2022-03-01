@@ -58,8 +58,19 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (bookingNumber == null)
                 {
-                    responseCode = 2;
-                    return commitResult;
+                    bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.RegId == regId);
+                    if (bookingNumber != null)
+                    {
+                        responseCode = 0;
+                        return commitResult;
+                    }
+                    else
+                    {
+                        responseCode = 2;
+                        return commitResult;
+                    }
+
+
                 }
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);
                 if (access != null || bookingNumber.RegId == regId)

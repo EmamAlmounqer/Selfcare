@@ -428,6 +428,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         {
             LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
+
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
