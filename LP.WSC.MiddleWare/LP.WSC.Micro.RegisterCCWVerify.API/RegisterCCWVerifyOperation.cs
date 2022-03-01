@@ -488,35 +488,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return RegisterCreditCardWithVerificationResults;
         }
 
-        //public KNETPaymentResults KNETPayment(string MSISDN, string Process, string Amount)
-        //{
-        //    ResponseCode responseCode;
-        //    string Email = null;
-        //    var KNETPaymentResults = new KNETPaymentResults();
-        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-        //    {
-        //        Email = ClientContext.Instance["Email"].Trim();
-        //    }
-        //    else
-        //    {
-        //        KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-        //        return KNETPaymentResults;
-        //    }
-            
-        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-        //    RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-        //    KNETPaymentResults = RegisterCCWVerify.KNETPayment(regId, MSISDN, Process, decimal.Parse(Amount), out responseCode);
-        //    if (responseCode == ResponseCode.WaitingPaymentIdentification)
-        //    {
-        //        KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
-        //        KNETPaymentResults.Response.IsSuccess = true;
-        //    }
-        //    else
-        //    {
-        //        KNETPaymentResults.Response = (new ValidationMsg())[responseCode].Result;
-        //    }
-        //    return KNETPaymentResults;
-        //}
+        public KNETPaymentResults KNETPayment(string MSISDN, string Process, string Amount)
+        {
+            ResponseCode responseCode;
+            string Email = null;
+            var KNETPaymentResults = new KNETPaymentResults();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return KNETPaymentResults;
+            }
 
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            KNETPaymentResults = RegisterCCWVerify.KNETPayment(regId, MSISDN, Process, decimal.Parse(Amount), out responseCode);
+            if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            {
+                KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                KNETPaymentResults.Response.IsSuccess = true;
+            }
+            else
+            {
+                KNETPaymentResults.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            return KNETPaymentResults;
+        }
+
+        public DataContact.RegisterCCWVerify.booleanResult ConfirmZeroPayment()
+        {
+            DataContact.RegisterCCWVerify.booleanResult booleanResult = new DataContact.RegisterCCWVerify.booleanResult();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                return RegisterCCWVerify.ConfirmZeroPayment(Convert.ToInt32(ClientContext.Instance["RegId"]));
+            }
+            else
+            {
+                booleanResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return booleanResult;
+            }
+        }
     }
 }

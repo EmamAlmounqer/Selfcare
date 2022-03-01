@@ -662,6 +662,85 @@ namespace LP.WSC.Micro.UserIdentity.API
         }
 
 
+        public UploadCustomerImageResponse UploadCustomerImageResponse(int imageType, string imageBase64)
+        {
+
+            UploadCustomerImageResponse Result = new UploadCustomerImageResponse();
+
+            int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                if (string.IsNullOrEmpty(imageBase64))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
+                    return Result;
+                }
+
+                if(!db.ImagesLookup.Any(x=> x.ID == imageType))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidImageType].Result;
+                    return Result;
+                }
+
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+                    return Result;
+                }
+
+                DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                if (userIdentity == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
+                    return Result;
+                }
+
+                string DocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                {
+                    Base64 = imageBase64,
+                    FileName = "image_" + regId,
+                    Extention = "jpg",
+                    Tags = new List<string>() { "UID", "CONTACTID" }
+                }).DocumentId;
+
+                if (string.IsNullOrEmpty(DocumentId))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                    return Result;
+                }
+
+                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == imageType))
+                {
+                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == imageType);
+                    image.Base64String = DocumentId;
+                }
+                else
+                {
+                    db.IdentityImages.Add(new IdentityImages()
+                    {
+                        Type = imageType,
+                        Base64String = DocumentId,
+                        UserIdentityID = userIdentity.ID
+                    });
+                }
+
+                db.SaveChanges();
+            }
+
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
 
         //private string GetImageExtensionFromBase64(string base64String)
         //{

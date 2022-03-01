@@ -3054,6 +3054,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                     }
                 }
 
+                
+
                 result = 0;
                 return Results;
 

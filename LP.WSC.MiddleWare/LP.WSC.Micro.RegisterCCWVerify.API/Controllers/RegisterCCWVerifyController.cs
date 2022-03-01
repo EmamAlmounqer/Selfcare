@@ -1337,7 +1337,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         public KNETPaymentResults KNETPayment(string MSISDN, string Process, string Amount)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Process", Process }, { "Amount", Amount }, };
 
             KNETPaymentResults returnParam = new KNETPaymentResults();
             WebAPIResponse faildresponse;
@@ -1347,20 +1347,96 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
 
 
-                    //using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
-                    //{
-                    //    returnParam = opration.KNETPayment(MSISDN, Process, Amount);
-                    //    outParam.Add("returnParam", returnParam);
-                    //    audit.NotifyOutputParameters(outParam, "", "KNETPayment");
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        returnParam = opration.KNETPayment(MSISDN, Process, Amount);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "KNETPayment");
 
-                    //    return returnParam;
-                    //}
+                        return returnParam;
+                    }
 
-                    returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                    returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                    returnParam.Status = "2";
+                    //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                    //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                    //returnParam.Status = "2";
 
-                    returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("ConfirmZeroPayment")]
+        [HttpPost]
+        public booleanResult ConfirmZeroPayment()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        returnParam = opration.ConfirmZeroPayment();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ConfirmZeroPayment");
+
+                        return returnParam;
+                    }
                 }
                 catch (FaultException ex)
                 {

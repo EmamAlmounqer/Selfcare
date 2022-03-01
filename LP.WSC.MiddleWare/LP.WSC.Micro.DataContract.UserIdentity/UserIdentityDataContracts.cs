@@ -37,6 +37,13 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
 
     [Serializable]
     [DataContract]
+    public class UploadCustomerImageResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class CheckEligiiblityStatusResponse : ReturnResponse
     {
         [DataMember]

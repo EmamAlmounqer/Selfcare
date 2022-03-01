@@ -550,7 +550,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 int Regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<UserCreditCard> userCreditCards = db.UserCreditCard.Where(x => x.RegID == Regid && x.IsActive ==true).ToList();
+                    bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
+                    bool AddKnetCardPayment = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AddKnetCardPayment"] ?? "false");
+
+                    if (IsKWT && AddKnetCardPayment && PaymentMethodId == 0)
+                    {
+                        var KnetCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Regid && x.CreditID == 0);
+
+                        if (KnetCreditCard == null)
+                        {
+                            db.UserCreditCard.Add(new UserCreditCard()
+                            {
+                                RegID = Regid,
+                                CreditID = 0,
+                                IsActive = true,
+                                PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.KNet,
+                                CreationDate = DateTime.Now,
+                                IsDefaultForTopUp = true,
+                                IsDefultforRecurringPayment = false,
+                                SupportRecurringPayment = false
+                            });
+                            db.SaveChanges();
+                        }
+                    }
+
+
+                    List<UserCreditCard> userCreditCards = db.UserCreditCard.Where(x => x.RegID == Regid && x.IsActive == true).ToList();
                     UserCreditCard SelectedCard = userCreditCards.FirstOrDefault(x => x.CreditID == PaymentMethodId);
                     if (SelectedCard != null)
                     {
@@ -562,9 +587,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     else
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result;
-                 
+
                     }
-                   
                 }
             }
             else
@@ -599,7 +623,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                result = RechargeAccountBalanceobj.PaySelfcare(MSISDN, Amount, Alias, CustomerName, CVV , skipPendingPaymentCheck, SaveCard,  Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+                result = RechargeAccountBalanceobj.PaySelfcare(MSISDN, Amount, Alias, CustomerName, CVV, skipPendingPaymentCheck, SaveCard, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -869,6 +869,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         /// <returns></returns>
         public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode)
         {
+            bool WithoutCountryCode = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["WithoutCountryCode"] ?? "false");
 
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             System.Threading.Thread.Sleep(ConfirmSleep);
@@ -941,7 +942,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (bookednumber != null)
                         {
                             HttpClientContext.Add("VanityLevel", bookednumber.VanityLevels.Description);
-                            HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+                            if (WithoutCountryCode)
+                                HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
+                            else
+                                HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
                         }
                         return Response.response.IsSuccess;
                         //return Response.response.IsSuccess;
@@ -972,7 +976,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (bookednumber != null)
                             {
                                 HttpClientContext.Add("VanityLevel", bookednumber.VanityLevels.Description);
-                                HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+                                if (WithoutCountryCode)
+                                    HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
+                                else
+                                    HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
                             }
 
                             return true;
@@ -3461,9 +3468,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
                     if (string.IsNullOrWhiteSpace(plansList))
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber;
                     else
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber + "_" + plansList;
                     paymentRequest.PaymentTransActionId = -1;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = userReg.AccountNumber;
@@ -3535,294 +3542,202 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         }
 
-        //public KNETPaymentResults KNETPayment(int regId, string MSISDN, string Process, decimal Amount, out ResponseCode responseCode)
-        //{
-        //    string deviceId = string.Empty;
-        //    string Url = string.Empty;
-        //    var paymentgateway = new PaymentGateWayAPIs();
-        //    string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
-        //    string emailAddresss = ClientContext.Instance["Email"];
-        //    string ChannelID = (string)HttpClientContext.Get("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
-        //    string PlanVanityIDs = string.Empty;
-        //    PaymentClientResponse paymentresponse;
-        //    Booked_Numbers initialToChangeNumber = null;
-        //    POPlanServices planServices = new POPlanServices();
-        //    KNETPaymentResults kNETPayment = new KNETPaymentResults();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        //-----------------------------block Payment if the customer Ask for delivery 
-        //        if (BlockPaymentAfterDelivery)
-        //        {
-        //            bool IsTripCompleted = false;
-        //            LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
-        //            DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+        public KNETPaymentResults KNETPayment(int regId, string MSISDN, string Process, decimal Amount, out ResponseCode responseCode)
+        {
+            if (MSISDN != null)
+            {
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+            }
 
-        //            using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
-        //            {
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            var paymentgateway = new PaymentGateWayAPIs();
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            PaymentClientResponse paymentresponse;
+            POPlanServices planServices = new POPlanServices();
+            KNETPaymentResults kNETPayment = new KNETPaymentResults();
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit);
+                    if (number == null)
+                    {
+                        responseCode = ResponseCode.NoReservedNumber;
+                        return kNETPayment;
+                    }
 
-        //                if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
-        //                {
-        //                    int DeliveryOperation = 0;
-        //                    try
-        //                    {
-        //                        IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
-        //                        tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
-
-        //                        if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
-        //                        {
-
-        //                            responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
-        //                            return kNETPayment;
-        //                        }
-        //                    }
-        //                    catch (Exception ex)
-        //                    {
-        //                        delivery = null;
-        //                        LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //                    }
+                    if (string.IsNullOrEmpty(emailAddresss))
+                    {
+                        responseCode = ResponseCode.EmailIsNullOrEmpty;
+                        return kNETPayment;
+                    }
 
 
-        //                }
-        //            }
-        //        }
-        //        //----------------------------------------------------------------------------
-        //        try
-        //        {
+                    PaymentRequest paymentRequest = new PaymentRequest();
+                    paymentRequest.CardAlias = "";
+                    paymentRequest.CVV = "";
+                    paymentRequest.EmailAddresss = emailAddresss;
+                    paymentRequest.UserIp = userIp;
+                    paymentRequest.UID = userReg.AccountNumber;
+                    paymentRequest.Channel = ChannelID;
+                    paymentRequest.PaymentMethodID = eMethodID.KNet;
+                    paymentRequest.IsOnlinePayment = true;
+                    paymentRequest.Benefited_UID = userReg.AccountNumber;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.KNetTap;
+                    paymentRequest.PaymentTransActionId = -1;
 
-        //            var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-        //            Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-        //            if (number != null)
-        //            {
-        //                initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-        //            }
-        //            else
-        //            {
-        //                responseCode = ResponseCode.NoReservedNumber;
-        //                return kNETPayment;
-        //            }
-        //            if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
-        //            {
-        //                responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
-        //                return kNETPayment;
-        //            }
-        //            if (number != null)
-        //            {
-        //                if (initialToChangeNumber == null)
-        //                    number.BookingExpiryDate = number.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
-        //                else
-        //                    initialToChangeNumber.BookingExpiryDate = initialToChangeNumber.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
-        //                db.SaveChanges();
-        //            }
+                    decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+                    decimal AmountWithVat = 0;
 
+                    var servicePayment = new ServicePayment();
+                    if (Process.ToUpper() == "TOPUP")
+                    {
+                        AmountWithVat = Amount + (Amount * VATAmount);
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
+                        paymentRequest.Items = lstpayment.ToArray();
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
 
-        //            if (string.IsNullOrEmpty(emailAddresss))
-        //            {
-        //                responseCode = ResponseCode.EmailIsNullOrEmpty;
-        //                return kNETPayment;
-        //            }
+                        servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.TopUp;
+                    }
+                    else if (Process.ToUpper() == "SIM_REPLACEMENT")
+                    {
+                        string DeviceID = string.Empty;
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                        {
+                            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                        }
 
+                        bool isIntoEsim = false;
+                        var eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == number.ID);
+                        if (eSimDetails != null)
+                        {
+                            isIntoEsim = eSimDetails.IsESIM.GetValueOrDefault();
+                        }
 
-        //            PaymentRequest paymentRequest = new PaymentRequest();
-        //            paymentRequest.CardAlias = "";
-        //            paymentRequest.CVV = "";
-        //            paymentRequest.EmailAddresss = emailAddresss;
-        //            paymentRequest.UserIp = userIp;
-        //            paymentRequest.UID = userReg.AccountNumber;
-        //            paymentRequest.Channel = ChannelID;
-        //            paymentRequest.PaymentMethodID = eMethodID.KNet;
-        //            paymentRequest.IsOnlinePayment = true;
-        //            paymentRequest.Benefited_UID = userReg.AccountNumber;
-        //            paymentRequest.PaymentChannelID = ePaymentChannelID.KNetTap;
-        //            paymentRequest.PaymentTransActionId = -1;
+                        IRestResponse response = null;
+                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSimReplacement"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SimReplacementSummaryApiURL"], Method.GET);
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-        //            decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
-        //            decimal AmountWithVat = Amount + (Amount * VATAmount);
+                        request.AddHeader("Channelid", ChannelID);
+                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        request.AddHeader("Virgin-Device-Id", DeviceID);
 
+                        request.AddParameter("MSISDN", MSISDN);
+                        request.AddParameter("isIntoEsim", isIntoEsim);
 
-        //            if (Process.ToUpper() == "TOPUP")
-        //            {
-        //                var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
-        //                paymentRequest.Items = lstpayment.ToArray();
-        //                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
-        //            }
-        //            else if (Process.ToUpper() == "SIM_REPLACEMENT")
-        //            {
-        //                string DeviceID = string.Empty;
-        //                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
-        //                {
-        //                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
-        //                }
+                        response = client.Execute(request);
+                        var summaryResponse = JsonConvert.DeserializeObject<SummaryResponse>(response.Content);
 
+                        if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                        {
+                            if (summaryResponse.isPaid)
+                            {
+                                responseCode = ResponseCode.SimReplacementAlreadyPaid;
+                                return kNETPayment;
+                            }
 
-        //                int code;
-        //                SummaryResponse NumberSummary = Summary(MSISDN, isIntoEsim, regId, out code);
+                            AmountWithVat = summaryResponse.Price;
 
-        //                decimal multiplier = (decimal)Math.Pow(10, 2);
-        //                decimal SimReplacementPrice = NumberSummary.Price;
-        //                decimal SimReplacementPriceFinalCost = Math.Ceiling((SimReplacementPrice * multiplier)) / multiplier;
-        //                decimal EsimSIMVATAmount = Math.Ceiling(((SimReplacementPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-        //                decimal SIMCostVatIncluded = Math.Ceiling((SimReplacementPriceFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
+                            var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee, ExtraDetails = MSISDN } };
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString();
+                            servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.SIMChangeFee;
+                        }
+                        else
+                        {
 
-        //                var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee, ExtraDetails = MSISDN } };
-        //                paymentRequest.Items = lstpayment.ToArray();
-        //                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString();
+                        }
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.InvalidProcessName;
+                        return kNETPayment;
+                    }
 
-        //            }
-        //            else
-        //            {
-
-        //            }
-
-        //            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-
-        //            var servicePayment = new ServicePayment
-        //            {
-        //                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-        //                ServiceId = (int)LP.WSC.Core.Utilites.Services.KnetPayment,
-        //                MSISDN = number.BookedNumber,
-        //                CreationDate = DateTime.Now,
-        //                RegId = regId,
-        //                PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.KNet,
-        //                Amount = AmountWithVat,
-        //                PAYID = paymentresponse.PAYID,
-        //                OrderID = paymentresponse.OrderId
-        //            };
-        //            db.ServicePayment.Add(servicePayment);
-        //            db.SaveChanges();
-
-        //            if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
-        //            {
-        //                responseCode = 0;
+                    paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
 
 
-        //                Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + AmountWithVat + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                    servicePayment.PaymentTransactionId = paymentresponse.PaymentTransactionsId;
+                    servicePayment.MSISDN = number.BookedNumber;
+                    servicePayment.CreationDate = DateTime.Now;
+                    servicePayment.RegId = regId;
+                    servicePayment.PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.KNet;
+                    servicePayment.Amount = AmountWithVat;
+                    servicePayment.PAYID = paymentresponse.PAYID;
+                    servicePayment.OrderID = paymentresponse.OrderId;
 
-        //                return kNETPayment;
-        //            }
-        //            else if (Convert.ToInt32(paymentresponse.Status) == 20)
-        //            {
-        //                kNETPayment.HTML_ANSWER = paymentresponse.HtmlAnswer;
-        //                kNETPayment.OrderID = paymentresponse.OrderId;
-        //                kNETPayment.Status = "2";
-        //                db.SaveChanges();
-        //                responseCode = ResponseCode.WaitingPaymentIdentification;
+                    db.ServicePayment.Add(servicePayment);
+                    db.SaveChanges();
 
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    {
+                        responseCode = 0;
+                        return kNETPayment;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                    {
+                        kNETPayment.HTML_ANSWER = paymentresponse.HtmlAnswer;
+                        kNETPayment.OrderID = paymentresponse.OrderId;
+                        kNETPayment.Status = "2";
+                        db.SaveChanges();
+                        responseCode = ResponseCode.WaitingPaymentIdentification;
 
+                        return kNETPayment;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 5)
+                    {
+                        kNETPayment.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.Thecardisalreadyinuse;
+                        return kNETPayment;
+                    }
+                    else
+                    {
+                        kNETPayment.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
+                        return kNETPayment;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "KNETPayment");
+                    responseCode = ResponseCode.FAILED;
+                    return kNETPayment;
+                }
 
-        //                return kNETPayment;
-        //            }
-        //            else if (Convert.ToInt32(paymentresponse.Status) == 5)
-        //            {
-        //                kNETPayment.Response.ErrorMessage = paymentresponse.NCERROR;
-        //                db.SaveChanges();
-        //                responseCode = ResponseCode.Thecardisalreadyinuse;
-        //                return kNETPayment;
-        //            }
-        //            else
-        //            {
-        //                kNETPayment.Response.ErrorMessage = paymentresponse.NCERROR;
-        //                db.SaveChanges();
-        //                responseCode = ResponseCode.PaymentError;
-        //                HttpClientContext.Add("ResponseCode", "PaymentError");
-        //                Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + AmountWithVat + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + paymentresponse.NCERROR, customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
-        //                return kNETPayment;
-        //            }
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, "PayForPlansWithCCRegistration");
-        //            responseCode = ResponseCode.FAILED;
-        //            return kNETPayment;
-        //        }
+            }
+        }
 
-        //    }
-        //}
+        public DataContact.RegisterCCWVerify.booleanResult ConfirmZeroPayment(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                if(userSelectedPlan == null)
+                {
+                    return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result };
+                }
 
-        //public SummaryResponse Summary(string MSISDN, bool isIntoEsim, int regid, out int code)
-        //{
-        //    decimal SIM_To_ESIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["SIM_To_ESIMPrice"]);
-        //    decimal ESIM_To_SIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ESIM_To_SIMPrice"]);
-        //    decimal ESIM_To_ESIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ESIM_To_ESIMPrice"]);
-        //    decimal SIM_To_SIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["SIM_To_SIMPrice"]);
+                userSelectedPlan.IsPlanPaid = true;
+                db.SaveChanges();
 
-        //    int PaymentId = 0;
-        //    bool IsPaid = false;
-        //    string _esimQR = string.Empty;
-        //    SummaryResponse Results = new SummaryResponse();
-        //    Booked_Numbers BookedNumberDetails = new Booked_Numbers();
-        //    VMSA.Common.ErrorHandling.ResultCode resultCode;
-        //    if (!MSISDN.StartsWith(COUNTRY_CODE))
-        //        MSISDN = COUNTRY_CODE + MSISDN;
-
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-        //        if (BookedNumberDetails != null)
-        //        {
-        //            if (BookedNumberDetails.SimReplacement != null && BookedNumberDetails.SimReplacement.IsBlocked == true)
-        //            {
-
-        //                ServicePayment PaymentDetails = new ServicePayment();
-        //                if (BookedNumberDetails.SimReplacement.ServesPaymentId != null)
-        //                {
-        //                    PaymentId = BookedNumberDetails.SimReplacement.ServesPaymentId ?? 0;
-        //                    PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
-        //                }
-        //                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-        //                {
-        //                    _esimQR = client.GetSMDPByMSISDN(MSISDN);
-        //                }
-        //                //ESIM To ESIM 
-        //                if (isIntoEsim && (_esimQR != null && _esimQR != string.Empty))
-        //                {
-        //                    Results.Price = ESIM_To_ESIMPrice;
-        //                    if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment == true) Results.isPaid = true;
-        //                    else Results.isPaid = false;
-        //                }
-        //                //SIM To ESIM
-        //                if (isIntoEsim && (_esimQR == null || _esimQR == string.Empty))
-        //                {
-        //                    Results.Price = SIM_To_ESIMPrice;
-        //                    if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment == true) Results.isPaid = true;
-        //                    else Results.isPaid = false;
-        //                }
-        //                //ESIM To SIM
-        //                if (!isIntoEsim && (_esimQR != null && _esimQR != string.Empty))
-        //                {
-        //                    Results.Price = ESIM_To_SIMPrice;
-        //                    if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment == true) Results.isPaid = true;
-        //                    else Results.isPaid = false;
-        //                }
-        //                //SIM To SIM
-        //                if (!isIntoEsim && (_esimQR == null || _esimQR == string.Empty))
-        //                {
-        //                    Results.Price = SIM_To_SIMPrice;
-        //                    if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment == true) Results.isPaid = true;
-        //                    else Results.isPaid = false;
-
-
-        //                }
-        //                code = 0;
-        //                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-        //                return Results;
-
-
-        //            }
-        //            else
-        //            {
-        //                code = 3;
-        //                return Results;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            code = -1;
-        //            return Results;
-
-        //        }
-        //    }
-
-        //}
+                return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+            }
+        }
     }
 }
 

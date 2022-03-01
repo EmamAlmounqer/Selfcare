@@ -152,48 +152,41 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 }
 
 
-                //bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
-                //bool AddKnetCardPayment = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AddKnetCardPayment"] ?? "false");
+                bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
+                bool AddKnetCardPayment = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AddKnetCardPayment"] ?? "false");
 
-                //if (IsKWT && AddKnetCardPayment)
-                //{
-                //    var knetCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.CreditID == 0 && x.IsActive);
+                if (IsKWT && AddKnetCardPayment)
+                {
+                    var KnetCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.CreditID == 0);
+
+                    if (KnetCreditCard == null)
+                    {
+                        PaymentMethod knetPayment = new PaymentMethod();
+                        knetPayment.Id = 0;
+                        knetPayment.method = "KNET";
+                        knetPayment.info = "";
+                        knetPayment.CARDNO = "KNET";
+                        knetPayment.HolderName = "KNET";
+                        knetPayment.CardType = "KNET";
+                        knetPayment.IsDefaultForNonRecurring = false;
+                        knetPayment.IsDefultforRecurringPayment = false;
+                        knetPayment.SupportRecurringPayment = false;
+                        Results.PaymentMethods.Add(knetPayment);
+                    }
+                    else
+                    {
+                        var KnetCard = Results.PaymentMethods.FirstOrDefault(x => x.Id == 0);
+                        if (KnetCard != null)
+                        {
+                            KnetCard.CARDNO = "KNET";
+                            KnetCard.HolderName = "KNET";
+                            KnetCard.CardType = "KNET";
+                        }
+                    }
 
 
-                //    if (knetCreditCard == null)
-                //    {
-                //        db.UserCreditCard.Add(new UserCreditCard()
-                //        {
-                //            RegID = regId,
-                //            CreditID = 0,
-                //            IsActive = true,
-                //            PaymentType = 1,
-                //            CreationDate = DateTime.Now,
-                //            IsDefaultForTopUp = false,
-                //            IsDefultforRecurringPayment = false,
-                //            SupportRecurringPayment = false
-                //        });
-                //        db.SaveChanges();
-                //    }
-
-                //    Results.PaymentMethods.Add(new PaymentMethod
-                //    {
-                //        Id = 0,
-                //        method = "KNET",
-                //        info = "",
-                //        IsDefaultForNonRecurring = false,
-                //        IsDefultforRecurringPayment = false,
-                //        SupportRecurringPayment = false,
-                //        CARDNO = "KNET",
-                //        HolderName = "KNET",
-                //        CardType = "KNET",
-                //        //ExpiryDate = "2021-05-30T21:00:00Z",
-                //    });
-                //}
-
+                }
             }
-
-
 
             return Results;
         }

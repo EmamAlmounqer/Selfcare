@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.Register.API
                             if (!(db.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.Termination && x.RegId == registration.ID)))
                             {
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
-                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success) /*|| DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))*/
                                 {
                                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in Register API , Email=" + registration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
                                     result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;

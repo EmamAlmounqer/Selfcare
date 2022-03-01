@@ -65,6 +65,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
 
         APIResponse APIResultResponse = null;
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         public OnboardingDetailsResponse GetOnboardingDetails(string Email, out int responseCode)
         {
@@ -3543,47 +3544,158 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
         }
 
-        public bool VerifiEmailAddress(string email)
+        //public bool VerifiEmailAddress(string email)
+        //{
+
+        //    bool issuccess = false;
+        //    var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+
+        //    var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+        //    WebResponse webResponse = null;
+        //    APIResultResponse = new APIResponse();
+        //    try
+        //    {
+        //        webResponse = myRequest.GetResponse();
+        //        using (var reader = new StreamReader(webResponse.GetResponseStream()))
+        //        {
+        //            dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+        //            APIResultResponse.result = result["result"];
+        //        }
+
+        //        if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+        //        {
+        //            issuccess = true;
+        //        }
+        //        else
+        //        {
+        //            issuccess = false;
+        //        }
+        //    }
+        //    catch (Exception exception)
+        //    {
+        //        LP.WSC.Core.Logs.Logs.Error(exception, null);
+        //    }
+        //    finally
+        //    {
+        //        if (webResponse != null)
+        //        {
+        //            webResponse.Dispose();
+        //        }
+        //    }
+        //    return issuccess;
+
+        //}
+
+
+        private bool VerifiEmailAddress(string email)
         {
-
             bool issuccess = false;
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
 
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-            WebResponse webResponse = null;
-            APIResultResponse = new APIResponse();
-            try
+            using (WSCEntities db = new WSCEntities())
             {
-                webResponse = myRequest.GetResponse();
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
-                }
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+
+                APIResultResponse = new APIResponse();
+                if (VerifiedEmail == null)
                 {
-                    issuccess = true;
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                        WebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
+
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+
+
+                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    issuccess = true;
+                                }
+                                else
+                                {
+                                    issuccess = false;
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+                        {
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
+                            {
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                    {
+                                        issuccess = true;
+                                    }
+                                    else
+                                    {
+                                        issuccess = false;
+                                    }
+                                }
+                            }
+                            catch (Exception exception)
+                            {
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                            }
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
+                    }
                 }
                 else
                 {
-                    issuccess = false;
-                }
-            }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, null);
-            }
-            finally
-            {
-                if (webResponse != null)
-                {
-                    webResponse.Dispose();
-                }
-            }
-            return issuccess;
 
+                    APIResultResponse.result = "success";
+                }
+            }
+
+            return issuccess;
         }
 
 

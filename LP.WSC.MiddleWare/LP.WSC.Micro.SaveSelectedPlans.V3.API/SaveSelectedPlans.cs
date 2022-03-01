@@ -1064,6 +1064,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid == true);
+
+                    bool IsNumberPaid = false;
+                    if(number.ServicePaymentId !=null)
+                    {
+                        IsNumberPaid = number.ServicePayment.IsConfirmed.GetValueOrDefault() && number.ServicePayment.IsServiceDelivered;
+                    }
+                    
                     bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
@@ -1073,7 +1080,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
-                        IsEsim = IsEsim
+                        IsEsim = IsEsim,
+                        IsNumberPaid = IsNumberPaid,
                     };
 
                     if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial)

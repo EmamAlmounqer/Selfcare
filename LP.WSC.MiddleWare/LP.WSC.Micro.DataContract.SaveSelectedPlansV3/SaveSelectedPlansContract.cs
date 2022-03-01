@@ -53,8 +53,6 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-
-
     }
 
 
@@ -116,7 +114,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal PriceWithoutPlan { set; get; }
         [DataMember]
         public bool IsMNP { set; get; }
-
+        [DataMember]
+        public bool IsNumberPaid { set; get; }
     }
 
     [Serializable]
@@ -189,6 +188,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public double OutstandingAmount { set; get; }
         [DataMember]
         public int PlanCommitmentPeriod { set; get; }
+        [DataMember]
+        public bool IsNumberPaid { set; get; }
     }
 
     [Serializable]

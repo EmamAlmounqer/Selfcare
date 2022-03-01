@@ -200,28 +200,35 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-                if (Response.NumberDetails != null && Response.NumberDetails.IsMNP)
+
+                if (Response.NumberDetails != null)
                 {
-                    Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
-                    if (IseNET)
+                    if (Response.NumberDetails.IsMNP)
                     {
-                        if (Response.NumberDetails.MSISDN != null)
+                        Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                        if (IseNET)
                         {
-                            string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                            var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-
-                            Dictionary<string, string> dict = new Dictionary<string, string>();
-                            foreach (var item in prefixesList)
+                            if (Response.NumberDetails.MSISDN != null)
                             {
-                                dict.Add(item[0], item[1]);
-                            }
+                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
 
-                            List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                            var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
-                            eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = Response.NumberDetails.MSISDN, DonorId = donor.DonorId.ToString() });
-                            Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                Dictionary<string, string> dict = new Dictionary<string, string>();
+                                foreach (var item in prefixesList)
+                                {
+                                    dict.Add(item[0], item[1]);
+                                }
+
+                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
+                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = Response.NumberDetails.MSISDN, DonorId = donor.DonorId.ToString() });
+                                Response.OutstandingAmount = accountVerification.CurrentBalance;
+                            }
                         }
                     }
+
+
+                    Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
                 }
 
                 using (POPlanServices client = new POPlanServices())
@@ -236,6 +243,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
                     }
                 }
+
+                
+
 
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

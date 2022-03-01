@@ -305,17 +305,20 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (bookedNumber != null)
                 {
                     var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);
+                   
+
                     if (IMSE_Details != null)
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
                         context.SaveChanges();
-                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
                         HttpClientContext.Add("ResponseCode", "QuickActivation");
                     }
                     else {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
                         context.SaveChanges();
-                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
                         HttpClientContext.Add("ResponseCode", "8");
                     }
                     

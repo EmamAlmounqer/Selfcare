@@ -2746,6 +2746,46 @@ namespace LP.WSC.Core.General
         [Description("No area matched")]
         [WSCEnumAttribute("-7261")]
         NoAreaMatched,
+
+        [Description("Invalid Image Type")]
+        [WSCEnumAttribute("-7262")]
+        InvalidImageType,
+
+        [Description("Customer Not Eligible For AdvanceCredit")]
+        [WSCEnumAttribute("-7263")]
+        CustomerNotEligibleForAdvanceCredit,
+
+        [Description("Invalid IN Service.")]
+        [WSCEnumAttribute("-7264")]
+        InvalidINService,
+
+        [Description("Seems you have sufficient funds in your wallet for call.")]
+        [WSCEnumAttribute("-7265")]
+        Seemsyouhavesufficientfundsinyourwalletforcall,
+
+        [Description("Customer Reached The Limit.")]
+        [WSCEnumAttribute("-7266")]
+        CustomerReachedTheLimit,
+
+        [Description("Customer Has No Suspended Plan.")]
+        [WSCEnumAttribute("-7267")]
+        CustomerHasNoSuspendedPlan,
+
+        [Description("Customer Has No Scheduled Extend Suspension Action.")]
+        [WSCEnumAttribute("-7268")]
+        CustomerHasNoScheduledExtendSuspensionAction,
+
+        [Description("Customer Reached Max Limit Allowed To Pause Plan.")]
+        [WSCEnumAttribute("-7269")]
+        CustomerReachedMaxLimitAllowedToPausePlan,
+
+        [Description("Customer Does Not Allowed To Do Extend Suspension.")]
+        [WSCEnumAttribute("-7270")]
+        CustomerDoeasNotAllowedToDoExtendSuspension,
+
+        [Description("Sim Replacement Already Paid")]
+        [WSCEnumAttribute("-7271")]
+        SimReplacementAlreadyPaid,
     }
 
     public class ValidationMsg
