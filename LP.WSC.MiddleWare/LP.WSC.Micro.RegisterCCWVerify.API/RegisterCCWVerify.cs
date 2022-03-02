@@ -1237,7 +1237,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                         {
-                            if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                            if (userselectedplan.IsPlanPaid == false)
+                            {
+                                userselectedplan.ServicePaymentId = servicePayment.ID;
+                                userselectedplan.IsPlanPaid = true;
+                            }
                             //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
                             var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == userselectedplan.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                             if (objSingupAddOns != null)
@@ -3356,11 +3360,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.NoReservedNumber;
                         return CreditCard;
                     }
-                    if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
-                    {
-                        responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
-                        return CreditCard;
-                    }
+                    //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                    //{
+                    //    responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                    //    return CreditCard;
+                    //}
                     if (number != null)
                     {
                         if (initialToChangeNumber == null)
@@ -3405,13 +3409,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null))
+                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null) && summaryResponse.isPlanPaid == false)
                         {
                             plansList = summaryResponse.NumberDetails.Cateogry;
                             plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
                         }
 
-                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
+                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                             decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
@@ -3421,7 +3425,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (plansCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
                         }
-                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
+                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
                             decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
@@ -3432,22 +3436,25 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         }
 
-                        decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                        decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                        decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                        if (summaryResponse.IsNumberPaid == false)
+                        {
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
 
-                        if (NumberCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
+                            if (NumberCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
 
 
-                        decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
-                        if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
-                        if (SIMCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+                            decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
+                            if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
+                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            if (SIMCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+                        }
 
                     }
 
@@ -3469,8 +3476,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
                     if (string.IsNullOrWhiteSpace(plansList))
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber;
+                    else if (number.ReservationStatus != (int)ReservationType.commit)
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + plansList;
                     else
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
                     paymentRequest.PaymentTransActionId = -1;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = userReg.AccountNumber;
@@ -3727,7 +3736,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             using (WSCEntities db = new WSCEntities())
             {
                 var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                if(userSelectedPlan == null)
+                if (userSelectedPlan == null)
                 {
                     return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result };
                 }

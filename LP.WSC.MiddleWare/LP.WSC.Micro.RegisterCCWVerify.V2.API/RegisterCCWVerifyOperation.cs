@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 {
     public class RegisterCCWVerifyOperation : OperationBase
     {
-       
 
-        public PaymentMethodsResponse UserPaymentMethods( string MSISDN)
+
+        public PaymentMethodsResponse UserPaymentMethods(string MSISDN)
         {
             int RegId = 0;
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                Results = RegisterCCWVerify.UserPaymentMethods(MSISDN,RegId);
+                Results = RegisterCCWVerify.UserPaymentMethods(MSISDN, RegId);
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;
             }
@@ -55,6 +55,39 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
             }
         }
+
+
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false/*,bool AutoTopup=false*/)
+        {
+            ResponseCode responseCode;
+            string Email = null;
+            var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return RegisterCreditCardWithVerificationResults;
+            }
+            string MSISDN = ClientContext.Instance["MSISDN"];
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId/*, AutoTopup*/, out responseCode);
+            if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            return RegisterCreditCardWithVerificationResults;
+        }
+
+
 
 
     }
