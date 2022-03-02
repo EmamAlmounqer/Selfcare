@@ -67,7 +67,14 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                         return Response;
                     }
-                    
+                    else if (resultCode.ErrorCode == "015")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                        return Response;
+                    }
+
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
@@ -256,6 +263,13 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
 
                         LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ExtendCurrentSuspension", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
                         Response.Response = (new ValidationMsg())[ResponseCode.CustomerReachedMaxLimitAllowedToPausePlan].Result;
+                        return Response;
+                    }
+                    else if (resultCode.ErrorCode == "015")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                         return Response;
                     }
                     else
