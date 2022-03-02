@@ -22,6 +22,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="MSISDN">phone number</param>
         /// <param name="lang">language</param>
         /// <returns></returns>
+       
         [HttpPost]
         [Route("Reservation")]
         public ReservationResponse Reservation(string MSISDN)

@@ -383,6 +383,10 @@
       <Project>{572CC5DD-2895-48C1-98EE-E3749BCE14B7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />

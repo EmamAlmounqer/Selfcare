@@ -187,17 +187,17 @@ namespace LP.WSC.Micro.Product.API
                             ProductResult.AllowedFeatures = allowedFeatures;
                             allowedFeatures = new List<AllowedFeature>();
                         }
-                     
+
                         foreach (var item in product.ProductPaymentMethods)
                         {
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
-                     
-                       
+
+
                         productListResult.Add(ProductResult);
 
                     }
-                    
+
                 }
             }
             return productListResult;
@@ -209,6 +209,7 @@ namespace LP.WSC.Micro.Product.API
         /// <returns></returns>
         public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
         {
+            string brand = HttpClientContext.Get("brand");
             List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
             AllowedFeature allowedFeature = new AllowedFeature();
             DataContract.Product.Product productResult = new DataContract.Product.Product();
@@ -233,20 +234,48 @@ namespace LP.WSC.Micro.Product.API
                         if (customerDetails != null && customerDetails.Count > 0)
                         {
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                            if (registration.ProductCode == null) registration.ProductCode = "1";
-                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                            if (registration.ProductCode == null)
+                            {
+
+                                if (brand != null && brand.ToLower() == "friendi")
+                                    registration.ProductCode = "5";
+
+                                else
+                                    registration.ProductCode = "1";
+
+                            }
+
+                            ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
                             registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
 
                         }
                         else
                         {
                             product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
-                            if (registration.ProductCode == null) registration.ProductCode = "1";
+                            if (registration.ProductCode == null)
+                            {
+
+                                if (brand != null && brand.ToLower() == "friendi")
+                                    registration.ProductCode = "5";
+
+                                else
+                                    registration.ProductCode = "1";
+
+                            }
                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
                             registration.ProductCode = product.ProductCode.ToString();
                         }
-                       // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
-                        if (registration.ProductCode == null) registration.ProductCode = "1";
+                        // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        if (registration.ProductCode == null)
+                        {
+
+                            if (brand != null && brand.ToLower() == "friendi")
+                                registration.ProductCode = "5";
+
+                            else
+                                registration.ProductCode = "1";
+
+                        }
                         //}
                         //else
                         //{

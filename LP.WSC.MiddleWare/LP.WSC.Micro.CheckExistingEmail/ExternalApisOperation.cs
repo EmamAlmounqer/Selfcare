@@ -6,12 +6,14 @@ using System;
 using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
+using System.Configuration;
 
 namespace LP.WSC.Micro.ExternalApis
 {
     public class ExternalApisOperation
     {
         ExternalApis ExternalApisObj = new ExternalApis();
+        private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
 
         public booleanResult CheckExistingEmail(string email)
         {
@@ -963,54 +965,57 @@ namespace LP.WSC.Micro.ExternalApis
         {
             LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
-            using (WSCEntities db = new WSCEntities())
+            if (!SkipRefundProcess)
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-
-
-                if (registration != null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    int regId = registration.ID;
+                    Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
 
-                    var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
-                    if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+
+                    if (registration != null)
                     {
-                        throw new Exception("NUmber is Active or in use");
-                    }
-                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
+                        int regId = registration.ID;
 
-                    foreach (var bookednumber in inActivenumbers)
+                        var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
+                        if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+                        {
+                            throw new Exception("NUmber is Active or in use");
+                        }
+                        var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
+
+                        foreach (var bookednumber in inActivenumbers)
+                        {
+                            if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+
+                                CancelCommitedNumber(bookednumber.BookedNumber);
+                            else
+                                CancelReservation(bookednumber.BookedNumber);
+
+                            //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                        }
+
+                        if (!bookednumbers.Any(x => x.BookingStatus == 1))
+                        {
+                            UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+
+                            if (usercreditcard != null)
+                                usercreditcard.IsActive = false;
+
+                            CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+
+                            registration.IsActive = false;
+                            registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
+                            db.SaveChanges();
+                        }
+                    }
+                    else
                     {
-                        if (bookednumber.ReservationStatus == (int)ReservationType.commit)
-
-                            CancelCommitedNumber(bookednumber.BookedNumber);
-                        else
-                            CancelReservation(bookednumber.BookedNumber);
-
-                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                        throw new Exception("Email is not valid");
                     }
 
-                    if (!bookednumbers.Any(x => x.BookingStatus == 1))
-                    {
-                        UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
 
-                        if (usercreditcard != null)
-                            usercreditcard.IsActive = false;
-
-                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-
-                        registration.IsActive = false;
-                        registration.TerminationDate = DateTime.Now;
-                        registration.AccountStatus = (int)AccountStatus.Terminated;
-                        db.SaveChanges();
-                    }
                 }
-                else
-                {
-                    throw new Exception("Email is not valid");
-                }
-
-
             }
         }
 

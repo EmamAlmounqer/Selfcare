@@ -136,8 +136,23 @@ namespace LP.WSC.Micro.Register.API
 
 
                     //}
-                    customerDetails["DeviceID"] = DeviceID;
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+
+                    //-------prodact code By Type -----------
+                    string brand = HttpClientContext.Get("brand");
+                    string process = "Virgin";
+                    if (brand != null && brand.ToLower() == "friendi")
+                        process = "Friendi";
+
+                    else
+                        process = "Virgin";
+                    //POPlanServices client = new POPlanServices();
+                    
+
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    dicSelectorConfig["Brand"] = process;
+                    //---------------------------------------
+                    //customerDetails["DeviceID"] = DeviceID;
+                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
 
                     reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
@@ -230,8 +245,8 @@ namespace LP.WSC.Micro.Register.API
                             {
                                 ListOfPlanIds.Add(Servic.Name);
                             }
-                           string strListOfPlan = string.Join(",", ListOfPlanIds);
-                           CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                            string strListOfPlan = string.Join(",", ListOfPlanIds);
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
                         }
                         else
                             CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
@@ -397,8 +412,9 @@ namespace LP.WSC.Micro.Register.API
 
         //}
 
-        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang/*, string ChannelID, string DeviceID*/)
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang)
         {
+            string ProductCode = "1";
             AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
@@ -408,6 +424,13 @@ namespace LP.WSC.Micro.Register.API
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
+            string brand = HttpClientContext.Get("brand");
+
+            if (brand != null && brand.ToLower() == "friendi")
+                ProductCode = "5";
+
+            else
+                ProductCode = "1";
             string subscriptionType = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -415,12 +438,12 @@ namespace LP.WSC.Micro.Register.API
                 {
 
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
-                  
+
                     if (!MSISDN.StartsWith(COUNTRY_CODE))
                     {
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
-                  
+
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
                     VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now).FirstOrDefault();
@@ -510,7 +533,7 @@ namespace LP.WSC.Micro.Register.API
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
                                             CustomerID = CRMResp.ContactID,
-                                            ProductCode = "1", //the customer is already active no need to select the product
+                                            ProductCode = ProductCode, //the customer is already active no need to select the product
                                             IsEmailValidated = true,
                                         };
                                         reg.Booked_Numbers.Add(
@@ -523,7 +546,7 @@ namespace LP.WSC.Micro.Register.API
                                                 RedemptionTime = DateTime.Now,
                                                 UserIP = HttpClientContext.Get("UserIP"),
                                                 VanityLevelId = 1,
-                                                ProductCode = "1",
+                                                ProductCode = ProductCode,
                                                 IsPrimary = true
                                             }
                                         );
@@ -560,7 +583,7 @@ namespace LP.WSC.Micro.Register.API
                         return result;
                     }
 
-                   
+
 
                 }
                 catch (Exception ex)
@@ -612,7 +635,7 @@ namespace LP.WSC.Micro.Register.API
             return result;
         }
 
-        
+
 
 
         //public ResponseResult SendOTPCodeToMSISDN(string MSISDN)

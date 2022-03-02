@@ -230,8 +230,20 @@ namespace LP.WSC.Micro.MNP.API
                     }
                     POPlanServices client = new POPlanServices();
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                    //---------------------------------
+                    string brand = HttpClientContext.Get("brand");
+                    string process = "Virgin";
+                    if (brand != null && brand.ToLower() == "friendi")
+                        process = "Friendi";
 
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                    else
+                        process = "Virgin";
+
+
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    dicSelectorConfig["Brand"] = process;
+                    // ------------------------------------
+                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData= dicSelectorConfig });
 
                     using (WSCEntities db = new WSCEntities())
                     {
@@ -240,7 +252,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if ( IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
+                            if (IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                             {
                                 if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                 {
@@ -267,7 +279,7 @@ namespace LP.WSC.Micro.MNP.API
 
                                 };
 
-                                if(string.IsNullOrEmpty(UserRegistration.Email))
+                                if (string.IsNullOrEmpty(UserRegistration.Email))
                                 {
                                     MNPBookedNumber.Email = UserRegistration.Email;
                                 }

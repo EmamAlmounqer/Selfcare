@@ -608,10 +608,10 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
 
         [Route("SubmitSimRequest")]
         [HttpPost]
-        public booleanResult SubmitSimRequest(string fullName,string email ,string number, string address)
+        public booleanResult SubmitSimRequest(string fullName, string email, string number, string address)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "fullName", fullName},{ "email", email },{ "number", number },{ "address", address } };
+            var param = new Dictionary<string, object> { { "fullName", fullName }, { "email", email }, { "number", number }, { "address", address } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -622,7 +622,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
 
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        returnParam = activationOperation.SubmitSimRequest(fullName,email, number, address);
+                        returnParam = activationOperation.SubmitSimRequest(fullName, email, number, address);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "SubmitSimRequest");
                         returnParam.Response.Code = 8;
@@ -684,6 +684,8 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             }
         }
 
+        [APIResponse(-7127, "The Number For This Account Is Not Paid.")]
+        [APIResponse(-7178, "There Is No Active IMSI.")]
         [HttpPost]
         [Route("RequestActivation")]
         public RequestActivation RequestActivation(string MSISDN)

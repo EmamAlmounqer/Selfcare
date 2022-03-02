@@ -340,6 +340,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
                             pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
                             pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
+                            pack.IsEligible = PredefinedPlan.ServiceList.Select(x => x.IsEnabled).FirstOrDefault();
                             AvailablePacks.Add(pack);
 
 
@@ -459,6 +460,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ValidityInDays = availableService.DurationInDays;
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
+                            pack.IsEligible = availableService.IsEnabled;
 
                             AvailablePacks.Add(pack);
 

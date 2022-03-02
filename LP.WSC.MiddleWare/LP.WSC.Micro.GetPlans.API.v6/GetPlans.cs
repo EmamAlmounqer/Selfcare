@@ -538,8 +538,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             CurrentPlansResponseobj.Local.PlanSuspension = new PlanSuspension()
                             {
-                                StartDate = currents.SuspensionDetails.StartDate ?? DateTime.Now,
-                                ExpiryDate = currents.SuspensionDetails.EndDate ?? DateTime.Now,
+                                StartDate = currents.SuspensionDetails.StartDate.ToWSCFormat() ?? null,
+                                ExpiryDate = currents.SuspensionDetails.EndDate.ToWSCFormat() ?? null,
                                 RemaningSuspenssionsCount = currents.SuspensionDetails.RemainingSuspensions,
                                 Status = currents.SuspensionDetails.Status,
                                 Cost = Convert.ToDecimal(currents.SuspensionDetails.Cost),
@@ -933,10 +933,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                 orignalUnit = GetSizeType(freePlanService.InitialValue).Type;
                                 //check if the current plans has the same promo
                                 //var sameTypePlanPromo = CurrentPlansResponseobj.Local.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                                if (!CurrentPlansResponseobj.Local.SubscriptionPlans.Select(x => x.ServiceType).Contains(freePlanService.ServiceType.ToString().Replace("_", "-")) && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
+                                if (!CurrentPlansResponseobj.Local.SubscriptionPlans.Select(x => x.ServiceType).Contains(freePlanService.ServiceType.ToString().Replace("_", "-")) && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString()&& freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString()&& freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString())
                                 {
                                     var sameTypePlanPromo = CurrentPlansResponseobj.Local.SubscriptionPlans.Where(p => (p.NextRenew.Select(x => x.ChargingType) == null || p.NextRenew.Select(x => x.ChargingType).ToString() != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans != null && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                                    if (freePlanPromo != null && sameTypePlanPromo == null && freePlanPromo.FreePlan.Type != "OSN")
+                                    if (freePlanPromo != null && sameTypePlanPromo == null && freePlanPromo.FreePlan.Type != "OSN"  )
                                     {
                                         sameTypePlanPromo = new SubscriptionPlanV2();
                                         sameTypePlanPromo.CurrentPlans = new List<SubscribedPlan>();
@@ -1050,7 +1050,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.OSN.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.UFC.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.Discovery.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.BluTV.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {

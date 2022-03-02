@@ -78,11 +78,13 @@ namespace LP.WSC.Core.General
                 if (paymentTransaction.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge)
                 {
                     paymentTransaction.IsConfirmed = true;
+                    paymentTransaction.UpdateStatusDate = DateTime.Now;
                     result = true;
                 }
                 else
                 {
                     paymentTransaction.IsServiceDelivered = true;
+                    paymentTransaction.UpdateStatusDate = DateTime.Now;
                     result = true;
                 }
             }

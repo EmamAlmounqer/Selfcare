@@ -60,6 +60,21 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.Response = (new ValidationMsg())[ResponseCode.CustomerReachedMaxLimitAllowedToPausePlan].Result;
                         return Response;
                     }
+                    else if (resultCode.ErrorCode == "032")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return Response;
+                    }
+                    else if (resultCode.ErrorCode == "015")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                        return Response;
+                    }
+
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
@@ -109,14 +124,14 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                 {
                     POPlanServices client = new POPlanServices();
                     var PlanSuspensionDetails = client.GetPlanSuspensionDetails(MSISDN, out resultCode);
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString() && PlanSuspensionDetails!=null )
                     {
                         Response.Cost = Convert.ToDecimal(PlanSuspensionDetails.Cost);
                         Response.Duration = PlanSuspensionDetails.Duration;
-                        Response.ExpiryDate = PlanSuspensionDetails.EndDate ?? DateTime.Now;
+                        Response.ExpiryDate = PlanSuspensionDetails.EndDate.ToWSCFormat() ?? null;
                         Response.RemaningSuspenssionsCount = PlanSuspensionDetails.RemainingSuspensions;
                         Response.Status = PlanSuspensionDetails.Status;
-                        Response.StartDate = PlanSuspensionDetails.StartDate ?? DateTime.Now;
+                        Response.StartDate = PlanSuspensionDetails.StartDate.ToWSCFormat() ?? null;
 
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Response;
@@ -241,6 +256,20 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
 
                         LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ExtendCurrentSuspension", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
                         Response.Response = (new ValidationMsg())[ResponseCode.CustomerDoeasNotAllowedToDoExtendSuspension].Result;
+                        return Response;
+                    }
+                    else if (resultCode.ErrorCode == "165")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ExtendCurrentSuspension", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.CustomerReachedMaxLimitAllowedToPausePlan].Result;
+                        return Response;
+                    }
+                    else if (resultCode.ErrorCode == "015")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                         return Response;
                     }
                     else

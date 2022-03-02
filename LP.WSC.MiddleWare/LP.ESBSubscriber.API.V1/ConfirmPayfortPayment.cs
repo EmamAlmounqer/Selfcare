@@ -5,7 +5,7 @@ using System.Web;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.NBO.CommitReservation;
-using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.Micro.RegisterCCWVerify.API;
 using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
@@ -15,14 +15,14 @@ namespace LP.ESBSubscriber
     public class ConfirmPayfortPayment
     {
 
-        public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, out int responseCode)
+        public bool _ConfirmPayfortPayment(int paymentTransactionID, /*string cardid,*/ string orderId, ePaymentStatus status, /*string callBackData,*/ out int responseCode)
         {
             bool result = false;
             responseCode = 1;
             NumberBooking numberBookingObj = new NumberBooking();
             RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
             RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
-           // ChangeNumber changenumber = new ChangeNumber();
+            // ChangeNumber changenumber = new ChangeNumber();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
 
             var paymentTransaction = GetPaymentById(paymentTransactionID);
@@ -36,6 +36,20 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment:
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    if (responseCode == 8 || responseCode == 5)
+                        result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
+
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.KNetOnboarding:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    if (responseCode == 8 || responseCode==5)
+                        result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
+
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.Onboarding:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    if (responseCode == 8 || responseCode == 5)
+                        result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
@@ -47,12 +61,12 @@ namespace LP.ESBSubscriber
                     //}
                     //else
                     //{
-                        result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
+                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     //}
                     break;
-                case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
-                    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
-                    break;
+                //case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
+                //    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
+                //    break;
                 //case (int)LP.WSC.Core.Utilites.Services.NumbeChangeFee:
                 //    result = changenumber.ConfirmChangeNumberOnlinePaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
                 //    break;
@@ -76,6 +90,54 @@ namespace LP.ESBSubscriber
 
                 return ServicePayment;
             }
+        }
+
+        public bool UpdatePaymentNotification(string OrderId)
+        {
+            List<string> ListIDs = OrderId.ToStringList();
+            using (WSCEntities db = new WSCEntities())
+            {
+                foreach (string orderId in ListIDs)
+                {
+                    Booked_Numbers numberdetails = null;
+                    ServicePayment Paymentdetails = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                    if (Paymentdetails != null)
+                    {
+                        numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ServicePaymentId == Paymentdetails.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    }
+
+                    if (numberdetails != null)
+                    {
+
+
+                        try
+                        {
+                            NotificationEngine notification = new NotificationEngine();
+                            List<EventParam> parameterList = new List<EventParam>();
+
+
+
+                            parameterList = new List<EventParam>();
+                            parameterList.Add(new EventParam() { Name = "Amount", Value = Paymentdetails.Amount.ToString() });
+                            parameterList.Add(new EventParam() { Name = "VanityLevel", Value = numberdetails.VanityLevels.Description });
+                            parameterList.Add(new EventParam() { Name = "MSISDN", Value = numberdetails.BookedNumber });
+
+
+
+                            notification.CallNotification("CreditCard/ConfirmRegistrationPayFort", numberdetails.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "NEMRegisterCardWithRecharge");
+
+
+
+                        };
+                    }
+                }
+
+            }
+            return true;
         }
 
     }
