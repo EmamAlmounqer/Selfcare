@@ -1277,6 +1277,10 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
+                        case 7:
+                            HttpClientContext.Add("ResponseCode", "SMSReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);

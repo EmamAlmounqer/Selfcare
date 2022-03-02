@@ -176,7 +176,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                if (Response.NumberDetails.IsNumberPaid)
+                {
+                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                }
+                else
+                {
+                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                }
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 if (Response.NumberDetails.MSISDN == null)
@@ -229,7 +236,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
                     Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
+
                 }
+
+
 
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -244,7 +254,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-                
+
 
 
 
