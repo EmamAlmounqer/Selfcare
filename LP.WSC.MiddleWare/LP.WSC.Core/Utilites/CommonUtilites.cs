@@ -2201,15 +2201,19 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPending:
                                 if (SimActivated == true)
                                     break;
-                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0))
+                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == false))
                                 {
-                                    if ((db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == true && db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevelId == 0))))
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    else flowStatusFlags.Add(item.FlagsName, true);
-                                    break;
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevels.Price != 0))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+
                                 }
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
+
+
                                 break;
 
                             case (int)FlowStatusFlags.UserContactSubmitted:
@@ -2282,7 +2286,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if ( db.UserSelectedPlan.Any(x=>x.RegId==RegId && x.ServicePaymentId!=null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.ServicePaymentId != null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2726,7 +2730,7 @@ namespace LP.WSC.Core.Utilites
                 //    Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
                 //}
                 #region CheckDeliveryInfo
-               // bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+                // bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
                 bool IsTripEnded = false;
                 bool isSocialLogin = false;
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
@@ -4160,7 +4164,7 @@ namespace LP.WSC.Core.Utilites
         CreditCardPayPal = 3,
         ApplePay = 4,
         COD = 5,
-        KNet=6
+        KNet = 6
 
     }
 
