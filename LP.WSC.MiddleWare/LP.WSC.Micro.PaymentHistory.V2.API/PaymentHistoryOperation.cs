@@ -130,6 +130,12 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                     try
                     {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+
+                        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                        Client.ClientCredentials.UserName.Password = _activationPassword;
+
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
                         ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
