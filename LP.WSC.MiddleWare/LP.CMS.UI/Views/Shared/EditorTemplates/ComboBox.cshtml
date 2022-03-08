@@ -1,7 +1,0 @@
-﻿@Html.CMSComboBox(m => m,
-ID: ViewData["ID"].ToString(),
-URL: ViewData["URL"].ToString(),
-ChangeEvent: "eKendo.grid.comboBox.changeEvent",
-requestStartEvent: "eKendo.comboBox.requestStartEvent",
-htmlAttributes: CMSGrid.GetHtmlAttributes(ViewData["Required"], ViewData["Localized"]),
-AdditionalData: ViewData["AdditionalData"] == null ? "" : ViewData["AdditionalData"].ToString())

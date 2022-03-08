@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="SCAPI.Rest.AccountManagementAPI" CodeBehind="AccountManagementAPI.svc.cs" %>

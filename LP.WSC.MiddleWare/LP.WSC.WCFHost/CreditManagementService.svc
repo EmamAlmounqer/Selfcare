@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="LP.WSC.BusinessServices.Services.CreditManagementService" CodeBehind="CreditManagementService.cs" %>

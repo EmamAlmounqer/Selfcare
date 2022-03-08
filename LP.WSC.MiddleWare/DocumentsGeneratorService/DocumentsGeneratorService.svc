@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="DocumentsGeneratorService.DocumentsGeneratorService" CodeBehind="DocumentsGeneratorService.svc.cs" %>

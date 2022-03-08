@@ -1,3 +1,0 @@
-﻿@(Html.Kendo().DropDownListFor(m => m).OptionLabel(CommonWords.SelectValue)
-.BindTo((SelectList)ViewData[ViewData.TemplateInfo.GetFullHtmlFieldName("") + "_Data"])
-.Events(a => a.Change("eKendo.grid.dropdown.changeEvent").DataBound("eKendo.grid.dropdown.dataBoundEvent")))

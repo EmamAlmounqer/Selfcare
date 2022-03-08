@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="SCAPI.BundleManagementAPI" CodeBehind="BundleManagementAPI.svc.cs" %>
