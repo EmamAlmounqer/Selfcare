@@ -206,8 +206,14 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
+                            //if (MSISDN != null)
+                            //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+                            //else
                             packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
+                            if (!string.IsNullOrEmpty(MSISDN))
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7,MSISDN= MSISDN }, out resultCode);
+                            else
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
                             if (MSISDN != null)
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN }, out resultCode);
                             else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter }, out resultCode);
@@ -227,9 +233,14 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
+                            //if (MSISDN != null)
+                            //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+                            //else
                             packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, PackageTypeID = 7 }, out resultCode);
-                            if (MSISDN != null)
+                            if (!string.IsNullOrEmpty(MSISDN))
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
+                            else
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
                             else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs/*, ProductCode = productCodes*/ }, out resultCode);
                         }
@@ -326,6 +337,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
                             pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
                             pack.IsEligible = PredefinedPlan.ServiceList.Select(x => x.IsEnabled).FirstOrDefault();
+                            pack.PriceDetails = PredefinedPlan.PlanPrice?.PriceDetails == null ? null : PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             AvailablePacks.Add(pack);
 
 
@@ -445,7 +457,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
                             pack.IsEligible = availableService.IsEnabled;
-
+                            pack.PriceDetails = availableService.PriceDetails == null ? null : availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             AvailablePacks.Add(pack);
 
 

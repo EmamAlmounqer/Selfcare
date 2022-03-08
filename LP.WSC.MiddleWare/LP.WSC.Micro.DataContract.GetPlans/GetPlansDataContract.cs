@@ -448,7 +448,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool? IsEligible { set; get; }
 
-
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
 
 

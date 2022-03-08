@@ -2782,8 +2782,19 @@ namespace LP.WSC.Core.General
         
         [Description("Customer Does Not Allowed To Do Extend Suspension.")]
         [WSCEnumAttribute("-7270")]
-        CustomerDoeasNotAllowedToDoExtendSuspension,
+        CustomerDoeasNotAllowedToDoExtendSuspension,  
+        
+        [Description("Invalid Reason Id.")]
+        [WSCEnumAttribute("-7271")]
+        InvalidReasonId,
 
+        [Description("Port In Process Not Completed.")]
+        [WSCEnumAttribute("-7272")]
+        PortInProcessNotCompleted,    
+        
+        [Description("Not Valid Subscription Type For Termination.")]
+        [WSCEnumAttribute("-7273")]
+        NotValidSubscriptionTypeForTermination,
 
     }
 

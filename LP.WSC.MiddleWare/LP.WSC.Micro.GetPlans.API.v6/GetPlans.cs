@@ -1128,9 +1128,10 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         foreach (CustomerService ContentService in ListOfContentServices)
                         {
-                            if (CurrentPlansResponseobj.ContentServices.Any(x => x.CurrentPlans.Any(y => y.Type == ContentService.ServiceType.ToString())))
+                            var oContentService = CurrentPlansResponseobj.ContentServices.FirstOrDefault(x => x.CurrentPlans.Any(y => y.ChargingType == ContentService.ServiceChargingType.ToString() && y.Type == ContentService.ServiceType.ToString()) /*&& x.ServiceType == ContentService.ServiceType.ToString()*/);
+                            if (CurrentPlansResponseobj.ContentServices.Any(x => x.CurrentPlans.Any(y => y.Type == ContentService.ServiceType.ToString())) && oContentService != null)
                             {
-                                var CurrentPlan = CurrentPlansResponseobj.ContentServices.FirstOrDefault(x => x.CurrentPlans.Any(y => y.ChargingType == ContentService.ServiceChargingType.ToString())).CurrentPlans;
+                                var CurrentPlan = oContentService.CurrentPlans;
 
                                 SubscriptionContentService = new SubscriptionPlanV2();
                                 SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
