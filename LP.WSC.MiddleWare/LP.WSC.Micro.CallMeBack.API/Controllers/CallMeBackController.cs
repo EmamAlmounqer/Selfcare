@@ -15,9 +15,9 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
     public class CallMeBackController : ApiControllerMaster
     {
 
-        [Route("Submit")]
+        [Route("DestionationNumber")]
         [HttpPost]
-        public AddDestionationNumbersResponse Submit(string DestionationNumber)
+        public AddDestionationNumbersResponse AddDestionationNumbers(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", DestionationNumber } };
