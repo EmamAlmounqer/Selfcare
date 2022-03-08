@@ -806,6 +806,9 @@
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanPricePerProduct.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanRefund.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -822,6 +825,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSuspensionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PredefinedPlan.datasource">
@@ -871,6 +877,25 @@
     <None Include="Service References\PlanServices\PlanService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlanServices\PlanService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService2.wsdl" />
     <None Include="Service References\PlanServices\PlanService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -914,7 +939,7 @@
     <None Include="Service References\POPlanServices\Arrays1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays12.xsd">
+    <None Include="Service References\POPlanServices\Arrays2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
@@ -966,9 +991,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSuspensionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">
@@ -1024,35 +1046,44 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\service12.wsdl" />
-    <None Include="Service References\POPlanServices\service12.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Service References\POPlanServices\service2.wsdl" />
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service1.xsd">
+    <None Include="Service References\POPlanServices\service21.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">
+    <None Include="Service References\POPlanServices\service24.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service5.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic14.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.Common12.xsd">
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes12.xsd">
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
@@ -1229,6 +1260,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\PlanServices\PlanService1.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />

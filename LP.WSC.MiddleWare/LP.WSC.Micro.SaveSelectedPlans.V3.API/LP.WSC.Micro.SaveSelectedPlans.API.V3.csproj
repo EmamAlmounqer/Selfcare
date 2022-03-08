@@ -360,13 +360,46 @@
     <Content Include="Connected Services\PromotionService\LP.WSC.Micro.SaveSelectedPlans.API.PromotionService.PromotionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\PromotionService\PromotionService.disco" />
     <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService\PromotionService1.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService11.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService55.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService56.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService57.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService58.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService59.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\PromotionService\PromotionService1.disco" />
+    <None Include="Connected Services\PromotionService\PromotionService11.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -444,22 +477,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ActivationService\ActivationService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
-    <None Include="Connected Services\PromotionService\PromotionService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
       <SubType>Designer</SubType>
     </None>
     <Content Include="LoggingConfiguration.config" />

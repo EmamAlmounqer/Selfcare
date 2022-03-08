@@ -22,12 +22,12 @@
     <MetadataSource Address="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Get3.xsd" MetadataType="Schema" ID="44eba164-e2ff-4aa7-9957-6716b7750973" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd1" />
-    <MetadataFile FileName="Get2.wsdl" MetadataType="Wsdl" ID="b3b1f7be-044b-4257-9028-6e2e753a4f9d" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl" />
-    <MetadataFile FileName="Get4.xsd" MetadataType="Schema" ID="a55f719e-2a31-44e7-a5ce-198e668ea1a7" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd0" />
-    <MetadataFile FileName="Get1.disco" MetadataType="Disco" ID="9f39c43f-0e0e-4fc0-91f8-8397f82ebd0c" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?disco" />
-    <MetadataFile FileName="Get3.wsdl" MetadataType="Wsdl" ID="79c219c2-4fd9-4479-8a82-b74b7660822b" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="Get5.xsd" MetadataType="Schema" ID="675bbfae-1390-47da-b14e-048f4d49fe95" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd2" />
+    <MetadataFile FileName="Get3.xsd" MetadataType="Schema" ID="ef81e1e7-2648-4fd7-9eac-34a2b65f47da" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd1" />
+    <MetadataFile FileName="Get2.wsdl" MetadataType="Wsdl" ID="6eb1adae-3997-48e5-a40f-42bbcbc53dc4" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl" />
+    <MetadataFile FileName="Get4.xsd" MetadataType="Schema" ID="e2de0770-69e3-4464-9f3d-7001b74ee8e4" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd0" />
+    <MetadataFile FileName="Get1.disco" MetadataType="Disco" ID="bd23f18a-f34d-42f6-844a-4a4b3dc8a309" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?disco" />
+    <MetadataFile FileName="Get3.wsdl" MetadataType="Wsdl" ID="671d2e6a-7aaf-4e05-9676-9d6f78063cc0" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="Get5.xsd" MetadataType="Schema" ID="48ec68e0-1437-4ddd-bc81-fa701d5a260a" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

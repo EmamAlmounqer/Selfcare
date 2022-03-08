@@ -1826,8 +1826,6 @@ namespace LP.WSC.Micro.Family
                                        
                                     }
                                 }
-                                
-
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }
@@ -1932,7 +1930,7 @@ namespace LP.WSC.Micro.Family
                     Results.AgeRanges = new List<AgeRanges>();
                     foreach (AgeRangeLookup item in lstAgeRangeLookup)
                     {
-                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange,IsPreselected=item.IsPreselected });
+                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange, IsPreselected = item.IsPreselected });
                     }
                 }
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

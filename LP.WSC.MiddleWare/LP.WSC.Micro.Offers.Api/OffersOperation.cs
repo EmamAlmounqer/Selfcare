@@ -52,7 +52,13 @@ namespace LP.WSC.Micro.Offers.Api
                         }
 
                         NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID);
+                        if (NumbersDetails == null)
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                            return Response;
+                        }
                         lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID).ToList();
+
                     }
 
 
@@ -61,7 +67,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                     //Esim ESIM_DOUBLE_DATA Data  check
-                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId==24))
+                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24))
                     {
 
 
@@ -135,7 +141,7 @@ namespace LP.WSC.Micro.Offers.Api
                             bool _IsApplied = false;
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                int? Promo = OffersList.FirstOrDefault(x=>x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24).PromotionId;
+                                int? Promo = OffersList.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24).PromotionId;
 
                                 if (lstApplayedOffer.Where(x => x.PromotionId == Promo) != null && lstApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {

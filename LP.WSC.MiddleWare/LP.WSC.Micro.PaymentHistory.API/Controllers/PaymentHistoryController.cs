@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
         /// <returns></returns>
         [Route("GetSpendingTransactions")]
         [HttpGet]
-        public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
+        public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)    
         {
 
             var outParam = new Dictionary<string, object>();

@@ -1,9 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/Arrays" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:complexType name="ArrayOfint">
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="PromotionBenefit">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="int" type="xs:int" />
+      <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BonusAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BonusPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
+      <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+      <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewablePackage" nillable="true" type="tns:RenewablePackage" />
+      <xs:element minOccurs="0" name="SchedulingType" type="tns:ScheduledCustomerPromotionType" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfint" nillable="true" type="tns:ArrayOfint" />
+  <xs:element name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+  <xs:complexType name="ArrayOfPlanPriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanPriceDiscount" nillable="true" type="tns:PlanPriceDiscount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlanPriceDiscount" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
+  <xs:complexType name="PlanPriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ExcludedFromRefund" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanPriceDiscount" nillable="true" type="tns:PlanPriceDiscount" />
+  <xs:complexType name="PlanDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AlreadyStarted" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AlreadyUsed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Commitment" type="xs:int" />
+      <xs:element minOccurs="0" name="Duration" type="xs:double" />
+      <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:long" />
+      <xs:element minOccurs="0" name="WalletTopupTriggerValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanDTO" nillable="true" type="tns:PlanDTO" />
+  <xs:complexType name="PromotionDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+  <xs:complexType name="RenewablePackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RemaningfRenewals" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q1:ArrayOfint" />
+      <xs:element minOccurs="0" name="TotalRenewals" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RenewablePackage" nillable="true" type="tns:RenewablePackage" />
+  <xs:simpleType name="ScheduledCustomerPromotionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NextRenew" />
+      <xs:enumeration value="LastRenew" />
+      <xs:enumeration value="Immediate" />
+      <xs:enumeration value="Expired" />
+      <xs:enumeration value="InActive" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
+  <xs:complexType name="ArrayOfPromotionBenefit">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotionBenefit" nillable="true" type="tns:ArrayOfPromotionBenefit" />
+  <xs:complexType name="PromotionDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PromotionAttributes" nillable="true" type="tns:ArrayOfAttribute" />
+      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+      <xs:element minOccurs="0" name="PromotionSubscription" nillable="true" type="tns:PromotionSubscription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionDetails" nillable="true" type="tns:PromotionDetails" />
+  <xs:complexType name="ArrayOfAttribute">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Attribute" nillable="true" type="tns:Attribute" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAttribute" nillable="true" type="tns:ArrayOfAttribute" />
+  <xs:complexType name="Attribute">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Attribute" nillable="true" type="tns:Attribute" />
+  <xs:complexType name="PromotionSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BonusAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BonusPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+      <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="RemainingDays" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RemaningCycles" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionSubscription" nillable="true" type="tns:PromotionSubscription" />
 </xs:schema>

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.MGM.API.ActivationService {
+namespace LP.WSC.Micro.MGM.ActivationService {
     using System.Runtime.Serialization;
     using System;
     
@@ -1116,55 +1116,55 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
         System.Threading.Tasks.Task<float> AccountBalanceAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/IDTypeList", ReplyAction="http://tempuri.org/IGet/IDTypeListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.IDType[] IDTypeList();
+        LP.WSC.Micro.MGM.ActivationService.IDType[] IDTypeList();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/IDTypeList", ReplyAction="http://tempuri.org/IGet/IDTypeListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IDType[]> IDTypeListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IDType[]> IDTypeListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/GenderList", ReplyAction="http://tempuri.org/IGet/GenderListResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.GenderDataContract[] GenderList();
+        LP.WSC.Micro.MGM.ActivationService.GenderDataContract[] GenderList();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/GenderList", ReplyAction="http://tempuri.org/IGet/GenderListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GenderDataContract[]> GenderListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GenderDataContract[]> GenderListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetails", ReplyAction="http://tempuri.org/IGet/ActivationDetailsResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetails(string imsi);
+        LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetails(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetails", ReplyAction="http://tempuri.org/IGet/ActivationDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsAsync(string imsi);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsAsync(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/SubscriptionTypes", ReplyAction="http://tempuri.org/IGet/SubscriptionTypesResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.SubscriptionType[] SubscriptionTypes();
+        LP.WSC.Micro.MGM.ActivationService.SubscriptionType[] SubscriptionTypes();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/SubscriptionTypes", ReplyAction="http://tempuri.org/IGet/SubscriptionTypesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.SubscriptionType[]> SubscriptionTypesAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.SubscriptionType[]> SubscriptionTypesAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByMSISDN", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByMSISDNResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByMSISDN(string msisdn);
+        LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByMSISDN(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByMSISDN", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByMSISDNResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByMSISDNAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByMSISDNAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNo", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNoResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByNobillAccountNo(int accountNo);
+        LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByNobillAccountNo(int accountNo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNo", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNoResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByNobillAccountNoAsync(int accountNo);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByNobillAccountNoAsync(int accountNo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerId", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerIdResponse")]
-        LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByNobillCustomerId(int customerId);
+        LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByNobillCustomerId(int customerId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerId", ReplyAction="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByNobillCustomerIdAsync(int customerId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByNobillCustomerIdAsync(int customerId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IGetChannel : LP.WSC.Micro.MGM.API.ActivationService.IGet, System.ServiceModel.IClientChannel {
+    public interface IGetChannel : LP.WSC.Micro.MGM.ActivationService.IGet, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class GetClient : System.ServiceModel.ClientBase<LP.WSC.Micro.MGM.API.ActivationService.IGet>, LP.WSC.Micro.MGM.API.ActivationService.IGet {
+    public partial class GetClient : System.ServiceModel.ClientBase<LP.WSC.Micro.MGM.ActivationService.IGet>, LP.WSC.Micro.MGM.ActivationService.IGet {
         
         public GetClient() {
         }
@@ -1193,59 +1193,59 @@ namespace LP.WSC.Micro.MGM.API.ActivationService {
             return base.Channel.AccountBalanceAsync(msisdn);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.IDType[] IDTypeList() {
+        public LP.WSC.Micro.MGM.ActivationService.IDType[] IDTypeList() {
             return base.Channel.IDTypeList();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.IDType[]> IDTypeListAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.IDType[]> IDTypeListAsync() {
             return base.Channel.IDTypeListAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.GenderDataContract[] GenderList() {
+        public LP.WSC.Micro.MGM.ActivationService.GenderDataContract[] GenderList() {
             return base.Channel.GenderList();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.GenderDataContract[]> GenderListAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.GenderDataContract[]> GenderListAsync() {
             return base.Channel.GenderListAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetails(string imsi) {
+        public LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetails(string imsi) {
             return base.Channel.ActivationDetails(imsi);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsAsync(string imsi) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsAsync(string imsi) {
             return base.Channel.ActivationDetailsAsync(imsi);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.SubscriptionType[] SubscriptionTypes() {
+        public LP.WSC.Micro.MGM.ActivationService.SubscriptionType[] SubscriptionTypes() {
             return base.Channel.SubscriptionTypes();
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.SubscriptionType[]> SubscriptionTypesAsync() {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.SubscriptionType[]> SubscriptionTypesAsync() {
             return base.Channel.SubscriptionTypesAsync();
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByMSISDN(string msisdn) {
+        public LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByMSISDN(string msisdn) {
             return base.Channel.ActivationDetailsByMSISDN(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByMSISDNAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByMSISDNAsync(string msisdn) {
             return base.Channel.ActivationDetailsByMSISDNAsync(msisdn);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByNobillAccountNo(int accountNo) {
+        public LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByNobillAccountNo(int accountNo) {
             return base.Channel.ActivationDetailsByNobillAccountNo(accountNo);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByNobillAccountNoAsync(int accountNo) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByNobillAccountNoAsync(int accountNo) {
             return base.Channel.ActivationDetailsByNobillAccountNoAsync(accountNo);
         }
         
-        public LP.WSC.Micro.MGM.API.ActivationService.Activation ActivationDetailsByNobillCustomerId(int customerId) {
+        public LP.WSC.Micro.MGM.ActivationService.Activation ActivationDetailsByNobillCustomerId(int customerId) {
             return base.Channel.ActivationDetailsByNobillCustomerId(customerId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.API.ActivationService.Activation> ActivationDetailsByNobillCustomerIdAsync(int customerId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MGM.ActivationService.Activation> ActivationDetailsByNobillCustomerIdAsync(int customerId) {
             return base.Channel.ActivationDetailsByNobillCustomerIdAsync(customerId);
         }
     }

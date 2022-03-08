@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.Loyalty;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -22,9 +23,14 @@ namespace LP.WSC.Micro.Loyalty.API
         private string BaseURL = ConfigurationManager.AppSettings["BasicAuthURL"].ToString();
         private string Username = ConfigurationManager.AppSettings["BasicAuthUsername"].ToString();
         private string Password = ConfigurationManager.AppSettings["BasicAuthPassword"].ToString();
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
         public async Task<dynamic> getDashboardDataAsync(string MSISDN, string Latitude, string Longitude, string apikey)
         {
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             getDashboardDataResponse Result = new getDashboardDataResponse();
 
             var param = new Dictionary<string, object>();
@@ -32,7 +38,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -96,13 +102,16 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getMyVoucherListAsync(string MSISDN, string Latitude, string Longitude, string apikey)
         {
             getMyVoucherListResponse Result = new getMyVoucherListResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getMyVoucherList");
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -148,13 +157,16 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> totalSavingsAsync(string MSISDN, string Latitude, string Longitude, string apikey)
         {
             totalSavingsResponse Result = new totalSavingsResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "totalSavings");
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -203,14 +215,17 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> saveFeedbackAsync(string MSISDN, string feedbackContent, string Latitude, string Longitude, string apikey)
         {
             saveFeedbackResponse Result = new saveFeedbackResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "saveFeedback");
             param.Add("MSISDN", MSISDN);
             param.Add("feedbackContent", feedbackContent);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -245,7 +260,10 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> addToFavoriteAsync(string MSISDN, int offerID, int favStatus, string Latitude, string Longitude, string apikey)
         {
             addToFavoriteResponse Result = new addToFavoriteResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "addToFavorite");
             param.Add("MSISDN", MSISDN);
@@ -253,7 +271,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("favStatus", favStatus);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -296,7 +314,10 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getOffersAsync(string MSISDN, int categoryID, int offerFilter, int offerSort, string pageNumber, string noOfRecords, string Latitude, string Longitude, string apikey)
         {
             getOffersResponse Result = new getOffersResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getOffers");
             param.Add("MSISDN", MSISDN);
@@ -305,7 +326,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("offerSort", offerSort);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -387,14 +408,17 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getCategoryOfferDetailsAsync(string MSISDN, int offerID, string Latitude, string Longitude, string apikey)
         {
             getCategoryOfferDetailsResponse Result = new getCategoryOfferDetailsResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getCategoryOfferDetails");
             param.Add("MSISDN", MSISDN);
             param.Add("offerID", offerID);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -483,13 +507,16 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getFavouriteOfferAsync(string MSISDN, string pageNumber, string noOfRecords, string Latitude, string Longitude, string apikey)
         {
             getFavouriteOfferResponse Result = new getFavouriteOfferResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getFavouriteOffer");
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -544,7 +571,10 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getNearByOffersAsync(string MSISDN, string Latitude, string Longitude, string apikey)
         {
             getNearByOffersResponse Result = new getNearByOffersResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getNearByOffers");
             param.Add("MSISDN", MSISDN);
@@ -596,14 +626,17 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> searchOffersAsync(string MSISDN, string searchKey, string pageNumber, string noOfRecords, string Latitude, string Longitude, string apikey)
         {
             searchOffersResponse Result = new searchOffersResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "searchOffers");
             param.Add("MSISDN", MSISDN);
             param.Add("searchKey", searchKey);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             if (!(string.IsNullOrEmpty(pageNumber) || pageNumber.Trim() == "0"))
             {
@@ -658,14 +691,17 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getAppVoucherAsync(string MSISDN, int offerID, string Latitude, string Longitude, string apikey)
         {
             getAppVoucherResponse Result = new getAppVoucherResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getAppVoucher");
             param.Add("MSISDN", MSISDN);
             param.Add("offerID", offerID);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
 
             string response = await PostURL(param);
@@ -712,7 +748,10 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> appVoucherRedeemAsync(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey)
         {
             appVoucherRedeemResponse Result = new appVoucherRedeemResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "appVoucherRedeem");
             param.Add("MSISDN", MSISDN);
@@ -721,7 +760,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("outletPin", outletPin);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -766,13 +805,16 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> getCountryListAsync(string MSISDN, string Latitude, string Longitude, string apikey)
         {
             getCountryListResponse Result = new getCountryListResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getCountryList");
             param.Add("MSISDN", MSISDN);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -817,7 +859,10 @@ namespace LP.WSC.Micro.Loyalty.API
         public async Task<dynamic> addReviewRatingAsync(string MSISDN, int offerID, int rating, string review, string Latitude, string Longitude, string apikey)
         {
             addReviewRatingResponse Result = new addReviewRatingResponse();
-
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                MSISDN = !MSISDN.StartsWith(COUNTRY_CODE) ? CommonUtilites.AddCountryCodeToMSISDN(MSISDN) : MSISDN;
+            }
             var param = new Dictionary<string, object>();
             param.Add("xAction", "addReviewRating");
             param.Add("MSISDN", MSISDN);
@@ -826,7 +871,7 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("review", review);
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
-            param.Add("apikey", apikey);
+            param.Add("apiKey", apikey);
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);

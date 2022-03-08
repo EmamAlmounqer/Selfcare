@@ -56,12 +56,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.PromotionService {
         private bool IsApplicableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<bool> IsIncludedWithOtherPromotionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -234,32 +228,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.PromotionService {
                 if ((this.IsApplicableField.Equals(value) != true)) {
                     this.IsApplicableField = value;
                     this.RaisePropertyChanged("IsApplicable");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<bool> IsAppliedPromotionWithSameServiceType {
-            get {
-                return this.IsAppliedPromotionWithSameServiceTypeField;
-            }
-            set {
-                if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
-                    this.IsAppliedPromotionWithSameServiceTypeField = value;
-                    this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<bool> IsIncludedWithOtherPromotion {
-            get {
-                return this.IsIncludedWithOtherPromotionField;
-            }
-            set {
-                if ((this.IsIncludedWithOtherPromotionField.Equals(value) != true)) {
-                    this.IsIncludedWithOtherPromotionField = value;
-                    this.RaisePropertyChanged("IsIncludedWithOtherPromotion");
                 }
             }
         }

@@ -602,7 +602,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             foreach (var subscription in currentplan)
                             {
-
                                 List<int> listOfServices = new List<int>();
                                 IsChangeBase = false;
                                 double Remaining = subscription.RemainingBalance;
@@ -2444,7 +2443,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
 
 
-            if (currents.CustomerServices.Count > 0)
+            if (currents.CustomerServices != null && currents.CustomerServices.Count > 0)
             {
                 var GroubServeses = currents.CustomerServices.Where(y => y.SubscriptionServiceId != 0).GroupBy(x => x.SubscriptionId).ToList();
 
@@ -2660,6 +2659,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
 
+                       
                             //if(Service.QuotaInfo!=null)
                             //{
                             //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
