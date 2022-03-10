@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ec5cb28c-17ad-4c49-a14b-77acba459165" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SCConfirmDelivery.wsdl" MetadataType="Wsdl" ID="e8a079d2-4728-4b64-9570-47694594d5ed" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?wsdl" />
+    <MetadataFile FileName="ConfirmDelivery.xsd" MetadataType="Schema" ID="67ac55d1-3906-4ea9-a089-709482530be0" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?xsd=xsd3" />
+    <MetadataFile FileName="ConfirmDelivery1.xsd" MetadataType="Schema" ID="0100b820-6e9f-42b3-aba5-696449bef42a" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?xsd=xsd0" />
+    <MetadataFile FileName="ConfirmDelivery2.xsd" MetadataType="Schema" ID="09cd66fd-2152-41a7-adb5-bb7361f9fc8c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?xsd=xsd1" />
+    <MetadataFile FileName="ConfirmDelivery.disco" MetadataType="Disco" ID="3b292318-c539-483c-9374-61368ec4b8e9" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?disco" />
+    <MetadataFile FileName="ConfirmDelivery3.xsd" MetadataType="Schema" ID="7dddc82a-8dc4-44c2-b1a5-7c53c3405e72" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ConfirmDelivery/V1/ConfirmDelivery.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

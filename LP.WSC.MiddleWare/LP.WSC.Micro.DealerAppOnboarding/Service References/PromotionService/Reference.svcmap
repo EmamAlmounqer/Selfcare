@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="672a48f8-a5e7-47f6-9b2e-2928838941e0" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PromotionService.xsd" MetadataType="Schema" ID="85026646-d260-4034-b6cf-4b961edfc920" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PromotionService1.xsd" MetadataType="Schema" ID="94bea467-88ad-4254-a92d-229b369f7c73" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PromotionService2.xsd" MetadataType="Schema" ID="89110dec-24bb-4f2c-ae4e-0893bdf939ac" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PromotionService3.xsd" MetadataType="Schema" ID="f5be6164-f5ec-4d56-a4cd-82f0b5418df6" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PromotionService.wsdl" MetadataType="Wsdl" ID="e1f2f886-2e92-499d-ad49-fff684d9e1ac" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?wsdl" />
+    <MetadataFile FileName="PromotionService4.xsd" MetadataType="Schema" ID="c3bceb10-6c80-4dd1-8474-c37d7b6dc583" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PromotionService.disco" MetadataType="Disco" ID="9d30f7f8-6ca8-4794-8d32-5fefcdbdf5ac" SourceId="1" SourceUrl="http://core-be-uat.virginkuwait.internal/Virgin.SRE.Services/PromotionService.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

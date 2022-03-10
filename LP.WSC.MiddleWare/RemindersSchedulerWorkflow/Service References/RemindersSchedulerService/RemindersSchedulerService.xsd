@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/RemindersSchedulerServices/RemindersSchedulerService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RemindersSchedulerServices" />
+  <xs:element name="AddSMSTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookedNumber_Id" type="xs:int" />
+        <xs:element minOccurs="0" name="toMSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="creationDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="SMS_Template_Id" type="xs:int" />
+        <xs:element minOccurs="0" name="expiryDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="numberBookingExpiryDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddSMSTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AddSMSTransactionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddEmailTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookedNumber_Id" type="xs:int" />
+        <xs:element minOccurs="0" name="toName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="toEmail" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="creationDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="Email_Template_Id" type="xs:int" />
+        <xs:element minOccurs="0" name="expiryDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="numberBookingExpiryDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddEmailTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AddEmailTransactionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="expiryDays" type="xs:int" />
+        <xs:element minOccurs="0" name="VanityLevelID" type="xs:int" />
+        <xs:element minOccurs="0" name="Lang" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RemindersSchedulerServices" minOccurs="0" name="GetTemplateIDResult" nillable="true" type="q1:Templates" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDaysOfVanity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="expiryDays" type="xs:int" />
+        <xs:element minOccurs="0" name="VanityLevelID" type="xs:int" />
+        <xs:element minOccurs="0" name="Lang" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDaysOfVanityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetDaysOfVanityResult" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

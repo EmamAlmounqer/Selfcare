@@ -1,0 +1,23 @@
+IsSuccessful
+RequestChat
+ReqOper
+Execute
+IsSuccessful
+RequestChat
+ReqOper
+Execute
+not IsSuccessful: {"errors":[{"code":161,"advice":"Missed nickname"}]}
+
+RequestChat
+ReqOper
+Execute
+not IsSuccessful: {"errors":[{"code":161,"advice":"Missed nickname"}]}
+
+RequestChat
+ReqOper
+Execute
+IsSuccessful
+refreshChatResponse.Content: ,refreshChatResponse.IsSuccessful: False,https://10.4.1.204:8443/genesys/2/chat/chattest/
+refreshChatResponse.Content: ,refreshChatResponse.IsSuccessful: False,https://10.4.1.204:8443/genesys/2/chat/chattest/
+refreshChatResponse.Content: ,refreshChatResponse.IsSuccessful: False,https://10.4.1.204:8443/genesys/2/chat/chattest/
+refreshChatResponse.Content: {"messages":[{"from":{"nickname":"first ","participantId":1,"type":"Client"},"index":1,"type":"ParticipantJoined","utcTime":1593093588000}],"chatEnded":false,"statusCode":0,"alias":"130","secureKey":"aed9bb5dd01660bdf8dd","userId":"00825EF4ADD32AD5","chatId":"00017aF976805R19","nextPosition":2},refreshChatResponse.IsSuccessful: True, https://10.4.1.204:8443/genesys/2/chat/chattest/

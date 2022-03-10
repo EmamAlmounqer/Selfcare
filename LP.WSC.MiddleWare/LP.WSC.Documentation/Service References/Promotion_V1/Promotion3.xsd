@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.leading-point.com/WSCWebAPI/Promotion/V1" elementFormDefault="qualified" targetNamespace="http://www.leading-point.com/WSCWebAPI/Promotion/V1" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/Promotion/v1/Promotion.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Promotion" />
+  <xs:element name="ValidateAndReservePromoCode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="promoCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateAndReservePromoCodeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Promotion" minOccurs="0" name="ValidateAndReservePromoCodeResult" nillable="true" type="q1:ValidateAndReservePromoCodeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

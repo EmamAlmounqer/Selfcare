@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/Boosters/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/Boosters/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/Boosters/V1/Imports">
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd4" namespace="http://www.leading-point.com/WSCWebAPI/Boosters/V1" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IBoosterV2_GetBoosters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoosters" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetBoosters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoostersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetRecommendedBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecommendedBooster" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetRecommendedBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecommendedBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_SubscribeBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeBooster" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_SubscribeBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_ServiceTypesLowBalanceLevels_InputMessage">
+    <wsdl:part name="parameters" element="tns:ServiceTypesLowBalanceLevels" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_ServiceTypesLowBalanceLevels_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ServiceTypesLowBalanceLevelsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetUpSellingBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUpSellingBooster" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetUpSellingBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUpSellingBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetBoosterByIDs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoosterByIDs" />
+  </wsdl:message>
+  <wsdl:message name="IBoosterV2_GetBoosterByIDs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoosterByIDsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IBoosterV2">
+    <wsdl:operation name="GetBoosters">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetBoosters" message="tns:IBoosterV2_GetBoosters_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetBoostersResponse" message="tns:IBoosterV2_GetBoosters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecommendedBooster">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetRecommendedBooster" message="tns:IBoosterV2_GetRecommendedBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetRecommendedBoosterResponse" message="tns:IBoosterV2_GetRecommendedBooster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeBooster">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/SubscribeBooster" message="tns:IBoosterV2_SubscribeBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/SubscribeBoosterResponse" message="tns:IBoosterV2_SubscribeBooster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ServiceTypesLowBalanceLevels">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/ServiceTypesLowBalanceLevels" message="tns:IBoosterV2_ServiceTypesLowBalanceLevels_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/ServiceTypesLowBalanceLevelsResponse" message="tns:IBoosterV2_ServiceTypesLowBalanceLevels_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpSellingBooster">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetUpSellingBooster" message="tns:IBoosterV2_GetUpSellingBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetUpSellingBoosterResponse" message="tns:IBoosterV2_GetUpSellingBooster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBoosterByIDs">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetBoosterByIDs" message="tns:IBoosterV2_GetBoosterByIDs_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Boosters/V1/IBoosterV2/GetBoosterByIDsResponse" message="tns:IBoosterV2_GetBoosterByIDs_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

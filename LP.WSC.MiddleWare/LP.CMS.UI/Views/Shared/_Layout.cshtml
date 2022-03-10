@@ -1,0 +1,130 @@
+﻿@{
+	string lang = LangService.GetLanguageFromCookie();
+	string direction = lang == "ar" ? "rtl" : "ltr";
+	string kendoCulture = "en-GB";
+	string leftClass = direction == "rtl" ? "ml-auto" : "mr-auto";
+	string rightClass = direction == "rtl" ? "mr-auto" : "ml-auto";
+	string appVersion = ViewContext.Controller.GetType().Assembly.GetName().Version.ToString();
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@direction">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="School CMS Timetable Generator">
+    <meta name="author" content="Osama Badarneh">
+    <meta name="keyword" content="school,timetable,cms,osama,badarneh">
+    <title>@CommonWords.SystemTitle</title>
+    @*<link href="@Url.Content("~/Content/plugins/coreui-icons.min.css?v=" + @appVersion)" rel="stylesheet">*@
+    @*<link href="@Url.Content("~/Content/plugins/flag-icon.min.css?v=" + @appVersion)" rel="stylesheet">*@
+    <link href="@Url.Content("~/Content/plugins/font-awesome.min.css?v=" + @appVersion)" rel="stylesheet">
+    <link href="@Url.Content("~/Content/plugins/simple-line-icons.css?v=" + @appVersion)" rel="stylesheet">
+    <link href="@Url.Content("~/Content/plugins/style.min.css?v=" + @appVersion)" rel="stylesheet">
+    @*<link href="@Url.Content("~/Content/plugins/pace.min.css?v=" + @appVersion)" rel="stylesheet">*@
+    <link href="@Url.Content("~/Content/ajaxloader.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    @*<link href="@Url.Content("~/Content/card-view.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />*@
+    <link href="@Url.Content("~/Content/sweetalert2.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/fancybox/jquery.fancybox.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/css/jquery.dataTables.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/custom.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    @if (lang == "en")
+    {
+        <link href="@Url.Content("~/Content/css/bootstrap.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+        <link href="@Url.Content("~/Content/css/alertify.min.css?v=" + @appVersion)" rel="stylesheet">
+        <link href="@Url.Content("~/Content/css/default.min.css?v=" + @appVersion)" rel="stylesheet">
+    }
+    else
+    {
+        <link href="@Url.Content("~/Content/css/ar/bootstrap.rtl.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+        <link href="@Url.Content("~/Content/css/ar/default.rtl.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+        <link href="@Url.Content("~/Content/css/ar/alertify.rtl.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    }
+    <link href="@Url.Content("~/Content/kendo.bootstrap.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/kendo.common.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+
+    @if (lang == "en")
+    {
+        <link href="@Url.Content("~/Content/css/en/style.en.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    }
+    else
+    {
+        <link href="@Url.Content("~/Content/css/ar/kendo.rtl.min.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+        <link href="@Url.Content("~/Content/css/ar/style.ar.css?v=" + @appVersion)" rel="stylesheet" type="text/css" />
+    }
+
+    <script src="@Url.Content("~/Scripts/jquery-2.1.1.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/Extension.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jquery.serialize-object.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/coreui.min.js?v=" + @appVersion)"></script>
+    @*<script src="@Url.Content("~/Scripts/plugins/popper.min.js?v=" + @appVersion)"></script>*@
+    @*<script src="@Url.Content("~/Scripts/plugins/pace.min.js?v=" + @appVersion)"></script>*@
+    @*<script src="@Url.Content("~/Scripts/plugins/perfect-scrollbar.min.js?v=" + @appVersion)"></script>*@
+    @*<script src="@Url.Content("~/Scripts/plugins/Chart.min.js?v=" + @appVersion)"></script>
+        <script src="@Url.Content("~/Scripts/plugins/custom-tooltips.min.js?v=" + @appVersion)"></script>*@
+    <script src="@Url.Content("~/Scripts/kendo/kendo.all.min.js?v=" + @appVersion)" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/kendo/kendo.aspnetmvc.min.js?v=" + @appVersion)" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/kendo/cultures/kendo.culture." + @kendoCulture + ".min.js?v=" + @appVersion)" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/plugins/bootstrap.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/alertify.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jquery.fancybox.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/promise.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/sweetalert2.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jquery.dataTables.min.js?v=" + @appVersion)"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jquery.ajaxloader.1.5.0.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/plugins/xlsx.js?v=" + @appVersion)" type="text/javascript"></script>
+
+    <script src="@Url.Content("~/Scripts/jszip.min.js?v=" + @appVersion)" type="text/javascript"></script>
+
+    <script src="@Url.Content("~/Scripts/signalR/jquery.signalR-2.2.0.min.js")" type="text/javascript"></script>
+    <script src="~/signalr/hubs" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/Hubs/CMSHub.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/framework/cmsObjects.js?v=" + @appVersion)"></script>
+    <script language="javascript" type="text/javascript">
+        var BaseUrl = '@Url.Content("~/")';
+        var CurrentCulture = '@kendoCulture'
+        cmsLayout.sessionTimeout = @Session.Timeout;
+    </script>
+    @Html.Partial("JSDictionary")
+</head>
+<body class="app header-fixed sidebar-fixed aside-menu-fixed sidebar-lg-show" onload="cmsLayout.sessionInitialization()">
+    @Html.Partial("_HeaderMenu")
+    <div class="app-body">
+        @Html.Partial("_SideMenu")
+        <main class="main">
+            @*<!-- Breadcrumb-->
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    <li class="breadcrumb-item">
+                        <a href="#">Admin</a>
+                    </li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                    <!-- Breadcrumb Menu-->
+                    <li class="breadcrumb-menu d-md-down-none">
+                        <div class="btn-group" role="group" aria-label="Button group">
+                            <a class="btn" href="#">
+                                <i class="icon-speech"></i>
+                            </a>
+                            <a class="btn" href="./">
+                                <i class="icon-graph"></i>  Dashboard
+                            </a>
+                            <a class="btn" href="#">
+                                <i class="icon-settings"></i>  Settings
+                            </a>
+                        </div>
+                    </li>
+                </ol>*@
+            <div class="container-fluid">
+                <div class="animated fadeIn">
+                    @RenderBody()
+                </div>
+            </div>
+        </main>
+        @*@Html.Partial("_AsideMenu")*@
+    </div>
+    @Html.Partial("_Footer")
+    <script src="@Url.Content("~/Scripts/framework/document.ready.js?v=" + @appVersion)" type="text/javascript"></script>
+</body>
+</html>

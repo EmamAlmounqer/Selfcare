@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1fa078e1-fe58-425e-aca0-8a416cc83846" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PlanServices1.wsdl" MetadataType="Wsdl" ID="bad1dfff-a2dc-4e12-8a5f-b49c1e70a3f7" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?wsdl" />
+    <MetadataFile FileName="PlanServices1.disco" MetadataType="Disco" ID="9e51da66-438a-431b-95a2-d29d023b5964" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?disco" />
+    <MetadataFile FileName="PlanServices5.xsd" MetadataType="Schema" ID="1b81fc9b-ea08-4e31-8cd6-3458287e783f" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?xsd=xsd2" />
+    <MetadataFile FileName="PlanServices51.xsd" MetadataType="Schema" ID="a21326db-9bfe-4876-9a78-5358f5a0fb9b" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?xsd=xsd4" />
+    <MetadataFile FileName="PlanServices52.xsd" MetadataType="Schema" ID="e62cda76-2180-4e48-ad4c-dae4f8f3ecd0" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?xsd=xsd1" />
+    <MetadataFile FileName="PlanServices53.xsd" MetadataType="Schema" ID="01fa9501-e54b-4c41-872b-8151f4876a6a" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanServices54.xsd" MetadataType="Schema" ID="b31e7508-8fad-4a09-8e17-963d783307a1" SourceId="1" SourceUrl="http://10.6.1.225/Virgin.SubscriptionRenewal.Test/PlanServices.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

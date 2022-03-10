@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://www.leading-point.com/WSCWebAPI/Login/V1" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SCLogin" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://www.leading-point.com/WSCWebAPI/Login/V1" location="" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISCLogin_LogOut_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOut" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LogOut_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_SocialLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:SocialLogin" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_SocialLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SocialLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LogOutSession_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutSession" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LogOutSession_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_UnRegistr_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegistr" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_UnRegistr_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegistrResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LoginByDeviceID_InputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceID" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LoginByDeviceID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_GetEmailByToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailByToken" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_GetEmailByToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailByTokenResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISCLogin">
+    <wsdl:operation name="LogOut">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/LogOut" message="tns:ISCLogin_LogOut_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/LogOutResponse" message="tns:ISCLogin_LogOut_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/Login" message="tns:ISCLogin_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/LoginResponse" message="tns:ISCLogin_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SocialLogin">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/SocialLogin" message="tns:ISCLogin_SocialLogin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/SocialLoginResponse" message="tns:ISCLogin_SocialLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogOutSession">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/LogOutSession" message="tns:ISCLogin_LogOutSession_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/LogOutSessionResponse" message="tns:ISCLogin_LogOutSession_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnRegistr">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/UnRegistr" message="tns:ISCLogin_UnRegistr_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/UnRegistrResponse" message="tns:ISCLogin_UnRegistr_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginByDeviceID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/LoginByDeviceID" message="tns:ISCLogin_LoginByDeviceID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse" message="tns:ISCLogin_LoginByDeviceID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailByToken">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/GetEmailByToken" message="tns:ISCLogin_GetEmailByToken_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/GetEmailByTokenResponse" message="tns:ISCLogin_GetEmailByToken_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISCLogin" type="tns:ISCLogin">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="LogOut">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/LogOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SocialLogin">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/SocialLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogOutSession">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/LogOutSession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnRegistr">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/UnRegistr" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginByDeviceID">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/LoginByDeviceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailByToken">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/GetEmailByToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SCLogin">
+    <wsdl:port name="BasicHttpBinding_ISCLogin" binding="tns:BasicHttpBinding_ISCLogin">
+      <soap:address location="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/soap" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

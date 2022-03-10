@@ -1,0 +1,50 @@
+﻿using LP.WSC.Core.Utilites;
+using System;
+using System.Collections.Generic;
+using System.ServiceModel;
+
+namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
+{
+	[ServiceContract]
+	public interface ISCSupportService
+	{
+		[OperationContract]
+		OnboardingDetailsResponse GetOnboardingDetails(string Email);
+
+		[OperationContract]
+		CustomerDetailsResponse GetCustomerDetails(string Email);
+
+		[OperationContract]
+		SavedPlanResponse GetSavedPlan(string MSISDN);
+
+		[OperationContract]
+		BookedNumberResponseV2 GetUserBookedNumbersV2(string Email);
+
+		[OperationContract]
+		RandomNumberResponse GetRandomNumber(string email);
+
+		[OperationContract]
+		ReservationResponse NumberReservation(string email, string MSISDN);
+
+		[OperationContract]
+		VanityDetailsResponse VanityDetails(string email);
+
+		[OperationContract]
+		booleanResult CommitReservation(string Email, string MSISDN);
+
+		[OperationContract]
+		booleanResult CancelReservation(string Email, string MSISDN);
+
+		[OperationContract]
+		booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode);
+
+		[OperationContract]
+		booleanResult MNPSubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP);
+
+		[OperationContract(Name = "RegisterWithContact")]
+		RegisterResponse Register(string email, string contactNumber, string ProductCode);
+
+		[OperationContract(Name = "Payment")]
+		booleanResult Payment(string email, int transactionID);
+	}
+}

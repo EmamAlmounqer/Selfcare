@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetLookUps" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetLookUps" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/GetLookUps/V1/GetLookUps.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="GetCountryResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Country" nillable="true" type="tns:ArrayOfGetCountry" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCountryResponse" nillable="true" type="tns:GetCountryResponse" />
+  <xs:complexType name="ArrayOfGetCountry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetCountry" nillable="true" type="tns:GetCountry" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetCountry" nillable="true" type="tns:ArrayOfGetCountry" />
+  <xs:complexType name="GetCountry">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ISO_2Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ISO_3Code" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCountry" nillable="true" type="tns:GetCountry" />
+  <xs:complexType name="GetChangeNumberFeesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ChangeNumberFees" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetChangeNumberFeesResponse" nillable="true" type="tns:GetChangeNumberFeesResponse" />
+  <xs:complexType name="GetdeliveryCancellationFeesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q3:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="deliveryCancellationFee" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetdeliveryCancellationFeesResponse" nillable="true" type="tns:GetdeliveryCancellationFeesResponse" />
+  <xs:complexType name="GetCurrentDateTimeResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LocalDateTime" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UTCDateTime" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCurrentDateTimeResponse" nillable="true" type="tns:GetCurrentDateTimeResponse" />
+</xs:schema>

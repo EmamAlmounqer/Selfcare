@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="53c276c7-eaed-42c1-877a-64e1e5499705" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ExternalApis.xsd" MetadataType="Schema" ID="2b046733-566b-455e-a33c-ac3cabf4cc4a" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd5" />
+    <MetadataFile FileName="ExternalApis1.xsd" MetadataType="Schema" ID="ba735754-f9ac-4259-b944-e4641c4ed21d" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExternalApis2.xsd" MetadataType="Schema" ID="ed6cb5a3-d8f3-4d63-ba2d-eef4ff095549" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalApis3.xsd" MetadataType="Schema" ID="082a4a24-7c2a-4deb-9ddd-9208bdbabd6c" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd0" />
+    <MetadataFile FileName="SCExternalApis.wsdl" MetadataType="Wsdl" ID="c3a2ecdb-ae13-49cb-8480-3371a8baedb1" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?wsdl" />
+    <MetadataFile FileName="ExternalApis4.xsd" MetadataType="Schema" ID="b619c242-0063-4960-8ba8-14f9a90c054c" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExternalApis5.xsd" MetadataType="Schema" ID="12ff43d1-1906-484c-857b-2c50e1753273" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalApis.disco" MetadataType="Disco" ID="58590eef-306e-44b5-8d57-6e1782feba7c" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.ExternalApis/ExternalApis.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

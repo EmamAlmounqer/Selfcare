@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.CheckEmail" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.CheckEmail" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.67/WSCRestAPI/CheckEmail/v1/CheckEmail.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="CheckEmailResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Status" nillable="true" type="tns:CheckEmailStatus" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckEmailResponse" nillable="true" type="tns:CheckEmailResponse" />
+  <xs:complexType name="CheckEmailStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckEmailStatus" nillable="true" type="tns:CheckEmailStatus" />
+</xs:schema>

@@ -1,0 +1,1136 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+
+namespace LP.WSC.Core.General
+{
+    public class PaymentGateWayAPIs : IDisposable
+    {
+        #region ------------------------------- Methods :: PaymentOnline -------------------------------
+
+        public PaymentClientResponse PaymentOnline(int cardId, string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
+          string ownertown, string userip, PaymentItem[] listpaymenttypeItems, string uId)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId, false);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PaymentOnline, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + "email=" + email, ex);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: PaymentOnline -------------------------------
+
+
+        #region  ------------------------------- Methods :: PaymentOffline -------------------------------
+
+        public PaymentClientResponse PaymentOffline(int cardid, string com, string email, int paymenttransactionid, string name, string device, string msisdn, string town,
+        string userip, PaymentItem[] listpaymenttypeItems, string uId)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId, false);
+                    if (!response.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PaymentOffline", "email=" + email + ",Status=" + response.Status);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PaymentOffline, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion  ------------------------------- Methods :: PaymentOffline -------------------------------
+
+
+        #region ------------------------------- Methods :: Payment -------------------------------
+
+        public PaymentClientResponse Payment(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
+       town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    var response = client.PayByCreditCard(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PayByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        public PaymentClientResponse PaymentV2(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
+town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel, string benefited_UID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel, benefited_UID);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PayByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: Payment -------------------------------
+
+
+        #region ------------------------------- Methods :: RegisterCreditCard -------------------------------
+
+        public RegisterCreditCardResult RegisterCreditCard(string alias, string cardno, string CardType, string HolderName, string ExpiryDate, string uid)
+        {
+            try
+            {
+
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    var response = client.RegisterCreditCard(alias, cardno, CardType, HolderName, ExpiryDate, uid);
+                    if (response.Status != "9" && response.Status != "2")
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.Status);
+
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new RegisterCreditCardResult();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: RegisterCreditCard -------------------------------
+
+
+        #region ------------------------------- Methods :: GetSavedCard -------------------------------
+
+        public CreditCardRegistrationResponse GetSavedCard(string key, eCardBy keytype)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    var response = new CreditCardRegistrationResponse();
+                    //if (!response.response.IsSuccess)
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetSavedCard", "key=" + key + ",Code="+ response.response.Code+"Messge="+response.response.ErrorMessage);
+
+                    switch (keytype)
+                    {
+                        case eCardBy.Id:
+                            int cardid = Convert.ToInt32(key);
+                            response = client.GetSavedCardById(cardid);
+                            break;
+
+                        case eCardBy.PaymentTransactionId:
+                            int PaymentTransactionId = Convert.ToInt32(key);
+                            response = client.GetSavedCardByPaymentTransactionId(PaymentTransactionId);
+                            break;
+
+                        case eCardBy.Alias:
+                            response = client.GetSavedCardByAlias(key);
+                            break;
+
+                    }
+
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetSavedCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new CreditCardRegistrationResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: GetSavedCard -------------------------------
+
+
+        #region ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
+
+        public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, "false");
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new RegisterCreditCardWithVerificationResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
+
+
+        public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, false);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+
+        #region ------------------------------- Methods :: UnRegisterOldCreditCard -------------------------------
+
+        public bool UnRegisterOldCreditCard(int invalidCreditCardID, int newCreditCardID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+
+                    var response = client.UnRegisterOldCreditCard(invalidCreditCardID, newCreditCardID);
+                    //if (!response)
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UnRegisterOldCreditCard", "invalidCreditCardID=" + invalidCreditCardID + ",newCreditCardID=" + newCreditCardID);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UnRegisterOldCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+
+            }
+        }
+
+        #endregion ------------------------------- Methods :: UnRegisterOldCreditCard -------------------------------
+
+
+
+
+        #region ------------------------------- Methods :: ConfirmPaymentByOrderID -------------------------------
+
+        public bool ConfirmPaymentByOrderId(string orderId)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+
+                    var response = client.ConfirmPaymentByOrderID(orderId);
+                    //if (!response)
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ConfirmPaymentByOrderId", "orderId=" + orderId);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ConfirmPaymentByOrderID, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+            }
+        }
+
+        #endregion ------------------------------- Methods :: ConfirmPaymentByOrderID -------------------------------
+
+
+        #region ------------------------------- Methods :: CheckAndDeleteExpiredCreditCard -------------------------------
+
+        public int CheckAndDeleteExpiredCreditCard(int cardid)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+
+                    var response = client.CheckAndDeleteExpiredCreditCard(cardid);
+                    if (response != 3)
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckAndDeleteExpiredCreditCard", "cardid=" + cardid);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.CheckAndDeleteExpiredCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return 0;
+            }
+        }
+
+        #endregion ------------------------------- Methods :: CheckAndDeleteExpiredCreditCard -------------------------------
+
+
+        #region ------------------------------- Methods :: ProcessPaymentResponseFromExternalParty -------------------------------
+
+        public bool ProcessPaymentResponseFromExternalParty(string orderid, string payid, string status)
+        {
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+
+                    var response = client.ProcessPaymentResponseFromExternalParty(orderid, payid, status);
+                    //if (!response)
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalParty", "orderid=" + orderid + ",payid=" + payid + ",status=" + status);
+                    //}
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalParty, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+            }
+        }
+
+        #endregion ------------------------------- Methods :: ProcessPaymentResponseFromExternalParty -------------------------------
+
+
+        #region ------------------------------- Methods :: RefundByCreditCard -------------------------------
+
+        public PaymentClientResponse RefundByCreditCard(int paymenttransactionid, bool irefund)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.RefundByCreditCard(paymenttransactionid, irefund);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RefundByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: RefundByCreditCard -------------------------------
+        #region ------------------------------- Methods :: LogPayment -------------------------------
+
+        public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid,
+            string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.LogPayment(orderID, paymentMetodID, email, cardBrand, cardNo, alias, uid, orderDescription, items, callbackData);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RefundByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: LogPayment -------------------------------
+
+        #region ------------------------------- Methods :: GetPaymentTransactionById -------------------------------
+
+        public PaymentTransactionsResponse GetPaymentTransactionById(int paymenttransactionid)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetPaymentTransactionById(paymenttransactionid);
+
+                    //if (response != null && string.IsNullOrEmpty(response.CardNumber))
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionById", "paymenttransactionid=" + paymenttransactionid);
+                    //}
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("GetPaymentTransactionById", " ", ex);
+                return new PaymentTransactionsResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: GetPaymentTransactionById -------------------------------
+
+        #region ------------------------------- Methods :: PayByPal -------------------------------
+
+        public PaymentClientResponse PayByPal(int cardID, PaymentItem[] items)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.PayByPal(cardID, items);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PayByPal, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: GetPaymentTransactionById -------------------------------
+
+        #region ------------------------------- Methods :: CompletePayPalPayment -------------------------------
+
+        public PaymentClientResponse CompletePayPalPayment(int paymentTransactionID, string payerID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.CompletePayByPalPayment(paymentTransactionID, payerID);
+                    if ((response != null && response.CARD_ID != 0) || response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CompletePayPalPayment", "paymentTransactionID=" + paymentTransactionID + ",payerID=" + payerID);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.CompletePayPalPayment, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: GetPaymentTransactionById -------------------------------
+
+
+        #region ------------------------------- Methods :: GetCreditCardInfo -------------------------------
+
+        public CreditCardRegistrationResponse GetCreditCardInfo(int CreditID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetSavedCardById(CreditID);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCreditCardInfo", "CreditID=" + CreditID);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetCreditCardInfo, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new CreditCardRegistrationResponse();
+            }
+        }
+
+        #endregion ------------------------------- Methods :: GetCreditCardInfo -------------------------------
+
+        public CardLimit GetCardLimit(int cardid)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetCardLimit(cardid);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardLimit", "cardid=" + cardid);
+                    }
+                    return response;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetCardLimit, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new CardLimit();
+            }
+        }
+
+        public bool UpdateCardLimit(int cardid, decimal limit, eSetLimitPeriod limitPeriod)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.UpdateCardLimit(cardid, limit, limitPeriod);
+                    if (!response)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UpdateCardLimit", "cardid=" + cardid + ",limit=" + limit + ",limitPeriod=" + limitPeriod.ToString());
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UpdateCardLimit, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+            }
+        }
+
+        public bool ReplaceCreditCard(int oldCreditCardID, int newCreditCardID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.ReplaceCreditCard(oldCreditCardID, newCreditCardID);
+                    if (!response)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ReplaceCreditCard", "oldCreditCardID=" + oldCreditCardID + ",newCreditCardID=" + newCreditCardID);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ReplaceCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new bool();
+            }
+        }
+
+
+        public CreditCardRegistrationResponse ConfirmUIPaymentAsync(string orderId, string status)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.ProcessPaymentResponseFromExternalPartySync(orderId, string.Empty, status);
+                    if (response != null && response.ID == 0)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + orderId + ",status=" + status, "ID=" + response.ID);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new CreditCardRegistrationResponse();
+            }
+        }
+
+        public int[] GetCardIDByCardProperties(string firstSixDigts, string lasFourDigits, DateTime expiry)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    int[] response = client.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry);
+                    //if (response.Count() != 0)
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardIDByCardProperties", "firstSixDigts=" + firstSixDigts + ",lasFourDigits=" + lasFourDigits + ",expiry=" + expiry);
+                    //}
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetCardIDByCardProperties, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new int[] { };
+            }
+        }
+
+
+        public bool ConfirmUIPayment(string orderId, string status)
+        {
+
+            bool response = false;
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            response = paymentGateWayAPIs.ProcessPaymentResponseFromExternalParty(orderId, string.Empty, status);
+            return response;
+        }
+
+        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string PResponse)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc, PResponse);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UpdatePaymentStatus, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+            }
+        }
+
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetPaymentTransactionsAllStatuses(creditCardIDs, uid, fromDate, toDate);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatuses", "creditCardIDs=" + creditCardIDs);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "creditCardIDs=" + creditCardIDs[0].ToString(), 0);
+                return new PaymentTransaction[0];
+            }
+
+        }
+
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesWithDetails(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetPaymentTransactionsAllStatusesWithDetails(creditCardIDs, uid, fromDate, toDate);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetails", "creditCardIDs=" + creditCardIDs);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "creditCardIDs=" + creditCardIDs[0].ToString(), 0);
+                return new PaymentTransaction[0];
+            }
+
+        }
+
+
+
+        public int GetCardBlockingByBin(string cardBin)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    return client.GetCardBlockingByPin(cardBin);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardBlockingByBin", "cardBin=" + cardBin);
+                return -1;
+            }
+        }
+
+        public int GetCardBlockingById(int CardId)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    return client.GetCardBlockingByID(CardId);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardBlockingById", "cardBin=" + CardId);
+                return -1;
+            }
+        }
+
+        public List<PaymentTransaction> GetPending3DSecurePaymentTransaction(int cardId)
+        {
+            List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    paymenttransactions = client.GetPending3DSecurePaymentTransaction(cardId).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPending3DSecurePaymentTransaction", "cardId=" + cardId);
+            }
+            return paymenttransactions;
+        }
+
+
+        public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs(List<string> orderIDs)
+        {
+            List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    paymenttransactions = client.GetPaymentTransactionsByOrderIDs(orderIDs.ToArray()).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPending3DSecurePaymentTransaction", "orderIDs=" + orderIDs);
+            }
+            return paymenttransactions;
+        }
+
+
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string OrderID)
+        {
+            LP.WSC.Core.wsPaymentGateWay.PaymentTransaction paymenttransactions = new LP.WSC.Core.wsPaymentGateWay.PaymentTransaction();
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    paymenttransactions = client.GetPaymentTransactionByOrderID(OrderID);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionByOrderID", "OrderID=" + OrderID);
+            }
+            return paymenttransactions;
+        }
+
+
+
+
+        #region Method :: GetValue
+        public static string GetKeyValue(string key)
+        {
+            var value = ConfigurationManager.AppSettings.Get(key) ?? string.Empty;
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new Exception("Key did not found !" + key);
+            }
+            return value;
+        }
+        #endregion Method :: GetValue
+
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
+        }
+
+
+        private void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
+        {
+            try
+            {
+                using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+                {
+                    Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PRTGAndCriticalError", "ex=" + ex.ToString());
+            }
+        }
+
+
+        public int AcurierPaymnetResponseCode(string Acurier_Response_Code)
+        {
+            switch (Acurier_Response_Code)
+            {
+                case "00":
+                case "0":
+                    return 0; //Success
+                case "14":
+                    return -40; //Wrong Card Info
+                case "51":
+                    return -10; //Insufficient funds
+                case "54":
+                    return -50; //Card expired
+                case "57":
+                    return -60; //Bank doesn't allow online transactions
+                case "96":
+                    return -70; //Please Try Agin Later
+                case "01":
+                case "03":
+                case "04":
+                case "05":
+                case "12":
+                case "13":
+                case "15":
+                case "30":
+                case "41":
+                case "42":
+                case "43":
+                case "58":
+                case "61":
+                case "62":
+                case "65":
+                case "81":
+                case "91":
+                case "92":
+                    return -30; //Contact Your Bank
+                default:
+                    return -70; //Failure
+
+            };
+        }
+
+        #region ApplePay
+        public PaymentClientResponse RegisterWithPayment(RegisterPaymentRequest request)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterWithPayment(request);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        public PaymentClientResponse RegisterWithVerification(RegisterPaymentRequest request)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterWithVerification(request);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        public PaymentClientResponse Pay(PaymentRequest request, string msisdn)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.Pay(request);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + msisdn + "email=" + request.EmailAddresss);
+                    }
+                    return response;
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+        #endregion ApplePay
+        #region DebitCard
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.PayByDebitCardOnLine(com, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + ownertelno + "email=" + Email);
+                    }
+                    return response;
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string OrderId, string status)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.ProcessDebitCardPaymentResponse(OrderId);
+                    if (response == null || response.response.IsSuccess == false)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + OrderId + ",status=" + status);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+        #endregion DebitCard
+
+    }
+    public enum eCardBy
+    {
+        Id = 0,
+        Alias = 1,
+        PaymentTransactionId = 2
+
+    }
+
+    public enum ePaymentResponse
+    {
+        Success = 14000,
+        InsufficientFunds = 13029,
+        CardExpired = 13012,
+        TransactionBlockedByFraud = 10785,
+    }
+}

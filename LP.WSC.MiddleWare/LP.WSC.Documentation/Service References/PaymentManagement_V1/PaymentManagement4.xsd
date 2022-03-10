@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManagement" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManagement" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/PaymentManagement/V1/PaymentManagement.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="RetryPaymentResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RetryPaymentResponse" nillable="true" type="tns:RetryPaymentResponse" />
+  <xs:complexType name="SubmitPlanTransactionOnlinePaymentResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="HTML_ANSWER" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PayLoad" nillable="true" type="tns:PayLoad" />
+          <xs:element minOccurs="0" name="PaymentMethod" nillable="true" type="tns:ArrayOfPaymentMethod" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SubmitPlanTransactionOnlinePaymentResult" nillable="true" type="tns:SubmitPlanTransactionOnlinePaymentResult" />
+  <xs:complexType name="PayLoad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PayLoad" nillable="true" type="tns:PayLoad" />
+  <xs:complexType name="ArrayOfPaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPaymentMethod" nillable="true" type="tns:ArrayOfPaymentMethod" />
+  <xs:complexType name="PaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:double" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+  <xs:complexType name="ConfirmOnlinePaymentTransactionResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q3:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ConfirmOnlinePaymentTransactionResult" nillable="true" type="tns:ConfirmOnlinePaymentTransactionResult" />
+  <xs:complexType name="PaymentTransactionResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PaymentTransactionResult" nillable="true" type="tns:PaymentTransactionResult" />
+</xs:schema>

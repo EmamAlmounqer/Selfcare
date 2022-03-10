@@ -1,0 +1,779 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{09706EB6-B8BA-43AA-A2F3-54179A03D8D9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LP.WSC.BusinessLogic</RootNamespace>
+    <AssemblyName>LP.WSC.BusinessLogic</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BasicAuthenticationUsingWCF">
+      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MailChimp">
+      <HintPath>..\External\Dlls\MailChimp.dll</HintPath>
+    </Reference>
+    <Reference Include="MailChimpHelper">
+      <HintPath>..\External\Dlls\MailChimpHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.JScript" />
+    <Reference Include="Microsoft.ServiceModel.Web">
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="ServiceStack.Text">
+      <HintPath>..\External\Dlls\ServiceStack.Text.dll</HintPath>
+    </Reference>
+    <Reference Include="SocialMediaProxy">
+      <HintPath>..\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMediaProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activation" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Email\NumberBookingSendEmail.cs" />
+    <Compile Include="Modules\AccountManagement\AccountManagement.cs" />
+    <Compile Include="Modules\BundleManagement\BundleManagement.cs" />
+    <Compile Include="Modules\CreditManagement\CreditManagement.cs" />
+    <Compile Include="Modules\CustomerDetails\CustomerDetails.cs" />
+    <Compile Include="Modules\EskadeniaAPI.cs" />
+    <Compile Include="Modules\Nobill\CommonAPIs.cs" />
+    <Compile Include="Modules\Nobill\CreditManagementAPIs.cs" />
+    <Compile Include="Modules\Nobill\NobilAccountHistory.cs" />
+    <Compile Include="Modules\Nobill\NobillCustomerDetails.cs" />
+    <Compile Include="Modules\Nobill\NumberBookingAPIs.cs" />
+    <Compile Include="Modules\NumberBooking\BookingCodeGenerator.cs" />
+    <Compile Include="Modules\NumberBooking\NumberBooking.cs" />
+    <Compile Include="Modules\PayFort.cs" />
+    <Compile Include="Modules\PaymentsManagement.cs" />
+    <Compile Include="Modules\Redemption.cs" />
+    <Compile Include="Modules\RijndaelManagedEncryption.cs" />
+    <Compile Include="Modules\SecurityManagement\BasicAuthenticationHostFactory.cs" />
+    <Compile Include="Modules\SecurityManagement\ConfigurationEncryptor.cs" />
+    <Compile Include="Modules\SecurityManagement\CustomMembershipProvider.cs" />
+    <Compile Include="Modules\SecurityManagement\SecurityManagement.cs" />
+    <Compile Include="Modules\SessionsManagement\APISession.cs" />
+    <Compile Include="Modules\SessionsManagement\ClientContext.cs" />
+    <Compile Include="Modules\SessionsManagement\CustomDataOperationBehavior.cs" />
+    <Compile Include="Modules\SessionsManagement\CustomInspectorBehavior.cs" />
+    <Compile Include="Modules\SessionsManagement\CustomInspectorBehaviorExtension.cs" />
+    <Compile Include="Modules\SessionsManagement\DicCollection.cs" />
+    <Compile Include="Modules\SessionsManagement\ParameterInspection.cs" />
+    <Compile Include="Modules\SessionsManagement\VMKSAAuthentication.cs" />
+    <Compile Include="Modules\SubscriptionManagement\SubscriptionManagement.cs" />
+    <Compile Include="Modules\WSCCommon.cs" />
+    <Compile Include="Modules\WSCExceptions\WSCExceptions.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs" />
+    <Compile Include="Service References\CreditTransferService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ExtendedService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\GetPostpaidPaymentsHistoryService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ICT\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SubscriptionManagementService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SwapService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\UpdateOOBUA\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\VirginPackSimManagementService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Extension\DynamicHelper.cs" />
+    <Compile Include="Utilities\WSCUtilitie.cs" />
+    <Compile Include="Web References\AddTicketWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\DownloadBillInvoice\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\EmailProxy\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\EskaPaymentService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ExchangePricePlanWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\GetBillingPaymentDetails\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MigratePostToPreWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MigratePreToPostWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\PaymentHistory\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\PricePlanValidations\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UpdateEmailWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\VMNobillAPIs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\YouSaveWS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\System.Xml.XmlNode.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\CreditTransferService\CreditTransferService.wsdl" />
+    <None Include="Service References\CreditTransferService\CreditTransferService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditTransferService\CreditTransferService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditTransferService\CreditTransferService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditTransferService\LP.WSC.BusinessLogic.CreditTransferService.TransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditTransferService\LP.WSC.BusinessLogic.CreditTransferService.VirginTransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService.wsdl" />
+    <None Include="Service References\ExtendedService\ExtendedService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.Activation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.ActivityEx.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.ActivitySummary.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.DealerHasRightResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.GetCommisionsReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.GetSucessfullFormsDeliveryDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.IsDealerExistResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.PhysicalFormsCollection.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.QualityGrade.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.BusinessLogic.ExtendedService.SearchUserInteractionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\LP.WSC.BusinessLogic.GetPostpaidPaymentsHistoryService.Payments.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\LP.WSC.BusinessLogic.GetPostpaidPaymentsHistoryService.PaymentsResults.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\WebSelfCare.wsdl" />
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\WebSelfCare.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\WebSelfCare1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\WebSelfCare2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ICT\ICT.wsdl" />
+    <None Include="Service References\ICT\ICT.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ICT\ICT1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ICT\ICT2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ICT\LP.WSC.BusinessLogic.ICT.GetDenominationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ICT\LP.WSC.BusinessLogic.ICT.product.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\LP.WSC.BusinessLogic.SubscriptionManagementService.AvailableSubscriptions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\LP.WSC.BusinessLogic.SubscriptionManagementService.CurrentSubscriptions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\LP.WSC.BusinessLogic.SubscriptionManagementService.GetAvailableSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\LP.WSC.BusinessLogic.SubscriptionManagementService.GetCurrentSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\LP.WSC.BusinessLogic.SubscriptionManagementService.ResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\service.wsdl" />
+    <None Include="Service References\SubscriptionManagementService\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\subscriptionBusinessObject.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\VMSA.Common.ErrorHandling.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SwapService\service.wsdl" />
+    <None Include="Service References\SwapService\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SwapService\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SwapService\service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\UpdateOOBUA\UpdateOOBUAWS.wsdl" />
+    <None Include="Service References\VirginPackSimManagementService\LP.WSC.BusinessLogic.VirginPackSimManagementService.GetIMSIRangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VirginPackSimManagementService\VirginPackSimManagementService.wsdl" />
+    <None Include="Service References\VirginPackSimManagementService\VirginPackSimManagementService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VirginPackSimManagementService\VirginPackSimManagementService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VirginPackSimManagementService\VirginPackSimManagementService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\AddTicketWS\AddTicketWS.wsdl" />
+    <None Include="Web References\AddTicketWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\DownloadBillInvoice\DownloadBillInvoiceWS.wsdl" />
+    <None Include="Web References\DownloadBillInvoice\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\DownloadBillInvoice\WebServiceResultsOffileClass.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\EmailProxy\EmailSenderService.wsdl" />
+    <None Include="Web References\EmailProxy\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\EskaPaymentService\PaymentsWS.wsdl" />
+    <None Include="Web References\EskaPaymentService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ExchangePricePlanWS\ExchangePricePlanWS.wsdl" />
+    <None Include="Web References\ExchangePricePlanWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\GetBillingPaymentDetails\BillingPaymentDetailsWS.wsdl" />
+    <None Include="Web References\GetBillingPaymentDetails\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\GetBillingPaymentDetails\WebServiceResultsOfBillingPaymentDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MigratePostToPreWS\MigratePostToPreWS.wsdl" />
+    <None Include="Web References\MigratePostToPreWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\MigratePreToPostWS\MigratePreToPostWS.wsdl" />
+    <None Include="Web References\MigratePreToPostWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\PaymentHistory\PaymentHistoryWS.wsdl" />
+    <None Include="Web References\PaymentHistory\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\PaymentHistory\WebServiceResultsOfBillingPaymentHistory.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\PricePlanValidations\MSISDNSwapValidationsWS.wsdl" />
+    <None Include="Web References\PricePlanValidations\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\UpdateEmailWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\UpdateEmailWS\UpdateEmailWS.wsdl" />
+    <None Include="Web References\VMNobillAPIs\AccountData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\collectionData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\Counter.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\CustomerData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\CustomerDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\CustomerServiceData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\IDType.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\NobillCalls.wsdl" />
+    <None Include="Web References\VMNobillAPIs\PropertiesValues.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\VMNobillAPIs\SIMData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\SubscribtionData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\Voucher.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\VoucherRefill.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\YouSaveWS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\YouSaveWS\YouSaveWS.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
+      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
+      <Name>LP.Core.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.ConfigurationsInfo\LP.WSC.ConfigurationsInfo.csproj">
+      <Project>{c566f04f-513f-43b6-be5a-fffa3f4d0b90}</Project>
+      <Name>LP.WSC.ConfigurationsInfo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataContracts\LP.WSC.DataContracts.csproj">
+      <Project>{50c844d6-c547-4863-8bb6-4b629b58acf5}</Project>
+      <Name>LP.WSC.DataContracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
+      <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>
+      <Name>WCF.Validation.Engine</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://10.4.1.30/EmailProxy/EmailSenderService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\EmailProxy\</RelPath>
+      <UpdateFromURL>http://10.4.1.30/EmailProxy/EmailSenderService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_EmailProxy_EmailSenderService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.48/FRiENDiAPIs_WSC/NobillCalls.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\VMNobillAPIs\</RelPath>
+      <UpdateFromURL>http://10.4.1.48/FRiENDiAPIs_WSC/NobillCalls.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_VMNobillAPIs_NobillCalls</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/AddTicketWS.asmx%3fWSDL">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\AddTicketWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/AddTicketWS.asmx%3fWSDL</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_AddTicketWS_AddTicketWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/BillingPaymentDetailsWS.asmx%3fop=GetBillingPaymentDetails">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\GetBillingPaymentDetails\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/BillingPaymentDetailsWS.asmx%3fop=GetBillingPaymentDetails</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_GetBillingPaymentDetails_BillingPaymentDetailsWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/DownloadBillInvoiceWS.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\DownloadBillInvoice\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/DownloadBillInvoiceWS.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_DownloadBillInvoice_DownloadBillInvoiceWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\PricePlanValidations\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_PricePlanValidations_MSISDNSwapValidationsWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentHistoryWS.asmx%3fop=GetBillingPaymentHistory">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\PaymentHistory\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentHistoryWS.asmx%3fop=GetBillingPaymentHistory</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_PaymentHistory_PaymentHistoryWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentsWS.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\EskaPaymentService\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentsWS.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_EskaPaymentService_PaymentsWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/ExchangePricePlanWS.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ExchangePricePlanWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/ExchangePricePlanWS.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_ExchangePricePlanWS_ExchangePricePlanWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePostToPreWS.asmx%3fop=PostToPre">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MigratePostToPreWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePostToPreWS.asmx%3fop=PostToPre</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_MigratePostToPreWS_MigratePostToPreWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePreToPostWS.asmx%3fop=PreToPost">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MigratePreToPostWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePreToPostWS.asmx%3fop=PreToPost</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_MigratePreToPostWS_MigratePreToPostWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateEmailWS.asmx%3fop=UpdateEmail">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UpdateEmailWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateEmailWS.asmx%3fop=UpdateEmail</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_UpdateEmailWS_UpdateEmailWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/YouSaveWS.asmx%3fop=YouSaveWM">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\YouSaveWS\</RelPath>
+      <UpdateFromURL>http://10.4.1.77/Services/VMKSAServices/WebSelfCare/YouSaveWS.asmx%3fop=YouSaveWM</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_BusinessLogic_YouSaveWS_YouSaveWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\EmailProxy\EmailSenderService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Email\Images\bigImg.jpg" />
+    <Content Include="Email\Images\facebook.jpg" />
+    <Content Include="Email\Images\facebook.png" />
+    <Content Include="Email\Images\flicker.png" />
+    <Content Include="Email\Images\go.jpg" />
+    <Content Include="Email\Images\logo.jpg" />
+    <Content Include="Email\Images\map.jpg" />
+    <Content Include="Email\Images\pintrest.png" />
+    <Content Include="Email\Images\twitter.jpg" />
+    <Content Include="Email\Images\twitter.png" />
+    <Content Include="Email\Images\www.jpg" />
+    <None Include="Web References\YouSaveWS\YouSaveWS.disco" />
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\configuration.svcinfo" />
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\configuration91.svcinfo" />
+    <None Include="Service References\GetPostpaidPaymentsHistoryService\WebSelfCare.disco" />
+    <None Include="Web References\PricePlanValidations\MSISDNSwapValidationsWS.disco" />
+    <None Include="Service References\ExtendedService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ExtendedService\configuration.svcinfo" />
+    <None Include="Service References\ExtendedService\configuration91.svcinfo" />
+    <None Include="Service References\ExtendedService\ExtendedService.disco" />
+    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
+    <None Include="Web References\GetBillingPaymentDetails\BillingPaymentDetailsWS.disco" />
+    <None Include="Web References\PaymentHistory\PaymentHistoryWS.disco" />
+    <None Include="Web References\EskaPaymentService\PaymentsWS.disco" />
+    <None Include="Web References\DownloadBillInvoice\DownloadBillInvoiceWS.disco" />
+    <None Include="Service References\UpdateOOBUA\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\UpdateOOBUA\configuration.svcinfo" />
+    <None Include="Service References\UpdateOOBUA\configuration91.svcinfo" />
+    <None Include="Service References\UpdateOOBUA\UpdateOOBUAWS.disco" />
+    <None Include="Service References\VirginPackSimManagementService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\VirginPackSimManagementService\configuration.svcinfo" />
+    <None Include="Service References\VirginPackSimManagementService\configuration91.svcinfo" />
+    <None Include="Service References\VirginPackSimManagementService\VirginPackSimManagementService.disco" />
+    <None Include="Service References\CreditTransferService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\CreditTransferService\configuration.svcinfo" />
+    <None Include="Service References\CreditTransferService\configuration91.svcinfo" />
+    <None Include="Service References\CreditTransferService\CreditTransferService.disco" />
+    <None Include="Web References\UpdateEmailWS\UpdateEmailWS.disco" />
+    <None Include="Web References\ExchangePricePlanWS\ExchangePricePlanWS.disco" />
+    <None Include="Web References\MigratePreToPostWS\MigratePreToPostWS.disco" />
+    <None Include="Web References\MigratePostToPreWS\MigratePostToPreWS.disco" />
+    <None Include="Service References\SubscriptionManagementService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SubscriptionManagementService\configuration.svcinfo" />
+    <None Include="Service References\SubscriptionManagementService\configuration91.svcinfo" />
+    <None Include="Service References\SwapService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SwapService\configuration.svcinfo" />
+    <None Include="Service References\SwapService\configuration91.svcinfo" />
+    <None Include="Service References\ICT\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ICT\configuration.svcinfo" />
+    <None Include="Service References\ICT\configuration91.svcinfo" />
+    <None Include="Service References\ICT\ICT.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CreditTransferService\" />
+    <WCFMetadataStorage Include="Service References\ExtendedService\" />
+    <WCFMetadataStorage Include="Service References\GetPostpaidPaymentsHistoryService\" />
+    <WCFMetadataStorage Include="Service References\ICT\" />
+    <WCFMetadataStorage Include="Service References\SubscriptionManagementService\" />
+    <WCFMetadataStorage Include="Service References\SwapService\" />
+    <WCFMetadataStorage Include="Service References\UpdateOOBUA\" />
+    <WCFMetadataStorage Include="Service References\VirginPackSimManagementService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Email\Templates\Ar\" />
+    <Folder Include="Email\Templates\En\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

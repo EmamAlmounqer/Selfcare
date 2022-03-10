@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.SaveSelectedPlansV3" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.SaveSelectedPlansV3" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/SaveSelectedPlans/V3/SaveSelectedPlans.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="SaveSelectedPlanResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SaveSelectedPlanResponse" nillable="true" type="tns:SaveSelectedPlanResponse" />
+  <xs:complexType name="SavedPlanResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SavePlans" nillable="true" type="tns:ArrayOfSavedPlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SavedPlanResponse" nillable="true" type="tns:SavedPlanResponse" />
+  <xs:complexType name="ArrayOfSavedPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SavedPlan" nillable="true" type="tns:SavedPlan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSavedPlan" nillable="true" type="tns:ArrayOfSavedPlan" />
+  <xs:complexType name="SavedPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:float" />
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:float" />
+      <xs:element minOccurs="0" name="DiscountedPrice" type="xs:float" />
+      <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsBundle" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OriginalPrice" type="xs:float" />
+      <xs:element minOccurs="0" name="Plans" nillable="true" type="tns:ArrayOfSubscriptionType" />
+      <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:Promotion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SavedPlan" nillable="true" type="tns:SavedPlan" />
+  <xs:complexType name="ArrayOfSubscriptionType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SubscriptionType" nillable="true" type="tns:SubscriptionType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSubscriptionType" nillable="true" type="tns:ArrayOfSubscriptionType" />
+  <xs:complexType name="SubscriptionType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:float" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SubscriptionType" nillable="true" type="tns:SubscriptionType" />
+  <xs:complexType name="Promotion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Promotion" nillable="true" type="tns:Promotion" />
+</xs:schema>

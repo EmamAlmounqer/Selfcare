@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="612f659f-fca5-4d56-8a82-2cf9f32eed17" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetCurrentBalance.xsd" MetadataType="Schema" ID="c8096b52-16a3-4244-8102-f9a4a33e5055" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetCurrentBalance1.xsd" MetadataType="Schema" ID="a350ad29-7c84-4f6c-8fa4-63540e33ecfd" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?xsd=xsd0" />
+    <MetadataFile FileName="SCCurrentBalance.wsdl" MetadataType="Wsdl" ID="7fa78753-c5cb-4bdb-9e1b-fc904433b022" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?wsdl" />
+    <MetadataFile FileName="GetCurrentBalance.disco" MetadataType="Disco" ID="57647e41-8e7f-4d9c-bf6b-617ee890f412" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?disco" />
+    <MetadataFile FileName="GetCurrentBalance2.xsd" MetadataType="Schema" ID="6598c47f-95cb-4bea-81a2-52efa416f58c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetCurrentBalance3.xsd" MetadataType="Schema" ID="ee45c748-ed74-4223-8dd6-e14450041666" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UserBalance/V1/GetCurrentBalance.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

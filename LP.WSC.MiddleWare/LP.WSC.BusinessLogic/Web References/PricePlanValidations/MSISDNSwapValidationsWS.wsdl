@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://Eska/Billing/ServicesManager/VMKSA/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://Eska/Billing/ServicesManager/VMKSA/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://Eska/Billing/ServicesManager/VMKSA/">
+      <s:element name="MSISDNSwapValidations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ValidationType" type="tns:PhoneNumberActionType" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="PhoneNumberActionType">
+        <s:restriction base="s:string">
+          <s:enumeration value="PRE_POST_VALIDATIONS" />
+          <s:enumeration value="MSISDN_SWAP_VALIDATION" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="MSISDNSwapValidationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MSISDNSwapValidationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PricePlanValidations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PPLCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PricePlanValidationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PricePlanValidationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="MSISDNSwapValidationsSoapIn">
+    <wsdl:part name="parameters" element="tns:MSISDNSwapValidations" />
+  </wsdl:message>
+  <wsdl:message name="MSISDNSwapValidationsSoapOut">
+    <wsdl:part name="parameters" element="tns:MSISDNSwapValidationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsSoapIn">
+    <wsdl:part name="parameters" element="tns:PricePlanValidations" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsSoapOut">
+    <wsdl:part name="parameters" element="tns:PricePlanValidationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="MSISDNSwapValidationsHttpGetIn">
+    <wsdl:part name="PhoneNumber" type="s:string" />
+    <wsdl:part name="ValidationType" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MSISDNSwapValidationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsHttpGetIn">
+    <wsdl:part name="PhoneNumber" type="s:string" />
+    <wsdl:part name="PPLCode" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="MSISDNSwapValidationsHttpPostIn">
+    <wsdl:part name="PhoneNumber" type="s:string" />
+    <wsdl:part name="ValidationType" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MSISDNSwapValidationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsHttpPostIn">
+    <wsdl:part name="PhoneNumber" type="s:string" />
+    <wsdl:part name="PPLCode" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PricePlanValidationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:portType name="MSISDNSwapValidationsWSSoap">
+    <wsdl:operation name="MSISDNSwapValidations">
+      <wsdl:input message="tns:MSISDNSwapValidationsSoapIn" />
+      <wsdl:output message="tns:MSISDNSwapValidationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <wsdl:input message="tns:PricePlanValidationsSoapIn" />
+      <wsdl:output message="tns:PricePlanValidationsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="MSISDNSwapValidationsWSHttpGet">
+    <wsdl:operation name="MSISDNSwapValidations">
+      <wsdl:input message="tns:MSISDNSwapValidationsHttpGetIn" />
+      <wsdl:output message="tns:MSISDNSwapValidationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <wsdl:input message="tns:PricePlanValidationsHttpGetIn" />
+      <wsdl:output message="tns:PricePlanValidationsHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="MSISDNSwapValidationsWSHttpPost">
+    <wsdl:operation name="MSISDNSwapValidations">
+      <wsdl:input message="tns:MSISDNSwapValidationsHttpPostIn" />
+      <wsdl:output message="tns:MSISDNSwapValidationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <wsdl:input message="tns:PricePlanValidationsHttpPostIn" />
+      <wsdl:output message="tns:PricePlanValidationsHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MSISDNSwapValidationsWSSoap" type="tns:MSISDNSwapValidationsWSSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="MSISDNSwapValidations">
+      <soap:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/MSISDNSwapValidations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <soap:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/PricePlanValidations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MSISDNSwapValidationsWSSoap12" type="tns:MSISDNSwapValidationsWSSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="MSISDNSwapValidations">
+      <soap12:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/MSISDNSwapValidations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <soap12:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/PricePlanValidations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MSISDNSwapValidationsWSHttpGet" type="tns:MSISDNSwapValidationsWSHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="MSISDNSwapValidations">
+      <http:operation location="/MSISDNSwapValidations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <http:operation location="/PricePlanValidations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MSISDNSwapValidationsWSHttpPost" type="tns:MSISDNSwapValidationsWSHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="MSISDNSwapValidations">
+      <http:operation location="/MSISDNSwapValidations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PricePlanValidations">
+      <http:operation location="/PricePlanValidations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MSISDNSwapValidationsWS">
+    <wsdl:port name="MSISDNSwapValidationsWSSoap" binding="tns:MSISDNSwapValidationsWSSoap">
+      <soap:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MSISDNSwapValidationsWSSoap12" binding="tns:MSISDNSwapValidationsWSSoap12">
+      <soap12:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MSISDNSwapValidationsWSHttpGet" binding="tns:MSISDNSwapValidationsWSHttpGet">
+      <http:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MSISDNSwapValidationsWSHttpPost" binding="tns:MSISDNSwapValidationsWSHttpPost">
+      <http:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

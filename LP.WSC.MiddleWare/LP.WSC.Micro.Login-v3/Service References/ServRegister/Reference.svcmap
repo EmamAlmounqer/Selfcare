@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="5df6bc38-c183-4581-b48d-34cae8b6db8d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/LP.WSC.Micro.Register/Register.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Register.disco" MetadataType="Disco" ID="ddf1df01-8f98-4a64-8f42-a04dd3ef03a8" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?disco" />
+    <MetadataFile FileName="Register.xsd" MetadataType="Schema" ID="9daa47a3-0bf9-4050-8735-dddc2f200533" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?xsd=xsd1" />
+    <MetadataFile FileName="Register1.xsd" MetadataType="Schema" ID="59b334dd-1612-485b-93b8-eb6d4220836c" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?xsd=xsd0" />
+    <MetadataFile FileName="Register2.xsd" MetadataType="Schema" ID="82d8fb50-2555-4a11-bb65-d5bc76d763c2" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCRegister.wsdl" MetadataType="Wsdl" ID="43507632-8b04-4c28-80f0-2048d2d93b1a" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?wsdl" />
+    <MetadataFile FileName="Register3.xsd" MetadataType="Schema" ID="deec7651-98b8-4b2a-aff7-ec144f4eb86d" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.Register/Register.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="dd6ac65b-48fd-423f-95bd-c5a57a1d68d1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AvailableNumbers.xsd" MetadataType="Schema" ID="0fa72ea8-1c78-4a52-a5ea-c355e051473f" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?xsd=xsd4" />
+    <MetadataFile FileName="AvailableNumbers.disco" MetadataType="Disco" ID="f2c437dd-5104-4a5b-a0dd-2219643072c0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?disco" />
+    <MetadataFile FileName="AvailableNumbers1.xsd" MetadataType="Schema" ID="ea0cb5bd-5588-4dc7-ab9d-a8472406105a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?xsd=xsd1" />
+    <MetadataFile FileName="AvailableNumbers.wsdl" MetadataType="Wsdl" ID="7859386b-c6f4-47f1-88bd-aca1b0e3c57a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="AvailableNumbers2.xsd" MetadataType="Schema" ID="22cd148b-0962-4742-82dd-7e1b86b8f522" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?xsd=xsd3" />
+    <MetadataFile FileName="AvailableNumbers3.xsd" MetadataType="Schema" ID="01359028-c793-4865-8a1f-f8bd8566b1aa" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCAvailableNumbers.wsdl" MetadataType="Wsdl" ID="86ec1231-e84b-4fa6-8742-9b97b3f1b95c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?wsdl" />
+    <MetadataFile FileName="AvailableNumbers4.xsd" MetadataType="Schema" ID="95818c01-3558-4b7d-bd71-0d1e2a0baf9b" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/AvailableNumbers/v2/AvailableNumbers.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

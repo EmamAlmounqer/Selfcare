@@ -1,0 +1,42 @@
+﻿@{
+   string lang = LangService.GetLanguageFromCookie();
+}
+<header class="app-header navbar">
+    <img src="@Url.Content("~/content/images/logo.jpg")" width="200" height="53" style="margin-left: -1px;">
+    <button class="navbar-toggler sidebar-toggler d-lg-none mr-auto" type="button" data-toggle="sidebar-show">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    @if (CurrentUser.Info != null)
+    {
+        @*<button class="navbar-toggler sidebar-toggler d-md-down-none" type="button" data-toggle="sidebar-lg-show">
+                <span class="navbar-toggler-icon"></span>
+            </button>*@
+        <ul class="nav navbar-nav d-md-down-none">
+            <li class="nav-item px-3">
+                <h4>@CommonWords.SystemTitle</h4>
+            </li>
+        </ul>
+        <ul class="nav navbar-nav ml-auto" style="float:left;">
+            <li class="nav-item px-3">
+            </li>
+        </ul>
+        @*<button class="navbar-toggler aside-menu-toggler d-md-down-none" type="button" data-toggle="aside-menu-lg-show">
+                <span class="navbar-toggler-icon"></span>
+            </button>*@
+        @*<button class="navbar-toggler aside-menu-toggler d-lg-none" type="button" data-toggle="aside-menu-show">
+                <span class="navbar-toggler-icon"></span>
+            </button>*@
+        @*<a class="nav-link" href="@Url.Action("Logout", "Main")"><span id="TopMenuItemUserName" class="led-blue">@CurrentUser.Info.Name</span>  @CommonWords.Logout</a>*@
+
+        <ul class="nav navbar-nav" style="margin-right: 10px;">
+            <li class="nav-item dropdown">
+                <a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"><span id="TopMenuItemUserName" class="led-blue">@CurrentUser.Info.Name</span></a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" href="@Url.Action("Logout", "Main")">
+                        <i class="fa fa-lock"></i>  @CommonWords.Logout
+                    </a>
+                </div>
+            </li>
+        </ul>
+    }
+</header>

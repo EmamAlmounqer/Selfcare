@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="5a948d58-6132-477c-bb59-397316aa9844" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AutoRechargeDetails.xsd" MetadataType="Schema" ID="2e3113c5-4ad5-4e89-ac02-fe52c35f2a7c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?xsd=xsd1" />
+    <MetadataFile FileName="AutoRechargeDetails1.xsd" MetadataType="Schema" ID="758ee049-d1fa-44f9-9356-6d9c2699a604" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCAutoRechargeDetails.wsdl" MetadataType="Wsdl" ID="1e69402a-372a-4f25-bdf5-8bbb21fdf09c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?wsdl" />
+    <MetadataFile FileName="AutoRechargeDetails.disco" MetadataType="Disco" ID="eb0c662b-aa08-4993-99ce-d880b41af942" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?disco" />
+    <MetadataFile FileName="AutoRechargeDetails2.xsd" MetadataType="Schema" ID="e091d303-71cb-4a98-b6d6-2fe6a975dffb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?xsd=xsd0" />
+    <MetadataFile FileName="AutoRechargeDetails3.xsd" MetadataType="Schema" ID="4debf3e2-e9cd-4fa8-9727-03e883f7cef5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AutoRechargeDetails/V1/AutoRechargeDetails.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

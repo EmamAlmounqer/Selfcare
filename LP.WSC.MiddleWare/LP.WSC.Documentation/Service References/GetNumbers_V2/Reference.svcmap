@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="54ecdd4f-3af7-410a-a0a8-283443e797b5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetNumbers.disco" MetadataType="Disco" ID="c110b00a-f8bd-4a91-b890-660b5cb875e2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?disco" />
+    <MetadataFile FileName="GetNumbers.xsd" MetadataType="Schema" ID="bf1af9b4-b15a-4a47-8428-2448a6234d53" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?xsd=xsd4" />
+    <MetadataFile FileName="SCNBOGetNumbers.wsdl" MetadataType="Wsdl" ID="0ab97f62-4f4e-4c6e-b8ee-bccdec1f8583" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?wsdl" />
+    <MetadataFile FileName="GetNumbers.wsdl" MetadataType="Wsdl" ID="b94d3b11-6ace-4169-932e-0d841019fd7b" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GetNumbers1.xsd" MetadataType="Schema" ID="1ff1979e-2be7-4c50-9642-46fe7b96a8e9" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetNumbers2.xsd" MetadataType="Schema" ID="5970c892-6660-47dc-a0ac-0bb61a69386d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetNumbers3.xsd" MetadataType="Schema" ID="a7a00db2-96d5-482a-9779-06ed8af10f2b" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetNumbers4.xsd" MetadataType="Schema" ID="492845c8-a881-46b3-bd44-9e10ee0ab145" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetNumbers/v2/GetNumbers.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

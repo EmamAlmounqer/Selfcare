@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="VMKSASelfCareRestfulController.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="SelfCareWSUserName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">USSDUSER</Value>
+    </Setting>
+    <Setting Name="SelfCareWSPassword" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">P@ssw0rd123</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

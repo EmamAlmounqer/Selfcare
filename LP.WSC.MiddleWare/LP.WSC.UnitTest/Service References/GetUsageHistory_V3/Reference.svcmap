@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1a753040-5539-44e8-90cd-287f61d2515e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetUsageHistory.xsd" MetadataType="Schema" ID="fc2ed08b-a713-4fa2-9f30-d707c6af21cb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd5" />
+    <MetadataFile FileName="GetUsageHistory1.xsd" MetadataType="Schema" ID="cbc641b8-65a5-4a8c-b820-b2a293bb4fc0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCGetUsageHistory.wsdl" MetadataType="Wsdl" ID="d0cd24cb-d506-44e2-bc2f-4533068fcd98" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?wsdl" />
+    <MetadataFile FileName="GetUsageHistory2.xsd" MetadataType="Schema" ID="748cb0ac-bc5a-4937-830b-d57a726e80d8" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetUsageHistory3.xsd" MetadataType="Schema" ID="208eedea-11d9-46f9-91dc-dbaa67ffde1a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetUsageHistory4.xsd" MetadataType="Schema" ID="2c414a24-0504-42f6-93df-eec00c932761" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetUsageHistory.wsdl" MetadataType="Wsdl" ID="eb06e4f1-dd27-4cdc-b4a6-68aec01b1e3d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GetUsageHistory5.xsd" MetadataType="Schema" ID="db791c2f-1796-4f0e-9f23-3016e5661c0f" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?xsd=xsd4" />
+    <MetadataFile FileName="GetUsageHistory.disco" MetadataType="Disco" ID="6c618fb4-c3b6-413e-865b-3001852878ff" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetUsageHistory/V4/GetUsageHistory.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

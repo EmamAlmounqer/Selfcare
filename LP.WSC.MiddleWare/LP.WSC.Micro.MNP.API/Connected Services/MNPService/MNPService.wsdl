@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MNPService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/VMKSA.MNP.WebServiceHost" />
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMKSA.MNP.Manager" />
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+      <xsd:import schemaLocation="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IMNPService_GetMNPActivities_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMNPActivities" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetMNPActivities_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMNPActivitiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_CancelRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelRequests" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_CancelRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_IsAbleToCancelRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsAbleToCancelRequest" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_IsAbleToCancelRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsAbleToCancelRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_IsPortInProcessCompleted_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsPortInProcessCompleted" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_IsPortInProcessCompleted_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsPortInProcessCompletedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_SendPortInRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendPortInRequest" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_SendPortInRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendPortInRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetDonors_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDonors" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetDonors_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDonorsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetIDTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIDTypes" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetIDTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIDTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_ReturnNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReturnNumber" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_ReturnNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReturnNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_ProcessPortOutRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessPortOutRequest" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_ProcessPortOutRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessPortOutRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_UpdateReferenceNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateReferenceNumber" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_UpdateReferenceNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateReferenceNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetMNPRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMNPRequests" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetMNPRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMNPRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetWorkflowInstances_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetWorkflowInstances" />
+  </wsdl:message>
+  <wsdl:message name="IMNPService_GetWorkflowInstances_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetWorkflowInstancesResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IMNPService">
+    <wsdl:operation name="GetMNPActivities">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/GetMNPActivities" message="tns:IMNPService_GetMNPActivities_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/GetMNPActivitiesResponse" message="tns:IMNPService_GetMNPActivities_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/CancelRequests" message="tns:IMNPService_CancelRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/CancelRequestsResponse" message="tns:IMNPService_CancelRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsAbleToCancelRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/IsAbleToCancelRequest" message="tns:IMNPService_IsAbleToCancelRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/IsAbleToCancelRequestResponse" message="tns:IMNPService_IsAbleToCancelRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsPortInProcessCompleted">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/IsPortInProcessCompleted" message="tns:IMNPService_IsPortInProcessCompleted_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/IsPortInProcessCompletedResponse" message="tns:IMNPService_IsPortInProcessCompleted_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendPortInRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/SendPortInRequest" message="tns:IMNPService_SendPortInRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/SendPortInRequestResponse" message="tns:IMNPService_SendPortInRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDonors">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/GetDonors" message="tns:IMNPService_GetDonors_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/GetDonorsResponse" message="tns:IMNPService_GetDonors_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIDTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/GetIDTypes" message="tns:IMNPService_GetIDTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/GetIDTypesResponse" message="tns:IMNPService_GetIDTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReturnNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/ReturnNumber" message="tns:IMNPService_ReturnNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/ReturnNumberResponse" message="tns:IMNPService_ReturnNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPortOutRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/ProcessPortOutRequest" message="tns:IMNPService_ProcessPortOutRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/ProcessPortOutRequestResponse" message="tns:IMNPService_ProcessPortOutRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReferenceNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/UpdateReferenceNumber" message="tns:IMNPService_UpdateReferenceNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/UpdateReferenceNumberResponse" message="tns:IMNPService_UpdateReferenceNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMNPRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/GetMNPRequests" message="tns:IMNPService_GetMNPRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/GetMNPRequestsResponse" message="tns:IMNPService_GetMNPRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWorkflowInstances">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMNPService/GetWorkflowInstances" message="tns:IMNPService_GetWorkflowInstances_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMNPService/GetWorkflowInstancesResponse" message="tns:IMNPService_GetWorkflowInstances_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IMNPService" type="tns:IMNPService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetMNPActivities">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/GetMNPActivities" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelRequests">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/CancelRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsAbleToCancelRequest">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/IsAbleToCancelRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsPortInProcessCompleted">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/IsPortInProcessCompleted" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendPortInRequest">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/SendPortInRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDonors">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/GetDonors" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDTypes">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/GetIDTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnNumber">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/ReturnNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPortOutRequest">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/ProcessPortOutRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReferenceNumber">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/UpdateReferenceNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMNPRequests">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/GetMNPRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWorkflowInstances">
+      <soap:operation soapAction="http://tempuri.org/IMNPService/GetWorkflowInstances" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MNPService">
+    <wsdl:port name="BasicHttpBinding_IMNPService" binding="tns:BasicHttpBinding_IMNPService">
+      <soap:address location="http://10.4.1.52/Virgin.MNP.WebServiceHost.UAT/MNPService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

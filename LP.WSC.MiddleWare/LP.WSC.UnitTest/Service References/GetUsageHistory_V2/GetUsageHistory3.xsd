@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/GetUsageHistory/V2/GetUsageHistory.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans" />
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/GetUsageHistory/V2/GetUsageHistory.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="UsageHistorySummaryResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans" minOccurs="0" name="UsageHistorySummary" nillable="true" type="q2:ArrayOfPlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UsageHistorySummaryResponse" nillable="true" type="tns:UsageHistorySummaryResponse" />
+</xs:schema>

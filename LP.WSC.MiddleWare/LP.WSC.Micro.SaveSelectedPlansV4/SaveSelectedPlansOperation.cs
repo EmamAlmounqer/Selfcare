@@ -1,0 +1,125 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+
+namespace LP.WSC.Micro.SaveSelectedPlansV4
+{
+    public class SaveSelectedPlansOperation : OperationBase
+    {
+        public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs)
+        {
+            SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
+
+            string Email = null;
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+
+            SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+            int responseCode = -1;
+            Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else if (responseCode == 1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidselectedSubscriptionTypeIDsFormat].Result;
+                return Response;
+            }
+            if (responseCode == 2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                return Response;
+            }
+            if (responseCode == 3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return Response;
+            }
+            if (responseCode == 4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+                return Response;
+            }
+            if (responseCode == 5)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidNumberOfPlans].Result;
+                return Response;
+            }
+            if (responseCode == 6)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThisUserPayingAndSavedAPlanFromBefore].Result;
+                return Response;
+            }
+            if (responseCode == 7)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.TheNumberVanityNotSameVanityPlan].Result;
+                return Response;
+            }
+            if (responseCode == 8)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThePromoIsNotApplicableWithSocialPlan].Result;
+                return Response;
+            }
+            else
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+
+
+        public SavedPlanResponse GetSavedPlans()
+        {
+            SavedPlanResponse Response = new SavedPlanResponse();
+
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Response;
+            //}
+
+
+            SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+            int responseCode = -1;
+            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+
+            if (Response != null && responseCode == 0)
+            {
+
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
+                return Response;
+            }
+            if (responseCode == 3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+
+        }
+
+    }
+}

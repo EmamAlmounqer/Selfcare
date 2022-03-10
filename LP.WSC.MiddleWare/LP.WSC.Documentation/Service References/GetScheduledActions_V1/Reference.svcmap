@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="4d24e1c2-9932-4d26-ac26-2067bb0d3605" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetScheduledActions.xsd" MetadataType="Schema" ID="9005ebaf-ac4f-4c0d-819b-9e0ba77eac3c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd4" />
+    <MetadataFile FileName="GetScheduledActions1.xsd" MetadataType="Schema" ID="7fe2e13d-6222-4d13-8f16-3aedf1d17546" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetScheduledActions2.xsd" MetadataType="Schema" ID="353332ad-f50d-457f-a2cd-1a4cc9081355" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetScheduledActions3.xsd" MetadataType="Schema" ID="402d2606-9fdf-471a-b369-e1433b66a157" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetScheduledActions.disco" MetadataType="Disco" ID="9daab336-5a8b-4672-bf23-5306fd295ab0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?disco" />
+    <MetadataFile FileName="SCGetScheduledActions.wsdl" MetadataType="Wsdl" ID="6c76135f-d088-4d21-9259-bfe92604d179" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?wsdl" />
+    <MetadataFile FileName="GetScheduledActions4.xsd" MetadataType="Schema" ID="de5c17dd-e2d3-427c-9c1a-3f333278cdc8" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetScheduledActions.wsdl" MetadataType="Wsdl" ID="8b4a9487-2a5e-45bd-be91-ad9838e58c12" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?wsdl=wsdl0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

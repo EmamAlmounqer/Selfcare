@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ab49731a-f050-40de-b7d4-40326b054806" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="LastSuccessVideoVerification4.xsd" MetadataType="Schema" ID="9118413e-726d-47be-86cd-1f37beec7943" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd0" />
+    <MetadataFile FileName="LastSuccessVideoVerification41.xsd" MetadataType="Schema" ID="685e6a42-7110-48c6-8d17-733943a44b77" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCLastSuccessVideoVerification1.wsdl" MetadataType="Wsdl" ID="1a0cf438-4963-4b8e-8bba-7a2390bd3a87" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?wsdl" />
+    <MetadataFile FileName="LastSuccessVideoVerification42.xsd" MetadataType="Schema" ID="0d9a9df7-f9b9-40a6-989b-805b848e69e0" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd1" />
+    <MetadataFile FileName="LastSuccessVideoVerification43.xsd" MetadataType="Schema" ID="dbba4cc6-faf5-41f8-8e16-baf22c30fb0f" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd3" />
+    <MetadataFile FileName="LastSuccessVideoVerification1.disco" MetadataType="Disco" ID="5a5a5c5e-1e03-4a06-ad53-b1026dcfc2b0" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

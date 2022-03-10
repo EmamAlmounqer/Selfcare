@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ffd50c04-7761-4096-ab34-5451904d5216" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PricingServices1.disco" MetadataType="Disco" ID="8be0981d-cef4-4770-86ff-6296f3f65d7e" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?disco" />
+    <MetadataFile FileName="PricingServices5.xsd" MetadataType="Schema" ID="5cb490e9-8608-4655-9bfb-7f47d94abcd8" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" />
+    <MetadataFile FileName="PricingServices10.xsd" MetadataType="Schema" ID="148f094e-bb6c-4f4f-b9bb-a187227155ac" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" />
+    <MetadataFile FileName="PricingServices11.xsd" MetadataType="Schema" ID="893f0c59-39b7-44f9-b0fe-8f67a7c47a45" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" />
+    <MetadataFile FileName="PricingServices12.xsd" MetadataType="Schema" ID="827de4f8-aab4-43f3-b052-7092d7cc2748" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?xsd=xsd1" />
+    <MetadataFile FileName="PricingServices13.xsd" MetadataType="Schema" ID="f595f654-1567-40d6-9ecd-1a7cc5085629" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?xsd=xsd0" />
+    <MetadataFile FileName="PricingServices1.wsdl" MetadataType="Wsdl" ID="7234ca96-8217-4355-9723-7dc81f314e82" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PricingServices.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

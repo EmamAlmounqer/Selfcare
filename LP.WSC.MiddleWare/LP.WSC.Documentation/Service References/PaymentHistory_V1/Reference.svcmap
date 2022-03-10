@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="55a6aea9-65a4-4389-a6f2-382547f7a938" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SCPaymentHistory.wsdl" MetadataType="Wsdl" ID="84e4227e-7a79-4cd0-a53c-9a43663924e7" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?wsdl" />
+    <MetadataFile FileName="PaymentHistory.disco" MetadataType="Disco" ID="5b2ecfb6-94d2-4078-b78c-3b224fad5aae" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?disco" />
+    <MetadataFile FileName="PaymentHistory.xsd" MetadataType="Schema" ID="09e42974-428d-4365-bbf0-c80f0a6c400b" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?xsd=xsd0" />
+    <MetadataFile FileName="PaymentHistory1.xsd" MetadataType="Schema" ID="effd65b0-384c-4c66-a6e3-39faca002eea" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?xsd=xsd1" />
+    <MetadataFile FileName="PaymentHistory2.xsd" MetadataType="Schema" ID="d8a6e81e-3cd3-435e-acf0-526495fa9b8e" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?xsd=xsd2" />
+    <MetadataFile FileName="PaymentHistory3.xsd" MetadataType="Schema" ID="fe1aa859-f062-4837-8501-f0569e1462f6" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PaymentHistory/V1/PaymentHistory.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

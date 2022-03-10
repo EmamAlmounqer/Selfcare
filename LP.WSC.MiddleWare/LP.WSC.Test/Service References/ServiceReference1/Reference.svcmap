@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="e8a0eb1b-2fa4-4984-9f3b-3a16524b66e5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/VMKSAWCFHost/WSCAPI.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="WSCAPI5.xsd" MetadataType="Schema" ID="2296120e-7854-4cce-afe7-ba1596f45a6e" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd1" />
+    <MetadataFile FileName="WSCAPI1.wsdl" MetadataType="Wsdl" ID="294ad0f8-1209-4d55-9619-856fb53dd924" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="WSCAPI51.xsd" MetadataType="Schema" ID="1ad080c0-26c3-4efc-beff-fc3ba4b1d3fb" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd0" />
+    <MetadataFile FileName="WSCAPI52.xsd" MetadataType="Schema" ID="c48f622d-e3df-43d1-9a07-d22ed1734ac6" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd3" />
+    <MetadataFile FileName="WSCAPI53.xsd" MetadataType="Schema" ID="37ed8bbf-c5c4-4b78-9c8a-da6e008f5a7c" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd2" />
+    <MetadataFile FileName="WSCAPI1.disco" MetadataType="Disco" ID="dc4f0ff3-36eb-44d1-9d7e-cc8fa14f2d11" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?disco" />
+    <MetadataFile FileName="WCFWSCAPI1.wsdl" MetadataType="Wsdl" ID="cccbe3b7-6d86-474d-9d3b-df6e94a70514" SourceId="1" SourceUrl="http://localhost/VMKSAWCFHost/WSCAPI.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

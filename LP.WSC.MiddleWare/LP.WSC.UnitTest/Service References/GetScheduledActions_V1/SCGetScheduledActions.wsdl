@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://www.leading-point.com/WSCWebAPI/Termination/V1" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SCGetScheduledActions" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://www.leading-point.com/WSCWebAPI/Termination/V1" location="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?wsdl=wsdl0" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ScheduledActions" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISCGetScheduledActions_GetScheduledActions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledActions" />
+  </wsdl:message>
+  <wsdl:message name="ISCGetScheduledActions_GetScheduledActions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledActionsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISCGetScheduledActions">
+    <wsdl:operation name="GetScheduledActions">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCGetScheduledActions/GetScheduledActions" message="tns:ISCGetScheduledActions_GetScheduledActions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCGetScheduledActions/GetScheduledActionsResponse" message="tns:ISCGetScheduledActions_GetScheduledActions_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISCGetScheduledActions" type="tns:ISCGetScheduledActions">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetScheduledActions">
+      <soap:operation soapAction="http://tempuri.org/ISCGetScheduledActions/GetScheduledActions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SCGetScheduledActions">
+    <wsdl:port name="BasicHttpBinding_ISCGetScheduledActions" binding="tns:BasicHttpBinding_ISCGetScheduledActions">
+      <soap:address location="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc/soap" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

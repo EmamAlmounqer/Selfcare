@@ -1,0 +1,195 @@
+﻿
+@model IEnumerable<Documents_For_Url.Controllers.DocumentationDetails>
+
+<script src="~/Script/Jquery-1.10.2.min.js" type="text/javascript"></script>
+
+
+<br />
+@{
+    ViewBag.Title = "Documentation Page";
+}
+
+<h2 style="text-align:center;color:white">Documentation Page</h2>
+
+<br />
+<div id="dTGrid"></div>
+<table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Module)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Microservice)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Version)
+            </th>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.URL)
+            </th>
+            <th></th>
+        </tr>
+
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Module)
+            </td>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Microservice)
+            </td>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Version)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.APIs)
+            </td>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.URL)
+            </td>
+           
+        </tr>
+    }
+
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<div class="container-fluid">
+    <div class="row">
+        <div id="modules" class="col-xs-18 col-md-12">*@
+
+@*@(Html.Kendo().Grid<Documents_For_Url.Controllers.DocumentationDetails>()
+        .Name("modules")
+        .Columns(columns =>
+        {
+            columns.Bound(e => e.Module).Width(130);
+            //.ClientTemplate(
+            //@"<div class='customer-photo'
+            //    style='background-image: url(" + @Url.Content("~/content/web/Customers/#:data.CustomerID#.jpg") + ");'></div><div class='customer-name'>#: ContactName #</div>")
+        })
+        .AutoBind(true)
+        .Sortable()
+        .Scrollable()
+        .ClientDetailTemplateId("template")
+        .HtmlAttributes(new { style = "height:600px;" })
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(1000)
+            .Read(read => read.Action("Modules", "DocumentationPages"))
+        )
+        .Events(events => events.DataBound("dataBound"))
+)*@
+
+@*</div>
+        </div>
+    </div>*@
+@*<script id="template" type="text/kendo-tmpl">
+
+    @(Html.Kendo().Grid<Documents_For_Url.Controllers.DocumentationDetails>()
+            .Name("grid_#=Versions#") // template expression, to be evaluated in the master context
+            .Columns(columns =>
+            {
+                columns.Bound(o => o.Version).Width(110);
+
+            })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(1000)
+                .Read(read => read.Action("Versions", "DocumentationPages"))
+            )
+            .Pageable()
+            .Sortable()
+            .ToClientTemplate()
+    )
+</script>
+
+<script id="template" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<Documents_For_Url.Controllers.DocumentationDetails>()
+            .Name("grid_#=URLs#") // template expression, to be evaluated in the master context
+            .Columns(columns =>
+            {
+                columns.Bound(o => o.Microservice).Width(110);
+                columns.Bound(o => o.URL).Width(110);
+                columns.Bound(o => o.Description).Width(110);
+                columns.Bound(o => o.APIs).Width(110);
+
+            })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(1000)
+                .Read(read => read.Action("URLs", "DocumentationPages"))
+            )
+            .Pageable()
+            .Sortable()
+            .ToClientTemplate()
+    )
+</script>
+
+<script>
+    function dataBound() {
+        this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+</script>
+<script type="text/javascript">
+         function initializeMessagesLogsReportGrid(){
+
+        $("#dTGrid").kendoGrid({
+            dataBound:dataBound,
+            .Columns(columns =>
+            {
+                columns.Bound(e => e.Module).Width(130);
+                columns.Bound(e => e.Microservice).Width(130);
+
+            })
+            height: 400,
+            groupable: true,
+            sortable: true,
+            pageable:{
+                refresh: true,
+                pageSizes: true,
+                buttonCount: 5
+            },
+            dataSource: messagesLogsReportGridDataSource
+
+        });
+    }
+    var dTMessagesLogsReportGrid;
+        $(document).ready(function () {
+        initializeMessagesLogsReportGrid();
+        dTMessagesLogsReportGrid = $("#dTGrid").data("kendoGrid");
+    });
+
+</script>*@
+
+
+

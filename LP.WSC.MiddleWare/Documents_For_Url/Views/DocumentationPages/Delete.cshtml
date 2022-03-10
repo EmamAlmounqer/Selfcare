@@ -1,0 +1,96 @@
+﻿@model Documents_For_Url.DocumentationPage
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>DocumentationPage</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Module)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Module)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Module_Ordinal)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Module_Ordinal)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Microservice)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Microservice)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Microservice_Ordinal)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Microservice_Ordinal)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Version)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Version)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.API)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.API)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.API_Ordinal)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.API_Ordinal)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.URL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.URL)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

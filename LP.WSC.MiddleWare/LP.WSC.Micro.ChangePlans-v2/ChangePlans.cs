@@ -1,0 +1,194 @@
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.ChangePlans;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web;
+using VMSA.Common.ErrorHandling;
+
+namespace LP.WSC.Micro.ChangePlansV2
+{
+    public class ChangePlans
+    {
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
+        /// <summary>
+        /// ChangePlan
+        /// </summary>
+        /// <param name="MSISDN"></param>
+        /// <param name="newID"></param>
+        /// <param name="regID"></param>
+        /// <param name="result"></param>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out Core.POPlanServices.ResultCode result, out int code)
+        {
+            if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
+            {
+                result = new Core.POPlanServices.ResultCode();
+                code = -1;
+                return new List<PaymentMethod>();
+            }
+            List<int> ListIDs = newID.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            //List<PlanServices.ChangePlan> lChangePlan = new List<PlanServices.ChangePlan>();
+            //foreach (int item in ListIDs)
+            //{
+            //    lChangePlan.Add(new PlanServices.ChangePlan() { Action = PlanServices.eEditAction.Edit, ServiceId = item });
+            //}
+            decimal CrditCard = 0;
+            decimal Balance = 0;
+            List<PaymentMethod> PaymentMethodobj;
+            using (WSCEntities db = new WSCEntities())
+            {
+                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
+                if (usercrdit != null)
+                {
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
+                        {
+                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                            Client.ChangeNextPlans(MSISDN, newID.ToIntegerList(),null,0,out resultCode);
+                            //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
+                        }
+                        else
+                        {
+
+                            code = -6;
+                            result = resultCode;
+                            return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                        }
+                    }
+                    result = resultCode;
+                    code = 0;
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        code = 0;
+                        result = resultCode;
+                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        code = -1;
+                        result = resultCode;
+                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    }
+                }
+
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",Message= Saved credit card not found.");
+
+                    result = resultCode;
+                    code = 5;//Saved credit card not found.  
+                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+
+                }
+            }
+        }
+        /// <summary>
+        /// is Eligible ChangePlan
+        /// </summary>
+        /// <param name="CreditID"></param>
+        /// <param name="planId"></param>
+        /// <param name="MSISDN"></param>
+        /// <returns></returns>
+        public bool isEligibleChangePlan(int CreditID, string planId, string MSISDN,int regID)
+        {
+            var paymentgateway = new PaymentGateWayAPIs();
+            List<int> ListIDs = planId.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.OrderBy(p => p).ToList();
+            List<Service> availableServices = null;
+            LP.WSC.Core.wsPaymentGateWay.CardLimit cardLimit = null;
+            List<PlanPrice> getPackagesPricing = new List<PlanPrice>();
+            decimal planPrice = 0;
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            using (WSCEntities db = new WSCEntities())
+            {
+                using (POPlanServices client = new POPlanServices())
+                {
+                    System.Threading.Tasks.Parallel.Invoke(() => { cardLimit = paymentgateway.GetCardLimit(CreditID); },
+                   () =>
+                   {
+
+                       availableServices = client.GetServices(new ServiceRequest { ProductCode=client.GetProductCode(regID)}, out resultCode);
+                       getPackagesPricing = GetPackagesPricing(regID);
+                   });
+
+                    foreach (var plan in getPackagesPricing)
+                    {
+                    
+                        List<int> PlanIds = plan.ServiceIds.OrderBy(p => p).ToList();
+                        if (PlanIds.SequenceEqual(ListIDs) && ListIDs.Count > 0)
+                        {
+                            planPrice = plan.NetCost;
+                            break;
+                        }
+                    }
+
+                    if (planPrice <= 0)
+                    {
+                        availableServices= availableServices.Where(p => ListIDs.Contains(p.Id)).ToList();
+                        foreach (Service item in availableServices)
+                        {
+                            if (ListIDs.Any(p => p == item.Id))
+                            {
+                                planPrice += item.Cost;
+                            }
+
+                        }
+                    }
+
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        if (cardLimit != null && cardLimit.Limit > 0)
+                        {
+                            int limt = Convert.ToInt32(cardLimit.Limit);
+
+                            if (limt < planPrice)
+                            {
+                                return false;
+                            }
+                        }
+
+                    }
+                }
+            }
+            return true;
+        }
+        /// <summary>
+        /// Get Packages Pricing
+        /// </summary>
+        /// <returns></returns>
+        public List<PlanPrice> GetPackagesPricing(int regID)
+        {
+            using (POPlanServices client = new POPlanServices())
+            {
+                Core.POPlanServices.ResultCode Result;
+                List<PlanPrice> packagePriceTables;
+                
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID), out Result);
+                if (Result.MessageDetails == ResultCodeStatus.Success.ToString())
+                {
+                    return packagePriceTables;
+                }
+                return null;
+            }
+        }
+    }
+
+}
+                
+
+  

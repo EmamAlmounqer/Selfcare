@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="fe20bb89-50bb-49b8-afb1-b2f7560d1440" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SCConnect.wsdl" MetadataType="Wsdl" ID="c0a99d00-b710-4ed5-8997-bb4a8689f52e" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?wsdl" />
+    <MetadataFile FileName="Connect.disco" MetadataType="Disco" ID="5eb5c790-5f78-4b02-aabf-6412d7b38e8a" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?disco" />
+    <MetadataFile FileName="Connect.xsd" MetadataType="Schema" ID="f541a2db-6047-4fb5-9ee9-f8e1950522d2" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?xsd=xsd1" />
+    <MetadataFile FileName="Connect1.xsd" MetadataType="Schema" ID="0d06b036-a59c-401d-83c6-7b2c25b929d5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?xsd=xsd0" />
+    <MetadataFile FileName="Connect2.xsd" MetadataType="Schema" ID="758466c1-f5ba-4792-a402-fc5fdd38b88b" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?xsd=xsd2" />
+    <MetadataFile FileName="Connect3.xsd" MetadataType="Schema" ID="25846273-7929-43de-81e5-b914e5550312" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/Connect/v1/Connect.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

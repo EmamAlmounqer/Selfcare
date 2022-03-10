@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.leading-point.com/WSCWebAPI/Termination/V1" elementFormDefault="qualified" targetNamespace="http://www.leading-point.com/WSCWebAPI/Termination/V1" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetScheduledActions/v1/GetScheduledActions.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ScheduledActions" />
+  <xs:element name="GetScheduledActions">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetScheduledActionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ScheduledActions" minOccurs="0" name="GetScheduledActionsResult" nillable="true" type="q1:ScheduledActions" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

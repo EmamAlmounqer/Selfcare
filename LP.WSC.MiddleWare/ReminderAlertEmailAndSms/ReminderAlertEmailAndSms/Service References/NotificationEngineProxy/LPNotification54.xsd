@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/LP.NotificationEngine.Business" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.NotificationEngine.Business" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.225/Virgin.NotificationProxyNew/LPNotification.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.6.1.225/Virgin.NotificationProxyNew/LPNotification.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://10.6.1.225/Virgin.NotificationProxyNew/LPNotification.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:complexType name="NotificationMessage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EmailMessage" nillable="true" type="tns:EmailContant" />
+      <xs:element minOccurs="0" name="InAppNotificationMessage" nillable="true" type="tns:InAppNotificationContant" />
+      <xs:element minOccurs="0" name="NotificationType" type="tns:NotificationType" />
+      <xs:element minOccurs="0" name="PushNotificationMessage" nillable="true" type="tns:PushAppNotificationContant" />
+      <xs:element minOccurs="0" name="ScheduledEnqueueTimeUtc" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificationMessage" nillable="true" type="tns:NotificationMessage" />
+  <xs:complexType name="EmailContant">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:NotificationMessageContant">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="From" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Subject" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TemplateName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TemplateParam" nillable="true" type="tns:ArrayOfEmailTemplateParam" />
+          <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="To" nillable="true" type="q1:ArrayOfstring" />
+          <xs:element minOccurs="0" name="body" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EmailContant" nillable="true" type="tns:EmailContant" />
+  <xs:complexType name="NotificationMessageContant">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MessageId" type="ser:guid" />
+      <xs:element minOccurs="0" name="SecondNotificationType" type="tns:NotificationType" />
+      <xs:element minOccurs="0" name="WaitingToNotifyDelivery" type="xs:boolean" />
+      <xs:element minOccurs="0" name="WaitingToNotifyDeliveryPeriodInMinutes" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificationMessageContant" nillable="true" type="tns:NotificationMessageContant" />
+  <xs:simpleType name="NotificationType">
+    <xs:annotation>
+      <xs:appinfo>
+        <ActualType Name="short" Namespace="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="None">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Email">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="PushNotification">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="SMS">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="File">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="InAppNotification">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="NotificationType" nillable="true" type="tns:NotificationType" />
+  <xs:complexType name="ArrayOfEmailTemplateParam">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EmailTemplateParam" nillable="true" type="tns:EmailTemplateParam" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEmailTemplateParam" nillable="true" type="tns:ArrayOfEmailTemplateParam" />
+  <xs:complexType name="EmailTemplateParam">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EmailTemplateParam" nillable="true" type="tns:EmailTemplateParam" />
+  <xs:complexType name="InAppNotificationContant">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:NotificationMessageContant">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CallMehod" type="tns:CallMethod" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ParamValues" nillable="true" type="q2:ArrayOfTupleOfstringstringInAppParamTyperz662JZZ" />
+          <xs:element minOccurs="0" name="PostString" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Url" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="InAppNotificationContant" nillable="true" type="tns:InAppNotificationContant" />
+  <xs:simpleType name="CallMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="XMLPost" />
+      <xs:enumeration value="JsonPost" />
+      <xs:enumeration value="Get" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CallMethod" nillable="true" type="tns:CallMethod" />
+  <xs:simpleType name="InAppParamType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Header" />
+      <xs:enumeration value="Body" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InAppParamType" nillable="true" type="tns:InAppParamType" />
+  <xs:complexType name="PushAppNotificationContant">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:NotificationMessageContant">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="StartappzParam" nillable="true" type="tns:ArrayOfStartappzParam" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PushAppNotificationContant" nillable="true" type="tns:PushAppNotificationContant" />
+  <xs:complexType name="ArrayOfStartappzParam">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="StartappzParam" nillable="true" type="tns:StartappzParam" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfStartappzParam" nillable="true" type="tns:ArrayOfStartappzParam" />
+  <xs:complexType name="StartappzParam">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="app_name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="attributes" nillable="true" type="tns:StartappzParamAttributes" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="registration_ids" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element minOccurs="0" name="topic" nillable="true" type="tns:StartappzParamTopic" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StartappzParam" nillable="true" type="tns:StartappzParam" />
+  <xs:complexType name="StartappzParamAttributes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StartappzParamAttributes" nillable="true" type="tns:StartappzParamAttributes" />
+  <xs:complexType name="StartappzParamTopic">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="action" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="action_id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="details" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="type" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StartappzParamTopic" nillable="true" type="tns:StartappzParamTopic" />
+</xs:schema>

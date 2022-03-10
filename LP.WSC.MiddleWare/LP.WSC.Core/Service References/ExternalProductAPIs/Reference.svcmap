@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="de6629e8-5206-48ca-beff-fe17085cb71f" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ExternalProductAPIs1.wsdl" MetadataType="Wsdl" ID="f25d6a2a-9038-4203-acab-aaf4f80f35a1" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
+    <MetadataFile FileName="ExternalProductAPIs.disco" MetadataType="Disco" ID="4e6c704d-4db7-438d-9841-040c50e72f65" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?disco" />
+    <MetadataFile FileName="ExternalProductAPIs5.xsd" MetadataType="Schema" ID="d32b3094-46cb-4ee8-9807-b7772c1dd8c1" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExternalProductAPIs51.xsd" MetadataType="Schema" ID="87c823d9-fd65-42a2-8297-6185d5639ac9" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExternalProductAPIs52.xsd" MetadataType="Schema" ID="daff46f8-dae8-4737-a649-f69087c4b110" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalProductAPIs53.xsd" MetadataType="Schema" ID="0c30122c-d4ac-43da-997f-9309414fb3fd" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalProductAPIs54.xsd" MetadataType="Schema" ID="ebebd100-ee37-46c4-8927-08d444df3576" SourceId="1" SourceUrl="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="96823a5c-8c7d-4504-9c8b-c54f0b2c9aa1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="RechargeByVoucher.disco" MetadataType="Disco" ID="89109923-d565-427e-84b8-ab5bbbd81449" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?disco" />
+    <MetadataFile FileName="RechargeByVoucher.xsd" MetadataType="Schema" ID="d1d88c93-e859-435e-96bd-1dfe424ffdcf" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?xsd=xsd0" />
+    <MetadataFile FileName="RechargeByVoucher1.xsd" MetadataType="Schema" ID="4c6ef329-5a8a-4fe7-8717-3ad4444b22e7" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?xsd=xsd3" />
+    <MetadataFile FileName="RechargeByVoucher2.xsd" MetadataType="Schema" ID="72ad8ccf-4392-41ca-ba09-65d7bbf3c3be" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCRechargeByVoucher.wsdl" MetadataType="Wsdl" ID="a5652389-538b-453a-a6be-492d9ab88a27" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?wsdl" />
+    <MetadataFile FileName="RechargeByVoucher3.xsd" MetadataType="Schema" ID="9f9cb6dd-4108-4e5c-92bd-8451bb6050ed" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeByVoucher/v1/RechargeByVoucher.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,1475 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+using System.Runtime.Serialization;
+using System.ServiceModel.Web;
+using LP.WSC.BusinessLogic.Utilities;
+
+
+namespace LP.WSC.DataContracts
+{
+
+    public enum ResponseCode
+    {
+        [Description("User IP should be provided.")]
+        [WSCEnumAttribute("-1002")]
+        UserIPMissingError,
+        [Description("Data validation error.")]
+        [WSCEnumAttribute("-1001")]
+        DataValiationError,
+        [Description("Unknown error.")]
+        [WSCEnumAttribute("-1000")]
+        UnkonwnError,
+        [Description("Login Id Expired.")]
+        [WSCEnumAttribute("-999")]
+        LoginIdExpired,
+        [Description("Phone number already registered.")]
+        [WSCEnumAttribute("-1")]
+        PhoneNumberAlreadyRegistered,
+        [Description("Invalid mobile number.")]
+        [WSCEnumAttribute("-2")]
+        Invalidmobilenumber,
+        [Description("Undefined.")]
+        [WSCEnumAttribute("-1001")]
+        Undefined,
+        [Description("Valid.")]
+        [WSCEnumAttribute("1")]
+        Valid,
+        [Description("This email is registered in WSC")]
+        [WSCEnumAttribute("2")]
+        registeredEmail,
+        [Description("Warning")]
+        [WSCEnumAttribute("0")]
+        Warning,
+        [Description("Not registered in WSC.")]
+        [WSCEnumAttribute("-3")]
+        NotRegisteredInWSC,
+        [Description("Valid virgin user.")]
+        [WSCEnumAttribute("3")]
+        ValidVirginUser,
+        [Description("InValid Phone Number.")]
+        [WSCEnumAttribute("-4")]
+        InvalidVirginUser,
+        [Description("Valid")]
+        [WSCEnumAttribute("5")]
+        VirginAccountActive,
+        [Description("Virgin account not active.")]
+        [WSCEnumAttribute("-5")]
+        VirginAccountNotActive,
+        [Description("Blocked.")]
+        [WSCEnumAttribute("-6")]
+        Blocked,
+        [Description("Unblocked.")]
+        [WSCEnumAttribute("6")]
+        Unblocked,
+        [Description("Logged In.")]
+        [WSCEnumAttribute("7")]
+        LoggedIn,
+        [Description("Logged Out.")]
+        [WSCEnumAttribute("-7")]
+        LoggedOut,
+        [Description("Success.")]
+        [WSCEnumAttribute("8")]
+        Success,
+        [Description("Failure.")]
+        [WSCEnumAttribute("-8")]
+        Failure,
+        [Description("No record found.")]
+        [WSCEnumAttribute("-9")]
+        NoRecordFound,
+        [Description("The e-mail address cannot be empty.")]
+        [WSCEnumAttribute("-10")]
+        EmailAddressRequired,
+        [Description("Invalid e-mail address format.")]
+        [WSCEnumAttribute("-11")]
+        EmailFormatInvalid,
+        [Description("Secret question is required.")]
+        [WSCEnumAttribute("-12")]
+        SceQuestionEmpty,
+        [Description("Secret question invalid.")]
+        [WSCEnumAttribute("-13")]
+        SceQuestionInvalid,
+        [Description("Secret question answer is required.")]
+        [WSCEnumAttribute("-84")]
+        SecAnswerEmpty,
+        [Description("Secret question answer is invalid.")]
+        [WSCEnumAttribute("-14")]
+        SecAnswerInvalid,
+        [Description("This number is blocked.")]
+        [WSCEnumAttribute("-15")]
+        RegAttemptExceeded,
+        [Description("Login Code mismatch.")]
+        [WSCEnumAttribute("-16")]
+        PinMismatch,
+        [Description("Invalid Login Code  or Login Code has been expired.")]
+        [WSCEnumAttribute("-17")]
+        PinExpired,
+        [Description("Pin code sending error,please renew pin code.")]
+        [WSCEnumAttribute("-18")]
+        RegSmsSending,
+        [Description("Failed to send pin via sms")]
+        [WSCEnumAttribute("-19")]
+        FailedToSendPIN,
+        [Description("Registered password invalid ,the Password should have LowerCase,Numbers. and its Length should be More than 6 Characters.")]
+        [WSCEnumAttribute("-20")]
+        RegPasswordInvalid,
+        [Description("Registered password has special characters.")]
+        [WSCEnumAttribute("-21")]
+        RegPasswordSplChar,
+        [Description("Password and password confirmation does not matched.")]
+        [WSCEnumAttribute("-22")]
+        PasswordRepeatMismatch,
+        [Description("MSISDN already registered.")]
+        [WSCEnumAttribute("-23")]
+        MsisdnAlreadyRegistered,
+        [Description("Please call ValidateRegPin first.")]
+        [WSCEnumAttribute("-24")]
+        CallValidateRegPinFirst,
+        [Description("Please call ValidateMSISDN first.")]
+        [WSCEnumAttribute("-25")]
+        CallValidateMSISDNFirst,
+        [Description("You are already connected.")]
+        [WSCEnumAttribute("-26")]
+        YouAreAlreadyConnected,
+        [Description("Please call login first.")]
+        [WSCEnumAttribute("-27")]
+        CallloginFirst,
+        [Description("Missing return value(BCRM).")]
+        [WSCEnumAttribute("-28")]
+        MissingReturnValue,
+
+        [Description("SendPinVia parameter should be Sms or Email.")]
+        [WSCEnumAttribute("-31")]
+        FailedToSendPinviaChooseSmsOrEmail,
+
+        [Description("Incorrect Phone Number or E-mail.")]
+        [WSCEnumAttribute("-32")]
+        IncorrectPhoneNumberOrEmail,
+
+        [Description("Phone Number and ID-Number are not correlated.")]
+        [WSCEnumAttribute("-33")]
+        PhoneNumberAndIDNumberNotCorrelated,
+
+        [Description("Incorrect ID-Number.")]
+        [WSCEnumAttribute("-34")]
+        IncorrectIDNumber,
+
+        [Description("Incorrect Phone Number.")]
+        [WSCEnumAttribute("-35")]
+        Incorrect_PhoneNumber,
+
+        [Description("You Already Have a Password.")]
+        [WSCEnumAttribute("-36")]
+        YouAlreadyHavePassword,
+
+        [Description("The New Password is Invalid ,the Password should have LowerCase,Numbers. and its Length should be More than 6 Characters.")]
+        [WSCEnumAttribute("-37")]
+        NewPasswordInvalid,
+        [Description("Incorrect Old Password.")]
+        [WSCEnumAttribute("-38")]
+        OldPasswordInvalid,
+
+        [Description("This Number Already Registered.")]
+        [WSCEnumAttribute("-39")]
+        ThisNumberAlreadyRegistered,
+
+        [Description("Update Data Failed.")]
+        [WSCEnumAttribute("-40")]
+        UpdateDataFailed,
+
+
+        [Description("Invalid username or password(BCRM).")]
+        [WSCEnumAttribute("-926")]
+        Invalidusernameorpassword,
+        [Description("No data found(BCRM).")]
+        [WSCEnumAttribute("-989")]
+        BCRMNodatafound,
+        [Description("Missing information (BCRM).")]
+        [WSCEnumAttribute("API025")]
+        Missinginformation,
+        [Description("Incorrect Phone number (BCRM).")]
+        [WSCEnumAttribute("API026")]
+        IncorrectPhonenumber,
+        [Description("General error (BCRM).")]
+        [WSCEnumAttribute("API027")]
+        BCRMGeneralerror,
+
+        [Description("General error.")]
+        [WSCEnumAttribute("-29")]
+        LpGeneralerror,
+        [Description("Failed to send the password.")]
+        [WSCEnumAttribute("-85")]
+        FailedToSendPassword,
+        [Description("Secret question is wrong.")]
+        [WSCEnumAttribute("-86")]
+        SecQuesMismatch,
+        [Description("Secret answer is wrong.")]
+        [WSCEnumAttribute("-87")]
+        SecAnsMismatch,
+        [Description("No data found.")]
+        [WSCEnumAttribute("-52")]
+        LpNoDataFound,
+        [Description("Login Id cannot be empty.")]
+        [WSCEnumAttribute("-30")]
+        LoginIdEmptyErrMsg,
+
+        [Description("This Number Is Not Redeemed")]
+        [WSCEnumAttribute("-53")]
+        ThisNumberIsNotRedeemed,
+
+        [Description("Add SnowWite Account Failed.")]
+        [WSCEnumAttribute("-106")]
+        AddSnowWiteAccountFailed,
+
+        [Description("Delete SnowWite Account Failed.")]
+        [WSCEnumAttribute("-105")]
+        DeleteSnowWiteAccountFailed,
+
+
+
+        [Description("Old password cannot be blank.")]
+        [WSCEnumAttribute("-34")]
+        OldPasswordEmpty,
+        [Description("New password cannot be blank.")]
+        [WSCEnumAttribute("-35")]
+        NewPasswordEmpty,
+        [Description("Repeated password cannot be blank.")]
+        [WSCEnumAttribute("-36")]
+        RepNewPasswordEmpty,
+        [Description("Password should be 4 digit numeric.")]
+        [WSCEnumAttribute("-37")]
+        NewPasswordFormatInvalid,
+        [Description("Old and new password cannot be same.")]
+        [WSCEnumAttribute("-38")]
+        NewPasswordSameAsOldPassword,
+
+
+
+        [Description("Please select your call balance.")]
+        [WSCEnumAttribute("-42")]
+        CallBalanceNotSelected,
+
+        [Description("Phone number empty.")]
+        [WSCEnumAttribute("-44")]
+        PhonNumberEmpty,
+        [Description("New member added to community list.")]
+        [WSCEnumAttribute("9")]
+        NewMemberAddedMs,
+        [Description("Special characters and spaces are not allowed.")]
+        [WSCEnumAttribute("-45")]
+        SpclCharNotAllowed,
+        [Description("Length of the first name must be less than 30 characters.")]
+        [WSCEnumAttribute("-46")]
+        NameLengthLimit,
+        [Description("Length of the last name must be less than 30 characters.")]
+        [WSCEnumAttribute("-47")]
+        LastLengthLimit,
+        [Description("Mode must be add or edit mode.")]
+        [WSCEnumAttribute("-48")]
+        AddEditModeNotSelected,
+        [Description("Description cannot be blank.")]
+        [WSCEnumAttribute("-50")]
+        DescriptionEmpty,
+        [Description("Title cannot exceed 50 Characters.")]
+        [WSCEnumAttribute("-51")]
+        DescriptionLength,
+        [Description("Email address is required for payment process.")]
+        [WSCEnumAttribute("-54")]
+        CustumerEmailAddressRequired,
+        [Description("Payment is already confirmed")]
+        [WSCEnumAttribute("-55")]
+        PaymentIsAlreadyConfirmed,
+
+
+
+        #region CustomerDetails
+
+        [Description("Please select a promotion notification method.")]
+        [WSCEnumAttribute("-4000")]
+        AcceptPromotionViaNotSelected,
+        [Description("An error occurred while updating promotional SMS option.")]
+        [WSCEnumAttribute("-4001")]
+        UserProfilePromoSMSUpdateErr,
+        [Description("An error occurred while updating promotional email option.")]
+        [WSCEnumAttribute("-4002")]
+        UserProfilePromoEmailUpdateErr,
+        [Description("your preferred language can be arabic or english")]
+        [WSCEnumAttribute("-4003")]
+        preferredlanguageAR_EN,
+        [Description("Please select your preferred language.")]
+        [WSCEnumAttribute("-4004")]
+        LocalSpokenLangNotSelected,
+        [Description("Your password has been successfully changed.")]
+        [WSCEnumAttribute("-4005")]
+        UserProfileCreditPwdChangeSuccess,
+        [Description("Old password incorrect.")]
+        [WSCEnumAttribute("-4006")]
+        OldPasswordMismatch,
+        [Description("Credit transfer Password cannot be empty.")]
+        [WSCEnumAttribute("-4007")]
+        RefillPinEmpty,
+        [Description("Credit transfer password is incorrect.")]
+        [WSCEnumAttribute("-4008")]
+        RefillPinMismatch,
+        [Description("Alternate phone number cannot be empty.")]
+        [WSCEnumAttribute("-4009")]
+        AltPhoneEmpty,
+        [Description("Invalid, Please enter your 10 digit Virgin Mobile number.")]
+        [WSCEnumAttribute("-4010")]
+        LoginIdLength,
+        [Description("The first name field cannot be empty.")]
+        [WSCEnumAttribute("-4011")]
+        FirstNameEmpty,
+        [Description("The last name field cannot be empty.")]
+        [WSCEnumAttribute("-4012")]
+        LastNameEmpty,
+        [Description("Incorrect birth date format,please enter the date in yyyyMMdd format.")]
+        [WSCEnumAttribute("-4013")]
+        IncorecctDateFormat,
+        [Description("No changes have been made.")]
+        [WSCEnumAttribute("-4014")]
+        UserProfileUpdateNoChg,
+        [Description("Please select your preferred SMS language.")]
+        [WSCEnumAttribute("-4015")]
+        LocalSmsLangNotSelected,
+        [Description("Invalid Username or Password.")]
+        [WSCEnumAttribute("-4016")]
+        InvalidUsernameOrPasswords,
+        [Description("Email Update Failed.")]
+        [WSCEnumAttribute("-4017")]
+        EmailUpdateFaileds,
+        [Description("Incorrect Phone Number.")]
+        [WSCEnumAttribute("-4018")]
+        IncorrectPhone_Numbers,
+        [Description("Subscription Not Found From Nobil .")]
+        [WSCEnumAttribute("-4019")]
+        SubscriptionNotFoundFromNobil,
+        [Description("Unknown Error .")]
+        [WSCEnumAttribute("-4020")]
+        UnknownErrorFromNobil,
+        [Description("Phone Number Not Found From Nobil .")]
+        [WSCEnumAttribute("-4021")]
+        PHONE_NUMBER_NOT_FOUND_FROM_NOBIL,
+        [Description("Property Type Not Found From Nobil .")]
+        [WSCEnumAttribute("-4022")]
+        PROPERTY_TYPE_NOT_FOUND_FROM_NOBIL,
+        [Description("Old Password Can not Be The Same Result With New Password .")]
+        [WSCEnumAttribute("-4023")]
+        OldPasswordCantBeTheSameResultWithNewPassword,
+        [Description("The Length Of Your Password Should Be Only Four Digits .")]
+        [WSCEnumAttribute("-4024")]
+        TheLengthOfYourPasswordShouldBeOnlyFourDigits,
+        [Description("You Can't Add This Service For PostPaid Subscription .")]
+        [WSCEnumAttribute("-4025")]
+        YouCantAddThisServiceForPostPaidSubscription,
+
+
+
+
+
+
+
+
+
+
+        #endregion CustomerDetails
+
+        [Description("An error occurred while updating Messaging Language.")]
+        [WSCEnumAttribute("-56")]
+        UserProfileSMSLangUpdateErr,
+        [Description("An error occurred while updating spoken Language.")]
+        [WSCEnumAttribute("-57")]
+        UserProfileSpokenLangUpdateErr,
+        [Description("Failed to update email address.")]
+        [WSCEnumAttribute("-58")]
+        EmailUpdateFailed,
+        [Description("An error occurred while updating your alternate phone number.")]
+        [WSCEnumAttribute("-59")]
+        AltPhoneUpdateFailed,
+        [Description("An error occurred while updating your birth date.")]
+        [WSCEnumAttribute("-60")]
+        BirthDateUpdateFailed,
+        [Description("Nobill returned error code.")]
+        [WSCEnumAttribute("-61")]
+        NobillReturnedErrCode,
+        [Description("Recharge voucher cannot be empty")]
+        [WSCEnumAttribute("-62")]
+        VoucherPinEmpty,
+        [Description("Invalid voucher pin ,it must be numeric.")]
+        [WSCEnumAttribute("-63")]
+        VoucherPinNotInteger,
+        [Description("Invalid voucher pin length.")]
+        [WSCEnumAttribute("-86")]
+        VoucherPinInvalidLength,
+        [Description("This account is blocked for recharge.")]
+        [WSCEnumAttribute("-87")]
+        UserBlockedForRefill,
+        [Description("Please enter recipient phone number.")]
+        [WSCEnumAttribute("-88")]
+        DestinationPhoneEmpty,
+        [Description("Recipient's phone number should be 10 digit integers.")]
+        [WSCEnumAttribute("-64")]
+        DestinationPhoneNotInteger,
+        [Description("Recipient's phone number should be 10 digit integers.")]
+        [WSCEnumAttribute("-65")]
+        DestinationPhoneInvalidLength,
+        [Description("Transfer amount cannot be empty.")]
+        [WSCEnumAttribute("-66")]
+        TransferAmountEmpty,
+        [Description("Transfer amount should be positive decimal value.")]
+        [WSCEnumAttribute("-67")]
+        TransferAmountNotDecimal,
+
+        [Description("Credit transfer password should be 4 digit numeric.")]
+        [WSCEnumAttribute("-69")]
+        RefillPinNotInteger,
+
+        #region CreditManagement
+
+        [Description("Source and destination phone numbers should be different.")]
+        [WSCEnumAttribute("-7000")]
+        SourceAndDestinationSame,
+        [Description("SUBSCRIPTION TYPE NOT FOUND.")]
+        [WSCEnumAttribute("-7001")]
+        SUBSCRIPTION_TYPE_NOT_FOUND,
+        [Description("Invalid Pin.")]
+        [WSCEnumAttribute("-7002")]
+        InvalidPin,
+        [Description("Transfer Amount Above Max.")]
+        [WSCEnumAttribute("-7003")]
+        TransferAmountAboveMax,
+        [Description("Transfer Amount Below Min.")]
+        [WSCEnumAttribute("-7004")]
+        TransferAmountBelowMin,
+        [Description("Insuffient Credit.")]
+        [WSCEnumAttribute("-7005")]
+        InsuffientCredit,
+        [Description("Source Phone Number Not Found.")]
+        [WSCEnumAttribute("-7006")]
+        SourcePhoneNumberNotFound,
+        [Description("Destination Phone Number Not Found.")]
+        [WSCEnumAttribute("-7007")]
+        DestinationPhoneNumberNotFound,
+        [Description("Civil ID is not Matching")]
+        [WSCEnumAttribute("-7008")]
+        CIVIL_ID_IS_NOT_ATCHING,
+        [Description("ID is not Matched")]
+        [WSCEnumAttribute("-7009")]
+        ID_IS_NOT_MATCHED,
+        [Description("UPPER LIMIT EXCEEDED.")]
+        [WSCEnumAttribute("-7010")]
+        UPPERLIMITEXCEEDED,
+        [Description("INSUFFICIENT FUNDS.")]
+        [WSCEnumAttribute("-7011")]
+        INSUFFICIENTFUNDS,
+        [Description("Transaction successful.")]
+        [WSCEnumAttribute("-7012")]
+        TransactionSuccessful,
+        [Description("Transaction incomplete.")]
+        [WSCEnumAttribute("-7013")]
+        Transactionincomplete,
+        [Description("Destination Account is not prepaid.")]
+        [WSCEnumAttribute("-7014")]
+        DestinationAccountisnotprepaid,
+        [Description("Originating Account is not prepaid.")]
+        [WSCEnumAttribute("-7015")]
+        OriginatingAccountisnotprepaid,
+        [Description("Error at debit confirmation.")]
+        [WSCEnumAttribute("-7016")]
+        Erroratdebitconfirmation,
+        [Description("Transaction amount limit exceeded.")]
+        [WSCEnumAttribute("-7017")]
+        Transactionamountlimitexceeded,
+        [Description("Day amount limit exceeded.")]
+        [WSCEnumAttribute("-7018")]
+        Dayamountlimitexceeded,
+        [Description("Total amount limit exceeded.")]
+        [WSCEnumAttribute("-7019")]
+        Totalamountlimitexceeded,
+        [Description("Originator daily limit exceeded.")]
+        [WSCEnumAttribute("-7020")]
+        Originatordailylimitexceeded,
+        [Description("Destination daily limit exceeded.")]
+        [WSCEnumAttribute("-7021")]
+        Destinationdailylimitexceeded,
+        [Description("Destination maximum balance exceeded.")]
+        [WSCEnumAttribute("-7022")]
+        Destinationmaximumbalanceexceeded,
+        [Description("Duplicated transaction.")]
+        [WSCEnumAttribute("-7023")]
+        Duplicatedtransaction,
+        [Description("Topup refused.")]
+        [WSCEnumAttribute("-7024")]
+        Topuprefused,
+        [Description("Denomination currently unavailable.")]
+        [WSCEnumAttribute("-7025")]
+        Denominationcurrentlyunavailable,
+        [Description("Destination number not activated.")]
+        [WSCEnumAttribute("-7026")]
+        Destinationnumbernotactivated,
+        [Description("Destination number expired.")]
+        [WSCEnumAttribute("-7027")]
+        Destinationnumberexpired,
+        [Description("Request timeout.")]
+        [WSCEnumAttribute("-7028")]
+        Requesttimeout,
+        [Description("Key does not exist.")]
+        [WSCEnumAttribute("-7029")]
+        Keydoesnotexist,
+        //[Description("Request timeout.")]
+        //[WSCEnumAttribute("-154")]
+        //Requesttimeout,
+        [Description("Fraud suspicion.")]
+        [WSCEnumAttribute("-7030")]
+        Fraudsuspicion,
+        [Description("Mobile number temporarily barred from refill.")]
+        [WSCEnumAttribute("-7031")]
+        Mobilenumbertemporarilybarredfromrefill,
+        [Description("ID not reserved.")]
+        [WSCEnumAttribute("-7032")]
+        IDnotreserved,
+        [Description("Invalid length of destination MSISDN.")]
+        [WSCEnumAttribute("-7033")]
+        InvalidlengthofdestinationMSISDN,
+        [Description("Recipient reached maximum topup number.")]
+        [WSCEnumAttribute("-7034")]
+        Recipientreachedmaximumtopupnumber,
+        [Description("Recipient reached maximum topup amount.")]
+        [WSCEnumAttribute("-7035")]
+        Recipientreachedmaximumtopupamount,
+        [Description("input_value out of range or invalid product.")]
+        [WSCEnumAttribute("-7036")]
+        input_valueoutofrangeorinvalidproduct,
+        [Description("output_value out of range.")]
+        [WSCEnumAttribute("-7037")]
+        output_valueoutofrange,
+        [Description("This account is blocked for get denomination.")]
+        [WSCEnumAttribute("-7038")]
+        Denominationblocked,
+        [Description("transaction id not found.")]
+        [WSCEnumAttribute("-7039")]
+        transactionidnotfound,
+        [Description("Invalid action.")]
+        [WSCEnumAttribute("-7040")]
+        Invalidaction,
+        [Description("Invalid input_currency.")]
+        [WSCEnumAttribute("-7041")]
+        Invalidinput_currency,
+        [Description("Invalid output_currency.")]
+        [WSCEnumAttribute("-7042")]
+        Invalidoutput_currency,
+        [Description("Invalid input_value.")]
+        [WSCEnumAttribute("-7043")]
+        Invalidinput_value,
+        [Description("Invalid start_date.")]
+        [WSCEnumAttribute("-7044")]
+        Invalidstart_date,
+        [Description("Invalid stop_date.")]
+        [WSCEnumAttribute("-7045")]
+        Invalidstop_date,
+        [Description("Invalid transactionid.")]
+        [WSCEnumAttribute("-7046")]
+        Invalidtransactionid,
+        [Description("Account not configured for this service.")]
+        [WSCEnumAttribute("-7047")]
+        Accountnotconfiguredforthisservice,
+        [Description("Invalid flag.")]
+        [WSCEnumAttribute("-7048")]
+        Invalidflag,
+        [Description("All needed argument not received.")]
+        [WSCEnumAttribute("-7049")]
+        Allneededargumentnotreceived,
+        [Description("Wrong key encoding.")]
+        [WSCEnumAttribute("-7050")]
+        Wrongkeyencoding,
+        [Description("Originating IP not allowed.")]
+        [WSCEnumAttribute("-7051")]
+        OriginatingIPnotallowed,
+        [Description("Key already used or invalid key value.")]
+        [WSCEnumAttribute("-7052")]
+        Keyalreadyusedorinvalidkeyvalue,
+        [Description("Systemnot available. Please retry later.")]
+        [WSCEnumAttribute("-7053")]
+        SystemnotavailablePleaseretrylater,
+        [Description("Unknown error. Please contact support.")]
+        [WSCEnumAttribute("-7054")]
+        UnknownerrorPleasecontactsupport,
+        [Description("Voucher has already been used or not found.")]
+        [WSCEnumAttribute("-7055")]
+        VoucherHasAlreadyBeenUsedOrNotFound,
+        [Description("you are already subscribed.")]
+        [WSCEnumAttribute("-7056")]
+        Youarealreadysubscribed,
+        [Description("you are already not subscribed.")]
+        [WSCEnumAttribute("-7057")]
+        YouarealreadyNotsubscribed,
+        [Description("Not found any data.")]
+        [WSCEnumAttribute("-7058")]
+        Notfoundanydata,
+        [Description("The card is already in use")]
+        [WSCEnumAttribute("-7059")]
+        Thecardisalreadyinuse,
+        [Description("Please update your Email to complete process")]
+        [WSCEnumAttribute("-7060")]
+        EmailIsNullOrEmpty,
+        [Description("A-party and B-party phone numbers are same")]
+        [WSCEnumAttribute("-7061")]
+        ApartyandBpartyphonenumbersaresame,
+        [Description("Invalid credit transfer password")]
+        [WSCEnumAttribute("-7062")]
+        Invalidcredittransferpassword,
+        [Description("Amount requested is less than the minimum transferrable amount by A-party")]
+        [WSCEnumAttribute("-7063")]
+        AmountrequestedislessthantheminimumtransferrableamountbyAparty,
+        [Description("Amount requested is more than the maximum amount that can be transferred by the A-party")]
+        [WSCEnumAttribute("-7064")]
+        AmountrequestedismorethanthemaximumamountthatcanbetransferredbytheAparty,
+        [Description("Miscellaneous error")]
+        [WSCEnumAttribute("-7065")]
+        Miscellaneouserror,
+
+
+        [Description("Invalid Source Phone Number")]
+        [WSCEnumAttribute("-7066")]
+        InvalidSourcePhoneNumber,
+        [Description("Invalid Destination Phone Number")]
+        [WSCEnumAttribute("-7067")]
+        InvalidDestinationPhoneNumber,
+        [Description("Invalid PIN")]
+        [WSCEnumAttribute("-7068")]
+        InvalidPIN,
+        [Description("Insufficient Credit")]
+        [WSCEnumAttribute("-7069")]
+        InsufficientCredit,
+        [Description("Subscription Not Found")]
+        [WSCEnumAttribute("-7070")]
+        SubscriptionNotFound_cridetmanagment,
+        [Description("Concurrent Update Detected")]
+        [WSCEnumAttribute("-7071")]
+        ConcurrentUpdateDetected,
+        [Description("Destination Subscription Not Found")]
+        [WSCEnumAttribute("-7072")]
+        DestinationSubscriptionNotFound,
+        [Description("User Not Allowed To Call This Method")]
+        [WSCEnumAttribute("-7073")]
+        UserNotAllowedToCallThisMethod,
+        [Description("Configuration Error")]
+        [WSCEnumAttribute("-7074")]
+        ConfigurationError,
+        [Description("Property Not Found")]
+        [WSCEnumAttribute("-7075")]
+        PropertyNotFound,
+        [Description("Expired Reservation Code")]
+        [WSCEnumAttribute("-7076")]
+        ExpiredReservationCode,
+        [Description("Bad Request")]
+        [WSCEnumAttribute("-7078")]
+        BadRequest,
+        [Description("Credit transfer is not allowed to this such account type")]
+        [WSCEnumAttribute("-7079")]
+        Credittransferisnotallowedtothissuchaccounttype,
+        [Description("Subscription has been reached the number of transfers per day")]
+        [WSCEnumAttribute("-7080")]
+        Subscriptionhasbeenreachedthenumberoftransfersperday,
+        [Description("Insufficient Remaining Credit")]
+        [WSCEnumAttribute("-7081")]
+        InsufficientRemainingCredit,
+        [Description("Transfer amount should be a multiple of 5")]
+        [WSCEnumAttribute("-7082")]
+        Transferamountshouldbeamultipleof5,
+        [Description("An error occurred while sending sms to the destination msisdn")]
+        [WSCEnumAttribute("-7083")]
+        Anerroroccurredwhilesendingsmstothedestinationmsisdn,
+        [Description("An error occurred while reserve amount")]
+        [WSCEnumAttribute("-7084")]
+        Anerroroccurredwhilereserveamount,
+        [Description("Failed to credit the amount to the source msisdn")]
+        [WSCEnumAttribute("-7085")]
+        Failedtocredittheamounttothesourcemsisdn,
+        [Description("Your balance remaining should be more than 50%")]
+        [WSCEnumAttribute("-7086")]
+        Yourbalanceremainingshouldbemorethan50,
+        [Description("Unknown Subscriber")]
+        [WSCEnumAttribute("-7086")]
+        UnknownSubscriber,
+        [Description("Source Subscription Not Found")]
+        [WSCEnumAttribute("-7087")]
+        SourceSubscriptionNotFound,
+        [Description("Denomination Not Supported")]
+        [WSCEnumAttribute("-7088")]
+        DenominationNotSupported,
+        [Description("Invalid Credit Card")]
+        [WSCEnumAttribute("-7089")]
+        InvalidCreditCard,
+        [Description("Account not found")]
+        [WSCEnumAttribute("-7090")]
+        Accountnotfound,
+        [Description("Waiting previous request to complete.")]
+        [WSCEnumAttribute("-7090")]
+        WaitingpreviousRequesttocomplete,
+        [Description("Invalid amount.")]
+        [WSCEnumAttribute("-7091")]
+        Invalidamount,
+        [Description("Paid but not charged.")]
+        [WSCEnumAttribute("-7091")]
+        PaidNotCharged,
+        [Description("Invalid order id.")]
+        [WSCEnumAttribute("-7092")]
+        Invalidorderid,
+        [Description("This service only for prepaid.")]
+        [WSCEnumAttribute("-7093")]
+        Thisserviceonlyforprepaid,
+        [Description("This service only for postpaid.")]
+        [WSCEnumAttribute("-7094")]
+        Thisserviceonlyforpostpaid,
+        [Description("There is no card registered.")]
+        [WSCEnumAttribute("-7095")]
+        Thereisnocardregistered,
+        [Description(" Voucher status is not valid.")]
+        [WSCEnumAttribute("-7096")]
+        VoucherStatusIsNotValid,
+        [Description(" Voucher is used.")]
+        [WSCEnumAttribute("-7097")]
+        VoucherIsUsed,
+        [Description("Voucher not found.")]
+        [WSCEnumAttribute("-7098")]
+        VoucherNotFound,
+        [Description("Saved credit card not found.")]
+        [WSCEnumAttribute("-7099")]
+        SavedCreditCardNotFound,
+        [Description("The credit card had been expired")]
+        [WSCEnumAttribute("-7100")]
+        TheCreditCardHadBeenExpired,
+        #endregion CreditManagement
+
+
+
+
+        [Description("Transfer amount cannot be greater than")]
+        [WSCEnumAttribute("-72")]
+        TransferAmountExceedsMaxValue,
+        [Description("Transfer respect is blocked.")]
+        [WSCEnumAttribute("-73")]
+        TransferRespectIsBlocking,
+        [Description("Source phone number not found.")]
+        [WSCEnumAttribute("-74")]
+        ManageCreditsSourcePhoneNotFound,
+        [Description("Destination phone number not found.")]
+        [WSCEnumAttribute("-75")]
+        ManageCreditsDesPhoneNotFound,
+        [Description("Currency not found.")]
+        [WSCEnumAttribute("-76")]
+        ManageCreditsCurrencyNotFound,
+        [Description("Destination phone number not found.")]
+        [WSCEnumAttribute("-77")]
+        ManageCreditsDestPhoneNotFoundErr,
+        [Description("Source and destination phone numbers should be different.")]
+        [WSCEnumAttribute("-78")]
+        ManageCreditsSourceAndDestSameErr,
+        [Description("Specified amount is not available in source account.")]
+        [WSCEnumAttribute("-79")]
+        ManageCreditsInsufficientFundsEr,
+        [Description("Unable to transfer amount as destination account is currently not active.")]
+        [WSCEnumAttribute("-80")]
+        ManageCreditsRefillNotAllowedDestAccountNotActive,
+        [Description("An error occurred during credit transfer.")]
+        [WSCEnumAttribute("-81")]
+        ManageCreditsTransferErr,
+        [Description("Credit transfer Password should be 4 digit numeric.")]
+        [WSCEnumAttribute("-82")]
+        RefillPinInvalidLength,
+        [Description("Please call the MSISDN validation first.")]
+        [WSCEnumAttribute("-83")]
+        ValidateMSISDNFirst,
+        [Description("Cannot be empty.")]
+        [WSCEnumAttribute("-84")]
+        CannotBeEmpty,
+
+        [Description("Email has been successfully updated.")]
+        [WSCEnumAttribute("-86")]
+        EmailUpdateSucc,
+        [Description("No change.")]
+        [WSCEnumAttribute("-88")]
+        NoChange,
+        [Description("Alternate number has been successfully updated.")]
+        [WSCEnumAttribute("-89")]
+        AltPhoneUpdateSuccess,
+        [Description("BirthDate has been successfully updated.")]
+        [WSCEnumAttribute("-90")]
+        BirthDateUpdateSucc,
+        [Description("First name has been successfully updated.")]
+        [WSCEnumAttribute("-91")]
+        FirstNameUpdateSucc,
+        [Description("Last name has been successfully updated.")]
+        [WSCEnumAttribute("-92")]
+        LastNameUpdateSucc,
+        [Description("An error occurred during updating first name.")]
+        [WSCEnumAttribute("-93")]
+        FirstNameUpdateFailed,
+        [Description("An error occurred during updating last name.")]
+        [WSCEnumAttribute("-94")]
+        LasttNameUpdateFailed,
+        [Description("You cannot update un-anonymous Prepaid(First name,Surname, BirthDate).")]
+        [WSCEnumAttribute("-95")]
+        UnanonymousPrepaid,
+        [Description("Unauthorized call,Please connect to the service first.")]
+        [WSCEnumAttribute("-96")]
+        UnauthorizedCall,
+        [Description("The session has been logged off or has expired.")]
+        [WSCEnumAttribute("-97")]
+        SessionTimeOut,
+        [Description("the user loggedin but his Email address still not verifyed.")]
+        [WSCEnumAttribute("98")]
+        EmailNotVerifyed,
+        [Description("the user loggedin but he is logged in from other device also.")]
+        [WSCEnumAttribute("-99")]
+        loggedInFromOtherDevice,
+        [Description("Please call SendRegPin first.")]
+        [WSCEnumAttribute("-100")]
+        CallSendRegPinFirst,
+        [Description("This Email already Exists.")]
+        [WSCEnumAttribute("-101")]
+        ThisEmailAlreadyExists,
+
+
+
+        #region ESKA(CRM) ERRORS
+
+
+        [Description("Email Update Failed")]
+        [WSCEnumAttribute("-9000")]
+        EmailUpdateFailedC,
+        [Description("Incorrect Email format")]
+        [WSCEnumAttribute("-9001")]
+        IncorrectEmailFormat,
+        [Description("Incorrect Phone Number")]
+        [WSCEnumAttribute("-9002")]
+        IncorrectPhoneNumber,
+
+        [Description("Error in Performing Transfer from Deposit")]
+        [WSCEnumAttribute("-9003")]
+        ErrorinPerformingTransferfromDeposit,
+        [Description("Error in Increasing OOBUA.")]
+        [WSCEnumAttribute("-9004")]
+        ErrorinIncreasingOOBUA,
+        [Description("OOBUA Amount Update Failed.")]
+        [WSCEnumAttribute("-9005")]
+        OOBUAAmountUpdateFailed,
+        [Description("Additional Deposit Amount Cannot be Negative.")]
+        [WSCEnumAttribute("-9006")]
+        AdditionalDepositAmountCannotbeNegative,
+        [Description("Incorrect Operation Type")]
+        [WSCEnumAttribute("-9007")]
+        IncorrectOperationType,
+        [Description("Deposit Amount Cannot be Decreased by More Than [amount] SAR")]
+        [WSCEnumAttribute("-9008")]
+        DepositAmountCannotbeDecreasedbyMoreThanAmountSAR,
+
+        [Description("Cannot Proceed, This Account Has Open Invoices")]
+        [WSCEnumAttribute("-9009")]
+        CannotProceedThisAccountHasOpenInvoices,
+        [Description("Account Activation Failed")]
+        [WSCEnumAttribute("-9010")]
+        AccountActivationFailed,
+        [Description("Error in Performing Transfer from Deposit")]
+        [WSCEnumAttribute("-9011")]
+        ErrorinPerformingTransferfromDepositC,
+        [Description("Postpaid Account Must Be Connected")]
+        [WSCEnumAttribute("-9012")]
+        PostpaidAccountMustBeConnected,
+        [Description("Post-to-Pre Migration Failed")]
+        [WSCEnumAttribute("-9013")]
+        PosttoPreMigrationFailed,
+
+        [Description("Not a Valid Price Plan")]
+        [WSCEnumAttribute("-9014")]
+        NotAValidPricePlan,
+        [Description("Exchange price plan failed")]
+        [WSCEnumAttribute("-9015")]
+        ExchangePricePlanFailed,
+        [Description("The Exchanged Price Plans Should Have The Same Type")]
+        [WSCEnumAttribute("-9016")]
+        TheExchangedPricePlansShouldHaveTheSameType,
+        [Description("You don't have enough balance to proceed with Price Plan Upgrade")]
+        [WSCEnumAttribute("-9017")]
+        YouDontHaveEnoughBalanceToProceedWithPricePlanUpgrade,
+        [Description("This Contract already has a scheduled Downgrade request")]
+        [WSCEnumAttribute("-9018")]
+        ThisContractAlreadyHasAScheduledDowngradeRequest,
+        [Description("Cannot Exchange a Prepaid Price Plan")]
+        [WSCEnumAttribute("-9019")]
+        CannotExchangeaPrepaidPricePlan,
+
+
+
+
+        [Description("Price Plan Exchange is Allowed for Postpaid Subscriptions Only")]
+        [WSCEnumAttribute("-9036")]
+        PricePlanExchangeisAllowedforPostpaidSubscriptionsOnly,
+        [Description("Cannot Proceed, This Account Has Open Invoices")]
+        [WSCEnumAttribute("-9037")]
+        CannotProceed_ThisAccountHasOpenInvoices,
+        [Description("You Cannot Exchange a Price Plan with Itself")]
+        [WSCEnumAttribute("-9038")]
+        YouCannotExchangeaPricePlanwithItself,
+        [Description("This Price Plan Does not Exist")]
+        [WSCEnumAttribute("-9039")]
+        ThisPricePlanDoesnotExist_VALIDATION,
+        [Description("Cannot Exchange a Price Plan for a Terminated Account")]
+        [WSCEnumAttribute("-9040")]
+        CannotExchangeaPricePlanforaTerminatedAccount,
+        [Description("Cannot Exchange a Postpaid Price Plan for a Prepaid Account")]
+        [WSCEnumAttribute("-9041")]
+        CannotExchangeaPostpaidPricePlanforaPrepaidAccount,
+        [Description("Cannot Add This Price Plan to the Account, There are Account Level Products or Services with no Paying Party")]
+        [WSCEnumAttribute("-9042")]
+        CannotAddThisPricePlantotheAccount_ThereareAccountLevelProductsorServiceswithnoPayingParty,
+        [Description("Cannot Add this Price Plan, There are SUSPENDED Subscription(s) who Use the Old Price Plan")]
+        [WSCEnumAttribute("-9043")]
+        CannotAddthisPricePlan_ThereareSUSPENDEDSubscriptionwhoUsetheOldPricePlan,
+
+
+
+
+        [Description("Unexpected Error.")]
+        [WSCEnumAttribute("-9044")]
+        UnexpectedError,
+        [Description("Cannot enter a future payment, please change the payment date.")]
+        [WSCEnumAttribute("-9045")]
+        CannotEnterAFuturePayment_PleaseChangeThePaymentDate,
+        [Description("Cannot enter a payment with 0 amount, please change the payment amount.")]
+        [WSCEnumAttribute("-9046")]
+        CannotEnterAPaymentWithZeroAmountPleaseChangeThePaymentAmount,
+        [Description("Cannot perform a payment before a previous payment, please change the payment date.")]
+        [WSCEnumAttribute("-9047")]
+        CannotPerformAPaymentBeforeAPreviousPaymentPleaseChangeThePaymentDate,
+        [Description("Cannot perform a payment before The termination date, please change the payment date.")]
+        [WSCEnumAttribute("-9048")]
+        CannotPerformAPaymentBeforeTheTerminationDatePleaseChangeThePaymentDate,
+        [Description("There is no Advanced Cash in your balance.")]
+        [WSCEnumAttribute("-9049")]
+        ThereIsNoAdvancedCashInYourBalance,
+        [Description("There is not enough Advanced Cash in your balance.")]
+        [WSCEnumAttribute("-9050")]
+        ThereIsNotEnoughAdvancedCashInYourBalance,
+        [Description("Voucher has already been used.")]
+        [WSCEnumAttribute("-9051")]
+        VoucherHasAlreadyBeenUsed,
+        [Description("Refill not allowed.")]
+        [WSCEnumAttribute("-9052")]
+        RefillNotAllowed,
+        [Description("No xml received.")]
+        [WSCEnumAttribute("-9054")]
+        NoXMLReceived,
+        [Description("CRM parameter is missing.")]
+        [WSCEnumAttribute("-9055")]
+        CRMparameterIsMissing,
+
+
+        [Description("NOBILL ERROR : REFILL_NOT_ALLOWED.")]
+        [WSCEnumAttribute("-9057")]
+        NOBILLERROR_REFILL_NOT_ALLOWED,
+
+        [Description("Unexpected Error.")]
+        [WSCEnumAttribute("-9058")]
+        UnexpectedErrorCRM,
+
+
+        [Description("Invalid Payment Channel")]
+        [WSCEnumAttribute("-9020")]
+        InvalidPaymentChannel,
+        [Description("Cannot Proceed With Minus Amount")]
+        [WSCEnumAttribute("-9021")]
+        CannotProceedWithMinusAmount,
+        [Description("Cannot enter a future payment, please change the payment date.")]
+        [WSCEnumAttribute("-9022")]
+        Cannotenterafuturepaymentpleasechangethepaymentdate,
+        [Description("Cannot enter a payment with 0 amount, please change the payment amount.")]
+        [WSCEnumAttribute("-9023")]
+        Cannotenterapaymentwith0amountpleasechangethepaymentamount,
+        [Description("Cannot perform a payment before a previous payment, please change the payment date.")]
+        [WSCEnumAttribute("-9024")]
+        Cannotperformapaymentbeforeapreviouspaymentpleasechangethepaymentdate,
+        [Description("Cannot perform a payment before The termination date, please change the payment date.")]
+        [WSCEnumAttribute("-9025")]
+        CannotperformapaymentbeforeTheterminationdatepleasechangethepaymentdate,
+        [Description("There is no Advanced Cash in your balance")]
+        [WSCEnumAttribute("-9026")]
+        ThereisnoAdvancedCashinyourbalance,
+        [Description("There is not enough Advanced Cash in your balance")]
+        [WSCEnumAttribute("-9027")]
+        ThereisnotenoughAdvancedCashinyourbalance,
+
+
+        [Description("This Price Plan Does not Exist")]
+        [WSCEnumAttribute("-9028")]
+        ThisPricePlanDoesnotExist,
+        [Description("Customer Must be 18 Years or Older")]
+        [WSCEnumAttribute("-9029")]
+        CustomerMustbe18YearsorOlder,
+        [Description("Customer Must be Saudi Arabian")]
+        [WSCEnumAttribute("-9030")]
+        CustomerMustbeSaudiArabian,
+        [Description("Pre-to-Post Migration Failed")]
+        [WSCEnumAttribute("-9031")]
+        PretoPostMigrationFailed,
+        [Description("Pre-to-Post Migration Failed Account is already of Type Postpaid")]
+        [WSCEnumAttribute("-9032")]
+        PretoPostMigrationFailedAccountisalreadyofTypePostpaid,
+        [Description("The subscriber does not have enough balance")]
+        [WSCEnumAttribute("-9033")]
+        Thesubscriberdoesnothaveenoughbalance,
+        [Description("Not Active / Not Primary Subscription")]
+        [WSCEnumAttribute("-9034")]
+        NotActiveNotPrimarySubscription,
+
+        [Description("No Invoices found for Inserted Phone Number")]
+        [WSCEnumAttribute("-9035")]
+        NoInvoicesfoundforInsertedPhoneNumber,
+
+
+
+
+
+
+
+        #endregion
+
+
+        #region AccountManagement
+
+        [Description("You can get your History for more than 90 days.")]
+        [WSCEnumAttribute("-3000")]
+        TimeSpanLesThn3Mnth,
+
+        #endregion AccountManagement
+
+        #region NumberBooking
+
+        [Description("No Available Phone Numbers Found.")]
+        [WSCEnumAttribute("-2000")]
+        NoAvailablePhoneNumbersFound,
+        [Description("Illegal Format For Phone Number.")]
+        [WSCEnumAttribute("-2001")]
+        IllegalFormatForPhoneNumber,
+        [Description("Phone Number Already Reserved.")]
+        [WSCEnumAttribute("-2002")]
+        PhoneNumberAlreadyReserved,
+        [Description("you reached the max of Booked Numbers For This Email.")]
+        [WSCEnumAttribute("-2003")]
+        MaxBookedNumberNumbersLimitationsForEmail,
+        [Description("This number is no longer available.")]
+        [WSCEnumAttribute("-2004")]
+        ThisNumberIsNoLongerAvailable,
+        [Description("Please call the initial reservation methods first.")]
+        [WSCEnumAttribute("-2005")]
+        pleasecalltheinitialreservationmethodsfirst,
+        [Description("Please call the extend reservation methods first.")]
+        [WSCEnumAttribute("-2006")]
+        pleasecalltheextendreservationmethodsfirst,
+        [Description("This reservation already commited.")]
+        [WSCEnumAttribute("-2007")]
+        thisreservationalreadycommited,
+        [Description("you can't cancel commited reservation.")]
+        [WSCEnumAttribute("-2008")]
+        YouCantCancelCommitedReservation,
+        [Description("This Number is not reserved.")]
+        [WSCEnumAttribute("-2009")]
+        ThisNumberIsNotReserved,
+        [Description("No Reserved Number")]
+        [WSCEnumAttribute("-2010")]
+        NoReservedNumber,
+        [Description("this number is already activated")]
+        [WSCEnumAttribute("-2011")]
+        thisNumberIsAlreadyActivated,
+        [Description("this number not committed")]
+        [WSCEnumAttribute("-2012")]
+        thisNumberNotCommitted,
+        [Description("Refund Period has been expired")]
+        [WSCEnumAttribute("-2013")]
+        RefundPeriodHasBeenExpired,
+        [Description("Vanity Level Is Not Supported")]
+        [WSCEnumAttribute("-2014")]
+        VanityLevelIsNotSupported,
+        [Description("Phone Number Already Reserved But Not Commitd.")]
+        [WSCEnumAttribute("-2015")]
+        PhoneNumberAlreadyReservedButNotCommited,
+        [Description("User IP reached maximum number of reservations.")]
+        [WSCEnumAttribute("-2016")]
+        UserIPReachedMaximumNumberOfReservations,
+        [Description("bookedNumber not exist or not commited.")]
+        [WSCEnumAttribute("-2017")]
+        BookedNumberNotExistOrNotCommited,
+
+        [Description("Number already changed.")]
+        [WSCEnumAttribute("-2018")]
+        NumberAlreadyChanged,
+        [Description("you have reached the maximum number of SMS messages per destination.")]
+        [WSCEnumAttribute("-2019")]
+        youhavereachedthemaximumnumberofSMSmessagesperdestination,
+        [Description("you have reached the maximum number of SMS messages per IP.")]
+        [WSCEnumAttribute("-2020")]
+        youhavereachedthemaximumnumberofSMSmessagesperIP,
+        [Description("you reached the max of Booked Numbers For This ID Number.")]
+        [WSCEnumAttribute("-2021")]
+        MaxBookedNumberNumbersLimitationsForIDNumber,
+
+
+        [Description("Unknown Vanity Level for this Number.")]
+        [WSCEnumAttribute("-2022")]
+        UnknownVanityLevelForThisNumber,
+        [Description("This reservation already committed but waiting payment.")]
+        [WSCEnumAttribute("-2023")]
+        Thisreservationalreadycommitedbutwaitingpayment,
+        [Description("Please enter alias.")]
+        [WSCEnumAttribute("-2024")]
+        Pleaseenteralias,
+        [Description("Please enter payment type.")]
+        [WSCEnumAttribute("-2025")]
+        Pleaseenterpaymenttype,
+        [Description("Please enter correct payment type.")]
+        [WSCEnumAttribute("-2026")]
+        Pleaseentercorrectpaymenttype,
+        [Description("committed successfully but waiting payment.")]
+        [WSCEnumAttribute("-2027")]
+        Thisnumbercommittedsuccessfullybutwaitingpayment,
+
+        [Description("Return User is required.")]
+        [WSCEnumAttribute("-2028")]
+        ReturnUserIsRequired,
+
+        [Description("Return reason is required.")]
+        [WSCEnumAttribute("-2029")]
+        ReturnReasonIsRequired,
+
+        [Description("Dealer Does Not Have Permission.")]
+        [WSCEnumAttribute("-2030")]
+        DealerDoesNotHavePermission,
+
+        [Description("Dealer Code Not Found.")]
+        [WSCEnumAttribute("-2031")]
+        DealerCodeNotFound,
+        [Description("Email Does Not Match Id or Id Not Used.")]
+        [WSCEnumAttribute("-2032")]
+        EmailDoesNotMatchIdorIdNotUsed,
+        [Description("You reached the max of resend email and sms.")]
+        [WSCEnumAttribute("-2033")]
+        YoureachedthemaxofResendOfEmailAndSms,
+
+
+        #endregion BookingNumber
+
+        #region Payment
+
+        [Description("Waiting Payment Identification.")]
+        [WSCEnumAttribute("10000")]
+        WaitingPaymentIdentification,
+        [Description("Payment Error.")]
+        [WSCEnumAttribute("-10001")]
+        PaymentError,
+        [Description("Payment Pending.")]
+        [WSCEnumAttribute("-10002")]
+        PaymentPending,
+        [Description("Payment Under Processing.")]
+        [WSCEnumAttribute("-10003")]
+        PaymentUnderProcessing,
+        [Description("Payment Order Id doesn't exist.")]
+        [WSCEnumAttribute("-10004")]
+        PaymentOrderIdNotExist,
+        [Description("Payment Refund Error")]
+        [WSCEnumAttribute("-10005")]
+        PaymentRefundError,
+
+
+
+        [Description("Refund was Refused")]
+        [WSCEnumAttribute("-10006")]
+        RefundWasRefused,
+
+        [Description("Authorization Error")]
+        [WSCEnumAttribute("-10007")]
+        AuthorizationError,
+
+        [Description("AuthorDeletionRefused")]
+        [WSCEnumAttribute("-10008")]
+        AuthorDeletionRefused,
+        #endregion Payment
+
+
+        [Description("Wrong user name or password.")]
+        [WSCEnumAttribute("-107")]
+        WrongUserNameOrPassword,
+        [Description("Blocked,{0}")]
+        [WSCEnumAttribute("-108")]
+        LoginBlocked,
+        [Description("You are exceeded the allowed Concurrent Sessions,{0}")]
+        [WSCEnumAttribute("-109")]
+        exceededConcurrentSessions,
+        [Description("Invalid Parameter.")]
+        [WSCEnumAttribute("-110")]
+        InvalidParameter,
+
+        [Description("your Password is Not Set.")]
+        [WSCEnumAttribute("-111")]
+        yourPasswordIsNotSet,
+
+        [Description("Invalid OperationType.")]
+        [WSCEnumAttribute("-112")]
+        InvalidOperationType,
+
+
+
+        [Description("Failed to update password.")]
+        [WSCEnumAttribute("-113")]
+        PasswordUpdateFailed,
+
+
+        [Description("PIN PARAMETER INVALID.")]
+        [WSCEnumAttribute("-121")]
+        PIN_PARAMETER_INVALID,
+
+
+
+
+
+
+
+        [Description("Destination MSISDN Out Of Range.")]
+        [WSCEnumAttribute("-132")]
+        DestinationMSISDNOutOfRange,
+        [Description("MSISDN in black list.")]
+        [WSCEnumAttribute("-133")]
+        MSISDNinblacklist,
+        [Description("MSISDN in black list.")]//MSISDN refers to destination MSISDN
+        [WSCEnumAttribute("-134")]
+        MSISDNInBlackList,
+        [Description("Not enough credit on your account.")]
+        [WSCEnumAttribute("-135")]
+        NotEnoughCreditOnYourAccount,
+        [Description("Transaction refused.")]
+        [WSCEnumAttribute("-136")]
+        Transactionrefused,
+
+
+
+
+
+        [Description("FAILED.")]
+        [WSCEnumAttribute("-180")]
+        FAILED,
+
+
+        [Description("Successful Operation.")]
+        [WSCEnumAttribute("-182")]
+        SuccessfulOperation,
+
+        #region SubscriptionManagement
+
+        [Description("Subscription not found.")]
+        [WSCEnumAttribute("-5000")]
+        SubscriptionNotFound,
+        [Description("Access denied.")]
+        [WSCEnumAttribute("-5001")]
+        AccessDenied,
+        [Description("Network Connection Error.")]
+        [WSCEnumAttribute("-5002")]
+        NetworkConnectionError,
+        [Description("Phone Number not found.")]
+        [WSCEnumAttribute("-5003")]
+        PhoneNumberNotFound,
+        [Description("Nobill Related Error.")]
+        [WSCEnumAttribute("-5004")]
+        NobillRelatedError,
+        [Description("Transfer Account Fund is Unsuccessful.")]
+        [WSCEnumAttribute("-5005")]
+        TransferAccountFundIsUnsuccessful,
+        [Description("Transfer Counters Funds is not successful.")]
+        [WSCEnumAttribute("-5006")]
+        TransferCountersFundsIsNotSuccessful,
+        [Description("MSISDN Length is not correct it should be 11 Digits.")]
+        [WSCEnumAttribute("-5007")]
+        MSISDNLengthIsNotCorrectItShouldBe11Digits,
+        [Description("Provisioning Error.")]
+        [WSCEnumAttribute("-5008")]
+        ProvisioningError,
+
+        [Description("Invalid Username or Password.")]
+        [WSCEnumAttribute("-5009")]
+        InvalidUsernameOrPassword,
+        [Description("Post-to-Pre Migration Failed.")]
+        [WSCEnumAttribute("-5010")]
+        PostToPreMigrationFailed,
+        [Description("Incorrect Phone Number.")]
+        [WSCEnumAttribute("-5011")]
+        IncorrectPhoneNumberC,
+        [Description("Cannot Proceed, This Account Has Open Invoices.")]
+        [WSCEnumAttribute("-5012")]
+        CannotProceedThisAccountHasOpenInvoicesC,
+        [Description("Account Activation Failed.")]
+        [WSCEnumAttribute("-5013")]
+        AccountActivationFailedC,
+        [Description("Error in Performing Transfer from Deposit.")]
+        [WSCEnumAttribute("-5014")]
+        ErrorInPerformingTransferFromDeposit,
+
+        [Description("Customer Must be 18 Years or Older.")]
+        [WSCEnumAttribute("-5015")]
+        CustomerMustBe18YearsOrOlder,
+        [Description("Customer Must be Saudi Arabian.")]
+        [WSCEnumAttribute("-5016")]
+        CustomerMustBeSaudiArabian,
+        [Description("Pre-to-Post Migration Failed.")]
+        [WSCEnumAttribute("-5017")]
+        PreToPostMigrationFailed,
+        [Description("No booking reservation found.")]
+        [WSCEnumAttribute("-5018")]
+        Nobookingreservationfound,
+
+        [Description("your transaction already under processing.")]
+        [WSCEnumAttribute("-5019")]
+        yourTransactionIsUnderProcessing,
+
+
+        #endregion SubscriptionManagement
+
+        [Description("General Error. Please try again")]
+        [WSCEnumAttribute("-185")]
+        GeneralErrorPleaseTryAgain,
+
+
+        [Description("CRMGeneralError.")]
+        [WSCEnumAttribute("-6000")]
+        CRMGeneralError,
+
+        [Description("There is no Bundle You are Subscribed in.")]
+        [WSCEnumAttribute("-8000")]
+        ThereisnoBundleYouareSubscribedIn,
+
+
+
+        [Description("The promo code you entered is incorrect.")]
+        [WSCEnumAttribute("-189")]
+        Thepromocodeyouenteredisincorccect,
+        [Description("You can't redeem this promo code because you have already signed up.")]
+        [WSCEnumAttribute("-187")]
+        Youcantredeemthispromocodebecauseyouhavealreadysignedup,
+        [Description("You can't redeem your own promo code . but you can send it to all your friend.")]
+        [WSCEnumAttribute("-188")]
+        Youcantnotredeemyourownpromocodbutyoucansendittoallyourfriend,
+        [Description("The promo code has expired.")]
+        [WSCEnumAttribute("-190")]
+        Thepromocodehasexpiredpleaseenteranewcode,
+        [Description("You can't redeem a code sent by someone you invited.")]
+        [WSCEnumAttribute("-191")]
+        YoucannotredeemthepromocodeforWhoinvitedfriends,
+        [Description(" No redemption was found.")]
+        [WSCEnumAttribute("-192")]
+        Noredemptionwasfound,
+        [Description("No prmo code for this number.")]
+        [WSCEnumAttribute("-193")]
+        Noprmocodeforthisnumber,
+        [Description("This Email is Not registered in WSC.")]
+        [WSCEnumAttribute("-194")]
+        EmailNotregistered,
+        [Description("Password not set.")]
+        [WSCEnumAttribute("-195")]
+        PasswordNotSet,
+        [Description("Email not verified.")]
+        [WSCEnumAttribute("-196")]
+        NotVerifiedEmaild,
+        [Description("Failed to integrated.")]
+        [WSCEnumAttribute("-197")]
+        SocailLoginFailedintegrated,
+        [Description("Failed to get data.")]
+        [WSCEnumAttribute("-198")]
+        SocailLoginFailedgetData,
+        [Description("Email not found.")]
+        [WSCEnumAttribute("-199")]
+        SocailLoginEmailNotFound,
+        [Description("Invalid Email.")]
+        [WSCEnumAttribute("-200")]
+        InvalidEmail,
+        [Description("Invalid Code.")]
+        [WSCEnumAttribute("-201")]
+        InvalidCode,
+    }
+
+    public class ValidationMsg
+    {
+
+        public validationContant this[ResponseCode code]
+        {
+            get { return new validationContant(code); }
+        }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class validationContant
+    {
+        internal string Msg;
+        internal string Code;
+        public ResponseResult Result;
+        internal string Jsonresult;
+        internal string Xmlresult;
+        public validationContant(ResponseCode Code)
+        {
+
+            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["IsSuccess"] == null)
+            {
+                HttpContext.Current.Items.Add("IsSuccess", "false");
+            }
+            if (HttpContext.Current != null && HttpContext.Current.Items != null)
+                HttpContext.Current.Items["IsSuccess"] = "false";
+
+            Result = new ResponseResult();
+
+            string respCode = Code.GetWSCBankEnum<ResponseCode>();
+            Msg = (new Described<ResponseCode>(Code)).ToString();
+
+            Result.Code = int.Parse(respCode);
+
+            if (int.Parse(respCode.Replace("API", "")) < 0 && !respCode.Contains("API"))
+            {
+
+                Result.ErrorMessage = Msg;
+            }
+            else
+            {
+                Result.IsSuccess = true;
+                Result.SuccessMessage = Msg;
+
+                if (HttpContext.Current != null && HttpContext.Current.Items != null)
+                    HttpContext.Current.Items["IsSuccess"] = "true";
+
+            }
+
+            //  Jsonresult = JsonConvert.SerializeObject(this.Result, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+        }
+        #region for rest service
+        //  public System.IO.Stream GenaratResultFormat()
+        //{
+
+        //    if (ClientContext.ContantType() == ContantType.Xml)
+        //    {
+        //        WebOperationContext.Current.OutgoingResponse.Headers["Content-Type"] = "text/xml";
+        //        Xmlresult = DynamicHelper.ToXmlString(this.Result);
+        //        return ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + Xmlresult).GetStream();
+        //    }
+        //    else
+        //    {
+        //        WebOperationContext.Current.OutgoingResponse.Headers["Content-Type"] = "application/json";
+        //        Jsonresult = JsonConvert.SerializeObject(this.Result, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+        //        return Jsonresult.GetStream();
+        //    }
+
+
+        //}
+        #endregion
+
+    }
+}

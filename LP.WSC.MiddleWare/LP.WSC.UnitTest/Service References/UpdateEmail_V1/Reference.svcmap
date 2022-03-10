@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="7391cf6e-fc2a-461b-857f-d820191ed5da" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="UpdateEmail.wsdl" MetadataType="Wsdl" ID="e033c576-f715-461e-b5f9-fb6f8b8e3221" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="UpdateEmail.xsd" MetadataType="Schema" ID="ff794977-2c90-4883-b8d9-97b0d0b1264c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?xsd=xsd1" />
+    <MetadataFile FileName="UpdateEmail1.xsd" MetadataType="Schema" ID="5f0f48c3-0522-4bb0-a060-5f889613f4f7" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?xsd=xsd2" />
+    <MetadataFile FileName="UpdateEmail.disco" MetadataType="Disco" ID="21b6d659-0383-49cc-bea9-d4d8be1fe6a1" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?disco" />
+    <MetadataFile FileName="UpdateEmail2.xsd" MetadataType="Schema" ID="5a6aec04-50bf-4ec1-9cdb-5733a0afe8f1" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?xsd=xsd0" />
+    <MetadataFile FileName="UpdateEmail3.xsd" MetadataType="Schema" ID="25ece362-004d-491e-9f44-61a84551d8c6" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCUpdateEmail.wsdl" MetadataType="Wsdl" ID="bde38994-1615-4fcb-8058-c96c7c2717b7" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?wsdl" />
+    <MetadataFile FileName="UpdateEmail4.xsd" MetadataType="Schema" ID="a34b1f97-d2c8-4343-ac7b-41d415fb0043" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/UpdateEmail/v1/UpdateEmail.svc?xsd=xsd4" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

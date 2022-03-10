@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wsc.friendisaudi.com/Lp.SC.APIProxy/WSCAPI.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ServicesLoginData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoginID" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ServicesLoginData" nillable="true" type="tns:ServicesLoginData" />
+  <xs:complexType name="ReturnResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="response" nillable="true" type="tns:ResponseResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReturnResponse" nillable="true" type="tns:ReturnResponse" />
+  <xs:complexType name="ResponseResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SuccessMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+  <xs:complexType name="LoginData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Profile" nillable="true" type="tns:UserProfileData" />
+          <xs:element minOccurs="0" name="ValidationResponse" nillable="true" type="tns:RegistrationValidationResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LoginData" nillable="true" type="tns:LoginData" />
+  <xs:complexType name="UserProfileData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AcceptPromotionalEmail" type="tns:eAcceptPromotionalEmail" />
+          <xs:element minOccurs="0" name="AcceptPromotionalSMS" type="tns:eAcceptPromotionalSMS" />
+          <xs:element minOccurs="0" name="AlternatePhone" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BalanceInformation" type="tns:eBalanceInfoNotification" />
+          <xs:element minOccurs="0" name="BirthDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="CreditTransferPassword" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IncludeInDirectoryListings" type="tns:eDirectoryListing" />
+          <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MaximumCreditTransferAmount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="MessagingLanguagePreference" type="tns:eLanguage" />
+          <xs:element minOccurs="0" name="MissedCallNotificationStatus" type="tns:eMissedCallNotification" />
+          <xs:element minOccurs="0" name="PUK1Code" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SpokenLanguage" type="tns:eLanguage" />
+          <xs:element minOccurs="0" name="WSCAccountPassword" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UserProfileData" nillable="true" type="tns:UserProfileData" />
+  <xs:simpleType name="eAcceptPromotionalEmail">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="yes" />
+      <xs:enumeration value="no" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eAcceptPromotionalEmail" nillable="true" type="tns:eAcceptPromotionalEmail" />
+  <xs:simpleType name="eAcceptPromotionalSMS">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="yes" />
+      <xs:enumeration value="no" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eAcceptPromotionalSMS" nillable="true" type="tns:eAcceptPromotionalSMS" />
+  <xs:simpleType name="eBalanceInfoNotification">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AlwaysOn" />
+      <xs:enumeration value="WhenBalanceLow" />
+      <xs:enumeration value="Never" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eBalanceInfoNotification" nillable="true" type="tns:eBalanceInfoNotification" />
+  <xs:simpleType name="eDirectoryListing">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="yes" />
+      <xs:enumeration value="no" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eDirectoryListing" nillable="true" type="tns:eDirectoryListing" />
+  <xs:simpleType name="eLanguage">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NOT_SET">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ENGLISH">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ARABIC">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="URDU">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="HINDI">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BENGALI">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MALAYALAM">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eLanguage" nillable="true" type="tns:eLanguage" />
+  <xs:simpleType name="eMissedCallNotification">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="On" />
+      <xs:enumeration value="Off" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eMissedCallNotification" nillable="true" type="tns:eMissedCallNotification" />
+  <xs:complexType name="RegistrationValidationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Result" nillable="true" type="tns:StatusInformation" />
+      <xs:element minOccurs="0" name="SessionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="loginStatus" type="tns:LoginStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RegistrationValidationResponse" nillable="true" type="tns:RegistrationValidationResponse" />
+  <xs:complexType name="StatusInformation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:StatusCode" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StatusInformation" nillable="true" type="tns:StatusInformation" />
+  <xs:simpleType name="StatusCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Undefined">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Valid">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Invalid">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="RegisteredInWSC">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NotRegisteredInWSC">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ValidVirginUser">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="InvalidVirginUser">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VirginAccountActive">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VirginAccountNotActive">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Blocked">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Unblocked">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LoggedIn">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LoggedOut">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Success">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Failure">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="StatusCode" nillable="true" type="tns:StatusCode" />
+  <xs:simpleType name="LoginStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Loggedin" />
+      <xs:enumeration value="Faild" />
+      <xs:enumeration value="FaildPassword" />
+      <xs:enumeration value="EmailAddressNotVerfied" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LoginStatus" nillable="true" type="tns:LoginStatus" />
+  <xs:complexType name="WSCMSISDNValidityResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:StatusInformation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSCMSISDNValidityResponse" nillable="true" type="tns:WSCMSISDNValidityResponse" />
+  <xs:complexType name="UserAcountData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Currancy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FreeMinutes" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FreeSMS" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RemainingData" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RemainingSMS" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Remainingbalance" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UserAcountData" nillable="true" type="tns:UserAcountData" />
+</xs:schema>

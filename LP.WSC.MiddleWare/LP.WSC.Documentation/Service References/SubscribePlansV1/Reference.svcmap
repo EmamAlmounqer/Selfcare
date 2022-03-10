@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="17049402-1bff-4211-b9e6-d38bd3809af6" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/SubscribePlans/v1/SubscribePlans.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SCSubscribePlans.wsdl" MetadataType="Wsdl" ID="1848f478-ea05-48b9-9540-b1b65bc246c0" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?wsdl" />
+    <MetadataFile FileName="SubscribePlans.xsd" MetadataType="Schema" ID="81321b6b-68c0-4cab-bd87-13e36573bfc5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?xsd=xsd2" />
+    <MetadataFile FileName="SubscribePlans1.xsd" MetadataType="Schema" ID="2f902725-b3c9-42d6-b8fd-6bf38f0903af" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?xsd=xsd3" />
+    <MetadataFile FileName="SubscribePlans2.xsd" MetadataType="Schema" ID="2ecc456a-6bbe-431f-aed0-7aa9a7a415e6" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?xsd=xsd0" />
+    <MetadataFile FileName="SubscribePlans3.xsd" MetadataType="Schema" ID="961ae051-c28d-47d2-a3b2-54df05c34222" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?xsd=xsd1" />
+    <MetadataFile FileName="SubscribePlans.disco" MetadataType="Disco" ID="e97bc4cb-cd99-4615-8c66-4b6c15c85da0" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/SubscribePlans/V1/SubscribePlans.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.leading-point.com/WSCWebAPI/ReserveNumbers/V2" elementFormDefault="qualified" targetNamespace="http://www.leading-point.com/WSCWebAPI/ReserveNumbers/V2" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.NBO.ReserveNumbers" />
+  <xs:element name="Reservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="lang" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.NBO.ReserveNumbers" minOccurs="0" name="ReservationResult" nillable="true" type="q1:ReservationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveRandomForMNP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="externalNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="operatorId" type="xs:int" />
+        <xs:element minOccurs="0" name="lang" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveRandomForMNPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.NBO.ReserveNumbers" minOccurs="0" name="ReserveRandomForMNPResult" nillable="true" type="q2:ReservationRandomResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReservRandomNumber">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReservRandomNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.NBO.ReserveNumbers" minOccurs="0" name="ReservRandomNumberResult" nillable="true" type="q3:ReservationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

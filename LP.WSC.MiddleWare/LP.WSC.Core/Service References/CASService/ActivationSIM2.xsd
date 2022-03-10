@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.CRM" />
+  <xs:complexType name="ActivationSIMResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NobillAccountNo" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivationSIMResponse" nillable="true" type="tns:ActivationSIMResponse" />
+  <xs:complexType name="BusinessBaseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BusinessBaseResponse" nillable="true" type="tns:BusinessBaseResponse" />
+  <xs:complexType name="IDVerificationResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CustomerStatus" type="tns:CustomerStatus" />
+          <xs:element minOccurs="0" name="LastSuccessVerificationDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IDVerificationResponse" nillable="true" type="tns:IDVerificationResponse" />
+  <xs:simpleType name="CustomerStatus">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Verified" />
+          <xs:enumeration value="NotVerified" />
+          <xs:enumeration value="Expired">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="CustomerStatus" nillable="true" type="tns:CustomerStatus" />
+  <xs:complexType name="StartPoint">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="StepName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StepNumber" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StartPoint" nillable="true" type="tns:StartPoint" />
+  <xs:complexType name="UserDetailsMatchingResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsCustomerNameMostlyMatch" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsUserDetailsMatched" type="xs:boolean" />
+          <xs:element minOccurs="0" name="NameMatchPercent" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UserDetailsMatchingResponse" nillable="true" type="tns:UserDetailsMatchingResponse" />
+  <xs:complexType name="ValidationSIMNumberResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsValid" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ValidationSIMNumberResponse" nillable="true" type="tns:ValidationSIMNumberResponse" />
+  <xs:complexType name="ActivationReportCountersResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Counters" nillable="true" type="tns:ArrayOfActivationReportCounter" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivationReportCountersResponse" nillable="true" type="tns:ActivationReportCountersResponse" />
+  <xs:complexType name="ArrayOfActivationReportCounter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ActivationReportCounter" nillable="true" type="tns:ActivationReportCounter" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfActivationReportCounter" nillable="true" type="tns:ArrayOfActivationReportCounter" />
+  <xs:complexType name="ActivationReportCounter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Count" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FromDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToDate" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivationReportCounter" nillable="true" type="tns:ActivationReportCounter" />
+  <xs:complexType name="DealerActivationListResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Activations" nillable="true" type="tns:ArrayOfDealerActivation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DealerActivationListResponse" nillable="true" type="tns:DealerActivationListResponse" />
+  <xs:complexType name="ArrayOfDealerActivation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DealerActivation" nillable="true" type="tns:DealerActivation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDealerActivation" nillable="true" type="tns:ArrayOfDealerActivation" />
+  <xs:complexType name="DealerActivation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DealerActivation" nillable="true" type="tns:DealerActivation" />
+  <xs:complexType name="UpdateIDResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ApprovalStatus" nillable="true" type="tns:Approval" />
+          <xs:element minOccurs="0" name="ReviewType" type="tns:ReviewType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateIDResponse" nillable="true" type="tns:UpdateIDResponse" />
+  <xs:complexType name="Approval">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Action" type="tns:ApprovalAction" />
+      <xs:element minOccurs="0" name="ActionDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Approval" nillable="true" type="tns:Approval" />
+  <xs:simpleType name="ApprovalAction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Approved">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rejected">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ApprovalAction" nillable="true" type="tns:ApprovalAction" />
+  <xs:simpleType name="ReviewType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NoReview" />
+      <xs:enumeration value="AcceptedQueueReview" />
+      <xs:enumeration value="PartiallyAcceptedQueueReview" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ReviewType" nillable="true" type="tns:ReviewType" />
+  <xs:complexType name="CustomerInformationResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CustomerInformation" nillable="true" type="tns:CustomerInformation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CustomerInformationResponse" nillable="true" type="tns:CustomerInformationResponse" />
+  <xs:complexType name="CustomerInformation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ArabicFullName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BirthDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CardID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Gender" type="q1:CASEnums.Gender" />
+      <xs:element minOccurs="0" name="IDExpiryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDIssueDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDType" type="q2:CASEnums.IDType" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NobillCustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.CRM" minOccurs="0" name="VerificationChannel" type="q3:CRMEnums.VerificationChannel" />
+      <xs:element minOccurs="0" name="VerificationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="VerificationRejectionReason" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="VerificationStatus" type="q4:CASEnums.VerificationStatus" />
+      <xs:element minOccurs="0" name="VerifiedBy" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomerInformation" nillable="true" type="tns:CustomerInformation" />
+  <xs:complexType name="TerminateSubscriptionResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:StartPointBusinessBaseResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TerminateSubscriptionResponse" nillable="true" type="tns:TerminateSubscriptionResponse" />
+  <xs:complexType name="StartPointBusinessBaseResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="StartPoint" nillable="true" type="tns:StartPoint" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="StartPointBusinessBaseResponse" nillable="true" type="tns:StartPointBusinessBaseResponse" />
+  <xs:complexType name="NumberChangeResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:StartPointBusinessBaseResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NumberChangeResponse" nillable="true" type="tns:NumberChangeResponse" />
+  <xs:complexType name="ActivateIMSIRangeForDummyIDResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SIMActivations" nillable="true" type="tns:ArrayOfSIMActivation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivateIMSIRangeForDummyIDResponse" nillable="true" type="tns:ActivateIMSIRangeForDummyIDResponse" />
+  <xs:complexType name="ArrayOfSIMActivation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SIMActivation" nillable="true" type="tns:SIMActivation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSIMActivation" nillable="true" type="tns:ArrayOfSIMActivation" />
+  <xs:complexType name="SIMActivation">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SIMActivation" nillable="true" type="tns:SIMActivation" />
+  <xs:complexType name="IDNumberActivatedSIMsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ActivatedSIMs" nillable="true" type="tns:ArrayOfActivatedSIM" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IDNumberActivatedSIMsResponse" nillable="true" type="tns:IDNumberActivatedSIMsResponse" />
+  <xs:complexType name="ArrayOfActivatedSIM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ActivatedSIM" nillable="true" type="tns:ActivatedSIM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfActivatedSIM" nillable="true" type="tns:ArrayOfActivatedSIM" />
+  <xs:complexType name="ActivatedSIM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivatedSIM" nillable="true" type="tns:ActivatedSIM" />
+  <xs:complexType name="ActivateTestResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SIMActivation" nillable="true" type="tns:SIMActivation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivateTestResponse" nillable="true" type="tns:ActivateTestResponse" />
+  <xs:complexType name="CustomerMSISDNResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="INNumberStatus" type="tns:INNumberStatus" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CustomerMSISDNResponse" nillable="true" type="tns:CustomerMSISDNResponse" />
+  <xs:simpleType name="INNumberStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ActiveWitSameAccount" />
+      <xs:enumeration value="FrozenWitSameAccount" />
+      <xs:enumeration value="Terminated" />
+      <xs:enumeration value="ActivatedWithDifferentAccount" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="INNumberStatus" nillable="true" type="tns:INNumberStatus" />
+</xs:schema>

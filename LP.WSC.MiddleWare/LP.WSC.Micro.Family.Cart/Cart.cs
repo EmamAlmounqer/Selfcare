@@ -1,0 +1,147 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.Cart;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.SessionsManagement;
+using System.Configuration;
+
+namespace LP.WSC.Micro.Family.Cart
+{
+    public class Cart
+    {
+        private string AddOnExpireDate = ConfigurationManager.AppSettings["AddOnExpireDate"];
+        public List<FamilySimCard> GetNumberDetails(int RegId)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<FamilySimCard> response = new List<FamilySimCard>();
+            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+            VanityLevels vanity = new VanityLevels();
+            Threshold threshold = new Threshold();
+
+
+
+
+            using (WSCEntities context = new WSCEntities())
+            {
+                var numbersCheck = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1).ToList<Booked_Numbers>();
+                if (numbersCheck.Count > 0)
+                {
+                    var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial).ToList<Booked_Numbers>();
+                    if (numbersForOwner.Count > 0)
+                    {
+                        numbers.AddRange(numbersForOwner);
+                    }
+                    List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
+                    if (numbersforAccess.Count > 0)
+                    {
+                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                        if (numbersWitheAcces.Count > 0)
+                        {
+                            numbers.AddRange(numbersWitheAcces);
+                        }
+                     
+                    }
+                    //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
+                    foreach (Booked_Numbers number in numbers)
+                    {
+                        var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
+
+                        threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                        UserSelectedAddOns userAddon = new UserSelectedAddOns();
+                        UserSelectedAddOnsDetails userAddonDetails = null;
+                        userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2 && number.ID == x.BookedNumberId);
+                        if (userAddon != null)
+                            userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
+
+                        FamilySimCard bookedNumber = new FamilySimCard();
+                        if (Access != null)
+                        {
+                            bookedNumber.Name = Access.TagName;
+                        }
+                        else
+                        {
+                            bookedNumber.Name = number.TagName;
+                        }
+                        bookedNumber.MSISDN = number.BookedNumber;
+                        bookedNumber.BookingCode = number.NumberBookingCode;
+                        bookedNumber.VanityId = vanity.VanityID;
+                        //if (vanity.Price == 0)
+                        //{
+                        //    bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
+                        //}
+                        //else
+                        //{
+                        bookedNumber.NumberPrice = vanity.Price;
+                        //}
+                        if (userAddonDetails != null && threshold != null)
+                        {
+                            bookedNumber.IsMonthlyTopup = true;
+                            bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
+                        }
+                        else if (userAddonDetails != null)
+                        {
+                            bookedNumber.IsMonthlyTopup = false;
+                            bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
+                        }
+                        else
+                        {
+                            bookedNumber.IsMonthlyTopup = false;
+                            bookedNumber.Allowance = 0;
+
+                        }
+                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
+
+                        DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
+                        expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate, (DateTime)number.BookingExpiryDate);
+                        if (number.BookingExpiryDate > DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
+                        {
+                            var dbExpiryDateFornumbers = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == number.BookedNumber && x.ReservationStatus == 1 && x.ID == number.ID);
+
+                            dbExpiryDateFornumbers.BookingExpiryDate = expiryAfterAddSicificTime;
+                            context.SaveChanges();
+
+                        }
+
+                        response.Add(bookedNumber);
+                        //};
+
+                    }
+                }
+                else
+                {
+                    response = null;
+                }
+            }
+
+            return response;
+        }
+
+        private DateTime Intervalfun(string resarvationPeriod, DateTime ExpiryDate)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = ExpiryDate;
+            ExpiryreservationDate = ExpiryDate.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+
+    }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="004b3161-1939-4d33-a762-f1ca0d0fba0b" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="RegisterDevice.xsd" MetadataType="Schema" ID="fca9693a-b7a9-4557-aba3-50c2baf01152" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?xsd=xsd3" />
+    <MetadataFile FileName="RegisterDevice1.xsd" MetadataType="Schema" ID="830858a2-cc7a-4d47-8cd2-27c90d621af6" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCRegisterDevice.wsdl" MetadataType="Wsdl" ID="cb40990a-62db-41ff-b51f-0d3ca5b4cfa8" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?wsdl" />
+    <MetadataFile FileName="RegisterDevice2.xsd" MetadataType="Schema" ID="b589bdfa-925b-460b-9521-79b02431049f" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?xsd=xsd0" />
+    <MetadataFile FileName="RegisterDevice3.xsd" MetadataType="Schema" ID="c13a6558-fc1e-4bae-b745-22674fc434cb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?xsd=xsd1" />
+    <MetadataFile FileName="RegisterDevice.disco" MetadataType="Disco" ID="16186d69-8825-41bc-ab81-15e098b00350" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/DeviceRegistration/V1/RegisterDevice.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

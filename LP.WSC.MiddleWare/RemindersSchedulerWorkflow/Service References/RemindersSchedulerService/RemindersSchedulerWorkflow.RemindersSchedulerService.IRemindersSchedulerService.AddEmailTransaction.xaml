@@ -1,0 +1,110 @@
+<Activity mc:Ignorable="sap2010 sads" x:Class="RemindersSchedulerWorkflow.RemindersSchedulerService.Activities.AddEmailTransaction" this:AddEmailTransaction.EndpointConfigurationName="BasicHttpBinding_IRemindersSchedulerService"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
+ xmlns:p="http://tempuri.org/"
+ xmlns:p1="http://schemas.microsoft.com/netfx/2009/xaml/servicemodel"
+ xmlns:rr="clr-namespace:RemindersSchedulerWorkflow.RemindersSchedulerService;assembly=RemindersSchedulerWorkflow, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+ xmlns:rr1="clr-namespace:RemindersSchedulerWorkflow.RemindersSchedulerService;assembly=RemindersSchedulerWorkflow"
+ xmlns:s="clr-namespace:System;assembly=mscorlib"
+ xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:sc="clr-namespace:System.ComponentModel;assembly=System"
+ xmlns:this="clr-namespace:RemindersSchedulerWorkflow.RemindersSchedulerService.Activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="EndpointConfigurationName" Type="x:String">
+      <x:Property.Attributes>
+        <sc:DefaultValueAttribute>
+          <x:Arguments>
+            <x:String>BasicHttpBinding_IRemindersSchedulerService</x:String>
+          </x:Arguments>
+        </sc:DefaultValueAttribute>
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="bookedNumber_Id" Type="InArgument(x:Int32)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="toName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="toEmail" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="creationDate" Type="InArgument(s:DateTime)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="Email_Template_Id" Type="InArgument(x:Int32)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="expiryDate" Type="InArgument(s:DateTime)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="numberBookingExpiryDate" Type="InArgument(s:DateTime)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="AddEmailTransactionResult" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>Assembly references and imported namespaces serialized as XML namespaces</mva:VisualBasic.Settings>
+  <Sequence>
+    <Sequence.Variables>
+      <x:Reference>__ReferenceID1</x:Reference>
+      <x:Reference>__ReferenceID2</x:Reference>
+    </Sequence.Variables>
+    <p1:Send x:Name="__ReferenceID0" Action="http://tempuri.org/IRemindersSchedulerService/AddEmailTransaction" OperationName="AddEmailTransaction" ServiceContractName="p:IRemindersSchedulerService">
+      <p1:Send.CorrelationInitializers>
+        <p1:RequestReplyCorrelationInitializer>
+          <p1:RequestReplyCorrelationInitializer.CorrelationHandle>
+            <InArgument x:TypeArguments="p1:CorrelationHandle">
+              <VariableValue x:TypeArguments="p1:CorrelationHandle">
+                <VariableValue.Variable>
+                  <Variable x:TypeArguments="p1:CorrelationHandle" x:Name="__ReferenceID2" />
+                </VariableValue.Variable>
+              </VariableValue>
+            </InArgument>
+          </p1:RequestReplyCorrelationInitializer.CorrelationHandle>
+        </p1:RequestReplyCorrelationInitializer>
+      </p1:Send.CorrelationInitializers>
+      <p1:SendMessageContent>
+        <InArgument x:TypeArguments="rr1:AddEmailTransactionRequest">[New RemindersSchedulerWorkflow.RemindersSchedulerService.AddEmailTransactionRequest() With { .bookedNumber_Id = bookedNumber_Id, .toName = toName, .toEmail = toEmail, .creationDate = creationDate, .Email_Template_Id = Email_Template_Id, .expiryDate = expiryDate, .numberBookingExpiryDate = numberBookingExpiryDate }]</InArgument>
+      </p1:SendMessageContent>
+      <p1:Send.EndpointConfigurationName>
+        <PropertyReference x:TypeArguments="x:String" PropertyName="EndpointConfigurationName" />
+      </p1:Send.EndpointConfigurationName>
+    </p1:Send>
+    <p1:ReceiveReply Request="{x:Reference __ReferenceID0}" Action="http://tempuri.org/IRemindersSchedulerService/AddEmailTransactionResponse">
+      <p1:ReceiveMessageContent>
+        <OutArgument x:TypeArguments="rr1:AddEmailTransactionResponse">
+          <VariableReference x:TypeArguments="rr1:AddEmailTransactionResponse">
+            <VariableReference.Variable>
+              <Variable x:TypeArguments="rr1:AddEmailTransactionResponse" x:Name="__ReferenceID1" Name="tempResult_109978b39d0d43cca6399cddd6300ef2" />
+            </VariableReference.Variable>
+          </VariableReference>
+        </OutArgument>
+      </p1:ReceiveMessageContent>
+    </p1:ReceiveReply>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[AddEmailTransactionResult]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[tempResult_109978b39d0d43cca6399cddd6300ef2.AddEmailTransactionResult]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <sads:DebugSymbol.Symbol>d9QBRDpcUHJvamVjdHNcRHViYWlcTFAuV1NDLk1pZGRsZVdhcmVcUmVtaW5kZXJzU2NoZWR1bGVyV29ya2Zsb3dcU2VydmljZSBSZWZlcmVuY2VzXFJlbWluZGVyc1NjaGVkdWxlclNlcnZpY2VcUmVtaW5kZXJzU2NoZWR1bGVyV29ya2Zsb3cuUmVtaW5kZXJzU2NoZWR1bGVyU2VydmljZS5JUmVtaW5kZXJzU2NoZWR1bGVyU2VydmljZS5BZGRFbWFpbFRyYW5zYWN0aW9uLnhhbWwJPwNtDgIBAUQFWA8CAQpZBWMXAgEHZAVrDgIBAlNGU4MDAgEMSQ9NHwIBC1wLYB8CAQlpMWl4AgEFZjJmTQIBAw==</sads:DebugSymbol.Symbol>
+  </Sequence>
+</Activity>

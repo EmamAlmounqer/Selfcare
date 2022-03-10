@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d1a1b28b-4169-431a-9c20-699f1101e956" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ChangeNumber.xsd" MetadataType="Schema" ID="d47daf75-da84-407b-a0c2-96d18f0d1f42" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?xsd=xsd0" />
+    <MetadataFile FileName="ChangeNumber1.xsd" MetadataType="Schema" ID="cfb18990-bd93-467d-8764-e004c0e2bd1d" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?xsd=xsd1" />
+    <MetadataFile FileName="ChangeNumber2.xsd" MetadataType="Schema" ID="175b8bf4-d469-4cc6-b348-c813dda290d3" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?xsd=xsd2" />
+    <MetadataFile FileName="ChangeNumber3.xsd" MetadataType="Schema" ID="efebd072-7d57-4f83-a7ec-64a437b7152e" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCChangeNumber.wsdl" MetadataType="Wsdl" ID="931f7047-362e-480d-bb3f-8a7650eecd8b" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?wsdl" />
+    <MetadataFile FileName="ChangeNumber.disco" MetadataType="Disco" ID="980ac8a5-b8b6-44e2-9011-afc303f0fa17" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/ChangeNumber/v1/ChangeNumber.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

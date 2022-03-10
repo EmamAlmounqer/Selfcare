@@ -1,0 +1,600 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{42C70037-3255-40B0-8996-4DA98A69F318}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LP.CMS.UI</RootNamespace>
+    <AssemblyName>LP.CMS.UI</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44369</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=4.9.2.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.4.9.2\lib\net45\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.Owin, Version=4.2.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.Owin.4.2.0\lib\net45\Autofac.Integration.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.SignalR, Version=3.0.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.SignalR.3.0.2\lib\net40\Autofac.Integration.SignalR.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.2.14706.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.1\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.1\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.HttpListener, Version=2.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.HttpListener.2.0.2\lib\net45\Microsoft.Owin.Host.HttpListener.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.2.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Hosting, Version=2.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Hosting.2.0.2\lib\net45\Microsoft.Owin.Hosting.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.2.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.7\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\ajaxloader.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\card-view.css" />
+    <Content Include="Content\css\alertify.min.css" />
+    <Content Include="Content\css\ar\alertify.rtl.min.css" />
+    <Content Include="Content\css\ar\bootstrap.rtl.min.css" />
+    <Content Include="Content\css\ar\default.rtl.min.css" />
+    <Content Include="Content\css\ar\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\css\ar\kendo.rtl.min.css" />
+    <Content Include="Content\css\ar\style.ar.css" />
+    <Content Include="Content\css\bootstrap.min.css" />
+    <Content Include="Content\css\Bootstrap\editor.png" />
+    <Content Include="Content\css\Bootstrap\imagebrowser.png" />
+    <Content Include="Content\css\Bootstrap\indeterminate.gif" />
+    <Content Include="Content\css\Bootstrap\loading-image.gif" />
+    <Content Include="Content\css\Bootstrap\loading.gif" />
+    <Content Include="Content\css\Bootstrap\loading_2x.gif" />
+    <Content Include="Content\css\Bootstrap\markers.png" />
+    <Content Include="Content\css\Bootstrap\markers_2x.png" />
+    <Content Include="Content\css\Bootstrap\slider-h.gif" />
+    <Content Include="Content\css\Bootstrap\slider-v.gif" />
+    <Content Include="Content\css\Bootstrap\sprite.png" />
+    <Content Include="Content\css\Bootstrap\sprite_2x.png" />
+    <Content Include="Content\css\Bootstrap\sprite_kpi.png" />
+    <Content Include="Content\css\Bootstrap\sprite_kpi_2x.png" />
+    <Content Include="Content\css\default.min.css" />
+    <Content Include="Content\css\en\style.en.css" />
+    <Content Include="Content\css\images\ui-icons_444444_256x240.png" />
+    <Content Include="Content\css\images\ui-icons_555555_256x240.png" />
+    <Content Include="Content\css\images\ui-icons_777620_256x240.png" />
+    <Content Include="Content\css\images\ui-icons_777777_256x240.png" />
+    <Content Include="Content\css\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Content\css\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Content\css\jquery-ui-timepicker-addon.css" />
+    <Content Include="Content\css\jquery-ui.min.css" />
+    <Content Include="Content\css\jquery.dataTables.min.css" />
+    <Content Include="Content\custom.css" />
+    <Content Include="Content\easyui.css" />
+    <Content Include="Content\fancybox\blank.gif" />
+    <Content Include="Content\fancybox\fancybox_loading.gif" />
+    <Content Include="Content\fancybox\fancybox_overlay.png" />
+    <Content Include="Content\fancybox\fancybox_sprite.png" />
+    <Content Include="Content\fancybox\jquery.fancybox.css" />
+    <Content Include="Content\fancybox\jquery.fancybox.development.css" />
+    <Content Include="Content\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\fonts\Simple-Line-Icons.svg" />
+    <Content Include="Content\images\favicon.ico" />
+    <Content Include="Content\images\loaderajax.gif" />
+    <Content Include="Content\images\loading-small.gif" />
+    <Content Include="Content\images\loading1.gif" />
+    <Content Include="Content\images\loading2.gif" />
+    <Content Include="Content\images\loading3.gif" />
+    <Content Include="Content\images\loading4.gif" />
+    <Content Include="Content\images\logo.jpg" />
+    <Content Include="Content\images\menu\admin.png" />
+    <Content Include="Content\images\menu\countriesicon.png" />
+    <Content Include="Content\images\menu\dashboard.png" />
+    <Content Include="Content\images\menu\forms.png" />
+    <Content Include="Content\images\menu\grade-icon.png" />
+    <Content Include="Content\images\menu\Graph-2.png" />
+    <Content Include="Content\images\menu\languagesicon.png" />
+    <Content Include="Content\images\menu\lesson.png" />
+    <Content Include="Content\images\menu\messages.png" />
+    <Content Include="Content\images\menu\other.png" />
+    <Content Include="Content\images\menu\share.png" />
+    <Content Include="Content\images\menu\statistics.png" />
+    <Content Include="Content\images\menu\subject.png" />
+    <Content Include="Content\images\menu\tables.png" />
+    <Content Include="Content\images\menu\teacher-icon.png" />
+    <Content Include="Content\images\menu\teacher.png" />
+    <Content Include="Content\images\menu\ui.png" />
+    <Content Include="Content\images\NoNewspaperImage.png" />
+    <Content Include="Content\images\NoUserImage.png" />
+    <Content Include="Content\images\password.png" />
+    <Content Include="Content\images\sort_asc.png" />
+    <Content Include="Content\images\sort_both.png" />
+    <Content Include="Content\images\sort_desc.png" />
+    <Content Include="Content\images\username.png" />
+    <Content Include="Content\images\_facebook.png" />
+    <Content Include="Content\images\_twitter.png" />
+    <Content Include="Content\images\_youtube.png" />
+    <Content Include="Content\jquery-ui.css" />
+    <Content Include="Content\kendo.bootstrap.min.css" />
+    <Content Include="Content\kendo.common.min.css" />
+    <Content Include="Content\metisMenu.min.css" />
+    <Content Include="Content\morris.css" />
+    <Content Include="Content\plugins\coreui-icons.min.css" />
+    <Content Include="Content\plugins\flag-icon.min.css" />
+    <Content Include="Content\plugins\font-awesome.min.css" />
+    <Content Include="Content\plugins\fullcalendar.css" />
+    <Content Include="Content\plugins\fullcalendar.print.css" />
+    <Content Include="Content\plugins\jquery-ui-timepicker-addon.css" />
+    <Content Include="Content\plugins\jquery.multiselect.css" />
+    <Content Include="Content\plugins\pace.min.css" />
+    <Content Include="Content\plugins\simple-line-icons.css" />
+    <Content Include="Content\plugins\style.min.css" />
+    <Content Include="Content\sb-admin-2.css" />
+    <Content Include="Content\sweetalert2.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\framework\cmsObjects.js" />
+    <Content Include="Scripts\framework\document.ready.js" />
+    <Content Include="Scripts\Hubs\CMSHub.js" />
+    <Content Include="Scripts\jquery-2.1.0.min.js" />
+    <Content Include="Scripts\jquery-2.1.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-ui.min.js" />
+    <Content Include="Scripts\jquery.easyui.min.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.1.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.1.min.js" />
+    <Content Include="Scripts\jszip.min.js" />
+    <Content Include="Scripts\kendo\cultures\kendo.culture.ar-SA.min.js" />
+    <Content Include="Scripts\kendo\cultures\kendo.culture.en-GB.min.js" />
+    <Content Include="Scripts\kendo\kendo.all.min.js" />
+    <Content Include="Scripts\kendo\kendo.aspnetmvc.min.js" />
+    <Content Include="Scripts\plugins\alertify.min.js" />
+    <Content Include="Scripts\plugins\bootstrap.min.js" />
+    <Content Include="Scripts\plugins\Chart.min.js" />
+    <Content Include="Scripts\plugins\coreui.min.js" />
+    <Content Include="Scripts\plugins\custom-tooltips.min.js" />
+    <Content Include="Scripts\plugins\Extension.js" />
+    <Content Include="Scripts\plugins\fullcalendar.min.js" />
+    <Content Include="Scripts\plugins\jquery-ui-timepicker-addon.js" />
+    <Content Include="Scripts\plugins\jquery-ui.min.js" />
+    <Content Include="Scripts\plugins\jquery.ajaxloader.1.5.0.min.js" />
+    <Content Include="Scripts\plugins\jquery.dataTables.min.js" />
+    <Content Include="Scripts\plugins\jquery.fancybox.js" />
+    <Content Include="Scripts\plugins\jquery.multiselect.js" />
+    <Content Include="Scripts\plugins\jquery.serialize-object.js" />
+    <Content Include="Scripts\plugins\main.js" />
+    <Content Include="Scripts\plugins\pace.min.js" />
+    <Content Include="Scripts\plugins\perfect-scrollbar.min.js" />
+    <Content Include="Scripts\plugins\popper.min.js" />
+    <Content Include="Scripts\plugins\promise.min.js" />
+    <Content Include="Scripts\plugins\sweetalert2.min.js" />
+    <Content Include="Scripts\plugins\xlsx.js" />
+    <Content Include="Scripts\signalR\jquery.signalR-2.2.0.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="..\External\Dlls\Elmah.dll" />
+    <Content Include="..\External\Dlls\itextsharp.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\ElmahDashboardContext.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\ElmahError.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\ElmahErrorCounters.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\ElmahErrorItem.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\Extensions.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\ExternalServiceConfig.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\HeartBeatService.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Code\RequeueCache.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Controllers\Elmah2Controller.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Controllers\HomeController.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Controllers\LogsController.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Controllers\SharedController.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Home\DailyStatsModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Home\HourlyStatsModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Logs\DetailsModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Logs\IndexModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Logs\ItemDetailsModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Logs\ItemsModel.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\Models\Logs\PrevNextRequest.cs" />
+    <Compile Include="Areas\MvcElmahDashboard\MvcElmahDashboardAreaRegistration.cs" />
+    <Compile Include="Controllers\CMSControllers\SystemLanguageController.cs" />
+    <Compile Include="Controllers\CMSControllers\CountryListController.cs" />
+    <Compile Include="Controllers\Common\BaseController.cs" />
+    <Compile Include="Controllers\Common\BaseElmahController.cs" />
+    <Compile Include="Controllers\Common\CombosController.cs" />
+    <Compile Include="Controllers\Common\LoginController.cs" />
+    <Compile Include="Controllers\MainController.cs" />
+    <Compile Include="Elmah\CustomExceptions.cs" />
+    <Compile Include="Elmah\ElmahFile.cs" />
+    <Compile Include="Elmah\HttpResponseModel.cs" />
+    <Compile Include="Elmah\LogActionFilter.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\CMSGrid.cs" />
+    <Compile Include="Helpers\CommonFunctions.cs" />
+    <Compile Include="Helpers\CustomJsonResult.cs" />
+    <Compile Include="Helpers\CustomViewEngine.cs" />
+    <Compile Include="Helpers\EmailHelper.cs" />
+    <Compile Include="Helpers\EncryptHelper.cs" />
+    <Compile Include="Helpers\GlobalEnums.cs" />
+    <Compile Include="Helpers\HtmlHelper.cs" />
+    <Compile Include="Helpers\ImageHelper.cs" />
+    <Compile Include="Helpers\JavascriptHelper.cs" />
+    <Compile Include="Helpers\JsonConvertHelper.cs" />
+    <Compile Include="Helpers\MvcRenderHelper.cs" />
+    <Compile Include="Helpers\RandomHelper.cs" />
+    <Compile Include="Helpers\RequiredAttributeAdapter.cs" />
+    <Compile Include="Helpers\SignalR\CMSHub.cs" />
+    <Compile Include="Helpers\SignalR\ConnectionMapping.cs" />
+    <Compile Include="Helpers\SignalR\SignalRHelper.cs" />
+    <Compile Include="Helpers\TransactionScopeHelper.cs" />
+    <Compile Include="Helpers\WebApiConfig.cs" />
+    <Compile Include="Models\CountryDictionaryModel.cs" />
+    <Compile Include="Models\SystemLanguageModel.cs" />
+    <Compile Include="Models\CountryListModel.cs" />
+    <Compile Include="Models\AdminUserModel.cs" />
+    <Compile Include="Models\_CustomClasses\CMSError.cs" />
+    <Compile Include="Models\_CustomClasses\CurrentAdmin.cs" />
+    <Compile Include="Models\_CustomClasses\CurrentUser.cs" />
+    <Compile Include="Models\_CustomClasses\EmptyLesson.cs" />
+    <Compile Include="Models\_CustomClasses\OnlineUsersInfo.cs" />
+    <Compile Include="Models\_CustomClasses\PossibleTime.cs" />
+    <Compile Include="Models\_CustomClasses\SingleLesson.cs" />
+    <Compile Include="Models\_CustomClasses\SystemParameters.cs" />
+    <Compile Include="Models\_CustomAttributes\DisplayNameAttribute.cs" />
+    <Compile Include="Models\_CustomAttributes\EditableAttribute.cs" />
+    <Compile Include="Models\_CustomAttributes\RangeAttribute.cs" />
+    <Compile Include="Models\_CustomAttributes\RequiredAttribute.cs" />
+    <Compile Include="Models\_CustomAttributes\StringLengthAttribute.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\CommonWords.ar.Designer.cs">
+      <DependentUpon>CommonWords.ar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\CommonWords.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CommonWords.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\FieldsDictionary.ar.Designer.cs">
+      <DependentUpon>FieldsDictionary.ar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\FieldsDictionary.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FieldsDictionary.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ValidationDictionary.ar.Designer.cs">
+      <DependentUpon>ValidationDictionary.ar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\ValidationDictionary.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ValidationDictionary.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\AccessServices\CustomExtensions.cs" />
+    <Compile Include="Services\AccessServices\DBAccess.cs" />
+    <Compile Include="Services\AccessServices\RequestDBContext.cs" />
+    <Compile Include="Services\CommonServices\LangService.cs" />
+    <Compile Include="Services\CommonServices\LoginService.cs" />
+    <Compile Include="Services\CommonServices\LookupService.cs" />
+    <Compile Include="Services\CommonServices\UniqueIndexService.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\css\ar\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\css\ar\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\css\ar\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\fonts\FontAwesome.otf" />
+    <Content Include="Content\fonts\Simple-Line-Icons.eot" />
+    <Content Include="Content\fonts\Simple-Line-Icons.ttf" />
+    <Content Include="Content\fonts\Simple-Line-Icons.woff" />
+    <Content Include="Content\fonts\Simple-Line-Icons.woff2" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Elmah2\Index.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Home\DailyStats.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Home\HourlyStats.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Home\Index.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Home\Index_scripts.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\Details.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\Details_scripts.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\Index.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\Index_scripts.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\ItemDetailsPart.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Logs\ItemsPart.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Shared\_scripts.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\Shared\_styles.cshtml" />
+    <Content Include="Areas\MvcElmahDashboard\Views\web.config" />
+    <Content Include="Areas\MvcElmahDashboard\Views\_ViewStart.cshtml" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
+    <None Include="packages.config" />
+    <Content Include="Views\Shared\EditorTemplates\ComboBox.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DateTime.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Decimal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Double.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\GridForeignKey.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Int32.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Int64.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\String.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\JSDictionary.cshtml" />
+    <Content Include="Views\Shared\_AsideMenu.cshtml" />
+    <Content Include="Views\Shared\_Footer.cshtml" />
+    <Content Include="Views\Shared\_HeaderMenu.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_LoginLayout.cshtml" />
+    <Content Include="Views\Shared\_SideMenu.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Main\About.cshtml" />
+    <Content Include="Views\Main\Contact.cshtml" />
+    <Content Include="Views\Main\Index.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Scripts\plugins\bootstrap.min.js.map" />
+    <Content Include="Views\CountryList\Index.cshtml" />
+    <Content Include="Views\SystemLanguage\Index.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="signalr\hubs\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommonWords.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommonWords.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\CommonWords.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommonWords.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\FieldsDictionary.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FieldsDictionary.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\FieldsDictionary.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FieldsDictionary.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ValidationDictionary.ar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ValidationDictionary.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ValidationDictionary.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>ValidationDictionary.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Dev|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_UAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod_2|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>23486</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44369/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

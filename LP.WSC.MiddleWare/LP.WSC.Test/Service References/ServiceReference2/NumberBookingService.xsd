@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://lp-luaik/VMKSAWCFHost/NumberBookingService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:simpleType name="VanityLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Gold" />
+      <xs:enumeration value="Silver" />
+      <xs:enumeration value="Free" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="VanityLevel" nillable="true" type="tns:VanityLevel" />
+  <xs:complexType name="ArrayOfAvailableNumbers">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AvailableNumbers" nillable="true" type="tns:AvailableNumbers" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAvailableNumbers" nillable="true" type="tns:ArrayOfAvailableNumbers" />
+  <xs:complexType name="AvailableNumbers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="phoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="vanityLevel" type="tns:VanityLevel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AvailableNumbers" nillable="true" type="tns:AvailableNumbers" />
+  <xs:complexType name="ArrayOfLookUpObject">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LookUpObject" nillable="true" type="tns:LookUpObject" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLookUpObject" nillable="true" type="tns:ArrayOfLookUpObject" />
+  <xs:complexType name="LookUpObject">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="lookup" nillable="true" type="tns:ArrayOfLooKUps" />
+      <xs:element minOccurs="0" name="lookupType" type="tns:LookUpType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LookUpObject" nillable="true" type="tns:LookUpObject" />
+  <xs:complexType name="ArrayOfLooKUps">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LooKUps" nillable="true" type="tns:LooKUps" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLooKUps" nillable="true" type="tns:ArrayOfLooKUps" />
+  <xs:complexType name="LooKUps">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LooKUps" nillable="true" type="tns:LooKUps" />
+  <xs:simpleType name="LookUpType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="1">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="2">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="3">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="4">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LookUpType" nillable="true" type="tns:LookUpType" />
+</xs:schema>

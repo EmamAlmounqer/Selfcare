@@ -1,0 +1,420 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+using System.Runtime.Serialization;
+using LP.WSC.Micro.DataContract.Extras;
+
+namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
+{
+    [Serializable]
+    [DataContract]
+    public class SaveSelectedPlanResponse : ReturnResponse
+    {
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SavedPlan
+    {
+        [DataMember]
+        public List<SubscriptionType> Plans { set; get; }
+        [DataMember]
+        public string ID { set; get; }
+        [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
+        public bool IsBundle { set; get; }
+        [DataMember]
+        public float OriginalPrice { set; get; }
+        [DataMember]
+        public string PlanCode { set; get; }
+        [DataMember]
+        public float DiscountPercentage { set; get; }
+        [DataMember]
+        public float DiscountedPrice { set; get; }
+        [DataMember]
+        public float DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+
+        [DataMember]
+        public Promotion Promotion { set; get; }
+        [DataMember]
+        public List<Promotions> PlanPromotions { set; get; }
+        [DataMember]
+        public List<String> PromotionIDs { set; get; }
+
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class SubscriptionType
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SavedPlanResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<SavedPlan> SavePlans { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumber
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int VanityLevelID { set; get; }
+        [DataMember]
+        public string Cateogry { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public decimal SimPrice { set; get; }
+        [DataMember]
+        public bool IsEsim { set; get; }
+        [DataMember]
+        public decimal PriceWithoutPlan { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberOld
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmationResponse : ReturnResponse
+    {
+        public ConfirmationResponse()
+        {
+            Extras = new List<Extra>();
+        }
+        [DataMember]
+        public List<SavedPlan> SavedPlans { set; get; }
+        [DataMember]
+        public List<Extra> Extras { get; set; }
+        [DataMember]
+        public BookedNumber NumberDetails { set; get; }
+        [DataMember]
+        public decimal TotalAmountVatIncluded { set; get; }
+        [DataMember]
+        public decimal TotalAmountVatExcluded { set; get; }
+        [DataMember]
+        public decimal VATAmount { set; get; }
+        [DataMember]
+        public List<SubscriptionType> Promotions { set; get; }
+        [DataMember]
+        public bool isPlanPaid { set; get; }
+        [DataMember]
+        public double OutstandingAmount { set; get; }
+        [DataMember]
+        public int PlanCommitmentPeriod { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanSubscriptionResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymemtMethod> Payments { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymemtMethod : ReturnResponse
+    {
+        [DataMember]
+        public string PaymentMethod { get; set; }
+        [DataMember]
+        public decimal Amount { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundle
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PreDefinedPlan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotion
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotions
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+        [DataMember]
+        public bool IsPromoCode { set; get; }
+
+        [DataMember] public string PromotionCode { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionSummary
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    public enum PromotionType
+    {
+        [EnumMember]
+        PercentDiscount = 1,
+        [EnumMember]
+        AmountDiscount = 2,
+        [EnumMember]
+        FreePlan = 3,
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4,
+        [EnumMember]
+        Recurring = 5
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CartItemsCountResponse : ReturnResponse
+    {
+        [DataMember]
+        public int CartItemsCount { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PackSubscribeResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<AddedPromotions> AddedPromotions { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AddedPromotions
+    {
+        [DataMember]
+        public string Type { get; set; }
+
+
+        [DataMember]
+        public string Value { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionsValue
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public string Unit { get; set; }
+
+        [DataMember]
+        public long Value { get; set; }
+
+        [DataMember]
+        public double Duration { get; set; }
+
+        [DataMember]
+        public int Commitment { get; set; }
+
+        [DataMember]
+        public int PromotionDuration { get; set; }
+
+        [DataMember]
+        public bool AlreadyUsed { get; set; }
+
+        [DataMember]
+        public bool AlreadyStarted { get; set; }
+
+        [DataMember]
+        public double Worth { get; set; }
+
+        [DataMember]
+        public bool IsOptional { get; set; }
+
+        [DataMember]
+        public bool IsSelected { get; set; }
+
+        [DataMember]
+        public string GroupName { get; set; }
+
+        [DataMember]
+        public string WalletTopupTriggerValue { get; set; }
+
+        [DataMember]
+        public bool IsDouble { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public decimal Value { get; set; }
+    }
+
+    
+
+
+
+   
+
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ccc409ea-5d31-483f-bcfa-160f6e38866c" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PasswordMGMT.xsd" MetadataType="Schema" ID="258a5f1e-adfb-45dc-9a35-0878f10ce166" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd0" />
+    <MetadataFile FileName="PasswordMGMT1.xsd" MetadataType="Schema" ID="76873e08-3c83-4bc6-a75c-71c5b168eeba" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd1" />
+    <MetadataFile FileName="PasswordMGMT2.xsd" MetadataType="Schema" ID="b7fb0678-0529-40bd-8b73-c4c380c6cc88" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd2" />
+    <MetadataFile FileName="PasswordMGMT3.xsd" MetadataType="Schema" ID="89226129-181b-4c94-adb2-9b2eb2b5be92" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd3" />
+    <MetadataFile FileName="PasswordMGMT.disco" MetadataType="Disco" ID="0a6200a6-a940-477c-99f4-0d3141a1a07e" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?disco" />
+    <MetadataFile FileName="SCPassword.wsdl" MetadataType="Wsdl" ID="db4248ad-05d2-4095-a252-b01f61e70a28" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/PasswordManagment/v1/PasswordMGMT.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

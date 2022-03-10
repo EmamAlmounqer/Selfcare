@@ -1,0 +1,73 @@
+﻿using LP.WSC.Core.General;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Micro.DataContract.ChangePlans
+{
+    [Serializable]
+    [DataContract]
+    public class ChangePlanResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<PaymentMethod> PaymentMethod { set; get; }
+    }
+   
+    [Serializable]
+    [DataContract]
+    public class PaymentMethod
+    {
+        [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
+        public double Amount { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsUpgradePlan { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanUpgrade : ReturnResponse
+    {
+        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanUpgradeCostResponse : ReturnResponse
+    {
+        [DataMember]
+        public decimal newPlanPrice { set; get; }
+
+        [DataMember]
+        public decimal RefundAmount { set; get; }
+        [DataMember]
+        public decimal WalletNeededBalance { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RenewNow : ReturnResponse
+    {
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmRenewNow : ReturnResponse
+    {
+
+
+    }
+}

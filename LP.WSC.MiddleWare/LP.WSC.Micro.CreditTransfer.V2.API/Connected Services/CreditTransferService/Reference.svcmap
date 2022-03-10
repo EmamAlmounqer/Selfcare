@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="f62c03bd-c9ce-4531-8282-3d436d79f82d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="CreditTransferService.disco" MetadataType="Disco" ID="230391b1-a22d-45a8-8bfa-d6a40f7336c8" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?disco" />
+    <MetadataFile FileName="CreditTransferService.xsd" MetadataType="Schema" ID="08e96e0e-43ad-4bd9-a281-06686a4811e6" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CreditTransferService.wsdl" MetadataType="Wsdl" ID="dd9ac0e6-90d4-4a55-9fdb-35e388cc3091" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?wsdl" />
+    <MetadataFile FileName="CreditTransferService1.xsd" MetadataType="Schema" ID="5a911a99-a89f-43ec-8b48-05c115425100" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CreditTransferService2.xsd" MetadataType="Schema" ID="e9065a1d-af32-4dea-a87e-ddac3e48cfb6" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
