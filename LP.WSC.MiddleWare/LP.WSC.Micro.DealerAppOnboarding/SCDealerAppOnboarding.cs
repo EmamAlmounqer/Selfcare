@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         public List<GovernoratesAreasResponse> GetGovernoratesAreas()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {};
+            var param = new Dictionary<string, object> { };
             List<GovernoratesAreasResponse> returnParam = new List<GovernoratesAreasResponse>();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -828,7 +828,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
         }
 
-        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber = "", string ContactNumber = "")
+        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, DataContact.DealerAppOnboarding.IdentityProvider provider, string PACINumber = "", string ContactNumber = "")
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -856,7 +856,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 try
                 {
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
-                    returnParam = opration.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, PACINumber, ContactNumber);
+                    returnParam = opration.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature,provider, PACINumber, ContactNumber);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SaveCustomerIdentity");
                     return returnParam;
@@ -966,5 +966,59 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
         }
 
+
+        public booleanResult UploadCustomerImage(string Email, DataContact.DealerAppOnboarding.IdentityImageType ImageType, string ImageBase64)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+                {"Email", Email },
+                {"ImageType ", ImageType },
+                {"ImageBase64", ImageBase64}
+            };
+
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
+                    returnParam = opration.UploadCustomerImage(Email, ImageType, ImageBase64);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "UploadCustomerImage");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
     }
 }

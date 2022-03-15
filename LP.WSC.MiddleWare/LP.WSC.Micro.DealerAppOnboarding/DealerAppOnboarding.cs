@@ -4054,7 +4054,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
         }
 
-        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber, out int responseCodeOut)
+        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, DataContact.DealerAppOnboarding.IdentityProvider provider, string PACINumber, string ContactNumber, out int responseCodeOut)
         {
             booleanResult PaymentResponseobj = new booleanResult();
 
@@ -4094,6 +4094,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         identity.Gender = Gender;
                         identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                         identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
+                        identity.Provider = (int)provider;
 
                         if (!string.IsNullOrEmpty(Signature))
                         {
@@ -4111,16 +4112,16 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 return PaymentResponseobj;
                             }
 
-                            if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
+                            if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID))
                             {
-                                IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
+                                IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID);
                                 image.Base64String = SignatureDocumentId;
                             }
                             else
                             {
                                 db.IdentityImages.Add(new IdentityImages()
                                 {
-                                    Type = (int)IdentityImageType.SignatureOnID,
+                                    Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
                                     Base64String = SignatureDocumentId,
                                     UserIdentityID = identity.ID
                                 });
@@ -4147,7 +4148,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             Gender = Gender,
                             PACINumber = PACINumber,
                             ContactNumber = ContactNumber,
-                            RegId = regId
+                            RegId = regId,
+                            Provider = (int)provider
                         };
                         db.UserIdentity.Add(userIdentityObj);
                         db.SaveChanges();
@@ -4170,7 +4172,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                             db.IdentityImages.Add(new IdentityImages()
                             {
-                                Type = (int)IdentityImageType.SignatureOnID,
+                                Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
                                 Base64String = SignatureDocumentId,
                                 UserIdentityID = userIdentityObj.ID
                             });
@@ -4181,15 +4183,21 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
 
                     #region Update Customer CRM
-                    Registration reg_user = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    if (!string.IsNullOrEmpty(reg_user.CustomerID))
+                    if (!string.IsNullOrEmpty(user.CustomerID))
                     {
                         CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
                         {
-                            contactid = reg_user.CustomerID,
-                            emailaddress = reg_user.Email,
-                            IDNumber = IDNumber
-                            //IDType = IDType.ToString()
+                            contactid = user.CustomerID,
+                            emailaddress = user.Email,
+                            mobilephone = ContactNumber,
+                            firstname = FirstName,
+                            lastname = LastName,
+                            idnumber = IDNumber,
+                            idtype = IDType.ToString(),
+                            nationality = NationalityName,
+                            GenderCode = Gender.GetValueOrDefault().ToString(),
+                            birthdate = DateOfBirth,
+                            expirydate = ExpiryDate
                         });
                     }
                     #endregion
@@ -4269,15 +4277,15 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         responseCodeOut = -4;
                         return SubmitAddressResponseobj;
                     }
-                    string closet = dict.FirstOrDefault(x => x.Value == count).Key;
+                    string closest = dict.FirstOrDefault(x => x.Value == count).Key;
 
                     if (Regex.IsMatch(Area, @"\p{IsArabic}"))
                     {
-                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closet);
+                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closest);
                     }
                     else
                     {
-                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closet);
+                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closest);
                     }
 
 
@@ -4296,7 +4304,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
                         address.GovernorateID = governorateID;
                         address.AreaID = areaID;
-                        address.Area = closet;
+                        address.Area = closest;
                         address.Block = Block;
                         address.Street = Street;
                         address.Building = Building;
@@ -4310,7 +4318,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             UserIdentityID = userIdentity.ID,
                             GovernorateID = governorateID,
                             AreaID = areaID,
-                            Area = closet,
+                            Area = closest,
                             Block = Block,
                             Street = Street,
                             Building = Building,
@@ -4320,6 +4328,26 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     }
 
                     db.SaveChanges();
+
+                    #region Update Customer CRM
+                    string customerAddress = string.Empty;
+                    if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                        customerAddress += governorateAreas.Governorates.NameAr;
+                    else
+                        customerAddress += governorateAreas.Governorates.Name;
+
+                    customerAddress += "-" + closest + "-" + Street;
+                    if (!string.IsNullOrEmpty(user.CustomerID))
+                    {
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        {
+                            VATDetails = new VATDetails { City = closest },
+                            address = customerAddress
+                        });
+                    }
+                    #endregion
+
+
                     responseCodeOut = 0;
                     return SubmitAddressResponseobj;
                 }
@@ -4375,6 +4403,87 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             // Step 7
             return d[n, m];
         }
+
+        public booleanResult UploadCustomerImage(string Email, DataContact.DealerAppOnboarding.IdentityImageType ImageType, string ImageBase64, out int responseCodeOut)
+        {
+            booleanResult UploadCustomerImageResponseobj = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+
+                if (user != null)
+                {
+                    int regId = user.ID;
+
+                    if (string.IsNullOrEmpty(ImageBase64))
+                    {
+                        responseCodeOut = -2;
+                        return UploadCustomerImageResponseobj;
+                    }
+
+                    if (!db.ImagesLookup.Any(x => x.ID == (int)ImageType))
+                    {
+                        responseCodeOut = -3;
+                        return UploadCustomerImageResponseobj;
+                    }
+
+                    if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                    {
+                        responseCodeOut = -4;
+                        return UploadCustomerImageResponseobj;
+                    }
+
+                    DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                    if (userIdentity == null)
+                    {
+                        responseCodeOut = -5;
+                        return UploadCustomerImageResponseobj;
+                    }
+
+                    string DocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                    {
+                        Base64 = ImageBase64,
+                        FileName = "image_" + regId,
+                        Extention = "jpg",
+                        Tags = new List<string>() { "UID", "CONTACTID" }
+                    }).DocumentId;
+
+                    if (string.IsNullOrEmpty(DocumentId))
+                    {
+                        responseCodeOut = -6;
+                        return UploadCustomerImageResponseobj;
+                    }
+
+                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)ImageType))
+                    {
+                        IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)ImageType);
+                        image.Base64String = DocumentId;
+                    }
+                    else
+                    {
+                        db.IdentityImages.Add(new IdentityImages()
+                        {
+                            Type = (int)ImageType,
+                            Base64String = DocumentId,
+                            UserIdentityID = userIdentity.ID
+                        });
+                    }
+
+                    db.SaveChanges();
+
+                    responseCodeOut = 0;
+                    return UploadCustomerImageResponseobj;
+                }
+                else
+                {
+                    responseCodeOut = -1;
+                    return UploadCustomerImageResponseobj;
+                }
+            }
+        }
+
     }
 }
 

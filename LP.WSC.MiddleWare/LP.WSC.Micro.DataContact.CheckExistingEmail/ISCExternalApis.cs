@@ -230,5 +230,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         CustomerIdentityResponse CustomerIdentity(string email);
+
+        [OperationContract]
+        SavedPlanV2Response GetSavedPlanV2(string MSISDN);
     }
 }

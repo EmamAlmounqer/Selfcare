@@ -113,7 +113,9 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         [EnumMember]
         BackPageDocument = 3,
         [EnumMember]
-        UserSignature = 4
+        UserSignature = 4,
+        [EnumMember]
+        Selfie = 5,
     }
 
     [Serializable]
@@ -136,5 +138,15 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         Male = 1,
         [EnumMember]
         Female = 2,
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdentityProvider
+    {
+        [EnumMember]
+        OCR = 1,
+        [EnumMember]
+        PACI = 2,
     }
 }

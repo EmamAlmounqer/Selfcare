@@ -376,10 +376,21 @@ namespace LP.WSC.Core.CRMIntegration
         public string contactid { get; set; }
         public string emailaddress { get; set; }
         public string mobilephone { get; set; }
+        public string firstname { get; set; }
+        public string lastname { get; set; }
         public string verificationstatus { get; set; }
+        public DateTime verificationdate { get; set; }
         public VATDetails VATDetails { get; set; }
-        public string IDNumber { get; set; }
-        //public string IDType { get; set; }
+        public string idnumber { get; set; }
+        public string idtype { get; set; }
+        public string address { get; set; }
+        public string title { get; set; }
+        public string arabicfullname { get; set; }
+        public string nationality { get; set; }
+        public string GenderCode { get; set; }
+        public DateTime birthdate { get; set; }
+        public DateTime issueddate { get; set; }
+        public DateTime expirydate { get; set; }
     }
 
 

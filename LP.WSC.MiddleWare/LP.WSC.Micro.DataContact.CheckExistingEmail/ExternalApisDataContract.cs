@@ -2422,4 +2422,56 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string PACINumber { get; set; }
         public string ContactNumber { get; set; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class SavedPlanV2Response : ReturnResponse
+    {
+        [DataMember]
+        public Plan Plan { set; get; }
+
+        [DataMember]
+        public Bundle Bundle { set; get; }
+
+        [DataMember]
+        public int CreditID { set; get; }
+
+        [DataMember]
+        public string CardNumber { set; get; }
+
+        [DataMember]
+        public bool? IsProductB { set; get; }
+
+        [DataMember]
+        public List<Promotion> Promotion { set; get; }
+
+        [DataMember]
+        public string NumberToChange { set; get; }
+
+        [DataMember]
+        public List<int?> PaymentTransactionId { set; get; }
+
+        [DataMember]
+        public RefererCustomer RefererCustomer { set; get; }
+
+        [DataMember]
+        public string ProductCode { set; get; }
+
+        [DataMember]
+        public SummaryResult ExtrasSummary { get; set; }
+
+        [DataMember]
+        public List<PromotionIDs> PromotionIDs { get; set; }
+
+    }
+
+    public class PaymentTransactionObj
+    {
+        [DataMember]
+        public int? NumberPaymentTransactionId { set; get; }
+
+        [DataMember]
+        public int? PlanPaymentTransactionId { set; get; }
+    }
 }

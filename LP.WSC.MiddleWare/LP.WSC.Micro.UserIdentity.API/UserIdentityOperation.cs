@@ -80,6 +80,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.Gender = Gender;
                     identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                     identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
+                    identity.Provider = (int)IdentityProvider.OCR;
 
                     if (!string.IsNullOrEmpty(Signature))
                     {
@@ -134,7 +135,9 @@ namespace LP.WSC.Micro.UserIdentity.API
                         Gender = Gender,
                         RegId = regId,
                         PACINumber = PACINumber,
-                        ContactNumber = ContactNumber
+                        ContactNumber = ContactNumber,
+                        Provider = (int)IdentityProvider.OCR
+
                     };
                     db.UserIdentity.Add(userIdentityObj);
                     db.SaveChanges();
@@ -175,8 +178,15 @@ namespace LP.WSC.Micro.UserIdentity.API
                     {
                         contactid = user.CustomerID,
                         emailaddress = user.Email,
-                        IDNumber = IDNumber,
-                        //IDType = IDType.ToString()
+                        mobilephone = ContactNumber,
+                        firstname = FirstName,
+                        lastname = LastName,
+                        idnumber = IDNumber,
+                        idtype = IDType.ToString(),
+                        nationality = NationalityName,
+                        GenderCode = Gender.GetValueOrDefault().ToString(),
+                        birthdate = DateOfBirth,
+                        expirydate = ExpiryDate
                     });
                 }
                 #endregion
@@ -601,18 +611,18 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.NoAreaMatched].Result;
                     return Result;
                 }
-                string closet = dict.FirstOrDefault(x => x.Value == count).Key;
+                string closest = dict.FirstOrDefault(x => x.Value == count).Key;
 
                 if (Regex.IsMatch(Area, @"\p{IsArabic}"))
                 {
-                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closet);
+                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closest);
                 }
                 else
                 {
-                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closet);
+                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closest);
                 }
 
-               
+
 
                 ///////////////////
 
@@ -623,7 +633,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                 }
                 areaID = governorateAreas.ID;
                 governorateID = governorateAreas.GovernorateID;
-                
+
 
 
                 if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
@@ -631,7 +641,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
                     address.GovernorateID = governorateID;
                     address.AreaID = areaID;
-                    address.Area = closet;
+                    address.Area = closest;
                     address.Block = Block;
                     address.Street = Street;
                     address.Building = Building;
@@ -645,7 +655,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                         UserIdentityID = userIdentity.ID,
                         GovernorateID = governorateID,
                         AreaID = areaID,
-                        Area = closet,
+                        Area = closest,
                         Block = Block,
                         Street = Street,
                         Building = Building,
@@ -655,7 +665,31 @@ namespace LP.WSC.Micro.UserIdentity.API
                 }
 
                 db.SaveChanges();
+
+
+
+                #region Update Customer CRM
+                string customerAddress = string.Empty;
+                if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    customerAddress += governorateAreas.Governorates.NameAr;
+                else
+                    customerAddress += governorateAreas.Governorates.Name;
+
+                customerAddress += "-" + closest + "-" + Street;
+                Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                    {
+                        VATDetails = new VATDetails { City = closest },
+                        address = customerAddress
+                    });
+                }
+                #endregion
             }
+
+
+
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
@@ -686,7 +720,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
-                if(!db.ImagesLookup.Any(x=> x.ID == imageType))
+                if (!db.ImagesLookup.Any(x => x.ID == imageType))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidImageType].Result;
                     return Result;
