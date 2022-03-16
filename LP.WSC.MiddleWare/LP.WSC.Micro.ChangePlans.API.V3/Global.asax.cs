@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
 
-namespace LP.WSC.Micro.ChangePlans.API.V3
+namespace LP.WSC.Micro.ChangePlans.API
 {
     public class WebApiApplication : System.Web.HttpApplication
     {

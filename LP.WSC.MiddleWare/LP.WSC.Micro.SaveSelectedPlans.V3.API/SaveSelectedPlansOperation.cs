@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
 
-                if (!Response.isPlanPaid && Response.NumberDetails.IsNumberPaid)
+                if (!(Response.isPlanPaid && Response.NumberDetails.IsNumberPaid))
                 {
                     if (Response.NumberDetails.IsNumberPaid)
                     {

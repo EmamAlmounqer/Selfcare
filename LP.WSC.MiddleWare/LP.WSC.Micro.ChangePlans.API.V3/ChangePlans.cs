@@ -15,7 +15,7 @@ using VMSA.Common.ErrorHandling;
 using LP.WSC.Core.SessionsManagement;
 using Newtonsoft.Json;
 
-namespace LP.WSC.Micro.ChangePlans.API.V3
+namespace LP.WSC.Micro.ChangePlans.API
 {
     public class ChangePlans
     {

@@ -13,7 +13,7 @@ using System.Web;
 using VMSA.Common.AuditLog;
 
 
-namespace LP.WSC.Micro.ChangePlans.API.V3.Controllers
+namespace LP.WSC.Micro.ChangePlans.API.Controllers
 {
 
     [RoutePrefix("")]

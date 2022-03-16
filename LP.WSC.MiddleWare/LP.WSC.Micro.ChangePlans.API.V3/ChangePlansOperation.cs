@@ -17,7 +17,7 @@ using LP.WSC.Micro.DataContract.GetCurrentBalance;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SecurityManagement;
 
-namespace LP.WSC.Micro.ChangePlans.API.V3
+namespace LP.WSC.Micro.ChangePlans.API
 {
     public class ChangePlansOperation : OperationBase
     {

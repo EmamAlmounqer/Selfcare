@@ -37,13 +37,13 @@ namespace LP.WSC.Micro.DataContract.PACI
     public enum PACIStatus
     {
         [EnumMember]
-        Unknown = 0,
+        NoRequestReceived = 0,
         [EnumMember]
         Pending_InProgress = 1,
         [EnumMember]
         Failed = 2,
         [EnumMember]
-        Activated = 3
+        Success = 3
     }
 
     [DataContract]

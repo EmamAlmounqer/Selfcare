@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.PACI.API
                 {
                     civilNo = CivilID,
                     channelID = ChannelID,
-                    channelTrxID = referenceId,
+                    channelTrxID = referenceId + "_1",
                     validatePACIresponse = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["PACIHasMobileIDValidatePACIresponse"] ?? "false"),
                     additionalData = null
                 });
@@ -112,8 +112,7 @@ namespace LP.WSC.Micro.PACI.API
                             ServiceDescriptionAR = ConfigurationManager.AppSettings["PACIServiceDescriptionAR"],
                             ServiceDescriptionEN = ConfigurationManager.AppSettings["PACIServiceDescriptionEN"],
                             channelID = ChannelID,
-                            //channelTrxID = referenceId,
-                            channelTrxID = Guid.NewGuid().ToString(),
+                            channelTrxID = referenceId + "_2",
                             additionalData = null,
                             AdditionalDataPACI = "colleration_id=" + referenceId,
                             clientCallBackEndPoint = ConfigurationManager.AppSettings["PACIClientCallBackEndPoint"] + regId,
@@ -412,7 +411,7 @@ namespace LP.WSC.Micro.PACI.API
                         InitiateAuthRequestPNResponseCallBack responseObj = JsonConvert.DeserializeObject<InitiateAuthRequestPNResponseCallBack>(PACIRequest.Response);
                         if(responseObj.errorObj.errorNumber == 0)
                         {
-                            Result.Status = (int)PACIStatus.Activated;
+                            Result.Status = (int)PACIStatus.Success;
                         }
                         else
                         {
@@ -422,7 +421,7 @@ namespace LP.WSC.Micro.PACI.API
                 }
                 else
                 {
-                    Result.Status = (int)PACIStatus.Unknown;
+                    Result.Status = (int)PACIStatus.NoRequestReceived;
                 }
             }
 
