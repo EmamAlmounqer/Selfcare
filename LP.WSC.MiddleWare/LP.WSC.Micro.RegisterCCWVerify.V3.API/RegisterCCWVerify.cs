@@ -512,8 +512,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                 if (Response?.ID != 0)
                 {
                     bool IsEligibileCheck;
-                    HttpClientContext.Add("VATApplied", VATApplied);
-                    HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
+                    //HttpClientContext.Add("VATApplied", VATApplied);
+                    //HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
 
                     IsEligibileCheck = true;
                     if (IsEligibileCheck)
@@ -556,7 +556,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
                         if (Response.Acquirer_Response_Code == "00")
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding) && p.OrderID == orderId);
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
                             if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                             {
                                 ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
