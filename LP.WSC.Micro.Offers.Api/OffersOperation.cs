@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.Offers.Api
     public class OffersOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string DefaultPromo= System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
         public OffersListResponse OffersList(string MSISDN)
         {
             bool isApplied = false;
@@ -415,7 +416,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -427,13 +428,17 @@ namespace LP.WSC.Micro.Offers.Api
                     //---- Add BTL Promo To the List 
                     List<PromoCode> BTLPromotions = db.PromoCode.ToList();
                     List<PromoForLater> SelectedBTLPromo = null;
+                    if(lstApplayedOffer==null)
+                    {
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID ).ToList();
+                    }
                     if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
                     {
                         SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == NumbersDetails.ID).ToList();
                     }
                     else
                     {
-                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0).ToList();
+                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0  ).ToList();
                     }
                     if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
@@ -455,28 +460,7 @@ namespace LP.WSC.Micro.Offers.Api
                             }
 
 
-                            //----------------Check If BTL Is A Offer 
-
-                            //if (MSISDN != null)
-                            //{
-                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
-                            //    using (new OperationContextScope(client.InnerChannel))
-                            //    {
-
-                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, MSISDN, null, null);
-                            //    }
-                            //}
-                            //else
-                            //{
-                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
-                            //    using (new OperationContextScope(client.InnerChannel))
-                            //    {
-
-                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, null, null, promotionDetails);
-                            //    }
-                            //}
+                           
 
                             PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                             LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails();
@@ -503,7 +487,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -532,11 +516,32 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
                                 else oNewOffer.PromotionDuration = 30;
 
-                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "DOUBLE_DATA")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
+
+                               
+
+                                //-------------Add BTL on CustomersOffers if there is offers in the list and it is the only prom --------------
+                                if(SelectedBTLPromo.Count==1 && OffersList.Count()==0  && (lstApplayedOffer == null || lstApplayedOffer.Count()==0))
+                                {
+                                    oNewOffer.IsApplied = true;
+
+                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                    AddCustomerOffer.BookedNumberId = null;
+                                    AddCustomerOffer.RegId = RegID;
+                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                    AddCustomerOffer.GroupName = null;
+                                    db.CustomersOffers.Add(AddCustomerOffer);
+                                    db.SaveChanges();
+                                }
+
+                                //-------------------------------------------------------------------------------------------------------------
 
                                 Response.Offers.Add(oNewOffer);
                             }
+
+
+
                         }
                     }
                     //----------------------------------------------------------------------------------------------------------------------

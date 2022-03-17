@@ -120,30 +120,30 @@ namespace DeliveryService
             if (ProvinceId != -1)
             {
                 var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
-                if (StcAllowedCOD == false)
-                {
-                    if (COD == false && doublectcourier.Count() > 1)
-                    {
-                        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+                //if (StcAllowedCOD == false)
+                //{
+                //    if (COD == false && doublectcourier.Count() > 1)
+                //    {
+                //        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
 
-                        lstCouriers.Remove(Shipa);
-                    }
-                    else
-                    {
-                        BaseCourier STC = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.STC);
+                //        lstCouriers.Remove(Shipa);
+                //    }
+                //    else
+                //    {
+                //        BaseCourier STC = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.STC);
 
-                        lstCouriers.Remove(STC);
-                    }
-                }
-                else
-                {
-                    if (doublectcourier.Count() > 1)
-                    {
-                        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+                //        lstCouriers.Remove(STC);
+                //    }
+                //}
+                //else
+                //{
+                //    if (doublectcourier.Count() > 1)
+                //    {
+                //        BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
 
-                        lstCouriers.Remove(Shipa);
-                    }
-                }
+                //        lstCouriers.Remove(Shipa);
+                //    }
+                //}
 
                 List<BaseCourier> Couriers = lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList();
                 foreach (BaseCourier courier in Couriers)
@@ -223,10 +223,10 @@ namespace DeliveryService
                                             }
                                             else
                                             {
-                                                using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
-                                                {
-                                                    client.AddNewDeliveryToCheck(objBookingsResponse.booking_id, RegId.ToString());
-                                                }
+                                                //using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                                                //{
+                                                //    client.AddNewDeliveryToCheck(objBookingsResponse.booking_id, RegId.ToString());
+                                                //}
                                                 IsDummyDrive = false;
                                             }
                                             break;

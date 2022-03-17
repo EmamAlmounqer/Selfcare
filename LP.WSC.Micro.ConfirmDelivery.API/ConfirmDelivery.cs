@@ -36,6 +36,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private static string SCAPIConfirmationURL = ConfigurationManager.AppSettings["SCAPIConfirmationURL"];
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
+        private static Boolean disableAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["disableAbsher"]);
+        
         public string PackageDescription = string.Empty;
         public string PackageName = string.Empty;
         public decimal AmountToCollect = 0;
@@ -58,7 +60,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             using (WSCEntities db = new WSCEntities())
             {
                 bool haveActiveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.IsPrimary);
-                if (db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime > DateTime.Now && x.IsValid) == null && !haveActiveBookedNumber)
+
+                if (!disableAbsher && db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime > DateTime.Now && x.IsValid) == null && !haveActiveBookedNumber)
                 {
                     Response_Code = "-6";
                     return ConfirmDeliveryResponseobj;
@@ -214,44 +217,44 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                     DeliveryBookingID = BookingsResponseobj.booking_id,
                                 };
                                 Response_Code = TripInformationResponseobj.code;
-                                try
-                                {
-                                    for (int i = 0; i < 9; i++)
-                                    {
-                                        if (flag == false)
-                                        {
-                                            try
-                                            {
-                                                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
-                                                flag = true;
-                                            }
-                                            catch
-                                            {
-                                                flag = false;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            break;
-                                        }
-                                    }
-                                    switch (operation)
-                                    {
-                                        case (int)Core.Utilites.OperationType.ActivationSIM:
-                                            HttpClientContext.Add("ResponseCode", "1000");
-                                            break;
-                                        case (int)Core.Utilites.OperationType.VerificationOnly:
-                                            HttpClientContext.Add("ResponseCode", "2000");
-                                            break;
-                                        case (int)Core.Utilites.OperationType.LostSIM:
-                                            HttpClientContext.Add("ResponseCode", "3000");
-                                            break;
-                                    }
-                                }
-                                catch (Exception ex)
-                                {
-                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                }
+                                //try
+                                //{
+                                //    for (int i = 0; i < 9; i++)
+                                //    {
+                                //        if (flag == false)
+                                //        {
+                                //            try
+                                //            {
+                                //                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
+                                //                flag = true;
+                                //            }
+                                //            catch
+                                //            {
+                                //                flag = false;
+                                //            }
+                                //        }
+                                //        else
+                                //        {
+                                //            break;
+                                //        }
+                                //    }
+                                //    switch (operation)
+                                //    {
+                                //        case (int)Core.Utilites.OperationType.ActivationSIM:
+                                //            HttpClientContext.Add("ResponseCode", "1000");
+                                //            break;
+                                //        case (int)Core.Utilites.OperationType.VerificationOnly:
+                                //            HttpClientContext.Add("ResponseCode", "2000");
+                                //            break;
+                                //        case (int)Core.Utilites.OperationType.LostSIM:
+                                //            HttpClientContext.Add("ResponseCode", "3000");
+                                //            break;
+                                //    }
+                                //}
+                                //catch (Exception ex)
+                                //{
+                                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                //}
                                 return ConfirmDeliveryResponseobj;
                             }
                             else

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.DeliveryShipaCallBackService" />
   <xs:element name="ShipaCallBackService">
     <xs:complexType>
       <xs:sequence>
@@ -36,7 +37,9 @@
   </xs:element>
   <xs:element name="UpdateDeliveryRequestResponse">
     <xs:complexType>
-      <xs:sequence />
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.DeliveryShipaCallBackService" minOccurs="0" name="UpdateDeliveryRequestResult" nillable="true" type="q1:booleanResult" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
 </xs:schema>

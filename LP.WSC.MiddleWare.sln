@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31410.357
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1800
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -18253,7 +18253,7 @@ Global
 		{20BCC61F-BBA6-4D3F-993D-458B716AA3E7} = {542A56A3-F4E5-4B81-9D21-ACDBEE0E3167}
 		{B58480A3-5D4D-4083-A767-AE52DAB466DE} = {D5634B62-8FDD-4D48-9AA7-0905FD512931}
 		{CDF24DF2-FC60-4785-93C7-6F819FD1DB9A} = {B58480A3-5D4D-4083-A767-AE52DAB466DE}
-		{6169E1A8-3117-4E90-BC5F-55B745734B02} = {EB4497B7-7397-4B1C-999E-DDC48047301F}
+		{6169E1A8-3117-4E90-BC5F-55B745734B02} = {75C98E8D-6890-458A-8CE5-285B8188C714}
 		{F76638F5-6A79-4C91-B59A-192E7F80283C} = {EC234722-29C3-4394-AF43-D2BBBEE5C051}
 		{E10A3C2B-EA5C-452A-8988-24D664483591} = {EC234722-29C3-4394-AF43-D2BBBEE5C051}
 		{CC171F90-DC36-4869-94D9-A7382CE04939} = {BD7872C8-4F92-4AF4-BC50-1B8AEE36CC25}
@@ -18409,8 +18409,8 @@ Global
 		{E3D614E3-6E49-4787-A150-CE1E90A3E092} = {8037511F-0EB3-4024-B851-9CC6603A7C65}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

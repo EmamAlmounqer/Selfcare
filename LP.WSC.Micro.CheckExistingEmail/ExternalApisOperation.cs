@@ -170,29 +170,29 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
-        //public CustomerDetailsResponse GetCustomerDetails(string Email)
-        //{
-        //    {
-        //        CustomerDetailsResponse Response = new CustomerDetailsResponse();
-        //        ExternalApis ExternalApisObj = new ExternalApis();
-        //        int responseCode = -1;
-        //        Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+        public CustomerDetailsResponse GetCustomerDetails(string Email)
+        {
+            {
+                CustomerDetailsResponse Response = new CustomerDetailsResponse();
+                ExternalApis ExternalApisObj = new ExternalApis();
+                int responseCode = -1;
+                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
 
-        //        if (responseCode == 0)
-        //        {
-        //            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-        //        }
-        //        else if (responseCode == -3)
-        //        {
-        //            Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-        //        }
-        //        else
-        //        {
-        //            Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-        //        }
-        //        return Response;
-        //    }
-        //}
+                if (responseCode == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else if (responseCode == -3)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                }
+                return Response;
+            }
+        }
 
         public CheckOperation checkRequestedOperation(string email)
         {
@@ -1325,22 +1325,22 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
-        //public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
-        //{
-        //    BookedNumberResponseV2 Response = new BookedNumberResponseV2();
-        //    ExternalApis ExternalApisObj = new ExternalApis();
-        //    int result = -1;
-        //    Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
-        //    if (result == 0)
-        //    {
-        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-        //    }
-        //    else
-        //    {
-        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-        //    }
-        //    return Response;
-        //}
+        public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
+        {
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
         //public BookedNumberResponseV2 GetAllUserBookedNumbersV2(string Email)
         //{

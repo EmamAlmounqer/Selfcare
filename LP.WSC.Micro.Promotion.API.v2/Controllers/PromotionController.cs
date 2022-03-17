@@ -256,7 +256,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.Code(MSISDN: MSISDN, Code: Code);
+                        returnParam = opration.Code( MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPromoCode");
 

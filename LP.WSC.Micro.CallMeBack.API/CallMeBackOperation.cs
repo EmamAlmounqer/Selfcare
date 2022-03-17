@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.CallMeBack.API
                         }
 
                         var CurrentBalanceResponse = JsonConvert.DeserializeObject<CurrentBalanceResponse>(response.Content);
-                        if (CurrentBalanceResponse.RemainingBalanceValue > ValidAmount)
+                        if (CurrentBalanceResponse.RemainingBalanceValue < ValidAmount)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.Seemsyouhavesufficientfundsinyourwalletforcall].Result;
                             return Results;

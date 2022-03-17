@@ -107,6 +107,12 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator11.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -115,15 +121,6 @@
     </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.disco" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator5.xsd">
@@ -138,6 +135,7 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.activateOrderResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -162,6 +160,9 @@
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator9.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\esbAddToQueue\esbAddToQueue.disco" />
     <None Include="Connected Services\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Connected Services\esbAddToQueue\configuration.svcinfo" />
@@ -176,7 +177,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>

@@ -310,7 +310,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     if (MSISDN != null)
                     {
                         if (promocode.IsMGM != true)
-                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                         else
                         {
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
@@ -402,7 +402,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                         if (resultCode.ErrorCode == "000")
                         {
-                            if (bookednumber != null)
+                            if (bookednumber != null && bookednumber.BookingStatus==1)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;

@@ -11,6 +11,7 @@ using LP.WSC.NobillCommunicator;
 using System.Configuration;
 using System.Collections.Generic;
 using LP.WSC.Core.Utilites;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.NobillServiceManagement.API
 {
@@ -23,6 +24,7 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
             int regId = 0;
             int returnValue;
             CustomerServiceResult Result = new CustomerServiceResult();
+            SubscribtionData subscribtionDataDetails;
             List<CustomerServiceInfo> _customerServiceInfo = new List<CustomerServiceInfo>();
 
             try
@@ -54,14 +56,30 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
                     {
                         foreach (var service in _ServiceInfo)
                         {
-                            bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, service.Value, out returnValue);
-                            if (returnValue == 0)
-                            {
-                                CustomerServiceInfo ServiceInfo = new CustomerServiceInfo();
-                                ServiceInfo.ServiceType = service.Key;
-                                ServiceInfo.IsActivate = serviceStatus;
-                                _customerServiceInfo.Add(ServiceInfo);
 
+                            if (service.Key == "post_calls")
+                            {
+                                int serviceStatus = NobillCustomerDetails.GetSubscribtionData(BookedNumber, out subscribtionDataDetails);
+                                string postStatus = subscribtionDataDetails.send_post_call_balance;
+                                if(serviceStatus==0)
+                                {
+                                    CustomerServiceInfo ServiceInfo = new CustomerServiceInfo();
+                                    ServiceInfo.ServiceType = service.Key;
+                                    ServiceInfo.IsActivate = Convert.ToBoolean(postStatus);
+                                    _customerServiceInfo.Add(ServiceInfo);
+                                }
+                            }
+                            else
+                            {
+                                bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, service.Value, out returnValue);
+                                if (returnValue == 0)
+                                {
+                                    CustomerServiceInfo ServiceInfo = new CustomerServiceInfo();
+                                    ServiceInfo.ServiceType = service.Key;
+                                    ServiceInfo.IsActivate = serviceStatus;
+                                    _customerServiceInfo.Add(ServiceInfo);
+
+                                }
                             }
 
                         }
@@ -92,7 +110,7 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
         public CustomerServiceDataResult Service(string ServiceType, bool IsActivate)
         {
             CustomerServiceDataResult boolResult = new CustomerServiceDataResult();
-
+            SubscribtionData subscribtionDataDetails;
             int returnValue;
 
             List<string> _INServices = INServices.ToStringList();
@@ -124,15 +142,15 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
                         HttpClientContext.Add("AlternativeEmail", BookedNumber);
                         try
                         {
-                            bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, NobilService.Value, out returnValue);
-
-                            if (returnValue == 0)
+                            if (ServiceType == "post_calls")
                             {
-                                if (IsActivate )
+                                int serviceStatus = NobillCustomerDetails.GetSubscribtionData(BookedNumber, out subscribtionDataDetails);
+                                string postStatus = subscribtionDataDetails.send_post_call_balance;
+                                if (IsActivate)
                                 {
-                                    if (!serviceStatus)
+                                    if (postStatus != "true" || postStatus == null)
                                     {
-                                        int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, NobilService.Value);
+                                        int AddServiceResults = NobillCustomerDetails.ModifySubscription(BookedNumber, SubscribtionPropertyName.sendpostcallbalance, SubscibtionPropertyValue.yes);
                                         if (AddServiceResults == 0)
                                         {
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -154,18 +172,20 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
                                 }
                                 else
                                 {
-                                    if (serviceStatus)
+                                    if (postStatus != "false")
                                     {
-                                        int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, NobilService.Value);
-                                        if (DeleteServiceResults == 0)
+                                        int AddServiceResults = NobillCustomerDetails.ModifySubscription(BookedNumber, SubscribtionPropertyName.sendpostcallbalance, SubscibtionPropertyValue.no);
+                                        if (AddServiceResults == 0)
                                         {
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            HttpClientContext.Add("ResponseCode", "Disabled");
+                                            HttpClientContext.Add("ResponseCode", "Enabled");
                                         }
                                         else
                                         {
+
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                                             HttpClientContext.Add("ResponseCode", "FAILED");
+                                            LP.WSC.Core.Logs.Logs.IntegrationError(NobilService.Key, "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
                                         }
                                     }
                                     else
@@ -177,9 +197,67 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
                             }
                             else
                             {
-                                boolResult.Response = (new ValidationMsg())[ResponseCode.InvalidINService].Result;
-                                HttpClientContext.Add("ResponseCode", "FAILED");
-                                return boolResult;
+                                bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, NobilService.Value, out returnValue);
+                                if (returnValue == 0)
+                                {
+                                    if (IsActivate)
+                                    {
+                                        if (!serviceStatus)
+                                        {
+                                            int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, NobilService.Value);
+                                            if (AddServiceResults == 0)
+                                            {
+                                                boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                HttpClientContext.Add("ResponseCode", "Enabled");
+                                            }
+                                            else
+                                            {
+
+                                                boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                                HttpClientContext.Add("ResponseCode", "FAILED");
+                                                LP.WSC.Core.Logs.Logs.IntegrationError(NobilService.Key, "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
+                                            }
+
+                                        }
+                                        else
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (serviceStatus)
+                                        {
+
+
+
+                                            int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, NobilService.Value);
+                                            if (DeleteServiceResults == 0)
+                                            {
+                                                boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                HttpClientContext.Add("ResponseCode", "Disabled");
+                                            }
+                                            else
+                                            {
+                                                boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                                HttpClientContext.Add("ResponseCode", "FAILED");
+                                            }
+
+                                        }
+                                        else
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceNotActive].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    boolResult.Response = (new ValidationMsg())[ResponseCode.InvalidINService].Result;
+                                    HttpClientContext.Add("ResponseCode", "FAILED");
+                                    return boolResult;
+                                }
                             }
                         }
                         catch (Exception e)

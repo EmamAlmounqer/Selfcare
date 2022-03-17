@@ -101,13 +101,28 @@
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\DeliveryCallback.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService.disco" />
     <None Include="Service References\DeliveryService\configuration91.svcinfo" />
     <None Include="Service References\DeliveryService\configuration.svcinfo" />
+    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\DeliveryService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService1.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -125,13 +140,7 @@
   <ItemGroup>
     <None Include="Properties\PublishProfiles\DeliveryProxy.pubxml" />
     <None Include="Properties\PublishProfiles\DeliveryService.pubxml" />
-    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryService\SCDeliveryShipaCallBackService.wsdl" />
+    <None Include="Service References\DeliveryService\SCDeliveryShipaCallBackService1.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

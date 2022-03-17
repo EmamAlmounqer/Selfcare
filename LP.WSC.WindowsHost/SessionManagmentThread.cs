@@ -99,7 +99,7 @@ namespace LP.WSC.WindowsHost
                
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var session = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => (z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "IsConnected")!=null || z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "ReleaseBlockedTime")!=null )).ToList();
+                    var session = db.WSCSession.Where(z => (z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "IsConnected")!=null || z.WSCSessionData.FirstOrDefault(x=>x.APIKey == "ReleaseBlockedTime")!=null )).ToList();
                     var channelsObj = db.SCChannels;
                     foreach (var se in session)
                     {
@@ -107,10 +107,10 @@ namespace LP.WSC.WindowsHost
                         {
                             string DeviceId = string.Empty;
                             string RegId = string.Empty;
-                            DeviceId = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID").APIValue;
-                            RegId = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId").APIValue;
+                            DeviceId = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID").APIValue;
+                            RegId = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId").APIValue;
                             
-                            var userSessions_Channels = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "ChannelID");
+                            var userSessions_Channels = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "ChannelID");
                             if (userSessions_Channels == null)
                             {
 
