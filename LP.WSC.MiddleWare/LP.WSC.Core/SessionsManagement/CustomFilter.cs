@@ -187,6 +187,11 @@ namespace LP.WSC.Core.SessionsManagement
 
             HttpClientContext.Add("MethodName", MethodName);
 
+            if(MethodName == "ClientCallBackPACI")
+            {
+                return new object();
+            }
+
             HttpClientContext.Add("SCModule", filterContext.Request.RequestUri.Segments[1].Split('/')[0]);
 
             if (!filterContext.Request.Headers.Contains("Sectokn"))

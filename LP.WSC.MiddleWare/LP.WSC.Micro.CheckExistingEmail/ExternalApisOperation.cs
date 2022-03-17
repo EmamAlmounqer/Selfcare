@@ -1726,7 +1726,26 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-
+        public SavedPlanV2Response GetSavedPlanV2(string MSISDN)
+        {
+            SavedPlanV2Response Response = new SavedPlanV2Response();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetSavedPlanV2(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
     }
 }

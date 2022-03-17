@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                             _paymentmethode.ExpiryDate = string.Empty;
                         }
 
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
+                        int AllowedRecurringPayment = Paymentmethod.CreditID != 0 ? paymentgateway.GetCardBlockingById(Paymentmethod.CreditID) : 2;
                         if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;

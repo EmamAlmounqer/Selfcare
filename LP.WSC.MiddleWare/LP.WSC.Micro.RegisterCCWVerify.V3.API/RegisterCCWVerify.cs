@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        
+
         /// <summary>
         /// Confirm RegisterCCWVerify Payment CallBack PayFort
         /// </summary>
@@ -327,7 +327,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                     {
                         try
                         {
-                            if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge )
+                            if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                             {
                                 RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                                 rechargeaccountbalance.ConfirmOneTimeRecharge(servicePayment.PaymentTransactionId ?? 0, orderID, ePaymentStatus.COMPLETED, out responseCode);
@@ -359,8 +359,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                                             {
-                                                if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
-                                                bookednumber.ServicePaymentId = servicePayment.ID;
+                                                if (userselectedplan.IsPlanPaid == false) { userselectedplan.ServicePaymentId = servicePayment.ID; userselectedplan.IsPlanPaid = true; }
+                                                if (bookednumber.ServicePaymentId == null)
+                                                    bookednumber.ServicePaymentId = servicePayment.ID;
 
                                                 //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
                                                 var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == bookednumber.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
@@ -389,14 +390,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                                         }
                                                     }
                                                 }
-                                               
+
                                                 db.SaveChanges();
                                             }
                                             responseCode = 10;
                                         }
                                         else
                                         {
-                                            
+
                                             if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment)
                                             {
                                                 paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -455,7 +456,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     }
                                     #region ---------Home screen Notification for CC Expire----------
 
-                                   
+
 
                                     #endregion ---------Home screen Notification for CC Expire----------
                                     db.SaveChanges();
@@ -522,9 +523,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         {
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
-                        
+
                         HttpClientContext.Add("ResponseCode", responseCode.ToString());
-                        
+
                         responseCode = 0;
 
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.ServicePaymentId == servicePayment.ID);
@@ -828,7 +829,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                     {
                         if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                         {
-                            if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                            if (userselectedplan.IsPlanPaid == false) { userselectedplan.ServicePaymentId = servicePayment.ID; userselectedplan.IsPlanPaid = true; }
                             //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
                             var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == userselectedplan.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                             if (objSingupAddOns != null)
@@ -863,12 +864,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                         if (bookednumber != null)
                         {
-                            bookednumber.ServicePaymentId = servicePayment.ID;
+                            if (bookednumber.ServicePaymentId == null)
+                                bookednumber.ServicePaymentId = servicePayment.ID;
                             db.SaveChanges();
                             if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
                             {
                                 //to handling issue from front end
-                                 //CommonUtilites.commitReservation(bookednumber);
+                                //CommonUtilites.commitReservation(bookednumber);
                             }
                             else if (bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
                             {
@@ -906,13 +908,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
             return expirydate;
         }
 
-     
-      
-        
 
-       
 
-        
+
+
+
+
+
 
         public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
         {
@@ -978,7 +980,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
             }
         }
 
-     
+
         public bool UpdateServiceAndConfirmDeliveryOnlinePayment(int paymentTransactionId, V2.API.ExternalApis.ServiceStatus status)
         {
             using (V2.API.ExternalApis.SCExternalApisClient client = new V2.API.ExternalApis.SCExternalApisClient())
@@ -988,7 +990,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
             return true;
         }
 
-         public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
         {
             bool result = false;
             responseCode = 1;
@@ -1061,7 +1063,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
             return result;
         }
 
-       
+
     }
 }
 

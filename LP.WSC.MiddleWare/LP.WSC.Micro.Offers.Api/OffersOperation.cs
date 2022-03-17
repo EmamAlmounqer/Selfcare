@@ -500,6 +500,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
+                                if (Response.Offers == null)
+                                    Response.Offers = new List<Offer>();
+
                                 Response.Offers.Add(oNewOffer);
                             }
                             else

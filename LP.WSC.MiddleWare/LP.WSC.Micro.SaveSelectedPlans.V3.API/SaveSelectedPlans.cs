@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus ==3) && x.BookingStatus != 1);
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;

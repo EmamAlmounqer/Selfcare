@@ -229,6 +229,8 @@
     <Compile Include="MNPValidation\MNPValidation.cs" />
     <Compile Include="NotificationIntegration\NotificationContract.cs" />
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
+    <Compile Include="PACIIntegration\PACIContract.cs" />
+    <Compile Include="PACIIntegration\PACIWrapper.cs" />
     <Compile Include="PlanServices\PlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServicesDataContract.cs" />

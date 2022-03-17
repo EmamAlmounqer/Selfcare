@@ -132,6 +132,11 @@ namespace LP.WSC.Micro.Activation.API
                     }
                     using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                     {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+
                         if (!IsESIM && IMSI != null)
                         {
                             Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = !string.IsNullOrEmpty(UserRegistration.ProductCode) ? UserRegistration.ProductCode : "1" });
@@ -927,6 +932,11 @@ namespace LP.WSC.Micro.Activation.API
 
                                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                         {
+                                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                                            client.ClientCredentials.UserName.Password = _activationPassword;
+
                                             ActivationService.EngineLanguage language;
                                             string lang = HttpClientContext.Get("Lang").ToLower();
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
