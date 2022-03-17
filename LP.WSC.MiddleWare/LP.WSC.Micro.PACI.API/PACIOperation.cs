@@ -194,177 +194,181 @@ namespace LP.WSC.Micro.PACI.API
 
                         if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
                         {
-                            #region "UserIdentity"
-                            var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
-                            var personalData = request.PACIData.MIDAuthSignResponse.PersonalData;
-                            string fullName = personalData.FullNameEn;
-                            int identityID = 0;
-                            string closest = string.Empty;
-                            string customerAddress = string.Empty;
+                            if (request.PACIData.MIDAuthSignResponse.PersonalData != null)
+                            {
+                                #region "UserIdentity"
+                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                                var personalData = request.PACIData.MIDAuthSignResponse.PersonalData;
+                                string fullName = personalData.FullNameEn;
+                                int identityID = 0;
+                                string closest = string.Empty;
+                                string customerAddress = string.Empty;
 
-                            if (identity != null)
-                            {
-                                identityID = identity.ID;
-                                identity.IDNumber = personalData.CivilID;
-                                identity.IDType = (int)IdType.CivilID;
-                                identity.FirstName = fullName.Split(' ')[0];
-                                identity.SecondName = fullName.Split(' ')[1];
-                                identity.ThirdName = string.Empty;
-                                identity.LastName = fullName.Split(' ')[2];
-                                identity.NationalityID = personalData.NationalityEn;
-                                identity.NationalityName = personalData.NationalityEn;
-                                identity.DateOfBirth = Convert.ToDateTime(personalData.BirthDate);
-                                identity.ExpiryDate = Convert.ToDateTime(personalData.CardExpiryDate);
-                                identity.Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female);
-                                identity.PACINumber = personalData?.Address?.PaciBuildingNumber;
-                                identity.ContactNumber = personalData.MobileNumber;
-                                identity.Provider = (int)IdentityProvider.PACI;
-                                db.SaveChanges();
-                            }
-                            else
-                            {
-                                var userIdentityObj = new DataAccess.UserIdentity
+                                if (identity != null)
                                 {
-                                    RegId = regId,
-                                    IDNumber = personalData.CivilID,
-                                    IDType = (int)IdType.CivilID,
-                                    FirstName = fullName.Split(' ')[0],
-                                    SecondName = fullName.Split(' ')[1],
-                                    ThirdName = string.Empty,
-                                    LastName = fullName.Split(' ')[2],
-                                    NationalityID = personalData.NationalityEn,
-                                    NationalityName = personalData.NationalityEn,
-                                    DateOfBirth = Convert.ToDateTime(personalData.BirthDate),
-                                    ExpiryDate = Convert.ToDateTime(personalData.CardExpiryDate),
-                                    Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female),
-                                    PACINumber = personalData?.Address?.PaciBuildingNumber,
-                                    ContactNumber = personalData.MobileNumber,
-                                    Provider = (int)IdentityProvider.PACI,
-                                };
-                                db.UserIdentity.Add(userIdentityObj);
-                                db.SaveChanges();
-
-                                identityID = userIdentityObj.ID;
-                            }
-                            #endregion
-
-                            #region "Identity Address"
-                            if (personalData.Address != null)
-                            {
-                                int governorateID = 0;
-                                int areaID = 0;
-                                GovernorateAreas governorateAreas = null;
-                                List<string> governorateAreasList = new List<string>();
-
-
-                                string Area = personalData.Address.Area;
-
-                                if (Regex.IsMatch(Area, @"\p{IsArabic}"))
-                                {
-                                    governorateAreasList = db.GovernorateAreas.Select(x => x.NameAr).ToList();
+                                    identityID = identity.ID;
+                                    identity.IDNumber = personalData.CivilID;
+                                    identity.IDType = (int)IdType.CivilID;
+                                    identity.FirstName = fullName.Split(' ')[0];
+                                    identity.SecondName = fullName.Split(' ')[1];
+                                    identity.ThirdName = string.Empty;
+                                    identity.LastName = fullName.Split(' ')[2];
+                                    identity.NationalityID = personalData.NationalityEn;
+                                    identity.NationalityName = personalData.NationalityEn;
+                                    identity.DateOfBirth = Convert.ToDateTime(personalData.BirthDate);
+                                    identity.ExpiryDate = Convert.ToDateTime(personalData.CardExpiryDate);
+                                    identity.Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female);
+                                    identity.PACINumber = personalData?.Address?.PaciBuildingNumber;
+                                    identity.ContactNumber = personalData.MobileNumber;
+                                    identity.Provider = (int)IdentityProvider.PACI;
+                                    db.SaveChanges();
                                 }
                                 else
                                 {
-                                    governorateAreasList = db.GovernorateAreas.Select(x => x.Name).ToList();
+                                    var userIdentityObj = new DataAccess.UserIdentity
+                                    {
+                                        RegId = regId,
+                                        IDNumber = personalData.CivilID,
+                                        IDType = (int)IdType.CivilID,
+                                        FirstName = fullName.Split(' ')[0],
+                                        SecondName = fullName.Split(' ')[1],
+                                        ThirdName = string.Empty,
+                                        LastName = fullName.Split(' ')[2],
+                                        NationalityID = personalData.NationalityEn,
+                                        NationalityName = personalData.NationalityEn,
+                                        DateOfBirth = Convert.ToDateTime(personalData.BirthDate),
+                                        ExpiryDate = Convert.ToDateTime(personalData.CardExpiryDate),
+                                        Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female),
+                                        PACINumber = personalData?.Address?.PaciBuildingNumber,
+                                        ContactNumber = personalData.MobileNumber,
+                                        Provider = (int)IdentityProvider.PACI,
+                                    };
+                                    db.UserIdentity.Add(userIdentityObj);
+                                    db.SaveChanges();
+
+                                    identityID = userIdentityObj.ID;
                                 }
+                                #endregion
 
-                                Dictionary<string, int> dict = new Dictionary<string, int>();
-
-                                foreach (string item in governorateAreasList)
+                                #region "Identity Address"
+                                if (personalData.Address != null)
                                 {
-                                    dict.Add(item, Compute(Area, item));
-                                }
+                                    int governorateID = 0;
+                                    int areaID = 0;
+                                    GovernorateAreas governorateAreas = null;
+                                    List<string> governorateAreasList = new List<string>();
 
-                                int maxLength = governorateAreasList.OrderByDescending(s => s.Length).First().Length;
-                                int count = 0;
-                                while (count < maxLength)
-                                {
-                                    if (dict.ContainsValue(count))
-                                        break;
 
-                                    count++;
-                                }
-
-                                if (count != maxLength)
-                                {
-                                    closest = dict.FirstOrDefault(x => x.Value == count).Key;
+                                    string Area = personalData.Address.Area;
 
                                     if (Regex.IsMatch(Area, @"\p{IsArabic}"))
                                     {
-                                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closest);
+                                        governorateAreasList = db.GovernorateAreas.Select(x => x.NameAr).ToList();
                                     }
                                     else
                                     {
-                                        governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closest);
+                                        governorateAreasList = db.GovernorateAreas.Select(x => x.Name).ToList();
                                     }
 
-                                }
+                                    Dictionary<string, int> dict = new Dictionary<string, int>();
 
-                                if (governorateAreas != null)
-                                {
-                                    areaID = governorateAreas.ID;
-                                    governorateID = governorateAreas.GovernorateID;
-
-                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == identityID))
+                                    foreach (string item in governorateAreasList)
                                     {
-                                        IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identityID);
-                                        address.GovernorateID = governorateID;
-                                        address.AreaID = areaID;
-                                        address.Area = closest;
-                                        address.Block = personalData.Address.BlockNumber;
-                                        address.Street = personalData.Address.StreetName;
-                                        address.Building = personalData.Address.BuildingNumber;
-                                        address.Floor = (string.IsNullOrEmpty(personalData.Address.FloorNumber) ? address.Floor : personalData.Address.FloorNumber);
-                                        address.Direction = string.Empty;
+                                        dict.Add(item, Compute(Area, item));
                                     }
-                                    else
+
+                                    int maxLength = governorateAreasList.OrderByDescending(s => s.Length).First().Length;
+                                    int count = 0;
+                                    while (count < maxLength)
                                     {
-                                        db.IdentityAddresses.Add(new IdentityAddresses()
+                                        if (dict.ContainsValue(count))
+                                            break;
+
+                                        count++;
+                                    }
+
+                                    if (count != maxLength)
+                                    {
+                                        closest = dict.FirstOrDefault(x => x.Value == count).Key;
+
+                                        if (Regex.IsMatch(Area, @"\p{IsArabic}"))
                                         {
-                                            UserIdentityID = identityID,
-                                            GovernorateID = governorateID,
-                                            AreaID = areaID,
-                                            Area = closest,
-                                            Block = personalData.Address.BlockNumber,
-                                            Street = personalData.Address.StreetName,
-                                            Building = personalData.Address.BuildingNumber,
-                                            Floor = personalData.Address.FloorNumber,
-                                            Direction = string.Empty
-                                        });
+                                            governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closest);
+                                        }
+                                        else
+                                        {
+                                            governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closest);
+                                        }
+
                                     }
 
-                                    db.SaveChanges();
+                                    if (governorateAreas != null)
+                                    {
+                                        areaID = governorateAreas.ID;
+                                        governorateID = governorateAreas.GovernorateID;
+
+                                        if (db.IdentityAddresses.Any(x => x.UserIdentityID == identityID))
+                                        {
+                                            IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identityID);
+                                            address.GovernorateID = governorateID;
+                                            address.AreaID = areaID;
+                                            address.Area = closest;
+                                            address.Block = personalData.Address.BlockNumber;
+                                            address.Street = personalData.Address.StreetName;
+                                            address.Building = personalData.Address.BuildingNumber;
+                                            address.Floor = (string.IsNullOrEmpty(personalData.Address.FloorNumber) ? address.Floor : personalData.Address.FloorNumber);
+                                            address.Direction = string.Empty;
+                                        }
+                                        else
+                                        {
+                                            db.IdentityAddresses.Add(new IdentityAddresses()
+                                            {
+                                                UserIdentityID = identityID,
+                                                GovernorateID = governorateID,
+                                                AreaID = areaID,
+                                                Area = closest,
+                                                Block = personalData.Address.BlockNumber,
+                                                Street = personalData.Address.StreetName,
+                                                Building = personalData.Address.BuildingNumber,
+                                                Floor = personalData.Address.FloorNumber,
+                                                Direction = string.Empty
+                                            });
+                                        }
+
+                                        db.SaveChanges();
+                                    }
+                                    customerAddress = personalData.Address.Governerate + "-" + personalData.Address.Area + "-" +
+                                   personalData.Address.StreetName;
                                 }
-                                customerAddress = personalData.Address.Governerate + "-" + personalData.Address.Area + "-" +
-                               personalData.Address.StreetName;
-                            }
-                            #endregion
+                                #endregion
 
-
-
-
-                            #region Update Customer CRM
-                            Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
-                            if (!string.IsNullOrEmpty(user.CustomerID))
-                            {
-                                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                                #region Update Customer CRM
+                                Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                                if (!string.IsNullOrEmpty(user.CustomerID))
                                 {
-                                    contactid = user.CustomerID,
-                                    emailaddress = user.Email,
-                                    mobilephone = personalData.MobileNumber,
-                                    firstname = fullName.Split(' ')[0],
-                                    lastname = fullName.Split(' ')[2],
-                                    idnumber = request.PACIData.MIDAuthSignResponse.PersonalData.CivilID,
-                                    idtype = ((int)IdType.CivilID).ToString(),
-                                    nationality = personalData.NationalityEn,
-                                    GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
-                                    birthdate = Convert.ToDateTime(personalData.BirthDate),
-                                    expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
-                                    VATDetails = new VATDetails { City = closest },
-                                    address = customerAddress,
-                                });
+                                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                                    {
+                                        contactid = user.CustomerID,
+                                        emailaddress = user.Email,
+                                        mobilephone = personalData.MobileNumber,
+                                        firstname = fullName.Split(' ')[0],
+                                        lastname = fullName.Split(' ')[2],
+                                        idnumber = request.PACIData.MIDAuthSignResponse.PersonalData.CivilID,
+                                        idtype = ((int)IdType.CivilID).ToString(),
+                                        nationality = personalData.NationalityEn,
+                                        GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
+                                        birthdate = Convert.ToDateTime(personalData.BirthDate),
+                                        expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
+                                        VATDetails = new VATDetails { City = closest },
+                                        address = customerAddress,
+                                    });
+                                }
+                                #endregion
                             }
-                            #endregion
+                            else
+                            {
+                                return false;
+                            }
                         }
                         return true;
                     }
@@ -402,14 +406,14 @@ namespace LP.WSC.Micro.PACI.API
 
                 if (PACIRequest != null)
                 {
-                    if(PACIRequest.CallBackTime == null)
+                    if (PACIRequest.CallBackTime == null)
                     {
                         Result.Status = (int)PACIStatus.Pending_InProgress;
                     }
                     else
                     {
                         InitiateAuthRequestPNResponseCallBack responseObj = JsonConvert.DeserializeObject<InitiateAuthRequestPNResponseCallBack>(PACIRequest.Response);
-                        if(responseObj.errorObj.errorNumber == 0)
+                        if (responseObj.errorObj.errorNumber == 0)
                         {
                             Result.Status = (int)PACIStatus.Success;
                         }
