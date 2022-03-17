@@ -198,52 +198,52 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             return result;
         }
 
-        public booleanResult SetSpendinglimit(string MSISDN, int Spendlimitvalue)
-        {
-            booleanResult result = new booleanResult();
-            int responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                RechargeAccountBalance rechargeAccountBalance = new RechargeAccountBalance();
+        //public booleanResult SetSpendinglimit(string MSISDN, int Spendlimitvalue)
+        //{
+        //    booleanResult result = new booleanResult();
+        //    int responseCode;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        RechargeAccountBalance rechargeAccountBalance = new RechargeAccountBalance();
 
-                result.Response.IsSuccess = rechargeAccountBalance.SetSpendinglimit(MSISDN, Spendlimitvalue, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+        //        result.Response.IsSuccess = rechargeAccountBalance.SetSpendinglimit(MSISDN, Spendlimitvalue, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
 
-                if (result.Response.IsSuccess && responseCode == 0)
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                else if (responseCode == -1)
-                // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                {
-                    result.Response.ErrorMessage = "Saved credit card not found.";
-                    result.Response.Code = -7099;
-                    result.Response.IsSuccess = true;
-                    result.Response.SuccessMessage = "";
-                }
-                else if (responseCode == -3)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                }
-                else if (responseCode == -2)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.YourSpendingLimitLessThanPlanPrice].Result;
-                }
-                else if (responseCode == -4)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                }
-                else if (responseCode == -5)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.InvalidSpendingLimtValue].Result;
+        //        if (result.Response.IsSuccess && responseCode == 0)
+        //            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        else if (responseCode == -1)
+        //        // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+        //        {
+        //            result.Response.ErrorMessage = "Saved credit card not found.";
+        //            result.Response.Code = -7099;
+        //            result.Response.IsSuccess = true;
+        //            result.Response.SuccessMessage = "";
+        //        }
+        //        else if (responseCode == -3)
+        //        {
+        //            result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //        }
+        //        else if (responseCode == -2)
+        //        {
+        //            result.Response = (new ValidationMsg())[ResponseCode.YourSpendingLimitLessThanPlanPrice].Result;
+        //        }
+        //        else if (responseCode == -4)
+        //        {
+        //            result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //        }
+        //        else if (responseCode == -5)
+        //        {
+        //            result.Response = (new ValidationMsg())[ResponseCode.InvalidSpendingLimtValue].Result;
 
-                }
-                else
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            }
-            else
-            {
-                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            }
-            return result;
-        }
+        //        }
+        //        else
+        //            result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    }
+        //    else
+        //    {
+        //        result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //    }
+        //    return result;
+        //}
 
 
     }

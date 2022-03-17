@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        returnParam = opration.SetSpendinglimit(MSISDN, Spendlimitvalue);
+                        //returnParam = opration.SetSpendinglimit(MSISDN, Spendlimitvalue);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetSpendinglimit");
                         return returnParam;

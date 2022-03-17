@@ -602,68 +602,68 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <param name="RegId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool SetSpendinglimit(string MSISDN, int spendLimitValue, int RegId, out int responseCode)
-        {
-            var paymentgateway = new PaymentGateWayAPIs();
-            bool result = false;
-            int OldSpendinglimitResponseCode = 0;
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            using (WSCEntities db = new WSCEntities())
-            {
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegId);
-                if (bookednumber == null)
-                {
-                    responseCode = -4;
-                    return false;
-                }
+        //public bool SetSpendinglimit(string MSISDN, int spendLimitValue, int RegId, out int responseCode)
+        //{
+        //    var paymentgateway = new PaymentGateWayAPIs();
+        //    bool result = false;
+        //    int OldSpendinglimitResponseCode = 0;
+        //    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegId);
+        //        if (bookednumber == null)
+        //        {
+        //            responseCode = -4;
+        //            return false;
+        //        }
 
-                if (string.IsNullOrEmpty(MSISDN))
-                {
-                    responseCode = -3;
-                    return false;
-                }
-                if (spendLimitValue > Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MaxSpendLimit).Value))
-                {
-                    responseCode = -5;
-                    return false;
-                }
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                spendingResponse OldSpendinglimit = GetSpendinglimit(MSISDN, RegId, out OldSpendinglimitResponseCode);
-                if (OldSpendinglimit != null)
-                {
-                    if (spendLimitValue < OldSpendinglimit.Currentspendlimit)
-                    {
-                        if (!IsEligibleSpendinglimit(MSISDN, spendLimitValue))
-                        {
-                            responseCode = -2;
-                            return false;
-                        }
-                    }
-                }
-                var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive & x.PaymentType == 1);
-                if (usercredit != null)
-                {
-                    result = paymentgateway.UpdateCardLimit(usercredit.CreditID, Convert.ToDecimal(spendLimitValue), eSetLimitPeriod.MONTHLY);
-                    responseCode = 0;
-                    if (OldSpendinglimit.Response.IsSuccess && OldSpendinglimitResponseCode == 0 && result)
-                    {
-                        db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = usercredit.CreditID, DateTime = DateTime.Now, RegId = RegId, OldSpendLimit = OldSpendinglimit.Currentspendlimit, NewSpendLimit = Convert.ToDecimal(spendLimitValue) });
-                        db.SaveChanges();
-                        using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
-                        {
-                            Client.ForceRetryActivateServicesAsync(MSISDN, usercredit.CreditID);
-                        }
-                    }
-                    return result;
-                }
-                else
-                {
-                    responseCode = -1;
-                    return result;
-                }
-            }
+        //        if (string.IsNullOrEmpty(MSISDN))
+        //        {
+        //            responseCode = -3;
+        //            return false;
+        //        }
+        //        if (spendLimitValue > Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MaxSpendLimit).Value))
+        //        {
+        //            responseCode = -5;
+        //            return false;
+        //        }
+        //        MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+        //        spendingResponse OldSpendinglimit = GetSpendinglimit(MSISDN, RegId, out OldSpendinglimitResponseCode);
+        //        if (OldSpendinglimit != null)
+        //        {
+        //            if (spendLimitValue < OldSpendinglimit.Currentspendlimit)
+        //            {
+        //                if (!IsEligibleSpendinglimit(MSISDN, spendLimitValue))
+        //                {
+        //                    responseCode = -2;
+        //                    return false;
+        //                }
+        //            }
+        //        }
+        //        var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive & x.PaymentType == 1);
+        //        if (usercredit != null)
+        //        {
+        //            result = paymentgateway.UpdateCardLimit(usercredit.CreditID, Convert.ToDecimal(spendLimitValue), eSetLimitPeriod.MONTHLY);
+        //            responseCode = 0;
+        //            if (OldSpendinglimit.Response.IsSuccess && OldSpendinglimitResponseCode == 0 && result)
+        //            {
+        //                db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = usercredit.CreditID, DateTime = DateTime.Now, RegId = RegId, OldSpendLimit = OldSpendinglimit.Currentspendlimit, NewSpendLimit = Convert.ToDecimal(spendLimitValue) });
+        //                db.SaveChanges();
+        //                using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
+        //                {
+        //                    Client.ForceRetryActivateServicesAsync(MSISDN, usercredit.CreditID);
+        //                }
+        //            }
+        //            return result;
+        //        }
+        //        else
+        //        {
+        //            responseCode = -1;
+        //            return result;
+        //        }
+        //    }
 
-        }
+        //}
         /// <summary>
         /// Update Service And Confirm Payment Transaction Delivery(log table)
         /// </summary>
@@ -710,72 +710,72 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <param name="MSISDN"></param>
         /// <param name="limit"></param>
         /// <returns></returns>
-        public bool IsEligibleSpendinglimit(string MSISDN, int limit)
-        {
-            PlanServices.CustomerSubscription currents = null;
-            PlanServices.ResultCode resultCode;
-            List<int> planList = new List<int>();
-            List<PlanServices.Service> availableServices = null;
-            decimal planPrice = 0;
-            using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
-            {
-                resultCode = Client.GetSubscriptionPlans(MSISDN, out currents);
-                if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
-                {
-                    using (WSCEntities db = new WSCEntities())
-                    {
-                        List<int> plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL).Select(x => x.ID).ToList();
-                        foreach (var item in plantypes)
-                        {
-                            foreach (var subscription in currents.CustomerServices.Where(p => p.ServiceStatus == PlanServices.eCustomerPlanSubscriptionStatus.ACTIVE && !(p.IsBooster || p.IsBonus) && (int)p.ServiceType == item))
-                            {
-                                planList.Add(subscription.FutureServiceID);
-                            }
-                        }
-                        if (planList != null)
-                        {
-                            planPrice = GetPackagesPricing(planList);
-                            if (planPrice == 0)
-                            {
-                                resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 }, null, out availableServices);
-                                foreach (PlanServices.Service item in availableServices)
-                                {
-                                    if (planList.Any(p => p == item.Id))
-                                    {
-                                        planPrice += item.Cost;
-                                    }
-                                }
-                            }
-                            if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
-                            {
-                                if (limit < planPrice)
-                                {
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
+        //public bool IsEligibleSpendinglimit(string MSISDN, int limit)
+        //{
+        //    PlanServices.CustomerSubscription currents = null;
+        //    PlanServices.ResultCode resultCode;
+        //    List<int> planList = new List<int>();
+        //    List<PlanServices.Service> availableServices = null;
+        //    decimal planPrice = 0;
+        //    using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
+        //    {
+        //        resultCode = Client.GetSubscriptionPlans(MSISDN, out currents);
+        //        if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+        //        {
+        //            using (WSCEntities db = new WSCEntities())
+        //            {
+        //                List<int> plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL).Select(x => x.ID).ToList();
+        //                foreach (var item in plantypes)
+        //                {
+        //                    foreach (var subscription in currents.CustomerServices.Where(p => p.ServiceStatus == PlanServices.eCustomerPlanSubscriptionStatus.ACTIVE && !(p.IsBooster || p.IsBonus) && (int)p.ServiceType == item))
+        //                    {
+        //                        planList.Add(subscription.FutureServiceID);
+        //                    }
+        //                }
+        //                if (planList != null)
+        //                {
+        //                    planPrice = GetPackagesPricing(planList);
+        //                    if (planPrice == 0)
+        //                    {
+        //                        resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 }, null, out availableServices);
+        //                        foreach (PlanServices.Service item in availableServices)
+        //                        {
+        //                            if (planList.Any(p => p == item.Id))
+        //                            {
+        //                                planPrice += item.Cost;
+        //                            }
+        //                        }
+        //                    }
+        //                    if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+        //                    {
+        //                        if (limit < planPrice)
+        //                        {
+        //                            return false;
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    return true;
+        //}
         /// <summary>
         /// Get Packages Pricing
         /// </summary>
         /// <param name="planId"></param>
         /// <returns></returns>
-        public decimal GetPackagesPricing(List<int> planId)
-        {
-            using (PricingServices.PricingServiceClient client = new PricingServices.PricingServiceClient())
-            {
-                PricingServices.PlanPrice packagePrice;
-                PricingServices.ResultCode Result = client.GetPlanPrice(planId, null, out packagePrice);
-                if (Result.ResultStatus == PricingServices.ResultCodeStatus.Success)
-                {
-                    return packagePrice.NetCost;
-                }
-                return 0;
-            }
-        }
+        //public decimal GetPackagesPricing(List<int> planId)
+        //{
+        //    using (PricingServices.PricingServiceClient client = new PricingServices.PricingServiceClient())
+        //    {
+        //        PricingServices.PlanPrice packagePrice;
+        //        PricingServices.ResultCode Result = client.GetPlanPrice(planId, null, out packagePrice);
+        //        if (Result.ResultStatus == PricingServices.ResultCodeStatus.Success)
+        //        {
+        //            return packagePrice.NetCost;
+        //        }
+        //        return 0;
+        //    }
+        //}
     }
 }
