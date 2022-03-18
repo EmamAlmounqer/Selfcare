@@ -539,6 +539,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                             if (bookednumber.ReservationStatus == (int)ReservationType.commit)
                                 HttpClientContext.Add("ResponseCode", "DuplicateNotification");
                         }
+                        else
+                        {
+                            HttpClientContext.Add("ResponseCode", "DuplicateNotification");
+                        }
                         return Response.response.IsSuccess;
 
                     }
@@ -575,6 +579,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
                                 if (bookednumber.ReservationStatus == (int)ReservationType.commit)
                                     HttpClientContext.Add("ResponseCode", "DuplicateNotification");
+                            }
+                            else
+                            {
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");
                             }
 
                             return true;
