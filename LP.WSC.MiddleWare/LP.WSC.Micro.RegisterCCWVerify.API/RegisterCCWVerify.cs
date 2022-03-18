@@ -640,7 +640,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
-                if (status == ePaymentStatus.COMPLETED)
+                if (status == ePaymentStatus.COMPLETED && servicePayment.IsServiceDelivered != true)
                 {
                     if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentTransactionId, db))
                     {
@@ -654,7 +654,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             using (var pay = new PaymentGateWayAPIs())
                             {
                                 var payment = pay.GetPaymentTransactionById(paymentTransactionId);
-                                var cardid = pay.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                var cardid = pay.GetSavedCard(paymentTransactionId.ToString(), eCardBy.PaymentTransactionId);
                                 pay.ConfirmPaymentByOrderId(payment.OrderID);
                                 var paymenttransaction = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
                                 Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
@@ -679,9 +679,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                                             {
                                                 if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
-
-                                                if (bookednumber.ServicePaymentId == null)
-                                                    bookednumber.ServicePaymentId = servicePayment.ID;
+                                                bookednumber.ServicePaymentId = servicePayment.ID;
 
                                                 //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
                                                 var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == bookednumber.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
@@ -803,31 +801,29 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     }
                                     #region ---------Home screen Notification for CC Expire----------
 
-                                    //DateTime expiryDate = DateTime.Parse(cardid.ExpiryDate);
-                                    //List<HomeScreenNotification> homeScreenNotifications = db.HomeScreenNotification.ToList();
-                                    //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_About_To_Expire);
-                                    //if (expiryDate >= DateTime.Now.Date)
+                                    //try
                                     //{
-                                    //    db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
-                                    //    {
-                                    //        ActiveOn = expiryDate.AddMonths(-1),
-                                    //        IsDissmissed = false,
-                                    //        RegID = user.ID,
-                                    //        ValidUntil = expiryDate,
-                                    //        HSNID = (int)eHomeNotification.CC_About_To_Expire,
-                                    //    });
+                                    //    NotificationEngine notification = new NotificationEngine();
+                                    //    List<EventParam> parameterList = new List<EventParam>();
+
+
+
+                                    //    parameterList = new List<EventParam>();
+                                    //    parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
+                                    //    parameterList.Add(new EventParam() { Name = "VanityLevel", Value = bookednumber.VanityLevels.Description });
+                                    //    parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
+
+
+
+                                    //    notification.CallNotification("CreditCard/ConfirmRegistrationPayFort", bookednumber.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                                     //}
-
-                                    //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_Expired);
-                                    //db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
+                                    //catch (Exception ex)
                                     //{
-                                    //    ActiveOn = expiryDate,
-                                    //    IsDissmissed = false,
-                                    //    RegID = user.ID,
-                                    //    ValidUntil = DateTime.MaxValue,
-                                    //    HSNID = (int)eHomeNotification.CC_Expired,
-                                    //});
+                                    //    LP.WSC.Core.Logs.Logs.Error(ex, "NEMRegisterCardWithRecharge");
 
+
+
+                                    //};
                                     #endregion ---------Home screen Notification for CC Expire----------
                                     db.SaveChanges();
                                 }
