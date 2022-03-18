@@ -54,10 +54,10 @@ namespace LP.ESBSubscriber.API.V1.Controllers
 
             if (result)
             {
-                //var incomingProperties = OperationContext.Current.IncomingMessageProperties;
-                //BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
-                //property.Message.Complete();
+                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
             }
+           
+          
         }
 
         [Route("UpdatePaymentNotification")]
