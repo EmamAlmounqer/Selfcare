@@ -512,8 +512,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                 if (Response?.ID != 0)
                 {
                     bool IsEligibileCheck;
-                    //HttpClientContext.Add("VATApplied", VATApplied);
-                    //HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
 
                     IsEligibileCheck = true;
                     if (IsEligibileCheck)
@@ -538,9 +536,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                             else
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+                            if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");
                         }
                         return Response.response.IsSuccess;
-                        //return Response.response.IsSuccess;
+
                     }
                     else
                     {
@@ -572,6 +572,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                                 else
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+
+                                if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                    HttpClientContext.Add("ResponseCode", "DuplicateNotification");
                             }
 
                             return true;
