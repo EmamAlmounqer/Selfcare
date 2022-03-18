@@ -1270,6 +1270,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             //---------------------------------------------------------------------------------------------------------------------------------------------------------
 
                             db.SaveChanges();
+
                         }
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                         if (bookednumber != null)
@@ -1277,6 +1278,31 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (bookednumber.ServicePaymentId == null)
                                 bookednumber.ServicePaymentId = servicePayment.ID;
                             db.SaveChanges();
+
+                            try
+                            {
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+
+
+
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
+                                parameterList.Add(new EventParam() { Name = "VanityLevel", Value = bookednumber.VanityLevels.Description });
+                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
+
+
+
+                                notification.CallNotification("CreditCard/ConfirmRegistrationPayFort", bookednumber.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, "NEMRegisterCardWithRecharge");
+
+
+
+                            };
+
                             if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
                             {
                                 // to handling issue from front end

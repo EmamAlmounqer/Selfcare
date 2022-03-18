@@ -615,7 +615,7 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     neTrigger.APIName = "AutomaticRechargefromCardForFailedRenewal";
                 }
-                if (neTrigger.APIName == "CreditCard/ConfirmRegistrationAndCommitNumber")
+                if (neTrigger.APIName.ToLower() == "creditcard/confirmregistrationandcommitnumber")
                 {
                     neTrigger.APIName = "CreditCard/ConfirmRegistrationPayFort";
                     apiName = "CreditCard/ConfirmRegistrationPayFort";
