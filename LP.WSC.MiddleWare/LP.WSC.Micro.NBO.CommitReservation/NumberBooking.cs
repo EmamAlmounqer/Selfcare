@@ -609,5 +609,87 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             }
             return service;
         }
+        public bool commitReservationForCallBack(int PaymentTransactionId, string orderId, ePaymentStatus status, out int responseCode)
+        {
+            #region ----------- members ----------
+            CommitResult commitResult = new CommitResult();
+            PaymentsManagement paymentsManagement = new PaymentsManagement();
+            CommonUtilites commonUtilites = new CommonUtilites();
+            Booked_Numbers booked_numbers = null;
+            string MSISDN = "";
+            responseCode = 1;
+            string templet = string.Empty;
+            #endregion
+
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                ServicePayment Paymentdetails = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId && x.IsConfirmed == true && x.IsServiceDelivered == true && x.PaymentTransactionId == PaymentTransactionId);
+                if (Paymentdetails == null)
+                {
+                    responseCode = 2;
+                    return false;
+                }
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.ServicePaymentId == Paymentdetails.ID && x.ReservationStatus == (int)ReservationType.initial);
+
+
+
+                if (bookingNumber == null)
+                {
+                    responseCode = 2;
+                    return false;
+                }
+
+                int regid = (Int32)bookingNumber.RegId;
+
+                booked_numbers = db.Booked_Numbers.Where(n => n.ServicePaymentId == Paymentdetails.ID && n.RegId == regid && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                if (booked_numbers != null)
+                {
+
+                    #region ---------------- members ------------------
+                    const int resType = (int)ReservationType.initial;
+                    const int commitResType = (int)ReservationType.commit;
+                    bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
+                    #endregion
+
+                    if (booked_numbers != null && !paymentProcessed)
+                    {
+
+                        if (booked_numbers.ReservationStatus == resType)
+                        {
+
+                            Commit(booked_numbers, db, out MSISDN);
+
+                            responseCode = 0;
+
+                        }
+
+                        #region ---------- if reservation status is not committed or initial --------
+                        else
+                        {
+                            responseCode = 2;
+                        }
+                        #endregion
+                    }
+                    else if (paymentProcessed)
+                    {
+                        responseCode = 8;
+                    }
+                }
+
+                else
+                {
+                    responseCode = 2;
+                    return false;
+                }
+                //}
+                //else
+                //{
+                //    responseCode = 2;
+                //    return commitResult;
+                //}
+                return true;
+            }
+        }
     }
 }
