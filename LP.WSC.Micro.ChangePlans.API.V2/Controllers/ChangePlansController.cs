@@ -19,6 +19,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
     [RoutePrefix("")]
     public class ChangePlansController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Plan")]
         [HttpPost]
         public ChangePlanResponse Plan(string MSISDN, string newID, string PromotionCodes)
@@ -107,6 +125,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("IsUpgradePlan")]
         [HttpGet]
         public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds)
@@ -200,6 +236,24 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PlanUpgradeCost")]
         [HttpGet]
         public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds)
@@ -294,6 +348,26 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7182, "there is no upgrade plan for this user.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-9017, "You don't have enough balance to proceed with Price Plan Upgrade.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("UpgradePlan")]
         [HttpPost]
         public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes)
@@ -379,6 +453,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7240, "Renew their plan within 12 hours.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ReNewNow")]
         [HttpPost]
         public RenewNow ReNewNow(string MSISDN, string PromotionCodes)
@@ -453,8 +532,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             }
         }
 
-
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-203, "The specified password is not corrects.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ConfirmRenewNow")]
         [HttpPost]
         public ConfirmRenewNow ConfirmRenewNow(string MSISDN, string PromotionCodes,string Password)
@@ -473,6 +555,86 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmRenewNow");
                     }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
+        [Route("HasEligiblePlanForUpdate")]
+        [HttpGet]
+        public HasEligiblePlanForUpdateResponse HasEligiblePlanForUpdate(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }};
+            HasEligiblePlanForUpdateResponse returnParam = new HasEligiblePlanForUpdateResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (ChangePlansOperation opration = new ChangePlansOperation())
+                    {
+                        returnParam = opration.HasEligiblePlanForUpdate(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "HasEligiblePlanForUpdate");
+                    }
+
+                    //returnParam.HasEligiblePlanForUpdate = true;
+                    //returnParam.Response.Code = 8;
                 }
                 catch (FaultException ex)
                 {

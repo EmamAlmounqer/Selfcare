@@ -15,6 +15,13 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
     [RoutePrefix("")]
     public class PromotionController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        [APIResponse(-7131, "Promo Code not valid anymore.")]
+        [APIResponse(-7130, "User Use The Promo Already.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("Redeem")]
         public booleanResult RedeemPromoCode(string Code, string MSISDN = null)
@@ -91,6 +98,18 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7129, "No Promo Code Set For User.")]
+        [APIResponse(-7131, "Promo Code not valid anymore.")]
+        [APIResponse(-7224, "You already generated the code.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7246, "You already have this promo.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpGet]
         [Route("Check")]
         public ValidatePromoCodeV5 Check(string Code, string MSISDN = null)
@@ -166,6 +185,10 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        #endregion
         [HttpGet]
         [Route("Code")]
         public GetPromoResult GetPromoCode(string MSISDN = null)
@@ -241,6 +264,10 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-7131, "Promo Code not valid anymore.")]
+        #endregion
         [HttpPost]
         [Route("Code")]
         public booleanResult Code(string Code, string MSISDN = null)
@@ -316,6 +343,16 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7129, "No Promo Code Set For User.")]
+        [APIResponse(-7131, "Promo Code not valid anymore.")]
+        [APIResponse(-7224, "You already generated the code.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7246, "You already have this promo.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        #endregion
         [HttpGet]
         [Route("GetSavedPromoDetails")]
         public ValidatePromoCodeV5 GetSavedPromoDetails()
@@ -391,6 +428,11 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+
+        #region API Validation MSG
+        [APIResponse(-7129, "No Promo Code Set For User.")]     
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("AvailableEventsPromotion")]
         public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName, string MSISDN)
@@ -483,6 +525,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpGet]
         [Route("RewardsHistory")]
         public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
@@ -557,6 +602,10 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-7129, "No Promo Code Set For User.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("RedeemEventPromotion")]
         public booleanResult RedeemEventPromotion(string EventName, string MSISDN, string Code)

@@ -1282,6 +1282,10 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
+                        case 7:
+                            HttpClientContext.Add("ResponseCode", "SMSReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
@@ -1664,42 +1668,44 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        //public static CustomerIdentityResponse CustomerIdentity(string email)
-        //{
-        //    CustomerIdentityResponse result = new CustomerIdentityResponse();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        Registration registration = db.Registration.FirstOrDefault(x => x.Email == email);
-        //        if (registration == null)
-        //        {
-        //            result.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-        //            return result;
-        //        }
-        //        else
-        //        {
-        //            UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == registration.ID);
+        public static CustomerIdentityResponse CustomerIdentity(string email)
+        {
+            CustomerIdentityResponse result = new CustomerIdentityResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email);
+                if (registration == null)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                    return result;
+                }
+                else
+                {
+                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == registration.ID);
 
-        //            if (userIdentity == null)
-        //            {
-        //                result.Response = (new ValidationMsg())[ResponseCode.NoIdentityData].Result;
-        //                return result;
-        //            }
-        //            else
-        //            {
-        //                result.IDNumber = userIdentity.IDNumber;
-        //                result.IDType = userIdentity.IDType;
-        //                result.FirstName = userIdentity.FirstName;
-        //                result.SecondName = userIdentity.SecondName;
-        //                result.ThirdName = userIdentity.ThirdName;
-        //                result.LastName = userIdentity.LastName;
-        //                result.DateOfBirth = userIdentity.DateOfBirth;
-        //                result.ExpiryDate = userIdentity.ExpiryDate;
-        //                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-        //                return result;
-        //            }
-        //        }
-        //    }
-        //}
+                    if (userIdentity == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.NoIdentityData].Result;
+                        return result;
+                    }
+                    else
+                    {
+                        result.IDNumber = userIdentity.IDNumber;
+                        result.IDType = userIdentity.IDType;
+                        result.FirstName = userIdentity.FirstName;
+                        result.SecondName = userIdentity.SecondName;
+                        result.ThirdName = userIdentity.ThirdName;
+                        result.LastName = userIdentity.LastName;
+                        result.DateOfBirth = userIdentity.DateOfBirth;
+                        result.ExpiryDate = userIdentity.ExpiryDate;
+                        result.ContactNumber = userIdentity.ContactNumber;
+                        result.PACINumber = userIdentity.PACINumber;
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
+                }
+            }
+        }
 
 
         public booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId)
@@ -1725,7 +1731,26 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-
+        public SavedPlanV2Response GetSavedPlanV2(string MSISDN)
+        {
+            SavedPlanV2Response Response = new SavedPlanV2Response();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetSavedPlanV2(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
     }
 }

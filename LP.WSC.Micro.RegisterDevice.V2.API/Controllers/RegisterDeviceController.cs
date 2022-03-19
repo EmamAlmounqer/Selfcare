@@ -17,7 +17,10 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API.Controllers
     [RoutePrefix("")]
     public class RegisterDeviceController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpPost]
         [Route("Register")]
         public booleanResult Register(string Token,  DeviceDetails DeviceDetails )

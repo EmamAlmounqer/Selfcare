@@ -669,27 +669,34 @@ namespace LP.WSC.Core.Utilites
 
         public static string ArabicConverter(string Digits)
         {
-            if (!Regex.IsMatch(Digits, "^[a-zA-Z0-9]*$"))
+            if (!string.IsNullOrEmpty(Digits))
             {
-                string EnglishNumbers = "";
-
-                for (int i = 0; i < Digits.Length; i++)
+                if (!Regex.IsMatch(Digits, "^[a-zA-Z0-9]*$"))
                 {
-                    if (Char.IsDigit(Digits[i]))
+                    string EnglishNumbers = "";
+
+                    for (int i = 0; i < Digits.Length; i++)
                     {
-                        EnglishNumbers += char.GetNumericValue(Digits, i);
+                        if (Char.IsDigit(Digits[i]))
+                        {
+                            EnglishNumbers += char.GetNumericValue(Digits, i);
+                        }
+                        else
+                        {
+                            EnglishNumbers += Digits[i].ToString();
+                        }
                     }
-                    else
-                    {
-                        EnglishNumbers += Digits[i].ToString();
-                    }
+                    return EnglishNumbers;
+
+
                 }
-                return EnglishNumbers;
-
-
+                else
+                    return Digits;
             }
             else
+            {
                 return Digits;
+            }
 
         }
 
@@ -1547,10 +1554,30 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.OCRSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
+                                if (identity != null)
+                                {
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                {
+                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
+
                                 break;
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
@@ -1992,10 +2019,29 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.OCRSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
+                                if (identity != null)
+                                {
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                {
+                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 break;
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
@@ -2203,16 +2249,6 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPending:
                                 if (SimActivated == true)
                                     break;
-                                //else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0))
-                                //{
-                                //    if ((db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == true && db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevelId == 0))))
-                                //        flowStatusFlags.Add(item.FlagsName, false);
-                                //    else flowStatusFlags.Add(item.FlagsName, true);
-                                //    break;
-                                //}
-                                //else
-                                //    flowStatusFlags.Add(item.FlagsName, false);
-
                                 else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == false))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2222,9 +2258,40 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, true);
 
                                 }
-                                else flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
 
+
+                                break;
+                            case (int)FlowStatusFlags.NumberPaymentPending:
+                                if (SimActivated == true)
+                                    break;
+
+                                var num = number.FirstOrDefault(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null));
+
+                                if (num != null)
+                                {
+                                    if (num.ServicePaymentId != null)
+                                    {
+                                        if (db.ServicePayment.Any(x => x.ID == num.ServicePaymentId && x.IsConfirmed.GetValueOrDefault() && x.IsServiceDelivered))
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        }
+                                        else
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
                             case (int)FlowStatusFlags.UserContactSubmitted:
                                 if (SimActivated == true)
                                     break;
@@ -2301,10 +2368,29 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.OCRSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
+                                if (identity != null)
+                                {
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                {
+                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 break;
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
@@ -2652,10 +2738,29 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.OCRSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
+                                if (identity != null)
+                                {
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                {
+                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
                                 break;
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
@@ -3734,7 +3839,10 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         SignatureSubmitted = 71,
         [EnumMember]
-        AddressSubmitted = 72
+        AddressSubmitted = 72,
+        [EnumMember]
+        NumberPaymentPending = 76
+
     }
     public enum ScannedDocumentPageID
     {
@@ -4052,8 +4160,8 @@ namespace LP.WSC.Core.Utilites
         QuickRecharge = 24,
         EsimPayment = 25,
         Onboarding = 26,
-        KNetOnboarding = 27
-
+        KNetOnboarding = 27,
+        KNetPayment = 28
     }
 
 
@@ -4593,6 +4701,16 @@ namespace LP.WSC.Core.Utilites
         BackPageDocument = 3,
         [EnumMember]
         UserSignature = 4
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdentityProvider
+    {
+        [EnumMember]
+        OCR = 1,
+        [EnumMember]
+        PACI = 2,
     }
 
     public static class SREPaymentActions

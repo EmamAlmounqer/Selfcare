@@ -17,7 +17,12 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     [RoutePrefix("")]
     public class GetPlansController : ApiControllerMaster
     {
-
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Current")]
         [HttpGet]
         public LocalAndRoamingAndInternationalResponse Current(string MSISDN, bool IncludeExpiredPromo, bool? isIncludePromotion = false)
@@ -468,6 +473,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //        }
         //    }
         //}
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
         public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool? isIncludePromotion = false)
@@ -598,6 +608,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("StopSubscriptionRenewal")]
         [HttpPost]
         public StopSubscriptionRenewalResponse StopSubscriptionRenewal(string MSISDN, int SubscriptionId)
@@ -675,6 +690,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("GetContentSubscriptionStatus")]
         [HttpGet]
         public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string ServiceType)
@@ -755,6 +775,13 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CurrentPacks")]
         [HttpGet]
         public CurrentPacksResponse CurrentPacks(string MSISDN, bool? isIncludePromotion = false)
@@ -975,6 +1002,9 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
+        #region API Validation MSG
+      
+        #endregion
         [Route("AvailablePacks")]
         [HttpGet]
         public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
@@ -1229,66 +1259,72 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
-        //[Route("PackDetails")]
-        //[HttpGet]
-        //public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "SeviceIds", SeviceIds } };
-        //    PackDetailsResponse returnParam = new PackDetailsResponse();
-        //    WebAPIResponse faildresponse;
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            using (GetPlansOperation opration = new GetPlansOperation())
-        //            {
-        //                returnParam = opration.PackDetails(MSISDN, SeviceIds);
-        //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "PackDetails");
-        //            }
-        //        }
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
+        [Route("PackDetails")]
+        [HttpGet]
+        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "SeviceIds", SeviceIds } };
+            PackDetailsResponse returnParam = new PackDetailsResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = opration.PackDetails(MSISDN, SeviceIds);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PackDetails");
+                    }
+                }
 
-        //        //try
-        //        //{
-        //        //    returnParam.packDetails = new availablePacks()
-        //        //    {
-        //        //        ID = "99",
-        //        //        Code = "Single_99",
-        //        //        SubscriptionId = 0,
-        //        //        Services = new List<Services>()
-        //        //         {
-        //        //             new Services()
-        //        //             {
-        //        //                 Price = (decimal)0.5,
-        //        //                 Validity = null,
-        //        //                 ID = 99,
-        //        //                 PriceVATExc = (decimal)0.5,
-        //        //                 VATPercentage = (decimal)0.0,
-        //        //                 ChargingType = "NonRenewableBundle",
-        //        //                 Name = "250 MB\r\n 5D",
-        //        //                 Type = "DATA",
-        //        //                 Value = (decimal)262144000.0,
-        //        //                 Unit = "bytes",
-        //        //                 Remaining = 0.0,
-        //        //                 Used = 0.0,
-        //        //                 RemainingUnit = null,
-        //        //                 ExpiryDate = null,
-        //        //                 isBooster = false,
-        //        //                 SubscriptionID = 0,
-        //        //                 ResetDate = null,
-        //        //                 CountryCode = null,
-        //        //                 PausedRenewal = false,
-        //        //                 IsChangeBase = false,
-        //        //                 NextRenewalDate = null,
-        //        //                 Ordinal = 0,
-        //        //                 ValidityInDays = 5.0,
-        //        //                 Countries = new List<string>(),
-        //        //                 Zones = new List<string>(),
-        //        //                 TimeSegment = "All",
-        //        //                 SocialChannels = null,
-        //        //                 WalletTopupTriggerValue = null
-        //        //             }
+                //try
+                //{
+                //    returnParam.packDetails = new availablePacks()
+                //    {
+                //        ID = "99",
+                //        Code = "Single_99",
+                //        SubscriptionId = 0,
+                //        Services = new List<Services>()
+                //         {
+                //             new Services()
+                //             {
+                //                 Price = (decimal)0.5,
+                //                 Validity = null,
+                //                 ID = 99,
+                //                 PriceVATExc = (decimal)0.5,
+                //                 VATPercentage = (decimal)0.0,
+                //                 ChargingType = "NonRenewableBundle",
+                //                 Name = "250 MB\r\n 5D",
+                //                 Type = "DATA",
+                //                 Value = (decimal)262144000.0,
+                //                 Unit = "bytes",
+                //                 Remaining = 0.0,
+                //                 Used = 0.0,
+                //                 RemainingUnit = null,
+                //                 ExpiryDate = null,
+                //                 isBooster = false,
+                //                 SubscriptionID = 0,
+                //                 ResetDate = null,
+                //                 CountryCode = null,
+                //                 PausedRenewal = false,
+                //                 IsChangeBase = false,
+                //                 NextRenewalDate = null,
+                //                 Ordinal = 0,
+                //                 ValidityInDays = 5.0,
+                //                 Countries = new List<string>(),
+                //                 Zones = new List<string>(),
+                //                 TimeSegment = "All",
+                //                 SocialChannels = null,
+                //                 WalletTopupTriggerValue = null
+                //             }
 
         //        //         },
         //        //        Validity = null,

@@ -136,6 +136,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && p.CareemBookingID == deliveryBookingID);
                     }
 
+                    bool disableAbsher = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["disableAbsher"]);
                     AbsherDetails AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid && x.ExpiryTime > DateTime.Now);
                     bool haveActiveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.IsPrimary);
 
@@ -153,7 +154,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         }
                         else
                         {
-                            if (AbsherDetail == null && !haveActiveBookedNumber)
+                            if (!disableAbsher && AbsherDetail == null && !haveActiveBookedNumber)
                             {
                                 GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                 responsecode = "-856";
@@ -175,7 +176,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         }
                         else
                         {
-                            if (AbsherDetail == null && !haveActiveBookedNumber)
+                            if (!disableAbsher && AbsherDetail == null && !haveActiveBookedNumber)
                             {
                                 GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                 responsecode = "-856";
@@ -217,7 +218,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                if (AbsherDetail == null && !haveActiveBookedNumber)
+                                if (!disableAbsher && AbsherDetail == null && !haveActiveBookedNumber)
                                 {
                                     GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                     responsecode = "-856";
@@ -318,7 +319,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                if (AbsherDetail == null && !haveActiveBookedNumber)
+                                if (!disableAbsher && AbsherDetail == null && !haveActiveBookedNumber)
                                 {
                                     GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                     responsecode = "-856";
@@ -350,7 +351,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                if (AbsherDetail == null && !haveActiveBookedNumber)
+                                if (!disableAbsher && AbsherDetail == null && !haveActiveBookedNumber)
                                 {
                                     GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                                     responsecode = "-856";

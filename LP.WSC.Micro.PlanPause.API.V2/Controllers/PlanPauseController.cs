@@ -21,10 +21,15 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
         /// <returns>HTTP Response, OK means the pause plans is scheduled.</returns>
         [Route("Plan")]
         [HttpPost]
-        [APIResponse(400, "Invalid request")]
-        [APIResponse(341, "No reserved number")]
-        [APIResponse(580, "Promo code not exist or expired")]
-        [APIResponse(579, "Promo code already reserved")]
+
+        #region API Validation MSG
+        [APIResponse(-400, "Invalid request")]
+        [APIResponse(-341, "No reserved number")]
+        [APIResponse(-580, "Promo code not exist or expired")]
+        [APIResponse(-579, "Promo code already reserved")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         public booleanResult Schedule(/*string autoResumePlanDate*/ string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
@@ -249,6 +254,11 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("CancelSchedule")]
         [HttpPost]
         public booleanResult CancelSchedule(string MSISDN = null, int? subscriptionId = 0)
@@ -325,6 +335,31 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-346, "In Correct Service IDs.")]
+        [APIResponse(-347, "Customer plan status incorrect.")]
+        [APIResponse(-348, "Customer plan not paid.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-5020, "Customer Has No Subscription.")]
+        [APIResponse(-349, "Plan Already Stopped.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-359, "Customer Has No Active Subscriptions.")]
+        [APIResponse(-360, "Spend limit reached.")]
+        [APIResponse(-10013, "Offline Payment Failed.")]
+        [APIResponse(-7100, "The credit card had been expired.")]
+        [APIResponse(-571, "Action is not allowed since similar action just performed successfully.")]
+        [APIResponse(-572, "After sale action is not allowed since payment in progress.")]
+        [APIResponse(-7099, "Saved credit card not found.")]
+        [APIResponse(-369, "Charge Activity Blocked.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-431, "Invalid Service Type.")]
+        [APIResponse(-207, "Invalid ID Format , please enter the ID separated by comma(,).")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Resume")]
         [HttpPost]
         public ResumePausedPlanResponse Resume(string planIDs, string MSISDN , string PromotionCodes)

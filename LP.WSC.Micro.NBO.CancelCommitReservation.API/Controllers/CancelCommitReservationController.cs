@@ -19,6 +19,12 @@ namespace LP.WSC.Micro.NBO.CancelCommitReservation.API.Controllers
         /// </summary>
         /// <param name="bookingCode">number booking reference</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-2009, "This Number is not reserved.")]
+        [APIResponse(-4026, "You Can't cancel redeemed number.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Cancel")]
         [HttpPost]
         public booleanResult Cancel(string bookingCode)

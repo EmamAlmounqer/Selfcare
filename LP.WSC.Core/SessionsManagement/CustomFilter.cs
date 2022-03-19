@@ -194,6 +194,11 @@ namespace LP.WSC.Core.SessionsManagement
 
             HttpClientContext.Add("MethodName", MethodName);
 
+            if(MethodName == "ClientCallBackPACI")
+            {
+                return new object();
+            }
+
             HttpClientContext.Add("SCModule", filterContext.Request.RequestUri.Segments[1].Split('/')[0]);
 
             if (!filterContext.Request.Headers.Contains("Sectokn"))
@@ -422,7 +427,10 @@ namespace LP.WSC.Core.SessionsManagement
                 if (!string.IsNullOrEmpty(items))
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
-
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityLevel")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "VanityLevel", Value = HttpClientContext.Get("VanityLevel") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("MSISDN")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "MSISDN", Value = HttpClientContext.Get("MSISDN") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("BookedNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = HttpClientContext.Get("BookedNumber") });
@@ -632,6 +640,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (neTrigger.APIName == "AutoRechargeDetails/AutomaticRechargefromCardForFailedRenewal")
                 {
                     neTrigger.APIName = "AutomaticRechargefromCardForFailedRenewal";
+                }
+                if (neTrigger.APIName.ToLower() == "creditcard/confirmregistrationandcommitnumber")
+                {
+                    neTrigger.APIName = "CreditCard/ConfirmRegistrationPayFort";
+                    apiName = "CreditCard/ConfirmRegistrationPayFort";
                 }
 
                 try

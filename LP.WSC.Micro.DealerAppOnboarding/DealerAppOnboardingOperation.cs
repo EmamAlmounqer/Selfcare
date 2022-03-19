@@ -555,6 +555,139 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             return Response;
         }
+
+        public List<GovernoratesAreasResponse> GetGovernoratesAreas(out ResponseResult ListResult)
+        {
+            List<GovernoratesAreasResponse> Response = new List<GovernoratesAreasResponse>();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.GetGovernoratesAreas(out responseCode);
+
+            if (Response != null && responseCode == 0)
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, DataContact.DealerAppOnboarding.IdentityProvider provider, string PACINumber, string ContactNumber)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature,provider, PACINumber, ContactNumber, out responseCode);
+            string errorMsg = Response.Response.ErrorMessage;
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public booleanResult SubmitAddress(string Email, string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor, string Direction)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.SubmitAddress(Email, GovernorateID, AreaID, Area, Block, Street, Building, Floor, Direction, out responseCode);
+            string errorMsg = Response.Response.ErrorMessage;
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NoAreaMatched].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public booleanResult UploadCustomerImage(string Email, DataContact.DealerAppOnboarding.IdentityImageType ImageType, string ImageBase64)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.UploadCustomerImage(Email, ImageType, ImageBase64, out responseCode);
+            string errorMsg = Response.Response.ErrorMessage;
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidImageType].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+            }
+            else if (responseCode == -5)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
+            }
+            else if (responseCode == -6)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
     }
 }
 

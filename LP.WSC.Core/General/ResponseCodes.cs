@@ -2687,7 +2687,7 @@ namespace LP.WSC.Core.General
         [Description("Consumed less than threshold")]
         [WSCEnumAttribute("-7241")]
         ConsumedLessThanThreshold,
-        [Description("You alurady have this promo")]
+        [Description("You already have this promo")]
         [WSCEnumAttribute("-7246")]
         YouAluradyhavethispromo,
 
@@ -2731,96 +2731,62 @@ namespace LP.WSC.Core.General
         [Description("Invalid Base64, please make sure to send image")]
         [WSCEnumAttribute("-7257")]
         InvalidBase64,
-        
+
         [Description("No UserSignature data")]
         [WSCEnumAttribute("-7258")]
         NoUserSignatureData,
-        
+
         [Description("Failed DMS Integration")]
         [WSCEnumAttribute("-7259")]
         FailedDMSIntegration,
-        
+
         [Description("Invalid NationalityID")]
         [WSCEnumAttribute("-7260")]
         InvalidNationalityID,
-        
+
         [Description("No area matched")]
         [WSCEnumAttribute("-7261")]
         NoAreaMatched,
-        
+
         [Description("Invalid Image Type")]
         [WSCEnumAttribute("-7262")]
         InvalidImageType,
-        
+
         [Description("Customer Not Eligible For AdvanceCredit")]
         [WSCEnumAttribute("-7263")]
         CustomerNotEligibleForAdvanceCredit,
-        
+
         [Description("Invalid IN Service.")]
         [WSCEnumAttribute("-7264")]
         InvalidINService,
-        
+
         [Description("Seems you have sufficient funds in your wallet for call.")]
         [WSCEnumAttribute("-7265")]
         Seemsyouhavesufficientfundsinyourwalletforcall,
-        
+
         [Description("Customer Reached The Limit.")]
         [WSCEnumAttribute("-7266")]
         CustomerReachedTheLimit,
-        
+
         [Description("Customer Has No Suspended Plan.")]
         [WSCEnumAttribute("-7267")]
         CustomerHasNoSuspendedPlan,
-        
+
         [Description("Customer Has No Scheduled Extend Suspension Action.")]
         [WSCEnumAttribute("-7268")]
         CustomerHasNoScheduledExtendSuspensionAction,
-        
+
         [Description("Customer Reached Max Limit Allowed To Pause Plan.")]
         [WSCEnumAttribute("-7269")]
         CustomerReachedMaxLimitAllowedToPausePlan,
-        
+
         [Description("Customer Does Not Allowed To Do Extend Suspension.")]
         [WSCEnumAttribute("-7270")]
         CustomerDoeasNotAllowedToDoExtendSuspension,
 
-
-        [Description("COD Not Available.")]
+        [Description("Sim Replacement Already Paid")]
         [WSCEnumAttribute("-7271")]
-        CODNotAvailable,
-
-        [Description("Customer Does Not Have Suspended Subscription.")]
-        [WSCEnumAttribute("-7272")]
-        CustomerDoesNotHaveSuspendedSubscription,
-
-        [Description("Customer Has No scheduled Extend Suspension Plan Action.")]
-        [WSCEnumAttribute("-7223")]
-        CustomerhasNoscheduledextendsuspensionplanaction,
-
-        [Description("Customer Already Has Suspended Plan.")]
-        [WSCEnumAttribute("-7224")]
-        Customeralreadyhassuspendedplan,
-
-        [Description("Not Eligible Redemption For This Duration.")]
-        [WSCEnumAttribute("-7225")]
-        Noteligibleredemptionforthisduration,
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
+        SimReplacementAlreadyPaid,
     }
 
     public class ValidationMsg

@@ -180,11 +180,11 @@ namespace LP.WSC.Micro.Login.API.V2
                             }
 
                         }
-                    //}
-                    //else
-                    //{
-                    //    hadbookednumber = true;
-                    //}
+                    }
+                    else
+                    {
+                        hadbookednumber = true;
+                    }
                 }
                 else
                 {
@@ -618,7 +618,6 @@ namespace LP.WSC.Micro.Login.API.V2
 
         public LoginData SocialLogin(string token, string tokenSecret, SocialMediaType socialMediaType, string lang)
         {
-
             LoginData logindata = new LoginData();
             int registrationID;
             int socialRegistrationID;

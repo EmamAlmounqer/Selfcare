@@ -216,7 +216,6 @@ namespace LP.WSC.Core.Logs
                 db.SaveChanges();
             }
         }
-
         public static void PaymentCallBack(string methodName, string message, object data = null)
         {
             Log LogObj = new Log();

@@ -21,6 +21,12 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API.Controllers
         /// <param name="toDate">to date</param>
         /// <param name="MSISDN">phone number</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Transactions")]
         [HttpGet]
         public PaymentTransactionsLogs Transactions(string fromDate, string toDate, string MSISDN)
@@ -183,6 +189,11 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API.Controllers
         //    }
         //}
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("PDF")]
         [HttpPost]
         public PDFResponse PaymentHistoryPDF(string fromDate, string toDate, string MSISDN)

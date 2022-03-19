@@ -24,6 +24,16 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
     [RoutePrefix("")]
     public class GetUsageHistoryController : ApiControllerMaster
     {
+        public string UsageSummaryPath_Pdf = System.Configuration.ConfigurationManager.AppSettings["UsageSummaryPath_Pdf"];
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         private static string UsageSummaryPath_Pdf = System.Configuration.ConfigurationManager.AppSettings["UsageSummaryPath_Pdf"];
         private static bool IsOMAN = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOMAN"]);
 
@@ -107,6 +117,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Details")]
         [HttpGet]
         public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId )  
@@ -192,8 +210,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             }
         }
 
-      
+        #region API Validation MSG
 
+        #endregion
         [Route("UsageSummary")]
         [HttpGet]
         public UsageSummaryResponse UsageSummary(string MSISDN)
@@ -290,6 +309,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
         }
 
 
+        #region API Validation MSG
+       
+        #endregion
         [HttpGet]
         [Route("DownloadUsageSummary")]
 

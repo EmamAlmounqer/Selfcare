@@ -19,6 +19,7 @@ using LP.WSC.Core.POPlanServices;
 using System.Threading.Tasks;
 using LP.WSC.Micro.DataContract.GetPlans;
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.Register.API
 {
@@ -48,26 +49,40 @@ namespace LP.WSC.Micro.Register.API
             customerDetails["UserAgent"] = UserAgent;
             customerDetails["Appversion"] = Appversion;
             customerDetails["Email"] = Email;
+            Stopwatch processStopwatch = null;
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    processStopwatch = new Stopwatch();
+                    processStopwatch.Start();
+
                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
-                    //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("AddCusomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+
+                    //if (AddCusomer.StatusCode != (int)processStopwatch.ElapsedMilliseconds(int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                     //{
                     // if the user regist with email have  no number commited or initial the api will delet the email from the crm and regist Again for the new user and delete the email for the old user
                     var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
                     if (registration != null)
                     {
+
                         List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
                         if (bookednumber == null || bookednumber.Count <= 0)
                         {
 
                             if (!(db.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.Termination && x.RegId == registration.ID)))
                             {
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
-                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("CleanupOnboardingActivation Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success) /*|| DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))*/
                                 {
                                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in Register API , Email=" + registration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
                                     result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
@@ -84,12 +99,21 @@ namespace LP.WSC.Micro.Register.API
 
                                         }
                                     }
+
+                                    processStopwatch = new Stopwatch();
+                                    processStopwatch.Start();
                                     AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                                    processStopwatch.Stop();
+                                    LP.WSC.Core.Logs.Logs.Information("AddCusomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                                     if (AddCusomer.StatusCode == (int)CRMEnums.CRM_Response.Success || AddCusomer.Data != null || !string.IsNullOrEmpty(AddCusomer.Data.ContactId) || !string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                                     {
                                         registration.Email = string.Empty;
                                         registration.DeviceId = string.Empty;
+                                        processStopwatch = new Stopwatch();
+                                        processStopwatch.Start();
                                         db.SaveChanges();
+                                        processStopwatch.Stop();
+                                        LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                                     }
                                     else
                                     {
@@ -114,7 +138,12 @@ namespace LP.WSC.Micro.Register.API
                                 //AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                                 registration.Email = string.Empty;
                                 registration.DeviceId = string.Empty;
+
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
                                 db.SaveChanges();
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
 
                             }
 
@@ -153,6 +182,9 @@ namespace LP.WSC.Micro.Register.API
                     //---------------------------------------
                     //customerDetails["DeviceID"] = DeviceID;
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("PO SelectProducts Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
 
                     reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
@@ -193,7 +225,7 @@ namespace LP.WSC.Micro.Register.API
                         reg.ChannelID = ChannelID;
                         reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
                         reg.DeviceId = DeviceID;
-                        reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        //reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
@@ -219,24 +251,46 @@ namespace LP.WSC.Micro.Register.API
                     string CRMPlans = ConfigurationManager.AppSettings["CRMOnboardingStatus_SelectedPlans"];
 
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == 1 && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
-                    if (number != null)
-                    {
-                        number.ProductCode = prodactcode;
-                    }
+                    //if (number != null)
+                    //{
+                    //    number.ProductCode = prodactcode;
+                    //}
+                    processStopwatch = new Stopwatch();
+                    processStopwatch.Start();
                     db.SaveChanges();
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                     UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).FirstOrDefault();
 
+                    processStopwatch = new Stopwatch();
+                    processStopwatch.Start();
                     CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                    processStopwatch = new Stopwatch();
+                    processStopwatch.Start();
                     CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                     if (number != null)
+                    {
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
                         CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
+                        processStopwatch.Stop();
+                        LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                    }
                     if (plan != null)
                     {
                         var PlanDetails = new List<LP.WSC.Core.POPlanServices.Service>();
                         using (PlanServiceClient client = new PlanServiceClient())
                         {
                             List<int> ListIDs = plan.SubscriptionTypeIDs.ToIntegerList();
+                            processStopwatch = new Stopwatch();
+                            processStopwatch.Start();
                             PlanDetails = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, IncludeDisabledServices = true });
+                            processStopwatch.Stop();
+                            LP.WSC.Core.Logs.Logs.Information("PO GetServices Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                         }
                         if (PlanDetails.Count > 0)
                         {
@@ -246,15 +300,56 @@ namespace LP.WSC.Micro.Register.API
                                 ListOfPlanIds.Add(Servic.Name);
                             }
                             string strListOfPlan = string.Join(",", ListOfPlanIds);
+                            processStopwatch = new Stopwatch();
+                            processStopwatch.Start();
                             CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                            processStopwatch.Stop();
+                            LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                         }
                         else
+                        {
+                            processStopwatch = new Stopwatch();
+                            processStopwatch.Start();
                             CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                            processStopwatch.Stop();
+                            LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                        }
                     }
                     else
+                    {
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
                         CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
+                        processStopwatch.Stop();
+                        LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                    }
 
                     #endregion Update CRM Onboarding Status 
+
+                    #region Update CRM Customer
+                    var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == reg.ID);
+                    if (identity != null)
+                    {
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        {
+                            contactid = reg.CustomerID,
+                            emailaddress = reg.Email,
+                            mobilephone = identity.ContactNumber,
+                            firstname = identity.FirstName,
+                            lastname = identity.LastName,
+                            idnumber = identity.IDNumber,
+                            idtype = identity.IDType.ToString(),
+                            nationality = identity.NationalityName,
+                            GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                            birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                            expirydate = identity.ExpiryDate.GetValueOrDefault()
+                        });
+                        processStopwatch.Stop();
+                        LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                    }
+                    #endregion
 
                     RegistarionId = reg.ID;
 

@@ -14,6 +14,11 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2.Controllers
     [RoutePrefix("")]
     public class GetUserProfileController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(4, "your Password is Not Set.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpGet]
         [Route("Profile")]
         public LoginDatav2 Profile()
@@ -98,6 +103,9 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2.Controllers
         /// to get user flow status
         /// </summary>
         /// <returns></returns>
+       #region API Validation MSG
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        #endregion
         [HttpGet]
         [Route("FlowStatus")]
         public GetFlowStatusResponse FlowStatus()
@@ -175,6 +183,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-573, "Please Enter Valid Flag Code.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("FlowStatusFlag")]
         public booleanResult FlowStatusFlag(string flagCode, bool value)

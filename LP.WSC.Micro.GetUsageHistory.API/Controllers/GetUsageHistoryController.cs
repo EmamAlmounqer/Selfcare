@@ -21,6 +21,15 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
         /// <param name="MSISDN" > phone number</param>
         /// <param name="filterId">to specify the duration of data</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Summary")]
         [HttpGet]
         public UsageHistorySummaryResponse Summary(string planTypes, string MSISDN, int filterId)
@@ -94,6 +103,15 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Details")]
         [HttpGet]
         public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId)
@@ -170,6 +188,15 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("DailySummary")]
         [HttpGet]
         public UsageDailyDetails_Response DailySummary(string planTypes, string MSISDN, int filterId)
@@ -246,6 +273,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-212, "the Difference between FromDate and ToDate more than 90 day.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PAYGSummary")]
         [HttpGet]
         public UsageDailyDetailsPAYG_Response PAYGSummary(string planTypes, string MSISDN, DateTime fromDate, DateTime toDate)

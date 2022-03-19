@@ -16,6 +16,7 @@ namespace LP.WSC.Micro.Product.API.Controllers
     [RoutePrefix("")]
     public class ProductController : ApiControllerMaster
     {
+      
         [Route("Product")]
         [HttpGet]
         public GetProductResponse Product(int ProductId)
@@ -238,7 +239,10 @@ namespace LP.WSC.Micro.Product.API.Controllers
                 }
             }
         }
-
+        #region API Validation MSG
+        [APIResponse(-7090, "Account not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SelectAndSave")]
         [HttpPost]
         public GetProductResponse SelectAndSave(Dictionary<string, string> customerDetails)
@@ -314,6 +318,7 @@ namespace LP.WSC.Micro.Product.API.Controllers
             }
 
         }
+       
         [Route("GetProductsByCategory")]
         [HttpGet]
         public ProductsByCategorynResponse GetProductsByCategory(string productAttribute)

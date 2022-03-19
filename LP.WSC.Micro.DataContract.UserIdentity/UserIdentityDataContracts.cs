@@ -37,6 +37,13 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
 
     [Serializable]
     [DataContract]
+    public class UploadCustomerImageResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class CheckEligiiblityStatusResponse : ReturnResponse
     {
         [DataMember]
@@ -70,6 +77,8 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         [DataMember]
         public string Name { set; get; }
         [DataMember]
+        public string NameAr { set; get; }
+        [DataMember]
         public List<Area> Areas { set; get; }
     }
 
@@ -81,6 +90,8 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         public string Code { set; get; }
         [DataMember]
         public string Name { set; get; }
+        [DataMember]
+        public string NameAr { set; get; }
     }
 
     [Serializable]
@@ -102,7 +113,9 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         [EnumMember]
         BackPageDocument = 3,
         [EnumMember]
-        UserSignature = 4
+        UserSignature = 4,
+        [EnumMember]
+        Selfie = 5,
     }
 
     [Serializable]
@@ -125,5 +138,15 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         Male = 1,
         [EnumMember]
         Female = 2,
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum IdentityProvider
+    {
+        [EnumMember]
+        OCR = 1,
+        [EnumMember]
+        PACI = 2,
     }
 }

@@ -14,6 +14,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
     [RoutePrefix("")]
     public class HomeNotificationsController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-4027, "No notification for this account.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("GetHomeNotifications")]
         [HttpGet]
         public GetHomeNotificationsList GetHomeNotifications()
@@ -87,6 +92,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("DismissNotification")]
         [HttpPost]
         public booleanResult DismissNotification(int notificationID)
@@ -161,6 +171,9 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        #endregion
         [Route("AddHomeNotification")]
         [HttpPost]
         public booleanResult AddHomeNotification(HomeNotificationRequest request)
@@ -235,6 +248,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("DismissAll")]
         [HttpPost]
         public booleanResult DismissAll()
@@ -309,6 +327,12 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-4027, "No notification for this account.")]
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ModifyHSN")]
         [HttpPost]
         public booleanResult ModifyHSN(string Email, string MSISDN, int HSNID, int Action)
@@ -383,6 +407,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(98, "the user loggedin but his Email address still not verifyed.")]
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        #endregion
         [Route("CheckEmailVerification")]
         [HttpPost]
         public booleanResult CheckEmailVerification(string Email)
@@ -459,6 +488,10 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(98, "the user loggedin but his Email address still not verifyed.")]
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        #endregion
         [Route("InvalidateEmail")]
         [HttpPost]
         public booleanResult InvalidateEmail(string Email)

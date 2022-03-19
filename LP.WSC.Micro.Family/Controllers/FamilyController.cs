@@ -17,6 +17,12 @@ namespace LP.WSC.Micro.Family.Controllers
     [RoutePrefix("")]
     public class FamilyController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-6001, "this email already exist in CRM.")]
+        [APIResponse(2, "This email is registered in WSC.")]
+        [APIResponse(-200, "Invalid Email.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Register")]
         [HttpPost]
         public booleanResult Register(string Email)
@@ -79,6 +85,22 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2015, "Phone Number Already Reserved But Not Commitd.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-101, "This Email already Exists.")]
+        [APIResponse(-362, "This Customer Has Active Number.")]
+        [APIResponse(-1000, "Unknown error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpPost]
         [Route("RandomNumber")]
         public ReservationRandomDetailsResponse ReserveRandom(string Email)
@@ -157,6 +179,24 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2015, "Phone Number Already Reserved But Not Commitd.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-557, "the vanity number is not match with the paid plan.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-101, "This Email already Exists.")]
+        [APIResponse(-362, "This Customer Has Active Number.")]
+        [APIResponse(-1000, "Unknown error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpPost]
         [Route("ReserveNumber")]
         public ReservationResponse Reservation(string MSISDN, string Email)
@@ -234,6 +274,9 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("RemoveBooking")]
         [HttpPost]
         public booleanResult RemoveBooking(string MSISDN)
@@ -312,6 +355,11 @@ namespace LP.WSC.Micro.Family.Controllers
 
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-2036, "There no booked number for this user.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("UpdateTagName")]
         [HttpPost]
         public booleanResult UpdateTagName(string MSISDN, string Email, string TagName)
@@ -364,6 +412,10 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("SetPrimary")]
         [HttpPost]
         public booleanResult SetPrimary(string MSISDN)
@@ -415,7 +467,11 @@ namespace LP.WSC.Micro.Family.Controllers
                 }
             }
         }
-        
+
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("RequestTopUP")]
         [HttpPost]
         public booleanResult RequestTopUP(string MSISDN, int Amount)
@@ -469,6 +525,8 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        #endregion
         [Route("RemoveAllBookings")]
         [HttpPost]
         public booleanResult RemoveAllBookings(string UIProcess)
@@ -523,6 +581,21 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2009, "This Number is not reserved.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-10002, "Payment Pending.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-10003, "Payment Under Processing.")]
+        [APIResponse(-2024, "Please enter alias.")]
+        [APIResponse(-2025, "Please enter payment type.")]
+        [APIResponse(-2023, "This reservation already committed but waiting payment.")]
+        [APIResponse(-2026, "Please enter correct payment type.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("commitNumber")]
         [HttpPost]
         public CommitResult commitReservation(string bookingCode)
@@ -597,8 +670,11 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation
         [APIResponse(-7175, "Old Number Not found.")]
         [APIResponse(-7176, "New Number Not Available Any More.")]
+        [APIResponse(-27, "Please call login first.")] 
+        #endregion
         [Route("ChangeNumber")]
         [HttpPost]
         public booleanResult ChangeNumber(string OldMSISDN, string NewMSISDN)
@@ -679,6 +755,12 @@ namespace LP.WSC.Micro.Family.Controllers
 
         }
 
+
+        #region API Validation MSG
+        [APIResponse(-6001, "This email already exist in CRM.")]
+        [APIResponse(-2017, "bookedNumber not exist or not commited.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [HttpPost]
         [Route("ChangeEmail")]
         public FamilyChangeEmailResponse FamilyChangeEmail(string MSISDN, string NewEmail, bool IsMainAccount)
@@ -757,6 +839,9 @@ namespace LP.WSC.Micro.Family.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("AgeRanges")]
         [HttpGet]
         public AgeRangesResponse GetAgeRanges()
@@ -831,7 +916,10 @@ namespace LP.WSC.Micro.Family.Controllers
                 }
             }
         }
-        
+
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SetAgeRange")]
         [HttpPost]
         public booleanResult SetAgeRange(int AgeRangID, string TagName)
@@ -910,6 +998,10 @@ namespace LP.WSC.Micro.Family.Controllers
 
         }
 
+        #region API Validation MSG
+        [APIResponse(-7126, "User has Pending Plans.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SaveSelectedPlan")]
         [HttpPost]
         public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes)
@@ -987,6 +1079,9 @@ namespace LP.WSC.Micro.Family.Controllers
 
         }
 
+
+        #region API Validation MSG
+        #endregion
         [Route("Onboarding")]
         [HttpDelete]
         public booleanResult Onboarding()

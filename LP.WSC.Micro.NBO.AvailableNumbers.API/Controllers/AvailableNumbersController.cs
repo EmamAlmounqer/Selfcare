@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
     [RoutePrefix("")]
     public class AvailableNumbersController : ApiControllerMaster
     {
+        #region API Validation MSG
+     
+        #endregion
         [Route("Available")]
         [HttpGet]
         public AvailableNumbersWithVanityLevelResponse Available( int? pageNumber , int pageSize , string vanityLevelIDs)

@@ -18,6 +18,10 @@ namespace LP.WSC.Micro.UnregisterCustomer.API.Controllers
     public class UnRegisterCustomerController : ApiControllerMaster
     {
         private ValidationMsg validationMsg = new ValidationMsg();
+
+        #region API Validation MSG
+        [APIResponse(-3, "Not registered in WSC.")]
+        #endregion
         [Route("Customer")]
         [HttpPost]
         public UnRegisterCustomerResponse UnregisterCustomer(string deviceID,string password)

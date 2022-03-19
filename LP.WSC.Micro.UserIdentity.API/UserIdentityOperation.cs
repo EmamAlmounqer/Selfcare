@@ -8,6 +8,9 @@ using System.Configuration;
 using RestSharp;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using LP.WSC.Core.ITgmaDMSIntegration;
+using LP.WSC.Core.CRMIntegration;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -19,7 +22,7 @@ namespace LP.WSC.Micro.UserIdentity.API
 
     public class UserIdentityOperation : OperationBase
     {
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature)
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
         {
             OCRDataResponse Result = new OCRDataResponse();
 
@@ -35,6 +38,19 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                     return Result;
                 }
+
+                if (!Enum.IsDefined(typeof(IdType), IDType))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
+                    return Result;
+                }
+
+                if (string.IsNullOrEmpty(NationalityID))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
+                    return Result;
+                }
+
 
                 //if (string.IsNullOrEmpty(Signature))
                 //{
@@ -62,20 +78,38 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.DateOfBirth = DateOfBirth;
                     identity.ExpiryDate = ExpiryDate;
                     identity.Gender = Gender;
+                    identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
+                    identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
+                    identity.Provider = (int)IdentityProvider.OCR;
 
                     if (!string.IsNullOrEmpty(Signature))
                     {
+
+                        string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                        {
+                            Base64 = Signature,
+                            FileName = "image_" + regId,
+                            Extention = "jpg",
+                            Tags = new List<string>() { "UID", "CONTACTID" }
+                        }).DocumentId;
+
+                        if (string.IsNullOrEmpty(SignatureDocumentId))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                            return Result;
+                        }
+
                         if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
                         {
                             IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
-                            image.Base64String = Signature;
+                            image.Base64String = SignatureDocumentId;
                         }
                         else
                         {
                             db.IdentityImages.Add(new IdentityImages()
                             {
                                 Type = (int)IdentityImageType.SignatureOnID,
-                                Base64String = Signature,
+                                Base64String = SignatureDocumentId,
                                 UserIdentityID = identity.ID
                             });
                         }
@@ -99,51 +133,64 @@ namespace LP.WSC.Micro.UserIdentity.API
                         DateOfBirth = DateOfBirth,
                         ExpiryDate = ExpiryDate,
                         Gender = Gender,
-                        RegId = regId
+                        RegId = regId,
+                        PACINumber = PACINumber,
+                        ContactNumber = ContactNumber,
+                        Provider = (int)IdentityProvider.OCR
+
                     };
                     db.UserIdentity.Add(userIdentityObj);
                     db.SaveChanges();
 
                     if (!string.IsNullOrEmpty(Signature))
                     {
+                        string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                        {
+                            Base64 = Signature,
+                            FileName = "image_" + regId,
+                            Extention = "jpg",
+                            Tags = new List<string>() { "UID", "CONTACTID" }
+                        }).DocumentId;
+
+                        if (string.IsNullOrEmpty(SignatureDocumentId))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                            return Result;
+                        }
+
                         db.IdentityImages.Add(new IdentityImages()
                         {
                             Type = (int)IdentityImageType.SignatureOnID,
-                            Base64String = Signature,
+                            Base64String = SignatureDocumentId,
                             UserIdentityID = userIdentityObj.ID
                         });
                     }
 
                     db.SaveChanges();
                 }
+
+
+                #region Update Customer CRM
+                Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                    {
+                        contactid = user.CustomerID,
+                        emailaddress = user.Email,
+                        mobilephone = ContactNumber,
+                        firstname = FirstName,
+                        lastname = LastName,
+                        idnumber = IDNumber,
+                        idtype = IDType.ToString(),
+                        nationality = NationalityName,
+                        GenderCode = Gender.GetValueOrDefault().ToString(),
+                        birthdate = DateOfBirth,
+                        expirydate = ExpiryDate
+                    });
+                }
+                #endregion
             }
-
-
-            //Boolean CheckEligibilityOCR = Convert.ToBoolean(ConfigurationManager.AppSettings["CheckEligibilityOCR"]);
-            //if (CheckEligibilityOCR)
-            //{
-            //    string CheckEligibilityAPIURL = ConfigurationManager.AppSettings["CheckEligibilityAPIURL"];
-            //    CheckEligibilityResponse checkEligibilityResult = null;
-            //    var checkEligibilityClient = new RestClient(CheckEligibilityAPIURL);
-            //    var checkEligibilityRequest = new RestRequest(Method.GET);
-            //    checkEligibilityRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-            //    checkEligibilityRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-            //    checkEligibilityRequest.AddHeader("Content-Type", "application/json");
-            //    checkEligibilityRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-            //    checkEligibilityRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-            //    checkEligibilityRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-            //    checkEligibilityRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-            //    IRestResponse confirmationResponse = checkEligibilityClient.Execute(checkEligibilityRequest);
-            //    if (confirmationResponse.IsSuccessful)
-            //    {
-            //        checkEligibilityResult = Newtonsoft.Json.JsonConvert.DeserializeObject<CheckEligibilityResponse>(confirmationResponse.Content);
-            //    }
-            //    else
-            //    {
-            //        checkEligibilityResult = new CheckEligibilityResponse();
-            //        checkEligibilityResult.IsEligible = false;
-            //    }
-            //}
 
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -189,34 +236,62 @@ namespace LP.WSC.Micro.UserIdentity.API
                 }
 
 
+                string FrontPageDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                {
+                    Base64 = FrontPageDocument,
+                    FileName = "image_" + regId,
+                    Extention = "jpg",
+                    Tags = new List<string>() { "UID", "CONTACTID" }
+                }).DocumentId;
+
+                if (string.IsNullOrEmpty(FrontPageDocumentId))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                    return Result;
+                }
+
                 if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
                 {
                     IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.FrontPageDocument);
-                    image.Base64String = FrontPageDocument;
+                    image.Base64String = FrontPageDocumentId;
                 }
                 else
                 {
                     db.IdentityImages.Add(new IdentityImages()
                     {
                         Type = (int)IdentityImageType.FrontPageDocument,
-                        Base64String = FrontPageDocument,
+                        Base64String = FrontPageDocumentId,
                         UserIdentityID = userIdentity.ID
                     });
                 }
 
                 if (!string.IsNullOrEmpty(BackPageDocument))
                 {
+                    string BackPageDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                    {
+                        Base64 = BackPageDocument,
+                        FileName = "image_" + regId,
+                        Extention = "jpg",
+                        Tags = new List<string>() { "UID", "CONTACTID" }
+                    }).DocumentId;
+
+                    if (string.IsNullOrEmpty(BackPageDocumentId))
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                        return Result;
+                    }
+
                     if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument))
                     {
                         IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument);
-                        image.Base64String = BackPageDocument;
+                        image.Base64String = BackPageDocumentId;
                     }
                     else
                     {
                         db.IdentityImages.Add(new IdentityImages()
                         {
                             Type = (int)IdentityImageType.BackPageDocument,
-                            Base64String = BackPageDocument,
+                            Base64String = BackPageDocumentId,
                             UserIdentityID = userIdentity.ID
                         });
                     }
@@ -267,17 +342,31 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
+                string UserSignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                {
+                    Base64 = UserSignature,
+                    FileName = "image_" + regId,
+                    Extention = "jpg",
+                    Tags = new List<string>() { "UID", "CONTACTID" }
+                }).DocumentId;
+
+                if (string.IsNullOrEmpty(UserSignatureDocumentId))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                    return Result;
+                }
+
                 if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
                 {
                     IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
-                    image.Base64String = UserSignature;
+                    image.Base64String = UserSignatureDocumentId;
                 }
                 else
                 {
                     db.IdentityImages.Add(new IdentityImages()
                     {
                         Type = (int)IdentityImageType.UserSignature,
-                        Base64String = UserSignature,
+                        Base64String = UserSignatureDocumentId,
                         UserIdentityID = userIdentity.ID
                     });
                 }
@@ -311,59 +400,92 @@ namespace LP.WSC.Micro.UserIdentity.API
                 if (userIdentity != null)
                 {
                     IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
-                    //if (image != null)
-                    //{
-                    //    IRestResponse response = null;
-                    //    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckEligibilityURL"]);
-                    //    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckEligibilityApiURL"], Method.POST);
-                    //    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                    //    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                    //    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                    //    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                    //    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                    //    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                    //    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                    //    string IDNumber = userIdentity.IDNumber;
-                    //    string IDType = userIdentity.IDType.ToString();
-                    //    string NationalityID = userIdentity.NationalityID.ToString();
-                    //    string CityId = "1"; //need to modify
-                    //    request.AddParameter("IDNumber", IDNumber, ParameterType.QueryString);
-                    //    request.AddParameter("IDType", IDType, ParameterType.QueryString);
-                    //    request.AddParameter("NationalityID", NationalityID, ParameterType.QueryString);
-                    //    request.AddParameter("CityId", CityId, ParameterType.QueryString);
+                    if (image != null)
+                    {
+                        string IDTypeValue = string.Empty;
+                        switch (userIdentity.IDType.Value)
+                        {
+                            case (int)IdType.Passport:
+                                IDTypeValue = "P";
+                                break;
+                            case (int)IdType.CivilID:
+                                IDTypeValue = "K";
+                                break;
+                            case (int)IdType.GCCId:
+                                IDTypeValue = "G";
+                                break;
+                        }
+
+                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                        if (UserRegistration.CustomerEligibililty == null)
+                        {
+                            UserRegistration.CustomerEligibililty = new CustomerEligibililty()
+                            {
+                                IDNumber = userIdentity.IDNumber,
+                                IDType = IDTypeValue,
+                                NationalityID = userIdentity.NationalityID,
+                                //CityID = CityId
+                            };
+
+                        }
+                        else
+                        {
+                            UserRegistration.CustomerEligibililty.IDNumber = userIdentity.IDNumber;
+                            UserRegistration.CustomerEligibililty.IDType = IDTypeValue;
+                            UserRegistration.CustomerEligibililty.NationalityID = userIdentity.NationalityID;
+                            //UserRegistration.CustomerEligibililty.CityID = CityId;
+                        }
+
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                        {
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
 
 
+                            try
+                            {
+                                ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
+                                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest
+                                {
+                                    IDNumber = userIdentity.IDNumber,
+                                    IDType = userIdentity.IDType.ToString(),
+                                    NationalityCode = userIdentity.NationalityID,
+                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
+                                });
+                                Result.IsEligible = checkEligibility.IsEligible;
+                                UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
+                                db.SaveChanges();
 
-                    //    response = client.Execute(request);
-                    //    CheckEligibilityResponse eligibilityresult = JsonConvert.DeserializeObject<CheckEligibilityResponse>(response.Content);
 
-                    //    if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                    //    {
-                    //        Result.IsEligible = eligibilityresult.IsEligible;
-                    //    }
-                    //    else
-                    //    {
+                                Result.IdType = userIdentity.IDType.ToString();
+                                Result.Nationalitydescription = userIdentity.NationalityName;
+                                Result.IdNumber = userIdentity.IDNumber;
 
-                    //    }
+                                int age = 0;
+                                if (userIdentity.DateOfBirth.HasValue)
+                                    age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
+                                Result.Age = age.ToString();
 
-
-                    //}
-                    //else
-                    //{
-                    //    //Result.Response = (new ValidationMsg())[ResponseCode.].Result;
-                    //    return Result;
-                    //}
-
-                    Result.IsEligible = true;
-                    Result.IdType = userIdentity.IDType.ToString();
-                    Result.Nationalitydescription = userIdentity.NationalityName;
-                    Result.IdNumber = userIdentity.IDNumber;
-
-                    int age = 0;
-                    if (userIdentity.DateOfBirth.HasValue)
-                        age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
-                    Result.Age = age.ToString();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                db.SaveChanges();
+                                return Result;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
+                        return Result;
+                    }
                 }
                 else
                 {
@@ -371,9 +493,6 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
             }
-
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
         }
 
 
@@ -401,6 +520,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     GovernoratesAreasResponse obj = new GovernoratesAreasResponse();
                     obj.Code = gov.Code;
                     obj.Name = gov.Name;
+                    obj.NameAr = gov.NameAr;
                     obj.Areas = new List<Area>();
 
                     foreach (var area in gov.GovernorateAreas)
@@ -408,7 +528,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         obj.Areas.Add(new Area()
                         {
                             Code = area.Code,
-                            Name = area.Name
+                            Name = area.Name,
+                            NameAr = area.NameAr
                         });
                     }
                     Result.Add(obj);
@@ -455,19 +576,72 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                 int governorateID = 0;
                 int areaID = 0;
+                GovernorateAreas governorateAreas = null;
+                List<string> governorateAreasList = new List<string>();
 
-                if (db.GovernorateAreas.Any(x => x.Code == AreaID))
+
+                if (Regex.IsMatch(Area, @"\p{IsArabic}"))
                 {
-                    GovernorateAreas governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Code == AreaID);
-                    areaID = governorateAreas.ID;
-                    governorateID = governorateAreas.GovernorateID;
+                    governorateAreasList = db.GovernorateAreas.Select(x => x.NameAr).ToList();
                 }
+                else
+                {
+                    governorateAreasList = db.GovernorateAreas.Select(x => x.Name).ToList();
+                }
+
+                Dictionary<string, int> dict = new Dictionary<string, int>();
+
+                foreach (string item in governorateAreasList)
+                {
+                    dict.Add(item, Compute(Area, item));
+                }
+
+                int maxLength = governorateAreasList.OrderByDescending(s => s.Length).First().Length;
+                int count = 0;
+                while (count < maxLength)
+                {
+                    if (dict.ContainsValue(count))
+                        break;
+
+                    count++;
+                }
+
+                if (count == maxLength)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NoAreaMatched].Result;
+                    return Result;
+                }
+                string closest = dict.FirstOrDefault(x => x.Value == count).Key;
+
+                if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                {
+                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.NameAr == closest);
+                }
+                else
+                {
+                    governorateAreas = db.GovernorateAreas.FirstOrDefault(x => x.Name == closest);
+                }
+
+
+
+                ///////////////////
+
+                if (governorateAreas == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NoAreaMatched].Result;
+                    return Result;
+                }
+                areaID = governorateAreas.ID;
+                governorateID = governorateAreas.GovernorateID;
+
+
 
                 if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
                 {
                     IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);
                     address.GovernorateID = governorateID;
                     address.AreaID = areaID;
+                    address.Area = closest;
                     address.Block = Block;
                     address.Street = Street;
                     address.Building = Building;
@@ -481,6 +655,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                         UserIdentityID = userIdentity.ID,
                         GovernorateID = governorateID,
                         AreaID = areaID,
+                        Area = closest,
                         Block = Block,
                         Street = Street,
                         Building = Building,
@@ -490,10 +665,169 @@ namespace LP.WSC.Micro.UserIdentity.API
                 }
 
                 db.SaveChanges();
+
+
+
+                #region Update Customer CRM
+                string customerAddress = string.Empty;
+                if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    customerAddress += governorateAreas.Governorates.NameAr;
+                else
+                    customerAddress += governorateAreas.Governorates.Name;
+
+                customerAddress += "-" + closest + "-" + Street;
+                Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                    {
+                        VATDetails = new VATDetails { City = closest },
+                        address = customerAddress
+                    });
+                }
+                #endregion
+            }
+
+
+
+
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
+
+
+        public UploadCustomerImageResponse UploadCustomerImageResponse(int imageType, string imageBase64)
+        {
+
+            UploadCustomerImageResponse Result = new UploadCustomerImageResponse();
+
+            int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                if (string.IsNullOrEmpty(imageBase64))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidBase64].Result;
+                    return Result;
+                }
+
+                if (!db.ImagesLookup.Any(x => x.ID == imageType))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidImageType].Result;
+                    return Result;
+                }
+
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
+                    return Result;
+                }
+
+                DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                if (userIdentity == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.IdentityIsNotAdded].Result;
+                    return Result;
+                }
+
+                string DocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                {
+                    Base64 = imageBase64,
+                    FileName = "image_" + regId,
+                    Extention = "jpg",
+                    Tags = new List<string>() { "UID", "CONTACTID" }
+                }).DocumentId;
+
+                if (string.IsNullOrEmpty(DocumentId))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.FailedDMSIntegration].Result;
+                    return Result;
+                }
+
+                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == imageType))
+                {
+                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == imageType);
+                    image.Base64String = DocumentId;
+                }
+                else
+                {
+                    db.IdentityImages.Add(new IdentityImages()
+                    {
+                        Type = imageType,
+                        Base64String = DocumentId,
+                        UserIdentityID = userIdentity.ID
+                    });
+                }
+
+                db.SaveChanges();
             }
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
+        }
+
+        //private string GetImageExtensionFromBase64(string base64String)
+        //{
+        //    byte[] bytes = Convert.FromBase64String(base64String);
+        //    string hex = BitConverter.ToString(bytes);
+
+        //    return "jpg";
+        //}
+
+
+        public int Compute(string s, string t)
+        {
+            int n = s.Length;
+            int m = t.Length;
+            int[,] d = new int[n + 1, m + 1];
+
+            // Step 1
+            if (n == 0)
+            {
+                return m;
+            }
+
+            if (m == 0)
+            {
+                return n;
+            }
+
+            // Step 2
+            for (int i = 0; i <= n; d[i, 0] = i++)
+            {
+            }
+
+            for (int j = 0; j <= m; d[0, j] = j++)
+            {
+            }
+
+            // Step 3
+            for (int i = 1; i <= n; i++)
+            {
+                //Step 4
+                for (int j = 1; j <= m; j++)
+                {
+                    // Step 5
+                    int cost = (t[j - 1] == s[i - 1]) ? 0 : 1;
+
+                    // Step 6
+                    d[i, j] = Math.Min(
+                        Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1),
+                        d[i - 1, j - 1] + cost);
+                }
+            }
+            // Step 7
+            return d[n, m];
         }
     }
 }

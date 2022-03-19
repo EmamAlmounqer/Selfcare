@@ -16,6 +16,12 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
 
     public class GetRoamingPlansController : ApiControllerMaster
     {
+
+        #region API Validation MSG
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Data")]
         [HttpGet]
         public RomaingRatingResponse Data()
@@ -165,6 +171,15 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         //        }
         //    }
         //}
+
+
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("PreDefined")]
         [HttpGet]
         public AvailableRoamingPack PreDefined(string ProductCode)
@@ -237,6 +252,14 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Available")]
         [HttpGet]
         public AvailableRoamingPack Available(string ProductCode, string CountryCode)
@@ -309,6 +332,14 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-9058, "Unexpected Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Current")]
         [HttpGet]
         public SubscripedRoamingPacks Current(string MSISDN)
@@ -381,6 +412,15 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-350, "Customer has active plan.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-361, "Number Is Not Active Or Blocked.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("subscription")]
         [HttpPost]
         public SubscripeRoamingResponse subscription(string packCode, string CountryCode)
@@ -395,7 +435,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        returnParam = opration.subscription(packCode, CountryCode=null);
+                        returnParam = opration.subscription(packCode, CountryCode = null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RoamingSubscription");
 

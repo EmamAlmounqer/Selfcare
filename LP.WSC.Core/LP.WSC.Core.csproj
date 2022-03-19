@@ -200,6 +200,8 @@
     <Compile Include="Integration\CheckBlackList.cs" />
     <Compile Include="Integration\CAS-ServicesIntegration.cs" />
     <Compile Include="Integration\IntegrationDataContract.cs" />
+    <Compile Include="ITgmaDMSIntegration\ITgmaDMSContract.cs" />
+    <Compile Include="ITgmaDMSIntegration\ITgmaDMSWrapper.cs" />
     <Compile Include="Logs\CustomerDelivaryErrors.cs">
       <DependentUpon>LogsModel.tt</DependentUpon>
     </Compile>
@@ -227,6 +229,8 @@
     <Compile Include="MNPValidation\MNPValidation.cs" />
     <Compile Include="NotificationIntegration\NotificationContract.cs" />
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
+    <Compile Include="PACIIntegration\PACIContract.cs" />
+    <Compile Include="PACIIntegration\PACIWrapper.cs" />
     <Compile Include="PlanServices\PlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServicesDataContract.cs" />
@@ -313,6 +317,8 @@
     <Compile Include="SessionsManagement\NotificationContract.cs" />
     <Compile Include="SessionsManagement\ParameterInspection.cs" />
     <Compile Include="SessionsManagement\VMKSAAuthentication.cs" />
+    <Compile Include="TapPaymentsIntegration\TapPaymentsContract.cs" />
+    <Compile Include="TapPaymentsIntegration\TapPaymentsWrapper.cs" />
     <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemContract.cs" />
     <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemWrapper.cs" />
     <Compile Include="Utilites\CommonUtilites.cs" />
@@ -1037,10 +1043,13 @@
     <None Include="Service References\POPlanServices\service1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">
+    <None Include="Service References\POPlanServices\service24.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
+    <None Include="Service References\POPlanServices\service25.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">

@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.Inbox.API.V1.Controllers
 {
     public class InboxController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-200, "Invalid Email.")]
+        #endregion
         [Route("MessagesSummary")]
         [HttpGet]
         public MessagesSummaryResponse MessagesSummary(int page, int pageCount)
@@ -91,6 +94,8 @@ namespace LP.WSC.Micro.Inbox.API.V1.Controllers
             }
         }
 
+        #region API Validation MSG
+        #endregion
         [Route("MessagesDetails")]
         [HttpGet]
         public MessagesDetailsResponse MessagesDetails(int messageId)
@@ -166,6 +171,10 @@ namespace LP.WSC.Micro.Inbox.API.V1.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-200, "Invalid Email.")]
+        #endregion
         [Route("deleteMessages")]
         [HttpPost]
         public deleteMessagesResponse deleteMessages(string messageIds)

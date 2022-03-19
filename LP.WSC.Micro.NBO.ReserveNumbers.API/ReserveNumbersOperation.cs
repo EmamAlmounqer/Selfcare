@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             MSISDN = MSISDN.Replace(" ", "");
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
+            MSISDN = MSISDN.Replace(" ", "");
             bool initialreservation = numberBookingObj.InitialReservation(Email, MSISDN, lang, out _bookingCode, out ReservationDate, out result);
             Result.bookingCode = _bookingCode;
             Result.ReservationDate = ReservationDate;
@@ -306,19 +307,22 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (userEmail != null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {
-                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x => x.RegID == RegidInt && x.IsValid == true);
+                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);
+                   
+
                     if (IMSE_Details != null)
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
+                        context.SaveChanges();
 
-                        HttpClientContext.Add("BookedNumber", bookedNumber);
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
                         HttpClientContext.Add("ResponseCode", "QuickActivation");
                     }
                     else
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
                         context.SaveChanges();
-                        HttpClientContext.Add("BookedNumber", bookedNumber);
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
                         HttpClientContext.Add("ResponseCode", "8");
                     }
 

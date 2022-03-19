@@ -56,6 +56,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         private string period = ConfigurationManager.AppSettings["period"];
         private DateTime VantiyCheckDate = Convert.ToDateTime(ConfigurationManager.AppSettings["VantiyCheckDate"]);
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
+        private string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"] ?? "SAR";
 
         private APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -2770,6 +2771,12 @@ namespace LP.WSC.Micro.ExternalApisV2
                     result = -3;
                     return Results;
                 }
+
+
+
+
+
+
                 UserBookedNumbers = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsPrimary == true);
                 //if (UserBookedNumbers == null && UserRegistrationDetails.Booked_Numbers.Any(x => x.RegId == UserRegistrationDetails.ID && x.BookingStatus == 1))
                 //{
@@ -2842,7 +2849,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) PlanSelection.Key = null;
                     else PlanSelection.Key = UserRegistrationDetails.ID.ToString();
                     double dplanPrice = (double)planPrice.NetCostVATExc;
-                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planPrice.PaymentComment }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + "SAR" }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
+                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planPrice.PaymentComment }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + CURRENCY }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
                     PlanSelection.IsFulfilled = true;
                     Results.Fulfilments.Add(PlanSelection);
                 }
@@ -2876,16 +2883,24 @@ namespace LP.WSC.Micro.ExternalApisV2
                     var paymentgateway = new PaymentGateWayAPIs();
                     string _method = null;
                     PaymentMethod _paymentmethode = new PaymentMethod();
-                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(userCard.CreditID);
-                    if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
-                    else _method = ePaymentTypes.ApplePay.ToString();
+                    if (userCard != null)
+                    {
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(userCard.CreditID);
+                        if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
+                        else _method = ePaymentTypes.ApplePay.ToString();
+                    }
+                    else
+                    {
+                        _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
+
+                    }
 
 
                     Payment.OnboardingItemType = "Payment";
                     Payment.Key = null;
                     if (UserPaymentDetails?.Amount != null) DAmount = (double)UserPaymentDetails?.Amount;
 
-                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null }, { "payment method", _method } };
+                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + CURRENCY ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null }, { "payment method", _method } };
                     Payment.IsFulfilled = true;
                     Results.Fulfilments.Add(Payment);
                 }
@@ -2972,6 +2987,74 @@ namespace LP.WSC.Micro.ExternalApisV2
                 //    ActiveOTP.IsFulfilled = true;
                 //    Results.Fulfilments.Add(ActiveOTP);
                 //}
+
+                //add Identity info
+                UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
+                if (identity != null)
+                {
+                    Results.Fulfilments.Add(new Fulfilment()
+                    {
+                        OnboardingItemType = "Customer Identity",
+                        IsFulfilled = true,
+                        Key = "CustomerIdentity",
+                        ExtraData = new Dictionary<string, string>()
+                        {
+                            {"IDNumber",identity.IDNumber},
+                            {"IDType", identity.IDType.Value.ToString()},
+                            {"FirstName", identity.FirstName},
+                            {"SecondName", identity.SecondName},
+                            {"ThirdName", identity.ThirdName},
+                            {"LastName", identity.LastName},
+                            {"NationalityID", identity.NationalityID},
+                            {"NationalityName", identity.NationalityName},
+                            {"DateOfBirth", identity.DateOfBirth.GetValueOrDefault().ToString()},
+                            {"ExpiryDate", identity.ExpiryDate.GetValueOrDefault().ToString()},
+                            {"Gender", identity.Gender.GetValueOrDefault().ToString()},
+                            {"ContactNumber", identity.ContactNumber},
+                            {"PACINumber", identity.PACINumber}
+                        }
+                    });
+
+
+                    List<IdentityImages> images = db.IdentityImages.Where(x => x.UserIdentityID == identity.ID).ToList();
+                    if (images.Count > 0)
+                    {
+                        Results.CustomerDocuments = new List<CustomerDocuments>();
+
+                        foreach (IdentityImages img in images)
+                        {
+                            Results.CustomerDocuments.Add(new CustomerDocuments()
+                            {
+                                Type = ((DataContact.ExternalApis.IdentityImageType)img.Type).ToString(),
+                                DocumentId = img.Base64String
+                            });
+                        }
+                    }
+
+                    IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identity.ID);
+                    if (address != null)
+                    {
+                        Results.Fulfilments.Add(new Fulfilment()
+                        {
+                            OnboardingItemType = "Customer Address",
+                            IsFulfilled = true,
+                            Key = "CustomerAddress",
+                            ExtraData = new Dictionary<string, string>()
+                        {
+                            {"GovernorateID",address.GovernorateID.ToString()},
+                            {"AreaID",address.AreaID.ToString()},
+                            {"Area",address.Area},
+                            {"Block",address.Block},
+                            {"Street",address.Street},
+                            {"Building",address.Building},
+                            {"Floor",address.Floor},
+                            {"Direction",address.Direction}
+                        }
+                        });
+                    }
+                }
+
+                
 
                 result = 0;
                 return Results;

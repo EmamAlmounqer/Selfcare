@@ -14,8 +14,12 @@ namespace LP.WSC.Micro.CustomerPreferences.API.Controllers
 {
     [RoutePrefix("")]
     public class CustomerPreferencesController : ApiControllerMaster
-
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-445, "Invalid PreferenceID OR Value.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("UpdateCustomerPreferences")]
         [HttpPost]
         public UpdateCustomerPreferencesResult UpdateCustomerPreferences(string MSISDN, List<preferences> preferences)
@@ -92,6 +96,11 @@ namespace LP.WSC.Micro.CustomerPreferences.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("GetCustomerPreferences")]
         [HttpGet]
         public GetCustomerPreferencesResult GetCustomerPreferences(string MSISDN)

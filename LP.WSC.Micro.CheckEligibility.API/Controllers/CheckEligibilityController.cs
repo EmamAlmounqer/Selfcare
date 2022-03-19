@@ -15,6 +15,10 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
     [RoutePrefix("")]
     public class CheckEligibilityController : ApiControllerMaster
     {
+
+        #region API validation MSG
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Type")]
         [HttpGet]
         public GetTypeResponse GetType()
@@ -92,6 +96,9 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Nationalities")]
         [HttpGet]
         public NationalitiesResponse GetNationalities(string IdType)
@@ -168,6 +175,9 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("Cities")]
         [HttpGet]
         public CitiesResponse GetCities()
@@ -246,6 +256,10 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        #endregion
         [Route("CheckEligibility")]
         [HttpPost]
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)
@@ -323,6 +337,10 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             }
         }
 
+        #region API validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("IsEligibleForAbsher")]
         [HttpPost]
         public IsEligibleForAbsherResponse IsEligibleForAbsher()

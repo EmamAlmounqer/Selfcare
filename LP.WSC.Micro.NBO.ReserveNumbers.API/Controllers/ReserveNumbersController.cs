@@ -22,7 +22,22 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="MSISDN">phone number</param>
         /// <param name="lang">language</param>
         /// <returns></returns>
-       
+        /// 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2015, "Phone Number Already Reserved But Not Commitd.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-557, "the vanity number is not match with the paid plan.")]
+        [APIResponse(-35, "Incorrect Phone Number.")]
+        [APIResponse(-1000, "Unknown error.")]
+        #endregion
         [HttpPost]
         [Route("Reservation")]
         public ReservationResponse Reservation(string MSISDN)
@@ -107,6 +122,18 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="operatorId">the operator for external number</param>
         /// <param name="lang">language</param>
         /// <returns></returns>
+        /// 
+        /// 
+        #region API Validation MSG
+        [APIResponse(-2040, "You already have initial number to MNP.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-405, "The external number already reserved.")]
+        [APIResponse(-409, "Invalid length for external number.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-1000, "Unknown error.")]
+        #endregion
         [HttpGet]
         [Route("ReserveRandomForMNP")]
         public ReservationRandomResponse ReserveRandomForMNP(string externalNumber, int operatorId, string lang)
@@ -174,6 +201,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="MSISDN">phone number</param>
         /// <param name="ExtendDays">number of days to extend</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [HttpGet]
         [Route("ExtendReservations")]
         public booleanResult ExtendReservations(string MSISDN, int ExtendDays)
@@ -235,6 +266,21 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// to reserve random number 
         /// </summary>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-2001, "Illegal Format For Phone Number.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2015, "Phone Number Already Reserved But Not Commitd.")]
+        [APIResponse(-2004, "This number is no longer available.")]
+        [APIResponse(-2014, "Vanity Level Is Not Supported.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-204, "Email not verfied and password not set.")]
+        [APIResponse(-2003, "you reached the max of Booked Numbers For This Email.")]
+        [APIResponse(-102, "Virgin-Device-Id Or SessionID should be provided.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-1000, "Unknown error.")]
+        #endregion
         [HttpPost]
         [Route("Random")]
         public ReservationRandomDetailsResponse ReserveRandom()
@@ -313,7 +359,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
             }
         }
 
-         [HttpPost]
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
+        [HttpPost]
         [Route("RandomConfirmation")]
         public booleanResult RandomConfirmation()
         {
@@ -329,10 +378,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
                 {
                     using (ReserveNumbersOperation opration = new ReserveNumbersOperation())
                     {
-                        returnParam= opration.RandomConfirmation();
+                        returnParam = opration.RandomConfirmation();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RandomConfirmation");
-                       
+
                     }
                 }
                 catch (FaultException ex)

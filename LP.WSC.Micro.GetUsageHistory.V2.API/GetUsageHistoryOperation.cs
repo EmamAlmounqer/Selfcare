@@ -17,6 +17,7 @@ using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 using System.IO;
+using System.Configuration;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API
 {
@@ -1292,6 +1293,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
                     try
                     {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+
+                        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                        Client.ClientCredentials.UserName.Password = _activationPassword;
+
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
                         ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
@@ -2170,6 +2177,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
                     try
                     {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+
+                        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                        Client.ClientCredentials.UserName.Password = _activationPassword;
+
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------

@@ -2549,7 +2549,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 using (var db = new WSCEntities())
                 {
                     MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
-                    CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
+                    if (!string.IsNullOrEmpty(CVV))
+                    {
+                        CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
+                    }
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);

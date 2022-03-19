@@ -23,9 +23,12 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API.Controllers
         /// <returns></returns>
         [Route("Current")]
         [HttpGet]
-        [SwaggerResponse(575, "Transfer to is not a VM customer")]
-        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
-        [SwaggerResponse(577, "Amount is not allowed")]
+        [APIResponse(575, "Transfer to is not a VM customer")]
+        [APIResponse(576, "Amount to be transfered is greated than wallet")]
+        [APIResponse(577, "Amount is not allowed")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
         public CurrentBalanceResponse Current(string MSISDN, string process)
         {
             var outParam = new Dictionary<string, object>();

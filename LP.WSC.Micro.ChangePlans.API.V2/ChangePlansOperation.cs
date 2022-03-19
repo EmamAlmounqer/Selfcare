@@ -695,5 +695,53 @@ namespace LP.WSC.Micro.ChangePlans.API
 
         }
 
+        public HasEligiblePlanForUpdateResponse HasEligiblePlanForUpdate(string MSISDN)
+        {
+            HasEligiblePlanForUpdateResponse result = new HasEligiblePlanForUpdateResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (number == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return result;
+                    }
+                }
+                
+                using (POPlanServices Client = new POPlanServices())
+                {
+
+                    result.HasEligiblePlanForUpdate = Client.CheckAbilityToChangePlan(MSISDN, out resultCode);
+
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
+                    else
+                    {
+
+                        result.Response.ErrorMessage = resultCode.MessageDetails;
+                        result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        result.Response.IsSuccess = false;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("HasEligiblePlanForUpdate", "ErrorMessage=" + " " + resultCode.MessageDetails + " " + "ResponseCode=" + " " + resultCode.ErrorCode, null);
+                        return result;
+                    }
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+
+        }
+
     }
 }

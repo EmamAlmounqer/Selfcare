@@ -18,6 +18,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     public class GetPlansController : ApiControllerMaster
     {
 
+
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("AvailablePacks")]
         [HttpGet]
         public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)

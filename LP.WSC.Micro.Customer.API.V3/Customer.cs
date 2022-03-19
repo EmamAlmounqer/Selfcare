@@ -15,6 +15,7 @@ using LP.WSC.NobillCommunicator;
 using System.ServiceModel.Web;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -100,6 +101,11 @@ namespace LP.WSC.Micro.Customer.API
                         {
                             using (ActivationService.ActivationServiceClient Activationclient = new ActivationService.ActivationServiceClient())
                             {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                Activationclient.ClientCredentials.UserName.UserName = _activationUsername;
+                                Activationclient.ClientCredentials.UserName.Password = _activationPassword;
+
                                 _eSIMUrl = Activationclient.GetSMDPByMSISDN(number.BookedNumber);
                             }
                         }

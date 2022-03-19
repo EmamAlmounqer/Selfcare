@@ -19,6 +19,19 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         /// </summary>
         /// <param name="deliveryBookingID">delivery request Id</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-344, "Invalid Booking Id.")]
+        [APIResponse(-330, "An error occurred while processing the booking, please try again in a short while.")]
+        [APIResponse(-338, "You are not authorized to view this booking.")]
+        [APIResponse(-331, "Application can not access requested booking.")]
+        [APIResponse(-345, "Booking does not exist.")]
+        [APIResponse(-416, "Carry - General Error.")]
+        [APIResponse(-419, "Carry - Wrong Action.")]
+        [APIResponse(-420, "Carry - Empty External Id.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SIMTrip")]
         [HttpGet]
         public GetDeliveryTripInformationResponse GetDeliverSIMTripInformation(string deliveryBookingID)
@@ -98,6 +111,25 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         /// </summary>
         /// <param name="deliveryBookingID">delivery request Id</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-344, "Invalid Booking Id.")]
+        [APIResponse(-330, "An error occurred while processing the booking, please try again in a short while.")]
+        [APIResponse(-400, "no driver found for delivery now. Try again later.")]
+        [APIResponse(-339, "The booking does not have the required status that enables it to be tracked, Either the driver is not on his way or the trip has ended or canceled.")]
+        [APIResponse(-340, "No Driver assigned to the booking.")]
+        [APIResponse(-341, "No car is assigned to the booking.")]
+        [APIResponse(-342, "Unable to locate driver's location.")]
+        [APIResponse(-338, "You are not authorized to view this booking.")]
+        [APIResponse(-331, "Application can not access requested booking.")]
+        [APIResponse(-345, "Booking does not exist.")]
+        [APIResponse(-416, "Carry - General Error.")]
+        [APIResponse(-419, "Carry - Wrong Action.")]
+        [APIResponse(-420, "Carry - Empty External Id.")]
+        [APIResponse(-7177, "There Is No Active Absher Token.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("SIMTripTracking")]
         [HttpGet]
         public GetDeliveryTripTrackingResponse GetDeliverSIMTripTracking(string deliveryBookingID)
@@ -180,6 +212,25 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         /// <param name="longitude">longitude</param>
         /// <param name="latitude">latitude</param>
         /// <returns></returns>
+        /// 
+        #region API Validation MSG
+        [APIResponse(-344, "Invalid Booking Id.")]
+        [APIResponse(-330, "An error occurred while processing the booking, please try again in a short while.")]
+        [APIResponse(-400, "no driver found for delivery now. Try again later.")]
+        [APIResponse(-339, "The booking does not have the required status that enables it to be tracked, Either the driver is not on his way or the trip has ended or canceled.")]
+        [APIResponse(-340, "No Driver assigned to the booking.")]
+        [APIResponse(-341, "No car is assigned to the booking.")]
+        [APIResponse(-342, "Unable to locate driver's location.")]
+        [APIResponse(-338, "You are not authorized to view this booking.")]
+        [APIResponse(-331, "Application can not access requested booking.")]
+        [APIResponse(-345, "Booking does not exist.")]
+        [APIResponse(-416, "Carry - General Error.")]
+        [APIResponse(-419, "Carry - Wrong Action.")]
+        [APIResponse(-420, "Carry - Empty External Id.")]
+        [APIResponse(-7177, "There Is No Active Absher Token.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("ETA")]
         [HttpGet]
         public GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow(double longitude, double latitude)

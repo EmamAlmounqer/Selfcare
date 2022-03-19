@@ -13,7 +13,9 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 {
     public class ActivationController : ApiControllerMaster
     {
-     [Route("Modules")]
+
+        [APIResponse(-27, "Please call login first.")]
+        [Route("Modules")]
         [HttpGet]
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
@@ -87,6 +89,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
         }
 
+        [APIResponse(-27, "Please call login first.")]
         [Route("token")]
         [HttpPost]
         public booleanResult token(string Token, String CreationDate)
@@ -165,6 +168,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
         }
 
+        [APIResponse(-27, "Please call login first.")]
         [Route("token")]
         [HttpGet]
         public TokenResponse token()
@@ -249,7 +253,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         [APIResponse(-7121, "In Valid SIM Format.")]
         [APIResponse(-7122, "SIM Is Active.")]
         [APIResponse(-7123, "SIM Not Allocated For SelfActivation.")]
-        [APIResponse(-7128, "IMSI Is already Used. ")]
+        [APIResponse(-7126, "User has Pending Plans.")]
+        [APIResponse(-7128, "IMSI Is already Used.")]
+        [APIResponse(-7132, "SIM has no attached promo.")]
+        [APIResponse(-351, "Invalid plan.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
         #endregion
         [Route("SIM")]
         [HttpPost]
@@ -327,6 +336,8 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
         }
 
+        [APIResponse(-7178, "There Is No Active IMSI.")]
+        [APIResponse(-27, "Please call login first.")]
         [Route("SIM")]
         [HttpGet]
         public SIMResponse SIM()
@@ -521,7 +532,10 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
         }
 
-
+        [APIResponse(-7179, "Plans For This User is Not Paid.")]
+        [APIResponse(-7178, "There Is No Active IMSI.")]
+        [APIResponse(-7127, "The Number For This Account Is Not Paid.")]
+        [APIResponse(-83, "Please call the MSISDN validation first.")]
         [HttpPost]
         [Route("RequestActivation")]
         public RequestActivation RequestActivation()
@@ -599,6 +613,8 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
         }
 
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-27, "Please call login first.")]
         [HttpPost]
         [Route("SubmitCustomerContact")]
         public submitCustomerContact submitCustomerContact(string Name, string ContactNumber)

@@ -49,5 +49,17 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "Payment")]
         booleanResult Payment(string email, int transactionID);
+
+        [OperationContract]
+        List<GovernoratesAreasResponse> GetGovernoratesAreas();
+
+        [OperationContract(Name = "SaveCustomerIdentity")]
+        booleanResult OCRData(string Email, string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, DataContact.DealerAppOnboarding.IdentityProvider provider, string PACINumber = "", string ContactNumber = "");
+
+        [OperationContract(Name = "SaveCustomerAddress")]
+        booleanResult SubmitAddress(string Email, string GovernorateID, string AreaID, string Area, string Block, string Street, string Building, string Floor = "", string Direction = "");
+
+        [OperationContract(Name = "UploadCustomerImage")]
+        booleanResult UploadCustomerImage(string Email, IdentityImageType ImageType, string ImageBase64);
     }
 }

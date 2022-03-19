@@ -16,6 +16,12 @@ namespace LP.WSC.Micro.Termination.API.Controllers
     [RoutePrefix("")]
     public class TerminationController : ApiControllerMaster
     {
+        #region API validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-7090, "Account not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Cancel")]
         [HttpPost]
         public booleanResult Cancel()
@@ -89,6 +95,11 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-194, "This Email is Not registered in WSC.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Schedule")]
         [HttpPost]
         public booleanResult Schedule()
@@ -162,6 +173,12 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Terminate")]
         [HttpPost]
         public booleanResult Terminate()
@@ -179,7 +196,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.TerminationAccount();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "TerminationAccount");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -235,6 +252,11 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                 }
             }
         }
+
+        #region API validation MSG
+        [APIResponse(-435, "Your Email Already Terminated.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Reason")]
         [HttpGet]
         public booleanResult Reason(string email, string reason)
@@ -252,7 +274,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.TerminationReason(email, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "TerminationReason");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)

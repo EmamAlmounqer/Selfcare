@@ -14,6 +14,13 @@ namespace LP.WSC.Micro.MNP.API.Controllers
     [RoutePrefix("")]
     public class MNPController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-23, "MSISDN already registered.")]
+        [APIResponse(-7205, "This Is A VM Number.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("OTP")]
         [HttpGet]
         public MNPResponse OTP(string MSISDN)
@@ -91,6 +98,9 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             }
         }
 
+        #region API Validation MSG
+
+        #endregion
         [Route("Operators")]
         [HttpGet]
         public OperatorsInfoResponse GetOperatorsInfo()
@@ -168,6 +178,9 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        #endregion
         [Route("CheckStatus")]
         [HttpGet]
         public MNPStatusResponse CheckStatus(string MSISDN)
@@ -184,9 +197,9 @@ namespace LP.WSC.Micro.MNP.API.Controllers
 
                     using (MNPOperation _mNPOperation = new MNPOperation())
                     {
-                    returnParam = _mNPOperation.CheckStatus(MSISDN);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "CheckStatus");
+                        returnParam = _mNPOperation.CheckStatus(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "CheckStatus");
 
                     }
 
@@ -244,15 +257,23 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 }
             }
         }
-        
+
+
+        #region API Validation MSG
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-23, "MSISDN already registered.")]
         [APIResponse(-7118, "Invalid OTP.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SubmitFormAndVerify")]
         [HttpPost]
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
-           
+
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MNPNumber", MNPNumber }, { "ContactId", ContactNumber }, { "OperatorId", OperatorId } , { "OTP", OTP } };
+            var param = new Dictionary<string, object> { { "MNPNumber", MNPNumber }, { "ContactId", ContactNumber }, { "OperatorId", OperatorId }, { "OTP", OTP } };
             SubmitFormAndVerifyResponse returnParam = new SubmitFormAndVerifyResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -265,8 +286,8 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                     {
                         returnParam = _mNPOperation.SubmitFormAndVerify(MNPNumber, ContactNumber, OperatorId, OTP);
 
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
 
                     }
 
@@ -325,7 +346,11 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-7125, "Invalid Process Name.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("ReBookMNP")]
         [HttpPost]
         public RebookMNPResponse RebookMNP(string MSISDN, string Email, string process)
@@ -405,7 +430,9 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("AcknowledgeNumberStatus")]
         [HttpPost]
         public booleanResult AcknowledgeNumberStatus(string MSISDN)
@@ -481,7 +508,17 @@ namespace LP.WSC.Micro.MNP.API.Controllers
 
         }
 
+        #region API Validation MSG
         [APIResponse(-7118, "Invalid OTP.")]
+        [APIResponse(-7125, "Invalid Process Name.")]
+        [APIResponse(-2016, "you have pending reservations.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-23, "MSISDN already registered.")]
+        [APIResponse(-7124, "This User Has Already Booked A Number.")]
+        [APIResponse(-3, "Not registered in WSC.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("SubmitFormAndVerifyV2")]
         [HttpPost]
         public SubmitFormAndVerifyResponse SubmitFormAndVerifyV2(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
@@ -562,6 +599,10 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [Route("CancelationRequest")]
         [HttpPost]
         public CancelationRequestResponse CancelationRequest(string MSISDN)
@@ -585,8 +626,8 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                         audit.NotifyOutputParameters(outParam, "", "CancelationRequest");
                         //returnParam.Status = (int)eMNPCancelationStatus.Success;
                         //returnParam.Response.Code = 8;
-                        
-                        
+
+
 
                     }
 

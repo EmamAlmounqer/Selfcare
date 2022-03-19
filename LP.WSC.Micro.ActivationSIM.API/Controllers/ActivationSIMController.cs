@@ -14,6 +14,11 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
     [RoutePrefix("")]
     public class ActivationSIMController : ApiControllerMaster
     {
+        #region Api Validation msg
+        [APIResponse(-363, "Failed to add account CASservice.")]
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(-5018, "No booking reservation found.")]
+        #endregion
         [Route("ActivationSIM")]
         [HttpGet]
         public ActivationResult ActivationSIM(string bookingcode, string SIMnumber)
@@ -33,7 +38,7 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                         returnParam = opration.ActivationSIM(bookingcode, SIMnumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ActivationSIM");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -89,6 +94,13 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                 }
             }
         }
+
+        #region API Validation MSG
+        [APIResponse(-356, "Subscription not found.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Verification")]
         [HttpPost]
         [Route("DeactivateSIM")]
@@ -109,10 +121,10 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                         returnParam = opration.DeactivateSIM(MSISDN, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DeactivateSIM");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
-               
+
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
@@ -166,6 +178,10 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                 }
             }
         }
+
+        #region Api Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion 
         [Route("IsActivated")]
         [HttpGet]
         public IsActivated IsActivated(string bookingcode)
@@ -185,7 +201,7 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                         returnParam = opration.IsActivated(bookingcode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsActivated");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -316,6 +332,10 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
         //        }
         //    }
         //}
+
+        #region Api Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion 
         [Route("LostSimOnlinePayment")]
         [HttpGet]
         public LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason)
@@ -335,7 +355,7 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                         returnParam = opration.LostSimOnlinePayment(MSISDN, CVV, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LostSimOnlinePayment");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -391,6 +411,17 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                 }
             }
         }
+
+
+        #region Api Validation MSG
+        [APIResponse(-6000, "CRMGeneralError.")]
+        [APIResponse(-2002, "Phone Number Already Reserved.")]
+        [APIResponse(-2000, "No Available Phone Numbers Found.")]
+        [APIResponse(560, "General Error From CAS.")]
+        [APIResponse(-560, "This email already activated.")]
+        [APIResponse(-564, "This email already in reactivate process.")]
+        [APIResponse(-200, "Invalid Email.")]
+        #endregion
         [Route("ReactivateAccount")]
         [HttpGet]
         public booleanResult ReactivateAccount(string email, string msisdn)
@@ -409,7 +440,7 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                         returnParam = opration.ReactivateAccount(email, msisdn);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ReactivateAccount");
-                     //   return returnParam;
+                        //   return returnParam;
                     }
                 }
                 catch (FaultException ex)

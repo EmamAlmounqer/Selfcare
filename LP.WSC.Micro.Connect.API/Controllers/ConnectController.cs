@@ -25,6 +25,11 @@ namespace LP.WSC.Micro.Connect.API.Controllers
         /// <param name="UserName">UserName</param>
         /// <param name="Password">Password</param>
         /// <returns></returns>
+        /// 
+
+        #region API Validation MSG
+        [APIResponse(-107, "Wrong user name or password.")]
+        #endregion
         [Route("Connect")]
         [HttpGet]
         public ServicesLoginData Connect(string UserName, string Password)

@@ -186,7 +186,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         TimeResponseobj = Client.GetETAInformation(latitude, longitude, product_id, regId);
                         if (string.IsNullOrEmpty(TimeResponseobj?.code))
                         {
-                            if (TimeSpan.FromSeconds(TimeResponseobj.times[0].eta).TotalMinutes > Convert.ToInt32(DeliveryETA))
+                            bool disableAbsher = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["disableAbsher"]);
+
+                            if (!disableAbsher && TimeSpan.FromSeconds(TimeResponseobj.times[0].eta).TotalMinutes > Convert.ToInt32(DeliveryETA))
                             {
                                 SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, customerHasSIM, out responsecode, SaveDeliveryRequestId, "CouriersWillTakesAlongTime", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                                 Response_Code = "-6";

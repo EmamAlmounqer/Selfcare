@@ -171,6 +171,47 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         public bool SupportRecurringPayment { set; get; }
     }
 
+
+    [DataContract]
+    [Serializable]
+    public class KNETPaymentResults : ReturnResponse
+    {
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string Status { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class SummaryResponse : ReturnResponse
+    {
+        [DataMember]
+        public decimal Price { set; get; }
+
+        [DataMember]
+        public bool isPaid { get; set; }
+
+    }
+    public enum RechargService
+    {
+
+        Amount_From_Card = 1,
+        Automatic_Recharge_From_Card = 2,
+        PlanAmount_Recharge_From_Card = 3,
+        Amount_Of_Discount = 4,
+
+        Auto_Refill = 5,
+        Plan_Price_Auto_Refill = 6,
+        Quick_Refill = 7,
+        OneTime_Refill = 8
+    }
+
+
     public enum RechargServiceStatus
     {
         Initial = 1,
@@ -192,5 +233,11 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         SIMDelivered = 3,
         [EnumMember]
         NoDelivery = 4,
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CommitResult : ReturnResponse
+    {
     }
 }

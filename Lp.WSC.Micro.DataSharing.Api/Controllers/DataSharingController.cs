@@ -17,6 +17,9 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
     [RoutePrefix("")]
     public class DataSharingController : ApiControllerMaster
     {
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        #endregion
         [Route("Summary")]
         [HttpGet]
         public PlanShareSummaryResponse Summary(string MSISDN, string ServiceType)
@@ -105,7 +108,9 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Update")]
         [HttpPost]
         public PlanShareUpdateResponse Update(string MSISDN, List<PlanShareUpdateRequest> planShareDetails)
@@ -190,7 +195,12 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-7212, "you have pending Request.")]
+        [APIResponse(-7007, "Destination Phone Number Not Found.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("RequestMoreData")]
         [HttpPost]
         public RequestMoreDataResponse RequestMoreData(string MSISDN, string CustomerMSISDN)
@@ -278,7 +288,10 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("NotifyUserToAddPlan")]
         [HttpPost]
         public NotifyUserToAddPlanResponse NotifyUserToAddPlan(string MSISDN, string UserMSISDN)
@@ -365,7 +378,10 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Delete")]
         [HttpDelete]
         public DeletePlanShareResponse Delete(string MSISDN, int? PlanShareId = 0)
@@ -454,7 +470,11 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("MainNumber")]
         [HttpPost]
         public MainNumberResponse MainNumber(string MSISDN)
@@ -557,7 +577,10 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
-
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Consumer")]
         [HttpGet]
         public PlanShareConsumerResponse Consumer(string MSISDN, string ServiceType)
@@ -658,6 +681,11 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
         [Route("Status")]
         [HttpGet]
         public PlanShareStatusResponse Status(string MSISDN, string ServiceType)
