@@ -52,10 +52,9 @@ namespace LP.ESBSubscriber.API.V1.Controllers
                 result = false;
             }
 
-            if (result)
-            {
+           
                 LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
-            }
+           
            
           
         }
