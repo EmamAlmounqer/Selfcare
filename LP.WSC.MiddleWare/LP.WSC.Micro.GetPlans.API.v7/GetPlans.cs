@@ -211,7 +211,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             //else
                             packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
                             if (!string.IsNullOrEmpty(MSISDN))
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7,MSISDN= MSISDN }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
                             else
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
                             if (MSISDN != null)
@@ -346,17 +346,21 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ID = PredefinedPlan.Id.ToString();
                             pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
-                            pack.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
+                            pack.Price = PredefinedPlan.PlanPrice.NetCost;
                             pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
                             pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
                             pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
                             pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
                             pack.IsEligible = PredefinedPlan.ServiceList.Select(x => x.IsEnabled).FirstOrDefault();
-                            pack.PriceDetails = PredefinedPlan.PlanPrice?.PriceDetails == null ? null : PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            if (PredefinedPlan.PlanPrice?.PriceDetails == null)
+                            {
+                                pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost } };
+                            }
+                            else
+                            {
+                                pack.PriceDetails = PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            }
                             AvailablePacks.Add(pack);
-
-
-
                         }
                     }
 
@@ -384,8 +388,14 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
                             services.IsEligible = availableService.IsEnabled;
-                            services.PriceDetails = availableService.PriceDetails == null ? null : availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
-
+                            if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
+                            {
+                                pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
+                            }
+                            else
+                            {
+                                pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            }
                             if (availableService.QuotaInfo != null)
                             {
                                 services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
@@ -394,7 +404,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Limit = availableService.QuotaInfo.Limit,
                                 };
                             }
-                           
+
                             if (availableService.ZoneIds != null)
                             {
                                 services.Countries = new List<string>();
@@ -468,12 +478,19 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.Countries = PackCountries.Distinct().ToList();
                             pack.Zones = PackZones.Distinct().ToList();
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
-                            pack.Price = availableService.CostVATExc;
+                            pack.Price = availableService.Cost;
                             pack.ValidityInDays = availableService.DurationInDays;
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
                             pack.IsEligible = availableService.IsEnabled;
-                            pack.PriceDetails = availableService.PriceDetails == null ? null : availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
+                            {
+                                pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
+                            }
+                            else
+                            {
+                                pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            }
                             AvailablePacks.Add(pack);
 
 
