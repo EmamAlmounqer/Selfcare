@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3B0D9647-0FF7-473B-8DF4-A986747C6F8D}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LP.WSC.Micro.RegisterCCWVerify.API</RootNamespace>
+    <AssemblyName>LP.WSC.Micro.RegisterCCWVerify.API</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="LP.WSC.Micro.NBO.DeliveryInformation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.3.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.3.1\lib\net452\RestSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activation" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.ResponseResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ExternalApis\ExternalApis.disco" />
+    <None Include="Connected Services\ExternalApis\configuration91.svcinfo" />
+    <None Include="Connected Services\ExternalApis\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponseV2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CheckOperation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CreditCardDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerAge.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerPromoCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerScheduledActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.DeepLinkingGeneratorByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.DetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.FatherAccountId.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.FlowStatusesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetActiveCreditCardIDsByMSISDNsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetCreditCardIDsByEmailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetCustomerChannelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetDeiveryInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetEmailByMsisdinResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetMSISDNsByCreditCardIDsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetNumberInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetOngoingDeliveryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetRegistrationInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetSavedRequestMNPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.NotifiDLGeneratorResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.PaymentHistoryLogs.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.RandomNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.RegisterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.ReserveNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.SavedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.SendVerificationCodeForVVIPCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.TerminationAccounts.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.UpdateEmailRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.UsageHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ExternalApis\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Global.asax" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\DeliveryCommunicator\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ExternalApis\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\RegisterCCWVerifyController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegisterCCWVerify.cs" />
+    <Compile Include="RegisterCCWVerifyOperation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\ExternalApis\ExternalApis.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\SCExternalApis.wsdl" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.activateOrderResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ProductsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ResponseResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_Dev.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_PreProd.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_Prod.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_Prod_2.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_UAT.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KWA_Prod.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KWA_Prod_2.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KWA_UAT.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
+      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
+      <Name>LP.Core.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
+      <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
+      <Name>VMSA.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.CheckExistingEmail\LP.WSC.Micro.ExternalApis.csproj">
+      <Project>{256C8144-251B-471C-B1F6-3AA2447C9A30}</Project>
+      <Name>LP.WSC.Micro.ExternalApis</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
+      <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
+      <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
+      <Project>{088E8ED4-502B-43CB-90F5-1735258243D3}</Project>
+      <Name>LP.WSC.Micro.DataContract.Extras</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj">
+      <Project>{2d00854d-d6bb-4bc6-bbee-4760b9c6f6e8}</Project>
+      <Name>LP.WSC.Micro.NBO.DeliveryInformation.API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.Promotion\LP.WSC.Micro.DataContract.Promotion.csproj">
+      <Project>{21AE774C-3E5D-4A5D-813B-80AC1DF8C732}</Project>
+      <Name>LP.WSC.Micro.DataContract.Promotion</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
+      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
+      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
+      <Project>{572CC5DD-2895-48C1-98EE-E3749BCE14B7}</Project>
+      <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\DeliveryCommunicator\" />
+    <WCFMetadataStorage Include="Connected Services\ExternalApis\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Dev|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_UAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod_2|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53205</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/LP.WSC.Micro.RegisterCCWVerify.API</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

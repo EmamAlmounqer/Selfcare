@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d06cc93f-e38f-4168-aa82-6ef6f0c44dbc" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.7.224.51/SCAPI/ShipaCallBack/DeliveryShipaCallBackService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="DeliveryShipaCallBackService2.xsd" MetadataType="Schema" ID="a0af4b9a-bd53-4522-8b91-4097d2244b64" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCDeliveryShipaCallBackService1.wsdl" MetadataType="Wsdl" ID="15591f4e-7b5c-4460-9acf-9e314c4b0cb5" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?wsdl" />
+    <MetadataFile FileName="DeliveryShipaCallBackService1.disco" MetadataType="Disco" ID="6e5577b3-db30-437b-83a3-8a890177317f" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?disco" />
+    <MetadataFile FileName="DeliveryShipaCallBackService21.xsd" MetadataType="Schema" ID="16c42aed-f48a-4f16-a791-687f41effe6d" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?xsd=xsd1" />
+    <MetadataFile FileName="DeliveryShipaCallBackService22.xsd" MetadataType="Schema" ID="7f0f9b93-abe7-4c77-8e75-cbd3a0354efb" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?xsd=xsd3" />
+    <MetadataFile FileName="DeliveryShipaCallBackService23.xsd" MetadataType="Schema" ID="de696c91-240f-4e2c-98ec-4cf64cf094ad" SourceId="1" SourceUrl="http://10.7.224.51/SCAPI/ShipaCallback/DeliveryShipaCallBackService.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
