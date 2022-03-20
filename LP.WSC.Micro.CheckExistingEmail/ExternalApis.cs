@@ -236,7 +236,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
-                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
+                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && (((p.ProcessID == 1 || p.ProcessID == 3)&& p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -456,7 +456,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             SavedPlanResponseObj.ExtrasSummary = new DataContract.Extras.SummaryResult();
                             var priceBaseAddOnsPrice = 0;
-                            var valueBaseAddOnsPrice=0.0m;
+                            var valueBaseAddOnsPrice = 0.0m;
 
 
                             if (SavedPlanResponseObj == null) SavedPlanResponseObj = new SavedPlanResponse();
@@ -464,14 +464,24 @@ namespace LP.WSC.Micro.ExternalApis
 
                             foreach (var extra in extras)
                             {
-                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
-                                 priceBaseAddOnsPrice = 0;
-                                 valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price,Ispaid=extra.ServicePaymentId!=null?true: p.AddOn.Price!=0?true:false }));
+                                
+                                priceBaseAddOnsPrice = 0;
+
+                               if(extra.ProcessID==3)
+                                {
+                                    valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p =>p.AddOn.Price);
+                                }
+                               else
+                                {
+                                    valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                }
+                               
                             }
 
 
 
-                           
+
 
                             SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                             SavedPlanResponseObj.ExtrasSummary.VATAmount = SavedPlanResponseObj.ExtrasSummary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
@@ -1725,23 +1735,28 @@ namespace LP.WSC.Micro.ExternalApis
 
                     //------------------------Redeem Extras---------------------------------------------------------------------------------
 
-                    var lstCustomerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
+                    var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
                     if (lstCustomerAddOns != null)
                     {
-                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 || x.AddOn.Price == 0)) != null)
+                        foreach (var  lstCustomerAddOn in lstCustomerAddOns)
                         {
-                            try
+
+
+                            if (lstCustomerAddOn.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 || x.AddOn.Price == 0)) != null)
                             {
-                                List<int> serviceIds = new List<int>();
-                                int serviceId = Convert.ToInt16(lstCustomerAddOns.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
-                                serviceIds.Add(serviceId);
-                                POPlanServices client = new POPlanServices();
-                                List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                                try
+                                {
+                                    List<int> serviceIds = new List<int>();
+                                    int serviceId = Convert.ToInt16(lstCustomerAddOn.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
+                                    serviceIds.Add(serviceId);
+                                    POPlanServices client = new POPlanServices();
+                                    List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                                }
+                                catch
+                                {
+                                    return true;
+                                };
                             }
-                            catch
-                            {
-                                return true;
-                            };
                         }
                     }
 

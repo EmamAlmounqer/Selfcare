@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
         public AddDestionationNumbersResponse AddDestionationNumbers(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", DestionationNumber } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
             AddDestionationNumbersResponse returnParam = new AddDestionationNumbersResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.CallMeBack.API.Controllers
                 {
                     using (CallMeBackOperation opration = new CallMeBackOperation())
                     {
-                        returnParam = opration.Submit(DestionationNumber);
+                        returnParam = opration.Submit(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DestionationNumbers");
 

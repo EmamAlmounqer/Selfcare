@@ -48,16 +48,15 @@ namespace LP.ESBSubscriber.API.V1.Controllers
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.ESBErrorLogs("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), ex);
+                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), ex);
                 result = false;
             }
 
-            if (result)
-            {
-                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
-            }
-           
-          
+
+            LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
+
+
+
         }
 
         [Route("UpdatePaymentNotification")]
