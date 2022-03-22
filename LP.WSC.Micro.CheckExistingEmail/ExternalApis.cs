@@ -464,17 +464,17 @@ namespace LP.WSC.Micro.ExternalApis
 
                             foreach (var extra in extras)
                             {
-                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price,Ispaid=extra.ServicePaymentId!=null?true: p.AddOn.Price!=0?true:false }));
+                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price,Ispaid=extra.ServicePaymentId!=null?true: p.AddOn.Price==0?true:false }));
                                 
                                 priceBaseAddOnsPrice = 0;
 
                                if(extra.ProcessID==3)
                                 {
-                                    valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p =>p.AddOn.Price);
+                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p =>p.AddOn.Price);
                                 }
                                else
                                 {
-                                    valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
                                 }
                                
                             }
@@ -1735,9 +1735,10 @@ namespace LP.WSC.Micro.ExternalApis
 
                     //------------------------Redeem Extras---------------------------------------------------------------------------------
 
-                    var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
-                    if (lstCustomerAddOns != null)
+                    var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 3 && p.StatusId == 1).ToList();
+                    if (lstCustomerAddOns != null && lstCustomerAddOns.Count!=0)
                     {
+                        List<int> serviceIds = new List<int>();
                         foreach (var  lstCustomerAddOn in lstCustomerAddOns)
                         {
 
@@ -1746,15 +1747,17 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 try
                                 {
-                                    List<int> serviceIds = new List<int>();
+                                    
                                     int serviceId = Convert.ToInt16(lstCustomerAddOn.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
                                     serviceIds.Add(serviceId);
                                     POPlanServices client = new POPlanServices();
                                     List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
                                 }
-                                catch
+                                catch (Exception ex)
                                 {
-                                    return true;
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex + "_ ServiceIds="+ serviceIds);
+                                    //LP.WSC.Core.Logs.Logs.Error(ex, "Exception while calling Subscribe Api for Extras in Redeemnumber Api");
+                                    //return true;
                                 };
                             }
                         }

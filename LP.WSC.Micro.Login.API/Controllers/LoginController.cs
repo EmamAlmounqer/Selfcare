@@ -312,6 +312,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
         [Route("DeviceID")]
         [HttpPost]
         public LoginData DeviceID(string password)
@@ -391,6 +392,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
 
             }
         }
+
         [Route("Social")]
         [HttpPost]
         public LoginData Social(string token, SocialMediaType socialMediaType, string lang)
@@ -473,6 +475,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
         [Route("EmailByToken")]
         [HttpGet]
         public GetEmailByTokenResponse EmailByToken(string token, SocialMediaType socialMediaType)
@@ -548,6 +551,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
         [Route("LoginByMsisdn")]
         [HttpPost]
         public LoginData LoginMsisdn(string MSISDN, string Password, string Lang)
@@ -709,7 +713,6 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
-
 
         [Route("RegisterAndLogin")]
         [HttpPost]
