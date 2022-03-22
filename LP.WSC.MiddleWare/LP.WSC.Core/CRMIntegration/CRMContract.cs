@@ -391,6 +391,18 @@ namespace LP.WSC.Core.CRMIntegration
         public DateTime birthdate { get; set; }
         public DateTime issueddate { get; set; }
         public DateTime expirydate { get; set; }
+        public string verificationchannel { get; set; }
+        public string Governerate { get; set; }
+        public string Area { get; set; }
+        public string BlockNumber { get; set; }
+        public string BuildingNumber { get; set; }
+        public string BuildingType { get; set; }
+        public string FloorNumber { get; set; }
+        public string PaciBuildingNumber { get; set; }
+        public string StreetName { get; set; }
+        public string UnitNumber { get; set; }
+        public string UnitType { get; set; }
+
     }
 
 

@@ -346,7 +346,7 @@ namespace LP.WSC.Micro.PACI.API
                                 Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
                                 if (!string.IsNullOrEmpty(user.CustomerID))
                                 {
-                                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                                    var updateCustomerRequest = new UpdateCustomerRequest()
                                     {
                                         contactid = user.CustomerID,
                                         emailaddress = user.Email,
@@ -358,10 +358,25 @@ namespace LP.WSC.Micro.PACI.API
                                         nationality = personalData.NationalityEn,
                                         GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
                                         birthdate = Convert.ToDateTime(personalData.BirthDate),
-                                        expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
-                                        VATDetails = new VATDetails { City = closest },
-                                        address = customerAddress,
-                                    });
+                                        expirydate = Convert.ToDateTime(personalData.CardExpiryDate)
+                                    };
+
+                                    if(personalData.Address != null)
+                                    {
+                                        updateCustomerRequest.address = customerAddress;
+                                        updateCustomerRequest.Governerate = personalData.Address.Governerate;
+                                        updateCustomerRequest.Area = personalData.Address.Area;
+                                        updateCustomerRequest.BlockNumber = personalData.Address.BlockNumber;
+                                        updateCustomerRequest.BuildingNumber = personalData.Address.BuildingNumber;
+                                        updateCustomerRequest.BuildingType = personalData.Address.BuildingType;
+                                        updateCustomerRequest.FloorNumber = personalData.Address.FloorNumber;
+                                        updateCustomerRequest.PaciBuildingNumber = personalData.Address.PaciBuildingNumber;
+                                        updateCustomerRequest.StreetName = personalData.Address.StreetName;
+                                        updateCustomerRequest.UnitNumber = personalData.Address.UnitNumber;
+                                        updateCustomerRequest.UnitType = personalData.Address.UnitType;
+                                    }
+
+                                    CRMWrapper.UpdateCustomer(updateCustomerRequest);
                                 }
                                 #endregion
                             }

@@ -547,6 +547,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [DataMember]
         public int eNETTransactionCode { get; set; }
+
+        [DataMember]
+        public bool HasLostSIM { get; set; }
     }
 
 

@@ -32,6 +32,7 @@ using LP.WSC.Micro.NBO.DeliveryInformation.API;
 using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -637,6 +638,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             responseCode = 8;
             bool IsSavedCardId = false;
             PaymentsManagement paymentsManagement = new PaymentsManagement();
+
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
@@ -830,6 +832,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                     #endregion ---------Home screen Notification for CC Expire----------
                                     db.SaveChanges();
+
+
+
                                 }
                                 else
                                 {
@@ -837,6 +842,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 }
                             }
                             paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
+
+
+
+
+
                             result = true;
                         }
                         catch (Exception ex)
@@ -886,10 +896,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
 
 
-
-
-
-
                     //if (Response.PaymentChannel == LP.WSC.Core.wsPaymentGateWay.ePaymentChannelID.ApplePayPayFort)
                     //{
                     //    IsEligibileCheck = true;
@@ -902,7 +908,59 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                         {
-                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            bool result = ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (result && IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+
+                                if (number.IsMNP)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                            if (payment != null)
+                                            {
+                                                var amount = payment.Amount;
+                                                if (amount > 0)
+                                                {
+                                                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                    foreach (var item in prefixesList)
+                                                    {
+                                                        dict.Add(item[0], item[1]);
+                                                    }
+
+                                                    string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                    {
+                                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                    }
+
+                                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                    string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                    if (!string.IsNullOrEmpty(transactionId))
+                                                        eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         //Generat QR Code For Email 
@@ -3140,6 +3198,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (SIMCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
+                        if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                        {
+                            lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                        }
                     }
 
 
@@ -3215,6 +3277,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;
                     else
                         serviceId = (int)LP.WSC.Core.Utilites.Services.Onboarding;
+
 
                     var servicePayment = new ServicePayment
                     {
@@ -3457,6 +3520,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+                        }
+                        if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                        {
+                            lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                         }
 
                     }

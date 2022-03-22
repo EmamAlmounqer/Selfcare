@@ -218,6 +218,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     if (Response.NumberDetails.IsMNP)
                     {
                         Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                        string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
                         if (IseNET)
                         {
                             if (Response.NumberDetails.MSISDN != null)
@@ -231,10 +233,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     dict.Add(item[0], item[1]);
                                 }
 
+                                string MSISDNWithoutCountry = Response.NumberDetails.MSISDN;
+
+                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                {
+                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                }
+
                                 List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                 var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = Response.NumberDetails.MSISDN, DonorId = donor.DonorId.ToString() });
-                                Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                if (accountVerification.MobileType == "PostPaid")
+                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
                             }
                         }
                     }

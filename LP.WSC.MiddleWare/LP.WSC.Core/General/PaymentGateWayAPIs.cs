@@ -896,6 +896,33 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             }
         }
 
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesWithDetailsByUID(string uid, DateTime fromDate, System.DateTime toDate)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetPaymentTransactionsAllStatusesWithDetailsByUID(uid, fromDate, toDate);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetailsByUID", "uid=" + uid);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "uid=" + uid, 0);
+                return new PaymentTransaction[0];
+            }
+
+        }
+
 
 
         #region Method :: GetValue
