@@ -216,6 +216,21 @@ namespace LP.WSC.Core.Logs
                 db.SaveChanges();
             }
         }
+        public static void PaymentCallBack(string methodName, string message, object data = null)
+        {
+            Log LogObj = new Log();
+            using (LogsEntities db = new LogsEntities())
+            {
+                LogObj.DateTime = DateTime.Now;
+                LogObj.Server = System.Environment.MachineName;
+                LogObj.Source = methodName;
+                LogObj.Message = message;
+                LogObj.Data = ToXML(data);
+                LogObj.Type = "PaymentCallBack";
+                db.Log.Add(LogObj);
+                db.SaveChanges();
+            }
+        }
     }
 
     public enum Type

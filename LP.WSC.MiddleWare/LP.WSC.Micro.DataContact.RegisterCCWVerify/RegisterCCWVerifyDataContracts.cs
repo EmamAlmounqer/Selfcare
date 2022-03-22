@@ -234,4 +234,10 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [EnumMember]
         NoDelivery = 4,
     }
+
+    [Serializable]
+    [DataContract]
+    public class CommitResult : ReturnResponse
+    {
+    }
 }

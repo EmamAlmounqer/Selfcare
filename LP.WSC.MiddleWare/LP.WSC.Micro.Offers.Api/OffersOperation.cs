@@ -532,6 +532,21 @@ namespace LP.WSC.Micro.Offers.Api
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
+                                //-------------Add BTL on CustomersOffers if there is offers in the list and it is the only prom --------------
+                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (lstApplayedOffer == null || lstApplayedOffer.Count() == 0))
+                                {
+                                    oNewOffer.IsApplied = true;
+
+                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                    AddCustomerOffer.BookedNumberId = null;
+                                    AddCustomerOffer.RegId = RegID;
+                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                    AddCustomerOffer.GroupName = null;
+                                    db.CustomersOffers.Add(AddCustomerOffer);
+                                    db.SaveChanges();
+                                }
+
+                                //-------------------------------------------------------------------------------------------------------------
                                 Response.Offers.Add(oNewOffer);
                             }
                         }

@@ -513,14 +513,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                 if (Response?.ID != 0)
                 {
                     bool IsEligibileCheck;
-                    HttpClientContext.Add("VATApplied", VATApplied);
-                    HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
 
                     IsEligibileCheck = true;
                     if (IsEligibileCheck)
                     {
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
-                        if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                        if (servicePayment != null && servicePayment.PaymentTransactionId != 0 /*&& !servicePayment.IsServiceDelivered==true*/) //Ask Adham
                         {
                             bool result = ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
@@ -591,9 +589,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                             else
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+
+                            if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");  
+                        }
+                        else
+                        {
+                            HttpClientContext.Add("ResponseCode", "DuplicateNotification");  //Ask Adham  HttpClientContext.Add("ResponseCode", "FaildNotification");
                         }
                         return Response.response.IsSuccess;
-                        //return Response.response.IsSuccess;
+
                     }
                     else
                     {
@@ -609,8 +614,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
                         if (Response.Acquirer_Response_Code == "00")
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding) && p.OrderID == orderId);
-                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
+                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0 /*&& !servicePayment.IsServiceDelivered==true*/) //Ask Adham
                             {
                                 ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                             }
@@ -625,6 +630,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                                 else
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+
+                                if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                    HttpClientContext.Add("ResponseCode", "DuplicateNotification");
+                            }
+                            else
+                            {
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");  //Ask Adham  HttpClientContext.Add("ResponseCode", "FaildNotification");
                             }
 
                             return true;

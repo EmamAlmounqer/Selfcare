@@ -50,12 +50,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                //int FatherRegidInt = int.Parse(FatherRegid);
+               
                 var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
-                // var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+               
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
-                //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                
                 if (bookingNumber == null)
                 {
                     responseCode = 2;
@@ -66,34 +65,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 {
                     int regid = (Int32)bookingNumber.RegId;
                     var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                    //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
-                    //{
-                    //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                    //}
-                    //else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
-                    //{
-                    //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                    //}
-                    //if (bookednumbersisactive != null)
-                    //{
-                    //    //HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                    //    //if (registrationTbl.ChannelID.ToUpper() == "DST")
-                    //    //{
-                    //    //    if (bookednumbersisactive.PromotionID != null)
-                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                    //    //    else
-                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                    //    //}
-                    //    //else
-                    //    //{
-                    //    //    if (bookednumbersisactive.PromotionID != null)
-                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                    //    //    else
-                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                    //    //}
-                    //    //responseCode = 13;
-                    //    return commitResult;
-                    //}
+                   
 
                     #region ************************ fix change number error ************************
 
@@ -466,26 +438,63 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 }
             }
 
+            
             if (notificationResponse == "Digital")
-            {
-                if (!db.Booked_Numbers.Any(x => x.RegId == booked_numbers.RegId && x.BookingStatus == 1))
                 {
-                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
+                    if (!db.Booked_Numbers.Any(x => x.RegId == booked_numbers.RegId && x.BookingStatus == 1))
+                    {
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
 
-                    HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                    HttpClientContext.Add("plans", param);
-                    HttpClientContext.Add("ResponseCode", "Family_Father");
+                        HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                        HttpClientContext.Add("plans", param);
+                        HttpClientContext.Add("ResponseCode", "Family_Father");
+                    }
+                    else
+                    {
+
+                        var UserSelectedAddOns = db.UserSelectedAddOns.Include("UserSelectedAddOnsDetails").Where(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ToList();
+
+                        if (UserSelectedAddOns != null && UserSelectedAddOns.Count > 0)
+                        {
+                            int UserAddonsID = UserSelectedAddOns.FirstOrDefault().ID;
+                            Allowance = UserSelectedAddOns.FirstOrDefault().UserSelectedAddOnsDetails.FirstOrDefault().Value;
+                        }
+
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Allowance", Value = Allowance });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
+
+
+
+                        HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                        HttpClientContext.Add("plans", param);
+                        HttpClientContext.Add("ResponseCode", "Family_Child");
+                        HttpClientContext.Add("uniqueDeviceId", booked_numbers.BookedNumber);
+
+                        //NotificationEngine notification = new NotificationEngine();
+                        //notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+                    }
                 }
                 else
                 {
@@ -509,76 +518,46 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
-
 
 
                     HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                     HttpClientContext.Add("plans", param);
-                    HttpClientContext.Add("ResponseCode", "Family_Child");
-                    HttpClientContext.Add("uniqueDeviceId", booked_numbers.BookedNumber);
+                    if (Convert.ToInt32(ClientContext.Instance["RegId"]) != booked_numbers.RegId)
+                    {
+                        List<EventParam> paramFamily = new List<EventParam>();
+                        paramFamily.Add(new EventParam { Name = "RT7_Data", Value = data });
+                        paramFamily.Add(new EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                        paramFamily.Add(new EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+                        paramFamily.Add(new EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
+                        paramFamily.Add(new EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                        paramFamily.Add(new EventParam { Name = "Allowance", Value = Allowance });
+                        paramFamily.Add(new EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                        paramFamily.Add(new EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+                        paramFamily.Add(new EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                        paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
+                        paramFamily.Add(new EventParam { Name = "lang", Value = Language });
 
-                    //NotificationEngine notification = new NotificationEngine();
-                    //notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+
+                        NotificationEngine notification = new NotificationEngine();
+                        notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+                    };
+
                 }
-            }
-            else
+            
+
+
+
+
+
+           //IF The Number Had PromoId The Expirey Date Extend To 30 Dayes
+
+           UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
+            if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid)
             {
-
-                var UserSelectedAddOns = db.UserSelectedAddOns.Include("UserSelectedAddOnsDetails").Where(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ToList();
-
-                if (UserSelectedAddOns != null && UserSelectedAddOns.Count > 0)
-                {
-                    int UserAddonsID = UserSelectedAddOns.FirstOrDefault().ID;
-                    Allowance = UserSelectedAddOns.FirstOrDefault().UserSelectedAddOnsDetails.FirstOrDefault().Value;
-                }
-
-                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Allowance", Value = Allowance });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
-
-
-                HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                HttpClientContext.Add("plans", param);
-                if (Convert.ToInt32(ClientContext.Instance["RegId"]) != booked_numbers.RegId)
-                {
-                    List<EventParam> paramFamily = new List<EventParam>();
-                    paramFamily.Add(new EventParam { Name = "RT7_Data", Value = data });
-                    paramFamily.Add(new EventParam { Name = "RT7_International_Min", Value = voice_INT });
-                    paramFamily.Add(new EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
-                    paramFamily.Add(new EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
-                    paramFamily.Add(new EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
-                    paramFamily.Add(new EventParam { Name = "Allowance", Value = Allowance });
-                    paramFamily.Add(new EventParam { Name = "TagName", Value = booked_numbers.TagName });
-                    paramFamily.Add(new EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
-                    paramFamily.Add(new EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                    paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
-                    paramFamily.Add(new EventParam { Name = "lang", Value = Language });
-
-
-                    NotificationEngine notification = new NotificationEngine();
-                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
-                };
-
+                DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+                booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
             }
-
-            //IF The Number Had PromoId The Expirey Date Extend To 30 Dayes
-            //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId== booked_numbers.ID);
-            //if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid)
-            //{
-            //    DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
-            //    booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
-            //}
 
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
