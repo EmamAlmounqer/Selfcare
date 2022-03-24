@@ -1738,7 +1738,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 3 && p.StatusId == 1).ToList();
                     if (lstCustomerAddOns != null && lstCustomerAddOns.Count!=0)
                     {
-                        List<int> serviceIds = new List<int>();
+                        
                         foreach (var  lstCustomerAddOn in lstCustomerAddOns)
                         {
 
@@ -1747,15 +1747,17 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 try
                                 {
-                                    
+                                    List<int> serviceIds = new List<int>();
                                     int serviceId = Convert.ToInt16(lstCustomerAddOn.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
                                     serviceIds.Add(serviceId);
                                     POPlanServices client = new POPlanServices();
                                     List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+
+
                                 }
                                 catch (Exception ex)
                                 {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex + "_ ServiceIds="+ serviceIds);
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex );
                                     //LP.WSC.Core.Logs.Logs.Error(ex, "Exception while calling Subscribe Api for Extras in Redeemnumber Api");
                                     //return true;
                                 };
