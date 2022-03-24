@@ -421,6 +421,10 @@ namespace LP.WSC.Micro.Offers.Api
                     //---- Add BTL Promo To the List 
                     List<PromoCode> BTLPromotions = db.PromoCode.ToList();
                     List<PromoForLater> SelectedBTLPromo = null;
+                    if (lstApplayedOffer == null || lstApplayedOffer.Count() == 0)
+                    {
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
+                    }
                     if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
                     {
                         SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == NumbersDetails.ID).ToList();
@@ -538,7 +542,13 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsApplied = true;
 
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                    AddCustomerOffer.BookedNumberId = null;
+
+                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                    if(bookednumber != null)
+                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                    else
+                                        AddCustomerOffer.BookedNumberId = null;
+
                                     AddCustomerOffer.RegId = RegID;
                                     AddCustomerOffer.PromotionId = promoDetails.PromoID;
                                     AddCustomerOffer.GroupName = null;
