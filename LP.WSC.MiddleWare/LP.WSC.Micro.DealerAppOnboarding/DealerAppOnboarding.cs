@@ -333,6 +333,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 //    eNETTransactionCode = res.TransactionId;
                                 //}
 
+                                bool hasLostSIM = db.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced == true);
+
+
                                 DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                                 {
                                     MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -367,7 +370,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     IsNumberPaid = number.ServicePaymentId == null ? false : true,
                                     IsPlanPaid = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                                     PromotedESIM = true,
-                                    eNETTransactionCode = eNETTransactionCode
+                                    eNETTransactionCode = eNETTransactionCode,
+                                    HasLostSIM = hasLostSIM
 
                                 };
                                 if (bookedNumber.IsEsim)
@@ -1768,6 +1772,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //    eNETTransactionCode = res.TransactionId;
                     //}
 
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced == true);
+
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -1802,7 +1808,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
-                        eNETTransactionCode = eNETTransactionCode
+                        eNETTransactionCode = eNETTransactionCode,
+                        HasLostSIM = hasLostSIM
 
                     };
                     if (bookedNumber.IsEsim)
@@ -2985,7 +2992,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     return saveSelectedPlanResponse;
                 }
 
-                if (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
+                if (NumberPlansCanBeSelectedFromUser != 0 && selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
                 {
                     responseCode = 5;
                     LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
@@ -4331,19 +4338,35 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                     #region Update Customer CRM
                     string customerAddress = string.Empty;
+                    string governerate = string.Empty;
                     if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    {
+                        governerate = governorateAreas.Governorates.NameAr;
                         customerAddress += governorateAreas.Governorates.NameAr;
+                    }
                     else
+                    {
+                        governerate = governorateAreas.Governorates.Name;
                         customerAddress += governorateAreas.Governorates.Name;
-
+                    }
                     customerAddress += "-" + closest + "-" + Street;
                     if (!string.IsNullOrEmpty(user.CustomerID))
                     {
-                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        var updateCustomerRequest = new UpdateCustomerRequest()
                         {
-                            VATDetails = new VATDetails { City = closest },
-                            address = customerAddress
-                        });
+                            contactid = user.CustomerID,
+                            address = customerAddress,
+                            Governerate = governerate,
+                            Area = closest,
+                            BlockNumber = Block,
+                            BuildingNumber = Building,
+                            StreetName = Street
+                        };
+
+                        if (!string.IsNullOrEmpty(Floor))
+                            updateCustomerRequest.FloorNumber = Floor;
+
+                        CRMWrapper.UpdateCustomer(updateCustomerRequest);
                     }
                     #endregion
 
@@ -4480,6 +4503,63 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 {
                     responseCodeOut = -1;
                     return UploadCustomerImageResponseobj;
+                }
+            }
+        }
+
+        public booleanResult UpdateSimReplacement(string MSISDN, out int responseCodeOut)
+        {
+            booleanResult UpdateSimReplacementResponseobj = new booleanResult();
+
+            if (string.IsNullOrEmpty(MSISDN))
+            {
+                responseCodeOut = -2;//phone number is empty
+                return UpdateSimReplacementResponseobj;
+            }
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    if (number != null)
+                    {
+                        if (number.SimReplacementId == null)
+                        {
+                            responseCodeOut = -3;
+                            return UpdateSimReplacementResponseobj;
+                        }
+
+                        var sim = db.SimReplacement.FirstOrDefault(x => x.Id == number.SimReplacementId && x.IsActivated == true);
+
+
+                        if (sim == null)
+                        {
+                            responseCodeOut = -3;
+                            return UpdateSimReplacementResponseobj;
+                        }
+
+                        var simLog = db.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == number.ID);
+                        if (simLog != null)
+                        {
+                            simLog.IsReplaced = true;
+                            db.SaveChanges();
+                        }
+
+                        responseCodeOut = 0;
+                        return UpdateSimReplacementResponseobj;
+                    }
+                    else
+                    {
+                        responseCodeOut = -2;
+                        return UpdateSimReplacementResponseobj;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-UpdateSimReplacement", "MSISDN=" + MSISDN + ",ex=" + ex);
+                    responseCodeOut = -3;
+                    return UpdateSimReplacementResponseobj;
                 }
             }
         }

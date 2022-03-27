@@ -670,20 +670,36 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                 #region Update Customer CRM
                 string customerAddress = string.Empty;
+                string governerate = string.Empty;
                 if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                {
+                    governerate = governorateAreas.Governorates.NameAr;
                     customerAddress += governorateAreas.Governorates.NameAr;
+                }
                 else
+                {
+                    governerate = governorateAreas.Governorates.Name;
                     customerAddress += governorateAreas.Governorates.Name;
-
+                }
                 customerAddress += "-" + closest + "-" + Street;
                 Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (!string.IsNullOrEmpty(user.CustomerID))
                 {
-                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                    var updateCustomerRequest = new UpdateCustomerRequest()
                     {
-                        VATDetails = new VATDetails { City = closest },
-                        address = customerAddress
-                    });
+                        contactid = user.CustomerID,
+                        address = customerAddress,
+                        Governerate = governerate,
+                        Area = closest,
+                        BlockNumber = Block,
+                        BuildingNumber = Building,
+                        StreetName = Street
+                    };
+
+                    if (!string.IsNullOrEmpty(Floor))
+                        updateCustomerRequest.FloorNumber = Floor;
+
+                    CRMWrapper.UpdateCustomer(updateCustomerRequest);
                 }
                 #endregion
             }

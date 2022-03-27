@@ -26,6 +26,7 @@ using Gma.QrCodeNet.Encoding.Windows.Render;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 {
@@ -519,7 +520,59 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0 /*&& !servicePayment.IsServiceDelivered==true*/) //Ask Adham
                         {
-                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            bool result = ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (result && IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+
+                                if (number.IsMNP)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                            if (payment != null)
+                                            {
+                                                var amount = payment.Amount;
+                                                if (amount > 0)
+                                                {
+                                                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                    foreach (var item in prefixesList)
+                                                    {
+                                                        dict.Add(item[0], item[1]);
+                                                    }
+
+                                                    string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                    {
+                                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                    }
+
+                                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                    string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                    if (!string.IsNullOrEmpty(transactionId))
+                                                        eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         HttpClientContext.Add("ResponseCode", responseCode.ToString());

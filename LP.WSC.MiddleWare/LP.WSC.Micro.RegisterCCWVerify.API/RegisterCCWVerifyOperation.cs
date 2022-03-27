@@ -532,5 +532,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 return booleanResult;
             }
         }
+
+        public RegisterCreditCardWithVerificationResults CompleteOnboardingPayment(string CVV, int PaymentMethodId)
+        {
+            ResponseCode responseCode;
+            string Email = null;
+            var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return RegisterCreditCardWithVerificationResults;
+            }
+            string MSISDN = ClientContext.Instance["MSISDN"];
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.CompleteOnboardingPayment(CVV, PaymentMethodId, regId, out responseCode);
+            if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            return RegisterCreditCardWithVerificationResults;
+        }
     }
 }

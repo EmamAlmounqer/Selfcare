@@ -688,6 +688,35 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             return Response;
         }
 
+        public booleanResult UpdateSimReplacement(string MSISDN)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.UpdateSimReplacement(MSISDN, out responseCode);
+            string errorMsg = Response.Response.ErrorMessage;
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoSimReplacementRequest].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
     }
 }
 

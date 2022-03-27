@@ -61,5 +61,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "UploadCustomerImage")]
         booleanResult UploadCustomerImage(string Email, IdentityImageType ImageType, string ImageBase64);
+
+        [OperationContract(Name = "UpdateSimReplacement")]
+        booleanResult UpdateSimReplacement(string MSISDN);
     }
 }

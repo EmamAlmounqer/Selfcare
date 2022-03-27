@@ -44,7 +44,7 @@ namespace LP.WSC.Core.eNETIntegration
 
     public class eNETTransactionInitialRequest
     {
-        public double Amount { get; set; }
+        public decimal Amount { get; set; }
         public string MSISDN { get; set; }
         public int DonorId { get; set; }
     }
