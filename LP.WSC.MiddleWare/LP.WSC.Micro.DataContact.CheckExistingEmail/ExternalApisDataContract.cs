@@ -1906,9 +1906,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         Accepted = 5,
 
-
         [EnumMember]
         Submitted = 6,
+
+        [EnumMember]
+        SendSMS = 7,
+
+        [EnumMember]
+        SMSReceived = 8,
+
+        [EnumMember]
+        ActivationFailed = 9,
 
     }
     [Serializable]
@@ -1961,7 +1969,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string DocumentId { get; set; }
     }
 
-    public  class CustomerAddress
+    public class CustomerAddress
     {
         public int GovernorateID { get; set; }
         public int AreaID { get; set; }
@@ -2060,14 +2068,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public DeliveryDetails DeliveryDetails { set; get; }
 
-        
+
 
     }
 
 
-   
 
-   [Serializable]
+
+    [Serializable]
     [DataContract]
     public class DeliveryCoordinates
     {
@@ -2077,7 +2085,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public double latitude { set; get; }
 
-        
+
 
 
     }

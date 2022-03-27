@@ -6,12 +6,14 @@ using System;
 using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
+using System.Configuration;
 
 namespace LP.WSC.Micro.ExternalApis
 {
     public class ExternalApisOperation
     {
         ExternalApis ExternalApisObj = new ExternalApis();
+        private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
         {
@@ -1278,14 +1280,36 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
                         case 7:
+                            HttpClientContext.Add("ResponseCode", "SendSMS");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 9:
+                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            if (UpdateBookedNumberStatus.MNPRetryCounter <= MNPNumberOfRetries)
+                            {
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Pending;
+                                UpdateBookedNumberStatus.MNPRetryCounter += 1;
+                            }
+                            else
+                            {
+                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                UpdateBookedNumberStatus.BookingStatus = 0;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Cancel;
+                            }
                             break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
+
+
 
                     db.SaveChanges();
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
