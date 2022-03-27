@@ -280,34 +280,34 @@ namespace LP.WSC.Micro.PACI.Controllers
         }
 
 
-        [HttpPost]
-        [ResponseType(typeof(bool))]
-        [Route("ClientCallBackPACI2")]
-        public IHttpActionResult PACICallback2([FromUri] string Id, [FromBody] dynamic request)
-        {
-            try
-            {
-                LP.WSC.Core.Logs.Logs.Information("Test" + Id, "PACICallback", null);
+        //[HttpPost]
+        //[ResponseType(typeof(bool))]
+        //[Route("ClientCallBackPACI2")]
+        //public IHttpActionResult PACICallback2([FromUri] string Id, [FromBody] dynamic request)
+        //{
+        //    try
+        //    {
+        //        LP.WSC.Core.Logs.Logs.Information("Test" + Id, "PACICallback", null);
 
-                bool returnParam = false;
-                var param = new Dictionary<string, object>();
-                param.Add("Id", Id);
-                param.Add("request", request);
-                var outParam = new Dictionary<string, object>();
-                outParam.Add("test", "testtttt");
+        //        bool returnParam = false;
+        //        var param = new Dictionary<string, object>();
+        //        param.Add("Id", Id);
+        //        param.Add("request", request);
+        //        var outParam = new Dictionary<string, object>();
+        //        outParam.Add("test", "testtttt");
 
-                using (Audit audit = new Audit(param, () => returnParam))
-                {
-                    audit.NotifyOutputParameters(outParam, "", "ClientCallBackPACI");
-                }
+        //        using (Audit audit = new Audit(param, () => returnParam))
+        //        {
+        //            audit.NotifyOutputParameters(outParam, "", "ClientCallBackPACI");
+        //        }
 
-                return Ok(true);
-            }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Information("Error" + Id, "PACICallback", null);
-                return Ok(true);
-            }
-        }
+        //        return Ok(true);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LP.WSC.Core.Logs.Logs.Information("Error" + Id, "PACICallback", null);
+        //        return Ok(true);
+        //    }
+        //}
     }
 }

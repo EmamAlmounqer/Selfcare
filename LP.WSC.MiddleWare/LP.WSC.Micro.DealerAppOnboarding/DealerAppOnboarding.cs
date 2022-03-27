@@ -3525,7 +3525,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         CustomerId = newreg.CustomerID;
                         AccountNumber = newreg.AccountNumber;
                         newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
-                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { emailaddress = email, contactid = CustomerId, mobilephone = contactNumber });
+                        //CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { emailaddress = email, contactid = CustomerId, mobilephone = contactNumber });
                         responseCode = 0;
                         db.SaveChanges();
                         return CustomerId;
@@ -4142,6 +4142,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     {
                         var userIdentityObj = new DataAccess.UserIdentity
                         {
+                            CreationDate = DateTime.Now,
                             IDNumber = IDNumber,
                             IDType = IDType,
                             FirstName = FirstName,
@@ -4189,25 +4190,25 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     }
 
 
-                    #region Update Customer CRM
-                    if (!string.IsNullOrEmpty(user.CustomerID))
-                    {
-                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
-                        {
-                            contactid = user.CustomerID,
-                            emailaddress = user.Email,
-                            mobilephone = ContactNumber,
-                            firstname = FirstName,
-                            lastname = LastName,
-                            idnumber = IDNumber,
-                            idtype = IDType.ToString(),
-                            nationality = NationalityName,
-                            GenderCode = Gender.GetValueOrDefault().ToString(),
-                            birthdate = DateOfBirth,
-                            expirydate = ExpiryDate
-                        });
-                    }
-                    #endregion
+                    //#region Update Customer CRM
+                    //if (!string.IsNullOrEmpty(user.CustomerID))
+                    //{
+                    //    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                    //    {
+                    //        contactid = user.CustomerID,
+                    //        emailaddress = user.Email,
+                    //        mobilephone = ContactNumber,
+                    //        firstname = FirstName,
+                    //        lastname = LastName,
+                    //        idnumber = IDNumber,
+                    //        idtype = IDType.ToString(),
+                    //        nationality = NationalityName,
+                    //        GenderCode = Gender.GetValueOrDefault().ToString(),
+                    //        birthdate = DateOfBirth,
+                    //        expirydate = ExpiryDate
+                    //    });
+                    //}
+                    //#endregion
 
                     responseCodeOut = 0;
                     return PaymentResponseobj;
@@ -4336,39 +4337,39 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                     db.SaveChanges();
 
-                    #region Update Customer CRM
-                    string customerAddress = string.Empty;
-                    string governerate = string.Empty;
-                    if (Regex.IsMatch(Area, @"\p{IsArabic}"))
-                    {
-                        governerate = governorateAreas.Governorates.NameAr;
-                        customerAddress += governorateAreas.Governorates.NameAr;
-                    }
-                    else
-                    {
-                        governerate = governorateAreas.Governorates.Name;
-                        customerAddress += governorateAreas.Governorates.Name;
-                    }
-                    customerAddress += "-" + closest + "-" + Street;
-                    if (!string.IsNullOrEmpty(user.CustomerID))
-                    {
-                        var updateCustomerRequest = new UpdateCustomerRequest()
-                        {
-                            contactid = user.CustomerID,
-                            address = customerAddress,
-                            Governerate = governerate,
-                            Area = closest,
-                            BlockNumber = Block,
-                            BuildingNumber = Building,
-                            StreetName = Street
-                        };
+                    //#region Update Customer CRM
+                    //string customerAddress = string.Empty;
+                    //string governerate = string.Empty;
+                    //if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    //{
+                    //    governerate = governorateAreas.Governorates.NameAr;
+                    //    customerAddress += governorateAreas.Governorates.NameAr;
+                    //}
+                    //else
+                    //{
+                    //    governerate = governorateAreas.Governorates.Name;
+                    //    customerAddress += governorateAreas.Governorates.Name;
+                    //}
+                    //customerAddress += "-" + closest + "-" + Street;
+                    //if (!string.IsNullOrEmpty(user.CustomerID))
+                    //{
+                    //    var updateCustomerRequest = new UpdateCustomerRequest()
+                    //    {
+                    //        contactid = user.CustomerID,
+                    //        address = customerAddress,
+                    //        Governerate = governerate,
+                    //        Area = closest,
+                    //        BlockNumber = Block,
+                    //        BuildingNumber = Building,
+                    //        StreetName = Street
+                    //    };
 
-                        if (!string.IsNullOrEmpty(Floor))
-                            updateCustomerRequest.FloorNumber = Floor;
+                    //    if (!string.IsNullOrEmpty(Floor))
+                    //        updateCustomerRequest.FloorNumber = Floor;
 
-                        CRMWrapper.UpdateCustomer(updateCustomerRequest);
-                    }
-                    #endregion
+                    //    CRMWrapper.UpdateCustomer(updateCustomerRequest);
+                    //}
+                    //#endregion
 
 
                     responseCodeOut = 0;

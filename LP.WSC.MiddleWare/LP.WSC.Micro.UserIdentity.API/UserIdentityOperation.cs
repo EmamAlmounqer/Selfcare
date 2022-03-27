@@ -122,6 +122,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                 {
                     var userIdentityObj = new DataAccess.UserIdentity
                     {
+                        CreationDate = DateTime.Now,
                         IDNumber = IDNumber,
                         IDType = IDType,
                         FirstName = FirstName,
