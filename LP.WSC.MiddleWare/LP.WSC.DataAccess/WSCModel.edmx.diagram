@@ -366,6 +366,7 @@
         <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
         <EntityTypeShape EntityType="WSCModel.PACIRequests" Width="1.5" PointX="5.25" PointY="129.75" />
         <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" />
+        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="30.375" PointY="26.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

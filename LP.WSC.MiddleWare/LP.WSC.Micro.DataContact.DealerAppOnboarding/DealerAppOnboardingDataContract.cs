@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public string Building { get; set; }
         public string Floor { get; set; }
         public string Direction { get; set; }
-        
+
     }
 
     [Serializable]
@@ -715,6 +715,15 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         Accepted = 5,
         [EnumMember]
         Submitted = 6,
+
+        [EnumMember]
+        SendSMS = 7,
+
+        [EnumMember]
+        SMSReceived = 8,
+
+        [EnumMember]
+        ActivationFailed = 9,
 
     }
 
