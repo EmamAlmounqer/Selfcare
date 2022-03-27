@@ -46,7 +46,9 @@ namespace LP.WSC.Micro.Deactivation.API
                 catch (Exception ex)
                 {
 
-                    throw;
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-GetReasons", "ErrorMessage=" + ex.Message, null);
+                    oReasonsResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return oReasonsResponse;
                 }
             }
             else
@@ -106,8 +108,9 @@ namespace LP.WSC.Micro.Deactivation.API
                             }
                             catch (Exception ex)
                             {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-RequestOTP", "ErrorMessage=" + ex.Message , null);
-                                throw;
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-RequestOTP", "ErrorMessage=" + ex.Message, null);
+                                oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                return oRequestOTPResponse;
                             }
                         }
                         else
@@ -161,13 +164,18 @@ namespace LP.WSC.Micro.Deactivation.API
                                     var oRequest = client.SelfCareSIMTermination(oTerminationRequest);
                                     if (oRequest.IsSuccess)
                                     {
-                                        if ((string)HttpClientContext.Get("APISessionId") != null)
+                                        NotificationEngine notification = new NotificationEngine();
+                                        List<EventParam> parameterList = new List<EventParam>();
+                                        parameterList = new List<EventParam>();
+                                        notification.CallNotification("Deactivation/Confirm", oBooked_Numbers.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+
+                                        if (!(db.Booked_Numbers.Any(x => x.RegId == oBooked_Numbers.RegId && x.BookedNumber != MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(e => e.RegID == oBooked_Numbers.RegId)))
                                         {
-                                            CommonSession.ClearSessionsDB((string)HttpClientContext.Get("APISessionId"));
+                                            if ((string)HttpClientContext.Get("APISessionId") != null)
+                                            {
+                                                CommonSession.ClearSessionsDB((string)HttpClientContext.Get("APISessionId"));
+                                            }
                                         }
-                                            //CommonSession.ClearAllDbSessionsESB(new WSCEntities(), oBooked_Numbers.Email);
-                                            //CommonSession.ClearAllDbSessions();
-                                            CommonUtilites.UpdateNotification((int)oBooked_Numbers.RegId, "", "UnRegister");
                                         oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return oConfirmResponse;
                                     }
@@ -231,7 +239,8 @@ namespace LP.WSC.Micro.Deactivation.API
                             catch (Exception ex)
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-Confirm", "ErrorMessage=" + ex.Message, null);
-                                throw;
+                                oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                return oConfirmResponse;
                             }
 
                         }
@@ -254,53 +263,6 @@ namespace LP.WSC.Micro.Deactivation.API
                 return oConfirmResponse;
             }
 
-        }
-
-        internal booleanResult LogOutSession(string sessionId)
-        {
-            string ChannelID = HttpClientContext.Get("ChannelID");
-            using (WSCEntities db = new WSCEntities())
-            {
-                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null)?.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId").APIValue;
-                if (userRegid != null)
-                {
-
-
-                    int userRegidInt = int.Parse(userRegid);
-
-                    List<Booked_Numbers> _bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == userRegidInt && x.ReservationStatus == 1).ToList();
-                    if (_bookedNumbers != null && _bookedNumbers.Count > 0)
-                    {
-
-                        foreach (Booked_Numbers _bookedNumber in _bookedNumbers)
-                        {
-                            IRestResponse response = null;
-                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
-                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                            request.AddHeader("Channelid", ChannelID);
-                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                            request.AddParameter("MSISDN", _bookedNumber.BookedNumber, ParameterType.QueryString);
-
-                            response = client1.Execute(request);
-
-                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-                        }
-
-                    }
-                }
-
-            }
-
-            CommonSession.ClearSessionsDB(sessionId);
-            ClientContext.ClearSession(sessionId);
-            ValidationMsg validationMsg = new ValidationMsg();
-            return new booleanResult() { Response = validationMsg[ResponseCode.Success].Result };
         }
 
     }

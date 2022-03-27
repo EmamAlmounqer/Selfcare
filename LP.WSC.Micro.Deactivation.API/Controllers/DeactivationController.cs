@@ -11,6 +11,10 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
 {
     public class DeactivationController : ApiControllerMaster
     {
+        #region API Response
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Reasons")]
         [HttpGet]
         public ReasonsResponse GetReasons()
@@ -85,6 +89,11 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
             }
         }
 
+        #region API Response
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("RequestOTP")]
         [HttpPost]
         public RequestOTPResponse RequestOTP(string MSISDN, string ReasonId)
@@ -159,6 +168,18 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
             }
         }
 
+        #region API Response
+        [APIResponse(-7043, "Invalid input_value.")]
+        [APIResponse(-7118, "Invalid OTP.")]
+        [APIResponse(-7076, "Verification code has been expired.")]
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-7272, "Port In Process Not Completed.")]
+        [APIResponse(-7273, "Not Valid Subscription Type For Termination.")]
+        [APIResponse(-7135, "Not Valid In Nobill.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-29, "General error.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
         [Route("Confirm")]
         [HttpPost]
         public ConfirmResponse Confirm(string MSISDN, string OTP, string ReasonId)
