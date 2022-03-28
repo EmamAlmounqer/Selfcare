@@ -13,6 +13,7 @@ namespace LP.WSC.Micro.ExternalApis
     public class ExternalApisOperation
     {
         ExternalApis ExternalApisObj = new ExternalApis();
+        
         private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
@@ -1290,7 +1291,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 9:
                             HttpClientContext.Add("ResponseCode", "ActivationFailed");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (UpdateBookedNumberStatus.MNPRetryCounter <= MNPNumberOfRetries)
+                            if (UpdateBookedNumberStatus.MNPRetryCounter < MNPNumberOfRetries)
                             {
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Pending;
                                 UpdateBookedNumberStatus.MNPRetryCounter += 1;
