@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.PACI.API
                                 #region "UserIdentity"
                                 var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
                                 var personalData = request.PACIData.MIDAuthSignResponse.PersonalData;
-                                string fullName = personalData.FullNameEn;
+                                //string fullName = personalData.FullNameEn;
                                 int identityID = 0;
                                 string closest = string.Empty;
                                 string customerAddress = string.Empty;
@@ -209,10 +209,10 @@ namespace LP.WSC.Micro.PACI.API
                                     identityID = identity.ID;
                                     identity.IDNumber = personalData.CivilID;
                                     identity.IDType = (int)IdType.CivilID;
-                                    identity.FirstName = fullName.Split(' ')[0];
-                                    identity.SecondName = fullName.Split(' ')[1];
+                                    identity.FirstName = personalData.FullNameEn;
+                                    identity.SecondName = string.Empty;
                                     identity.ThirdName = string.Empty;
-                                    identity.LastName = fullName.Split(' ')[2];
+                                    identity.LastName = string.Empty;
                                     identity.NationalityID = personalData.NationalityEn;
                                     identity.NationalityName = personalData.NationalityEn;
                                     identity.DateOfBirth = Convert.ToDateTime(personalData.BirthDate);
@@ -228,12 +228,13 @@ namespace LP.WSC.Micro.PACI.API
                                     var userIdentityObj = new DataAccess.UserIdentity
                                     {
                                         RegId = regId,
+                                        CreationDate = DateTime.Now,
                                         IDNumber = personalData.CivilID,
                                         IDType = (int)IdType.CivilID,
-                                        FirstName = fullName.Split(' ')[0],
-                                        SecondName = fullName.Split(' ')[1],
+                                        FirstName = personalData.FullNameEn,
+                                        SecondName = string.Empty,
                                         ThirdName = string.Empty,
-                                        LastName = fullName.Split(' ')[2],
+                                        LastName = string.Empty,
                                         NationalityID = personalData.NationalityEn,
                                         NationalityName = personalData.NationalityEn,
                                         DateOfBirth = Convert.ToDateTime(personalData.BirthDate),
@@ -351,8 +352,8 @@ namespace LP.WSC.Micro.PACI.API
                                         contactid = user.CustomerID,
                                         emailaddress = user.Email,
                                         mobilephone = personalData.MobileNumber,
-                                        firstname = fullName.Split(' ')[0],
-                                        lastname = fullName.Split(' ')[2],
+                                        firstname = personalData.FullNameEn,
+                                        lastname = string.Empty,
                                         idnumber = request.PACIData.MIDAuthSignResponse.PersonalData.CivilID,
                                         idtype = ((int)IdType.CivilID).ToString(),
                                         nationality = personalData.NationalityEn,
@@ -361,7 +362,7 @@ namespace LP.WSC.Micro.PACI.API
                                         expirydate = Convert.ToDateTime(personalData.CardExpiryDate)
                                     };
 
-                                    if(personalData.Address != null)
+                                    if (personalData.Address != null)
                                     {
                                         updateCustomerRequest.address = customerAddress;
                                         updateCustomerRequest.Governerate = personalData.Address.Governerate;
@@ -430,7 +431,10 @@ namespace LP.WSC.Micro.PACI.API
                         InitiateAuthRequestPNResponseCallBack responseObj = JsonConvert.DeserializeObject<InitiateAuthRequestPNResponseCallBack>(PACIRequest.Response);
                         if (responseObj.errorObj.errorNumber == 0)
                         {
-                            Result.Status = (int)PACIStatus.Success;
+                            if (responseObj.PACIData.MIDAuthSignResponse.ResultDetails.ResultCode == "1")
+                                Result.Status = (int)PACIStatus.Success;
+                            else
+                                Result.Status = (int)PACIStatus.Failed;
                         }
                         else
                         {

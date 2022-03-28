@@ -846,7 +846,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 {"Gender", Gender },
                 {"Signature", Signature },
                 {"PACINumber", PACINumber },
-                {"ContactNumber", ContactNumber }
+                {"ContactNumber", ContactNumber },
+                {"provider", provider }
             };
 
             booleanResult returnParam = new booleanResult();
