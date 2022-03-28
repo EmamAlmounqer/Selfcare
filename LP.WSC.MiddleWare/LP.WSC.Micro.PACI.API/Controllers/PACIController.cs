@@ -105,7 +105,6 @@ namespace LP.WSC.Micro.PACI.Controllers
             }
         }
 
-
         [Route("StatusPACI")]
         [HttpGet]
         public StatusPACIResponse StatusPACI()
