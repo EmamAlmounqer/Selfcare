@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.ExternalApis</RootNamespace>
     <AssemblyName>LP.WSC.Micro.ExternalApis</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -1042,7 +1042,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>60286</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60520/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.ExternalApis</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
           <IISAppRootUrl>http://localhost:60520/</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
