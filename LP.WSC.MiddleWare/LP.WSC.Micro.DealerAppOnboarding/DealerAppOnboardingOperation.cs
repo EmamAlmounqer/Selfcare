@@ -545,10 +545,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             }
-            else if (Response != null && responseCode == 2)
-                Response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
-            else if (Response != null && responseCode == 4)
-                Response.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
