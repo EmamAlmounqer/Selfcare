@@ -527,7 +527,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                             if (result && IseNET)
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+                                //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 if (number.IsMNP)
                                 {

@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
         private static string Response_Code = System.Configuration.ConfigurationManager.AppSettings["NOBILL_Response_Code"];
         private static string DeliveryFees = System.Configuration.ConfigurationManager.AppSettings["DELIVERY_FEES"];
         private string DefaultSearchPattern = System.Configuration.ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
+        private string NumPrefix = System.Configuration.ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
         private int cancelResID = (int)ReservationType.cancel;
         private int autCancelResID = (int)ReservationType.autoCancel;
         private int refunded = (int)ReservationType.Return;
@@ -55,7 +56,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             if (!MSISDN.StartsWith(COUNTRY_CODE))
                 MSISDN = COUNTRY_CODE + MSISDN;
             string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE)?MSISDN.Remove(0,3):MSISDN;
-            MSISDN_returnFromNobill="0"+MSISDN_returnFromNobill;
+            MSISDN_returnFromNobill=NumPrefix +MSISDN_returnFromNobill;
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers BookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
@@ -239,7 +240,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     AvailableNumbers AvailableNumber = new AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = DeliveryFees;
@@ -259,7 +260,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
             }
 

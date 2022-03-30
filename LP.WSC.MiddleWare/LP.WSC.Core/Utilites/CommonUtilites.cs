@@ -72,6 +72,7 @@ namespace LP.WSC.Core.Utilites
         public static string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
         public static string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
         public static string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+        private static string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
 
         #region =============== Members ================
@@ -470,7 +471,7 @@ namespace LP.WSC.Core.Utilites
             }
             #endregion Replacement if Arabic Template
 
-            NMSISDN = "0" + NMSISDN.Substring(3);
+            NMSISDN = NumPrefix + NMSISDN.Substring(3);
             string[] myArray = new string[NMSISDN.Length];
             for (int i = 0; i < NMSISDN.Length; i++)
             {
@@ -603,7 +604,7 @@ namespace LP.WSC.Core.Utilites
             }
             #endregion Replacement if Arabic Template
 
-            NMSISDN = "0" + NMSISDN.Substring(3);
+            NMSISDN = NumPrefix + NMSISDN.Substring(3);
 
 
             #region replace Numbers
