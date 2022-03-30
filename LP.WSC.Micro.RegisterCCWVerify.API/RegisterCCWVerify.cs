@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
-using LP.WSC.Micro.ExternalApis;
+
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.NBO.DeliveryInformation.API;
 using LP.WSC.Micro.RechargeAccountBalance;

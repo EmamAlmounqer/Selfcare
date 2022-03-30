@@ -33,6 +33,9 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
             SubscribtionData subscribtionDetails = null;
             using (WSCEntities db = new WSCEntities())
             {
+                if (!string.IsNullOrEmpty(voucherCode))
+                    voucherCode = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(voucherCode);
+
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegId);
                 if (bookednumber == null)

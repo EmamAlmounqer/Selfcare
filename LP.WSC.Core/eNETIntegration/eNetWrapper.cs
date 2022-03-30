@@ -165,8 +165,6 @@ namespace LP.WSC.Core.eNETIntegration
             return transactionConfirmationResponse;
         }
 
-
-
         public static eNETTransactionResponse TransactionByMSISDN(eNETTransactionByMSISDNRequest transactionByMSISDN)
         {
             eNETTransactionResponse accountTransactionResponse = new eNETTransactionResponse();
