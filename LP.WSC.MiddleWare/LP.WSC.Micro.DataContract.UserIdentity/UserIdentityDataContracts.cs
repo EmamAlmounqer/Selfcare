@@ -127,7 +127,9 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         [EnumMember]
         CivilID = 2,
         [EnumMember]
-        GCCId = 3
+        GCCId = 3,
+        [EnumMember]
+        Bedon = 4
     }
 
     [Serializable]

@@ -1941,6 +1941,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         responseCode = 14;
                         return false;
                     }
+
                     //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                     List<@params> param = new List<@params>();
                     string Url = string.Empty;
@@ -2377,6 +2378,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                 if (registrationTbl != null)
                 {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
+
                     Booked_Numbers number = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && x.RegId == registrationTbl.ID && x.ReservationStatus == 1).OrderByDescending(x => x.ReservationTime).FirstOrDefault();
 
                     if (number != null)
@@ -4224,31 +4230,31 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         return UploadCustomerImageResponseobj;
                     }
 
-                    string DocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
-                    {
-                        Base64 = ImageBase64,
-                        FileName = "image_" + regId,
-                        Extention = "jpg",
-                        Tags = new List<string>() { "UID", "CONTACTID" }
-                    }).DocumentId;
+                    //string DocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                    //{
+                    //    Base64 = ImageBase64,
+                    //    FileName = "image_" + regId,
+                    //    Extention = "jpg",
+                    //    Tags = new List<string>() { "UID", "CONTACTID" }
+                    //}).DocumentId;
 
-                    if (string.IsNullOrEmpty(DocumentId))
-                    {
-                        responseCodeOut = -6;
-                        return UploadCustomerImageResponseobj;
-                    }
+                    //if (string.IsNullOrEmpty(DocumentId))
+                    //{
+                    //    responseCodeOut = -6;
+                    //    return UploadCustomerImageResponseobj;
+                    //}
 
                     if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)ImageType))
                     {
                         IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)ImageType);
-                        image.Base64String = DocumentId;
+                        image.Base64String = ImageBase64;
                     }
                     else
                     {
                         db.IdentityImages.Add(new IdentityImages()
                         {
                             Type = (int)ImageType,
-                            Base64String = DocumentId,
+                            Base64String = ImageBase64,
                             UserIdentityID = userIdentity.ID
                         });
                     }

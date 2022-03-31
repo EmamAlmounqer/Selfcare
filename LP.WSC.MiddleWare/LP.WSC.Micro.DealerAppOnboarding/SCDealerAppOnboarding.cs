@@ -11,6 +11,7 @@ using RestSharp;
 using System.Configuration;
 using Newtonsoft.Json;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.SessionsManagement;
 //using LP.WSC.Micro.DataContact.ExternalApis.SREServes;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
@@ -28,6 +29,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
             { "Email", Email }};
+
             OnboardingDetailsResponse returnParam = new OnboardingDetailsResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -37,7 +39,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetOnboardingDetails(Email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetOnboardingDetails");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetOnboardingDetails");
                     return returnParam;
 
                     //returnParam.BookedNumber = new List<BookedNumberV2>();
@@ -99,7 +101,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetCustomerDetails(Email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetCustomerDetails");
                     return returnParam;
 
 
@@ -160,7 +162,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetSavedPlan(MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetSavedPlan");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetSavedPlan");
                     return returnParam;
 
                     //returnParam.Plan = new Plan();
@@ -220,7 +222,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetUserBookedNumbersV2(Email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetUserBookedNumbers");
                     return returnParam;
                     //returnParam.ListResult = new List<BookedNumberV2>();
 
@@ -279,7 +281,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetRandomNumber(email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetRandomNumber");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetRandomNumber");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -332,7 +334,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.NumberReservation(Email, MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "NumberReservation");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_NumberReservation");
                     return returnParam;
                     //returnParam.bookingCode = string.Empty;
                     //returnParam.ReservationDate = string.Empty;
@@ -389,7 +391,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.VanityDetails(Email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "VanityDetails");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_VanityDetails");
                     return returnParam;
 
                     //returnParam.VanityDetailsDataContracts.Add(new VanityDetailsData());
@@ -446,7 +448,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.CommitReservation(Email, MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "CommitReservation");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_CommitReservation");
                     return returnParam;
 
 
@@ -503,7 +505,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.CancelReservation(Email, MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "CancelReservation");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_CancelReservation");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -559,7 +561,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.SaveSelectedPlan(Email, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlan");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_SaveSelectedPlan");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -615,7 +617,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.MNPSubmitFormAndVerify(Email, process, MNPNumber, ContactNumber, OperatorId, OTP);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "MNPSubmitFormAndVerify");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_MNPSubmitFormAndVerify");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -677,7 +679,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.Register(email, contactNumber, productCode);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "RegisterWithContact");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_RegisterWithContact");
                     return returnParam;
                     //returnParam.AccountNo = string.Empty;
                     //returnParam.CustomerId = string.Empty;
@@ -735,7 +737,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.Payment(email, transactionID);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Payment");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_Payment");
                     return returnParam;
                 }
                 catch (FaultException ex)
@@ -777,6 +779,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             var param = new Dictionary<string, object> { };
             List<GovernoratesAreasResponse> returnParam = new List<GovernoratesAreasResponse>();
 
+            //ClientContext.Instance["RegId"] = "15";
+
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 ResponseResult ListResult = new ResponseResult();
@@ -786,7 +790,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.GetGovernoratesAreas(out ListResult);
                     outParam.Add("ListResult", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetGovernoratesAreas");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_GetGovernoratesAreas");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -857,9 +861,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 try
                 {
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
-                    returnParam = opration.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature,provider, PACINumber, ContactNumber);
+                    returnParam = opration.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, provider, PACINumber, ContactNumber);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SaveCustomerIdentity");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_SaveCustomerIdentity");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -925,7 +929,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.SubmitAddress(Email, GovernorateID, AreaID, Area, Block, Street, Building, Floor, Direction);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SaveCustomerAddress");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_SaveCustomerAddress");
                     return returnParam;
 
                     //returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -986,7 +990,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.UploadCustomerImage(Email, ImageType, ImageBase64);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "UploadCustomerImage");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_UploadCustomerImage");
                     return returnParam;
                 }
                 catch (FaultException ex)
@@ -1038,7 +1042,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     DealerAppOnboardingOperation opration = new DealerAppOnboardingOperation();
                     returnParam = opration.UpdateSimReplacement(MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "UpdateSimReplacement");
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_UpdateSimReplacement");
                     return returnParam;
                 }
                 catch (FaultException ex)

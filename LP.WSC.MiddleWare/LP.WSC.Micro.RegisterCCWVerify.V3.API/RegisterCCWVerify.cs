@@ -423,7 +423,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     }
 
                                     //new chnage for svaed creditcard 
-                                    if (IsSavedCardId == false && servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                                    if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment))
                                     {
                                         //double Appversion = Convert.ToDouble(HttpClientContext.Get("AppVersion"));
                                         //if(Appversion!=0 && Appversion <= 2.11) paymentsManagement.SaveCreditCard_Payfort_ForOldVirgin_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");

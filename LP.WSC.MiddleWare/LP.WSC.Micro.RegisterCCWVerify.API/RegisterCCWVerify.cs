@@ -769,7 +769,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     }
 
                                     //new chnage for svaed creditcard 
-                                    if (IsSavedCardId == false && servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                                    if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment))
                                     {
                                         //double Appversion = Convert.ToDouble(HttpClientContext.Get("AppVersion"));
                                         //if(Appversion!=0 && Appversion <= 2.11) paymentsManagement.SaveCreditCard_Payfort_ForOldVirgin_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -911,7 +911,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (result && IseNET)
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId  && (x.ReservationStatus==(int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus==0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 if (number.IsMNP)
                                 {
@@ -3127,11 +3127,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.NoReservedNumber;
                         return CreditCard;
                     }
-                    if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
-                    {
-                        responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
-                        return CreditCard;
-                    }
+
+
+                    //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                    //{
+                    //    responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                    //    return CreditCard;
+                    //}
                     if (number != null)
                     {
                         if (initialToChangeNumber == null)
@@ -3227,7 +3229,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
                         }
-                        
+
 
                     }
 
@@ -3568,7 +3570,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
                         }
-                       
+
 
                     }
 
