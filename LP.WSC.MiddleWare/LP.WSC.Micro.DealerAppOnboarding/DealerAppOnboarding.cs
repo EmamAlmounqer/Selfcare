@@ -1566,6 +1566,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
                                 RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
                                 responseCode = 0;
