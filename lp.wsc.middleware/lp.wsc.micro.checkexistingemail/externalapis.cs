@@ -1276,6 +1276,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 RandomNumbers.UserIP = "10.10.10.10";
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
+                                RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
                                 responseCode = 0;
