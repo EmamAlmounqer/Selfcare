@@ -44,6 +44,12 @@ namespace LP.WSC.Micro.DataContract.MNP
 
         [DataMember]
         public string SubmitDate { set; get; }
+
+        [DataMember]
+        public string Code { set; get; }
+
+        [DataMember]
+        public string Message { set; get; }
     }
     [Serializable]
     [DataContract]

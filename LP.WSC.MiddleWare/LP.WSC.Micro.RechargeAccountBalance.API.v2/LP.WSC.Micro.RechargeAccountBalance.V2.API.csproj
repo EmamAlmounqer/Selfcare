@@ -78,6 +78,9 @@
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="RestSharp">
+      <HintPath>..\External\Dlls\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -307,6 +310,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj">
       <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>
       <Name>LP.WSC.Micro.DataContract.RechargeAccountBalance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
+      <Project>{94B352D0-3D6E-417A-92BB-80BD8E7EEA3D}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

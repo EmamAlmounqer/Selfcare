@@ -436,6 +436,10 @@
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
+      <Project>{94B352D0-3D6E-417A-92BB-80BD8E7EEA3D}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572CC5DD-2895-48C1-98EE-E3749BCE14B7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
