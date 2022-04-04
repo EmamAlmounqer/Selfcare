@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/DataAccess.Models" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Digital.Pre.Prod/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
   <xs:complexType name="ArrayOfErrorLog">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ErrorLog" nillable="true" type="tns:ErrorLog" />

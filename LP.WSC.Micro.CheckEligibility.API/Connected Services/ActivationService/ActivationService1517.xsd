@@ -1,8 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Digital.Pre.Prod/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Digital.Pre.Prod/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Digital.Pre.Prod/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:complexType name="SelfCareTerminationRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OTP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TerminationReasonId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SelfCareTerminationRequest" nillable="true" type="tns:SelfCareTerminationRequest" />
+  <xs:complexType name="SelfCareSIMTerminationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ResponseCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ResponseMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SelfCareSIMTerminationResponse" nillable="true" type="tns:SelfCareSIMTerminationResponse" />
   <xs:complexType name="MNPPortIn">
     <xs:sequence>
       <xs:element minOccurs="0" name="ContactNumber" nillable="true" type="xs:string" />
@@ -25,6 +42,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ESIMData" nillable="true" type="tns:ESIMData" />
+  <xs:complexType name="ArrayOfDealerRightsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DealerRightsDTO" nillable="true" type="tns:DealerRightsDTO" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDealerRightsDTO" nillable="true" type="tns:ArrayOfDealerRightsDTO" />
+  <xs:complexType name="DealerRightsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DealerRightsDTO" nillable="true" type="tns:DealerRightsDTO" />
   <xs:complexType name="ArrayOfSubscription">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="Subscription" nillable="true" type="tns:Subscription" />
@@ -107,6 +137,7 @@
   <xs:element name="ArrayOfVanityRatePlan" nillable="true" type="tns:ArrayOfVanityRatePlan" />
   <xs:complexType name="VanityRatePlan">
     <xs:sequence>
+      <xs:element minOccurs="0" name="IsPrePaid" type="xs:boolean" />
       <xs:element minOccurs="0" name="RatePlanId" type="xs:int" />
       <xs:element minOccurs="0" name="RatePlanNameAR" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RatePlanNameEN" nillable="true" type="xs:string" />
@@ -175,4 +206,92 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="CheckEligibilityServiceByMSISDNResponse" nillable="true" type="tns:CheckEligibilityServiceByMSISDNResponse" />
+  <xs:complexType name="ArrayOfNumberInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NumberInfo" nillable="true" type="tns:NumberInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNumberInfo" nillable="true" type="tns:ArrayOfNumberInfo" />
+  <xs:complexType name="NumberInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BrandId" type="xs:int" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NumberInfo" nillable="true" type="tns:NumberInfo" />
+  <xs:complexType name="OTPRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookingCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BrandId" type="xs:int" />
+      <xs:element minOccurs="0" name="CallerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsPortInActivation" type="xs:boolean" />
+      <xs:element minOccurs="0" name="KitCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewOwnerIDNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OTPType" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductDetails" nillable="true" type="tns:ProductDetails" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="TerminationRequest" nillable="true" type="tns:TerminationRequest" />
+      <xs:element minOccurs="0" name="Topup" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OTPRequest" nillable="true" type="tns:OTPRequest" />
+  <xs:complexType name="ProductDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductPrice" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceDetails" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductDetails" nillable="true" type="tns:ProductDetails" />
+  <xs:complexType name="TerminationRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="Fingerprint" nillable="true" type="q12:FingerPrint" />
+      <xs:element minOccurs="0" name="IdNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LocationId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OTP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TerminationReasonId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TerminationRequest" nillable="true" type="tns:TerminationRequest" />
+  <xs:complexType name="OTPResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="isValid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="responseMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OTPResponse" nillable="true" type="tns:OTPResponse" />
+  <xs:complexType name="TerminationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="isValid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="responseMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TerminationResponse" nillable="true" type="tns:TerminationResponse" />
+  <xs:complexType name="ArrayOfTerminationReasonModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TerminationReasonModel" nillable="true" type="tns:TerminationReasonModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTerminationReasonModel" nillable="true" type="tns:ArrayOfTerminationReasonModel" />
+  <xs:complexType name="TerminationReasonModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReasonAr" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TerminationReasonModel" nillable="true" type="tns:TerminationReasonModel" />
 </xs:schema>
