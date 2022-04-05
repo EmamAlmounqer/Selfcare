@@ -24,8 +24,8 @@ namespace LP.WSC.Micro.Extras.Controllers
         /// </summary>
         /// <returns></returns>
         /// 
-          #region API Validation MSG
-             #endregion
+        #region API Validation MSG
+        #endregion
         [Route("List")]
         [HttpGet]
         public ListResult ListExtras()

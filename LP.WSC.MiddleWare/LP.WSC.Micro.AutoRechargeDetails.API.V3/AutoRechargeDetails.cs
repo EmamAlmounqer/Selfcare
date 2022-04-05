@@ -685,7 +685,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.Automatic_Recharge_From_Card);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Waitingpaymentconfirmation;
                     // if(paymentTypeId == 3)
                     // {
@@ -957,7 +957,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);

@@ -13,7 +13,7 @@ namespace LP.WSC.Micro.ExternalApis
     public class ExternalApisOperation
     {
         ExternalApis ExternalApisObj = new ExternalApis();
-        
+
         private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
@@ -1243,7 +1243,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1253,6 +1253,8 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
+                    UpdateBookedNumberStatus.MNPErrorCode = code;
+                    UpdateBookedNumberStatus.MNPErrorMessage = message;
 
                     switch (statusId)
                     {
@@ -1289,11 +1291,11 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                         case 9:
-                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
+                            HttpClientContext.Add("ResponseCode", "SMSNotReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             if (UpdateBookedNumberStatus.MNPRetryCounter < MNPNumberOfRetries)
                             {
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Pending;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
                                 UpdateBookedNumberStatus.MNPRetryCounter += 1;
                             }
                             else
@@ -1301,7 +1303,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                                 UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                                 UpdateBookedNumberStatus.BookingStatus = 0;
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Cancel;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
                             }
                             break;
                         default:

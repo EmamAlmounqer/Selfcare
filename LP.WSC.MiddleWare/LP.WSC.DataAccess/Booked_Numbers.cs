@@ -82,6 +82,8 @@ namespace LP.WSC.DataAccess
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
         public int MNPRetryCounter { get; set; }
+        public Nullable<int> MNPErrorCode { get; set; }
+        public string MNPErrorMessage { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }

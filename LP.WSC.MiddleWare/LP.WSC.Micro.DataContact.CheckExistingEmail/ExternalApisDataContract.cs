@@ -1915,8 +1915,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         SMSReceived = 8,
 
+
         [EnumMember]
-        ActivationFailed = 9,
+        SMSNotReceived = 9,
+
+        [EnumMember]
+        ActivationFailed = 10,
 
     }
     [Serializable]
