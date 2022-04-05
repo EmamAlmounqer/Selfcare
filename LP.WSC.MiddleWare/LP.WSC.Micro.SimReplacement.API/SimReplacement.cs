@@ -54,6 +54,8 @@ namespace LP.WSC.Micro.SimReplacement.API
         private decimal ESIM_To_ESIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ESIM_To_ESIMPrice"]);
         private decimal SIM_To_SIMPrice = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["SIM_To_SIMPrice"]);
         private string CRMBlockedReason = System.Configuration.ConfigurationManager.AppSettings["CRMBlockedReason"];
+        private string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+        private string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
 
         public SummaryResponse Summary(string MSISDN, bool isIntoEsim, int regid, out int code)
         {
@@ -82,6 +84,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                         }
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
                             _esimQR = client.GetSMDPByMSISDN(MSISDN);
                         }
                         //ESIM To ESIM 
@@ -911,6 +915,8 @@ namespace LP.WSC.Micro.SimReplacement.API
             int PaymentId = 0;
             ServicePayment PaymentDetails = new ServicePayment();
             ReplacmentSimActivationResponse Results = new ReplacmentSimActivationResponse();
+            
+
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -919,11 +925,13 @@ namespace LP.WSC.Micro.SimReplacement.API
                 if (NumberDetails != null && NumberDetails.SimReplacement != null)
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
-                    AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
-                    if (absherDetails == null)
+                    //AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
+                    var CheckIdentity = CheckUserIdentity(Regid);
+                    if (/*absherDetails == null*/ CheckIdentity.Response.IsSuccess == false || CheckIdentity.Response.Code != 8)
                     {
 
-                        Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        //Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        Results.Response = CheckIdentity.Response;
                         return Results;
                     }
                     ESimDetails IMSIDetails = null;
@@ -963,7 +971,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         if (!(NumberDetails.SimReplacement.SkipPayment == true))
                         {
                             PaymentId = NumberDetails.SimReplacement.ServesPaymentId ?? 0;
-                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
+                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true /*&& x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed*/);
                             if (PaymentDetails == null)
                             {
                                 Results.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
@@ -983,11 +991,16 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                     if (NumberDetails.RegId == Regid && NumberDetails.SimReplacement.IsBlocked == true)
                     {
+                        
+
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
+
                             LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = client.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
                             {
-                                IAMToken = absherDetails.Token,
+                                IAMToken = CheckIdentity.AbsherToken,
                                 IsESIM = IMSIDetails.IsESIM ?? false,
                                 MSISDN = NumberDetails.BookedNumber,
                                 SIMCode = IMSIDetails.IMSI,
@@ -1014,7 +1027,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     NumberDetails.SimReplacement.IsActivated = true;
                                     NumberDetails.SimReplacement.IsBlocked = false;
                                 }
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
                                 db.SaveChanges();
                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Results;
@@ -1027,7 +1040,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                                 if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                 {
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
 
                                 }
                                 db.SaveChanges();
@@ -1043,9 +1056,12 @@ namespace LP.WSC.Micro.SimReplacement.API
                         {
                             using (ActivationService.ActivationServiceClient SubAccount = new ActivationService.ActivationServiceClient())
                             {
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
+
                                 LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = SubAccount.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
                                 {
-                                    IAMToken = absherDetails.Token,
+                                    IAMToken = CheckIdentity.AbsherToken,
                                     IsESIM = IMSIDetails.IsESIM ?? false,
                                     MSISDN = NumberDetails.BookedNumber,
                                     SIMCode = IMSIDetails.IMSI,
@@ -1073,7 +1089,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                         NumberDetails.SimReplacement.IsBlocked = false;
                                     }
 
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
                                     db.SaveChanges();
 
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1087,7 +1103,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                                     if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                     {
-                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
 
                                     }
                                     db.SaveChanges();
@@ -1278,6 +1294,57 @@ namespace LP.WSC.Micro.SimReplacement.API
             _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
 
             return _activationMapedResponseError;
+        }
+
+
+        public DataContact.SimReplacement.UserIdentity CheckUserIdentity(int RegId)
+        {
+            DataContact.SimReplacement.UserIdentity _userIdentity = new DataContact.SimReplacement.UserIdentity();
+            using (WSCEntities db = new WSCEntities())
+            {
+                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                if (AbsherToken != null)
+                {
+                    _userIdentity.AbsherToken = AbsherToken.Token;
+                    _userIdentity.IsValid = true;
+                }
+                else if (db.UserIdentity.Any(x => x.RegId == RegId))
+                {
+                    DataAccess.UserIdentity _userIdentityDetails = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                    IdentityImages image = _userIdentityDetails.IdentityImages.FirstOrDefault(x => x.UserIdentityID == _userIdentityDetails.ID && x.Type == (int)IdentityImageType.UserSignature);
+                    if (image != null)
+                    {
+                        _userIdentity.IsValid = true;
+                        _userIdentity.AbsherToken = null;
+                        _userIdentity.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+
+
+                    }
+                    else
+                    {
+                        _userIdentity.IsValid = false;
+                        _userIdentity.AbsherToken = null;
+                        _userIdentity.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
+                    }
+
+
+
+                }
+                else
+                {
+                    _userIdentity.IsValid = false;
+                    _userIdentity.AbsherToken = null;
+                    _userIdentity.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                }
+
+
+
+            }
+
+
+
+            return _userIdentity;
         }
 
     }

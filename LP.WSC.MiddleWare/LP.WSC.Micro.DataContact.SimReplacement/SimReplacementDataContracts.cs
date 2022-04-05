@@ -58,6 +58,16 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
         public string Note { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class UserIdentity : ReturnResponse
+    {
+        [DataMember]
+        public bool IsValid { get; set; }
+        [DataMember]
+        public string AbsherToken { get; set; }
+    }
+
     public enum RechargServiceStatus
     {
         Initial = 1,
@@ -72,5 +82,6 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
         SIM,
         eSIM
     }
+
 
 }

@@ -423,7 +423,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     }
 
                                     //new chnage for svaed creditcard 
-                                    if (IsSavedCardId == false && servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                                    if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment))
                                     {
                                         //double Appversion = Convert.ToDouble(HttpClientContext.Get("AppVersion"));
                                         //if(Appversion!=0 && Appversion <= 2.11) paymentsManagement.SaveCreditCard_Payfort_ForOldVirgin_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -527,7 +527,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                             if (result && IseNET)
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+                                //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 if (number.IsMNP)
                                 {

@@ -67,7 +67,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [EnumMember]
         CivilID = 2,
         [EnumMember]
-        GCCId = 3
+        GCCId = 3,
+        [EnumMember]
+        Bedon = 4
     }
 
     public class CustomerAddress

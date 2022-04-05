@@ -218,9 +218,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-                Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
+               
                 if (Response.NumberDetails != null)
                 {
+                    Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
+
                     if (Response.NumberDetails.IsMNP)
                     {
                         Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
