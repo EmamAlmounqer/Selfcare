@@ -44,6 +44,15 @@ namespace LP.WSC.Micro.DataContract.MNP
 
         [DataMember]
         public string SubmitDate { set; get; }
+
+        [DataMember]
+        public bool CanRetry  { set; get; }
+
+        [DataMember]
+        public int Code { set; get; }
+
+        [DataMember]
+        public string Message { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -95,7 +104,10 @@ namespace LP.WSC.Micro.DataContract.MNP
         [EnumMember]
         SMSReceived = 8,
         [EnumMember]
-        ActivationFailed = 9,
+        SMSNotReceived = 9,
+        [EnumMember]
+        ActivationFailed = 10,
+
 
     }
 

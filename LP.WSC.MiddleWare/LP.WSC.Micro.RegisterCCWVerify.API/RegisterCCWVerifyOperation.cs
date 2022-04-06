@@ -70,6 +70,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
             }
+            else if(responseCode==0)
+            {
+                RegisterCreditCardWithVerificationResults.Response = RegisterCreditCardWithVerificationResults.Response;
+            }
             else
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
@@ -451,7 +455,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
             }
-            else
+            else if(responseCode == 0)
+            {
+                RegisterCreditCardWithVerificationResults.Response = RegisterCreditCardWithVerificationResults.Response;
+            }
+            else 
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
             }

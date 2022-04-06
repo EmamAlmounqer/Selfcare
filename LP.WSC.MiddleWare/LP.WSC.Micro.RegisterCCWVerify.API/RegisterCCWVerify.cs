@@ -33,6 +33,7 @@ using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -145,7 +146,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.PaymentError;
                         HttpClientContext.Add("ResponseCode", "PaymentError");
                     }
-                    if (Convert.ToInt32(paymentresponse.STATUS) == 0)
+                    if ((Convert.ToInt32(paymentresponse.STATUS) == 0) || (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0")))
                     {
                         var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
                         if (CardInfo != null)
@@ -484,8 +485,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        plansList = summaryResponse.NumberDetails.Cateogry;
-                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        if (summaryResponse.SavedPlans.Count > 0)
+                        {
+                            plansList = summaryResponse.NumberDetails.Cateogry;
+                            plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        }
 
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
@@ -565,7 +569,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
 
@@ -1504,7 +1550,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.SaveChanges();
 
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer) || (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0")))
                     {
                         responseCode = 0;
                         //var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CARD_ID);
@@ -1550,44 +1596,55 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
                         //-----------------------------------------------------------------------------------------------------------------
-
-                        UserCreditCard Newcredit = new UserCreditCard
+                        List<UserCreditCard> UserAllCard = db.UserCreditCard.Where(x => x.RegID == regId ).ToList();
+                        if (!(UserAllCard.Count > 0 && UserAllCard.Any(x => x.CreditID == paymentresponse.CARD_ID)))
                         {
-                            CreditID = paymentresponse.CARD_ID,
-                            RegID = regId,
-                            IsActive = true,
-                            PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                            CreationDate = DateTime.Now,
-                            SupportRecurringPayment = SupportRecurringPayment,
-                            IsDefaultForTopUp = IsDefaultForTopUp,
-                            IsDefultforRecurringPayment = IsDefultforRecurringPayment
+                            UserCreditCard Newcredit = new UserCreditCard
+                            {
+                                CreditID = paymentresponse.CARD_ID,
+                                RegID = regId,
+                                IsActive = true,
+                                PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                CreationDate = DateTime.Now,
+                                SupportRecurringPayment = SupportRecurringPayment,
+                                IsDefaultForTopUp = IsDefaultForTopUp,
+                                IsDefultforRecurringPayment = IsDefultforRecurringPayment
 
-                        };
-
-                        db.UserCreditCard.Add(Newcredit);
-                        decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
-                        paymentgateway.UpdateCardLimit(Newcredit.CreditID, SpendLimit, Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
-                        if (credit == null)
-                        {
-                            db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = Newcredit.CreditID, DateTime = DateTime.Now, RegId = Convert.ToInt32(regId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
-                            db.SaveChanges();
-                        }
-                        if (credit != null)
-                        {
-                            credit.IsActive = false;
-                            paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
-                            HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
+                            };
+                            db.UserCreditCard.Add(Newcredit);
+                            decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
+                            paymentgateway.UpdateCardLimit(Newcredit.CreditID, SpendLimit, Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
+                            if (credit == null)
+                            {
+                                db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = Newcredit.CreditID, DateTime = DateTime.Now, RegId = Convert.ToInt32(regId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
+                                db.SaveChanges();
+                            }
                         }
                         else
                         {
-                            if (userReg.ChannelID.ToUpper() == "DST")
-                            {
-                                if (number.PromotionID != null)
-                                    HttpClientContext.Add("ResponseCode", "12");
-                                else
-                                    HttpClientContext.Add("ResponseCode", "11");
-                            }
+                            UserAllCard.FirstOrDefault(x => x.CreditID == paymentresponse.CARD_ID).IsActive = true;
+                            db.SaveChanges();
                         }
+
+
+
+
+                        //if (credit != null)
+                        //{
+                        //    credit.IsActive = false;
+                        //    paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
+                        //    HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
+                        //}
+                        //else
+                        //{
+                        //    if (userReg.ChannelID.ToUpper() == "DST")
+                        //    {
+                        //        if (number.PromotionID != null)
+                        //            HttpClientContext.Add("ResponseCode", "12");
+                        //        else
+                        //            HttpClientContext.Add("ResponseCode", "11");
+                        //    }
+                        //}
                         CreditCardInfo CreditCardInfo = GetCreditCardInfo(userReg.ID);
                         if (CreditCardInfo != null)
                         {
@@ -1802,7 +1859,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             bool DefultforRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
-            Results.PaymentMethods = new List<PaymentMethod>();
+            Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1811,7 +1868,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        DataContact.RegisterCCWVerify.PaymentMethod _paymentmethode = new DataContact.RegisterCCWVerify.PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.CardType != "ApplePay") _method = "CreditCard";
@@ -1837,7 +1894,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 else
                 {
-                    Results.PaymentMethods = new List<PaymentMethod>();
+                    Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
                 }
 
             }
@@ -2272,7 +2329,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePaymentManagementURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmOnlinePaymentTransactionApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmOnlinePaymentTransactionResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
                         return CreditCard;
@@ -3337,8 +3436,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     };
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
 
@@ -3618,6 +3758,45 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
+                    //if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    //{
+
+                    //    // call Confirm Payment 
+
+                    //    IRestResponse Response = null;
+                    //    RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                    //    RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                    //    ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    //    request.AddHeader("Channelid", ChannelID);
+                    //    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    //    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    //    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    //    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    //    request.AddHeader("Virgin-Device-Id", DeviceID);
+                    //    ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                    //    ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                    //    ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                    //    Response = ConfirmClient.Execute(request);
+                    //    var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(response.Content);
+
+                    //    if (ConfirmResponse.Response.Code == 8)
+                    //    {
+                    //        responseCode = 0;
+
+                    //        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                    //        return CreditCard;
+                    //    }
+                    //    else
+                    //    {
+                    //        responseCode = (ResponseCode)ConfirmResponse.Response.Code;
+                    //        return CreditCard;
+                    //    }
+                    //}
+                    /* else */
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
@@ -4117,7 +4296,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
 

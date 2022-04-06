@@ -728,7 +728,11 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         SMSReceived = 8,
 
         [EnumMember]
-        ActivationFailed = 9,
+        SMSNotReceived = 9,
+
+        [EnumMember]
+        ActivationFailed = 10,
+
 
     }
 
