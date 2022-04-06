@@ -179,28 +179,26 @@ namespace LP.WSC.Micro.MNP.API
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
-                    Result.Code = MNPStatus?.MNPErrorCode ?? 0;
-                    Result.Message = MNPStatus?.MNPErrorMessage;
-                    if (MNPStatus.MNPRetryCounter > MNPNumberOfRetries)
+                    Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+                    Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                    if (MNPStatus.MNP_Details.MNPRetryCounter > MNPNumberOfRetries)
                         Result.CanRetry = true;
                     else
                         Result.CanRetry = false;
 
 
                     MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
-                    var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
-                    if (MNPResults.FirstOrDefault() != null)
-                    {
-
-
-                        Result.SubmitDate = MNPResults.FirstOrDefault().RequestDate.ToWSCFormat();
-                        Result.Operator = MNPResults.FirstOrDefault().donor;
-                    }
-                    else
-                    {
-                        Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
-                        Result.Operator = "";
-                    }
+                    // var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
+                    //if (MNPResults.FirstOrDefault() != null)
+                    //{
+                    Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
+                    Result.Operator = MNPStatus?.MNP_Details.Operator;
+                    //}
+                    //else
+                    //{
+                    //    Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
+                    //    Result.Operator = "";
+                    //}
 
 
 

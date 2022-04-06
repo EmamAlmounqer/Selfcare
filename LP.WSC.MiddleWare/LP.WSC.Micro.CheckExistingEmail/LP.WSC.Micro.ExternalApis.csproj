@@ -1042,9 +1042,9 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>60286</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60520/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.ExternalApis</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost:60520/</IISAppRootUrl>
+          <IISAppRootUrl>http://localhost/LP.WSC.Micro.ExternalApis</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -1635,7 +1635,6 @@ namespace LP.WSC.Micro.Activation.API
                         {
                             try
                             {
-
                                 CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistrationDetails.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = isESIM ? "eSIM" : "normal SIM" });
                             }
                             catch { };

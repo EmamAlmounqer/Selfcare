@@ -277,9 +277,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="ActivationState" Type="int" />
           <Property Name="Avatar" Type="nvarchar" MaxLength="150" />
           <Property Name="IsMainPlanShare" Type="bit" Nullable="false" />
-          <Property Name="MNPRetryCounter" Type="int" Nullable="false" />
-          <Property Name="MNPErrorCode" Type="int" />
-          <Property Name="MNPErrorMessage" Type="nvarchar" MaxLength="25" />
+          <Property Name="MNPDetailsID" Type="int" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1203,6 +1201,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ResponseCode" Type="int" />
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
           <Property Name="RegID" Type="int" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SubmitDate" Type="datetime" />
+          <Property Name="Operator" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNPErrorCode" Type="int" />
+          <Property Name="MNPErrorMessage" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNPRetryCounter" Type="int" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -2778,6 +2787,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Role="MNP_Details" Type="Self.MNP_Details" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="MNPDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Booked_Numbers_PromoCode">
           <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
@@ -4318,6 +4339,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MNP_Details" EntityType="Self.MNP_Details" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
@@ -4584,6 +4606,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="Self.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
@@ -5755,6 +5781,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="PACIRequests" EntitySet="PACIRequests" />
           </AssociationSet>
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
+          <EntitySet Name="MNP_Details" EntityType="WSCModel.MNP_Details" />
           <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Access" EntitySet="Access" />
@@ -5762,6 +5789,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="WSCModel.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
@@ -10030,10 +10061,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="ActivationState" Type="Int32" />
           <Property Name="Avatar" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="IsMainPlanShare" Type="Boolean" Nullable="false" />
-          <Property Name="MNPRetryCounter" Type="Int32" Nullable="false" />
+          <Property Name="MNPDetailsID" Type="Int32" />
           <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
           <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="MNP_Details" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="Booked_Numbers" ToRole="MNP_Details" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
@@ -10048,8 +10080,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubmitDate" Type="DateTime" Precision="3" />
+          <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="MNPErrorCode" Type="Int32" />
-          <Property Name="MNPErrorMessage" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="MNPErrorMessage" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MNPRetryCounter" Type="Int32" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="MNP_Details" ToRole="Booked_Numbers" />
         </EntityType>
         <Association Name="FK_Access_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -10072,6 +10114,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="Booked_Numbers1">
               <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Type="WSCModel.MNP_Details" Role="MNP_Details" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="MNPDetailsID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -12993,9 +13047,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
-                <ScalarProperty Name="MNPErrorMessage" ColumnName="MNPErrorMessage" />
-                <ScalarProperty Name="MNPErrorCode" ColumnName="MNPErrorCode" />
-                <ScalarProperty Name="MNPRetryCounter" ColumnName="MNPRetryCounter" />
+                <ScalarProperty Name="MNPDetailsID" ColumnName="MNPDetailsID" />
                 <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
                 <ScalarProperty Name="Avatar" ColumnName="Avatar" />
                 <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
@@ -13049,6 +13101,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MNP_Details">
+            <EntityTypeMapping TypeName="WSCModel.MNP_Details">
+              <MappingFragment StoreEntitySet="MNP_Details">
+                <ScalarProperty Name="MNPRetryCounter" ColumnName="MNPRetryCounter" />
+                <ScalarProperty Name="MNPErrorMessage" ColumnName="MNPErrorMessage" />
+                <ScalarProperty Name="MNPErrorCode" ColumnName="MNPErrorCode" />
+                <ScalarProperty Name="Operator" ColumnName="Operator" />
+                <ScalarProperty Name="SubmitDate" ColumnName="SubmitDate" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

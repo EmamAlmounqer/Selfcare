@@ -1253,8 +1253,8 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-                    UpdateBookedNumberStatus.MNPErrorCode = code;
-                    UpdateBookedNumberStatus.MNPErrorMessage = message;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
 
                     switch (statusId)
                     {
@@ -1293,10 +1293,10 @@ namespace LP.WSC.Micro.ExternalApis
                         case 9:
                             HttpClientContext.Add("ResponseCode", "SMSNotReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (UpdateBookedNumberStatus.MNPRetryCounter < MNPNumberOfRetries)
+                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
                             {
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
-                                UpdateBookedNumberStatus.MNPRetryCounter += 1;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
                             else
                             {

@@ -1922,6 +1922,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         ActivationFailed = 10,
 
+
+
     }
     [Serializable]
     [DataContract]
