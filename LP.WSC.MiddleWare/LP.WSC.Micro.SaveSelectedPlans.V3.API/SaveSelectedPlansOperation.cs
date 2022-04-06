@@ -180,19 +180,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
 
 
-
-                if (Response.NumberDetails.IsNumberPaid)
+                Response.TotalAmountVatExcluded = 0;
+                if (!Response.NumberDetails.IsNumberPaid)
                 {
-                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                    Response.TotalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
                 }
-                //else if(isPlanPaid)
+                if (!isPlanPaid)
+                {
+                    Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                }
+                //else
                 //{
                 //    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
                 //}
-                else
-                {
-                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
-                }
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
 
@@ -259,26 +259,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (!Response.IsNumberPaid)
                                     {
                                         Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
-                                       
-
                                         Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                                         Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-                                        
-
                                     }
-
                                 }
-
-                                
-
                             }
                         }
                     }
-
-
-                    
-
-
                 }
 
 

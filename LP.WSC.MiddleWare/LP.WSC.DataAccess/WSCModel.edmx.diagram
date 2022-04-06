@@ -350,9 +350,11 @@
         <EntityTypeShape EntityType="WSCModel.PACIRequests" Width="1.5" PointX="5.25" PointY="129.75" />
         <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" />
         <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="30.375" PointY="26.75" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="55" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="54.875" />
+        <EntityTypeShape EntityType="WSCModel.MNP_Details" Width="1.5" PointX="3" PointY="34.125" />
         <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_MNP_Details" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />

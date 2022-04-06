@@ -245,5 +245,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<MNP_Details> MNP_Details { get; set; }
     }
 }

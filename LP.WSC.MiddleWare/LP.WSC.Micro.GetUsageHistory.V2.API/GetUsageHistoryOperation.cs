@@ -29,7 +29,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         private static string _planRenewalActions = System.Configuration.ConfigurationManager.AppSettings["PlanRenewalActions"];
         private static List<int> DataSocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"].Split(',').Select(int.Parse).ToList();
         private static List<string> DataSocialCounterTypeNames = System.Configuration.ConfigurationManager.AppSettings["DataSocialCounterTypeNames"].Split(',').ToList();
-
+        private string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+        private string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
 
         public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId)
         {
@@ -2123,9 +2124,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
                     try
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-
                         Client.ClientCredentials.UserName.UserName = _activationUsername;
                         Client.ClientCredentials.UserName.Password = _activationPassword;
 
