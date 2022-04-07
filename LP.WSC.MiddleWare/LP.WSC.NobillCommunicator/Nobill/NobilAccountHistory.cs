@@ -48,12 +48,13 @@ namespace LP.WSC.NobillCommunicator
         public static UserAccountHistory[] GetHistoryData(List<collectionData> Data, UserAccountHistoryRequest request)
         {
             string TransactionsValues = ConfigurationManager.AppSettings.Get("TransactionsValues");
-            string[] _CallValues = TransactionsValues.Split('|')[0].Replace("(", "").Replace(")", "").Split(',');
-            string[] _SMSValues = TransactionsValues.Split('|')[1].Replace("(", "").Replace(")", "").Split(',');
-            string[] _GPRSValues = TransactionsValues.Split('|')[3].Replace("(", "").Replace(")", "").Split(',');
-            string[] _PADSValues = TransactionsValues.Split('|')[4].Replace("(", "").Replace(")", "").Split(',');
-            string[] _event_details = TransactionsValues.Split('|')[5].Replace("(", "").Replace(")", "").Split(',');
-            string[] _adjustment_details = TransactionsValues.Split('|')[5].Replace("(", "").Replace(")", "").Split(',');
+            string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"] ?? "SR";
+            string[] _CallValues = TransactionsValues.Split('|')[0].Replace("call_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _SMSValues = TransactionsValues.Split('|')[1].Replace("sms_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _GPRSValues = TransactionsValues.Split('|')[3].Replace("gprs_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _PADSValues = TransactionsValues.Split('|')[4].Replace("pads_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _event_details = TransactionsValues.Split('|')[5].Replace("event_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _adjustment_details = TransactionsValues.Split('|')[6].Replace("adjustment_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
 
             bool isValideRecorde = false;
             string dataEvent = eEventType.data.ToString();
@@ -114,9 +115,7 @@ namespace LP.WSC.NobillCommunicator
                                         UserAccountHistoryObj.eventTypeField = eEventType.call.ToString();
                                     UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_CallValues, "timestamp")];
                                     UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_CallValues, "timestamp")];
-
-                                    if (arr[Array.IndexOf(_CallValues, "usedcounterdetails")] != null)
-                                        UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CallValues, "usedcounterdetails")].Split(',')?[0];
+                                    UserAccountHistoryObj.CounterTypeName = ""; // arr[Array.IndexOf(_CallValues, "usedcounterdetails")];
 
 
                                     //if (arr[0] != "1")
@@ -157,7 +156,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_SMSValues, "bno")];
                                 UserAccountHistoryObj.amountField = arr[Array.IndexOf(_SMSValues, "amount")];
                                 UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_SMSValues, "currency")];
-                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_SMSValues, "")];
+                                UserAccountHistoryObj.CounterTypeName = "";// arr[Array.IndexOf(_SMSValues, "")];
                                 isValideRecorde = true;
                             }//end of SMS
                             else if ((m == "pads_details" && arr[0] == "16") && (request.eventType == eEventType.data || request.eventType == eEventType.all))
@@ -166,8 +165,7 @@ namespace LP.WSC.NobillCommunicator
                                 isValideRecorde = false;
                                 var dataHistory = collWSCUserAccountHistoryResponseList.Where(uah => uah.eventTypeField == dataEvent && Convert.ToDateTime(uah.eventDateTimeField).ToString("dd-MM-yyyy") == Convert.ToDateTime(arr[Array.IndexOf(_GPRSValues, "timestamp")]).ToString("dd-MM-yyyy")).FirstOrDefault();
 
-                                //to find contains roam
-                                if (arr[Array.IndexOf(_PADSValues, "orig_zone")].ToLower().Contains("home_saudi") /*|| arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social")*/)
+                                if (arr[Array.IndexOf(_PADSValues, "orig_zone")].ToLower().Contains("home") /*|| arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social")*/)
                                     UserAccountHistoryObj.eventTypeField = eEventType.data.ToString();
                                 else
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingData.ToString();
@@ -175,8 +173,8 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_GPRSValues, "timestamp")];
                                 UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_GPRSValues, "timestamp")];
                                 UserAccountHistoryObj.durationField = arr[Array.IndexOf(_PADSValues, "duration")];
-                                //need to change
-                                if (arr[Array.IndexOf(_PADSValues, "currency")].Trim().ToUpper() == "SR")
+                                
+                                if (arr[Array.IndexOf(_PADSValues, "currency")].Trim().ToUpper() == CURRENCY)
                                 {
                                     UserAccountHistoryObj.amountField = (Convert.ToDecimal(arr[Array.IndexOf(_PADSValues, "amount")]) * -1).ToString();
                                 }
@@ -188,7 +186,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.dataVolumeField = arr[Array.IndexOf(_PADSValues, "usedquota")];
                                 UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_CallValues, "bno")];
                                 UserAccountHistoryObj.ServiceID = Convert.ToInt32(arr[Array.IndexOf(_PADSValues, "serviceid")]);
-                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_PADSValues, "")];
+                                UserAccountHistoryObj.CounterTypeName = ""; // arr[Array.IndexOf(_PADSValues, "")];
                                 isValideRecorde = true;
 
                             }//end of details
