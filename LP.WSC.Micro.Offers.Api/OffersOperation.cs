@@ -61,6 +61,10 @@ namespace LP.WSC.Micro.Offers.Api
                         lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID).ToList();
 
                     }
+                    else
+                    {
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID ).ToList();
+                    }
 
 
                     List<OffersDetail> OffersList = db.OffersDetail.ToList();
@@ -96,7 +100,7 @@ namespace LP.WSC.Micro.Offers.Api
                         }
                         else
                         {
-                            lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
+                            //lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
                             SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true);
 
                             UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
