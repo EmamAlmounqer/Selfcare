@@ -359,7 +359,10 @@ namespace LP.WSC.Micro.PACI.API
                                         nationality = personalData.NationalityEn,
                                         GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
                                         birthdate = Convert.ToDateTime(personalData.BirthDate),
-                                        expirydate = Convert.ToDateTime(personalData.CardExpiryDate)
+                                        expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
+                                       
+                                        issueddate= Convert.ToDateTime(personalData.BirthDate),
+
                                     };
 
                                     if (personalData.Address != null)
@@ -375,6 +378,7 @@ namespace LP.WSC.Micro.PACI.API
                                         updateCustomerRequest.StreetName = personalData.Address.StreetName;
                                         updateCustomerRequest.UnitNumber = personalData.Address.UnitNumber;
                                         updateCustomerRequest.UnitType = personalData.Address.UnitType;
+                                       
                                     }
 
                                     CRMWrapper.UpdateCustomer(updateCustomerRequest);

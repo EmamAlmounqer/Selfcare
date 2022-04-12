@@ -525,7 +525,9 @@ namespace LP.WSC.Micro.MNP.V2.API
                         var mnp_details = new MNP_Details()
                         {
                             SubmitDate = DateTime.Now,
-                            Operator = donor.CompanyName
+                            Operator = donor.CompanyName,
+                            MNPRetryCounter=0
+                           
                         };
                         db.MNP_Details.Add(mnp_details);
                         db.SaveChanges();
