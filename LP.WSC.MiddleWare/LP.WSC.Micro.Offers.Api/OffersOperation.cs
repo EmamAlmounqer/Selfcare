@@ -727,7 +727,7 @@ namespace LP.WSC.Micro.Offers.Api
                     {
 
                         List<OffersDetail> offersList = db.OffersDetail.ToList();
-                        CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID);
+                        List<CustomersOffers> SelectedOffers = db.CustomersOffers.Where(x => x.RegId == nRegID).ToList();
                         foreach (string promo in PromosList)
                         {
                             string[] strPromo = promo.Split('_');
@@ -744,10 +744,16 @@ namespace LP.WSC.Micro.Offers.Api
                             if (SelectedOffers != null && offer != null)
                             {
 
-                                if (SelectedOffers.GroupName == offer.GroupName)
+                                if (SelectedOffers.Any( x=>x.GroupName == offer.GroupName ))
                                 {
-                                    SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    db.SaveChanges();
+
+                                    var SelectedOffer = SelectedOffers.FirstOrDefault(x=> x.GroupName == offer.GroupName && x.PromotionId != Convert.ToInt16(PromoDetailsList[0]));
+                                    if(SelectedOffer!=null)
+                                    {
+                                        SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        db.SaveChanges();
+                                    }
+                                    
                                 }
                                 else
                                 {

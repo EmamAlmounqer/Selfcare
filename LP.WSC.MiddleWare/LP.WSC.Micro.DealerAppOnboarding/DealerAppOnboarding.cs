@@ -83,14 +83,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
+                    Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                     if (UserReg != null)
                     {
                         Booked_Numbers bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         var paymentgateway = new PaymentGateWayAPIs();
 
                         #region "Mobile App Flag"
-                        if (UserReg.ChannelID.ToLower() == "android" || UserReg.ChannelID.ToLower() == "ios")
+                        if (UserReg.IsLoggedin==true)
                         {
                             OnboardingDetailsResponseobj.IsMobileApp = true;
                         }

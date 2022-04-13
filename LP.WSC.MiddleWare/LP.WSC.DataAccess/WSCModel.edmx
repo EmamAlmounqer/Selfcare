@@ -1874,6 +1874,7 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="IsDealerReg" Type="bit" Nullable="false" />
           <Property Name="CustomerEligibililtyID" Type="int" />
           <Property Name="IsEmailValidated" Type="bit" Nullable="false" />
+          <Property Name="IsLoggedin" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -7142,6 +7143,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="Registration" ToRole="UserIdentity" />
           <NavigationProperty Name="PACIRequests" Relationship="WSCModel.FK_PACIRequests_Registration" FromRole="Registration" ToRole="PACIRequests" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
+          <Property Name="IsLoggedin" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -11548,6 +11550,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Registration">
             <EntityTypeMapping TypeName="WSCModel.Registration">
               <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="IsLoggedin" ColumnName="IsLoggedin" />
                 <ScalarProperty Name="IsEmailValidated" ColumnName="IsEmailValidated" />
                 <ScalarProperty Name="CustomerEligibililtyID" ColumnName="CustomerEligibililtyID" />
                 <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
