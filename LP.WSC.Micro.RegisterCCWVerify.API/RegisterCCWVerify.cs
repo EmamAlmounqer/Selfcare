@@ -3199,7 +3199,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.CardAlias = ALIAS;
-                        paymentRequest.CVV = CVV;
+                        //paymentRequest.CVV = CVV;
                         paymentRequest.Items = lstpayment.ToArray();
                         paymentRequest.EmailAddresss = emailAddresss;
                         paymentRequest.UserIp = userIp;

@@ -80,11 +80,19 @@ namespace LP.WSC.Micro.Deactivation.API
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == nRegID && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                         if (oBooked_Numbers != null)
                         {
                             try
                             {
+                                if (oBooked_Numbers.RegId != nRegID)
+                                {
+                                    if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
+                                    {
+                                        oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                        return oRequestOTPResponse;
+                                    }
+                                }
                                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                 {
                                     ActivationService.OTPRequest oOTPRequest = new ActivationService.OTPRequest();
@@ -149,11 +157,19 @@ namespace LP.WSC.Micro.Deactivation.API
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == nRegID && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p =>  p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                         if (oBooked_Numbers != null)
                         {
                             try
                             {
+                                if (oBooked_Numbers.RegId != nRegID)
+                                {
+                                    if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
+                                    {
+                                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                        return oConfirmResponse;
+                                    }
+                                }
                                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                 {
                                     ActivationService.SelfCareTerminationRequest oTerminationRequest = new ActivationService.SelfCareTerminationRequest();

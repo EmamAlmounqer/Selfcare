@@ -174,6 +174,8 @@
       <xs:enumeration value="ExtendSuspension" />
       <xs:enumeration value="CancelScheduledExtension" />
       <xs:enumeration value="ActivateSuspenedPlan" />
+      <xs:enumeration value="ActivateSuspensionExtension" />
+      <xs:enumeration value="SwitchContent" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -1295,6 +1297,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VAS">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceCategory" nillable="true" type="tns:eServiceCategory" />
@@ -1868,4 +1877,18 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
+  <xs:complexType name="ArrayOfRetryRenewSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RetryRenewSubscription" nillable="true" type="tns:RetryRenewSubscription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRetryRenewSubscription" nillable="true" type="tns:ArrayOfRetryRenewSubscription" />
+  <xs:complexType name="RetryRenewSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionStatus" type="tns:eSubscriptionStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RetryRenewSubscription" nillable="true" type="tns:RetryRenewSubscription" />
 </xs:schema>

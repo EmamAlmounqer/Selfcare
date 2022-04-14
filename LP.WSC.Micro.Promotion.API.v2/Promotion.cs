@@ -137,7 +137,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     BookedNumberID = bookednumber?.ID ?? 0,
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
-                                    RegID = regId                                    
+                                    RegID = regId
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();
@@ -313,6 +313,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                         else
                         {
+
+                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.IsReserved == true);
+                            if (promoforlater != null)
+                            {
+                                if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
+                                {
+                                    responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                    return promotion;
+                                }
+                            }
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                             if (bookednumber != null && bookednumber.ID == promocode.BookedNumberId)
                             {
@@ -402,7 +412,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                         if (resultCode.ErrorCode == "000")
                         {
-                            if (bookednumber != null && bookednumber.BookingStatus==1)
+                            if (bookednumber != null && bookednumber.BookingStatus == 1)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;

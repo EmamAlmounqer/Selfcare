@@ -40,7 +40,16 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public int ProductCode { set; get; }
     }
-    
+
+    [Serializable]
+    [DataContract]
+    public class GetUpsellingPlanResponse : ReturnResponse
+    {
+        [DataMember]
+        public PreDefinedBundleV3 Plan { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
 
     [Serializable]
     [DataContract]

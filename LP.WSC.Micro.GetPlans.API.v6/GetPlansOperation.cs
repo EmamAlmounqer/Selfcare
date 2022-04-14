@@ -230,7 +230,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            else if(ClientContext.Instance != null)
+            else if (ClientContext.Instance != null)
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
@@ -421,8 +421,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
                                 var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable }, MSISDN = MSISDN }, out resultCode);
-                                if (availablePlans.Count > 0 )
-                                    Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService)?.DurationInDays??0;
+                                if (availablePlans.Count > 0)
+                                    Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService)?.DurationInDays ?? 0;
                                 else Response.DaysOfTrailLeft = 30;
 
                             }
@@ -434,10 +434,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             DateTime DateOfExpiryDate = (DateTime)contentSubscriptionStatus.ExpiryDate;
                             DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
-                            if (contentSubscriptionStatus.Service!=null && contentSubscriptionStatus.Service.DurationInDays != 0)
+                            if (contentSubscriptionStatus.Service != null && contentSubscriptionStatus.Service.DurationInDays != 0)
                                 Response.DaysOfTrailLeft = contentSubscriptionStatus.Service.DurationInDays;
                             else
-                                Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays + 1 );
+                                Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays + 1);
                         }
 
 
@@ -498,7 +498,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
 
             //------------------------------validate the number-------------------------
-         
+
             //------------------------------------------------------------------------
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
@@ -518,7 +518,94 @@ namespace LP.WSC.Micro.GetPlans.API
             return Results;
         }
 
-     
-
+        public SwitchContentServiceResponse SwitchContentService(int fromServiseId, int ToServiseId, string MSISDN)
+        {
+            SwitchContentServiceResponse oSwitchContentServiceResponse = new SwitchContentServiceResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                if (fromServiseId == ToServiseId)
+                {
+                    oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
+                    return oSwitchContentServiceResponse;
+                }
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    //Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    //if (number == null)
+                    //{
+                    //    oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    //    return oSwitchContentServiceResponse;
+                    //}
+                    POPlanServices client = new POPlanServices();
+                    //var contentSubscriptionStatus = ;
+                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId))
+                    {
+                        oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                    {
+                        oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                }
+            }
+            else
+            {
+                oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return oSwitchContentServiceResponse;
+            }
+            return oSwitchContentServiceResponse;
+        }
+        public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN)
+        {
+            AvaliableContentServicesResponse oAvaliableContentServicesResponse = new AvaliableContentServicesResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (number == null)
+                    {
+                        oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return oAvaliableContentServicesResponse;
+                    }
+                    POPlanServices client = new POPlanServices();
+                    var EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, out resultCode);
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        oAvaliableContentServicesResponse.Services = new List<ContentServicesToSwitch>();
+                        foreach (Core.POPlanServices.Service item in EligibileContentServices)
+                        {
+                            oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                            {
+                                AlreadyStarted = false,
+                                IsSelected = false,
+                                AlreadyUsed = false,
+                                Duration = item.DurationInDays,
+                                GroupName = item.Name,
+                                Unit = item.Unit.ToString(),
+                                Type=item.ServiceType.ToString(),
+                                ID=item.Id,
+                                Value=item.Cost,
+                                ChargingType= "StandaloneRenewable",
+                                Status="Active"
+                            });
+                        }
+                        oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                }
+            }
+            else
+            {
+                oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return oAvaliableContentServicesResponse;
+            }
+            return oAvaliableContentServicesResponse;
+        }
     }
 }
