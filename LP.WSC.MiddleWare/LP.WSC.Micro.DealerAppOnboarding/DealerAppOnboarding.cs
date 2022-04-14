@@ -367,13 +367,44 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                                     OperatorId = number.OperatorId ?? 0,
                                     IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
-                                    IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                                    IsPlanPaid = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
+                                    //IsNumberPaid = number.ServicePaymentId == null ? false : true,
+                                    //IsPlanPaid = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                                     PromotedESIM = true,
                                     eNETTransactionCode = eNETTransactionCode,
                                     HasLostSIM = hasLostSIM
 
                                 };
+
+                                if (number.ServicePaymentId != null)
+                                {
+                                    var numberPayment = db.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
+                                    if (numberPayment.IsConfirmed == true)
+                                        bookedNumber.IsNumberPaid = true;
+                                    else
+                                        bookedNumber.IsNumberPaid = false;
+                                }
+                                else
+                                {
+                                    bookedNumber.IsNumberPaid = false;
+                                }
+
+                                var planSelected = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);
+                                if (planSelected != null)
+                                {
+                                    if (planSelected.ServicePaymentId != null)
+                                    {
+                                        var numberPayment = db.ServicePayment.FirstOrDefault(x => x.ID == planSelected.ServicePaymentId);
+                                        if (numberPayment.IsConfirmed == true)
+                                            bookedNumber.IsPlanPaid = true;
+                                        else
+                                            bookedNumber.IsPlanPaid = false;
+                                    }
+                                    else
+                                    {
+                                        bookedNumber.IsPlanPaid = false;
+                                    }
+                                }
+
                                 if (bookedNumber.IsEsim)
                                 {
                                     bookedNumber.SimPrice = ESIMPrice;
@@ -1806,13 +1837,47 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         OperatorId = number.OperatorId ?? 0,
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
-                        IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
+                        //IsNumberPaid = number.ServicePaymentId == null ? false : true,
+                        //IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
                         eNETTransactionCode = eNETTransactionCode,
                         HasLostSIM = hasLostSIM
 
                     };
+
+
+                    if (number.ServicePaymentId != null)
+                    {
+                        var numberPayment = context.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
+                        if (numberPayment.IsConfirmed == true)
+                            bookedNumber.IsNumberPaid = true;
+                        else
+                            bookedNumber.IsNumberPaid = false;
+                    }
+                    else
+                    {
+                        bookedNumber.IsNumberPaid = false;
+                    }
+
+                    var planSelected = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);
+                    if (planSelected != null)
+                    {
+                        if (planSelected.ServicePaymentId != null)
+                        {
+                            var numberPayment = context.ServicePayment.FirstOrDefault(x => x.ID == planSelected.ServicePaymentId);
+                            if (numberPayment.IsConfirmed == true)
+                                bookedNumber.IsPlanPaid = true;
+                            else
+                                bookedNumber.IsPlanPaid = false;
+                        }
+                        else
+                        {
+                            bookedNumber.IsPlanPaid = false;
+                        }
+                    }
+
+
+
                     if (bookedNumber.IsEsim)
                     {
                         bookedNumber.SimPrice = ESIMPrice;
