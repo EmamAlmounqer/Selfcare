@@ -514,6 +514,14 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.OfferType = promoDetails.PromoType.TypeDescription;
                                 oNewOffer.IsOfferRemovable = false;
                                 oNewOffer.GroupName = null;
+                                if (promoDetails.PromoID == 29)
+                                {
+                                    oNewOffer.GroupName = "Group_A";
+                                }
+                                else
+                                {
+                                    oNewOffer.GroupName = null;
+                                }
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
@@ -534,9 +542,19 @@ namespace LP.WSC.Micro.Offers.Api
                                     AddCustomerOffer.BookedNumberId = null;
                                     AddCustomerOffer.RegId = RegID;
                                     AddCustomerOffer.PromotionId = promoDetails.PromoID;
-                                    AddCustomerOffer.GroupName = null;
+                                    if (promoDetails.PromoID == 29)
+                                    {
+                                        AddCustomerOffer.GroupName = "Group_A"; 
+                                    }
+                                    else
+                                    {
+                                        AddCustomerOffer.GroupName = null;
+                                    }
+                                    
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
+
+                                    
                                 }
 
                                 //-------------------------------------------------------------------------------------------------------------
