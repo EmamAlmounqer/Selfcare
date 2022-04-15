@@ -3131,6 +3131,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                             }
                         }
+
+              
                         db.SaveChanges();
                         responseCode = 0;
                     }
@@ -3164,6 +3166,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
+                        
                         db.SaveChanges();
                         responseCode = 0;
                     }
@@ -4329,6 +4332,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 }
             }
         }
+
+
 
     }
 }

@@ -187,7 +187,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         nationality = NationalityName,
                         GenderCode = Gender.GetValueOrDefault().ToString(),
                         birthdate = DateOfBirth,
-                        expirydate = ExpiryDate
+                        expirydate = ExpiryDate,
+                        issueddate= Convert.ToDateTime(DateOfBirth)
                     });
                 }
                 #endregion
@@ -694,7 +695,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         Area = closest,
                         BlockNumber = Block,
                         BuildingNumber = Building,
-                        StreetName = Street
+                        StreetName = Street,
+                       
                     };
 
                     if (!string.IsNullOrEmpty(Floor))

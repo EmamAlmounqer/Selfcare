@@ -920,4 +920,12 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
     }
 
 
+    [Serializable]
+    [DataContract]
+    public class simResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsQSA { get; set; }
+    }
+
 }

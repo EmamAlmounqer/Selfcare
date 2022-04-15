@@ -332,7 +332,8 @@ namespace LP.WSC.Micro.Register.API
                             nationality = identity.NationalityName,
                             GenderCode = identity.Gender.GetValueOrDefault().ToString(),
                             birthdate = identity.DateOfBirth.GetValueOrDefault(),
-                            expirydate = identity.ExpiryDate.GetValueOrDefault()
+                            expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                            issueddate = Convert.ToDateTime(identity.DateOfBirth)
                         });
                         processStopwatch.Stop();
                         LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");

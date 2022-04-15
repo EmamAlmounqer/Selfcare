@@ -347,6 +347,26 @@ namespace LP.WSC.Micro.PACI.API
                                 Registration user = db.Registration.FirstOrDefault(x => x.ID == regId);
                                 if (!string.IsNullOrEmpty(user.CustomerID))
                                 {
+                                    string _verificationchannel;
+                                    if (PACIRequest.VerificationLevel == 30)
+                                    {
+                                        _verificationchannel = VerificationLevels.High.ToString();
+                                    }
+                                    else if (PACIRequest.VerificationLevel == 20)
+                                    {
+                                        _verificationchannel = VerificationLevels.Medium.ToString();
+                                    }
+                                    else if (PACIRequest.VerificationLevel == 10)
+                                    {
+                                        _verificationchannel = VerificationLevels.Low.ToString();
+                                    }
+                                    else
+                                    {
+                                        _verificationchannel = VerificationLevels.None.ToString();
+                                    }
+
+
+
                                     var updateCustomerRequest = new UpdateCustomerRequest()
                                     {
                                         contactid = user.CustomerID,
@@ -360,8 +380,11 @@ namespace LP.WSC.Micro.PACI.API
                                         GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
                                         birthdate = Convert.ToDateTime(personalData.BirthDate),
                                         expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
-                                       
-                                        issueddate= Convert.ToDateTime(personalData.BirthDate),
+                                        issueddate = Convert.ToDateTime(personalData.BirthDate),
+
+                                        verificationdate = DateTime.Now,
+                                        verificationstatus = "Verified",
+                                        verificationchannel = _verificationchannel,
 
                                     };
 
@@ -378,7 +401,7 @@ namespace LP.WSC.Micro.PACI.API
                                         updateCustomerRequest.StreetName = personalData.Address.StreetName;
                                         updateCustomerRequest.UnitNumber = personalData.Address.UnitNumber;
                                         updateCustomerRequest.UnitType = personalData.Address.UnitType;
-                                       
+
                                     }
 
                                     CRMWrapper.UpdateCustomer(updateCustomerRequest);
