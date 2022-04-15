@@ -381,10 +381,9 @@ namespace LP.WSC.Micro.PACI.API
                                         birthdate = Convert.ToDateTime(personalData.BirthDate),
                                         expirydate = Convert.ToDateTime(personalData.CardExpiryDate),
                                         issueddate = Convert.ToDateTime(personalData.BirthDate),
-
                                         verificationdate = DateTime.Now,
                                         verificationstatus = "Verified",
-                                        verificationchannel = _verificationchannel,
+                                        verificationchannel ="SC-PACI-"+_verificationchannel,
 
                                     };
 
