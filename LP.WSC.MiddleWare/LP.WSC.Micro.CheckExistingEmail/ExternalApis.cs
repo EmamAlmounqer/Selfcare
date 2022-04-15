@@ -300,9 +300,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                             }
 
+                          
 
-
-                            if (saveplan.PromotionIDs != null)
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) )
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
-                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
+                                    if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                     {
                                         PromotionIDs Promotion = new PromotionIDs();
                                         Promotion.PluginCode = promocode.PluginCode;
