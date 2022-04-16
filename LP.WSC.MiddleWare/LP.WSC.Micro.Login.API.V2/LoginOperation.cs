@@ -37,6 +37,8 @@ namespace LP.WSC.Micro.Login.API.V2
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
+        private string AllowedChannel = System.Configuration.ConfigurationManager.AppSettings["AllowedChannel"];
+        
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -341,6 +343,22 @@ namespace LP.WSC.Micro.Login.API.V2
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         ClientContext.Instance.Add("RegId", user.ID.ToString());
 
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))

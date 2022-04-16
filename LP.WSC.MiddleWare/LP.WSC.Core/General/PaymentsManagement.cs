@@ -321,6 +321,7 @@ namespace LP.WSC.Core.General
 
             //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
             int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(cardid);
+
             if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
             if (oldCreditCard == null) IsDefaultForTopUp = true;
             if (oldCreditCard == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -329,8 +330,27 @@ namespace LP.WSC.Core.General
             int _PaymentType = 0;
             if (brand != "ApplePay") _PaymentType = (int)ePaymentTypes.CreditCardPayfort;
             else _PaymentType = (int)ePaymentTypes.ApplePay;
-            var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == cardid && x.RegID == RegId);
-            if (cardinClient == null)
+            //-------------------------------------------------
+            //------------------------------------------------
+
+            var NewCardinfo = paymentgateway.GetSavedCard(cardid.ToString(), eCardBy.Id);
+            var cardinClient = db.UserCreditCard.Where(x => x.RegID == RegId).ToList();
+            bool ExistingCard = false;
+            foreach (var card in cardinClient)
+            {
+                var CurrentCard = paymentgateway.GetSavedCard(card.CreditID.ToString(), eCardBy.Id);
+
+                if (CurrentCard.CARDNO == NewCardinfo.CARDNO && CurrentCard.ExpiryDate == NewCardinfo.ExpiryDate)
+                {
+                    card.IsActive = true;
+                    ExistingCard = true;
+                    break;
+                }
+
+
+            }
+
+            if (!ExistingCard)
             {
                 var newcreitcard = new UserCreditCard
                 {
@@ -345,7 +365,7 @@ namespace LP.WSC.Core.General
                 };
                 db.UserCreditCard.Add(newcreitcard);
             }
-            else cardinClient.IsActive = true;
+            //else cardinClient.IsActive = true;
 
             db.SaveChanges();
 

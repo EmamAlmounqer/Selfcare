@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             using (WSCEntities db = new WSCEntities())
             {
 
-                levels = db.VanityLevels.Include("VanityLevelPromotions").Where(z => z.Version == VanityVersion || z.Version == null).OrderBy(p => p.Ordinal).ToList();
+                levels = db.VanityLevels.Include("VanityLevelPromotions").Where(z => (z.Version == VanityVersion || z.Version == null) && z.IsActive==true).OrderBy(p => p.Ordinal).ToList();
                 foreach (VanityLevels level in levels)
                 {
                     VanityDetailsData vanity = new VanityDetailsData();

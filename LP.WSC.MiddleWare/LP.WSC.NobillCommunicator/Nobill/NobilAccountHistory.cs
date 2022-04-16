@@ -31,6 +31,8 @@ namespace LP.WSC.NobillCommunicator
             List<collectionData> response = new List<collectionData>();
             UserAccountHistory[] finalData = null;
             int returnValue;
+            request.fromDate = DateTime.Now.AddDays(-10);
+            
             using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
@@ -47,6 +49,17 @@ namespace LP.WSC.NobillCommunicator
 
         public static UserAccountHistory[] GetHistoryData(List<collectionData> Data, UserAccountHistoryRequest request)
         {
+            string TransactionsValues = ConfigurationManager.AppSettings.Get("TransactionsValues");
+            string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"] ?? "SR";
+            string[] _CallValues = TransactionsValues.Split('|')[0].Replace("call_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _SMSValues = TransactionsValues.Split('|')[1].Replace("sms_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _MMSValues = TransactionsValues.Split('|')[2].Replace("mms_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _GPRSValues = TransactionsValues.Split('|')[3].Replace("gprs_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _PADSValues = TransactionsValues.Split('|')[4].Replace("pads_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _EventValues = TransactionsValues.Split('|')[5].Replace("event_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _AdjustmentValues = TransactionsValues.Split('|')[6].Replace("adjustment_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            string[] _CounterRecordValues = TransactionsValues.Split('|')[7].Replace("counter_record=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+
             bool isValideRecorde = false;
             string dataEvent = eEventType.data.ToString();
             List<UserAccountHistory> collWSCUserAccountHistoryResponseList = new List<UserAccountHistory>();
@@ -68,16 +81,16 @@ namespace LP.WSC.NobillCommunicator
                             {
                                 isValideRecorde = false;
                                 UserAccountHistoryObj.InternalReferenceId = arr[23];
-                                if (arr[NobillParams.TX_RECORD_ROAMCALLIN_TYPE].ToLower().Contains("roam"))
+                                if (arr[Array.IndexOf(_CallValues, "calltype")].ToLower().Contains("roam"))
                                 {
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingCall_In.ToString();
-                                    UserAccountHistoryObj.durationField = arr[NobillParams.TX_RECORD_CALL_DURATION_INDEX];
-                                    UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_CALL_AMOUNT_INDEX];
-                                    UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_CALL_CURRENCY_INDEX];
+                                    UserAccountHistoryObj.durationField = arr[Array.IndexOf(_CallValues, "duration")];
+                                    UserAccountHistoryObj.amountField = arr[Array.IndexOf(_CallValues, "amount")];
+                                    UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_CallValues, "currency")];
                                     //  UserAccountHistoryObj.SourceMSISDN = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
                                     if (arr[0] != "1")
                                     {
-                                        UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_CALL_BNO_INDEX];
+                                        UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_CallValues, "bno")];
                                     }
                                     isValideRecorde = true;
                                 }
@@ -97,21 +110,21 @@ namespace LP.WSC.NobillCommunicator
                                         UserAccountHistoryObj.eventSubCategoryField = eEventSubCategory.Forwarding;
 
                                     // fill the remaining fields
-                                    if (arr[NobillParams.TX_RECORD_ROAMCALL_TYPE].ToLower().Contains("roam"))
+                                    if (arr[Array.IndexOf(_CallValues, "orig_zone")].ToLower().Contains("roam"))
                                         UserAccountHistoryObj.eventTypeField = eEventType.RoamingCall_Out.ToString();
-                                    else if (arr[NobillParams.TX_RECORD_CALL_TYPE].ToLower().Contains("intl"))
+                                    else if (arr[Array.IndexOf(_CallValues, "orig_zone")].ToLower().Contains("intl"))
                                         UserAccountHistoryObj.eventTypeField = eEventType.InternationalCall.ToString();
 
                                     else
                                         UserAccountHistoryObj.eventTypeField = eEventType.call.ToString();
-                                    UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_CALL_TIMESTAMP_INDEX];
-                                    UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_CALL_TIMESTAMP_INDEX];
-                                    UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_CALL_CONTERTYPENAME];
+                                    UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_CallValues, "timestamp")];
+                                    UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_CallValues, "timestamp")];
+                                    UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
 
 
                                     //if (arr[0] != "1")
                                     //{
-                                    UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_CALL_BNO_INDEX];
+                                    UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_CallValues, "bno")];
                                     //}
                                     //else
                                     //{
@@ -124,9 +137,9 @@ namespace LP.WSC.NobillCommunicator
                                     //        UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
                                     //    }
                                     //}
-                                    UserAccountHistoryObj.durationField = arr[NobillParams.TX_RECORD_CALL_DURATION_INDEX];
-                                    UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_CALL_AMOUNT_INDEX];
-                                    UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_CALL_CURRENCY_INDEX];
+                                    UserAccountHistoryObj.durationField = arr[Array.IndexOf(_CallValues, "duration")];
+                                    UserAccountHistoryObj.amountField = arr[Array.IndexOf(_CallValues, "amount")];
+                                    UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_CallValues, "currency")];
                                     isValideRecorde = true;
                                     // }
                                 }//end of calls
@@ -136,47 +149,48 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.InternalReferenceId = arr[16];
 
                                 isValideRecorde = false;
-                                if (arr[NobillParams.TX_RECORD_SMSROAM_TYPE].ToLower().Contains("roam"))
+                                if (arr[Array.IndexOf(_SMSValues, "term_zone")].ToLower().Contains("roam"))
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingSMS.ToString();
-                                else if (arr[NobillParams.TX_RECORD_SMS_TYPE].ToLower().Contains("intl"))
+                                else if (arr[Array.IndexOf(_SMSValues, "orig_zone")].ToLower().Contains("intl"))
                                     UserAccountHistoryObj.eventTypeField = eEventType.InternationalSMS.ToString();
                                 else
                                     UserAccountHistoryObj.eventTypeField = eEventType.sms.ToString();
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_SMS_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_SMS_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_SMS_BNO_INDEX];
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_SMS_AMOUNT_INDEX];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_SMS_CURRENCY_INDEX];
-                                UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_SMS_CONTERTYPENAME];
+                                UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_SMSValues, "timestamp")];
+                                UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_SMSValues, "timestamp")];
+                                UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_SMSValues, "bno")];
+                                UserAccountHistoryObj.amountField = arr[Array.IndexOf(_SMSValues, "amount")];
+                                UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_SMSValues, "currency")];
+                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
                                 isValideRecorde = true;
                             }//end of SMS
                             else if ((m == "pads_details" && arr[0] == "16") && (request.eventType == eEventType.data || request.eventType == eEventType.all))
                             {
                                 UserAccountHistoryObj.InternalReferenceId = arr[23];
                                 isValideRecorde = false;
-                                var dataHistory = collWSCUserAccountHistoryResponseList.Where(uah => uah.eventTypeField == dataEvent && Convert.ToDateTime(uah.eventDateTimeField).ToString("dd-MM-yyyy") == Convert.ToDateTime(arr[NobillParams.TX_RECORD_GPRS_TIMESTAMP_INDEX]).ToString("dd-MM-yyyy")).FirstOrDefault();
+                                var dataHistory = collWSCUserAccountHistoryResponseList.Where(uah => uah.eventTypeField == dataEvent && Convert.ToDateTime(uah.eventDateTimeField).ToString("dd-MM-yyyy") == Convert.ToDateTime(arr[Array.IndexOf(_GPRSValues, "timestamp")]).ToString("dd-MM-yyyy")).FirstOrDefault();
 
-                                if (arr[NobillParams.TX_RECORD_PADS_Org_Zone].ToLower().Contains("home_saudi") /*|| arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social")*/)
+                                if (arr[Array.IndexOf(_PADSValues, "orig_zone")].ToLower().Contains("home") /*|| arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social")*/)
                                     UserAccountHistoryObj.eventTypeField = eEventType.data.ToString();
                                 else
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingData.ToString();
 
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_GPRS_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_GPRS_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.durationField = arr[NobillParams.TX_RECORD_PADS_DURATION_INDEX];
-                                if (arr[NobillParams.TX_RECORD_PADS_CURRENCY_INDEX].Trim().ToUpper() == "SR")
+                                UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_GPRSValues, "timestamp")];
+                                UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_GPRSValues, "timestamp")];
+                                UserAccountHistoryObj.durationField = arr[Array.IndexOf(_PADSValues, "duration")];
+                                
+                                if (arr[Array.IndexOf(_PADSValues, "currency")].Trim().ToUpper() == CURRENCY)
                                 {
-                                    UserAccountHistoryObj.amountField = (Convert.ToDecimal(arr[NobillParams.TX_RECORD_PADS_AMOUNT_INDEX]) * -1).ToString();
+                                    UserAccountHistoryObj.amountField = (Convert.ToDecimal(arr[Array.IndexOf(_PADSValues, "amount")]) * -1).ToString();
                                 }
                                 else
                                 {
                                     UserAccountHistoryObj.amountField = "0";
                                 }
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_PADS_CURRENCY_INDEX];
-                                UserAccountHistoryObj.dataVolumeField = arr[NobillParams.TX_RECORD_PADS_USEDQUOTA_INDEX];
-                                UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
-                                UserAccountHistoryObj.ServiceID = Convert.ToInt32(arr[NobillParams.TX_RECORD_PADS_SERVICEID_INDEX]);
-                                UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_PADS_CONTERTYPENAME];
+                                UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_PADSValues, "currency")];
+                                UserAccountHistoryObj.dataVolumeField = arr[Array.IndexOf(_PADSValues, "usedquota")];
+                                UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_CallValues, "bno")];
+                                UserAccountHistoryObj.ServiceID = Convert.ToInt32(arr[Array.IndexOf(_PADSValues, "serviceid")]);
+                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
                                 isValideRecorde = true;
 
                             }//end of details
@@ -336,68 +350,68 @@ namespace LP.WSC.NobillCommunicator
             return collWSCUserAccountHistoryResponse1;
         }
 
-        public struct NobillParams
-        {
-            public static int TX_RECORD_CALL_DETAILS_INDEX = 0;
-            public static int TX_RECORD_CALL_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_CALL_BNO_INDEX = 5;
-            public static int TX_RECORD_CALL_ICOMING_INDEX = 5;
-            public static int TX_RECORD_CALL_DURATION_INDEX = 8;
-            public static int TX_RECORD_CALL_AMOUNT_INDEX = 9;
-            public static int TX_RECORD_CALL_CURRENCY_INDEX = 10;
-            public static int TX_RECORD_CALL_TYPE = 12;
-            public static int TX_RECORD_ROAMCALL_TYPE = 11;
-            public static int TX_RECORD_ROAMCALLIN_TYPE = 12;
-            public static int TX_RECORD_CALL_CONTERTYPENAME = 27;
-               
+        //public struct NobillParams
+        //{
+        //    public static int TX_RECORD_CALL_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_CALL_TIMESTAMP_INDEX = Array.IndexOf(_CallValues, "creationtime");          // 1;         //28
+        //    public static int TX_RECORD_CALL_BNO_INDEX = Array.IndexOf(_CallValues, "bno");                       // 5;               //7
+        //    public static int TX_RECORD_CALL_ICOMING_INDEX = Array.IndexOf(_CallValues, "bno");  //5;  //7
+        //    public static int TX_RECORD_CALL_DURATION_INDEX = Array.IndexOf(_CallValues, "duration");                   //8;          //31
+        //    public static int TX_RECORD_CALL_AMOUNT_INDEX = Array.IndexOf(_CallValues, "usedcountervaluesamount");      //9;            //66
+        //    public static int TX_RECORD_CALL_CURRENCY_INDEX = Array.IndexOf(_CallValues, "currency");                   //10;        //47
+        //    public static int TX_RECORD_CALL_TYPE = Array.IndexOf(_CallValues, "calltype");  //org zone                        //12;                  //27           
+        //    public static int TX_RECORD_ROAMCALL_TYPE = Array.IndexOf(_CallValues, "calltype"); //org zone //11;
+        //    public static int TX_RECORD_ROAMCALLIN_TYPE = Array.IndexOf(_CallValues, "calltype"); //12;   //27
+        //    public static int TX_RECORD_CALL_CONTERTYPENAME =  Array.IndexOf(_CallValues, "usedcounterdetails"); //27;
 
-            public static int TX_RECORD_SMS_DETAILS_INDEX = 0;
-            public static int TX_RECORD_SMS_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_SMS_BNO_INDEX = 5;
-            public static int TX_RECORD_SMS_AMOUNT_INDEX = 7;
-            public static int TX_RECORD_SMS_CURRENCY_INDEX = 8;
-            public static int TX_RECORD_SMS_TYPE = 9;
-            public static int TX_RECORD_SMSROAM_TYPE = 10;
-            public static int TX_RECORD_SMS_CONTERTYPENAME = 20;
 
-            public static int TX_RECORD_GPRS_DETAILS_INDEX = 0;
-            public static int TX_RECORD_GPRS_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_GPRS_DURATION_INDEX = 7;
-            public static int TX_RECORD_GPRS_AMOUNT_INDEX = 10;
-            public static int TX_RECORD_GPRS_CURRENCY_INDEX = 11;
+        //    public static int TX_RECORD_SMS_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_SMS_TIMESTAMP_INDEX = Array.IndexOf(_SMSValues, "tstamp"); // 1;         //25
+        //    public static int TX_RECORD_SMS_BNO_INDEX = Array.IndexOf(_SMSValues, "bno"); // 5;               //5                 
+        //    public static int TX_RECORD_SMS_AMOUNT_INDEX = Array.IndexOf(_SMSValues, "usedcountervaluesamount");    // 7;            //53
+        //    public static int TX_RECORD_SMS_CURRENCY_INDEX = Array.IndexOf(_SMSValues, "currency");// 8;         //36
+        //    public static int TX_RECORD_SMS_TYPE = 9;  //org zone
+        //    public static int TX_RECORD_SMSROAM_TYPE = 10;    //termination zone
+        //    public static int TX_RECORD_SMS_CONTERTYPENAME = 20;
 
-            public static int TX_RECORD_GPRS_LOCAL_INDEX = 13;
-            public static int TX_RECORD_GPRS_CONTERTYPENAME = 18;
+        //    public static int TX_RECORD_GPRS_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_GPRS_TIMESTAMP_INDEX = Array.IndexOf(_GPRSValues, "creationtime"); //1;        //11
+        //    public static int TX_RECORD_GPRS_DURATION_INDEX = Array.IndexOf(_GPRSValues, "duration");// 7;        //14
+        //    public static int TX_RECORD_GPRS_AMOUNT_INDEX = 10;  //not used in call
+        //    public static int TX_RECORD_GPRS_CURRENCY_INDEX = Array.IndexOf(_GPRSValues, "currency"); //11;       //24
 
-            public static int TX_RECORD_PADS_DETAILS_INDEX = 0;
-            public static int TX_RECORD_PADS_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_PADS_DURATION_INDEX = 7;
-            public static int TX_RECORD_PADS_USEDQUOTA_INDEX = 8;
-            public static int TX_RECORD_PADS_AMOUNT_INDEX = 10;
-            public static int TX_RECORD_PADS_CURRENCY_INDEX = 11;
-            public static int TX_RECORD_PADS_SERVICEID_INDEX = 6;
-            public static int TX_RECORD_PADS_Org_Zone = 12;
-            public static int TX_RECORD_PADS_CONTERTYPENAME = 26;
+        //    public static int TX_RECORD_GPRS_LOCAL_INDEX = 13;  //not used in call
+        //    public static int TX_RECORD_GPRS_CONTERTYPENAME = 18;  //not used in call
 
-            public static int TX_RECORD_ADJUSTMENT_DETAILS_INDEX = 0;
-            public static int TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_ADJUSTMENT_AMOUNT_INDEX = 2;
-            public static int TX_RECORD_ADJUSTMENT_CURRENCY_INDEX = 3;
-            public static int TX_RECORD_ADJUSTMENT_REASON_INDEX = 4;
+        //    public static int TX_RECORD_PADS_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_PADS_TIMESTAMP_INDEX = Array.IndexOf(_PADSValues, "creationtime");//1;           //27
+        //    public static int TX_RECORD_PADS_DURATION_INDEX = Array.IndexOf(_PADSValues, "duration"); // 7;            //30
+        //    public static int TX_RECORD_PADS_USEDQUOTA_INDEX = Array.IndexOf(_PADSValues, "usedquota"); // 8;           //33
+        //    public static int TX_RECORD_PADS_AMOUNT_INDEX = Array.IndexOf(_PADSValues, "usedcountervaluesamount"); //10;             //64
+        //    public static int TX_RECORD_PADS_CURRENCY_INDEX = Array.IndexOf(_PADSValues, "currency");// 11;           //45
+        //    public static int TX_RECORD_PADS_SERVICEID_INDEX = Array.IndexOf(_PADSValues, "serviceid"); // 6;           //25
+        //    public static int TX_RECORD_PADS_Org_Zone = Array.IndexOf(_PADSValues, "origzone"); // 12;                 //51
+        //    public static int TX_RECORD_PADS_CONTERTYPENAME = 26;
 
-            public static int TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX = 5;
-            public static int TX_RECORD_ADJUSTMENT_DESTINATION_NUMBER_INDEX = 6;
+        //    public static int TX_RECORD_ADJUSTMENT_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX = Array.IndexOf(_AdjustmentValues, "adjustmenttime");//1;         //7
+        //    public static int TX_RECORD_ADJUSTMENT_AMOUNT_INDEX = Array.IndexOf(_AdjustmentValues, "amount");// 2;            //16
+        //    public static int TX_RECORD_ADJUSTMENT_CURRENCY_INDEX = Array.IndexOf(_AdjustmentValues, "currency");// 3;          //21
+        //    public static int TX_RECORD_ADJUSTMENT_REASON_INDEX = Array.IndexOf(_AdjustmentValues, "adjustmentreasonname");// 4;            //4
 
-            public static int TX_RECORD_EVENT_DETAILS_INDEX = 0;
-            public static int TX_RECORD_EVENT_TIMESTAMP_INDEX = 1;
-            public static int TX_RECORD_EVENT_AMOUNT_INDEX = 6;
-            public static int TX_RECORD_EVENT_CURRENCY_INDEX = 7;
+        //    public static int TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX = 5;  //not used in call
+        //    public static int TX_RECORD_ADJUSTMENT_DESTINATION_NUMBER_INDEX = 6;  //not used in call
 
-            public static int TX_RECORD_BUNDLE_PAYMENT_TIMESTAMP_INDEX = 0;
-            public static int TX_RECORD_BUNDLE_PAYMENT_REASON_INDEX = 1;
-            public static int TX_RECORD_BUNDLE_PAYMENT_AMOUNT_INDEX = 2;
-            public static int TX_RECORD_BUNDLE_PAYMENT_CURRENCY_INDEX = 3;
-        }
+        //    public static int TX_RECORD_EVENT_DETAILS_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_EVENT_TIMESTAMP_INDEX = Array.IndexOf(_EventValues, "tstamp");//1;              //12
+        //    public static int TX_RECORD_EVENT_AMOUNT_INDEX = 6;  //not used in call
+        //    public static int TX_RECORD_EVENT_CURRENCY_INDEX = Array.IndexOf(_EventValues, "currency");// 7;               //23
+
+        //    public static int TX_RECORD_BUNDLE_PAYMENT_TIMESTAMP_INDEX = 0;  //not used in call
+        //    public static int TX_RECORD_BUNDLE_PAYMENT_REASON_INDEX = 1;  //not used in call
+        //    public static int TX_RECORD_BUNDLE_PAYMENT_AMOUNT_INDEX = 2;  //not used in call
+        //    public static int TX_RECORD_BUNDLE_PAYMENT_CURRENCY_INDEX = 3;  //not used in call
+        //}
         [Serializable]
         [DataContract]
         public class UserAccountHistory

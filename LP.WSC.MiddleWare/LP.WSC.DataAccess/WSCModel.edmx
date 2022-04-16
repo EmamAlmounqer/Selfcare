@@ -277,6 +277,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="ActivationState" Type="int" />
           <Property Name="Avatar" Type="nvarchar" MaxLength="150" />
           <Property Name="IsMainPlanShare" Type="bit" Nullable="false" />
+          <Property Name="MNPDetailsID" Type="int" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1172,6 +1173,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="BookedNumberId" Type="int" Nullable="false" />
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="IsReplaced" Type="bit" />
         </EntityType>
         <EntityType Name="MessagesTemplates">
           <Key>
@@ -1199,6 +1201,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ResponseCode" Type="int" />
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
           <Property Name="RegID" Type="int" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SubmitDate" Type="datetime" />
+          <Property Name="Operator" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNPErrorCode" Type="int" />
+          <Property Name="MNPErrorMessage" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNPRetryCounter" Type="int" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -1719,7 +1732,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="OneOffTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="MinimumThresholdBalance" Type="int" />
           <Property Name="EnableMinimumThresholdBalance" Type="bit" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" />
+          <Property Name="Brand" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PromotionHistory">
           <Key>
@@ -1861,6 +1874,7 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="IsDealerReg" Type="bit" Nullable="false" />
           <Property Name="CustomerEligibililtyID" Type="int" />
           <Property Name="IsEmailValidated" Type="bit" Nullable="false" />
+          <Property Name="IsLoggedin" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -2343,6 +2357,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" />
+          <Property Name="CreationDate" Type="datetime" />
           <Property Name="IDNumber" Type="nvarchar" MaxLength="25" />
           <Property Name="IDType" Type="int" />
           <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
@@ -2356,7 +2371,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Gender" Type="int" />
           <Property Name="PACINumber" Type="nvarchar" MaxLength="50" />
           <Property Name="ContactNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="Provider" Type="int" Nullable="false" />
+          <Property Name="Provider" Type="int" />
         </EntityType>
         <EntityType Name="UserNotificationPermissions">
           <Key>
@@ -2773,6 +2788,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Role="MNP_Details" Type="Self.MNP_Details" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="MNPDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Booked_Numbers_PromoCode">
           <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
@@ -2782,6 +2809,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="PromotionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Province">
+          <End Role="Province" Type="Self.Province" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Province">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="Province" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3577,18 +3616,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_PromoCode_Booked_Numbers">
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="0..1" />
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="BookedNumberId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_PromoCode_PromoCode">
           <End Role="PromoType" Type="Self.PromoType" Multiplicity="1" />
           <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="*" />
@@ -4189,7 +4216,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSession_WSCSession2">
+        <Association Name="FK_WSCSession_WSCSession">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSession1" Type="Self.WSCSession" Multiplicity="0..1" />
           <ReferentialConstraint>
@@ -4201,7 +4228,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSessionData_WSCSessionData2">
+        <Association Name="FK_WSCSessionData_WSCSessionData">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSessionData" Type="Self.WSCSessionData" Multiplicity="*" />
           <ReferentialConstraint>
@@ -4313,6 +4340,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MNP_Details" EntityType="Self.MNP_Details" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
@@ -4580,8 +4608,16 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="Self.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
+            <End Role="Province" EntitySet="Province" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
@@ -4848,10 +4884,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
             <End Role="ProAdsParams" EntitySet="ProAdsParams" />
           </AssociationSet>
-          <AssociationSet Name="FK_PromoCode_Booked_Numbers" Association="Self.FK_PromoCode_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
           <AssociationSet Name="FK_PromoCode_PromoCode" Association="Self.FK_PromoCode_PromoCode">
             <End Role="PromoType" EntitySet="PromoType" />
             <End Role="PromoCode" EntitySet="PromoCode" />
@@ -5052,11 +5084,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="SCChannels" EntitySet="SCChannels" />
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
           </AssociationSet>
-          <AssociationSet Name="FK_WSCSession_WSCSession2" Association="Self.FK_WSCSession_WSCSession2">
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSession1" EntitySet="WSCSession" />
           </AssociationSet>
-          <AssociationSet Name="FK_WSCSessionData_WSCSessionData2" Association="Self.FK_WSCSessionData_WSCSessionData2">
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
@@ -5693,51 +5725,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="AddOn" EntitySet="AddOn" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
-          <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
-          <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="WSCModel.FK_Booked_Numbers_SimReplacement">
-            <End Role="SimReplacement" EntitySet="SimReplacement" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="WSCModel.FK_Booked_Numbers_VanityLevels">
-            <End Role="VanityLevels" EntitySet="VanityLevels" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="WSCModel.FK_DeliveryRequest_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LostSIMsLogs_Booked_Numbers" Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="LostSIMsLogs" EntitySet="LostSIMsLogs" />
-          </AssociationSet>
-          <AssociationSet Name="FK_MNPStaging_Booked_Numbers1" Association="WSCModel.FK_MNPStaging_Booked_Numbers1">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="MNPStaging" EntitySet="MNPStaging" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="WSCModel.FK_ShipmentDetails_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="ShipmentDetails" EntitySet="ShipmentDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="WSCModel.FK_Threshold_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Threshold" EntitySet="Threshold" />
-          </AssociationSet>
           <EntitySet Name="AllowanceRequestTypes" EntityType="WSCModel.AllowanceRequestTypes" />
           <EntitySet Name="CustomersAllowanceRequests" EntityType="WSCModel.CustomersAllowanceRequests" />
           <AssociationSet Name="FK_CustomersAllowanceRequests_AllowanceRequestTypes" Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes">
@@ -5745,41 +5732,17 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="CustomersAllowanceRequests" EntitySet="CustomersAllowanceRequests" />
           </AssociationSet>
           <EntitySet Name="CustomerAgeRange" EntityType="WSCModel.CustomerAgeRange" />
-          <AssociationSet Name="FK_CustomerAgeRange_Booked_Numbers" Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="CustomerAgeRange" EntitySet="CustomerAgeRange" />
-          </AssociationSet>
           <AssociationSet Name="FK_CustomerAgeRange_Registration" Association="WSCModel.FK_CustomerAgeRange_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CustomerAgeRange" EntitySet="CustomerAgeRange" />
           </AssociationSet>
-          <AssociationSet Name="FK_PromoCode_Booked_Numbers" Association="WSCModel.FK_PromoCode_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
           <EntitySet Name="CustomersOffers" EntityType="WSCModel.CustomersOffers" />
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
-          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="WSCModel.FK_Booked_Numbers_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="WSCModel.FK_Booked_Numbers_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
-            <End Role="Province" EntitySet="Province" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
           <EntitySet Name="IdentityImages" EntityType="WSCModel.IdentityImages" />
           <EntitySet Name="ImagesLookup" EntityType="WSCModel.ImagesLookup" />
           <EntitySet Name="InstantCommissionRequest" EntityType="WSCModel.InstantCommissionRequest" />
           <EntitySet Name="ChangeOwnerHistory" EntityType="WSCModel.ChangeOwnerHistory" />
-          <AssociationSet Name="FK_ChangeOwnerHistory_Booked_Numbers" Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="ChangeOwnerHistory" EntitySet="ChangeOwnerHistory" />
-          </AssociationSet>
           <EntitySet Name="AgeRangeLookup" EntityType="WSCModel.AgeRangeLookup" />
           <AssociationSet Name="FK_CustomerAgeRange_AgeRangeLookup" Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup">
             <End Role="AgeRangeLookup" EntitySet="AgeRangeLookup" />
@@ -5817,6 +5780,76 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_PACIRequests_Registration" Association="WSCModel.FK_PACIRequests_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="PACIRequests" EntitySet="PACIRequests" />
+          </AssociationSet>
+          <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
+          <EntitySet Name="MNP_Details" EntityType="WSCModel.MNP_Details" />
+          <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="WSCModel.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
+            <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
+            <End Role="Province" EntitySet="Province" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="WSCModel.FK_Booked_Numbers_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="WSCModel.FK_Booked_Numbers_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="WSCModel.FK_Booked_Numbers_SimReplacement">
+            <End Role="SimReplacement" EntitySet="SimReplacement" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="WSCModel.FK_Booked_Numbers_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChangeOwnerHistory_Booked_Numbers" Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="ChangeOwnerHistory" EntitySet="ChangeOwnerHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAgeRange_Booked_Numbers" Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="CustomerAgeRange" EntitySet="CustomerAgeRange" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="WSCModel.FK_DeliveryRequest_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LostSIMsLogs_Booked_Numbers" Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="LostSIMsLogs" EntitySet="LostSIMsLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MNPStaging_Booked_Numbers1" Association="WSCModel.FK_MNPStaging_Booked_Numbers1">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="MNPStaging" EntitySet="MNPStaging" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="WSCModel.FK_ShipmentDetails_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="ShipmentDetails" EntitySet="ShipmentDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="WSCModel.FK_Threshold_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
@@ -6560,6 +6593,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="BookedNumberId" Type="Int32" Nullable="false" />
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsReplaced" Type="Boolean" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="LostSIMsLogs" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="MessagesTemplates">
@@ -7106,9 +7140,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="CustomerEligibililty" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="Registration" ToRole="CustomerEligibililty" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="Registration" ToRole="DeliveryRequest" />
           <NavigationProperty Name="CustomerAgeRange" Relationship="WSCModel.FK_CustomerAgeRange_Registration" FromRole="Registration" ToRole="CustomerAgeRange" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
           <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="Registration" ToRole="UserIdentity" />
           <NavigationProperty Name="PACIRequests" Relationship="WSCModel.FK_PACIRequests_Registration" FromRole="Registration" ToRole="PACIRequests" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
+          <Property Name="IsLoggedin" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -9090,10 +9125,9 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="PromoTypeID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
           <NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoType" FromRole="PromoCode" ToRole="PromoType" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
           <Property Name="IsMGM" Type="Boolean" />
           <Property Name="BookedNumberId" Type="Int32" />
-          <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="PromoCode" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
         </EntityType>
         <Association Name="FK_CustomerPromoCodes_PromoCode">
           <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="1" />
@@ -9468,7 +9502,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="OneOffTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="MinimumThresholdBalance" Type="Int32" />
           <Property Name="EnableMinimumThresholdBalance" Type="Boolean" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="SimReplacement">
           <Key>
@@ -9641,214 +9674,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="Booked_Numbers">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegId" Type="Int32" />
-          <Property Name="BookedNumber" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="Salutation" Type="Int32" />
-          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IDNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="IDType" Type="Int32" />
-          <Property Name="CurrentMSISDN" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="Address" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="City" Type="Int32" />
-          <Property Name="ReservationStatus" Type="Int32" />
-          <Property Name="ReservationTime" Type="DateTime" Precision="3" />
-          <Property Name="BookingStatus" Type="Int32" />
-          <Property Name="NumberBookingCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="VanityLevelId" Type="Int32" />
-          <Property Name="BookingExpiryDate" Type="DateTime" Precision="3" />
-          <Property Name="Language" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="CommitReservationTime" Type="DateTime" Precision="3" />
-          <Property Name="ExtendReservationTime" Type="DateTime" Precision="3" />
-          <Property Name="Nationality" Type="Int32" />
-          <Property Name="Province" Type="Int32" />
-          <Property Name="UserIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="ServicePaymentId" Type="Int32" />
-          <Property Name="CancelReservationTime" Type="DateTime" Precision="3" />
-          <Property Name="RedemptionTime" Type="DateTime" Precision="3" />
-          <Property Name="CancellationUser" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CancellationReason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="RedeemBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="RedemptionChannel" Type="Int32" />
-          <Property Name="TerminationTime" Type="DateTime" Precision="3" />
-          <Property Name="ExpectedSubscriptionType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="PaymentStatus" Type="Int32" />
-          <Property Name="TagName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="MNPReferenceId" Type="Int32" />
-          <Property Name="OperatorId" Type="Int32" />
-          <Property Name="PromotionID" Type="Int32" />
-          <Property Name="IsExtended" Type="Boolean" />
-          <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
-          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
-          <Property Name="IsMNP" Type="Boolean" Nullable="false" />
-          <Property Name="MNPStatusID" Type="Int32" Nullable="false" />
-          <Property Name="MNPStatusUpdateTime" Type="DateTime" Precision="3" />
-          <Property Name="MNPContactNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
-          <Property Name="DeliveryRequestId" Type="Int32" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="SimReplacementId" Type="Int32" />
-          <Property Name="ActivationState" Type="Int32" />
-          <Property Name="Avatar" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
-          <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
-          <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
-          <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
-          <NavigationProperty Name="VanityLevels" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
-          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
-          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
-          <NavigationProperty Name="LostSIMsLogs" Relationship="WSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="Booked_Numbers" ToRole="LostSIMsLogs" />
-          <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
-          <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
-          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <Property Name="IsMainPlanShare" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="CustomerAgeRange" Relationship="WSCModel.FK_CustomerAgeRange_Booked_Numbers" FromRole="Booked_Numbers" ToRole="CustomerAgeRange" />
-          <NavigationProperty Name="PromoCode1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="Booked_Numbers" ToRole="PromoCode" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
-          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
-          <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
-          <NavigationProperty Name="ChangeOwnerHistory" Relationship="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ChangeOwnerHistory" />
-        </EntityType>
-        <Association Name="FK_Access_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers1" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_PromoCode">
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="PromotionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_SimReplacement">
-          <End Type="WSCModel.SimReplacement" Role="SimReplacement" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SimReplacement">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="SimReplacementId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_VanityLevels">
-          <End Type="WSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="VanityLevels">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="VanityLevelId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_CustomerAdsConsumption_PromotionalAds">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="CustomerAdsConsumption">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryRequest_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequest">
-              <PropertyRef Name="NumberBookingID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LostSIMsLogs_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.LostSIMsLogs" Role="LostSIMsLogs" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="LostSIMsLogs">
-              <PropertyRef Name="BookedNumberId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_MNPStaging_Booked_Numbers1">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.MNPStaging" Role="MNPStaging" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="MNPStaging">
-              <PropertyRef Name="BookedNumberId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ShipmentDetails_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.ShipmentDetails" Role="ShipmentDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="ShipmentDetails">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Threshold_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
-          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Threshold">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="AllowanceRequestTypes">
           <Key>
             <PropertyRef Name="Id" />
@@ -9892,22 +9717,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="TagName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="BookedNumberId" Type="Int32" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_CustomerAgeRange_Booked_Numbers" FromRole="CustomerAgeRange" ToRole="Booked_Numbers" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_CustomerAgeRange_Registration" FromRole="CustomerAgeRange" ToRole="Registration" />
           <NavigationProperty Name="AgeRangeLookup" Relationship="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" FromRole="CustomerAgeRange" ToRole="AgeRangeLookup" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_CustomerAgeRange_Booked_Numbers" FromRole="CustomerAgeRange" ToRole="Booked_Numbers" />
         </EntityType>
-        <Association Name="FK_CustomerAgeRange_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
-          <End Type="WSCModel.CustomerAgeRange" Role="CustomerAgeRange" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="CustomerAgeRange">
-              <PropertyRef Name="BookedNumberId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_CustomerAgeRange_Registration">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
           <End Type="WSCModel.CustomerAgeRange" Role="CustomerAgeRange" Multiplicity="*" />
@@ -9917,18 +9730,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="CustomerAgeRange">
               <PropertyRef Name="SubRegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoCode_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="BookedNumberId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9965,42 +9766,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
-        <Association Name="FK_Booked_Numbers_Registration">
-          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_ServicePayment">
-          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="IdentityImages">
           <Key>
             <PropertyRef Name="ID" />
@@ -10047,18 +9812,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" FromRole="ChangeOwnerHistory" ToRole="Booked_Numbers" />
         </EntityType>
-        <Association Name="FK_ChangeOwnerHistory_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
-          <End Type="WSCModel.ChangeOwnerHistory" Role="ChangeOwnerHistory" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="ChangeOwnerHistory">
-              <PropertyRef Name="BookedNumberId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="AgeRangeLookup">
           <Key>
             <PropertyRef Name="Id" />
@@ -10103,7 +9856,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="IdentityImages" Relationship="WSCModel.FK_IdentityImages_UserIdentity" FromRole="UserIdentity" ToRole="IdentityImages" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="UserIdentity" ToRole="Registration" />
           <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="UserIdentity" ToRole="IdentityAddresses" />
-          <Property Name="Provider" Type="Int32" Nullable="false" />
+          <Property Name="Provider" Type="Int32" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
         </EntityType>
         <Association Name="FK_IdentityImages_UserIdentity">
           <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="0..1" />
@@ -10249,6 +10003,299 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="PACIRequests">
               <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Booked_Numbers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="BookedNumber" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Salutation" Type="Int32" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IDNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="CurrentMSISDN" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="Int32" />
+          <Property Name="ReservationStatus" Type="Int32" />
+          <Property Name="ReservationTime" Type="DateTime" Precision="3" />
+          <Property Name="BookingStatus" Type="Int32" />
+          <Property Name="NumberBookingCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VanityLevelId" Type="Int32" />
+          <Property Name="BookingExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="Language" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CommitReservationTime" Type="DateTime" Precision="3" />
+          <Property Name="ExtendReservationTime" Type="DateTime" Precision="3" />
+          <Property Name="Nationality" Type="Int32" />
+          <Property Name="Province" Type="Int32" />
+          <Property Name="UserIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="CancelReservationTime" Type="DateTime" Precision="3" />
+          <Property Name="RedemptionTime" Type="DateTime" Precision="3" />
+          <Property Name="CancellationUser" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CancellationReason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RedeemBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RedemptionChannel" Type="Int32" />
+          <Property Name="TerminationTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpectedSubscriptionType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentStatus" Type="Int32" />
+          <Property Name="TagName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="MNPReferenceId" Type="Int32" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="PromotionID" Type="Int32" />
+          <Property Name="IsExtended" Type="Boolean" />
+          <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
+          <Property Name="IsMNP" Type="Boolean" Nullable="false" />
+          <Property Name="MNPStatusID" Type="Int32" Nullable="false" />
+          <Property Name="MNPStatusUpdateTime" Type="DateTime" Precision="3" />
+          <Property Name="MNPContactNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryRequestId" Type="Int32" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="SimReplacementId" Type="Int32" />
+          <Property Name="ActivationState" Type="Int32" />
+          <Property Name="Avatar" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsMainPlanShare" Type="Boolean" Nullable="false" />
+          <Property Name="MNPDetailsID" Type="Int32" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
+          <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
+          <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="MNP_Details" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="Booked_Numbers" ToRole="MNP_Details" />
+          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
+          <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
+          <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
+          <NavigationProperty Name="VanityLevels" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
+          <NavigationProperty Name="ChangeOwnerHistory" Relationship="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ChangeOwnerHistory" />
+          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
+          <NavigationProperty Name="CustomerAgeRange" Relationship="WSCModel.FK_CustomerAgeRange_Booked_Numbers" FromRole="Booked_Numbers" ToRole="CustomerAgeRange" />
+          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
+          <NavigationProperty Name="LostSIMsLogs" Relationship="WSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="Booked_Numbers" ToRole="LostSIMsLogs" />
+          <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
+          <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
+          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubmitDate" Type="DateTime" Precision="3" />
+          <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MNPErrorCode" Type="Int32" />
+          <Property Name="MNPErrorMessage" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MNPRetryCounter" Type="Int32" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="MNP_Details" ToRole="Booked_Numbers" />
+        </EntityType>
+        <Association Name="FK_Access_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Type="WSCModel.MNP_Details" Role="MNP_Details" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="MNPDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_PromoCode">
+          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="PromotionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Province">
+          <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Province">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="Province" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_SimReplacement">
+          <End Type="WSCModel.SimReplacement" Role="SimReplacement" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SimReplacement">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="SimReplacementId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_VanityLevels">
+          <End Type="WSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="VanityLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChangeOwnerHistory_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
+          <End Type="WSCModel.ChangeOwnerHistory" Role="ChangeOwnerHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ChangeOwnerHistory">
+              <PropertyRef Name="BookedNumberId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerAgeRange_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
+          <End Type="WSCModel.CustomerAgeRange" Role="CustomerAgeRange" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAgeRange">
+              <PropertyRef Name="BookedNumberId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequest_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest">
+              <PropertyRef Name="NumberBookingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LostSIMsLogs_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.LostSIMsLogs" Role="LostSIMsLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LostSIMsLogs">
+              <PropertyRef Name="BookedNumberId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MNPStaging_Booked_Numbers1">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.MNPStaging" Role="MNPStaging" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MNPStaging">
+              <PropertyRef Name="BookedNumberId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ShipmentDetails_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.ShipmentDetails" Role="ShipmentDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ShipmentDetails">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Threshold_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
+          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="BookedNumberID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -11025,6 +11072,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="LostSIMsLogs">
             <EntityTypeMapping TypeName="WSCModel.LostSIMsLogs">
               <MappingFragment StoreEntitySet="LostSIMsLogs">
+                <ScalarProperty Name="IsReplaced" ColumnName="IsReplaced" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -11502,6 +11550,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Registration">
             <EntityTypeMapping TypeName="WSCModel.Registration">
               <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="IsLoggedin" ColumnName="IsLoggedin" />
                 <ScalarProperty Name="IsEmailValidated" ColumnName="IsEmailValidated" />
                 <ScalarProperty Name="CustomerEligibililtyID" ColumnName="CustomerEligibililtyID" />
                 <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
@@ -12680,7 +12729,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="PromotionDenominations">
             <EntityTypeMapping TypeName="WSCModel.PromotionDenominations">
               <MappingFragment StoreEntitySet="PromotionDenominations">
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
                 <ScalarProperty Name="EnableMinimumThresholdBalance" ColumnName="EnableMinimumThresholdBalance" />
                 <ScalarProperty Name="MinimumThresholdBalance" ColumnName="MinimumThresholdBalance" />
                 <ScalarProperty Name="OneOffTopUpOutPeriodPromotion" ColumnName="OneOffTopUpOutPeriodPromotion" />
@@ -12786,65 +12834,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="TypeID" ColumnName="TypeID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Booked_Numbers">
-            <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
-              <MappingFragment StoreEntitySet="Booked_Numbers">
-                <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
-                <ScalarProperty Name="Avatar" ColumnName="Avatar" />
-                <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
-                <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
-                <ScalarProperty Name="MNPContactNumber" ColumnName="MNPContactNumber" />
-                <ScalarProperty Name="MNPStatusUpdateTime" ColumnName="MNPStatusUpdateTime" />
-                <ScalarProperty Name="MNPStatusID" ColumnName="MNPStatusID" />
-                <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />
-                <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
-                <ScalarProperty Name="DeviceIdentifier" ColumnName="DeviceIdentifier" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
-                <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
-                <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
-                <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
-                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
-                <ScalarProperty Name="MNPReferenceId" ColumnName="MNPReferenceId" />
-                <ScalarProperty Name="TagName" ColumnName="TagName" />
-                <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
-                <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
-                <ScalarProperty Name="TerminationTime" ColumnName="TerminationTime" />
-                <ScalarProperty Name="RedemptionChannel" ColumnName="RedemptionChannel" />
-                <ScalarProperty Name="RedeemBy" ColumnName="RedeemBy" />
-                <ScalarProperty Name="CancellationReason" ColumnName="CancellationReason" />
-                <ScalarProperty Name="CancellationUser" ColumnName="CancellationUser" />
-                <ScalarProperty Name="RedemptionTime" ColumnName="RedemptionTime" />
-                <ScalarProperty Name="CancelReservationTime" ColumnName="CancelReservationTime" />
-                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
-                <ScalarProperty Name="UserIP" ColumnName="UserIP" />
-                <ScalarProperty Name="Province" ColumnName="Province" />
-                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
-                <ScalarProperty Name="ExtendReservationTime" ColumnName="ExtendReservationTime" />
-                <ScalarProperty Name="CommitReservationTime" ColumnName="CommitReservationTime" />
-                <ScalarProperty Name="Language" ColumnName="Language" />
-                <ScalarProperty Name="BookingExpiryDate" ColumnName="BookingExpiryDate" />
-                <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
-                <ScalarProperty Name="NumberBookingCode" ColumnName="NumberBookingCode" />
-                <ScalarProperty Name="BookingStatus" ColumnName="BookingStatus" />
-                <ScalarProperty Name="ReservationTime" ColumnName="ReservationTime" />
-                <ScalarProperty Name="ReservationStatus" ColumnName="ReservationStatus" />
-                <ScalarProperty Name="City" ColumnName="City" />
-                <ScalarProperty Name="Address" ColumnName="Address" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="CurrentMSISDN" ColumnName="CurrentMSISDN" />
-                <ScalarProperty Name="IDType" ColumnName="IDType" />
-                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Salutation" ColumnName="Salutation" />
-                <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -12979,6 +12968,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="UserIdentity">
             <EntityTypeMapping TypeName="WSCModel.UserIdentity">
               <MappingFragment StoreEntitySet="UserIdentity">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="Provider" ColumnName="Provider" />
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="PACINumber" ColumnName="PACINumber" />
@@ -13054,6 +13044,78 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="CivilID" ColumnName="CivilID" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Booked_Numbers">
+            <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
+              <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="MNPDetailsID" ColumnName="MNPDetailsID" />
+                <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
+                <ScalarProperty Name="Avatar" ColumnName="Avatar" />
+                <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
+                <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
+                <ScalarProperty Name="MNPContactNumber" ColumnName="MNPContactNumber" />
+                <ScalarProperty Name="MNPStatusUpdateTime" ColumnName="MNPStatusUpdateTime" />
+                <ScalarProperty Name="MNPStatusID" ColumnName="MNPStatusID" />
+                <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />
+                <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
+                <ScalarProperty Name="DeviceIdentifier" ColumnName="DeviceIdentifier" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
+                <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
+                <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
+                <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="MNPReferenceId" ColumnName="MNPReferenceId" />
+                <ScalarProperty Name="TagName" ColumnName="TagName" />
+                <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
+                <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
+                <ScalarProperty Name="TerminationTime" ColumnName="TerminationTime" />
+                <ScalarProperty Name="RedemptionChannel" ColumnName="RedemptionChannel" />
+                <ScalarProperty Name="RedeemBy" ColumnName="RedeemBy" />
+                <ScalarProperty Name="CancellationReason" ColumnName="CancellationReason" />
+                <ScalarProperty Name="CancellationUser" ColumnName="CancellationUser" />
+                <ScalarProperty Name="RedemptionTime" ColumnName="RedemptionTime" />
+                <ScalarProperty Name="CancelReservationTime" ColumnName="CancelReservationTime" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="UserIP" ColumnName="UserIP" />
+                <ScalarProperty Name="Province" ColumnName="Province" />
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="ExtendReservationTime" ColumnName="ExtendReservationTime" />
+                <ScalarProperty Name="CommitReservationTime" ColumnName="CommitReservationTime" />
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="BookingExpiryDate" ColumnName="BookingExpiryDate" />
+                <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
+                <ScalarProperty Name="NumberBookingCode" ColumnName="NumberBookingCode" />
+                <ScalarProperty Name="BookingStatus" ColumnName="BookingStatus" />
+                <ScalarProperty Name="ReservationTime" ColumnName="ReservationTime" />
+                <ScalarProperty Name="ReservationStatus" ColumnName="ReservationStatus" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CurrentMSISDN" ColumnName="CurrentMSISDN" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Salutation" ColumnName="Salutation" />
+                <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MNP_Details">
+            <EntityTypeMapping TypeName="WSCModel.MNP_Details">
+              <MappingFragment StoreEntitySet="MNP_Details">
+                <ScalarProperty Name="MNPRetryCounter" ColumnName="MNPRetryCounter" />
+                <ScalarProperty Name="MNPErrorMessage" ColumnName="MNPErrorMessage" />
+                <ScalarProperty Name="MNPErrorCode" ColumnName="MNPErrorCode" />
+                <ScalarProperty Name="Operator" ColumnName="Operator" />
+                <ScalarProperty Name="SubmitDate" ColumnName="SubmitDate" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

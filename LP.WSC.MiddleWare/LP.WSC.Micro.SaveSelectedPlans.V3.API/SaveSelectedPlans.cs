@@ -29,6 +29,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
+
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -66,7 +67,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     return saveSelectedPlanResponse;
                 }
 
-                if (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
+                if (NumberPlansCanBeSelectedFromUser != 0 && selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
                 {
                     responseCode = 5;
                     LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
@@ -86,7 +87,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus ==3) && x.BookingStatus != 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus != 1);
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;
@@ -313,17 +314,30 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         List<CustomersOffers> ApplayedOffer = null;
                         if (bookednumber != null)
                             ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == bookednumber.ID).ToList();
+
+                        ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true);
+                        Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                        var PoPromo = new PromotionRequest();
+                        PromoCode Promodetails = null;
+
+                        if (simDetails != null && simDetails.IsESIM == true)
+                        {
+                            _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                        }
+                        else
+                        {
+                            _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                        }
+
                         if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                         {
-                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true);
                             List<PromotionRequest> Promotions = new List<PromotionRequest>();
                             foreach (var promo in ApplayedOffer)
                             {
                                 OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
 
-                                PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
-                                var PoPromo = new PromotionRequest();
+                                Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
+
                                 if (Offerdetails != null)
                                 {
 
@@ -337,14 +351,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
 
-                                if (simDetails != null && simDetails.IsESIM == true)
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                }
-                                else
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                                }
+                                
                                 PoPromo.PromotionDetails = _PromotionDetails;
                                 Promotions.Add(PoPromo);
                             }
@@ -353,7 +360,37 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                         else
                         {
-                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
+                            List<PromoForLater> SelectedBTLPromo = null;
+
+                            if (bookednumber != null && bookednumber.BookingStatus == 1)
+                                SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID).ToList();
+                            else
+                                SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0).ToList();
+
+                            if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
+                            {
+                                List<PromotionRequest> Promotions = new List<PromotionRequest>();
+                                foreach (var promo in SelectedBTLPromo)
+                                {
+                                    Promodetails = PromoCodes.FirstOrDefault(x => x.ID == promo.PromoCodeID && x.ExpiryDate > DateTime.Now);
+
+                                    if (Promodetails != null)
+                                    {
+                                        PoPromo.PluginCode = Promodetails.PluginCode;
+                                        PoPromo.PromotionId = Promodetails.PromoID;
+                                    }
+
+                                    PoPromo.PromotionDetails = _PromotionDetails;
+                                    Promotions.Add(PoPromo);
+
+                                }
+                                planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotions = Promotions }, isIncludePromotion, out priceResultCode);
+                            }
+                            else
+                            {
+                                planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
+                            }
+
                         }
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
@@ -1066,11 +1103,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid == true);
 
                     bool IsNumberPaid = false;
-                    if(number.ServicePaymentId !=null)
+                    if (number.ServicePaymentId != null)
                     {
                         IsNumberPaid = number.ServicePayment.IsConfirmed.GetValueOrDefault() && number.ServicePayment.IsServiceDelivered;
                     }
-                    
+
                     bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,

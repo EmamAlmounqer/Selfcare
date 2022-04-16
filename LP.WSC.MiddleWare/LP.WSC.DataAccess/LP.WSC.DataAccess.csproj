@@ -519,6 +519,9 @@
     <Compile Include="MNPStatuses.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="MNP_Details.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ModuleDialogues.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

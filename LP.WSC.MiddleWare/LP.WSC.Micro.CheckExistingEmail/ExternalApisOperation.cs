@@ -6,12 +6,15 @@ using System;
 using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
+using System.Configuration;
 
 namespace LP.WSC.Micro.ExternalApis
 {
     public class ExternalApisOperation
     {
         ExternalApis ExternalApisObj = new ExternalApis();
+
+        private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
         {
@@ -1240,7 +1243,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1250,6 +1253,8 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
 
                     switch (statusId)
                     {
@@ -1278,14 +1283,36 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
                         case 7:
+                            HttpClientContext.Add("ResponseCode", "SendSMS");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 9:
+                            HttpClientContext.Add("ResponseCode", "SMSNotReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                            {
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                            }
+                            else
+                            {
+                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                UpdateBookedNumberStatus.BookingStatus = 0;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                            }
                             break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
+
+
 
                     db.SaveChanges();
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

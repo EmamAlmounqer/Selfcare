@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
         private string CommitexpiryDateWithPromo = System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
+        private string NumPrefix = System.Configuration.ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -564,7 +565,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     AvailableNumbers AvailableNumber = new AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = DeliveryFees;
@@ -648,7 +649,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
             }
             return AvailableNumbersList;
@@ -795,6 +796,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                         VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId,
                         MNPRecentStatus = (int)TransferStatus.noSubmitted
                     };
+
+                    bookednumber.MSISDN = NumPrefix + bookednumber.MSISDN.Remove(0, 3);
                 }
             }
             return bookednumber;

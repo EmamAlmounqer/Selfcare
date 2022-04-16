@@ -421,6 +421,10 @@ namespace LP.WSC.Micro.Offers.Api
                     //---- Add BTL Promo To the List 
                     List<PromoCode> BTLPromotions = db.PromoCode.ToList();
                     List<PromoForLater> SelectedBTLPromo = null;
+                    if (lstApplayedOffer == null || lstApplayedOffer.Count() == 0)
+                    {
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
+                    }
                     if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
                     {
                         SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == NumbersDetails.ID).ToList();
@@ -532,6 +536,27 @@ namespace LP.WSC.Micro.Offers.Api
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.IsApplied = true;
 
+                                //-------------Add BTL on CustomersOffers if there is offers in the list and it is the only prom --------------
+                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (lstApplayedOffer == null || lstApplayedOffer.Count() == 0))
+                                {
+                                    oNewOffer.IsApplied = true;
+
+                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+
+                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                    if(bookednumber != null)
+                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                    else
+                                        AddCustomerOffer.BookedNumberId = null;
+
+                                    AddCustomerOffer.RegId = RegID;
+                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                    AddCustomerOffer.GroupName = null;
+                                    db.CustomersOffers.Add(AddCustomerOffer);
+                                    db.SaveChanges();
+                                }
+
+                                //-------------------------------------------------------------------------------------------------------------
                                 Response.Offers.Add(oNewOffer);
                             }
                         }
@@ -702,7 +727,7 @@ namespace LP.WSC.Micro.Offers.Api
                     {
 
                         List<OffersDetail> offersList = db.OffersDetail.ToList();
-                        CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID);
+                        List<CustomersOffers> SelectedOffers = db.CustomersOffers.Where(x => x.RegId == nRegID).ToList();
                         foreach (string promo in PromosList)
                         {
                             string[] strPromo = promo.Split('_');
@@ -719,10 +744,16 @@ namespace LP.WSC.Micro.Offers.Api
                             if (SelectedOffers != null && offer != null)
                             {
 
-                                if (SelectedOffers.GroupName == offer.GroupName)
+                                if (SelectedOffers.Any( x=>x.GroupName == offer.GroupName ))
                                 {
-                                    SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    db.SaveChanges();
+
+                                    var SelectedOffer = SelectedOffers.FirstOrDefault(x=> x.GroupName == offer.GroupName && x.PromotionId != Convert.ToInt16(PromoDetailsList[0]));
+                                    if(SelectedOffer!=null)
+                                    {
+                                        SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        db.SaveChanges();
+                                    }
+                                    
                                 }
                                 else
                                 {

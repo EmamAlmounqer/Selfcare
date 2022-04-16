@@ -26,6 +26,7 @@ using Gma.QrCodeNet.Encoding.Windows.Render;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 {
@@ -422,7 +423,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     }
 
                                     //new chnage for svaed creditcard 
-                                    if (IsSavedCardId == false && servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                                    if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment))
                                     {
                                         //double Appversion = Convert.ToDouble(HttpClientContext.Get("AppVersion"));
                                         //if(Appversion!=0 && Appversion <= 2.11) paymentsManagement.SaveCreditCard_Payfort_ForOldVirgin_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -512,16 +513,67 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                 if (Response?.ID != 0)
                 {
                     bool IsEligibileCheck;
-                    HttpClientContext.Add("VATApplied", VATApplied);
-                    HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
 
                     IsEligibileCheck = true;
                     if (IsEligibileCheck)
                     {
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
-                        if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                        if (servicePayment != null && servicePayment.PaymentTransactionId != 0 /*&& !servicePayment.IsServiceDelivered==true*/) //Ask Adham
                         {
-                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            bool result = ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (result && IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
+                                //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+
+                                if (number.IsMNP)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                            if (payment != null)
+                                            {
+                                                var amount = payment.Amount;
+                                                if (amount > 0)
+                                                {
+                                                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                    foreach (var item in prefixesList)
+                                                    {
+                                                        dict.Add(item[0], item[1]);
+                                                    }
+
+                                                    string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                    {
+                                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                    }
+
+                                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                    string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                    if (!string.IsNullOrEmpty(transactionId))
+                                                        eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         HttpClientContext.Add("ResponseCode", responseCode.ToString());
@@ -538,9 +590,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                             else
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+
+                            if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");  
+                        }
+                        else
+                        {
+                            HttpClientContext.Add("ResponseCode", "DuplicateNotification");  //Ask Adham  HttpClientContext.Add("ResponseCode", "FaildNotification");
                         }
                         return Response.response.IsSuccess;
-                        //return Response.response.IsSuccess;
+
                     }
                     else
                     {
@@ -556,8 +615,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
                         if (Response.Acquirer_Response_Code == "00")
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding) && p.OrderID == orderId);
-                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
+                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0 /*&& !servicePayment.IsServiceDelivered==true*/) //Ask Adham
                             {
                                 ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                             }
@@ -572,6 +631,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber.Remove(0, 3));
                                 else
                                     HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
+
+                                if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                                    HttpClientContext.Add("ResponseCode", "DuplicateNotification");
+                            }
+                            else
+                            {
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");  //Ask Adham  HttpClientContext.Add("ResponseCode", "FaildNotification");
                             }
 
                             return true;

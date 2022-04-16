@@ -167,245 +167,245 @@ namespace LP.WSC.Micro.MNP.V2.API
                 // Convert from Arabic Digit to English 
                 MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
 
-                if(!string.IsNullOrEmpty(OTP))
+                if (!string.IsNullOrEmpty(OTP))
                 {
                     OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
                 }
-                
+
                 ///////////////////////////////////////////////////////////////////////////////////
                 //if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 //{
-                    if (!MNPNumber.StartsWith(COUNTRY_CODE))
+                if (!MNPNumber.StartsWith(COUNTRY_CODE))
+                {
+                    MNPNumber = CommonUtilites.AddCountryCodeToMSISDN(MNPNumber);
+                }
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (Email != null)
                     {
-                        MNPNumber = CommonUtilites.AddCountryCodeToMSISDN(MNPNumber);
+                        UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
                     }
-                    using (WSCEntities db = new WSCEntities())
+                    else
                     {
-                        if (Email != null)
-                        {
-                            UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
-                        }
-                        else
-                        {
-                            UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                        }
+                        UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    }
 
-                        if (UserRegistration != null)
+                    if (UserRegistration != null)
+                    {
+                        if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.regular))
                         {
-                            if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.regular))
+
+                            process = "family_same_email_onboarding";
+
+
+                        }
+                        else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
+                        {
+                            if (UserRegistration.ID == regId)
                             {
-
                                 process = "family_same_email_onboarding";
-
-
-                            }
-                            else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
-                            {
-                                if (UserRegistration.ID == regId)
-                                {
-                                    process = "family_same_email_onboarding";
-                                }
-                                else
-                                {
-                                    process = "family_new_email_onboarding";
-                                }
-
                             }
                             else
                             {
-                                Result.Response = (new ValidationMsg())[ResponseCode.InvalidProcessName].Result;
-                                return Result;
+                                process = "family_new_email_onboarding";
                             }
 
-                            POPlanServices client = new POPlanServices();
-                            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                            Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-                            dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.InvalidProcessName].Result;
+                            return Result;
+                        }
+
+                        POPlanServices client = new POPlanServices();
+                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                        dicSelectorConfig["OnBoardingSubflowName"] = process;
+                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
-                            //if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
-                            if (!IfUserHasBookedNumber || Email == null)
+                        //if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
+                        if (!IfUserHasBookedNumber || Email == null)
+                        {
+                            Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                            if (CheckIfMNPNumberExist == null)
                             {
-                                Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                                if (CheckIfMNPNumberExist == null)
+                                var verficationCode = db.VerificationOTP.Where(x => x.Code == OTP && x.MSISDN == MNPNumber);
+
+
+                                if (IgnoreOTP || ((verficationCode.Count() > 0 && verficationCode != null) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                                 {
-                                    var verficationCode = db.VerificationOTP.Where(x => x.Code == OTP && x.MSISDN == MNPNumber);
-
-
-                                    if (IgnoreOTP || ((verficationCode.Count() > 0 && verficationCode != null) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
+                                    var ValidateOTP = verficationCode.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
+                                    if (IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                                     {
-                                        var ValidateOTP = verficationCode.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
-                                        if (IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
+                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                         {
-                                            if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
-                                            {
-                                                Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
-                                                return Result;
-                                            }
-                                            if (UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true))
-                                            {
-                                                IsPrimary = false;
-                                            }
-
-
-                                            Booked_Numbers MNPBookedNumber = new Booked_Numbers
-                                            {
-                                                RegId = UserRegistration.ID,
-                                                //Email = UserRegistration.Email ?? null,
-                                                BookedNumber = MNPNumber,
-                                                OperatorId = OperatorId,
-                                                IsMNP = true,
-                                                ReservationStatus = (int)ReservationType.initial,
-                                                BookingExpiryDate = InitialexpiryDate,
-                                                UserIP = (string)HttpClientContext.Get("UserIP"),
-                                                ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
-                                                VanityLevelId = 0,
-                                                MNPContactNumber = contactNumber,
-                                                ReservationTime = DateTime.Now,
-                                                BookingStatus = 0,
-                                                MNPStatusID = (int)eMNPStatus.Pending,
-                                                IsPrimary = IsPrimary,
-                                                NumberBookingCode = bookingCode,
-
-                                            };
-                                            if (UserRegistration.Email != null && UserRegistration.Email != "")
-                                            {
-                                                MNPBookedNumber.Email = UserRegistration.Email;
-                                                MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
-                                            };
-                                            db.Booked_Numbers.Add(MNPBookedNumber);
-                                            if (process == "family_new_email_onboarding")
-                                            {
-                                                Access MNPAccessDetails = new Access
-                                                {
-                                                    RegID = regId,
-                                                    //BookedNumberID = MNPBookedNumber.ID,
-                                                    AccessTypeID = 1
-                                                };
-                                                MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
-                                                db.Access.Add(MNPAccessDetails);
-                                                CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
-                                                if (pendingCustomer != null && pendingCustomer.SubRegId == regId && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
-                                                {
-                                                    pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
-                                                    List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
-                                                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
-                                                    if (Customeroffer != null && Customeroffer.Count > 0)
-                                                    {
-                                                        Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
-                                                        db.SaveChanges();
-                                                    }
-                                                    if (SimDetails != null)
-                                                    {
-                                                        SimDetails.BookedNumberID = MNPBookedNumber.ID;
-                                                        db.SaveChanges();
-                                                    }
-                                                }
-
-                                            }
-                                            db.SaveChanges();
-                                            //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
-                                            if (process == "family_same_email_onboarding")
-                                            {
-                                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
-                                                //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
-                                                if (UserplansDetails != null)
-                                                {
-                                                    bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                                    if (!IsNumberExpired)
-                                                    {
-                                                        UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
-
-                                                        CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
-                                                        if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
-                                                        {
-                                                            pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
-                                                            //List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
-                                                            //if (Customeroffer != null && Customeroffer.Count > 0)
-                                                            //{
-                                                            //    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
-                                                            //    db.SaveChanges();
-                                                            //}
-                                                        }
-
-                                                        List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
-                                                        List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
-                                                        if (Customeroffer != null && Customeroffer.Count > 0)
-                                                        {
-                                                            foreach (var offer in Customeroffer)
-                                                            {
-                                                                if (offer.BookedNumberId == null)
-                                                                    offer.BookedNumberId = MNPBookedNumber.ID;
-                                                                else if (offer.BookedNumberId != null)
-                                                                {
-                                                                    Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
-                                                                    if (bookedNumberDetais != null)
-                                                                    {
-                                                                        offer.BookedNumberId = MNPBookedNumber.ID;
-                                                                    }
-                                                                }
-                                                                db.SaveChanges();
-                                                            }
-
-                                                        }
-                                                        if (SimDetails != null && SimDetails.Count > 0)
-                                                        {
-                                                            foreach (var sim in SimDetails)
-                                                            {
-                                                                if (sim.BookedNumberID == null)
-                                                                    sim.BookedNumberID = MNPBookedNumber.ID;
-                                                                else
-                                                                {
-                                                                    Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == sim.BookedNumberID && x.BookingStatus != 1);
-                                                                    if (bookedNumberDetais != null)
-                                                                    {
-                                                                        sim.BookedNumberID = MNPBookedNumber.ID;
-                                                                    }
-                                                                }
-                                                            }
-
-                                                        }
-
-                                                        db.SaveChanges();
-                                                    }
-                                                }
-                                            }
-
-                                            //--------------------------------------------------------------------------------------------------------------------------------------------------
-                                        }
-                                        else
-                                        {
-                                            Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                            Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
                                             return Result;
                                         }
+                                        if (UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true))
+                                        {
+                                            IsPrimary = false;
+                                        }
+
+
+                                        Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                                        {
+                                            RegId = UserRegistration.ID,
+                                            //Email = UserRegistration.Email ?? null,
+                                            BookedNumber = MNPNumber,
+                                            OperatorId = OperatorId,
+                                            IsMNP = true,
+                                            ReservationStatus = (int)ReservationType.initial,
+                                            BookingExpiryDate = InitialexpiryDate,
+                                            UserIP = (string)HttpClientContext.Get("UserIP"),
+                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                            VanityLevelId = 0,
+                                            MNPContactNumber = contactNumber,
+                                            ReservationTime = DateTime.Now,
+                                            BookingStatus = 0,
+                                            MNPStatusID = (int)eMNPStatus.Pending,
+                                            IsPrimary = IsPrimary,
+                                            NumberBookingCode = bookingCode,
+
+                                        };
+                                        if (UserRegistration.Email != null && UserRegistration.Email != "")
+                                        {
+                                            MNPBookedNumber.Email = UserRegistration.Email;
+                                            MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
+                                        };
+                                        db.Booked_Numbers.Add(MNPBookedNumber);
+                                        if (process == "family_new_email_onboarding")
+                                        {
+                                            Access MNPAccessDetails = new Access
+                                            {
+                                                RegID = regId,
+                                                //BookedNumberID = MNPBookedNumber.ID,
+                                                AccessTypeID = 1
+                                            };
+                                            MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
+                                            db.Access.Add(MNPAccessDetails);
+                                            CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
+                                            if (pendingCustomer != null && pendingCustomer.SubRegId == regId && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                            {
+                                                pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
+                                                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
+                                                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
+                                                if (Customeroffer != null && Customeroffer.Count > 0)
+                                                {
+                                                    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                    db.SaveChanges();
+                                                }
+                                                if (SimDetails != null)
+                                                {
+                                                    SimDetails.BookedNumberID = MNPBookedNumber.ID;
+                                                    db.SaveChanges();
+                                                }
+                                            }
+
+                                        }
+                                        db.SaveChanges();
+                                        //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
+                                        if (process == "family_same_email_onboarding")
+                                        {
+                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
+                                            //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
+                                            if (UserplansDetails != null)
+                                            {
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                                if (!IsNumberExpired)
+                                                {
+                                                    UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+
+                                                    CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
+                                                    if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                                    {
+                                                        pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
+                                                        //List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
+                                                        //if (Customeroffer != null && Customeroffer.Count > 0)
+                                                        //{
+                                                        //    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                        //    db.SaveChanges();
+                                                        //}
+                                                    }
+
+                                                    List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
+                                                    List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+                                                    if (Customeroffer != null && Customeroffer.Count > 0)
+                                                    {
+                                                        foreach (var offer in Customeroffer)
+                                                        {
+                                                            if (offer.BookedNumberId == null)
+                                                                offer.BookedNumberId = MNPBookedNumber.ID;
+                                                            else if (offer.BookedNumberId != null)
+                                                            {
+                                                                Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
+                                                                if (bookedNumberDetais != null)
+                                                                {
+                                                                    offer.BookedNumberId = MNPBookedNumber.ID;
+                                                                }
+                                                            }
+                                                            db.SaveChanges();
+                                                        }
+
+                                                    }
+                                                    if (SimDetails != null && SimDetails.Count > 0)
+                                                    {
+                                                        foreach (var sim in SimDetails)
+                                                        {
+                                                            if (sim.BookedNumberID == null)
+                                                                sim.BookedNumberID = MNPBookedNumber.ID;
+                                                            else
+                                                            {
+                                                                Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == sim.BookedNumberID && x.BookingStatus != 1);
+                                                                if (bookedNumberDetais != null)
+                                                                {
+                                                                    sim.BookedNumberID = MNPBookedNumber.ID;
+                                                                }
+                                                            }
+                                                        }
+
+                                                    }
+
+                                                    db.SaveChanges();
+                                                }
+                                            }
+                                        }
+
+                                        //--------------------------------------------------------------------------------------------------------------------------------------------------
                                     }
                                     else
                                     {
-                                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeIncorrect].Result;
+                                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                                         return Result;
                                     }
                                 }
                                 else
                                 {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
+                                    Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeIncorrect].Result;
                                     return Result;
                                 }
                             }
                             else
                             {
-                                Result.Response = (new ValidationMsg())[ResponseCode.UserHasAlreadyBookedANumber].Result;
+                                Result.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
                                 return Result;
                             }
                         }
                         else
                         {
-                            Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                            Result.Response = (new ValidationMsg())[ResponseCode.UserHasAlreadyBookedANumber].Result;
                             return Result;
                         }
                     }
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        return Result;
+                    }
+                }
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
                 //}
                 //else
                 //{
@@ -477,48 +477,68 @@ namespace LP.WSC.Micro.MNP.V2.API
                     //    Result.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
                     //    return Result;
                     //}
-                }
 
-                string MSISDN_To_Send = MSISDN.Remove(0, 3);
-                string donorID = string.Empty;
-                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-                Dictionary<string, string> dict = new Dictionary<string, string>();
-                foreach (var item in prefixesList)
-                {
-                    dict.Add(item[0], item[1]);
-                }
 
-                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
-                MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
-                if (broadcast.donorId != null)
-                {
-                    donorID = broadcast.donorId;
-                    string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
-                    var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-                    Dictionary<string, string> mapDict = new Dictionary<string, string>();
-                    foreach (var item in mappingList)
+                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                    string donorID = string.Empty;
+                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                    foreach (var item in prefixesList)
                     {
-                        mapDict.Add(item[0], item[1]);
+                        dict.Add(item[0], item[1]);
                     }
-                    donorID = mapDict[donorID];
+
+                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                    if (broadcast.donorId != null)
+                    {
+                        donorID = broadcast.donorId;
+                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                        foreach (var item in mappingList)
+                        {
+                            mapDict.Add(item[0], item[1]);
+                        }
+                        donorID = mapDict[donorID];
+                    }
+                    else
+                    {
+                        donorID = donor.DonorId.ToString();
+                    }
+
+                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
+
+
+                    Result.Amount = accountVerification.CurrentBalance;
+                    Result.OperatorName = donor.CompanyName;
+                    Result.OperatorId = donor.CompanyID.ToString();
+
+
+
+
+                    var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    if (number != null)
+                    {
+                        var mnp_details = new MNP_Details()
+                        {
+                            SubmitDate = DateTime.Now,
+                            Operator = donor.CompanyName,
+                            MNPRetryCounter=0
+                           
+                        };
+                        db.MNP_Details.Add(mnp_details);
+                        db.SaveChanges();
+                        number.MNPDetailsID = mnp_details.Id;
+                        db.SaveChanges();
+                    }
+
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
-                else
-                {
-                    donorID = donor.DonorId.ToString();
-                }
-
-                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
-
-
-                Result.Amount = accountVerification.CurrentBalance;
-                Result.OperatorName = donor.CompanyName;
-                Result.OperatorId = donor.CompanyID.ToString();
-
-
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Result;
             }
             catch (Exception ex)
             {

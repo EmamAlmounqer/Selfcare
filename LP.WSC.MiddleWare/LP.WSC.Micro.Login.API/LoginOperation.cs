@@ -41,6 +41,7 @@ namespace LP.WSC.Micro.Login.API
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
+        private string AllowedChannel = ConfigurationManager.AppSettings["AllowedChannel"];
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -393,6 +394,24 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+
+
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                           List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach(string channel in AllowedChannellist)
+                            {
+                                if(channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
                         //{
@@ -726,6 +745,22 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
                         //{
@@ -1642,7 +1677,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null) user.ProductCode =  productList.FirstOrDefault().ProductCode.ToString();
+                    if (user.ProductCode == null) user.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

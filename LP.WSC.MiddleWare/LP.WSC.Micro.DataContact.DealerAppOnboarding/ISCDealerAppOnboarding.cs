@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         RandomNumberResponse GetRandomNumber(string email);
 
         [OperationContract]
-        ReservationResponse NumberReservation(string email,string MSISDN);
+        ReservationResponse NumberReservation(string email, string MSISDN);
 
         [OperationContract]
         VanityDetailsResponse VanityDetails(string email);
@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         booleanResult CancelReservation(string Email, string MSISDN);
 
         [OperationContract]
-        booleanResult SaveSelectedPlan(string Email,string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode);
+        booleanResult SaveSelectedPlan(string Email, string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode);
 
         [OperationContract]
         booleanResult MNPSubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP);
@@ -61,5 +61,11 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "UploadCustomerImage")]
         booleanResult UploadCustomerImage(string Email, IdentityImageType ImageType, string ImageBase64);
+
+        [OperationContract(Name = "UpdateSimReplacement")]
+        booleanResult UpdateSimReplacement(string MSISDN);
+
+        [OperationContract(Name = "SIM")]
+        simResult SIM(bool IsESIM, string IMSI, string Email);
     }
 }

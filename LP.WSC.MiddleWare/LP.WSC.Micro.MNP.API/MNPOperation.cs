@@ -33,6 +33,8 @@ namespace LP.WSC.Micro.MNP.API
 
         private static int MNP_Length_With_COUNTRY_CODE = Convert.ToInt16(ConfigurationManager.AppSettings["MNP_Length_With_COUNTRY_CODE"]);
         private static int MNP_Length_WithOut_COUNTRY_CODE = Convert.ToInt16(ConfigurationManager.AppSettings["MNP_Length_WithOut_COUNTRY_CODE"]);
+        private static int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["MNPNumberOfRetries"]);
+
 
 
 
@@ -177,21 +179,26 @@ namespace LP.WSC.Micro.MNP.API
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
+                    Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+                    Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                    if (MNPStatus.MNP_Details.MNPRetryCounter > MNPNumberOfRetries)
+                        Result.CanRetry = true;
+                    else
+                        Result.CanRetry = false;
+
 
                     MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
-                    var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
-                    if (MNPResults.FirstOrDefault() != null)
-                    {
-
-
-                        Result.SubmitDate = MNPResults.FirstOrDefault().RequestDate.ToWSCFormat();
-                        Result.Operator = MNPResults.FirstOrDefault().donor;
-                    }
-                    else
-                    {
-                        Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
-                        Result.Operator = "";
-                    }
+                    // var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
+                    //if (MNPResults.FirstOrDefault() != null)
+                    //{
+                    Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
+                    Result.Operator = MNPStatus?.MNP_Details.Operator;
+                    //}
+                    //else
+                    //{
+                    //    Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
+                    //    Result.Operator = "";
+                    //}
 
 
 
@@ -240,7 +247,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if ( IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
+                            if (IgnoreOTP || (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                             {
                                 if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                 {
@@ -267,7 +274,7 @@ namespace LP.WSC.Micro.MNP.API
 
                                 };
 
-                                if(string.IsNullOrEmpty(UserRegistration.Email))
+                                if (string.IsNullOrEmpty(UserRegistration.Email))
                                 {
                                     MNPBookedNumber.Email = UserRegistration.Email;
                                 }

@@ -66,6 +66,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //private string periodToGetInitialNumbers = System.Configuration.ConfigurationManager.AppSettings["periodToGetInitialNumbers"];
         private static bool EnableEnet = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableEnet"]);
+        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -299,9 +300,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                             }
 
+                          
 
-
-                            if (saveplan.PromotionIDs != null)
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) )
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -332,7 +333,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
-                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
+                                    if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                     {
                                         PromotionIDs Promotion = new PromotionIDs();
                                         Promotion.PluginCode = promocode.PluginCode;
@@ -1275,6 +1276,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 RandomNumbers.UserIP = "10.10.10.10";
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
+                                RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
                                 responseCode = 0;
@@ -1534,7 +1536,13 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
-                    else number.MNPStatusID = (int)eMNPStatus.Submitted;
+                    else if (number.MNPStatusID == (int)eMNPStatus.Pending || number.MNPStatusID == 0)
+                    {
+                        number.MNPStatusID = (int)eMNPStatus.Submitted;
+                    }
+
+                    if (number.IsMNP && number.ActivationState == 3)
+                        number.ActivationState = 2;
 
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
@@ -1757,7 +1765,7 @@ namespace LP.WSC.Micro.ExternalApis
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     DataContact.ExternalApis.AvailableNumbers AvailableNumber = new DataContact.ExternalApis.AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = "0";

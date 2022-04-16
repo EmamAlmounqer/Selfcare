@@ -14,7 +14,7 @@ namespace LP.ESBSubscriber.API.V1.Controllers
     {
         [Route("NotifyPaymentStatusChange")]
         [HttpPost]
-        public void NotifyPaymentStatusChange(int paymentTransactionID, string orderNumber, string callbackData, ePaymentStatus status, eServiceTypes serviceType)
+        public void NotifyPaymentStatusChange(int paymentTransactionID, string orderNumber, /*string callbackData,*/ ePaymentStatus status/*, eServiceTypes serviceType*/)
         {
 
             int response;
@@ -31,10 +31,10 @@ namespace LP.ESBSubscriber.API.V1.Controllers
                 WSCPaymentStatus = LP.WSC.Core.Utilites.ePaymentStatus.DECLINED;
             }
             ConfirmPayfortPayment confirmPayfortPayment = new ConfirmPayfortPayment();
-            if (string.IsNullOrEmpty(callbackData))
-            {
-                callbackData = "-99";
-            }
+            //if (string.IsNullOrEmpty(callbackData))
+            //{
+            //    callbackData = "-99";
+            //}
             bool result;
 
             try
@@ -42,8 +42,8 @@ namespace LP.ESBSubscriber.API.V1.Controllers
 
                 //var incomingProperties = OperationContext.Current.IncomingMessageProperties;
                 //BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
-               
-                result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID, callbackData, orderNumber, WSCPaymentStatus, callbackData, /*DeliveryCount*/ out response);
+
+                result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID, /*callbackData,*/ orderNumber, WSCPaymentStatus, /*callbackData,*/ /*DeliveryCount*/ out response);
 
             }
             catch (Exception ex)
@@ -52,12 +52,20 @@ namespace LP.ESBSubscriber.API.V1.Controllers
                 result = false;
             }
 
-            if (result)
-            {
-                //var incomingProperties = OperationContext.Current.IncomingMessageProperties;
-                //BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
-                //property.Message.Complete();
-            }
+            //if (result)
+            //{
+
+                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
+                
+            //}
+        }
+
+        [Route("UpdatePaymentNotification")]
+        [HttpPost]
+        public void UpdatePaymentNotification(string orderNumber)
+        {
+            ConfirmPayfortPayment confirmPayfortPayment = new ConfirmPayfortPayment();
+            confirmPayfortPayment.UpdatePaymentNotification(orderNumber);
         }
     }
 }

@@ -3364,11 +3364,11 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public void MNPStatus(string MSISDN, int statusId)
+        public void MNPStatus(string MSISDN, int statusId,int code , string message)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-            { "MSISDN", MSISDN },{"statusId", statusId} };
+            { "MSISDN", MSISDN },{"statusId", statusId} , {"code" , code  }, {"message",message } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -3376,7 +3376,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    opration.MNPStatus(MSISDN, statusId);
+                    opration.MNPStatus(MSISDN, statusId , code,  message);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "MNPStatus");
                     //return returnParam;

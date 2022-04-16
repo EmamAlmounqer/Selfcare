@@ -22,6 +22,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.ServiceModel.Web;
+using Service = LP.WSC.Core.POPlanServices.Service;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
@@ -2849,7 +2850,22 @@ namespace LP.WSC.Micro.ExternalApisV2
                     if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) PlanSelection.Key = null;
                     else PlanSelection.Key = UserRegistrationDetails.ID.ToString();
                     double dplanPrice = (double)planPrice.NetCostVATExc;
-                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planPrice.PaymentComment }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + CURRENCY }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
+
+                    List<Service> AvailableService = clinet.GetServices(new ServiceRequest { /* ProductCode = int.Parse(booked_numbers.ProductCode),*/ IncludeDisabledServices = true, ServiceIds = ListIDs }, out resultCode);
+
+                    string planList = string.Empty;
+                    foreach (var subscription in AvailableService)
+                    {
+                        if (subscription != null)
+                        {
+                            planList = planList + subscription.Name + ",";
+
+                        }
+                    }
+                    planList = planList.Remove(planList.Length - 1);
+
+
+                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planList }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + CURRENCY }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
                     PlanSelection.IsFulfilled = true;
                     Results.Fulfilments.Add(PlanSelection);
                 }
@@ -2992,6 +3008,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
                 if (identity != null)
                 {
+
                     Results.Fulfilments.Add(new Fulfilment()
                     {
                         OnboardingItemType = "Customer Identity",
@@ -3011,7 +3028,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {"ExpiryDate", identity.ExpiryDate.GetValueOrDefault().ToString()},
                             {"Gender", identity.Gender.GetValueOrDefault().ToString()},
                             {"ContactNumber", identity.ContactNumber},
-                            {"PACINumber", identity.PACINumber}
+                            {"PACINumber", identity.PACINumber},
+
                         }
                     });
 
@@ -3034,6 +3052,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identity.ID);
                     if (address != null)
                     {
+                        string Address = address.GovernorateAreas.Name;
                         Results.Fulfilments.Add(new Fulfilment()
                         {
                             OnboardingItemType = "Customer Address",
@@ -3041,20 +3060,21 @@ namespace LP.WSC.Micro.ExternalApisV2
                             Key = "CustomerAddress",
                             ExtraData = new Dictionary<string, string>()
                         {
-                            {"GovernorateID",address.GovernorateID.ToString()},
+                            {"GovernorateID",Address},
                             {"AreaID",address.AreaID.ToString()},
                             {"Area",address.Area},
                             {"Block",address.Block},
                             {"Street",address.Street},
                             {"Building",address.Building},
                             {"Floor",address.Floor},
-                            {"Direction",address.Direction}
+                            {"Direction",address.Direction},
+
                         }
                         });
                     }
                 }
 
-                
+
 
                 result = 0;
                 return Results;

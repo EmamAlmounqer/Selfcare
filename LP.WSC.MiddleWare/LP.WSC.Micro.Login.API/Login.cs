@@ -17,6 +17,8 @@ namespace LP.WSC.Micro.Login.API
     public class Login
     {
         private string UnRegistrPassword = ConfigurationManager.AppSettings["UnRegistrPassword"];
+       
+        
 
         public booleanResult UnRegistr(string Email, string Password)
         {

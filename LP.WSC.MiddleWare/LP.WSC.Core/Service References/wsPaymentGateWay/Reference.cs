@@ -1121,6 +1121,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ANGHAMI = 50,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MNPOutstanding = 51,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2529,6 +2532,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         WaitingForVerification = 18,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaymentRefundPending = 19,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5605,6 +5611,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePayment", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentResponse")]
         System.Threading.Tasks.Task<bool> UpdatePaymentAsync(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePendingTransactionsStatuses", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePendingTransactionsStatusesResponse")]
+        void UpdatePendingTransactionsStatuses();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePendingTransactionsStatuses", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePendingTransactionsStatusesResponse")]
+        System.Threading.Tasks.Task UpdatePendingTransactionsStatusesAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6226,6 +6238,14 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         public System.Threading.Tasks.Task<bool> UpdatePaymentAsync(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails) {
             return base.Channel.UpdatePaymentAsync(paymentTransactionDetails);
+        }
+        
+        public void UpdatePendingTransactionsStatuses() {
+            base.Channel.UpdatePendingTransactionsStatuses();
+        }
+        
+        public System.Threading.Tasks.Task UpdatePendingTransactionsStatusesAsync() {
+            return base.Channel.UpdatePendingTransactionsStatusesAsync();
         }
     }
 }
