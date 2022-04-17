@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         var paymentgateway = new PaymentGateWayAPIs();
 
                         #region "Mobile App Flag"
-                        if (UserReg.IsLoggedin==true)
+                        if (UserReg.IsLoggedin == true)
                         {
                             OnboardingDetailsResponseobj.IsMobileApp = true;
                         }
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 //    eNETTransactionCode = res.TransactionId;
                                 //}
 
-                                bool hasLostSIM = db.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced == true);
+                                bool hasLostSIM = db.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
 
 
                                 DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
@@ -1821,7 +1821,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //    eNETTransactionCode = res.TransactionId;
                     //}
 
-                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced == true);
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
 
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
@@ -3101,7 +3101,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;
@@ -3214,7 +3214,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             }
                         }
 
-              
+
                         db.SaveChanges();
                         responseCode = 0;
                     }
@@ -3248,7 +3248,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
-                        
+
                         db.SaveChanges();
                         responseCode = 0;
                     }
@@ -3842,7 +3842,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 }
 
 
-                                if (number != null)
+                                if (number.ServicePaymentId != null && number.ReservationStatus != (int)ReservationType.commit)
                                 {
                                     number.ServicePaymentId = servicePayment.ID;
                                 }

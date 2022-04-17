@@ -3419,13 +3419,13 @@ namespace LP.WSC.Core.Utilites
                 NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
             }
 
-            using (ExtendedService.ExtendedServiceClient client = new ExtendedService.ExtendedServiceClient())
-            {
-                if (client.GetCustomerRequests(customerId, null).Any(p => p.Status == _idStatusForPending))
-                {
-                    return checkidstatus;
-                }
-            }
+            //using (ExtendedService.ExtendedServiceClient client = new ExtendedService.ExtendedServiceClient())
+            //{
+            //    if (client.GetCustomerRequests(customerId, null).Any(p => p.Status == _idStatusForPending))
+            //    {
+            //        return checkidstatus;
+            //    }
+            //}
 
             if (idType == (int)IdType.EID)
             {

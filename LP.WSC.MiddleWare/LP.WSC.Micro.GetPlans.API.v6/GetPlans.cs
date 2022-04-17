@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             CurrentPlansResponseobj.Local.PlanVanity = (int)VanityLevelId.Free;
                         }
-                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
+                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
                         IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                         if (currents.FUPDetails != null)
                         {
@@ -860,7 +860,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    var currentCharging = currents.CustomerServices;// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -2058,18 +2058,18 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN))
                     {
-                        
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
-                        
+
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+
 
                     }
                     else
                     {
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
-                       
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
-                       
+
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+
 
 
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))

@@ -402,10 +402,17 @@ namespace LP.WSC.Core.CRMIntegration
         public string StreetName { get; set; }
         public string UnitNumber { get; set; }
         public string UnitType { get; set; }
+        public string LanguagePreference { get; set; }
+
+        public List<Documents> Document { get; set; }
+
 
     }
-
-
+    public class Documents
+    {
+        public string DocumentType { get; set; }
+        public string Key { get; set; }
+    }
 
 
 
@@ -583,7 +590,7 @@ namespace LP.WSC.Core.CRMIntegration
         [JsonProperty("TicketSubCategories")]
         public List<Ticketsubcategory> TicketSubCategories { get; set; }
     }
-     public class Ticketsubcategory
+    public class Ticketsubcategory
     {
         [JsonProperty("ID")]
         public int ID { get; set; }

@@ -68,3 +68,10 @@ C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.AssemblyReference.cache
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+C:\Users\adham\source\repos\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb

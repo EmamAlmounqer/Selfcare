@@ -31,6 +31,7 @@ namespace LP.WSC.Core.CRMIntegration
             AddCustomerResponse oAddCustomerResponse = new AddCustomerResponse();
             try
             {
+               
                 HttpClient client = new HttpClient(new CRMHandler());
                 client.BaseAddress = new Uri(_baseAddress);
 
