@@ -3052,6 +3052,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identity.ID);
                     if (address != null)
                     {
+                        List<Governorates> governorates = db.Governorates.ToList();
                         string Address = address.GovernorateAreas.Name;
                         Results.Fulfilments.Add(new Fulfilment()
                         {
@@ -3060,7 +3061,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                             Key = "CustomerAddress",
                             ExtraData = new Dictionary<string, string>()
                         {
-                            {"GovernorateID",Address},
+                            {"GovernorateID",address.GovernorateID.ToString()},
+                             {"Governorate",governorates.FirstOrDefault(x=>x.ID==address.GovernorateID).Name},
                             {"AreaID",address.AreaID.ToString()},
                             {"Area",address.Area},
                             {"Block",address.Block},

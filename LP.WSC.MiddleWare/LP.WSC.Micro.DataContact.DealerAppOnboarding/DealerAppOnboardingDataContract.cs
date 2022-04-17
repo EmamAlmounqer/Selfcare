@@ -56,6 +56,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public Nullable<System.DateTime> ExpiryDate { set; get; }
         public string PACINumber { get; set; }
         public string ContactNumber { get; set; }
+        [DataMember]
+        public List<UserIdentityImage> UserIdentityImages { get; set; }
+        
     }
 
     [Serializable]
@@ -72,6 +75,15 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         Bedon = 4
     }
 
+    [Serializable]
+    [DataContract]
+    public class UserIdentityImage
+    {
+        [DataMember]
+        public string Image { get; set; }
+        [DataMember]
+        public string ImageType { get; set; }
+    }
     public class CustomerAddress
     {
         public int GovernorateID { get; set; }
