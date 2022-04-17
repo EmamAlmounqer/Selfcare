@@ -188,7 +188,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                         GenderCode = Gender.GetValueOrDefault().ToString(),
                         birthdate = DateOfBirth,
                         expirydate = ExpiryDate,
-                        issueddate= Convert.ToDateTime(DateOfBirth)
+                        issueddate = Convert.ToDateTime(DateOfBirth)
                     });
                 }
                 #endregion
@@ -696,7 +696,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                         BlockNumber = Block,
                         BuildingNumber = Building,
                         StreetName = Street,
-                       
+
                     };
 
                     if (!string.IsNullOrEmpty(Floor))
@@ -750,7 +750,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
                     return Result;
                 }
-
+                Registration reg = db.Registration.Where(x => x.ID == regId).FirstOrDefault();
                 DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
 
                 if (userIdentity == null)
@@ -787,8 +787,17 @@ namespace LP.WSC.Micro.UserIdentity.API
                         UserIdentityID = userIdentity.ID
                     });
                 }
-
                 db.SaveChanges();
+
+
+                List<Documents> docs = new List<Documents> { new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), imageType), Key = DocumentId } };
+
+                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                {
+                    contactid = reg.CustomerID,
+                    Document = docs
+                });
+
             }
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

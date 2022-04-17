@@ -384,6 +384,8 @@ namespace LP.WSC.Micro.PACI.API
                                         verificationdate = DateTime.Now,
                                         verificationstatus = "Verified",
                                         verificationchannel ="SC-PACI-"+_verificationchannel,
+                                        //LanguagePreference = HttpClientContext.Get("Virgin-Lang") ?? "EN"
+
 
                                     };
 
