@@ -3861,7 +3861,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         EID = 1,
         [EnumMember]
-        Passport = 2
+        Passport = 2,
+        [EnumMember]
+        GCC = 3
     }
 
     public enum eIDStatus

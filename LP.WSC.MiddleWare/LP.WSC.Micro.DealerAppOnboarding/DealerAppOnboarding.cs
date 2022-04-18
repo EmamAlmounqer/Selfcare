@@ -829,6 +829,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserReg.ID);
                         if (userIdentity != null)
                         {
+                            List<ImagesLookup> ImagestypeLookups = db.ImagesLookup.ToList();
+                            List<UserIdentityImage> UserImages = new List<UserIdentityImage>();
+                            UserIdentityImage UserImage = new UserIdentityImage();
+                            foreach ( IdentityImages Image in userIdentity.IdentityImages)
+                            {
+                                UserImage.Image = Image.Base64String;
+                                UserImage.ImageType = ImagestypeLookups?.FirstOrDefault(x => x.ID == Image.Type).Name;
+                                UserImages.Add(UserImage);
+                                UserImage = new UserIdentityImage();
+                            }
+
+
+
+
                             OnboardingDetailsResponseobj.CustomerIdentityDetails = new CustomerIdentity
                             {
                                 IDNumber = userIdentity.IDNumber,
@@ -840,7 +854,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 DateOfBirth = userIdentity.DateOfBirth,
                                 ExpiryDate = userIdentity.ExpiryDate,
                                 PACINumber = userIdentity.PACINumber,
-                                ContactNumber = userIdentity.ContactNumber
+                                ContactNumber = userIdentity.ContactNumber,
+                                UserIdentityImages = UserImages,
+
+
                             };
 
                             IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID);

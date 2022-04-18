@@ -455,6 +455,7 @@ namespace LP.WSC.Micro.Login.API
                             string lang = (string)HttpClientContext.Get("Lang");
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login", lang: lang)).Start();
+                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = user.CustomerID, LanguagePreference = Lang }));
                             //try
                             //{
                             /*new System.Threading.Tasks.Task(() =>*/
@@ -991,6 +992,7 @@ namespace LP.WSC.Micro.Login.API
                 //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+               
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
