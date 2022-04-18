@@ -2773,11 +2773,6 @@ namespace LP.WSC.Micro.ExternalApisV2
                     return Results;
                 }
 
-
-
-
-
-
                 UserBookedNumbers = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsPrimary == true);
                 //if (UserBookedNumbers == null && UserRegistrationDetails.Booked_Numbers.Any(x => x.RegId == UserRegistrationDetails.ID && x.BookingStatus == 1))
                 //{
@@ -2905,9 +2900,19 @@ namespace LP.WSC.Micro.ExternalApisV2
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
                     }
+
                     else
                     {
-                        _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
+                        if ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId) == ePaymentTypes.Shop)
+                            if (UserPaymentDetails.OrderID.StartsWith("CASH_SHOP_"))
+                                _method = "DA Cash";
+                            else
+                                _method = "DA " + UserPaymentDetails.OrderID.Split('-')[1];
+
+                        else
+
+                            _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
+
 
                     }
 
@@ -3006,9 +3011,10 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 //add Identity info
                 UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
+
                 if (identity != null)
                 {
-
+                    
                     Results.Fulfilments.Add(new Fulfilment()
                     {
                         OnboardingItemType = "Customer Identity",
@@ -3017,7 +3023,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         ExtraData = new Dictionary<string, string>()
                         {
                             {"IDNumber",identity.IDNumber},
-                            {"IDType", identity.IDType.Value.ToString()},
+                            {"IDType",Enum.GetName(typeof(IdTypeDisplay),identity.IDType.Value).ToString()},
                             {"FirstName", identity.FirstName},
                             {"SecondName", identity.SecondName},
                             {"ThirdName", identity.ThirdName},
@@ -3061,9 +3067,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                             Key = "CustomerAddress",
                             ExtraData = new Dictionary<string, string>()
                         {
-                            {"GovernorateID",address.GovernorateID.ToString()},
+                            //{"GovernorateID",address.GovernorateID.ToString()},
                              {"Governorate",governorates.FirstOrDefault(x=>x.ID==address.GovernorateID).Name},
-                            {"AreaID",address.AreaID.ToString()},
+                            //{"AreaID",address.AreaID.ToString()},
                             {"Area",address.Area},
                             {"Block",address.Block},
                             {"Street",address.Street},

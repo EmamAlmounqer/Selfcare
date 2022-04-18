@@ -735,7 +735,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 if (UserRegistration != null)
                 {
 
-                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserRegistration.ID && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus == 0)) && x.BookingExpiryDate > DateTime.Now);
+                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserRegistration.ID && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 /*&& x.BookingStatus == 0*/)) && x.BookingExpiryDate > DateTime.Now);
                     if (UserBookedNumber == null)
                     {
                         UserBookedNumber = new Booked_Numbers();
@@ -743,22 +743,22 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     }
                     using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                        client.ClientCredentials.UserName.UserName = _activationUsername;
-                        client.ClientCredentials.UserName.Password = _activationPassword;
+                        //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        //client.ClientCredentials.UserName.UserName = _activationUsername;
+                        //client.ClientCredentials.UserName.Password = _activationPassword;
 
-                        if (!IsESIM && IMSI != null)
-                        {
-                            Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = !string.IsNullOrEmpty(UserRegistration.ProductCode) ? UserRegistration.ProductCode : "1" });
-                            ValidateSimCardResponse = Result.ResponseCode;
+                        //if (!IsESIM && IMSI != null)
+                        //{
+                        //    Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = !string.IsNullOrEmpty(UserRegistration.ProductCode) ? UserRegistration.ProductCode : "1" });
+                        //    ValidateSimCardResponse = Result.ResponseCode;
 
-                            if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
-                            {
-                                SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
-                                //return SIMResult;
-                            }
-                        }
+                        //    if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
+                        //    {
+                        //        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
+                        //        //return SIMResult;
+                        //    }
+                        //}
 
                         List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID).ToList();
 
@@ -798,70 +798,70 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 IsESIM = IsESIM,
                                 BookedNumberID = UserBookedNumber.ID
                             });
-                            if (ValidateSimCardResponse == 0 && Result.IsValid)
+                            if (ValidateSimCardResponse == 0/* && Result.IsValid*/)
                             {
-                                if (Result.Promotion.PromotionID != 0)
-                                {
-                                    List<int> IntListOfPlanIds = Result.Promotion.Services.ToList();
-                                    if (IntListOfPlanIds.Count >= 2)
-                                    {
-                                        strListOfPlanIds = string.Join(",", IntListOfPlanIds);
-                                    }
-                                    else
-                                    {
-                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
-                                        return SIMResult;
-                                    }
-                                    if (UserBookedNumber.ID != 0) UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == UserBookedNumber.ID && x.RegId == UserRegistration.ID);
-                                    else UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID);
-                                    if (UserPlan != null)
-                                    {
-                                        if (UserPlan.SubscriptionTypeIDs == "1,2" || UserPlan.PromotionId != null)
-                                        {
-                                            UserPlan.RegId = UserRegistration.ID;
-                                            UserPlan.CreationDate = DateTime.Now;
-                                            UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
-                                            UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
-                                            UserPlan.IsPlanPaid = true;
-                                            eSimDetails.IsQSA = true;
-                                            SIMResult.IsQSA = true;
+                                //if (Result.Promotion.PromotionID != 0)
+                                //{
+                                //    List<int> IntListOfPlanIds = Result.Promotion.Services.ToList();
+                                //    if (IntListOfPlanIds.Count >= 2)
+                                //    {
+                                //        strListOfPlanIds = string.Join(",", IntListOfPlanIds);
+                                //    }
+                                //    else
+                                //    {
+                                //        SIMResult.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+                                //        return SIMResult;
+                                //    }
+                                //    if (UserBookedNumber.ID != 0) UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == UserBookedNumber.ID && x.RegId == UserRegistration.ID);
+                                //    else UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID);
+                                //    if (UserPlan != null)
+                                //    {
+                                //        if (UserPlan.SubscriptionTypeIDs == "1,2" || UserPlan.PromotionId != null)
+                                //        {
+                                //            UserPlan.RegId = UserRegistration.ID;
+                                //            UserPlan.CreationDate = DateTime.Now;
+                                //            UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
+                                //            UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
+                                //            UserPlan.IsPlanPaid = true;
+                                //            eSimDetails.IsQSA = true;
+                                //            SIMResult.IsQSA = true;
 
-                                            if (UserPlan.SubscriptionTypeIDs == "1,2")
-                                            {
-                                                eSimDetails.IsQSA = false;
-                                                SIMResult.IsQSA = false;
-                                                UserPlan.IsPlanPaid = false;
-                                            }
+                                //            if (UserPlan.SubscriptionTypeIDs == "1,2")
+                                //            {
+                                //                eSimDetails.IsQSA = false;
+                                //                SIMResult.IsQSA = false;
+                                //                UserPlan.IsPlanPaid = false;
+                                //            }
 
-                                        }
-                                        else
-                                        {
-                                            SIMResult.Response = (new ValidationMsg())[ResponseCode.PendingPlans].Result;
-                                            return SIMResult;
-                                        }
+                                //        }
+                                //        else
+                                //        {
+                                //            SIMResult.Response = (new ValidationMsg())[ResponseCode.PendingPlans].Result;
+                                //            return SIMResult;
+                                //        }
 
-                                    }
-                                    else
-                                    {
-                                        UserPlan = new UserSelectedPlan();
-                                        UserPlan.RegId = UserRegistration.ID;
-                                        UserPlan.CreationDate = DateTime.Now;
-                                        UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
-                                        UserPlan.PromotionId = Result.Promotion.PromotionID;
-                                        UserPlan.BookedNumberId = UserBookedNumber.ID;
-                                        UserPlan.IsPlanPaid = true;
-                                        eSimDetails.IsQSA = true;
-                                        SIMResult.IsQSA = true;
+                                //    }
+                                //    else
+                                //    {
+                                //        UserPlan = new UserSelectedPlan();
+                                //        UserPlan.RegId = UserRegistration.ID;
+                                //        UserPlan.CreationDate = DateTime.Now;
+                                //        UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
+                                //        UserPlan.PromotionId = Result.Promotion.PromotionID;
+                                //        UserPlan.BookedNumberId = UserBookedNumber.ID;
+                                //        UserPlan.IsPlanPaid = true;
+                                //        eSimDetails.IsQSA = true;
+                                //        SIMResult.IsQSA = true;
 
-                                        if (strListOfPlanIds == "1,2" || strListOfPlanIds == "2,1")
-                                        {
-                                            UserPlan.IsPlanPaid = false;
-                                            eSimDetails.IsQSA = false;
-                                            SIMResult.IsQSA = false;
-                                        }
-                                        db.UserSelectedPlan.Add(UserPlan);
-                                    }
-                                }
+                                //        if (strListOfPlanIds == "1,2" || strListOfPlanIds == "2,1")
+                                //        {
+                                //            UserPlan.IsPlanPaid = false;
+                                //            eSimDetails.IsQSA = false;
+                                //            SIMResult.IsQSA = false;
+                                //        }
+                                //        db.UserSelectedPlan.Add(UserPlan);
+                                //    }
+                                //}
                                 db.ESimDetails.Add(eSimDetails);
                                 db.SaveChanges();
                             }

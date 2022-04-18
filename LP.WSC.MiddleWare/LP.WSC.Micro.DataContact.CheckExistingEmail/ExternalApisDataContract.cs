@@ -2247,7 +2247,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         OneTime_Refill = 8
     }
 
-
+    public enum IdTypeDisplay
+    {
+        [EnumMember]
+        Civil_ID = 1,
+        [EnumMember]
+        Passport = 2,
+        [EnumMember]
+        GCC = 3,
+        [EnumMember]
+        Bedoon = 4
+    }
     //[Serializable]
     //[DataContract]
     //public class PaymentTransactionsLogs : ReturnResponse
