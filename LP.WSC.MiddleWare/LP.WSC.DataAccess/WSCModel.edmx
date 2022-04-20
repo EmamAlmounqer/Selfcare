@@ -1212,6 +1212,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="MNPErrorCode" Type="int" />
           <Property Name="MNPErrorMessage" Type="nvarchar" MaxLength="50" />
           <Property Name="MNPRetryCounter" Type="int" />
+          <Property Name="MNPNumber" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -10094,6 +10095,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="MNPErrorMessage" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="MNPRetryCounter" Type="Int32" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="MNP_Details" ToRole="Booked_Numbers" />
+          <Property Name="MNPNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Access_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -13110,6 +13112,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="MNP_Details">
             <EntityTypeMapping TypeName="WSCModel.MNP_Details">
               <MappingFragment StoreEntitySet="MNP_Details">
+                <ScalarProperty Name="MNPNumber" ColumnName="MNPNumber" />
                 <ScalarProperty Name="MNPRetryCounter" ColumnName="MNPRetryCounter" />
                 <ScalarProperty Name="MNPErrorMessage" ColumnName="MNPErrorMessage" />
                 <ScalarProperty Name="MNPErrorCode" ColumnName="MNPErrorCode" />
