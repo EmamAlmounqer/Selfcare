@@ -305,6 +305,7 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                                         }
                                         db.SaveChanges();
+                                        //NumberDetails(MNPNumber);
                                         //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                         if (process == "family_same_email_onboarding")
                                         {
