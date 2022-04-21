@@ -426,7 +426,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                             }
 
-                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
+                                           if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
                                                
                                                 if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
@@ -458,7 +458,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         else
                                         {
                                             IsSelected = "false";
-                                            if (p.FreePlan != null /*&& p.FreePlan.IsOptional*/ /*&& isIncludePromotion == false*/)
+                                            if (p.FreePlan != null && !p.FreePlan.IsOptional /*&& isIncludePromotion == false*/)
                                             {
 
 

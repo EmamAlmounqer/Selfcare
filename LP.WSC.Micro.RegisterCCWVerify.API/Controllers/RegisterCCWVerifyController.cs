@@ -1164,10 +1164,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         // AutoTopup change
         [Route("PayOnboarding")]
         [HttpPost]
-        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, /*bool AutoTopup = false,*/ bool SaveCard = false)
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool AutoTopup = false, bool SaveCard = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }/*,{ "AutoTopup", AutoTopup } */};
+            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "AutoTopup", AutoTopup } };
 
             RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
             WebAPIResponse faildresponse;

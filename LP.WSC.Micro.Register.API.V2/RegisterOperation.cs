@@ -267,10 +267,14 @@ namespace LP.WSC.Micro.Register.API.V2
 
         public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP)
         {
+            string ProductCode = "1";
             int RegistarionId = 0;
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
+            string brand = HttpClientContext.Get("brand");
+            ProductCode = brand != null && brand.ToLower() == "friendi" ? "5" : "1";
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -347,7 +351,7 @@ namespace LP.WSC.Micro.Register.API.V2
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
                                             CustomerID = CRMResp.ContactID,
-                                            ProductCode = "1",//the customer is already active no need to select the product
+                                            ProductCode = ProductCode,//the customer is already active no need to select the product
                                             IsEmailValidated = true,
                                         };
                                         reg.Booked_Numbers.Add(new Booked_Numbers
@@ -359,7 +363,7 @@ namespace LP.WSC.Micro.Register.API.V2
                                             RedemptionTime = DateTime.Now,
                                             UserIP = HttpClientContext.Get("UserIP"),
                                             VanityLevelId = 1,
-                                            ProductCode = "1",//the customer is already active no need to select the product
+                                            ProductCode = ProductCode,//the customer is already active no need to select the product
                                             IsPrimary = true
                                         });
                                         db.Registration.Add(reg); db.SaveChanges(); RegistarionId = reg.ID;

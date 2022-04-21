@@ -190,9 +190,6 @@
     <None Include="Web References\VMNobillAPIs\AccountData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-    <None Include="Web References\VMNobillAPIs\BarringGroupsDTO.datasource">
-      <DependentUpon>Reference.map</DependentUpon>
-    </None>
     <None Include="Web References\VMNobillAPIs\collectionData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
@@ -215,6 +212,9 @@
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\CustomerServiceDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\CustomerSummary.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\DRMSActivity.datasource">
@@ -279,10 +279,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx">
+    <WebReferenceUrl Include="http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx</UpdateFromURL>
+      <UpdateFromURL>http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

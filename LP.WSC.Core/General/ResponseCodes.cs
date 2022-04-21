@@ -2818,8 +2818,11 @@ namespace LP.WSC.Core.General
         Noteligibleredemptionforthisduration,
 
 
+        [Description("This Customer Already Redeemed MGM Code.")]
+        [WSCEnumAttribute("-7226")]
+        ThisCustomerAlreadyRedeemedMGMCode,
 
-        
+
 
 
 

@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
                     {
                         returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, AutoTopup);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PayOnboarding");
+                        audit.NotifyOutputParameters(outParam, "", "PayOnboardingv2");
 
                         //return returnParam;
                     }

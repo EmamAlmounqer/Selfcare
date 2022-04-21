@@ -551,7 +551,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             try
             {
                 DataContract.SaveSelectedPlansV3.PackSubscribeResponse response = new DataContract.SaveSelectedPlansV3.PackSubscribeResponse();
-
+                response.AddedPromotions = new List<AddedPromotions>();
                 List<PaymentHistory> payments = new List<PaymentHistory>();
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
                 using (WSCEntities db = new WSCEntities())
@@ -604,17 +604,25 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                     if (promoCode != null && promoCode.PluginCode != null)
                                     {
-                                        response.AddedPromotions = new List<AddedPromotions>();
                                         SubscribtionData subscribtionDetails = null;
                                         DateTime UserActivationDateTime;
                                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                                         if (NobillResult == 0)
                                         {
                                             string accountNumber = subscribtionDetails.account_number;
-                                            ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            #region KSA
+                                            //ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            //try
+                                            //{
+                                            //    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+
+                                            #endregion
+                                            ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
                                             try
                                             {
-                                                UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                                // Only for Oman
+                                                var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                                UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
                                             }
                                             catch
                                             {
