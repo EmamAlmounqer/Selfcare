@@ -1306,6 +1306,14 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
                             }
                             break;
+                        case 10:
+                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 11:
+                            HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);

@@ -107,6 +107,8 @@ namespace LP.WSC.Micro.DataContract.MNP
         SMSNotReceived = 9,
         [EnumMember]
         ActivationFailed = 10,
+        [EnumMember]
+        MNPDonePendingActivation = 11,
 
 
     }

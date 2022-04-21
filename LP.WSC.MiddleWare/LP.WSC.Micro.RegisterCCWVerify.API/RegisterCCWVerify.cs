@@ -726,7 +726,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                                             {
-                                                if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                if (userselectedplan.IsPlanPaid == false)
+                                                {
+                                                    userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                    userselectedplan.IsPlanPaid = true;
+                                                }
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
 
                                                 //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
@@ -1596,7 +1600,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
                         //-----------------------------------------------------------------------------------------------------------------
-                        List<UserCreditCard> UserAllCard = db.UserCreditCard.Where(x => x.RegID == regId ).ToList();
+                        List<UserCreditCard> UserAllCard = db.UserCreditCard.Where(x => x.RegID == regId).ToList();
                         if (!(UserAllCard.Count > 0 && UserAllCard.Any(x => x.CreditID == paymentresponse.CARD_ID)))
                         {
                             UserCreditCard Newcredit = new UserCreditCard

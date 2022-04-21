@@ -2248,7 +2248,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPending:
                                 if (SimActivated == true)
                                     break;
-                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == false))
+                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false || x.ServicePaymentId == null)))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
