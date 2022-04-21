@@ -37,6 +37,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool CanSwitch { get; set; }
 
+        [DataMember]
+        public bool IsScheduled { get; set; }
+
         public SubscribedPlan()
         {
             Region = new Region();
