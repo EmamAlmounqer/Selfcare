@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         /// <returns></returns>
         public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
-            PromotionBenefit promotionBenefit = new PromotionBenefit();
+            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit();
             PromoCode promocode = null;
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers bookednumber = null;
@@ -336,11 +336,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             return promotion;
                         }
                     }
-                    using (POPlanServices client = new POPlanServices())
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
                         if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
                         {
-                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
+                            promotionBenefit = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null,null);
                         }
                         else
                         {
@@ -400,17 +400,19 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null)
                             {
-                                List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList, out resultCode);
+                                int[] servicesList = { };
+                                servicesList= Array.ConvertAll<string, int>(planDetails.SubscriptionTypeIDs.Split(',').ToArray(), int.Parse);
+                                //var servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
+                                promotionBenefit = client.EvaluatePromotion(GetProductCodeByRegid(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList,null);
                             }
                             else
                             {
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                                promotionBenefit = client.EvaluatePromotion(GetProductCodeByRegid(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null,null);
                             }
 
                         }
 
-                        if (resultCode.ErrorCode == "000")
+                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                         {
                             if (bookednumber != null && bookednumber.BookingStatus == 1)
                             {
@@ -422,8 +424,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-                                promotion.Type = promotionBenefit.PromotionDTO.Type;
-                                promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                if(promotionBenefit.PromotionDTO!=null)
+                                {
+                                    promotion.Type = promotionBenefit?.PromotionDTO.Type;
+                                    promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                }
+                                else
+                                {
+                                    promotion.Type = "FreePlan";
+                                    promotion.Value = null;
+                                }
+                               
                             }
 
                             responseCode = ResponseCode.Success;
@@ -459,7 +470,34 @@ namespace LP.WSC.Micro.Promotion.API.v2
             return data;
         }
 
+        public int GetProductCodeByRegid(int regId)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (rege != null && rege.ProductCode != null)
+                    return Convert.ToInt32(rege.ProductCode);
+                else
+                    return DefaultProduct;
+            }
 
+        }
+
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+
+        }
 
 
     }

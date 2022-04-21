@@ -2649,6 +2649,7 @@ namespace LP.WSC.Core.General
         [Description("Exceeded the limit of daily duplicated tickets at the same source. ")]
         [WSCEnumAttribute("-7210")]
         Exceededthelimitofdailyduplicatedticketsatthesamesource,
+
         [Description("Same Ticket has been reported. Duplicated Tickets are not allowed.. ")]
         [WSCEnumAttribute("-7211")]
         SameTickethasbeenreportedDuplicatedTicketsarenotallowed,

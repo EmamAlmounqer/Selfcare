@@ -619,8 +619,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     if (userCreditCard != null)
                     {
-
-                        
                         emailAddresss = user.Email;
                         Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                         if (itemThreshold != null)

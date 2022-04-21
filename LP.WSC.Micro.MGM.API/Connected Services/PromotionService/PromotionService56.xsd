@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="PromotionBenefit">
     <xs:sequence>
       <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />
@@ -13,6 +13,9 @@
       <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsApplicable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsAppliedPromotionWithSameServiceType" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsIncludedWithOtherPromotion" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
@@ -32,6 +35,7 @@
   <xs:element name="ArrayOfPlanPriceDiscount" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
   <xs:complexType name="PlanPriceDiscount">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CustomCounterConfig" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
       <xs:element minOccurs="0" name="ExcludedFromRefund" type="xs:boolean" />
       <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
@@ -50,11 +54,13 @@
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionClass" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:long" />
       <xs:element minOccurs="0" name="WalletTopupTriggerValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WalletTopupTriggerValueV2" nillable="true" type="xs:decimal" />
       <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
@@ -81,6 +87,7 @@
       <xs:enumeration value="Immediate" />
       <xs:enumeration value="Expired" />
       <xs:enumeration value="InActive" />
+      <xs:enumeration value="Action" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
@@ -129,4 +136,10 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionSubscription" nillable="true" type="tns:PromotionSubscription" />
+  <xs:complexType name="ArrayOfPromotionDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionDetails" nillable="true" type="tns:PromotionDetails" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotionDetails" nillable="true" type="tns:ArrayOfPromotionDetails" />
 </xs:schema>
