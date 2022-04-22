@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         {
                             if (customerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
-                                userdata.BirthDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.birthdate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss"): null;
+                                userdata.BirthDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.birthdate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
                                 userdata.SpokenLanguage = customerData.Data.languagepreference;
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = customerData.Data.lastname;
@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 {
                                     userdata.VATDetails = new DataContract.GetUserProfile.VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
                                 }
-                                userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
+                                userdata.IsUnderRecurringPaymentAge = false;//!string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
                                 if (customerData.Data.idtype != null)
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
@@ -388,7 +388,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Credit Card" });
                             else
                                 CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Pay At Store" });
-                            
+
                             string Web_QR_Email = CommonUtilites.GenerateQRCode(user.Email);
 
                             List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
