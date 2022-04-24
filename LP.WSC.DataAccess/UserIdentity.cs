@@ -36,6 +36,8 @@ namespace LP.WSC.DataAccess
         public Nullable<int> Gender { get; set; }
         public string PACINumber { get; set; }
         public string ContactNumber { get; set; }
+        public Nullable<System.DateTime> CreationDate { get; set; }
+        public int Provider { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<IdentityAddresses> IdentityAddresses { get; set; }
