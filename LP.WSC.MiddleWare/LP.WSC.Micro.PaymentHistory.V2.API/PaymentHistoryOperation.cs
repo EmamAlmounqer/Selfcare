@@ -550,56 +550,56 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             #endregion
 
-            #region Credit Transfer Data
+            //#region Credit Transfer Data
 
-            using (CreditTransferEntities db = new CreditTransferEntities())
-            {
-                List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
+            //using (CreditTransferEntities db = new CreditTransferEntities())
+            //{
+            //    List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
 
-                foreach (GetCreditTransferTransactions_Result item in result)
-                {
-                    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                    transaction.ServiceTypeDetails = null;
-                    transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
-                    //transaction.Amount = Convert.ToDouble(item.Amount);
+            //    foreach (GetCreditTransferTransactions_Result item in result)
+            //    {
+            //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+            //        transaction.ServiceTypeDetails = null;
+            //        transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
+            //        //transaction.Amount = Convert.ToDouble(item.Amount);
 
-                    if (item.TransferType == "MoneyIn")
-                    {
-                        if (item.Amount != 0)
-                        {
-                            transaction.Amount = Convert.ToDouble(item.Amount);
-                            transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
-                            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-                            transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
-                            transaction.CardType = "VISA";
-                            transaction.CardNumber = "4111111111111111";
-                            transaction.ServiceTypeDetails = null;
+            //        if (item.TransferType == "MoneyIn")
+            //        {
+            //            if (item.Amount != 0)
+            //            {
+            //                transaction.Amount = Convert.ToDouble(item.Amount);
+            //                transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
+            //                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
+            //                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+            //                transaction.CardType = "VISA";
+            //                transaction.CardNumber = "4111111111111111";
+            //                transaction.ServiceTypeDetails = null;
 
-                            TotalAmount += Convert.ToDouble(item.Amount);
-                        }
-                    }
-                    else
-                    {
-                        if (item.Amount != 0)
-                        {
-                            transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
-                            transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
-                            transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                            transaction.CardType = "VISA";
-                            transaction.CardNumber = "4111111111111111";
-                            transaction.ServiceTypeDetails = null;
+            //                TotalAmount += Convert.ToDouble(item.Amount);
+            //            }
+            //        }
+            //        else
+            //        {
+            //            if (item.Amount != 0)
+            //            {
+            //                transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
+            //                transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
+            //                transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
+            //                transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+            //                transaction.CardType = "VISA";
+            //                transaction.CardNumber = "4111111111111111";
+            //                transaction.ServiceTypeDetails = null;
 
-                            TotalAmount += Convert.ToDouble(item.Amount);
-                        }
-                    }
+            //                TotalAmount += Convert.ToDouble(item.Amount);
+            //            }
+            //        }
 
-                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
-                        Response.PaymentTransaction.Add(transaction);
-                }
-            }
+            //        if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+            //            Response.PaymentTransaction.Add(transaction);
+            //    }
+            //}
 
-            #endregion
+            //#endregion
 
             #region Event charges & Voucher Refills
 
