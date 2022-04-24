@@ -2490,6 +2490,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    public class ReservedNumberDetails : ReturnResponse
+    {
+        [DataMember]
+        public DateTime? PaymentDate { set; get; }
+
+        [DataMember]
+        public int ReservationStatus { set; get; }
+
+        [DataMember]
+        public int BookingStatus { set; get; }
+
+        [DataMember]
+        public int VanityLevel { set; get; }
+
+        [DataMember]
+        public bool? IsMNP { set; get; }
+
+    }
+
     public class PaymentTransactionObj
     {
         [DataMember]

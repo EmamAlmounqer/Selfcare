@@ -1774,6 +1774,27 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN)
+        {
+            ReservedNumberDetails Response = new ReservedNumberDetails();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetReservedNumberDetails(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
     }
 }
 
