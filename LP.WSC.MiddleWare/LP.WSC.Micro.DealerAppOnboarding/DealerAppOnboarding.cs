@@ -3673,7 +3673,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             using (WSCEntities db = new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y=>(y.ReservationStatus==(int)ReservationType.commit ||y.ReservationStatus==(int)ReservationType.initial)));
                 if (userreg == null)
                 {
                     IRestResponse response = null;
