@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult CancelDelarRegistertion(string MSISDN);
 
         [OperationContract]
-        void MNPStatus(string MSISDN, int statusId , int code, string message);
+        void MNPStatus(string MSISDN, int statusId, int code, string message);
 
         [OperationContract]
         booleanResult CancelInitialReservation(string MSISDN, string Email);
@@ -233,5 +233,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         SavedPlanV2Response GetSavedPlanV2(string MSISDN);
+
+        [OperationContract]
+        ReservedNumberDetails GetReservedNumberDetails(string MSISDN);
     }
 }

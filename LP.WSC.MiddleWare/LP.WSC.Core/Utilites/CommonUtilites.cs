@@ -2248,11 +2248,11 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPending:
                                 if (SimActivated == true)
                                     break;
-                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && x.ServicePaymentId == null)))
+                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && (x.ServicePaymentId == 0 || x.ServicePaymentId == null))))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
-                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevels.Price != 0))
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevels.Price != 0 && p.ServicePaymentId == null))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
 

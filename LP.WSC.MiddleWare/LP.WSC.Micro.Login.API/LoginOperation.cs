@@ -366,7 +366,7 @@ namespace LP.WSC.Micro.Login.API
                                 UserProfileData.FirstName = CustomerData.Data.firstname;
                                 UserProfileData.LastName = CustomerData.Data.lastname;
                                 UserProfileData.gender = CustomerData.Data.gender;
-                                UserProfileData.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
+                                UserProfileData.IsUnderRecurringPaymentAge = false;//!string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
                                 if (CustomerData.Data.nationality != null)
                                 {
                                     UserProfileData.nationality = CustomerData.Data.nationality;
@@ -401,10 +401,10 @@ namespace LP.WSC.Micro.Login.API
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
                         {
                             string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
-                           List<string> AllowedChannellist = AllowedChannel.ToStringList();
-                            foreach(string channel in AllowedChannellist)
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
                             {
-                                if(channel.ToLower() == _channelID)
+                                if (channel.ToLower() == _channelID)
                                 {
                                     user.IsLoggedin = true;
                                     db.SaveChanges();
@@ -992,7 +992,7 @@ namespace LP.WSC.Micro.Login.API
                 //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-               
+
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);

@@ -2954,9 +2954,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (SimDetails != null)
                 {
                     string SimType;
-                    if (UserRegistrationDetails.ProductCode == "2")
+                    if (SimDetails.IsESIM == true)
                     {
-                        SimType = "Family";
+                        SimType = "E-Sim";
                     }
                     else
                     {
