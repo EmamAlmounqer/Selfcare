@@ -21,7 +21,10 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         private static bool _includeRoamingSMS = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeRoamingSMS"]);
         private static bool _includeDataUsage = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeDataUsage"]);
         private static bool _includeRoamingDataUsage = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeRoamingDataUsage"]);
-
+        private static bool UseTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UseTestNumber"]);
+        private static string TestNumber = System.Configuration.ConfigurationManager.AppSettings["TestNumber"];
+      
+	
 
         public History GetAccountHistoryByType(UserAccountHistoryRequest request, string type)
         {
@@ -159,6 +162,11 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             //TODO: Aham to remove the following line on the time of provisioning integration
              //request.MSISDN = "966570001122";
+
+            if(UseTestNumber)
+            {
+                request.MSISDN = TestNumber;
+            }
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -187,7 +195,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         public History_Details GetDWHData_Details(UserAccountHistoryRequest request, string type)
         {
             //TODO: Aham to remove the following line on the time of provisioning integration
-            request.MSISDN = "96541003056";
+            //request.MSISDN = "";
+            if (UseTestNumber)
+            {
+                request.MSISDN = TestNumber;
+            }
+
             History_Details DataHistory = new History_Details();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();
