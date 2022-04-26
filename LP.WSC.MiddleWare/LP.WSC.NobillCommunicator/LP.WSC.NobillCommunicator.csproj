@@ -278,10 +278,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://api-gateway-seta.apps.friendisaudi.internal/nobill-integration-service/services/nobill">
+    <WebReferenceUrl Include="http://nobill-integration-seta.apps-preprod.virginkuwait.local/services/nobill">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://api-gateway-seta.apps.friendisaudi.internal/nobill-integration-service/services/nobill</UpdateFromURL>
+      <UpdateFromURL>http://nobill-integration-seta.apps-preprod.virginkuwait.local/services/nobill</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

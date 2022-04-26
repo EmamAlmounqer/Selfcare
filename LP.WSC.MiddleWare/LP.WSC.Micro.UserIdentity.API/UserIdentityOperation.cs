@@ -401,10 +401,10 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                 if (userIdentity != null)
                 {
-                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
+                    //IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
 
-                    if (image != null)
-                    {
+                    //if (image != null)
+                    //{
                         string IDTypeValue = string.Empty;
                         switch (userIdentity.IDType.Value)
                         {
@@ -482,12 +482,12 @@ namespace LP.WSC.Micro.UserIdentity.API
                                 return Result;
                             }
                         }
-                    }
-                    else
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
-                        return Result;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    Result.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
+                    //    return Result;
+                    //}
                 }
                 else
                 {

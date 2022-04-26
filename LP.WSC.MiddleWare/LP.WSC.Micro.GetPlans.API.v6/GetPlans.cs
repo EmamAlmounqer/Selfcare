@@ -2059,7 +2059,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN))
                     {
 
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = 0, ServiceChargingType =null }, out resultCode);
 
 
                     }
@@ -2068,7 +2068,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
 
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = 0, ServiceChargingType = null }, out resultCode);
 
 
 
