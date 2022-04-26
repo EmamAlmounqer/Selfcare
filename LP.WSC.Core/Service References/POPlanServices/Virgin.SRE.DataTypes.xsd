@@ -1905,4 +1905,17 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="RetryRenewSubscription" nillable="true" type="tns:RetryRenewSubscription" />
+  <xs:complexType name="ArrayOfEligibileContentServices">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEligibileContentServices" nillable="true" type="tns:ArrayOfEligibileContentServices" />
+  <xs:complexType name="EligibileContentServices">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Services" nillable="true" type="tns:Service" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
 </xs:schema>

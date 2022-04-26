@@ -9992,6 +9992,67 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EligibileContentServices", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class EligibileContentServices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.Service ServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string StatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.Service Services {
+            get {
+                return this.ServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServicesField, value) != true)) {
+                    this.ServicesField = value;
+                    this.RaisePropertyChanged("Services");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatusField, value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -10663,13 +10724,20 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
         System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan", ReplyAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PredefinedPlan GetCustomerUpsellPredefinedPlan(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan", ReplyAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetCustomerUpsellPredefinedPlanAsync(string MSISDN);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResultCodeFau" +
             "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service> GetEligibileContentServicesForSwitch(string MSISDN);
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> GetEligibileContentServicesForSwitch(string MSISDN, System.Collections.Generic.List<int> serviceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service>> GetEligibileContentServicesForSwitchAsync(string MSISDN);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices>> GetEligibileContentServicesForSwitchAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -11451,12 +11519,20 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.SwitchContentServiceAsync(MSISDN, fromServiceId, toServiceId);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service> GetEligibileContentServicesForSwitch(string MSISDN) {
-            return base.Channel.GetEligibileContentServicesForSwitch(MSISDN);
+        public LP.WSC.Core.POPlanServices.PredefinedPlan GetCustomerUpsellPredefinedPlan(string MSISDN) {
+            return base.Channel.GetCustomerUpsellPredefinedPlan(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service>> GetEligibileContentServicesForSwitchAsync(string MSISDN) {
-            return base.Channel.GetEligibileContentServicesForSwitchAsync(MSISDN);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetCustomerUpsellPredefinedPlanAsync(string MSISDN) {
+            return base.Channel.GetCustomerUpsellPredefinedPlanAsync(MSISDN);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> GetEligibileContentServicesForSwitch(string MSISDN, System.Collections.Generic.List<int> serviceIds) {
+            return base.Channel.GetEligibileContentServicesForSwitch(MSISDN, serviceIds);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices>> GetEligibileContentServicesForSwitchAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds) {
+            return base.Channel.GetEligibileContentServicesForSwitchAsync(MSISDN, serviceIds);
         }
     }
 }

@@ -1396,17 +1396,32 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetEligibileContentServicesForSwitch">
+  <xs:element name="GetCustomerUpsellPredefinedPlan">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetCustomerUpsellPredefinedPlanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetCustomerUpsellPredefinedPlanResult" nillable="true" type="q109:PredefinedPlan" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEligibileContentServicesForSwitch">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q110="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q110:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GetEligibileContentServicesForSwitchResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetEligibileContentServicesForSwitchResult" nillable="true" type="q109:ArrayOfService" />
+        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetEligibileContentServicesForSwitchResult" nillable="true" type="q111:ArrayOfEligibileContentServices" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

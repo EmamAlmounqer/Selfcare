@@ -556,7 +556,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             Booked_Numbers NumberDetails = null;
             int Channel = 4;
             responseCode = "000";
-            List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
+            LP.WSC.Core.POPlanServices.PredefinedPlan PredefinedPlanService = null;
             PreDefinedBundleV3 oPreDefinedBundleV3 = new PreDefinedBundleV3();
             List<PreDefinedPlan> plans = null;
             List<PackagePromotion> Promotion = null;
@@ -575,124 +575,61 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 ResultCode resultCode;
                 using (POPlanServices client = new POPlanServices())
                 {
-                    productCode = client.GetProductCode(regId);
-                    string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
-                    if (free_balance_flag == "True")
-                    {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN)) ? MSISDN : null, ChannelID = Channel }, out resultCode);
-                        responseCode = resultCode.ErrorCode;
-                    }
-                    else
-                    {
-                        List<OffersDetail> list = db.OffersDetail.ToList();
-                        List<PromoCode> BTLList = db.PromoCode.ToList();
-                        //if (list != null)
-                        //{
 
-                        int PromotionId = 0;
-                        string PluginCode = null;
+                    PredefinedPlanService = client.GetCustomerUpsellPredefinedPlan(MSISDN, out resultCode);
+                    responseCode = resultCode.ErrorCode;
 
-                        List<CustomersOffers> ApplayedOffer = null;
-                        List<PromotionRequest> Promotions = new List<PromotionRequest>();
-                        Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                        ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == NumberDetails.ID);
-                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == NumberDetails.ID).ToList();
-                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
-                        {
-                            foreach (var offer in ApplayedOffer)
-                            {
-                                PromotionRequest poPromo = new PromotionRequest();
-
-                                var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
-                                if (Offerdetails != null)
-                                {
-                                    poPromo.PromotionId = Offerdetails.PromotionId;
-                                    poPromo.PluginCode = Offerdetails.PluginCode;
-                                }
-                                else
-                                {
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now);
-                                    if (PromoDetails != null)
-                                    {
-                                        poPromo.PromotionId = PromoDetails.PromoID;
-                                        poPromo.PluginCode = PromoDetails.PluginCode;
-                                    }
-                                }
-
-                                if (simDetails != null && simDetails.IsESIM == true)
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                }
-                                else
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-
-                                }
-                                poPromo.PromotionDetails = _PromotionDetails;
-                                Promotions.Add(poPromo);
-                            }
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN, Promotions = Promotions, /*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
-                            responseCode = resultCode.ErrorCode;
-
-                        }
-                        else
-                        {
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN, Promotion = null }, out resultCode);
-                            responseCode = resultCode.ErrorCode;
-                        }
-                    }
                 }
 
-                if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
-                {
-                    List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
-                    if (excludedPredefinedPlansIds.Count > 0)
-                    {
-                        PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
-                    }
-                }
+                //if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
+                //{
+                //    List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
+                //    if (excludedPredefinedPlansIds.Count > 0)
+                //    {
+                //        PredefinedPlanService = PredefinedPlanService.
+                //    }
+                //}
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
 
-                    foreach (PredefinedPlan service in PredefinedPlanService)
+
+                    plans = new List<PreDefinedPlan>();
+
+                    foreach (Service plan in PredefinedPlanService.ServiceList)
                     {
-                        plans = new List<PreDefinedPlan>();
-
-                        foreach (Service plan in service.ServiceList)
+                        double orignalSize = 0;
+                        string orignalUnit = string.Empty;
+                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                         {
-                            double orignalSize = 0;
-                            string orignalUnit = string.Empty;
-                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
-                            {
-                                orignalSize = GetSizeType(plan.InitialValue).Size;
-                                orignalUnit = GetSizeType(plan.InitialValue).Type;
-                            }
-                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
-                            {
-                                orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
-
-                            }
-                            plans.Add(new PreDefinedPlan()
-                            {
-                                Name = plan.Name,
-                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
-                                PlanID = (int)plan.Id,
-                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
-
-                            });
-
+                            orignalSize = GetSizeType(plan.InitialValue).Size;
+                            orignalUnit = GetSizeType(plan.InitialValue).Type;
+                        }
+                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        {
+                            orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
 
                         }
-
-
-
-                        if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
+                        plans.Add(new PreDefinedPlan()
                         {
-                            Promotion = new List<PackagePromotion>();
-                            service.PlanPrice.Promotions.ForEach(p =>
+                            Name = plan.Name,
+                            Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                            Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                            Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                            PlanID = (int)plan.Id,
+                            ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
+
+                        });
+
+
+                    }
+
+
+
+                    if (PredefinedPlanService.PlanPrice.Promotions != null && PredefinedPlanService.PlanPrice.Promotions.Count > 0)
+                    {
+                        Promotion = new List<PackagePromotion>();
+                        PredefinedPlanService.PlanPrice.Promotions.ForEach(p =>
                             {
                                 if (p.PromotionDTO != null)
                                 {
@@ -708,29 +645,29 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 }
                             });
 
-                        }
-
-
-
-                        oPreDefinedBundleV3 = new PreDefinedBundleV3()
-                        {
-                            IsPopular = service.IsPopular,
-                            DiscountedPrice = service.PlanPrice.NetCost,
-                            DiscountPercentage = service.PlanPrice.DiscountPercent,
-                            ID = service.Id,
-                            Name = service.PredefinedPlanNameEn,
-                            //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
-                            OriginalPrice = service.PlanPrice.TotalCost,
-                            DiscountValue = service.PlanPrice.DiscountAmount,
-                            DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
-                            OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
-                            VATPercentage = service.PlanPrice.VATPercentage,
-                            Plan = plans,
-                            Promotions = Promotion,
-                            PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                            PlanCode = service.PredefinedPlanNameEn
-                        };
                     }
+
+
+
+                    oPreDefinedBundleV3 = new PreDefinedBundleV3()
+                    {
+                        IsPopular = PredefinedPlanService.IsPopular,
+                        DiscountedPrice = PredefinedPlanService.PlanPrice.NetCost,
+                        DiscountPercentage = PredefinedPlanService.PlanPrice.DiscountPercent,
+                        ID = PredefinedPlanService.Id,
+                        Name = PredefinedPlanService.PredefinedPlanNameEn,
+
+                        OriginalPrice = PredefinedPlanService.PlanPrice.TotalCost,
+                        DiscountValue = PredefinedPlanService.PlanPrice.DiscountAmount,
+                        DiscountedPriceVATExc = PredefinedPlanService.PlanPrice.NetCostVATExc,
+                        OriginalPriceVATExc = PredefinedPlanService.PlanPrice.TotalCostVATExc,
+                        VATPercentage = PredefinedPlanService.PlanPrice.VATPercentage,
+                        Plan = plans,
+                        Promotions = Promotion,
+                        PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
+                        PlanCode = PredefinedPlanService.PredefinedPlanNameEn
+                    };
+
                 }
                 return oPreDefinedBundleV3;
             }

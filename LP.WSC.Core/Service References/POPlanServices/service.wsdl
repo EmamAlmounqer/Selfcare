@@ -850,6 +850,15 @@
   <wsdl:message name="IPlanService_SwitchContentService_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q92="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q92:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q93="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q93:ResultCode" />
+  </wsdl:message>
   <wsdl:message name="IPlanService_GetEligibileContentServicesForSwitch_InputMessage">
     <wsdl:part name="parameters" element="tns:GetEligibileContentServicesForSwitch" />
   </wsdl:message>
@@ -857,7 +866,7 @@
     <wsdl:part name="parameters" element="tns:GetEligibileContentServicesForSwitchResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetEligibileContentServicesForSwitch_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q93="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q93:ResultCode" />
+    <wsdl:part xmlns:q94="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q94:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
@@ -1325,6 +1334,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/SwitchContentService" message="tns:IPlanService_SwitchContentService_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SwitchContentServiceResponse" message="tns:IPlanService_SwitchContentService_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SwitchContentService_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerUpsellPredefinedPlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetEligibileContentServicesForSwitch">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch" message="tns:IPlanService_GetEligibileContentServicesForSwitch_InputMessage" />
@@ -2441,6 +2455,18 @@
     </wsdl:operation>
     <wsdl:operation name="SwitchContentService">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/SwitchContentService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerUpsellPredefinedPlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

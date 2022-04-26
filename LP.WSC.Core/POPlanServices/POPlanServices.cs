@@ -2564,10 +2564,10 @@ namespace LP.WSC.Core.POPlanServices
             return Results;
         }
 
-        public List<LP.WSC.Core.POPlanServices.Service> GetEligibileContentServicesForSwitch(string MSISDN, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> GetEligibileContentServicesForSwitch(string MSISDN, List<int> serviceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service> Results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Service>();
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> Results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices>();
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
@@ -2575,7 +2575,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        Results = client.GetEligibileContentServicesForSwitch(MSISDN);
+                        Results = client.GetEligibileContentServicesForSwitch(MSISDN, serviceIds);
                     }
                 }
             }
@@ -2652,6 +2652,41 @@ namespace LP.WSC.Core.POPlanServices
             return bIsSuccsess;
         }
 
+
+        public PredefinedPlan GetCustomerUpsellPredefinedPlan(string MSISDN, out ResultCode resultCode)
+        {
+
+            resultCode = _resultCode;
+            PredefinedPlan predefinedPlan = new PredefinedPlan();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        predefinedPlan = client.GetCustomerUpsellPredefinedPlan(MSISDN);
+                    }
+
+
+                }
+
+            }
+
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerUpsellPredefinedPlan", MSISDN, ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerUpsellPredefinedPlan", "", ex);
+            }
+            return predefinedPlan;
+        }
 
     }
 }
