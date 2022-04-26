@@ -391,7 +391,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 var planSelected = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);
                                 if (planSelected != null)
                                 {
-                                    if (planSelected.ServicePaymentId != null)
+                                    if (planSelected.IsPlanPaid)
+                                        bookedNumber.IsPlanPaid = true;
+                                    else if (planSelected.ServicePaymentId != null)
                                     {
                                         var numberPayment = db.ServicePayment.FirstOrDefault(x => x.ID == planSelected.ServicePaymentId);
                                         if (numberPayment.IsConfirmed == true)
@@ -832,7 +834,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             List<ImagesLookup> ImagestypeLookups = db.ImagesLookup.ToList();
                             List<UserIdentityImage> UserImages = new List<UserIdentityImage>();
                             UserIdentityImage UserImage = new UserIdentityImage();
-                            foreach ( IdentityImages Image in userIdentity.IdentityImages)
+                            foreach (IdentityImages Image in userIdentity.IdentityImages)
                             {
                                 UserImage.Image = Image.Base64String;
                                 UserImage.ImageType = ImagestypeLookups?.FirstOrDefault(x => x.ID == Image.Type).Name;
@@ -1879,7 +1881,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     var planSelected = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);
                     if (planSelected != null)
                     {
-                        if (planSelected.ServicePaymentId != null)
+                        if (planSelected.IsPlanPaid)
+                            bookedNumber.IsPlanPaid = true;
+                        else if (planSelected.ServicePaymentId != null)
                         {
                             var numberPayment = context.ServicePayment.FirstOrDefault(x => x.ID == planSelected.ServicePaymentId);
                             if (numberPayment.IsConfirmed == true)
@@ -2217,6 +2221,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
+            //if (productList.FirstOrDefault().ProductCode.ToString() == "7")
+            //    booked_numbers.ServicePaymentId = 7138;
 
             db.Booked_Numbers.Add(booked_numbers);
             Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
@@ -2698,6 +2704,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booked_numbers.CommitReservationTime = DateTime.Now;
             booked_numbers.BookingStatus = 0;
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
+            if (booked_numbers.ProductCode == "7")
+                booked_numbers.ServicePaymentId = 7138;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             string Language = HttpClientContext.Get("Lang");
             string data = null;
@@ -3137,7 +3145,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegID);
                         if (userOldPlan != null)
                         {
-                            if (userOldPlan.ServicePaymentId == null)
+                            if (userOldPlan.ServicePaymentId == null || productCode == "7")
                             {
                                 userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
                                 userOldPlan.IsDiscounted = DiscountFlag;
@@ -3149,6 +3157,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
                                 userOldPlan.PromotionIDs = PromotionCodes;
                                 userOldPlan.ProductCode = productCode;
+                                userOldPlan.IsPlanPaid = productCode == "7" ? true : false;
+                                if (productCode == "7")
+                                    userOldPlan.ServicePaymentId = 7138;
+
                             }
                             else
                             {
@@ -3170,19 +3182,46 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
                                     userOldPlan.PromotionIDs = PromotionCodes;
                                     userOldPlan.ProductCode = productCode;
+                                    userOldPlan.IsPlanPaid = productCode == "7" ? true : false;
+                                    if (productCode == "7")
+                                        userOldPlan.ServicePaymentId = 7138;
+
                                 }
                                 else
                                 {
-                                    UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
-                                    {
-                                        CreationDate = DateTime.Now,
-                                        IsDiscounted = DiscountFlag,
-                                        SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
-                                        RegId = RegID,
-                                        IsProductB = Convert.ToBoolean(IsProductB),
-                                        BookedNumberId = bookedNumberId,
 
-                                    };
+                                    UserSelectedPlan UserSelectedPlanobj;
+                                    if (productCode != "7")
+                                    {
+                                        UserSelectedPlanobj = new UserSelectedPlan
+                                        {
+                                            CreationDate = DateTime.Now,
+                                            IsDiscounted = DiscountFlag,
+                                            SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                            RegId = RegID,
+                                            IsProductB = Convert.ToBoolean(IsProductB),
+                                            BookedNumberId = bookedNumberId,
+                                            IsPlanPaid = false
+
+
+                                        };
+                                    }
+                                    else
+                                    {
+                                        UserSelectedPlanobj = new UserSelectedPlan
+                                        {
+                                            CreationDate = DateTime.Now,
+                                            IsDiscounted = DiscountFlag,
+                                            SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                            RegId = RegID,
+                                            IsProductB = Convert.ToBoolean(IsProductB),
+                                            BookedNumberId = bookedNumberId,
+                                            IsPlanPaid = true,
+                                            ServicePaymentId = 7138
+
+
+                                        };
+                                    }
                                     if (!string.IsNullOrEmpty(deviceId))
                                     {
                                         UserSelectedPlanobj.DeviceId = deviceId;
@@ -3195,15 +3234,34 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             }
                             else
                             {
-                                UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                                UserSelectedPlan UserSelectedPlanobj;
+                                if (productCode != "7")
                                 {
-                                    CreationDate = DateTime.Now,
-                                    IsDiscounted = DiscountFlag,
-                                    SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
-                                    RegId = RegID,
-                                    IsProductB = Convert.ToBoolean(IsProductB),
-                                    BookedNumberId = bookednumber.ID,
-                                };
+                                    UserSelectedPlanobj = new UserSelectedPlan
+                                    {
+                                        CreationDate = DateTime.Now,
+                                        IsDiscounted = DiscountFlag,
+                                        SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                        RegId = RegID,
+                                        IsProductB = Convert.ToBoolean(IsProductB),
+                                        BookedNumberId = bookednumber.ID,
+                                        IsPlanPaid = false
+                                    };
+                                }
+                                else
+                                {
+                                    UserSelectedPlanobj = new UserSelectedPlan
+                                    {
+                                        CreationDate = DateTime.Now,
+                                        IsDiscounted = DiscountFlag,
+                                        SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                        RegId = RegID,
+                                        IsProductB = Convert.ToBoolean(IsProductB),
+                                        BookedNumberId = bookednumber.ID,
+                                        IsPlanPaid = true,
+                                        ServicePaymentId = 7138
+                                    };
+                                }
                                 if (!string.IsNullOrEmpty(deviceId))
                                 {
                                     UserSelectedPlanobj.DeviceId = deviceId;
@@ -3229,22 +3287,44 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
                             userOldPlan.PromotionIDs = PromotionCodes;
                             userOldPlan.ProductCode = productCode;
+                            userOldPlan.IsPlanPaid = productCode == "7" ? true : false;
+                            if (productCode == "7")
+                                userOldPlan.ServicePaymentId = 7138;
                         }
                         else
                         {
-                            UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                            UserSelectedPlan UserSelectedPlanobj;
+                            if (productCode != "7")
                             {
-                                CreationDate = DateTime.Now,
-                                IsDiscounted = DiscountFlag,
-                                SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
-                                RegId = -1,
-                                DeviceId = deviceId,
-                                IsProductB = Convert.ToBoolean(IsProductB),
-                                BookedNumberId = bookednumber.ID,
-                                ProductCode = productCode
-
-
-                            };
+                                UserSelectedPlanobj = new UserSelectedPlan
+                                {
+                                    CreationDate = DateTime.Now,
+                                    IsDiscounted = DiscountFlag,
+                                    SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                    RegId = -1,
+                                    DeviceId = deviceId,
+                                    IsProductB = Convert.ToBoolean(IsProductB),
+                                    BookedNumberId = bookednumber.ID,
+                                    ProductCode = productCode,
+                                    IsPlanPaid = false
+                                };
+                            }
+                            else
+                            {
+                                UserSelectedPlanobj = new UserSelectedPlan
+                                {
+                                    CreationDate = DateTime.Now,
+                                    IsDiscounted = DiscountFlag,
+                                    SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                    RegId = -1,
+                                    DeviceId = deviceId,
+                                    IsProductB = Convert.ToBoolean(IsProductB),
+                                    BookedNumberId = bookednumber.ID,
+                                    ProductCode = productCode,
+                                    IsPlanPaid = true,
+                                    ServicePaymentId = 7138
+                                };
+                            }
                             UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
@@ -3593,7 +3673,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             using (WSCEntities db = new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y=>(y.ReservationStatus==(int)ReservationType.commit ||y.ReservationStatus==(int)ReservationType.initial)));
                 if (userreg == null)
                 {
                     IRestResponse response = null;
@@ -3842,10 +3922,16 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 }
 
 
-                                if (number.ServicePaymentId != null && number.ReservationStatus != (int)ReservationType.commit)
+                                //if (number.ServicePaymentId != null && (number.ServicePayment == null || number.ReservationStatus != (int)ReservationType.commit))
+                                //{
+                                //    number.ServicePaymentId = servicePayment.ID;
+                                //}
+
+                                if (number.ServicePayment == null || number.ReservationStatus != (int)ReservationType.commit)
                                 {
                                     number.ServicePaymentId = servicePayment.ID;
                                 }
+
 
                                 var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == number.ID);
 

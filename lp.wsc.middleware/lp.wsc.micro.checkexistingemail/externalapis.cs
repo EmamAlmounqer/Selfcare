@@ -300,9 +300,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                             }
 
-                          
 
-                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) )
+
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -6500,6 +6500,40 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = -3;
                     return SavedPlanResponseObj;
                 }
+            }
+        }
+
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                ReservedNumberDetails reservedNumberDetails = new ReservedNumberDetails();
+                try
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+
+                    if (bookednumber != null)
+                    {
+                        reservedNumberDetails = new ReservedNumberDetails
+                        {
+                            BookingStatus = bookednumber.BookingStatus ?? 0,
+                            IsMNP = bookednumber.IsMNP,
+                            PaymentDate = bookednumber.CommitReservationTime,
+                            ReservationStatus = bookednumber.ReservationStatus ?? 0,
+                            VanityLevel = bookednumber.VanityLevelId ?? 0,
+                        };
+                        responseCode = 0;
+                    }
+                    else
+                        responseCode = -2;
+
+
+                }
+                catch
+                {
+                    responseCode = -29;
+                }
+                return reservedNumberDetails;
             }
         }
     }

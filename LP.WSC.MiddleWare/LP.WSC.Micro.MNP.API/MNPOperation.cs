@@ -179,8 +179,12 @@ namespace LP.WSC.Micro.MNP.API
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
-                    Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
-                    Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                    if (MNPStatus.MNP_Details != null)
+                    {
+                        Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+                        Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                    }
+
                     if (MNPStatus.MNP_Details.MNPRetryCounter > MNPNumberOfRetries)
                         Result.CanRetry = true;
                     else

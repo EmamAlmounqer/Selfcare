@@ -2140,7 +2140,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         }
                         //------------------------------------------------------------------------------------------------------------------------
                     }
-                    catch
+                    catch(Exception e)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
                         Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;

@@ -1922,6 +1922,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         ActivationFailed = 10,
 
+        [EnumMember]
+        MNPDonePendingActivation = 11,
+
 
 
     }
@@ -2487,6 +2490,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<PromotionIDs> PromotionIDs { get; set; }
+
+    }
+
+    public class ReservedNumberDetails : ReturnResponse
+    {
+        [DataMember]
+        public DateTime? PaymentDate { set; get; }
+
+        [DataMember]
+        public int ReservationStatus { set; get; }
+
+        [DataMember]
+        public int BookingStatus { set; get; }
+
+        [DataMember]
+        public int VanityLevel { set; get; }
+
+        [DataMember]
+        public bool? IsMNP { set; get; }
 
     }
 

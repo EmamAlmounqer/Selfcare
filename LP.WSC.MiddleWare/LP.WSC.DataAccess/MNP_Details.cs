@@ -26,6 +26,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> MNPErrorCode { get; set; }
         public string MNPErrorMessage { get; set; }
         public Nullable<int> MNPRetryCounter { get; set; }
+        public string MNPNumber { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }

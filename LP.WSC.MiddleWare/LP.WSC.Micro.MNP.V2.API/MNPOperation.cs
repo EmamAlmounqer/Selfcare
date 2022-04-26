@@ -274,6 +274,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             MNPBookedNumber.Email = UserRegistration.Email;
                                             MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
                                         };
+
+                                        MNP_Details mnpdetails = db.MNP_Details.OrderByDescending(x=>x.SubmitDate).FirstOrDefault(x => x.MNPNumber == MNPNumber);
+                                        if (mnpdetails != null)
+                                        {
+                                            MNPBookedNumber.MNPDetailsID = mnpdetails.Id;
+                                        }
                                         db.Booked_Numbers.Add(MNPBookedNumber);
                                         if (process == "family_new_email_onboarding")
                                         {
@@ -305,6 +311,9 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                                         }
                                         db.SaveChanges();
+
+                                       
+
                                         //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                         if (process == "family_same_email_onboarding")
                                         {
@@ -519,21 +528,22 @@ namespace LP.WSC.Micro.MNP.V2.API
 
 
 
-                    var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                    if (number != null)
-                    {
+                    //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    //if (number != null)
+                    //{
                         var mnp_details = new MNP_Details()
                         {
                             SubmitDate = DateTime.Now,
                             Operator = donor.CompanyName,
-                            MNPRetryCounter=0
-                           
+                            MNPRetryCounter=0,
+                            MNPNumber= MSISDN
+
                         };
                         db.MNP_Details.Add(mnp_details);
                         db.SaveChanges();
-                        number.MNPDetailsID = mnp_details.Id;
-                        db.SaveChanges();
-                    }
+                        //number.MNPDetailsID = mnp_details.Id;
+                        //db.SaveChanges();
+                    //}
 
 
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

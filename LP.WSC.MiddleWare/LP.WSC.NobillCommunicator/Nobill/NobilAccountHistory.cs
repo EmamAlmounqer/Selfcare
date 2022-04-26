@@ -80,7 +80,7 @@ namespace LP.WSC.NobillCommunicator
                             if ((m == "call_details" && (arr[0] == "1")) && (request.eventType == eEventType.call || request.eventType == eEventType.all))//call
                             {
                                 isValideRecorde = false;
-                                UserAccountHistoryObj.InternalReferenceId = arr[23];
+                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_CallValues, "internalreferenceid")]; 
                                 if (arr[Array.IndexOf(_CallValues, "calltype")].ToLower().Contains("roam"))
                                 {
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingCall_In.ToString();
@@ -97,7 +97,7 @@ namespace LP.WSC.NobillCommunicator
                             }
                             else if ((m == "call_details" && (arr[0] == "0")) && (request.eventType == eEventType.call || request.eventType == eEventType.all))//call
                             {
-                                UserAccountHistoryObj.InternalReferenceId = arr[23];
+                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_CallValues, "internalreferenceid")];
                                 isValideRecorde = false;
                                 string disconnectReason = arr[14];
                                 if (disconnectReason != null && (disconnectReason.Trim() == "6" || disconnectReason.Trim() == "7" || disconnectReason.Trim() == "9" || disconnectReason.Trim() == "10" || disconnectReason.Trim() == "8"))
@@ -119,7 +119,7 @@ namespace LP.WSC.NobillCommunicator
                                         UserAccountHistoryObj.eventTypeField = eEventType.call.ToString();
                                     UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_CallValues, "timestamp")];
                                     UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_CallValues, "timestamp")];
-                                    UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
+                                    UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CallValues, "countertype")];
 
 
                                     //if (arr[0] != "1")
@@ -146,7 +146,7 @@ namespace LP.WSC.NobillCommunicator
                             }
                             else if ((m == "sms_details" && arr[0] == "6") && (request.eventType == eEventType.sms || request.eventType == eEventType.all))
                             {//start for sms
-                                UserAccountHistoryObj.InternalReferenceId = arr[16];
+                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_SMSValues, "internalreferenceid")]; ;
 
                                 isValideRecorde = false;
                                 if (arr[Array.IndexOf(_SMSValues, "term_zone")].ToLower().Contains("roam"))
@@ -160,12 +160,12 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_SMSValues, "bno")];
                                 UserAccountHistoryObj.amountField = arr[Array.IndexOf(_SMSValues, "amount")];
                                 UserAccountHistoryObj.currencyField = arr[Array.IndexOf(_SMSValues, "currency")];
-                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
+                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_SMSValues, "countertype")];
                                 isValideRecorde = true;
                             }//end of SMS
                             else if ((m == "pads_details" && arr[0] == "16") && (request.eventType == eEventType.data || request.eventType == eEventType.all))
                             {
-                                UserAccountHistoryObj.InternalReferenceId = arr[23];
+                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_PADSValues, "internalreferenceid")]; ;
                                 isValideRecorde = false;
                                 var dataHistory = collWSCUserAccountHistoryResponseList.Where(uah => uah.eventTypeField == dataEvent && Convert.ToDateTime(uah.eventDateTimeField).ToString("dd-MM-yyyy") == Convert.ToDateTime(arr[Array.IndexOf(_GPRSValues, "timestamp")]).ToString("dd-MM-yyyy")).FirstOrDefault();
 
@@ -190,7 +190,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.dataVolumeField = arr[Array.IndexOf(_PADSValues, "usedquota")];
                                 UserAccountHistoryObj.phoneNumberField = arr[Array.IndexOf(_CallValues, "bno")];
                                 UserAccountHistoryObj.ServiceID = Convert.ToInt32(arr[Array.IndexOf(_PADSValues, "serviceid")]);
-                                UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_CounterRecordValues, "countertype")];
+                                //UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_PADSValues, "countertype")];
                                 isValideRecorde = true;
 
                             }//end of details

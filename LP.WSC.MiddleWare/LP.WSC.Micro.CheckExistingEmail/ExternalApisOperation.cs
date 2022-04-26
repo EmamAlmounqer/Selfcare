@@ -1306,6 +1306,14 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
                             }
                             break;
+                        case 10:
+                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 11:
+                            HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
@@ -1759,6 +1767,27 @@ namespace LP.WSC.Micro.ExternalApis
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
             Response = ExternalApisObj.GetSavedPlanV2(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN)
+        {
+            ReservedNumberDetails Response = new ReservedNumberDetails();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetReservedNumberDetails(MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

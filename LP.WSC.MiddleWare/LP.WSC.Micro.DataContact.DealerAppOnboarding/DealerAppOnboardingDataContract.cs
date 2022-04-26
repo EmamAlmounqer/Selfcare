@@ -745,6 +745,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [EnumMember]
         ActivationFailed = 10,
 
+        [EnumMember]
+        MNPDonePendingActivation = 11,
+
 
     }
 
