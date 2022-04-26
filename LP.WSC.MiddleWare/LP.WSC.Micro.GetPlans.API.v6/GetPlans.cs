@@ -860,7 +860,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices;// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -2059,7 +2060,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN))
                     {
 
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = 0, ServiceChargingType =null }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = 0, ServiceChargingType = null }, out resultCode);
 
 
                     }
@@ -2142,7 +2143,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.ID = service.Id;
                             purchasablePlan.Name = service.Name;
                             purchasablePlan.Price = (float)service.Cost;
-                            purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                            purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType)?.ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType)?.Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                             purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                             purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
