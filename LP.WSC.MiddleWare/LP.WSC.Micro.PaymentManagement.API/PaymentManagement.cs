@@ -307,15 +307,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
 
                         RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
-                        {
-                            //rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
-                            if (rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode))
-                            {
-                                servicepayment.IsConfirmed = true;
-                                servicepayment.IsServiceDelivered = true;
-                                db.SaveChanges();
-                            }
-                        }
+                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
 
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment)
                         {
