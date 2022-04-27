@@ -3673,7 +3673,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             using (WSCEntities db = new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y=>(y.ReservationStatus==(int)ReservationType.commit ||y.ReservationStatus==(int)ReservationType.initial)));
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y => (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)));
                 if (userreg == null)
                 {
                     IRestResponse response = null;
@@ -3697,7 +3697,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         CustomerId = newreg.CustomerID;
                         AccountNumber = newreg.AccountNumber;
                         newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
-                        //CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { emailaddress = email, contactid = CustomerId, mobilephone = contactNumber });
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
                         responseCode = 0;
                         db.SaveChanges();
                         return CustomerId;
@@ -4038,6 +4038,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                         identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
                         identity.Provider = (int)provider;
+                        identity.Channel = "DST";
 
                         if (!string.IsNullOrEmpty(Signature))
                         {
@@ -4093,7 +4094,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             PACINumber = PACINumber,
                             ContactNumber = ContactNumber,
                             RegId = regId,
-                            Provider = (int)provider
+                            Provider = (int)provider,
+                            Channel = "DST"
                         };
                         db.UserIdentity.Add(userIdentityObj);
                         db.SaveChanges();

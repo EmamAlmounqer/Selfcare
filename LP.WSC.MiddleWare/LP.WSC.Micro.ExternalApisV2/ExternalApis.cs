@@ -2811,7 +2811,12 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     NumberSelctionDetails.OnboardingItemType = "Number Selection";
 
-                    if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) NumberSelctionDetails.Key = null;
+                    if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit)
+                    {
+                        if (UserPaymentDetails == null)
+                            UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == UserBookedNumbers.ServicePaymentId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
+                        NumberSelctionDetails.Key = null;
+                    }
                     else NumberSelctionDetails.Key = UserBookedNumbers.ID.ToString();
                     NumberSelctionDetails.ExtraData = new Dictionary<string, string>() { { "MSISDN", UserBookedNumbers.BookedNumber }, { "Vanity level", UserBookedNumbers.VanityLevels.Description }, { "Reservation Date", UserBookedNumbers.ReservationTime.ToString() }, { "Expiry Date", UserBookedNumbers.BookingExpiryDate.ToString() } };
                     NumberSelctionDetails.IsFulfilled = true;
@@ -3014,7 +3019,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (identity != null)
                 {
-                    
+
                     Results.Fulfilments.Add(new Fulfilment()
                     {
                         OnboardingItemType = "Customer Identity",
