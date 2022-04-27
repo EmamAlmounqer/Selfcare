@@ -3014,7 +3014,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (identity != null)
                 {
-                    
+
                     Results.Fulfilments.Add(new Fulfilment()
                     {
                         OnboardingItemType = "Customer Identity",
@@ -3032,7 +3032,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {"NationalityName", identity.NationalityName},
                             {"DateOfBirth", identity.DateOfBirth.GetValueOrDefault().ToString()},
                             {"ExpiryDate", identity.ExpiryDate.GetValueOrDefault().ToString()},
-                            {"Gender", identity.Gender.GetValueOrDefault().ToString()},
+                            {"Gender", identity.Gender.GetValueOrDefault().ToString() == "1" ? "Male" :identity.Gender.GetValueOrDefault().ToString() == "2" ? "Female":"" },
                             {"ContactNumber", identity.ContactNumber},
                             {"PACINumber", identity.PACINumber},
 

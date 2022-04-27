@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.SendEmailPRTGAndCriticalError;
 using LP.WSC.Core.ActvationService;
+using System.Configuration;
 
 namespace LP.WSC.Core.Integration
 {
@@ -335,6 +336,11 @@ namespace LP.WSC.Core.Integration
             {
                 using (ActvationService.ActivationServiceClient client = new ActvationService.ActivationServiceClient())
                 {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+
                     client.UpdateEmail(msisdn, newEmail);
                     return true;
                 }
