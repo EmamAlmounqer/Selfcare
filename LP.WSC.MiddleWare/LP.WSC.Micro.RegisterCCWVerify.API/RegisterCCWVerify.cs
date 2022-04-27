@@ -963,7 +963,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
                                 var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
-                                if (number.IsMNP)
+                                if (number!=null && number.IsMNP)
                                 {
                                     using (var pay = new PaymentGateWayAPIs())
                                     {
