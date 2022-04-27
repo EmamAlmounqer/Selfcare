@@ -2822,6 +2822,12 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7226")]
         ThisCustomerAlreadyRedeemedMGMCode,
 
+        [Description("Transferring credit for the selected country is not supported at themoment.")]
+        [WSCEnumAttribute("-7227")]
+        Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
+
+        
+
 
 
 

@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
 
 
 
@@ -55,11 +56,11 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
                 {
-                   
+
                     HttpClientContext.Add("ResponseCode", "9");
                     using (WSCEntities db = new WSCEntities())
                     {
-                      
+
                         if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
                         {
                             request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
@@ -82,7 +83,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
                 // Convert from Arabic Digit to English 
                 request.TransferFrom = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.TransferTo);
-               
+
                 currentCustomerMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(currentCustomerMSISDN);
 
                 ///////////////////////////////////////////////////////////////////////////////////
@@ -104,12 +105,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 }
 
-                if(currentCustomerMSISDN == request.TransferTo)
+                if (currentCustomerMSISDN == request.TransferTo)
                 {
                     verificationResult.Response = (new ValidationMsg())[ResponseCode.Youcannottransfercredittoyourself].Result;
                     return verificationResult;
                 }
-               
+
                 using (CreditTransferService.CreditTransferServiceClient client = new CreditTransferService.CreditTransferServiceClient())
                 {
                     client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
@@ -370,7 +371,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
             }
 
-            
+
             string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
@@ -734,28 +735,45 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 // Convert from Arabic Digit to English 
                 MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
                 ///////////////////////////////////////////////////////////////////////////////////
-                clientResult = client.GetDenominations(MSISDN, out products);
-                if (clientResult == 0 && products != null)
+                if (IsKSA)
                 {
-                    foreach (var product in products)
+
+                    using (CreditTransferService.CreditTransferServiceClient client1 = new CreditTransferService.CreditTransferServiceClient())
                     {
-                        InternatiolDenomination Denomination = new InternatiolDenomination();
-                        Denomination.DestinationCurrency = product.destCurrency;
-                        Denomination.DestinationAmount = Convert.ToInt16(product.destAmount);
-                        Denomination.LocalTransferTotalValue = Convert.ToDouble(product.localAmount);
-                        Denomination.TransferFee = 0;
+                        client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
+                        client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
 
-                        ListofDenominations.Add(Denomination);
-
+                        /* CreditTransferService.ValidateTransferInputsRequest */
+                        var result = client1.GetDenomination();
                     }
-                    Results.Denominations = ListofDenominations;
-                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Results;
                 }
                 else
                 {
-                    Results.Response = (new ValidationMsg())[ResponseCode.Transferringcreditfortheselectedcountryisnotsupportedatthemoment].Result;
-                    return Results;
+
+
+                    clientResult = client.GetDenominations(MSISDN, out products);
+                    if (clientResult == 0 && products != null)
+                    {
+                        foreach (var product in products)
+                        {
+                            InternatiolDenomination Denomination = new InternatiolDenomination();
+                            Denomination.DestinationCurrency = product.destCurrency;
+                            Denomination.DestinationAmount = Convert.ToInt16(product.destAmount);
+                            Denomination.LocalTransferTotalValue = Convert.ToDouble(product.localAmount);
+                            Denomination.TransferFee = 0;
+
+                            ListofDenominations.Add(Denomination);
+
+                        }
+                        Results.Denominations = ListofDenominations;
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.Transferringcreditfortheselectedcountryisnotsupportedatthemoment].Result;
+                        return Results;
+                    }
                 }
 
 

@@ -574,25 +574,26 @@ namespace LP.WSC.Micro.GetPlans.API
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return oAvaliableContentServicesResponse;
                     }
+                    List<int> serviceIds = new List<int>();
                     POPlanServices client = new POPlanServices();
-                    var EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, out resultCode);
+                    List<LP.WSC.Core.POPlanServices.EligibileContentServices> EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, serviceIds, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         oAvaliableContentServicesResponse.Services = new List<ContentServicesToSwitch>();
-                        foreach (Core.POPlanServices.Service item in EligibileContentServices)
+                        foreach (EligibileContentServices item in EligibileContentServices)
                         {
                             oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
                             {
                                 AlreadyStarted = false,
                                 IsSelected = false,
                                 AlreadyUsed = false,
-                                Duration = item.DurationInDays,
-                                GroupName = item.Name,
-                                Unit = item.Unit.ToString(),
-                                Type=item.ServiceType.ToString(),
-                                ID=item.Id,
-                                Value=item.Cost,
-                                ChargingType= "StandaloneRenewable",
+                                Duration = item.Services.DurationInDays,
+                                GroupName = item.Services.Name,
+                                Unit = item.Services.Unit.ToString(),
+                                Type= item.Services.ServiceType.ToString(),
+                                ID= item.Services.Id,
+                                Value= item.Services.Cost,
+                                ChargingType= item.Services.ChargingType.ToString(),
                                 Status="Active"
                             });
                         }
