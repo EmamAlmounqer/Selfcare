@@ -137,7 +137,12 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.Bookingcannotbecancelled].Result;
                     return Response;
                 }
-                else if (Response_Code == "BK-0016" || Response_Code == "-337")
+                else if (Response_Code == "BK-0016")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.BookingCancelled].Result;
+                    return Response;
+                }
+                else if (Response_Code == "-337")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Bookingalreadycancelled].Result;
                     return Response;

@@ -69,7 +69,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\..\..\Oman_SC1\LP.WSC.MiddleWare\External\Dlls\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\External\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />

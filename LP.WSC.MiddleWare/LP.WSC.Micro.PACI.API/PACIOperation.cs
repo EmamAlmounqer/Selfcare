@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.PACI.API
                                     identity.FirstName = personalData.FullNameEn;
                                     identity.SecondName = string.Empty;
                                     identity.ThirdName = string.Empty;
-                                    identity.LastName = string.Empty;
+                                    identity.LastName = personalData.FullNameAr;
                                     identity.NationalityID = personalData.NationalityEn;
                                     identity.NationalityName = personalData.NationalityEn;
                                     identity.DateOfBirth = Convert.ToDateTime(personalData.BirthDate);
@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.PACI.API
                                         FirstName = personalData.FullNameEn,
                                         SecondName = string.Empty,
                                         ThirdName = string.Empty,
-                                        LastName = string.Empty,
+                                        LastName = personalData.FullNameAr,
                                         NationalityID = personalData.NationalityEn,
                                         NationalityName = personalData.NationalityEn,
                                         DateOfBirth = Convert.ToDateTime(personalData.BirthDate),
