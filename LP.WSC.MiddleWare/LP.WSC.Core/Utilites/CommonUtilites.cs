@@ -2272,7 +2272,7 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     if (num.ServicePaymentId != null)
                                     {
-                                        if (db.ServicePayment.Any(x => x.ID == num.ServicePaymentId && x.IsConfirmed.GetValueOrDefault() && x.IsServiceDelivered))
+                                        if (db.ServicePayment.Any(x => x.ID == num.ServicePaymentId && (x.IsConfirmed ?? false) && x.IsServiceDelivered))
                                         {
                                             flowStatusFlags.Add(item.FlagsName, false);
                                         }
@@ -2370,7 +2370,7 @@ namespace LP.WSC.Core.Utilites
                                 var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
                                 if (identity != null)
                                 {
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument) && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web"))
                                     {
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     }

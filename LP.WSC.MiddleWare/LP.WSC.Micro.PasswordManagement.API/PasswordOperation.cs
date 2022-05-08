@@ -299,7 +299,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
                 return (new ValidationMsg())[ResponseCode.Success].Result;
-                CommonUtilites.CallNotification("Set", null, email, "Remind_Set_Payment");
+                
             }
         }
 

@@ -81,6 +81,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                     identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
                     identity.Provider = (int)IdentityProvider.OCR;
+                    identity.Channel = ClientContext.Instance["ChannelID"];
 
                     if (!string.IsNullOrEmpty(Signature))
                     {
@@ -137,7 +138,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         RegId = regId,
                         PACINumber = PACINumber,
                         ContactNumber = ContactNumber,
-                        Provider = (int)IdentityProvider.OCR
+                        Provider = (int)IdentityProvider.OCR,
+                        Channel = ClientContext.Instance["ChannelID"]
 
                     };
                     db.UserIdentity.Add(userIdentityObj);

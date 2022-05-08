@@ -196,7 +196,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         {
                             if (customerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
-                                userdata.BirthDate = DateTime.ParseExact(customerData.Data.birthdate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss");
+                                userdata.BirthDate = DateTime.ParseExact(customerData.Data.birthdate, new string[] { "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm:ss" }, null, System.Globalization.DateTimeStyles.None).ToString("dd-MM-yyyy HH:mm:ss");
                                 userdata.SpokenLanguage = customerData.Data.languagepreference;
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = customerData.Data.lastname;
