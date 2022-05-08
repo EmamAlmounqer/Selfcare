@@ -80,4 +80,3 @@ C:\Users\LAP-MAS\source\repos\KWT\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\De
 C:\Users\LAP-MAS\source\repos\KWT\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
 C:\Users\LAP-MAS\source\repos\KWT\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Users\LAP-MAS\source\repos\KWT\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
-C:\Users\LAP-MAS\source\repos\KWT\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojAssemblyReference.cache
