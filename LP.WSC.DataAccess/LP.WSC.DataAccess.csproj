@@ -571,20 +571,20 @@
     <Compile Include="OperationType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.Context.cs">
+    <Compile Include="Payment.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.Context.tt</DependentUpon>
+      <DependentUpon>Payment.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.cs">
+    <Compile Include="Payment.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.Designer.cs">
+    <Compile Include="Payment.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.edmx</DependentUpon>
+      <DependentUpon>Payment.edmx</DependentUpon>
     </Compile>
     <Compile Include="PaymentBatchTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -593,7 +593,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransaction.cs">
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -958,12 +958,12 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <EntityDeploy Include="payment.edmx">
+    <EntityDeploy Include="Payment.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>payment.Designer.cs</LastGenOutput>
+      <LastGenOutput>Payment.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="payment.edmx.diagram">
-      <DependentUpon>payment.edmx</DependentUpon>
+    <None Include="Payment.edmx.diagram">
+      <DependentUpon>Payment.edmx</DependentUpon>
     </None>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>
@@ -993,15 +993,15 @@
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
       <LastGenOutput>CreditTransferModel.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.Context.tt">
+    <Content Include="Payment.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.Context.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.tt">
+    <Content Include="Payment.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.cs</LastGenOutput>
     </Content>
     <Content Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

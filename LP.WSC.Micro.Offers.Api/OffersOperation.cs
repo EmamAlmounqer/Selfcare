@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode=null,
                                     IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
 
 
@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode=null,
                                     IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
                                 }
                             };
@@ -255,7 +255,7 @@ namespace LP.WSC.Micro.Offers.Api
                                         GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                         PromoCode=null,
                                         IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                        PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
+                                        PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
 
                                     }
@@ -292,7 +292,7 @@ namespace LP.WSC.Micro.Offers.Api
                                      GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode=null,
                                     IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
                                 }
                             };
@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.Offers.Api
                                        GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode=null,
                                     IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
                                 }
                             };
@@ -418,7 +418,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
@@ -489,7 +489,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
@@ -525,7 +525,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
-                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
+                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
                                 else oNewOffer.PromotionDuration = 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)

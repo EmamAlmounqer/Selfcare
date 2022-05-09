@@ -227,7 +227,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
                                 else
                                 {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter }, out resultCode);
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter,MSISDN = MSISDN }, out resultCode);
                                 }
                                 
                             }

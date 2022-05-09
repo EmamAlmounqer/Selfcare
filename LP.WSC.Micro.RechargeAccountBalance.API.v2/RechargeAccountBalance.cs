@@ -27,7 +27,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string defaultRecordforUnreigesterdUsers = System.Configuration.ConfigurationManager.AppSettings["defaultRecordforUnreigesterdUsers"] ?? "966000000000";
         private string FriendiFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["FriendiFreeDataCS"] ?? "CS_FA_0_Data_Bonus_3DSecure_10MB";
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
-
+        private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
+        private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
+        
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -38,8 +40,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, int PaymentMethodId, out int responseCode)
         {
-            //ePaymentStatus status1 = ePaymentStatus.COMPLETED;
-            //ConfirmOneTimeRecharge(5185, "31652131598020190acd8d3c-6b92-", status1, out responseCode);
+           
 
             bool result = false;
             string ChannelID = "Web";
@@ -57,6 +58,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             if (HttpContext.Current != null)
             {
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+
+            if (IsOman)
+            {
+                if (amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    result = false;
+                    return result;
+                }
             }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
@@ -799,6 +810,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (IsOman)
+            {
+                if (amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
             }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
@@ -2125,6 +2144,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+            if (IsOman)
+            {
+                
+                if (Convert.ToDecimal(PaymentAmount) > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
+            }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (var db = new WSCEntities())
@@ -2543,6 +2571,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (IsOman)
+            {
+
+                if (Amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
             }
             if (!string.IsNullOrEmpty(emailAddresss))
             {

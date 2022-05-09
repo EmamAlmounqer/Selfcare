@@ -462,7 +462,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);
@@ -1227,10 +1227,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                         {
-                            if (userselectedplan.IsPlanPaid == false)
+                            if (userselectedplan.IsPlanPaid == false && userselectedplan.ServicePaymentId!=null)
                             {
                                 userselectedplan.ServicePaymentId = servicePayment.ID;
-                                userselectedplan.IsPlanPaid = true;
+                               // userselectedplan.IsPlanPaid = true;
                             }
                             //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
                             var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == userselectedplan.RegId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1).OrderByDescending(p => p.CreationDate).ToList();
@@ -1739,7 +1739,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             bool DefultforRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
-            Results.PaymentMethods = new List<PaymentMethod>();
+            Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1748,7 +1748,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        DataContact.RegisterCCWVerify.PaymentMethod _paymentmethode = new DataContact.RegisterCCWVerify.PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.CardType != "ApplePay") _method = "CreditCard";
@@ -1774,7 +1774,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 else
                 {
-                    Results.PaymentMethods = new List<PaymentMethod>();
+                    Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
                 }
 
             }
@@ -1887,7 +1887,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request.AddHeader("Channelid", ChannelID);
@@ -3092,7 +3092,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);
@@ -3408,7 +3408,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);

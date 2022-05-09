@@ -5,10 +5,12 @@ using System.Web;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.NBO.CommitReservation;
-using LP.WSC.Micro.RegisterCCWVerify.API;
+using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
+using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.Micro.RegisterCCWVerify.API;
 
 namespace LP.ESBSubscriber
 {

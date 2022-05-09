@@ -779,8 +779,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
             }
 
-            //Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            //return Results;
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Results;
         }
     }
 }

@@ -626,7 +626,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             #region PAYG DATA
             IRestResponse response = null;
             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], Method.GET);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], RestSharp.Method.GET);
             request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
             request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
@@ -723,7 +723,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             //Get payment data 
 
-            accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
+            //accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
 
             //Get wallet balance for the period start from DWH
 

@@ -2826,8 +2826,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7227")]
         Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
 
-        
 
+        [Description("Customer reached the Maximum Allowed Recharge Amount.")]
+        [WSCEnumAttribute("-7228")]
+        CustomerReachedTheMaximumAllowedRechargeAmount,
 
 
 

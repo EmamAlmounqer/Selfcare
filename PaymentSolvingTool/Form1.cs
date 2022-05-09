@@ -136,7 +136,7 @@ namespace PaymentSolvingTool
                     //if (SPayment != null && (SPayment.IsConfirmed == null || SPayment.IsConfirmed == false) && SPayment.IsServiceDelivered == false)
                     //{
                         //Refund tha Payment 
-                        var PaymentRefund = paymentgateway.RefundPayment(SPayment.PaymentTransactionId ?? 0, PaymentDetail.Amount, "Duplicate payment", "SupportTool");
+                        //var PaymentRefund = paymentgateway.RefundPayment(SPayment.PaymentTransactionId ?? 0, PaymentDetail.Amount, "Duplicate payment", "SupportTool");
 
                         ///--------------------------
                         //dataGridView1.DataSource = dt;
@@ -144,7 +144,7 @@ namespace PaymentSolvingTool
 
                         //row.Cells[15].Value = PaymentRefund.Ncerrorplus;
 
-                        x.Cells[CounterRegord, 16] = PaymentRefund.Ncerrorplus;
+                        //x.Cells[CounterRegord, 16] = PaymentRefund.Ncerrorplus;
 
 
 

@@ -514,8 +514,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             {
                                 FamilyOffer oNewOffer = new FamilyOffer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
-
-
+                                
                                 oNewOffer.Name = oPromotionDetails.PromotionBenefit.Name;
 
 

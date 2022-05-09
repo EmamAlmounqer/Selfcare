@@ -83,6 +83,7 @@ namespace LP.WSC.Core.General
                 }
                 else
                 {
+                    paymentTransaction.IsConfirmed = true;
                     paymentTransaction.IsServiceDelivered = true;
                     paymentTransaction.UpdateStatusDate = DateTime.Now;
                     result = true;

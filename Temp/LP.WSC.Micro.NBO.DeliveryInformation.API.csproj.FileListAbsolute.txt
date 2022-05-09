@@ -536,7 +536,6 @@ C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\VBCSCompiler.exe
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\VBCSCompiler.exe.config
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.NBO.DeliveryInformation.dll.config
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.NBO.DeliveryInformation.pdb
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\CallDeliveryAPIs.dll
@@ -724,3 +723,4 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInf
 C:\Users\LAP-MAS\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LAP-MAS\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LAP-MAS\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml

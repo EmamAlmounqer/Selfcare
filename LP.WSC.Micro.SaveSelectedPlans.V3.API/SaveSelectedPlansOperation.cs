@@ -264,7 +264,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         {
             SummaryResult summaryResult = null;
             var client = new RestClient(_summaryAPIURL);
-            var request = new RestRequest(Method.GET);
+            var request = new RestRequest(RestSharp.Method.GET);
             request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
             request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
             request.AddHeader("Content-Type", "application/json");
