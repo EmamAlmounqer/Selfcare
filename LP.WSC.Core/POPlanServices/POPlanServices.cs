@@ -2624,7 +2624,7 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId)
+        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId,string pluginCode)
         {
             bool bIsSuccsess = false;
             try
@@ -2634,7 +2634,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        bIsSuccsess = client.SwitchContentService(MSISDN, fromServiceId, toServiceId);
+                        bIsSuccsess = client.SwitchContentService(MSISDN, fromServiceId, toServiceId, pluginCode);
                     }
                 }
             }

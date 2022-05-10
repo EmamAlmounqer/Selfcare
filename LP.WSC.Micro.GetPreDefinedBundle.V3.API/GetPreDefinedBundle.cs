@@ -581,14 +581,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 }
 
-                //if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
-                //{
-                //    List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
-                //    if (excludedPredefinedPlansIds.Count > 0)
-                //    {
-                //        PredefinedPlanService = PredefinedPlanService.
-                //    }
-                //}
+                
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {

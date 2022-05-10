@@ -523,6 +523,7 @@ namespace LP.WSC.Micro.GetPlans.API
             SwitchContentServiceResponse oSwitchContentServiceResponse = new SwitchContentServiceResponse();
             Core.POPlanServices.ResultCode resultCode;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            string pluginCode = null; 
             if (regId != 0)
             {
                 if (fromServiseId == ToServiseId)
@@ -541,7 +542,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     //}
                     POPlanServices client = new POPlanServices();
                     //var contentSubscriptionStatus = ;
-                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId))
+                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId, pluginCode))
                     {
                         oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
@@ -584,17 +585,17 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
                             {
-                                AlreadyStarted = false,
-                                IsSelected = false,
-                                AlreadyUsed = false,
+                                AlreadyStarted = item.Services.IsActive,
+                                IsSelected = false,//item.Services.,
+                                AlreadyUsed = item.Services.IsActive,
                                 Duration = item.Services.DurationInDays,
                                 GroupName = item.Services.Name,
                                 Unit = item.Services.Unit.ToString(),
-                                Type= item.Services.ServiceType.ToString(),
-                                ID= item.Services.Id,
-                                Value= item.Services.Cost,
-                                ChargingType= item.Services.ChargingType.ToString(),
-                                Status="Active"
+                                Type = item.Services.ServiceType.ToString(),
+                                ID = item.Services.Id,
+                                Value = item.Services.Cost,
+                                ChargingType = item.Services.ChargingType.ToString(),
+                                Status = item.Status
                             });
                         }
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;

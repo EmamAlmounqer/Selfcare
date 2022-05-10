@@ -1417,9 +1417,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
-
-
-
+        
         [Route("AvaliableContentServices")]
         [HttpGet]
         public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN, string selectedSubscriptionTypeIDs = "")
@@ -1434,11 +1432,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        //returnParam = opration.AvaliableContentServicesToSwitch(MSISDN);
+                        returnParam = opration.AvaliableContentServicesToSwitch(MSISDN);
                         returnParam.Services = new List<ContentServicesToSwitch>() { new ContentServicesToSwitch() { ID = 194, Type = "STARZPLAY", Unit = "BYTES", Value = 0, Duration = 30, Commitment = 1, PromotionDuration = 180, AlreadyUsed = false, AlreadyStarted = false, Worth = 7, IsOptional = true, IsSelected = false, GroupName = "Content6M", WalletTopupTriggerValue = 0, IsDouble = false, Scheduled = true, ChargingType = "StandaloneRenewable", Status = "Active", PromotionCode = "2_StarzPlay3M" }, new ContentServicesToSwitch() { ID = 185, Type = "ANGHAMI", Unit = "BYTES", Value = 0, Duration = 30, Commitment = 1, PromotionDuration = 180, AlreadyUsed = false, AlreadyStarted = false, Worth = Convert.ToDecimal(8.50), IsOptional = true, IsSelected = false, GroupName = "Content6M", WalletTopupTriggerValue = 0, IsDouble = false, Scheduled = false, ChargingType = "StandaloneRenewable", Status = "Active", PromotionCode = "2_Anghami3M" } };
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvaliableContentServicesToSwitch");
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)

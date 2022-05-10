@@ -452,9 +452,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 }
             }
         }
-
-
-
+        
         [Route("ConfirmRenewNow")]
         [HttpPost]
         public ConfirmRenewNow ConfirmRenewNow(string MSISDN, string PromotionCodes,string Password)
