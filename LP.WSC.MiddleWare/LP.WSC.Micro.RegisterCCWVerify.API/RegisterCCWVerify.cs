@@ -105,20 +105,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 ////////////////////////////////////////////////////////Extra Check If the user try to register credit card already registered for him ////////////////////////////////////////////////////////////////////////////////////////////
                 var newCard = paymentgateway.GetSavedCard(ALIAS, eCardBy.Alias);
                 List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive).ToList();
-                if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
-                {
-                    foreach (var creditcard in RegisterdCreditCard)
-                    {
-                        var CurrentCard = paymentgateway.GetCreditCardInfo(creditcard.CreditID);
+                //if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
+                //{
+                //    foreach (var creditcard in RegisterdCreditCard)
+                //    {
+                //        var CurrentCard = paymentgateway.GetCreditCardInfo(creditcard.CreditID);
 
-                        if (CurrentCard.CARDNO == newCard.CARDNO && newCard.ExpiryDate == CurrentCard.ExpiryDate)
-                        {
+                //        if (CurrentCard.CARDNO == newCard.CARDNO && newCard.ExpiryDate == CurrentCard.ExpiryDate)
+                //        {
 
-                            responseCode = ResponseCode.Thecardisalreadyinuse;
-                            return CreditCard;
-                        }
-                    }
-                }
+                //            responseCode = ResponseCode.Thecardisalreadyinuse;
+                //            return CreditCard;
+                //        }
+                //    }
+                //}
                 //-------------------------------------------------------------------------------------------------------------------------------------------------
                 UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID != 0 /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;

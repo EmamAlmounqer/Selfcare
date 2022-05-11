@@ -592,7 +592,7 @@ namespace LP.WSC.Micro.ExternalApis
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
-                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan.Ids != null && SavedPlanResponse.Plan != null)
+                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan?.Ids != null && SavedPlanResponse.Plan != null)
                     {
                         if (SavedPlanResponse.Plan != null)
                         {
