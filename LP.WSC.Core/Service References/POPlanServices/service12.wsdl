@@ -9,11 +9,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -868,13 +868,13 @@
   <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q94="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q94:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyBundleBeforeStandaloneRenewable_InputMessage">
-    <wsdl:part name="parameters" element="tns:NotifyBundleBeforeStandaloneRenewable" />
+  <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLowBalanceBundleBeforeRenewable" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyBundleBeforeStandaloneRenewable_OutputMessage">
-    <wsdl:part name="parameters" element="tns:NotifyBundleBeforeStandaloneRenewableResponse" />
+  <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLowBalanceBundleBeforeRenewableResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyBundleBeforeStandaloneRenewable_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q95="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q95:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
@@ -1354,10 +1354,10 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="NotifyBundleBeforeStandaloneRenewable">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewable" message="tns:IPlanService_NotifyBundleBeforeStandaloneRenewable_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewableResponse" message="tns:IPlanService_NotifyBundleBeforeStandaloneRenewable_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewableResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyBundleBeforeStandaloneRenewable_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2503,8 +2503,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="NotifyBundleBeforeStandaloneRenewable">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewable" style="document" />
+    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

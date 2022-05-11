@@ -3577,6 +3577,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool CanBeRefundedBySupportField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanSwitchField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3623,6 +3626,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsNextRenewalPlanSameCurrentPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsScheduledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsSocialField;
@@ -3768,6 +3774,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.CanBeRefundedBySupportField.Equals(value) != true)) {
                     this.CanBeRefundedBySupportField = value;
                     this.RaisePropertyChanged("CanBeRefundedBySupport");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanSwitch {
+            get {
+                return this.CanSwitchField;
+            }
+            set {
+                if ((this.CanSwitchField.Equals(value) != true)) {
+                    this.CanSwitchField = value;
+                    this.RaisePropertyChanged("CanSwitch");
                 }
             }
         }
@@ -3976,6 +3995,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsNextRenewalPlanSameCurrentPlanField.Equals(value) != true)) {
                     this.IsNextRenewalPlanSameCurrentPlanField = value;
                     this.RaisePropertyChanged("IsNextRenewalPlanSameCurrentPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsScheduled {
+            get {
+                return this.IsScheduledField;
+            }
+            set {
+                if ((this.IsScheduledField.Equals(value) != true)) {
+                    this.IsScheduledField = value;
+                    this.RaisePropertyChanged("IsScheduled");
                 }
             }
         }
@@ -9928,6 +9960,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string ErrorMessageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PaidAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9952,6 +9987,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
                     this.ErrorMessageField = value;
                     this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PaidAmount {
+            get {
+                return this.PaidAmountField;
+            }
+            set {
+                if ((this.PaidAmountField.Equals(value) != true)) {
+                    this.PaidAmountField = value;
+                    this.RaisePropertyChanged("PaidAmount");
                 }
             }
         }
@@ -10719,10 +10767,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode);
+        bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
-        System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode);
+        System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResultCodeFau" +
@@ -10739,13 +10787,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan", ReplyAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetCustomerUpsellPredefinedPlanAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewableResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewableResultCodeFa" +
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFa" +
             "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void NotifyBundleBeforeStandaloneRenewable(string MSISDN, int subscriptionId);
+        void NotifyLowBalanceBundleBeforeRenewable(string MSISDN, int subscriptionId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeStandaloneRenewableResponse")]
-        System.Threading.Tasks.Task NotifyBundleBeforeStandaloneRenewableAsync(string MSISDN, int subscriptionId);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse")]
+        System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -11519,12 +11567,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
         }
         
-        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode) {
-            return base.Channel.SwitchContentService(MSISDN, fromServiceId, toServiceId, pluginCode);
+        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
+            return base.Channel.SwitchContentService(MSISDN, fromServiceId, toServiceId, pluginCode, promotionId);
         }
         
-        public System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode) {
-            return base.Channel.SwitchContentServiceAsync(MSISDN, fromServiceId, toServiceId, pluginCode);
+        public System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
+            return base.Channel.SwitchContentServiceAsync(MSISDN, fromServiceId, toServiceId, pluginCode, promotionId);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> GetEligibileContentServicesForSwitch(string MSISDN, System.Collections.Generic.List<int> serviceIds) {
@@ -11543,12 +11591,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetCustomerUpsellPredefinedPlanAsync(MSISDN);
         }
         
-        public void NotifyBundleBeforeStandaloneRenewable(string MSISDN, int subscriptionId) {
-            base.Channel.NotifyBundleBeforeStandaloneRenewable(MSISDN, subscriptionId);
+        public void NotifyLowBalanceBundleBeforeRenewable(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyLowBalanceBundleBeforeRenewable(MSISDN, subscriptionId);
         }
         
-        public System.Threading.Tasks.Task NotifyBundleBeforeStandaloneRenewableAsync(string MSISDN, int subscriptionId) {
-            return base.Channel.NotifyBundleBeforeStandaloneRenewableAsync(MSISDN, subscriptionId);
+        public System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyLowBalanceBundleBeforeRenewableAsync(MSISDN, subscriptionId);
         }
     }
 }

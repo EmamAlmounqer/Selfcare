@@ -518,12 +518,12 @@ namespace LP.WSC.Micro.GetPlans.API
             return Results;
         }
 
-        public SwitchContentServiceResponse SwitchContentService(int fromServiseId, int ToServiseId, string MSISDN)
+        public SwitchContentServiceResponse SwitchContentService(int fromServiseId, int ToServiseId, string PromotionCode, string MSISDN)
         {
             SwitchContentServiceResponse oSwitchContentServiceResponse = new SwitchContentServiceResponse();
             Core.POPlanServices.ResultCode resultCode;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            string pluginCode = null; 
+            string pluginCode = null;
             if (regId != 0)
             {
                 if (fromServiseId == ToServiseId)
@@ -534,6 +534,24 @@ namespace LP.WSC.Micro.GetPlans.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {
+                    int PromotionId = 0;
+                    string PluginCode = null;
+                    if (PromotionCode != null)
+                    {
+                        string[] strList = PromotionCode.Split('_');
+
+                        List<string> PromoDetailsList = new List<string>();
+
+                        for (int i = 0; i < strList.Length; i++)
+                        {
+                            PromoDetailsList.Add(strList[i].Trim());
+                        }
+
+                        PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                        if (PromoDetailsList.Count > 1)
+                            PluginCode = PromoDetailsList[1];
+                    }
+
                     //Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                     //if (number == null)
                     //{
@@ -542,7 +560,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     //}
                     POPlanServices client = new POPlanServices();
                     //var contentSubscriptionStatus = ;
-                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId, pluginCode))
+                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId, PromotionId, PluginCode))
                     {
                         oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
@@ -559,7 +577,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             return oSwitchContentServiceResponse;
         }
-        public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN)
+        public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN, string selectedSubscriptionTypeIDs)
         {
             AvaliableContentServicesResponse oAvaliableContentServicesResponse = new AvaliableContentServicesResponse();
             Core.POPlanServices.ResultCode resultCode;
@@ -576,6 +594,12 @@ namespace LP.WSC.Micro.GetPlans.API
                         return oAvaliableContentServicesResponse;
                     }
                     List<int> serviceIds = new List<int>();
+                    if (!string.IsNullOrWhiteSpace(selectedSubscriptionTypeIDs))
+                    {
+                        serviceIds = selectedSubscriptionTypeIDs.ToIntegerList();
+                    }
+
+
                     POPlanServices client = new POPlanServices();
                     List<LP.WSC.Core.POPlanServices.EligibileContentServices> EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, serviceIds, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())

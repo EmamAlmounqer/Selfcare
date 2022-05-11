@@ -666,8 +666,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PausedRenewal = subscription.PausedRenewal,
                                     Used = subscription.UsedBalance,
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
-                                    CanSwitch = true,
-                                    IsScheduled = true
+                                    CanSwitch = subscription.CanSwitch,
+                                    IsScheduled = subscription.IsScheduled
                                 }
 
                                 );
