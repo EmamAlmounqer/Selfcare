@@ -58,7 +58,7 @@ namespace LP.WSC.NobillCommunicator
             string[] _PADSValues = TransactionsValues.Split('|')[4].Replace("pads_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
             string[] _EventValues = TransactionsValues.Split('|')[5].Replace("event_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
             string[] _AdjustmentValues = TransactionsValues.Split('|')[6].Replace("adjustment_details=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
-            string[] _CounterRecordValues = TransactionsValues.Split('|')[7].Replace("counter_record=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
+            //string[] _CounterRecordValues = TransactionsValues.Split('|')[7].Replace("counter_record=", "").Replace("〈", "").Replace("〉", "").Replace(" ", "").Split(',');
 
             bool isValideRecorde = false;
             string dataEvent = eEventType.data.ToString();
