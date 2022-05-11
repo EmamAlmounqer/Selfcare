@@ -2437,6 +2437,36 @@ namespace LP.WSC.Core.POPlanServices
             }
             return IsSuccess;
         }
+
+        public bool ActivateInactiveSubscriptionService(string MSISDN ,int subscriptionId, int serviceID, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.ActivateInactiveSubscriptionService(MSISDN, subscriptionId, serviceID);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ActivateInactiveSubscriptionService", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ActivateInactiveSubscriptionService", "", ex);
+            }
+            return IsSuccess;
+        }
     }
 }
 
