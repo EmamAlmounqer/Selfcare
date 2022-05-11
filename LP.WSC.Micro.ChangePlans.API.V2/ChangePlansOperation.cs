@@ -721,13 +721,9 @@ namespace LP.WSC.Micro.ChangePlans.API
                         oRetryRenwalResponse.RetryRenwal = new List<RetryRenwal>();
                         foreach (RetryRenewSubscription item in SubscriptionServices)
                         {
-                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = "Plan", Price = 150, Status = item.SubscriptionStatus.ToString() });
+                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = "Plan", Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
                         }
                     }
-                    //
-                    //
-                    //oRetryRenwalResponse.RetryRenwal.Add(new DataContract.ChangePlans.RetryRenwal() { ServiceType = "Block Numbers", Price = 10, Status = "Failed" });
-
 
                     oRetryRenwalResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }

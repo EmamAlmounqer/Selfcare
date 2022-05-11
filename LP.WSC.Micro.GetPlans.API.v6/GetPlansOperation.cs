@@ -619,7 +619,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 ID = item.PromotionBenefit.FreePlan.ID,
                                 Value = 0,
                                 ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
-                                Status = "Active" 
+                                Status = item.IsSelected ? "Active" : "NotActive",
+                                PromotionCode= item.PromotionBenefit.PromotionId.ToString() + '_' + item.PromotionBenefit.PluginCode,
                             });
                         }
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
