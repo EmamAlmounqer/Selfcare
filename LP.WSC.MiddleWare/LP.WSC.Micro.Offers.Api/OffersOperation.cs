@@ -61,7 +61,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                     //Esim ESIM_DOUBLE_DATA Data  check
-                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId==24))
+                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24))
                     {
 
 
@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.Offers.Api
                             bool _IsApplied = false;
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                int? Promo = OffersList.FirstOrDefault(x=>x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24).PromotionId;
+                                int? Promo = OffersList.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24).PromotionId;
 
                                 if (lstApplayedOffer.Where(x => x.PromotionId == Promo) != null && lstApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {
@@ -399,9 +399,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.Unit = "";
                                 oNewOffer.Value = 0;
                                 oNewOffer.NavigationKey = "";
-                                oNewOffer.IsApplied = _IsApplied;
+                                oNewOffer.IsApplied = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : _IsApplied;
 
-                                oNewOffer.IsEligible = true;
+                                oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
                                 oNewOffer.OfferType = Offer.OfferType;
                                 oNewOffer.IsOfferRemovable = false;
                                 oNewOffer.GroupName = Offer.GroupName;
@@ -544,7 +544,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
 
                                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                                    if(bookednumber != null)
+                                    if (bookednumber != null)
                                         AddCustomerOffer.BookedNumberId = bookednumber.ID;
                                     else
                                         AddCustomerOffer.BookedNumberId = null;
@@ -744,16 +744,16 @@ namespace LP.WSC.Micro.Offers.Api
                             if (SelectedOffers != null && offer != null)
                             {
 
-                                if (SelectedOffers.Any( x=>x.GroupName == offer.GroupName ))
+                                if (SelectedOffers.Any(x => x.GroupName == offer.GroupName))
                                 {
 
-                                    var SelectedOffer = SelectedOffers.FirstOrDefault(x=> x.GroupName == offer.GroupName && x.PromotionId != Convert.ToInt16(PromoDetailsList[0]));
-                                    if(SelectedOffer!=null)
+                                    var SelectedOffer = SelectedOffers.FirstOrDefault(x => x.GroupName == offer.GroupName && x.PromotionId != Convert.ToInt16(PromoDetailsList[0]));
+                                    if (SelectedOffer != null)
                                     {
                                         SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                         db.SaveChanges();
                                     }
-                                    
+
                                 }
                                 else
                                 {
