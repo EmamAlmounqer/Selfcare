@@ -803,6 +803,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SwitchContent = 51,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateInactiveSubscriptionService = 52,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3117,6 +3120,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Suspended = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InActive = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
