@@ -1621,6 +1621,33 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 db.SaveChanges();
                                 responseCode = 0;
                                 RandomNumbersResponseobj.RandomNumber = MSISDN;
+
+                                #region Update Plan
+                                var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registrationTbl.ID);
+
+                                if (SavedPlan != null)
+                                {
+
+                                    SavedPlan.BookedNumberId = RandomNumbers.ID;
+                                    if (SavedPlan.IsPlanPaid)
+                                    {
+                                        DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+                                        RandomNumbers.BookingExpiryDate = commitexpiryDateWithPromo;
+
+                                    }
+                                    db.SaveChanges();
+
+                                }
+
+                               
+                                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registrationTbl.ID).ToList();
+                                if (Customeroffer != null && Customeroffer.Count > 0)
+                                {
+                                    Customeroffer.ForEach(x => x.BookedNumberId = RandomNumbers.ID);
+                                    db.SaveChanges();
+                                }
+                                #endregion
+
                                 return RandomNumbersResponseobj;
                             }
 

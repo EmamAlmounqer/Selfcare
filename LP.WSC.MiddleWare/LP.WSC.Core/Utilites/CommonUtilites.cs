@@ -2370,7 +2370,7 @@ namespace LP.WSC.Core.Utilites
                                 var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
                                 if (identity != null)
                                 {
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument) && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web"))
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument)/* && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web")*/)
                                     {
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     }
