@@ -609,17 +609,17 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
                             {
-                                AlreadyStarted = item.Services.IsActive,
-                                IsSelected = false,//item.Services.,
-                                AlreadyUsed = item.Services.IsActive,
-                                Duration = item.Services.DurationInDays,
-                                GroupName = item.Services.Name,
-                                Unit = item.Services.Unit.ToString(),
-                                Type = item.Services.ServiceType.ToString(),
-                                ID = item.Services.Id,
-                                Value = item.Services.Cost,
-                                ChargingType = item.Services.ChargingType.ToString(),
-                                Status = item.Status
+                                AlreadyStarted = item.IsSelected,
+                                IsSelected = item.IsSelected,//item.Services.,
+                                AlreadyUsed = false,
+                                Duration = Convert.ToDecimal(item.PromotionBenefit.FreePlan.Duration),
+                                GroupName = item.PromotionBenefit.Name,
+                                Unit = item.PromotionBenefit.FreePlan.Unit.ToString(),
+                                Type = item.PromotionBenefit.FreePlan.Type.ToString(),
+                                ID = item.PromotionBenefit.FreePlan.ID,
+                                Value = 0,
+                                ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
+                                Status = "Active" 
                             });
                         }
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;

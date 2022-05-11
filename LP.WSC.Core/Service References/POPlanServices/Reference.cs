@@ -10050,10 +10050,10 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.POPlanServices.Service ServicesField;
+        private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string StatusField;
+        private LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefitField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10066,27 +10066,27 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.POPlanServices.Service Services {
+        public bool IsSelected {
             get {
-                return this.ServicesField;
+                return this.IsSelectedField;
             }
             set {
-                if ((object.ReferenceEquals(this.ServicesField, value) != true)) {
-                    this.ServicesField = value;
-                    this.RaisePropertyChanged("Services");
+                if ((this.IsSelectedField.Equals(value) != true)) {
+                    this.IsSelectedField = value;
+                    this.RaisePropertyChanged("IsSelected");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Status {
+        public LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit {
             get {
-                return this.StatusField;
+                return this.PromotionBenefitField;
             }
             set {
-                if ((object.ReferenceEquals(this.StatusField, value) != true)) {
-                    this.StatusField = value;
-                    this.RaisePropertyChanged("Status");
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
                 }
             }
         }

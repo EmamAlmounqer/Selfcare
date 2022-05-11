@@ -1916,8 +1916,8 @@
   <xs:element name="ArrayOfEligibileContentServices" nillable="true" type="tns:ArrayOfEligibileContentServices" />
   <xs:complexType name="EligibileContentServices">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Services" nillable="true" type="tns:Service" />
-      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
