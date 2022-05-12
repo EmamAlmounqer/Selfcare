@@ -957,5 +957,53 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
+        public DataContract.SaveSelectedPlansV3.booleanResult ActivateServiceBundle(string MSISDN, int ServiceID)
+        {
+            Booked_Numbers bookednumber;
+            DataContract.SaveSelectedPlansV3.booleanResult Response = new DataContract.SaveSelectedPlansV3.booleanResult();
+            ResultCode result = new ResultCode();
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (bookednumber == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+            }
+
+
+            using (POPlanServices Client = new POPlanServices())
+            {
+                List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                PromotionRequest promoRequest = new PromotionRequest();
+                List<int> promotionIDs = new List<int>();
+                
+                Client.ActivateInactiveSubscriptionService(MSISDN,0, ServiceID, out result);
+            }
+            if (result.ErrorCode == "000")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+        }
+
+
     }
 }
