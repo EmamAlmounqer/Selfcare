@@ -892,7 +892,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PromotionId", ServiceID } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "ServiceID", ServiceID } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;

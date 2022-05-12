@@ -2790,6 +2790,10 @@ namespace LP.WSC.Core.General
         [Description("Booking Cancelled.")]
         [WSCEnumAttribute("-7272")]
         BookingCancelled,
+
+        [Description("Payment Failure")]
+        [WSCEnumAttribute("-7279")]
+        PaymentFailure,
     }
 
     public class ValidationMsg

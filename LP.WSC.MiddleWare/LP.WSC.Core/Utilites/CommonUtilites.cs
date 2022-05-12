@@ -2422,6 +2422,24 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
 
+                            case (int)FlowStatusFlags.IdentityVerified:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (userIdentity.Channel == "DST")
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else if (userIdentity.Provider == 2)
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+
 
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
@@ -3840,7 +3858,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         AddressSubmitted = 72,
         [EnumMember]
-        NumberPaymentPending = 76
+        NumberPaymentPending = 76,
+        [EnumMember]
+        IdentityVerified = 77
 
     }
     public enum ScannedDocumentPageID
