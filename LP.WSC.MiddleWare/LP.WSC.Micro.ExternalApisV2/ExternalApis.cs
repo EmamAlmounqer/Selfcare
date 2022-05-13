@@ -406,7 +406,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         _promoId = vanitydetails.PromotionID;
                         _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } };
                     }
-
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -439,7 +439,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                         OperatorId = number.OperatorId ?? 0,
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false
+                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
+                        HasLostSIM = hasLostSIM,
+
                     };
                     response.Add(bookedNumber);
                 }
