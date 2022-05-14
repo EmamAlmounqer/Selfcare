@@ -75,7 +75,9 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                     customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if (customerPlanInfo.CustomerServices.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
+                    //if (customerPlanInfo.CustomerServices.Any(x => x.ServiceType == eServiceType.VOICE_LCL && x.ServiceType == eServiceType.DATA && x.ServiceChargingType == eServiceChargingType.PAYG))//DK-21854
+                    var CustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_LCL || x.ServiceType == eServiceType.DATA);
+                    if (CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL).ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG)
                     {
                         Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID, MSISDN) }, ServiceIds = servicesList }, out resultCode);
                     }

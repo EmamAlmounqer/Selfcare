@@ -3235,7 +3235,8 @@ namespace LP.WSC.Core.Utilites
 
         public static bool CustomerIsUnderage(string birthDate)
         {
-            DateTime birthdate = DateTime.ParseExact(birthDate, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+            //DateTime birthdate = DateTime.ParseExact(birthDate, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+            DateTime birthdate = DateTime.ParseExact(birthDate, new string[] { "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm:ss" }, null, System.Globalization.DateTimeStyles.None);
 
             var today = DateTime.Today;
             int age = today.Year - birthdate.Year;
