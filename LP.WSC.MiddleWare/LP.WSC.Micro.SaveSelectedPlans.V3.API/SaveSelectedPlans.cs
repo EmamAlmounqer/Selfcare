@@ -351,7 +351,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
 
-                                
+
                                 PoPromo.PromotionDetails = _PromotionDetails;
                                 Promotions.Add(PoPromo);
                             }

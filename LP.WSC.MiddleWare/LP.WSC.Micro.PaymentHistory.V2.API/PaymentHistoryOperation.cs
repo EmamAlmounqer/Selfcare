@@ -191,27 +191,27 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             }
 
-            //#region Recharges History
-            ////if (!number.IsPrimary || number.ProductCode != "1")
-            ////{
-            //foreach (var recharge in Recharges)
+            #region Recharges History
+            //if (!number.IsPrimary || number.ProductCode != "1")
             //{
-            //    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-            //    transaction.ServiceTypeDetails = null;
-            //    transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
+            foreach (var recharge in Recharges)
+            {
+                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                transaction.ServiceTypeDetails = null;
+                transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
 
-            //    transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
-            //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
-            //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-            //    transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
-            //    TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
-            //    transaction.ServiceTypeDetails = null;
+                transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
+                TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.ServiceTypeDetails = null;
 
-            //    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
-            //        Response.PaymentTransaction.Add(transaction);
+                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
+                    Response.PaymentTransaction.Add(transaction);
+            }
             //}
-            ////}
-            //#endregion Recharges History
+            #endregion Recharges History
 
             #region Payment History
 
@@ -220,6 +220,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                 if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                 else _method = ePaymentTypes.ApplePay.ToString();
+
+                if (item.CardType.ToLower() == "knet")
+                    _method = "KNET";
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     //if (number.IsPrimary || (item.PaymentService != Core.wsPaymentGateWay.Services.OneTimeRecharge && item.PaymentService != Core.wsPaymentGateWay.Services.TOPUP && item.PaymentService != Core.wsPaymentGateWay.Services.RecurrentRecharge))
@@ -263,10 +266,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                 transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                transaction.Amount = Convert.ToDouble(decimalAmount);
                                 transaction.PaymentMethod = _method;//Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                                transaction.CardType = "VISA";
+
+                                if (item.CardType.ToLower() == "knet")
+                                    transaction.CardType = "KNET";
+                                else
+                                    transaction.CardType = item.CardType;
+
+
                                 transaction.CardNumber = "4111111111111111";
 
 
@@ -289,13 +299,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 {
                                     transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                     transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);//Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                     transaction.PaymentMethod = _method;
                                     if (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE)
                                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     else
                                         transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                                    transaction.CardType = "VISA";
+                                    if (item.CardType.ToLower() == "knet")
+                                        transaction.CardType = "KNET";
+                                    else
+                                        transaction.CardType = item.CardType;
                                     transaction.CardNumber = "4111111111111111";
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                     TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
@@ -335,7 +349,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 if (detail.Amount != 0)
                                 {
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);
                                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                     transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
