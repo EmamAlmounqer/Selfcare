@@ -42,10 +42,9 @@ namespace LP.WSC.Micro.ChangePlans.API
                 }
             }
 
-            int regId = 13242;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 ChangePlans changePlans = new ChangePlans();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 int code = -1;
