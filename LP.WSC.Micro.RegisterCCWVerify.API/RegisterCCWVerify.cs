@@ -1227,7 +1227,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                         {
-                            if (userselectedplan.IsPlanPaid == false && userselectedplan.ServicePaymentId!=null)
+                            if (userselectedplan.IsPlanPaid == false)
                             {
                                 userselectedplan.ServicePaymentId = servicePayment.ID;
                                // userselectedplan.IsPlanPaid = true;
