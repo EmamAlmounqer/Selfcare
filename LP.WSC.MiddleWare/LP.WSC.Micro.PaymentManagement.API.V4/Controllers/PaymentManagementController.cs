@@ -365,9 +365,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
                         ////}
 
 
-                        //boolResult = subscribePlansOperation.PayFamily(Alias, CustomerName, CVV, process, SaveCard);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
+                        boolResult = subscribePlansOperation.FamilyKNET();/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "PayFamily");
+                        audit.NotifyOutputParameters(outParam, "", "FamilyKNET");
                         //boolResult.Response.Code = 8;
                     }
                 }

@@ -1188,19 +1188,13 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     paymentRequest.UID = userReg.AccountNumber;
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
-                    //if (string.IsNullOrWhiteSpace(plansList))
-                    //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber;
-                    //else if (number.ReservationStatus == (int)ReservationType.commit)
-                    //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + plansList;
-                    else
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                     paymentRequest.PaymentTransActionId = -1;
                     paymentRequest.IsOnlinePayment = true;
-                    paymentRequest.Benefited_UID = userReg.AccountNumber;
+                    paymentRequest.Benefited_UID = MainUaid;
                     paymentRequest.PaymentChannelID = ePaymentChannelID.KNetTap;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
-                    //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
 
                     var servicePayment = new ServicePayment
                     {
@@ -1209,7 +1203,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         MSISDN = number.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = regId,
-                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.KNet,
                         Amount = amount,
                         PAYID = paymentresponse.PAYID,
                         OrderID = paymentresponse.OrderId
