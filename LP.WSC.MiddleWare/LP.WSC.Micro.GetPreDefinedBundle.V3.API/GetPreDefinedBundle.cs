@@ -515,7 +515,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             Name = service.PredefinedPlanNameEn,
                             //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
-                            DiscountedPrice = ((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
+                            DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
                             DiscountValue =  service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
