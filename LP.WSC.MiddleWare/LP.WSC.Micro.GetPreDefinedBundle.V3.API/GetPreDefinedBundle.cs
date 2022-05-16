@@ -516,7 +516,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
                             DiscountedPrice = ((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
-                            DiscountValue = service.PlanPrice.DiscountAmount,
+                            DiscountValue =  service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
