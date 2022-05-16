@@ -1164,6 +1164,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.IsChangeBase = IsChangeBase;
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
+                                subscribedPlan.CanSwitch = ContentService.CanSwitch;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 CurrentPlan.Add(subscribedPlan);
@@ -1203,6 +1204,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.IsChangeBase = IsChangeBase;
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
+                                subscribedPlan.CanSwitch = ContentService.CanSwitch;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
@@ -1317,7 +1319,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                         ZoneID = PlansService.ZoneId ?? 0,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
-                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
+                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode,
+                                                        
 
 
                                                     });
