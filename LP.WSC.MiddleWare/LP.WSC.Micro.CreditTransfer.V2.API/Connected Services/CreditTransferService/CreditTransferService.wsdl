@@ -9,9 +9,9 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="ICreditTransferService_TransferCredit_InputMessage">
@@ -62,6 +62,18 @@
   <wsdl:message name="ICreditTransferService_CreditTransferForSpecialPurpose_OutputMessage">
     <wsdl:part name="parameters" element="tns:CreditTransferForSpecialPurposeResponse" />
   </wsdl:message>
+  <wsdl:message name="ICreditTransferService_TransferCreditDuringActivation_InputMessage">
+    <wsdl:part name="parameters" element="tns:TransferCreditDuringActivation" />
+  </wsdl:message>
+  <wsdl:message name="ICreditTransferService_TransferCreditDuringActivation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TransferCreditDuringActivationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditTransferService_TransferCreditWithReason_InputMessage">
+    <wsdl:part name="parameters" element="tns:TransferCreditWithReason" />
+  </wsdl:message>
+  <wsdl:message name="ICreditTransferService_TransferCreditWithReason_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TransferCreditWithReasonResponse" />
+  </wsdl:message>
   <wsdl:portType name="ICreditTransferService">
     <wsdl:operation name="TransferCredit">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCredit" message="tns:ICreditTransferService_TransferCredit_InputMessage" />
@@ -94,6 +106,14 @@
     <wsdl:operation name="CreditTransferForSpecialPurpose">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose" message="tns:ICreditTransferService_CreditTransferForSpecialPurpose_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurposeResponse" message="tns:ICreditTransferService_CreditTransferForSpecialPurpose_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TransferCreditDuringActivation">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivation" message="tns:ICreditTransferService_TransferCreditDuringActivation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivationResponse" message="tns:ICreditTransferService_TransferCreditDuringActivation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TransferCreditWithReason">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditWithReason" message="tns:ICreditTransferService_TransferCreditWithReason_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditWithReasonResponse" message="tns:ICreditTransferService_TransferCreditWithReason_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ICreditTransferService" type="tns:ICreditTransferService">
@@ -171,10 +191,28 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="TransferCreditDuringActivation">
+      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCreditWithReason">
+      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/TransferCreditWithReason" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="CreditTransferService">
     <wsdl:port name="BasicHttpBinding_ICreditTransferService" binding="tns:BasicHttpBinding_ICreditTransferService">
-      <soap:address location="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc" />
+      <soap:address location="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
