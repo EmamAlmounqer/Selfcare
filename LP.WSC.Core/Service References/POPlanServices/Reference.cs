@@ -803,6 +803,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SwitchContent = 51,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateInactiveSubscriptionService = 52,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3117,6 +3120,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Suspended = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InActive = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -10794,6 +10800,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse")]
         System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool ActivateInactiveSubscriptionService(string MSISDN, int subscriptionId, int serviceId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
+        System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -11597,6 +11611,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId) {
             return base.Channel.NotifyLowBalanceBundleBeforeRenewableAsync(MSISDN, subscriptionId);
+        }
+        
+        public bool ActivateInactiveSubscriptionService(string MSISDN, int subscriptionId, int serviceId) {
+            return base.Channel.ActivateInactiveSubscriptionService(MSISDN, subscriptionId, serviceId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId) {
+            return base.Channel.ActivateInactiveSubscriptionServiceAsync(MSISDN, subscriptionId, serviceId);
         }
     }
 }

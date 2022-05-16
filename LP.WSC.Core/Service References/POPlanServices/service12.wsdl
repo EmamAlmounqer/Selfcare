@@ -9,11 +9,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import namespace="http://tempuri.org/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -877,6 +877,15 @@
   <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q95="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q95:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateInactiveSubscriptionService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateInactiveSubscriptionServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q96="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q96:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1358,6 +1367,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateInactiveSubscriptionService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService" message="tns:IPlanService_ActivateInactiveSubscriptionService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse" message="tns:IPlanService_ActivateInactiveSubscriptionService_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ActivateInactiveSubscriptionService_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2505,6 +2519,18 @@
     </wsdl:operation>
     <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateInactiveSubscriptionService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
