@@ -337,5 +337,98 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
             }
         }
 
+        [Route("FamilyKNET")]
+        [HttpPost]
+        public SubmitFamilyTransactionOnlinePaymentResult FamilyKNET()
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("CVV", CVV);
+            param.Add("process", process);
+            param.Add("Alias", Alias);
+            param.Add("CustomerName", CustomerName);
+            param.Add("SaveCard", SaveCard);
+            var outParam = new Dictionary<string, object>();
+
+            Core.General.ResponseResult returnParam = new ResponseResult();
+
+            SubmitFamilyTransactionOnlinePaymentResult boolResult = new SubmitFamilyTransactionOnlinePaymentResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => boolResult))
+            {
+                try
+                {
+                    using (PaymentManagementOperation subscribePlansOperation = new PaymentManagementOperation())
+                    {
+                        ////using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
+                        ////{
+
+                        //boolResult.Status = "2";
+                        //boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //boolResult.OrderID = "34332162247420203b61c632-ff1a-";
+                        //boolResult.Response.Code = 8;
+                        //return boolResult;
+                        ////}
+
+
+                        //boolResult = subscribePlansOperation.PayFamily(Alias, CustomerName, CVV, process, SaveCard);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "PayFamily");
+                        //boolResult.Response.Code = 8;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (boolResult.Response.Code == 8)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
+            }
+        }
+
     }
 }
