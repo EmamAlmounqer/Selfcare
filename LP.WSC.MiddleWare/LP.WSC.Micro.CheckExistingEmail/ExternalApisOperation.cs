@@ -1309,6 +1309,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 10:
                             HttpClientContext.Add("ResponseCode", "ActivationFailed");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                           
                             break;
                         case 11:
                             HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
@@ -1802,6 +1803,9 @@ namespace LP.WSC.Micro.ExternalApis
             }
             return Response;
         }
+
+
+        
 
     }
 }

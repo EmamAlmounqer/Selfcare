@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="EV2FgJgva1SuwriGejjMZXC5/cU=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="0DboZggbnsqAkQha3XqyfmwFiHQ=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_ICreditTransferService">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_ICreditTransferService" contract="CreditTransferService.ICreditTransferService" bindingType="basicHttpBinding" address="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc" bindingConfiguration="BasicHttpBinding_ICreditTransferService">
+    <endpoint name="BasicHttpBinding_ICreditTransferService" contract="CreditTransferService.ICreditTransferService" bindingType="basicHttpBinding" address="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc" bindingConfiguration="BasicHttpBinding_ICreditTransferService">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc</serializedValue>
+          <serializedValue>http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

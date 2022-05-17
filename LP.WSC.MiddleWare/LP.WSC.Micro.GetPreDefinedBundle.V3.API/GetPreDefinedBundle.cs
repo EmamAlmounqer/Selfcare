@@ -509,20 +509,22 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         new PreDefinedBundleV3()
                         {
                             IsPopular = service.IsPopular,
-                            DiscountedPrice = service.PlanPrice.NetCost,
+                            //DiscountedPrice = service.PlanPrice.NetCost,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
                             ID = service.Id,
                             Name = service.PredefinedPlanNameEn,
                             //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
-                            OriginalPrice = service.PlanPrice.TotalCost,
-                            DiscountValue = service.PlanPrice.DiscountAmount,
+                            OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
+                            DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
+                            DiscountValue =  service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans,
                             Promotions = Promotion,
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                            PlanCode = service.PredefinedPlanNameEn
+                            PlanCode = service.PredefinedPlanNameEn,
+                            MonthlyNetCost= service.PlanPrice.MonthlyNetCost,
 
 
 

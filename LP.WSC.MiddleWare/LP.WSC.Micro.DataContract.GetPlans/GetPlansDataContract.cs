@@ -426,7 +426,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<string> Zones { set; get; }
 
-        
+
 
 
 
@@ -492,7 +492,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Zones { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
-       
+
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
 
@@ -504,7 +504,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
-       
+
 
         [DataMember]
         public decimal? WalletTopupTriggerValueV2 { get; set; }
@@ -552,6 +552,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        
 
     }
     [Serializable]
@@ -710,6 +711,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
 
     }
 
@@ -906,11 +909,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class StopSubscriptionRenewalResponse : ReturnResponse
     {
-        
+
 
     }
 
-   
+
 
 
     //[Serializable]
