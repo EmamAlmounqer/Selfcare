@@ -523,7 +523,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             Plan = plans,
                             Promotions = Promotion,
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                            PlanCode = service.PredefinedPlanNameEn
+                            PlanCode = service.PredefinedPlanNameEn,
+                            MonthlyNetCost= service.PlanPrice.MonthlyNetCost,
 
 
 

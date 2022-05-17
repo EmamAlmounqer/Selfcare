@@ -112,6 +112,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string PaymentFrequency { get; set; }
         [DataMember]
         public string PlanCode { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
 
 
 
