@@ -749,7 +749,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                     {
                         returnParam = opration.RetrySubscriptionRenewal(MSISDN, SubscriptionId);
                         outParam.Add("returnParam", returnParam);
-                        //audit.NotifyOutputParameters(outParam, "", "RetrySubscriptionRenewal");
+                        audit.NotifyOutputParameters(outParam, "", "RetrySubscriptionRenewal");
                         //returnParam.Response.Code = 8;
                         return returnParam;
                     }

@@ -109,6 +109,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
 
+
     }
     [Serializable]
     [DataContract]
@@ -310,6 +311,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public PlanSuspension PlanSuspension { get; set; }
 
+        [DataMember]
+        public decimal PlanPrice { get; set; }
+        [DataMember]
+        public decimal DiscountedPrice { get; set; }
+
 
 
     }
@@ -477,7 +483,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ChargingType { set; get; }
         [DataMember]
-        public string Status { set; get; }    
+        public string Status { set; get; }
         [DataMember]
         public string PromotionCode { set; get; }
     }
@@ -755,6 +761,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool IsPlanPaused { get; set; }
 
+        [DataMember]
+        public decimal PlanPrice { get; set; }
+        [DataMember]
+        public decimal DiscountedPrice { get; set; }
+
 
 
     }
@@ -882,7 +893,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public string ServiceStatus { get; set; }
-        
+
+  
+
     }
 
     [Serializable]

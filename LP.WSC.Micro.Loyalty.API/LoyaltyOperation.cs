@@ -745,7 +745,7 @@ namespace LP.WSC.Micro.Loyalty.API
             //return Result;
         }
 
-        public async Task<dynamic> appVoucherRedeemAsync(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey)
+        public async Task<dynamic> appVoucherRedeemAsync(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey, bool redeemNow)
         {
             appVoucherRedeemResponse Result = new appVoucherRedeemResponse();
             if (!string.IsNullOrEmpty(MSISDN))
@@ -761,6 +761,8 @@ namespace LP.WSC.Micro.Loyalty.API
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
             param.Add("apiKey", apikey);
+            param.Add("redeemNow", redeemNow);
+
 
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
@@ -939,6 +941,54 @@ namespace LP.WSC.Micro.Loyalty.API
             {
                 return e.Message;
             }
+        }
+
+        public async Task<dynamic> getSavedVoucher(string apiKey, int userID)
+        {
+           
+            var param = new Dictionary<string, object>();
+            param.Add("xAction", "getCountryList");
+            param.Add("apiKey", apiKey);
+            param.Add("userID", userID);
+       
+            string response = await PostURL(param);
+            dynamic responseData = JsonConvert.DeserializeObject(response);
+            return responseData;
+            //if (responseData.status != null)
+            //{
+            //    switch ((string)responseData.status)
+            //    {
+            //        case "401":
+            //            Result.Response = (new ValidationMsg())[ResponseCode.LoyaltyMissingAPIKey].Result;
+            //            return Result;
+
+            //        case "402":
+            //            Result.Response = (new ValidationMsg())[ResponseCode.LoyaltyInvalidAPIKey].Result;
+            //            return Result;
+
+            //        case "800":
+            //            Result.data = new List<CountryListDataObj>();
+            //            Result.count = 0;
+            //            Result.msg = responseData.msg;
+            //            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            //            return Result;
+            //    }
+            //}
+
+            //Result.count = responseData.count;
+            //Result.msg = responseData.msg;
+
+            //if (responseData.data != null)
+            //{
+            //    Result.data = responseData.data.ToObject<List<CountryListDataObj>>();
+            //}
+            //else
+            //{
+            //    Result.data = new List<CountryListDataObj>();
+            //}
+
+            //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            //return Result;
         }
     }
 }

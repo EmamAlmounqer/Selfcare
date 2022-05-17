@@ -526,7 +526,7 @@ namespace LP.WSC.Micro.GetPlans.API
             string pluginCode = null;
             if (regId != 0)
             {
-                if (fromServiseId == ToServiseId)
+                if ((fromServiseId == ToServiseId) && (fromServiseId!=0 && ToServiseId != 0))
                 {
                     oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
                     return oSwitchContentServiceResponse;

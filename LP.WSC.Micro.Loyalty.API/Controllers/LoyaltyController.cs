@@ -969,7 +969,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
 
         [Route("appVoucherRedeem")]
         [HttpPost]
-        public async Task<dynamic> appVoucherRedeem(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey)
+        public async Task<dynamic> appVoucherRedeem(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey, bool redeemNow)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -979,6 +979,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
             param.Add("Latitude", Latitude);
             param.Add("Longitude", Longitude);
             param.Add("apikey", apikey);
+            param.Add("redeemNow", apikey);
 
             var outParam = new Dictionary<string, object>();
             appVoucherRedeemResponse returnParam = new appVoucherRedeemResponse();
@@ -989,7 +990,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
                 //{
                     using (LoyaltyOperation loyaltyOperation = new LoyaltyOperation())
                     {
-                        return await loyaltyOperation.appVoucherRedeemAsync(MSISDN, offerID, couponCode, outletPin, Latitude, Longitude, apikey);
+                        return await loyaltyOperation.appVoucherRedeemAsync(MSISDN, offerID, couponCode, outletPin, Latitude, Longitude, apikey, redeemNow);
 
                         //outParam.Add("returnParam", returnParam);
                         //audit.NotifyOutputParameters(outParam, "", "appVoucherRedeem");
@@ -1221,5 +1222,88 @@ namespace LP.WSC.Micro.Loyalty.Controllers
                 //}
             }
         }
+
+        [Route("getSavedVoucher")]
+        [HttpPost]
+        public async Task<dynamic> getSavedVoucher(string apiKey, int userID)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("apiKey", apiKey);
+            param.Add("userID", userID);
+          
+
+            var outParam = new Dictionary<string, object>();
+            getAppVoucherResponse returnParam = new getAppVoucherResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                //try
+                //{
+                using (LoyaltyOperation loyaltyOperation = new LoyaltyOperation())
+                {
+                    return await loyaltyOperation.getSavedVoucher(apiKey,userID);
+
+                    //outParam.Add("returnParam", returnParam);
+                    //audit.NotifyOutputParameters(outParam, "", "getAppVoucher");
+                }
+                //}
+                //catch (FaultException ex)
+                //{
+                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                //    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                //    faildresponse = new WebAPIResponse();
+                //    faildresponse.ErrorCode = returnParam.Response.Code;
+                //    faildresponse.ErrorMessage = ex.Message;
+                //    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                //}
+                //catch (SessionTimeOutException stoe)
+                //{
+                //    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                //    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                //    faildresponse = new WebAPIResponse();
+                //    faildresponse.ErrorCode = returnParam.Response.Code;
+                //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                //    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                //}
+
+                //catch (UnAuthorizedException e)
+                //{
+                //    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                //    faildresponse = new WebAPIResponse();
+                //    faildresponse.ErrorCode = returnParam.Response.Code;
+                //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                //    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                //}
+                //catch (LoginIdExpireException)
+                //{
+                //    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                //    faildresponse = new WebAPIResponse();
+                //    faildresponse.ErrorCode = returnParam.Response.Code;
+                //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                //    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                //}
+                //catch (Exception ex)
+                //{
+                //    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                //    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                //}
+
+                //if (returnParam.Response.Code == 8)
+                //    return SendResponse(returnParam, HttpStatusCode.OK);
+                //else
+                //{
+                //    faildresponse = new WebAPIResponse();
+                //    faildresponse.ErrorCode = returnParam.Response.Code;
+                //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                //    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                //    return returnParam;
+                //}
+            }
+        }
+
     }
 }

@@ -582,6 +582,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails = new NextPlansRenewalDetails();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Select(x => x.PackCode).FirstOrDefault();
 
                         foreach (var current in currents.CustomerServices)
@@ -894,6 +895,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.TotalCost;
 
 
                     }
@@ -905,13 +908,22 @@ namespace LP.WSC.Micro.GetPlans.API
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
                         CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.TotalCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.NetCost;
+                        //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
+
 
                         //}
 
                     }
                     else
                     {
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = CurrentPlansResponseobj.Local.PlanPrice;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = CurrentPlansResponseobj.Local.PackagePrice;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = CurrentPlansResponseobj.Local.DiscountedPrice;
                         CurrentPlansResponseobj.Local.NextRenewalPackagePrice = CurrentPlansResponseobj.Local.PackagePrice;
+                        
 
                     }
                     CurrentPlansResponseobj.Local.SubscriptionPlans = SubscriptionPlansList;
