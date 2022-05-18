@@ -46,5 +46,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
 		[OperationContract(Name = "Payment")]
 		booleanResult Payment(string email, int transactionID);
-	}
+
+        [OperationContract(Name = "BlockSIM")]
+        booleanResult BlockSIM(string MSISDN, bool block);
+    }
 }

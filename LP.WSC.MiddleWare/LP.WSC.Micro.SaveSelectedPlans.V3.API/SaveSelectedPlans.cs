@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
                                     {
 
-                                        if (userSelectedPlan.PromotionIDs != null)
+                                        if (userSelectedPlan.PromotionIDs != null && !string.IsNullOrEmpty(userSelectedPlan.PromotionIDs))
                                         {
 
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
