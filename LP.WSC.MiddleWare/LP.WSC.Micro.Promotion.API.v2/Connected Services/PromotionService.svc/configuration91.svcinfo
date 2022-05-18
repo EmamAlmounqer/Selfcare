@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="hFlTvb9GE426MYAc0j5Cb8LMlTw=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="l0BM0o4zYfWFClQfNqblZN946QE=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService">
       <properties>
@@ -221,10 +221,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.svc.IPromotionService" bindingType="basicHttpBinding" address="http://10.4.1.20/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService">
+    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.svc.IPromotionService" bindingType="basicHttpBinding" address="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.4.1.20/Virgin.SRE.Services/PromotionService.svc</serializedValue>
+          <serializedValue>http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -306,10 +306,10 @@
         </property>
       </properties>
     </endpoint>
-    <endpoint name="BasicHttpsBinding_IPromotionService" contract="PromotionService.svc.IPromotionService" bindingType="basicHttpBinding" address="https://be_sit_01.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpsBinding_IPromotionService">
+    <endpoint name="BasicHttpsBinding_IPromotionService" contract="PromotionService.svc.IPromotionService" bindingType="basicHttpBinding" address="https://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpsBinding_IPromotionService">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>https://be_sit_01.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc</serializedValue>
+          <serializedValue>https://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

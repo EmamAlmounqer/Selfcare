@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         /// <returns></returns>
         public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
-            PromotionBenefit promotionBenefit = new PromotionBenefit();
+            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit();
             PromoCode promocode = null;
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers bookednumber = null;
@@ -326,20 +326,20 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             return promotion;
                         }
                     }
-                    using (POPlanServices client = new POPlanServices())
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
-                        
-                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus==1 && promocode.IsMGM != true)
+                        POPlanServices POclient = new POPlanServices();
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus == 1 && promocode.IsMGM != true)
                         {
-                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
-                            var CustomerSubscripthioninfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                            if(resultCode.ErrorCode=="000" && CustomerSubscripthioninfo != null )
+                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                            var CustomerSubscripthioninfo = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                            if (resultCode.ErrorCode == "000" && CustomerSubscripthioninfo != null)
                             {
-                             List<CustomerService>  promos   = CustomerSubscripthioninfo.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.Promotion).ToList();
+                                List<CustomerService> promos = CustomerSubscripthioninfo.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.Promotion).ToList();
 
-                                foreach(var promo in promos)
+                                foreach (var promo in promos)
                                 {
-                                    if(promo.FreePlanSubscription!=null && promo.FreePlanSubscription.PromotionId== promocode.PromoID)
+                                    if (promo.FreePlanSubscription != null && promo.FreePlanSubscription.PromotionId == promocode.PromoID)
                                     {
                                         responseCode = ResponseCode.YouAluradyhavethispromo;
                                         return promotion;
@@ -405,17 +405,19 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             if (planDetails != null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList, out resultCode);
+                                int[] ArServicesList = servicesList.ToArray();
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, ArServicesList, null);
                             }
                             else
                             {
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null,null);
                             }
 
                         }
-                       
 
-                        if (resultCode.ErrorCode == "000")
+
+                        if (promotionBenefit!=null && promotionBenefit.IsApplicable==true)
                         {
                             bool _IsPromotion = true;
                             OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
