@@ -142,6 +142,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
                                 productcodes = new List<string> { "1", "2" };
+                               
                             }
                             else
                             {

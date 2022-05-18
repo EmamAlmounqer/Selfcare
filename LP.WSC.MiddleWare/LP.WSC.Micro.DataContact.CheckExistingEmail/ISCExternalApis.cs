@@ -105,6 +105,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         PaymentTestToolResponse PaymentTestTool(string Regids);
         [OperationContract]
         booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId);
+        [OperationContract]
+        booleanResult BlockSIM(string MSISDN, bool block);
 
 
         /// <summary>

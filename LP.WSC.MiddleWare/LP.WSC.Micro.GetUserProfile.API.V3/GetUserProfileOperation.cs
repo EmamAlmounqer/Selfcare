@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             else
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
-                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.IsPrimary);
                                 OwnerN = OwnerBookedNumber.TagName;
                                 OWnerE = regidOwner.Email;
 

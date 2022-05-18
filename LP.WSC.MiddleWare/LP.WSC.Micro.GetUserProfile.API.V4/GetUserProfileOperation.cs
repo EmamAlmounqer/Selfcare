@@ -90,10 +90,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
 
-                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.IsPrimary);
                                 if (OwnerBookedNumber == null)
                                 {
-                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.IsPrimary);
 
                                 }
 
