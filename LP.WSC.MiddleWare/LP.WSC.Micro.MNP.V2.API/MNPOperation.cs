@@ -17,6 +17,9 @@ using System.Text.RegularExpressions;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.MNPValidation;
 using LP.WSC.Core.MNPIntegration;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.MNP.V2.API
 {
@@ -31,6 +34,8 @@ namespace LP.WSC.Micro.MNP.V2.API
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
+
+        private static string MNPBaseAddress = ConfigurationManager.AppSettings["MNPBaseAddress"].ToString();
 
 
 
@@ -478,14 +483,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                         return Result;
                     }
 
-                    //Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
-                    //                                                                && x.BookedNumber == MSISDN
-                    //                                                                && x.ReservationStatus == (int)ReservationType.commit);
-                    //if (number == null)
-                    //{
-                    //    Result.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
-                    //    return Result;
-                    //}
+                    
 
 
                     string MSISDN_To_Send = MSISDN.Remove(0, 3);
@@ -498,12 +496,17 @@ namespace LP.WSC.Micro.MNP.V2.API
                         dict.Add(item[0], item[1]);
                     }
 
+                    
+
+
+
+
                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                     eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
                     MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
-                    if (broadcast.donorId != null)
+                    if (broadcast.recipientId != null)
                     {
-                        donorID = broadcast.donorId;
+                        donorID = broadcast.recipientId;
                         string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
                         var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
                         Dictionary<string, string> mapDict = new Dictionary<string, string>();
@@ -512,6 +515,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             mapDict.Add(item[0], item[1]);
                         }
                         donorID = mapDict[donorID];
+                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
                     }
                     else
                     {
@@ -561,5 +565,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                 return Result;
             }
         }
+
+      
     }
 }
