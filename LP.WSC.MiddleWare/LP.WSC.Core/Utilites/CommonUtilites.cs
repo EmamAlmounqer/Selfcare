@@ -2207,7 +2207,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true && x.MNPStatusID == 6))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true ))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

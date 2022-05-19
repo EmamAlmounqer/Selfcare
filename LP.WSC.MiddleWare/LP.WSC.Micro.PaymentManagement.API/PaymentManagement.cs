@@ -403,7 +403,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                     else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         responseCode = -8;
                     else
-                        responseCode = -2;
+                        responseCode = -70;
                     return false;
                 }
 
