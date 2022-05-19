@@ -34,6 +34,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
+using LP.WSC.Micro.DataContract.Cart;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -963,7 +964,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
                                 var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
-                                if (number!=null && number.IsMNP)
+                                if (number != null && number.IsMNP)
                                 {
                                     using (var pay = new PaymentGateWayAPIs())
                                     {
@@ -3967,6 +3968,139 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
 
                         }
+                    }
+                    else if (Process.ToUpper() == "FAMILY")
+                    {
+                        decimal amount = 0;
+                        PaymentsManagement paymentsmanagement = new PaymentsManagement();
+                        string SimsList = "Payment For ";
+                        try
+                        {
+                            string DeviceID = string.Empty;
+                            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                            {
+                                DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                            }
+                            IRestResponse response = null;
+                            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CartAPIURL"], Method.GET);
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddHeader("Virgin-Device-Id", DeviceID);
+                            request.AddParameter("UIProcess", "Family", ParameterType.QueryString);
+
+                            response = client.Execute(request);
+                            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                            {
+
+                                responseCode = ResponseCode.InvalidMSISDN;
+                                return kNETPayment;
+                            }
+
+                            var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
+
+                            decimal paymentAmount = 0;
+                            var lstpayment = new List<PaymentItem>();
+                            decimal multiplier = (decimal)Math.Pow(10, 2);
+                            bool isPlansSelected = false;
+                            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                            {
+                                paymentAmount = cartResponse.Payment.TotalVatIncluded;
+
+                                foreach (FamilySimCard sim in cartResponse.SimCards)
+                                {
+                                    SimsList += "--" + sim.MSISDN;
+
+                                    if (sim.Allowance != 0)
+                                    {
+                                        decimal Allowance = (decimal)sim.Allowance;
+                                        decimal AllowanceFinalCost = Math.Ceiling((Allowance * multiplier)) / multiplier;
+                                        decimal AllowanceVATAmount = Math.Ceiling(((AllowanceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal AllowanceCostVatIncluded = Math.Ceiling((AllowanceFinalCost + AllowanceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = AllowanceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += AllowanceCostVatIncluded;
+                                    }
+
+                                    if (sim.PlanPrice != 0)
+                                    {
+                                        decimal planprice = (decimal)sim.PlanPrice;
+                                        decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                        decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += PlanPriceCostVatIncluded;
+                                    }
+
+                                    if (sim.DevicePrice != 0)
+                                    {
+                                        decimal DevicePrice = (decimal)sim.DevicePrice;
+                                        decimal DevicePriceFinalCost = Math.Ceiling((DevicePrice * multiplier)) / multiplier;
+                                        decimal DevicePriceVATAmount = Math.Ceiling(((DevicePriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal DevicePriceCostVatIncluded = Math.Ceiling((DevicePriceFinalCost + DevicePriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.DEVICE_PRICE, ExtraDetails = sim.MSISDN });
+                                        amount += DevicePriceCostVatIncluded;
+                                    }
+
+                                    decimal NumberCost = sim.NumberPrice;
+                                    decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                                    decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                    decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+
+                                    if (NumberCostVatIncluded > 0)
+                                        lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = sim.MSISDN });
+                                    amount += NumberCostVatIncluded;
+                                    if (sim.SimPrice != 0 && sim.DevicePrice == 0)
+                                    {
+                                        decimal SIMCost = !isPlansSelected ? (decimal)sim.SimPrice : 0;
+                                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                                        if (SIMCostVatIncluded > 0)
+                                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = sim.MSISDN });
+                                        amount += SIMCost;
+                                    }
+                                }
+                            }
+
+                            if (string.IsNullOrEmpty(emailAddresss))
+                            {
+
+                                responseCode = ResponseCode.EmailIsNullOrEmpty;
+                                return kNETPayment;
+                            }
+
+                            //Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
+                            //Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+
+                            if (number == null)
+                            {
+                                number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 8 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
+                            }
+                            string MainUaid = userReg.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = number.CRMAccountID;
+                            }
+
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+                            servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "FamilyKNETPayment");
+                            responseCode = ResponseCode.FAILED;
+                            return kNETPayment;
+                        }
+
+
                     }
                     else
                     {
