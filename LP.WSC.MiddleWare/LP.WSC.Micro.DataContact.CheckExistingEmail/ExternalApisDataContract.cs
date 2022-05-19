@@ -1928,6 +1928,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         MNPDonePendingActivation = 11,
 
+        [EnumMember]
+        ActivationReceived = 12,
+
 
 
     }

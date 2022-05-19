@@ -1317,6 +1317,11 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
+                        case 12:
+                            HttpClientContext.Add("ResponseCode", "ActivationReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.ActivationState = 1;
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
