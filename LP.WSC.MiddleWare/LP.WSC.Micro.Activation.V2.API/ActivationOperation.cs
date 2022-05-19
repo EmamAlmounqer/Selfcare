@@ -2762,7 +2762,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => /*x.RegId == regId&&*/ x.BookedNumber == UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
-                            BookedNumber.ActivationState = 2;
+                            if (!BookedNumber.IsMNP)
+                                BookedNumber.ActivationState = 2;
+                            else
+                                BookedNumber.ActivationState = 1;
                             if (absherToken != null)
                                 db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
@@ -2783,7 +2786,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV2", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
 
                         }
-                        
+
 
 
 

@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             else if (responseCode == -60)
                 Result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
             else
-                Result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
 
 
 
