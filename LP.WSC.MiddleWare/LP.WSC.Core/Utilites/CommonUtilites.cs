@@ -1166,6 +1166,9 @@ namespace LP.WSC.Core.Utilites
                 //CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
+                var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
                 //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 //bool enableuploaddocument = false;
@@ -1460,8 +1463,8 @@ namespace LP.WSC.Core.Utilites
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
-                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                                  && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
@@ -1489,7 +1492,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
-                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
+                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)));
                                 ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (IoTnumber != null && IoTpayment != null)
                                 {
@@ -1499,7 +1502,7 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     if (IoTpayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
                                                 && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                             flowStatusFlags.Add(item.FlagsName, true);
                                         else
@@ -1514,8 +1517,8 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                     && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1524,7 +1527,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasCompletedIoTActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
                                     && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1534,7 +1537,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode != "3") || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2207,7 +2210,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true && x.MNPStatusID == 6))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true ))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2513,6 +2516,10 @@ namespace LP.WSC.Core.Utilites
                 }
                 //Response = readCustomerResponse;
                 #endregion
+                var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+
                 List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == RegId).ToList();
                 CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
@@ -2559,8 +2566,9 @@ namespace LP.WSC.Core.Utilites
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 /*&& p.ServicePaymentId == payment.ID*/) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 /*&& p.Booked_Numbers.ServicePaymentId == payment.ID*/)))
                                         {
-                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                                  && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
@@ -2586,7 +2594,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
-                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
+                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)));
                                 ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (IoTnumber != null && IoTpayment != null)
                                 {
@@ -2596,7 +2604,7 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     if (IoTpayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
                                                 && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                             flowStatusFlags.Add(item.FlagsName, true);
                                         else
@@ -2611,8 +2619,8 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                     && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2621,7 +2629,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasCompletedIoTActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
                                     && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2638,7 +2646,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingIoTReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode == "3"))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

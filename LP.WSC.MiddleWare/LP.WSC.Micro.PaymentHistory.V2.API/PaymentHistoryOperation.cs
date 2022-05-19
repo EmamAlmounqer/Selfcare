@@ -848,13 +848,15 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             try
             {
                 VerticaConnection DWHConnection = new VerticaConnection();
+                string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
+
                 DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
 
                 DWHConnection.Open();
 
                 VerticaCommand command = DWHConnection.CreateCommand();
 
-                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @fromDateDWH  AND num = @accountNumber";
+                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM " + TableName + " WHERE  snapshotdate = @fromDateDWH  AND num = @accountNumber";
                 command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                 command.Parameters.Add(new VerticaParameter("fromDateDWH", VerticaType.VarChar));
                 command.Parameters["accountNumber"].Value = AccountNumber;
@@ -890,13 +892,14 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 try
                 {
                     VerticaConnection DWHConnection = new VerticaConnection();
+                    string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
                     DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
 
                     DWHConnection.Open();
 
                     VerticaCommand command = DWHConnection.CreateCommand();
 
-                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
+                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM " + TableName + " WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
                     command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                     command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
                     command.Parameters["accountNumber"].Value = AccountNumber;

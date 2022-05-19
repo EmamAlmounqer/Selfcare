@@ -673,7 +673,7 @@ namespace LP.WSC.Micro.Family.Controllers
         #region API Validation
         [APIResponse(-7175, "Old Number Not found.")]
         [APIResponse(-7176, "New Number Not Available Any More.")]
-        [APIResponse(-27, "Please call login first.")] 
+        [APIResponse(-27, "Please call login first.")]
         #endregion
         [Route("ChangeNumber")]
         [HttpPost]
@@ -927,6 +927,7 @@ namespace LP.WSC.Micro.Family.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("AgeRangID", AgeRangID);
+            param.Add("TagName", TagName);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1004,12 +1005,13 @@ namespace LP.WSC.Micro.Family.Controllers
         #endregion
         [Route("SaveSelectedPlan")]
         [HttpPost]
-        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes)
+        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes, string ProductCode)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs);
             param.Add("PromotionCodes", PromotionCodes);
+            param.Add("ProductCode", ProductCode);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1018,7 +1020,7 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes);
+                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes, ProductCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilySaveSelectedPlan");
                     }

@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
@@ -807,7 +808,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                         result.Email = user.Email;
 
                         result.CustomerID = user.CustomerID;
-                        result.OnboardingType = LastBookedNumber.ProductCode == "2" ? "Family" : "Normal";
+                        POPlanServices Client = new POPlanServices();
+                        var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        result.OnboardingType = POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32( LastBookedNumber.ProductCode)) ? "Family" : "Normal";
 
                         ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == user.ID && x.BookedNumberID == LastBookedNumber.ID && x.IsValid == true);
                         if (simDetails != null)

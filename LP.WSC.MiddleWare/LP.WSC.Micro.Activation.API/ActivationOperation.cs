@@ -1642,8 +1642,10 @@ namespace LP.WSC.Micro.Activation.API
                                     CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistrationDetails.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = isESIM ? "eSIM" : "normal SIM" });
                                 }
                                 catch { };
-
-                                BookedNumber.ActivationState = 2;
+                                if (!BookedNumber.IsMNP)
+                                    BookedNumber.ActivationState = 2;
+                                else
+                                    BookedNumber.ActivationState = 1;
                                 if (absherToken != null)
                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                                 db.SaveChanges();
@@ -1672,7 +1674,7 @@ namespace LP.WSC.Micro.Activation.API
 
                 }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
 
                 LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + e /*+ "" + "ResponseCode=" + requestActivation.Response.Code*/, null);
