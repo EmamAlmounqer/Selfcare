@@ -305,12 +305,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
+
                 if (promocode != null && promocode.PluginCode != null)
                 {
                     if (MSISDN != null)
                     {
                         if (promocode.IsMGM != true)
+                        {
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+
+
+                        }
                         else
                         {
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
@@ -401,23 +406,28 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     return promotion;
                                 }
                             }
+                            if (string.IsNullOrWhiteSpace(MSISDN))
+                            {
+                                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                MSISDN = bookednumber.BookedNumber;
+                            }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
-                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, ArServicesList, null);
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ArServicesList, null);
                             }
                             else
                             {
 
-                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null,null);
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
                             }
 
                         }
 
 
-                        if (promotionBenefit!=null && promotionBenefit.IsApplicable==true)
+                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                         {
                             bool _IsPromotion = true;
                             OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);

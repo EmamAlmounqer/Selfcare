@@ -369,9 +369,13 @@ namespace LP.WSC.Micro.Offers.Api
                                 PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
-
+                                    if (string.IsNullOrWhiteSpace(MSISDN))
+                                    {
+                                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                        MSISDN = bookednumber.BookedNumber;
+                                    }
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, null, null, promotionDetails);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, null, promotionDetails);
                                 }
                             }
 
@@ -379,7 +383,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null || (NumbersDetails != null && NumbersDetails.BookingStatus != 1)))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount") /*|| (NumbersDetails != null && NumbersDetails.BookingStatus != 1)*/))
                             {
                                 if (Response.Offers == null)
                                 {
