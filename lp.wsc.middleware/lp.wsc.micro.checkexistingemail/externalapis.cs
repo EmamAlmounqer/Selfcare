@@ -706,7 +706,7 @@ namespace LP.WSC.Micro.ExternalApis
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
                         eNETTransactionCode = eNETTransactionCode,
-                        HasLostSIM= hasLostSIM
+                        HasLostSIM = hasLostSIM
 
                     };
                     if (bookedNumber.IsEsim)
@@ -1398,6 +1398,8 @@ namespace LP.WSC.Micro.ExternalApis
                     number.TerminationTime = DateTime.Now;
                     db.SaveChanges();
 
+                    POPlanServices Client = new POPlanServices();
+                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                     try
                     {
                         NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
@@ -1405,15 +1407,17 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     catch (Exception ex) { }
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
-                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    if (POProdact.Any(y => y.ProductCode == Convert.ToInt16(number.ProductCode)) && number.IsPrimary == true)
                     {
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                        var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
                         if (UserBookedNumber != null)
                         {
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(x.ProductCode))))
                         {
                             responseCode = 0;
                             return true;
@@ -1550,9 +1554,12 @@ namespace LP.WSC.Micro.ExternalApis
 
                     try
                     {
+                        POPlanServices Clinet = new POPlanServices();
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
-                        if (number.ProductCode == "2")
+                        if (POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
                         {
                             Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                             if (AccesDetails != null)
@@ -6048,9 +6055,13 @@ namespace LP.WSC.Micro.ExternalApis
                         Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { MSISDN = new List<string> { MSISDN }, OperationType = "UNREGISTER" }));
                     }
                     catch (Exception ex) { }
+                    POPlanServices Client = new POPlanServices();
+                    var PORegularProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                    var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                    var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
 
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
-                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    if (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)) && number.IsPrimary == true)
                     {
 
                         Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
@@ -6058,8 +6069,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             cRMAccountId = UserDetails.AccountNumber;
                         }
-
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && PORegularProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
 
                         if (UserBookedNumber != null)
                         {
@@ -6078,7 +6088,7 @@ namespace LP.WSC.Micro.ExternalApis
                             db.SaveChanges();
 
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode))))
                         {
                             ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
                             ChageOwnerDetails.MSISDN = MSISDN;
@@ -6132,7 +6142,7 @@ namespace LP.WSC.Micro.ExternalApis
                             db.SaveChanges();
                         }
                     }
-                    else if (number.ProductCode == "2")
+                    else if (POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(number.ProductCode)))
                     {
                         Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
                         if (UserDetails != null)

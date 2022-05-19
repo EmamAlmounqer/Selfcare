@@ -1101,6 +1101,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         paymentAmount = cartResponse.Payment.TotalVatIncluded;
+                        lstpayment.Add(new PaymentItem() { Amount = paymentAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = "" });
 
                         foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
@@ -1167,8 +1168,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     }
 
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    //Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
 
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
                     if (number == null)
                     {
                         number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 8 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();

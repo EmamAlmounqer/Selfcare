@@ -950,7 +950,12 @@ namespace LP.WSC.Micro.Family
 
                 if (UIProcess.ToLower() == "family")
                 {
-                    productcodes = new List<string> { "1", "2" };
+                    POPlanServices POClient = new POPlanServices();
+                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                    //productcodes = new List<string> { "1", "2" };
+                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+
                 }
                 else
                 {
@@ -1700,7 +1705,7 @@ namespace LP.WSC.Micro.Family
                                 {
                                     esimDetails.IsValid = false;
                                 }
-                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId &&  x.BookedNumberId == null).ToList();
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == null).ToList();
                                 if (Customeroffers != null)
                                 {
                                     foreach (var Customeroffer in Customeroffers)
@@ -1721,7 +1726,7 @@ namespace LP.WSC.Micro.Family
                                 {
                                     if (oPlanDetails != null)
                                         db.UserSelectedPlan.Remove(oPlanDetails);
-                                    
+
 
                                     ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
                                     if (esimDetails != null)
@@ -1729,7 +1734,7 @@ namespace LP.WSC.Micro.Family
                                         esimDetails.IsValid = false;
                                     }
 
-                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId== PendingCustomer.BookedNumberId).ToList();
+                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == PendingCustomer.BookedNumberId).ToList();
                                     if (Customeroffers != null)
                                     {
                                         foreach (var Customeroffer in Customeroffers)
@@ -1803,9 +1808,9 @@ namespace LP.WSC.Micro.Family
                                 {
                                     foreach (var Customeroffer in Customeroffers)
                                     {
-                                        
-                                            db.CustomersOffers.Remove(Customeroffer);
-                                       
+
+                                        db.CustomersOffers.Remove(Customeroffer);
+
                                     }
                                 }
                                 db.CustomerAgeRange.Remove(PendingCustomer);
@@ -1817,7 +1822,7 @@ namespace LP.WSC.Micro.Family
 
                         }
 
-                        if(PendingCustomer!=null)
+                        if (PendingCustomer != null)
                         {
                             db.CustomerAgeRange.Remove(PendingCustomer);
                         }
@@ -1914,7 +1919,7 @@ namespace LP.WSC.Micro.Family
                     Results.AgeRanges = new List<AgeRanges>();
                     foreach (AgeRangeLookup item in lstAgeRangeLookup)
                     {
-                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange,IsPreselected=item.IsPreselected });
+                        Results.AgeRanges.Add(new AgeRanges() { ID = item.Id, Value = item.AgeRange, IsPreselected = item.IsPreselected });
                     }
                 }
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1928,7 +1933,7 @@ namespace LP.WSC.Micro.Family
 
         }
 
-        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes)
+        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode)
         {
             try
             {
@@ -1969,9 +1974,10 @@ namespace LP.WSC.Micro.Family
                                                     SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                                     PromotionIDs = PromotionCodes,
                                                     RegId = MainRegId,
-
+                                                    ProductCode = productCode,
                                                 };
                                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                                                oBooked_Numbers.ProductCode = productCode;
                                                 db.SaveChanges();
                                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             }
@@ -1981,7 +1987,8 @@ namespace LP.WSC.Micro.Family
                                             }
                                             else
                                             {
-                                                vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                                vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
+                                                oBooked_Numbers.ProductCode = productCode;
                                                 db.SaveChanges();
                                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             }
@@ -1995,9 +2002,10 @@ namespace LP.WSC.Micro.Family
                                                 SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                                 PromotionIDs = PromotionCodes,
                                                 RegId = MainRegId,
-
+                                                ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                                            oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             //vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
@@ -2007,7 +2015,7 @@ namespace LP.WSC.Micro.Family
                                     }
                                     else
                                     {
-                                        vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                        vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
                                         db.SaveChanges();
                                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     }
@@ -2021,7 +2029,8 @@ namespace LP.WSC.Micro.Family
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         PromotionIDs = PromotionCodes,
                                         RegId = MainRegId,
-                                        IsProductB = false
+                                        IsProductB = false,
+                                        ProductCode = productCode,
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                     db.SaveChanges();
@@ -2037,7 +2046,12 @@ namespace LP.WSC.Micro.Family
                                     {
                                         if (oUserSelectedPlan.ServicePaymentId == null)
                                         {
-                                            vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                            vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
+                                            var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
+                                            if (registration != null)
+                                                registration.ProductCode = productCode;
+                                            Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
+                                            oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         }
@@ -2046,7 +2060,12 @@ namespace LP.WSC.Micro.Family
                                     }
                                     else
                                     {
-                                        vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                        vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
+
+                                        var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
+                                        if (registration != null)
+                                            registration.ProductCode = productCode;
+
                                         db.SaveChanges();
                                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     }
@@ -2060,9 +2079,15 @@ namespace LP.WSC.Micro.Family
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         PromotionIDs = PromotionCodes,
                                         RegId = (int)oCustomerAgeRange.SubRegId,
-                                        IsProductB = false
+                                        IsProductB = false,
+                                        ProductCode = productCode,
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
+
+                                    var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
+                                    if (registration != null)
+                                        registration.ProductCode = productCode;
+
                                     db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -2088,11 +2113,12 @@ namespace LP.WSC.Micro.Family
             }
         }
 
-        private void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, string selectedSubscriptionTypeIDs, string PromotionCodes)
+        private void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode)
         {
             oUserSelectedPlan.CreationDate = DateTime.Now;
             oUserSelectedPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
             oUserSelectedPlan.PromotionIDs = PromotionCodes;
+            oUserSelectedPlan.ProductCode = productCode;
         }
 
         internal class APIResponse

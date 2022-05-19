@@ -936,7 +936,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     }
                     ESimDetails IMSIDetails = null;
                     POPlanServices Client = new POPlanServices();
-                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
                     
                     if (/*NumberDetails.ProductCode == "2"*/POProdact.Any(x=>x.ProductCode== Convert.ToInt16(NumberDetails.ProductCode)))
                     {

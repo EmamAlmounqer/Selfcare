@@ -436,6 +436,10 @@
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.Cart\LP.WSC.Micro.Family.DataContract.Cart.csproj">
+      <Project>{b6e5d33c-9ff3-4800-bf69-516189d9ef04}</Project>
+      <Name>LP.WSC.Micro.Family.DataContract.Cart</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
       <Project>{94B352D0-3D6E-417A-92BB-80BD8E7EEA3D}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>

@@ -88,8 +88,9 @@ namespace LP.WSC.Micro.Family
                 {
                     regId = RegidByEmail.ID;
                 }
-
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                POPlanServices Client = new POPlanServices();
+                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1/* && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail*/ && POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
 
@@ -824,8 +825,9 @@ namespace LP.WSC.Micro.Family
                 {
                     regId = RegidByEmail.ID; //if is different email
                 }
-
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                POPlanServices Client = new POPlanServices();
+                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt32(x.ProductCode)));
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
                     List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)).ToList();

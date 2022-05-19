@@ -1317,6 +1317,28 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
+                        case 12:
+                            HttpClientContext.Add("ResponseCode", "ActivationReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.ActivationState = 1;
+                            break;
+                        case 13:
+                            HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                            {
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Pending;
+                                UpdateBookedNumberStatus.ActivationState = null;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                            }
+                            else
+                            {
+                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                UpdateBookedNumberStatus.BookingStatus = 0;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                            }
+                            break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
