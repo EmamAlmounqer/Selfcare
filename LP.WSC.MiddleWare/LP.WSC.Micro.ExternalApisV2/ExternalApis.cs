@@ -2879,7 +2879,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 string AccountType;
-                if (UserRegistrationDetails.ProductCode == "2")
+                POPlanServices PoClient = new POPlanServices();
+                var POFamilyProdact = PoClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
+                if (POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(UserRegistrationDetails.ProductCode)))
                 {
                     AccountType = "Family Account";
                 }

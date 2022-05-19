@@ -131,7 +131,11 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.AvatarName = number.Avatar;
-                        if (number.IsMainPlanShare && number.ProductCode == "2" && registration.ProductCode == "1")
+                        POPlanServices POClient = new POPlanServices();
+                        var POMainProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
+                        if (number.IsMainPlanShare && POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)) && POMainProdact.Any(x => x.ProductCode == Convert.ToInt32(registration.ProductCode)))
                             numberwithfamilyDetails.IsMainPlanShare = false;
                         else
                             numberwithfamilyDetails.IsMainPlanShare = number.IsMainPlanShare;
@@ -191,7 +195,9 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
-                        if (numberwithfamilyDetails.productCode == 3)
+                        var POiotProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
+                        if (POiotProdact.Any(n => n.ProductCode == Convert.ToInt32(numberwithfamilyDetails.productCode)))
                         {
                             if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
                             {

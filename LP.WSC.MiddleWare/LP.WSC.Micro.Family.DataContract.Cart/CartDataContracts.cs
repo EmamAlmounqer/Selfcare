@@ -14,6 +14,12 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public CartTotal Payment { set; get; }
+
+        public bool isPlanPaid { set; get; }
+        [DataMember]
+        public double OutstandingAmount { set; get; }
+        [DataMember]
+        public int PlanCommitmentPeriod { set; get; }
     }
 
     public class FamilySimCard
@@ -69,7 +75,11 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public bool IsEsim { set; get; }
 
+        [DataMember]
+        public bool IsMNP { set; get; }
 
+        [DataMember]
+        public bool IsNumberPaid { set; get; }
     }
 
     [Serializable]
@@ -269,7 +279,8 @@ namespace LP.WSC.Micro.DataContract.Cart
         public List<Promotions> PlanPromotions { set; get; }
         [DataMember]
         public List<String> PromotionIDs { set; get; }
-
+        [DataMember]
+        public bool IsPlanPaid { set; get; }
 
     }
 

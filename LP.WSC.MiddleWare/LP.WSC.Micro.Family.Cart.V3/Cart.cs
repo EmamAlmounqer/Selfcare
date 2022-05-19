@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
 
 
-        public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
+        public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess, out bool isPlanPaid)
         {
             int responseCode = 0;
             string IOTProdactCode = string.Empty;
@@ -42,8 +42,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         if (Process.ToLower() == "family")
                         {
+                            POPlanServices POClient = new POPlanServices();
+                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                            productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
                             product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                            productcodes = new List<string> { "1", "2" };
 
                         }
                         else
@@ -63,7 +66,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     if (UIProcess.ToLower() == "family")
                     {
                         product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                        productcodes = new List<string> { "1", "2" };
+                        POPlanServices POClient = new POPlanServices();
+                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                        productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
                     }
                     else
                     {
@@ -78,6 +84,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
             {
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
                 var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
+                var SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
+                isPlanPaid = (SelectedPlan != null && SelectedPlan.ServicePaymentId != null && SelectedPlan.ServicePaymentId > 0);
                 if (numbersForOwner.Count > 0)
                 {
                     numbers.AddRange(numbersForOwner);
@@ -123,6 +131,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;
+                    bookedNumber.IsMNP = number.IsMNP;
+                    bookedNumber.IsNumberPaid = number.ServicePaymentId != null && number.ServicePaymentId > 0;
                     bookedNumber.ProductCategory = UIProcess;
                     if (IOTProdactCode != string.Empty && number.ProductCode == IOTProdactCode)
                     {
@@ -130,7 +140,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
                     }
 
-                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
+                    if (product != null && !(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
                     {
                         bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
                     }
@@ -323,6 +333,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
+                    result.IsPlanPaid = userSelectedPlan.ServicePaymentId != null && userSelectedPlan.ServicePaymentId > 0;
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
                     string IsSelected = "true";
                     using (POPlanServices Client = new POPlanServices())
@@ -379,7 +390,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 PoPromo.PromotionDetails = _PromotionDetails;
                                 Promotions.Add(PoPromo);
                             }
-                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }/*, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails } */,Promotions = Promotions }, true, out priceResultCode);
+                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }/*, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails } */, Promotions = Promotions }, true, out priceResultCode);
                         }
                         else
                         {
@@ -428,7 +439,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
-                                               
+
                                                 if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
                                                 {
                                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
@@ -526,7 +537,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
-
+                    result.IsPlanPaid = false;
                     //if (bookednumber != null && bookednumber.PromotionID != null)
                     //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                     SavedPlans.Add(result);
