@@ -670,7 +670,7 @@ namespace LP.WSC.Micro.ExternalApis
                     //    eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
                     //    eNETTransactionCode = res.TransactionId;
                     //}
-
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -705,7 +705,8 @@ namespace LP.WSC.Micro.ExternalApis
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
-                        eNETTransactionCode = eNETTransactionCode
+                        eNETTransactionCode = eNETTransactionCode,
+                        HasLostSIM= hasLostSIM
 
                     };
                     if (bookedNumber.IsEsim)

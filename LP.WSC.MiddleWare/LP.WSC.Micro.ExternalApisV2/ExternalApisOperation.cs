@@ -3,6 +3,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -964,7 +966,96 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         #endregion
 
+        public static booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            int result = 0;
+            booleanResult Result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+               
+                if (BookedNumberDetails != null)
+                {
+                    if (block)
+                    {
+                        
+                        if (BookedNumberDetails.LostSIMsLogs.Count() == 0 || BookedNumberDetails.LostSIMsLogs.OrderByDescending(y=>y.CreationDate).FirstOrDefault(x=>x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == true)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            if (result == 0)
+                            {
+                                //if (BookedNumberDetails.LostSIMsLogs.Count() == 0  )
+                                //{
+                                    LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = BookedNumberDetails.ID, CreationDate = DateTime.Now, IsReplaced=false };
+                                    db.LostSIMsLogs.Add(log);
+                                //}
+                                //else
+                                //{
+                                //    BookedNumberDetails.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced =false;
+                                //}
 
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                    else
+                    {
+
+                        if (BookedNumberDetails.LostSIMsLogs.OrderByDescending(y=>y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == false)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                            if (result == 0)
+                            {
+                                BookedNumberDetails.LostSIMsLogs.OrderByDescending(y=>y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced = true;
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                }
+                else
+                {
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+
+                }
+            }
+        }
 
 
     }

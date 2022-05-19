@@ -22,6 +22,7 @@ using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Core.NotificationIntegration;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.Login.API.V2
 {
@@ -38,7 +39,7 @@ namespace LP.WSC.Micro.Login.API.V2
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string AllowedChannel = System.Configuration.ConfigurationManager.AppSettings["AllowedChannel"];
-        
+
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -547,7 +548,7 @@ namespace LP.WSC.Micro.Login.API.V2
                   ));
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-               // Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { LanguagePreference = Lang }));
+                // Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { LanguagePreference = Lang }));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
@@ -736,7 +737,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     {
                         //First Registration
                         //ADD Registration
-                        registrationID = NewSocialRegistration(SocialLoginResult, providerType, token);
+                        registrationID = NewSocialRegistration(SocialLoginResult, providerType, token,lang);
                         if (registrationID == -1)
                         {
                             logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
@@ -773,8 +774,9 @@ namespace LP.WSC.Micro.Login.API.V2
             return logindata;
         }
 
-        int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token)
+        int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token,string lang)
         {
+            Stopwatch processStopwatch = null;
             string DeviceId = string.Empty;
             string ChannelID = "Web";
             int registrationID = 0;
@@ -866,6 +868,106 @@ namespace LP.WSC.Micro.Login.API.V2
 
                 }
                 registrationID = registrationTbl.ID;
+                try
+                {
+                    var identity = db.UserIdentity.Include("IdentityImages").FirstOrDefault(x => x.RegId == registrationTbl.ID);
+                    var identityAddress = identity?.IdentityAddresses.FirstOrDefault();
+                    if (identity != null)
+                    {
+                        List<Documents> docs = new List<Documents>();
+
+
+
+                        foreach (var image in identity.IdentityImages)
+                            docs.Add(new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), image.Type), Key = image.Base64String });
+
+                         processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
+                        if (identity.Provider == 2)
+                        {
+                            PACIRequests PACIRequest = db.PACIRequests.FirstOrDefault(x => x.RegId == registrationTbl.ID && x.IsActive);
+                            string _verificationchannel;
+                            if (PACIRequest.VerificationLevel == 30)
+                            {
+                                _verificationchannel = "High";
+                            }
+                            else if (PACIRequest.VerificationLevel == 20)
+                            {
+                                _verificationchannel = "Medium";
+                            }
+                            else if (PACIRequest.VerificationLevel == 10)
+                            {
+                                _verificationchannel = "Low";
+                            }
+                            else
+                            {
+                                _verificationchannel = "None";
+                            }
+
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                            {
+                                contactid = registrationTbl.CustomerID,
+                                emailaddress = registrationTbl.Email,
+                                mobilephone = identity.ContactNumber,
+                                firstname = identity.FirstName,
+                                lastname = identity.LastName,
+                                idnumber = identity.IDNumber,
+                                idtype = identity.IDType.ToString(),
+                                nationality = identity.NationalityName,
+                                GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                verificationdate = PACIRequest.CallBackTime ?? DateTime.Now,
+                                verificationstatus = "Verified",
+                                verificationchannel = "SC-PACI-" + _verificationchannel,
+                                LanguagePreference = lang,
+                                Document = docs,
+                                Governerate = identityAddress?.Governorates.Name,
+                                Area = identityAddress?.GovernorateAreas.Name,
+                                BlockNumber = identityAddress?.Block,
+                                BuildingNumber = identityAddress?.Building,
+                                FloorNumber = identityAddress?.Floor,
+                                PaciBuildingNumber = identity?.PACINumber,
+                                StreetName = identityAddress?.Street,
+                                address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+                            });
+                        }
+                        else
+                        {
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                            {
+                                contactid = registrationTbl.CustomerID,
+                                emailaddress = registrationTbl.Email,
+                                mobilephone = identity.ContactNumber,
+                                firstname = identity.FirstName,
+                                lastname = identity.LastName,
+                                idnumber = identity.IDNumber,
+                                idtype = identity.IDType.ToString(),
+                                nationality = identity.NationalityName,
+                                GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                LanguagePreference = lang,
+                                Document = docs,
+                                Governerate = identityAddress?.Governorates.Name,
+                                Area = identityAddress?.GovernorateAreas.Name,
+                                BlockNumber = identityAddress?.Block,
+                                BuildingNumber = identityAddress?.Building,
+                                FloorNumber = identityAddress?.Floor,
+                                PaciBuildingNumber = identity?.PACINumber,
+                                StreetName = identityAddress?.Street,
+                                address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+
+                            });
+                        }
+                    }
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                }
+                catch { }
+
             }
             return registrationID;
         }

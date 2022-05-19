@@ -43,11 +43,14 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                 {
                                     vanity.Commitment = promotionDetails.PromotionBenefit.RenewablePackage.TotalRenewals.ToString();
 
+                                    var POProdact =planServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                                    int _ProductCode = POProdact.FirstOrDefault().ProductCode;
 
                                     ResultCode code = new ResultCode();
-                                    List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, ServiceIds = new List<int>(promotionDetails.PromotionBenefit.RenewablePackage.ServiceIDs) }, out code);
+                                    List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = _ProductCode, ServiceIds = new List<int>(promotionDetails.PromotionBenefit.RenewablePackage.ServiceIDs) }, out code);
                                     if (services != null && services.Count > 0)
                                     {
+
                                         string validty = promotionDetails.PromotionBenefit.RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
                                         foreach (Service service in services)
                                         {

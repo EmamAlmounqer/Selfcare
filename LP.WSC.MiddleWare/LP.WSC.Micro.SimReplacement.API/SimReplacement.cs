@@ -935,7 +935,10 @@ namespace LP.WSC.Micro.SimReplacement.API
                         return Results;
                     }
                     ESimDetails IMSIDetails = null;
-                    if (NumberDetails.ProductCode == "2")
+                    POPlanServices Client = new POPlanServices();
+                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                    
+                    if (/*NumberDetails.ProductCode == "2"*/POProdact.Any(x=>x.ProductCode== Convert.ToInt16(NumberDetails.ProductCode)))
                     {
                         IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == NumberDetails.RegId && x.BookedNumberID == NumberDetails.ID);
                     }

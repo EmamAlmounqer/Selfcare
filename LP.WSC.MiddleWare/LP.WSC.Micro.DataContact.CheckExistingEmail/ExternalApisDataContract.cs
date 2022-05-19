@@ -613,6 +613,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public int eNETTransactionCode { get; set; }
+
+        [DataMember]
+        public bool HasLostSIM { get; set; }
     }
 
     [Serializable]

@@ -2370,7 +2370,7 @@ namespace LP.WSC.Core.Utilites
                                 var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
                                 if (identity != null)
                                 {
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument) && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web"))
+                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument)/* && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web")*/)
                                     {
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     }
@@ -2412,6 +2412,24 @@ namespace LP.WSC.Core.Utilites
                                     UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
                                     if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+
+                            case (int)FlowStatusFlags.IdentityVerified:
+                                if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                {
+                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+
+                                    if (userIdentity.Channel == "DST")
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else if (userIdentity.Provider == 2)
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -3217,7 +3235,8 @@ namespace LP.WSC.Core.Utilites
 
         public static bool CustomerIsUnderage(string birthDate)
         {
-            DateTime birthdate = DateTime.ParseExact(birthDate, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+            //DateTime birthdate = DateTime.ParseExact(birthDate, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+            DateTime birthdate = DateTime.ParseExact(birthDate, new string[] { "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm:ss" }, null, System.Globalization.DateTimeStyles.None);
 
             var today = DateTime.Today;
             int age = today.Year - birthdate.Year;
@@ -3840,7 +3859,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         AddressSubmitted = 72,
         [EnumMember]
-        NumberPaymentPending = 76
+        NumberPaymentPending = 76,
+        [EnumMember]
+        IdentityVerified = 77
 
     }
     public enum ScannedDocumentPageID

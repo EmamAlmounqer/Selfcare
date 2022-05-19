@@ -360,11 +360,12 @@ namespace LP.WSC.Micro.Login.API
                         {
                             if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
+                                bool IsCRM_Name = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsCRMname"] ?? "false");
 
                                 UserProfileData.BirthDate = CustomerData.Data.birthdate;
                                 UserProfileData.SpokenLanguage = CustomerData.Data.languagepreference;
                                 UserProfileData.FirstName = CustomerData.Data.firstname;
-                                UserProfileData.LastName = CustomerData.Data.lastname;
+                                UserProfileData.LastName = IsCRM_Name ? "" : CustomerData.Data.lastname; ;
                                 UserProfileData.gender = CustomerData.Data.gender;
                                 UserProfileData.IsUnderRecurringPaymentAge = false;//!string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
                                 if (CustomerData.Data.nationality != null)

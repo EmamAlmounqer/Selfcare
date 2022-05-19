@@ -413,13 +413,29 @@
     <None Include="Connected Services\ActivationService\ActivationService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\PromotionService.svc\PromotionService.disco" />
     <None Include="Connected Services\PromotionService.svc\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService.svc\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService.svc\PromotionService1.wsdl" />
+    <None Include="Connected Services\PromotionService.svc\PromotionService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService.svc\PromotionService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService.svc\PromotionService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService.svc\PromotionService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService.svc\PromotionService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\PromotionService.svc\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\PromotionService.svc\PromotionService1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -449,22 +465,6 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Connected Services\PromotionService.svc\PromotionService.wsdl" />
-    <None Include="Connected Services\PromotionService.svc\PromotionService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService.svc\PromotionService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService.svc\PromotionService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService.svc\PromotionService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService.svc\PromotionService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

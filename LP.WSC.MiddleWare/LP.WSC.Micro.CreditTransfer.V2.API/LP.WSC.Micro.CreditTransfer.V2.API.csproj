@@ -72,7 +72,9 @@
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc" />
+    <Reference Include="Swashbuckle.Core">
+      <HintPath>..\LP.WSC.Micro.PaymentManagement.API\bin\Swashbuckle.Core.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -127,17 +129,6 @@
     </Content>
     <None Include="Connected Services\CreditTransferService\configuration91.svcinfo" />
     <None Include="Connected Services\CreditTransferService\configuration.svcinfo" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.disco" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.wsdl" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService31.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService32.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Connected Services\CreditTransferNewService\CreditTransferService.disco" />
     <None Include="Connected Services\CreditTransferNewService\configuration91.svcinfo" />
     <None Include="Connected Services\CreditTransferNewService\configuration.svcinfo" />
@@ -145,6 +136,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.disco" />
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.CreditTransferForSpecialPurposeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -158,6 +150,22 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.wsdl" />
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditDuringActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithReasonResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\CreditTransferService\Reference.svcmap">
@@ -296,86 +304,86 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|AnyCPU'">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Dev|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_UAT|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod_2|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
     <OutputPath>bin\</OutputPath>
-	<DefineConstants>TRACE</DefineConstants>
-	<DocumentationFile>bin\Documentation.xml</DocumentationFile>
-	<Optimize>true</Optimize>
-	<DebugType>pdbonly</DebugType>
-	<PlatformTarget>AnyCPU</PlatformTarget>
-	<ErrorReport>prompt</ErrorReport>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />

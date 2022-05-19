@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
-            if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId== registration.ID))
+            if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId == registration.ID))
             {
                 return responseCode = 6;
             }
@@ -441,7 +441,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             db.Booked_Numbers.Add(booked_numbers);
             Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
-            if (UserRegistration.ProductCode == null) UserRegistration.ProductCode = "1";
+
+            if (UserRegistration.ProductCode == null)
+            {
+               var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ??null);
+                UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
+            }
 
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
@@ -483,7 +488,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
 
-            
+
             try
             {
                 using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())

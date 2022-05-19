@@ -351,7 +351,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
 
-                                
+
                                 PoPromo.PromotionDetails = _PromotionDetails;
                                 Promotions.Add(PoPromo);
                             }
@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
                                     {
 
-                                        if (userSelectedPlan.PromotionIDs != null)
+                                        if (userSelectedPlan.PromotionIDs != null && !string.IsNullOrEmpty(userSelectedPlan.PromotionIDs))
                                         {
 
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());

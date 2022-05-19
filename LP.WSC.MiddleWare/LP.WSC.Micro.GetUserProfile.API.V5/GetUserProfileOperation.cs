@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID && z.ReservationStatus == 3 && z.BookingStatus == 1);
                         if (bookedNumber != null)
                         {
-                         
+
                             Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID && z.AccessTypeID == 1);
                             if (Acces == null)
                             {
@@ -83,10 +83,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
 
-                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.IsPrimary);
                                 if (OwnerBookedNumber == null)
                                 {
-                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.IsPrimary);
 
                                 }
 
@@ -255,7 +255,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
         public GetFlowStatusV4Response GetFlowStatus()
         {
             GetFlowStatusV4Response Response = new GetFlowStatusV4Response();
-           // Response.IsCustomerAssisted = false;
+            // Response.IsCustomerAssisted = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);

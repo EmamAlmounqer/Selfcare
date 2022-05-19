@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             else
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
-                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.IsPrimary);
                                 OwnerN = OwnerBookedNumber.TagName;
                                 OWnerE = regidOwner.Email;
 
@@ -133,10 +133,11 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         {
                             if (customerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
+                                bool IsCRM_Name = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsCRMname"]??"false");
                                 userdata.BirthDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.birthdate, new string[] { "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm:ss" }, null, System.Globalization.DateTimeStyles.None).ToString("dd-MM-yyyy HH:mm:ss") : null;
                                 userdata.SpokenLanguage = customerData.Data.languagepreference;
                                 userdata.FirstName = customerData.Data.firstname;
-                                userdata.LastName = customerData.Data.lastname;
+                                userdata.LastName = IsCRM_Name ? "" : customerData.Data.lastname;
                                 userdata.gender = customerData.Data.gender;
                                 if (customerData?.Data?.VATDetails?.TRN != null)
                                 {
