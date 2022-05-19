@@ -1541,7 +1541,7 @@ namespace LP.WSC.Micro.ExternalApis
                         number.MNPStatusID = (int)eMNPStatus.Submitted;
                     }
 
-                    if (number.IsMNP && number.ActivationState == 3)
+                    if (number.IsMNP)
                         number.ActivationState = 2;
 
                     number.ReservationStatus = 3;
