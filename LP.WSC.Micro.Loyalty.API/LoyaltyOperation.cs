@@ -947,7 +947,7 @@ namespace LP.WSC.Micro.Loyalty.API
         {
            
             var param = new Dictionary<string, object>();
-            param.Add("xAction", "getCountryList");
+            param.Add("xAction", "getSavedVoucher");
             param.Add("apiKey", apiKey);
             param.Add("userID", userID);
        

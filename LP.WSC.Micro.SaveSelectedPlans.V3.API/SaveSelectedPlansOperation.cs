@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
+        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode,bool AutoRenew)
         {
             ResultCode result = new ResultCode();
             try
@@ -586,9 +586,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     using (POPlanServices Client = new POPlanServices())
                     {
                         if (Code != string.Empty)
+                        {
+                            if(AutoRenew)
                             payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                        }
+                            
                         else
-                            payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        {
+                            if (AutoRenew)
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        }
+                           
 
 
                         if (result.ErrorCode == "000")

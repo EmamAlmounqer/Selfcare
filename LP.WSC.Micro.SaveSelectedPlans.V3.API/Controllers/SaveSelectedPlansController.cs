@@ -549,7 +549,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
 
         [Route("PackSubscribe")]
         [HttpPost]
-        public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
+        public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode, bool? AutoRenew = true)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -563,7 +563,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.PackSubscribe(MSISDN, packCode);
+                        returnParam = opration.PackSubscribe(MSISDN, packCode, AutoRenew??true);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackSubscribe");
                         // returnParam.Response.Code = 8;
