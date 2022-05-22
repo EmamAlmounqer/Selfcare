@@ -952,9 +952,9 @@ namespace LP.WSC.Micro.Family
                 {
                     POPlanServices POClient = new POPlanServices();
                     var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());// waiting change for sub account
                     //productcodes = new List<string> { "1", "2" };
-                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                    //productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
 
                 }
                 else
@@ -1975,6 +1975,7 @@ namespace LP.WSC.Micro.Family
                                                     PromotionIDs = PromotionCodes,
                                                     RegId = MainRegId,
                                                     ProductCode = productCode,
+                                                    BookedNumberId = oCustomerAgeRange.BookedNumberId,
                                                 };
                                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                                 oBooked_Numbers.ProductCode = productCode;
