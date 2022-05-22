@@ -53,9 +53,7 @@ namespace LP.WSC.Micro.Family
                     //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                     if (response.IsSuccessful == true)
                     {
-                        FatherSession = (string)HttpClientContext.Get("APISessionId");
-                        //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSession && x.APIKey == "RegId").APIValue;
-                        //FatherRegidInt = int.Parse(FatherRegid);
+                       
                         FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
@@ -69,7 +67,16 @@ namespace LP.WSC.Micro.Family
                             throw new ApplicationException();
                         }
 
-
+                        ServicePayment payment = db.ServicePayment.FirstOrDefault(x => x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true && x.RegId == booked_numbers.RegId);
+                        if(payment!=null)
+                        {
+                            booked_numbers.ServicePaymentId = payment.ID;
+                            UserSelectedPlan UserPaln = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
+                            if(UserPaln!=null)
+                            {
+                                UserPaln.ServicePaymentId = payment.ID;
+                            }
+                        }
                         // booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
                         Registrtationdetails.CustomerID = FatherRegistration.CustomerID;
                         booked_numbers.CRMAccountID = AddAccounts.Data.AccountNo;

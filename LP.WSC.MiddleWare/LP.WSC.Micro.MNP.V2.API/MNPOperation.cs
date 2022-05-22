@@ -324,12 +324,16 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         {
                                             UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
-                                            if (UserplansDetails != null)
+                                            if (UserplansDetails != null )
                                             {
-                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+
+
+
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus==0);
                                                 if (!IsNumberExpired)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+                                                    MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
 
                                                     CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
                                                     if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))

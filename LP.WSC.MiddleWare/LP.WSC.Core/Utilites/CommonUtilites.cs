@@ -2210,7 +2210,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true ))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2737,11 +2737,14 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherNeeded:
                                 //if (AgeRange != null)
                                 //{
-                                bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
-                                flowStatusFlags.Add(item.FlagsName, NeededAbsher);
-                                //}
-                                //else
-                                //    flowStatusFlags.Add(item.FlagsName, false);
+                                if (Convert.ToBoolean(ConfigurationManager.AppSettings["IsAbsherNeededForKuwait"]))
+                                {
+                                    bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
+                                    flowStatusFlags.Add(item.FlagsName, NeededAbsher);
+                                }
+
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
                             case (int)FlowStatusFlags.AbsherEligible:

@@ -4089,7 +4089,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                             servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
-
+                            AmountWithVat = amount;
                             //--check If the MSISDN --------------
 
                         }
