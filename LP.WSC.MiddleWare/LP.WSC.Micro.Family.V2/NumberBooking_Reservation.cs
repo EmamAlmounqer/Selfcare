@@ -666,6 +666,8 @@ namespace LP.WSC.Micro.Family.V2
                             SimDetails.BookedNumberID = booked_id;
                         UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_id);
+                        BookedNumber.ProductCode = UserPlan.ProductCode;
                         if (Customeroffers != null)
                         {
                             foreach (var Customeroffer in Customeroffers)
