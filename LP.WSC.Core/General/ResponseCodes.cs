@@ -2832,6 +2832,17 @@ namespace LP.WSC.Core.General
         CustomerReachedTheMaximumAllowedRechargeAmount,
 
 
+        [Description("There Is A Success Payment For This User.")]
+        [WSCEnumAttribute("-7229")]
+        ThereIsASuccessPaymentForthisUser,
+
+        [Description("There Is A Pending Payment for This User.")]
+        [WSCEnumAttribute("-7230")]
+        ThereIsAPendingPaymentforthisUser,
+
+        
+
+
 
 
 

@@ -969,7 +969,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
 
         [Route("appVoucherRedeem")]
         [HttpPost]
-        public async Task<dynamic> appVoucherRedeem(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey, bool redeemNow)
+        public async Task<dynamic> appVoucherRedeem(string MSISDN, int offerID, string couponCode, int outletPin, string Latitude, string Longitude, string apikey, bool? redeemNow =false)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -990,7 +990,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
                 //{
                     using (LoyaltyOperation loyaltyOperation = new LoyaltyOperation())
                     {
-                        return await loyaltyOperation.appVoucherRedeemAsync(MSISDN, offerID, couponCode, outletPin, Latitude, Longitude, apikey, redeemNow);
+                        return await loyaltyOperation.appVoucherRedeemAsync(MSISDN, offerID, couponCode, outletPin, Latitude, Longitude, apikey, redeemNow??false);
 
                         //outParam.Add("returnParam", returnParam);
                         //audit.NotifyOutputParameters(outParam, "", "appVoucherRedeem");
