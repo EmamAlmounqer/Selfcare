@@ -12,8 +12,7 @@ using System.ServiceModel;
 using System.Web;
 using VMSA.Common.AuditLog;
 
-
-namespace LP.WSC.Micro.ChangePlans.API.Controllers
+namespace LP.WSC.Micro.ChangePlans.API.V3.Controllers
 {
 
     [RoutePrefix("")]
@@ -41,7 +40,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
         #endregion
         [Route("UpgradePlan")]
         [HttpPost]
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes, string productCode)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes , string productCode)
         {
             var param = new Dictionary<string, object>();
             param.Add("DistinationPlandIds", DistinationPlanIds);

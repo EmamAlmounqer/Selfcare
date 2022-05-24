@@ -15,7 +15,7 @@ using VMSA.Common.ErrorHandling;
 using LP.WSC.Core.SessionsManagement;
 using Newtonsoft.Json;
 
-namespace LP.WSC.Micro.ChangePlans.API
+namespace LP.WSC.Micro.ChangePlans.API.V3
 {
     public class ChangePlans
     {
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.ChangePlans.API
 
 
 
-                    List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(bookedNumber.ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                    List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
                     foreach (Service service in services)
                     {
                         servicesList.Add(service.Id);
