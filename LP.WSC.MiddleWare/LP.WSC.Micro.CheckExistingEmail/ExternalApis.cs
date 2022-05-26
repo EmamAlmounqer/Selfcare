@@ -6281,7 +6281,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (saveplan.PromotionIDs != null)
+                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -6495,6 +6495,9 @@ namespace LP.WSC.Micro.ExternalApis
                             //}
                         }
                         //}
+
+                        if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
+                            SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x=>x.Value).ToList();
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
