@@ -1574,7 +1574,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmZeroPayment");
 
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
