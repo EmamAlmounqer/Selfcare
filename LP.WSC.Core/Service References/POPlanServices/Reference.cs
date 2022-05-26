@@ -1081,6 +1081,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<bool> IsEnabledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal MonthlyNetCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal NetCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1216,6 +1219,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsEnabledField.Equals(value) != true)) {
                     this.IsEnabledField = value;
                     this.RaisePropertyChanged("IsEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal MonthlyNetCost {
+            get {
+                return this.MonthlyNetCostField;
+            }
+            set {
+                if ((this.MonthlyNetCostField.Equals(value) != true)) {
+                    this.MonthlyNetCostField = value;
+                    this.RaisePropertyChanged("MonthlyNetCost");
                 }
             }
         }
@@ -4935,6 +4951,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_FLEXI = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_CAPPED = 30,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

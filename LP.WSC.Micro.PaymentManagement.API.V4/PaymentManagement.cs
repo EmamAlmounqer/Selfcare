@@ -741,6 +741,38 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
             PaymentClientResponse paymentresponse;
             using (WSCEntities db = new WSCEntities())
             {
+                //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.FamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
+                if (oldPayment != null)
+                {
+                    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true)
+                    {
+                        responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
+                        return new SubmitFamilyTransactionOnlinePaymentResult();
+                    }
+
+                    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                    {
+                        var pay = new PaymentGateWayAPIs();
+                        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+
+                        if (payment.StatusID == 3)
+                        {
+                            responseCode = (int)ResponseCode.ThereIsAPendingPaymentforthisUser;
+                            return new SubmitFamilyTransactionOnlinePaymentResult();
+                        
+                        }
+                        else if (payment.StatusID == 4)
+                        {
+                            //ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                            responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return new SubmitFamilyTransactionOnlinePaymentResult();
+                        }
+
+                    }
+                }
+
+                //----------------------------------------------------------------------------------------------------------
                 try
                 {
                     string DeviceID = string.Empty;

@@ -716,12 +716,21 @@ namespace LP.WSC.Micro.ChangePlans.API
                     List<int> lstSubscriptionIDs = SubscriptionIds.ToIntegerList();
                     POPlanServices client = new POPlanServices();
                     var SubscriptionServices = client.RetryRenew(MSISDN, lstSubscriptionIDs, out resultCode);
+                   
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
+                        var CustomerCurrentPlan = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out resultCode);
+
                         oRetryRenwalResponse.RetryRenwal = new List<RetryRenwal>();
                         foreach (RetryRenewSubscription item in SubscriptionServices)
                         {
-                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = "Plan", Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
+                            string serviceType = "Plan";
+                            if (CustomerCurrentPlan != null && CustomerCurrentPlan.CustomerServices.Count > 0)
+                                serviceType = CustomerCurrentPlan.CustomerServices.FirstOrDefault(x => x.SubscriptionId == item.SubscriptionId).ServiceType.ToString();
+
+                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = serviceType, Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
+
+
                         }
                     }
 

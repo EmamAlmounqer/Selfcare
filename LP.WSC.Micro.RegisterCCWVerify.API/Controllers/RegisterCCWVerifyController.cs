@@ -90,6 +90,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("ConfirmRegistrationPayFort")]
         [HttpPost]
         public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationPayFort(string orderId, string status)
@@ -165,6 +166,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("RegisterWVerifyPayPal")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults RegisterWVerifyPayPal(bool addNewCreditCard)
@@ -240,6 +242,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("ConfirmRegistrationPayPal")]
         [HttpPost]
         public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationPayPal(string payerID)
@@ -315,6 +318,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("Info")]
         [HttpGet]
         public CreditCardInfo GetCreditCardInfo()
@@ -389,6 +393,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("CheckEligibility")]
         [HttpPost]
         public CheckCCEligibilityResult CheckEligibility(string ALIAS, string fortResponse)
@@ -464,6 +469,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("PayWRegistration")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults PayWRegistration(string ALIAS, string CVV, string customerName)
@@ -539,12 +545,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("CheckPaymentStatusWithConfirmRegisterCC")]
         [HttpGet]
         public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
         {
             throw new NotImplementedException();
         }
+
         [Route("RemoveCreditCard")]
         [HttpPost]
         public booleanResult RemoveCreditCard()
@@ -620,6 +628,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
         [Route("RegisterCardWithRecharge")]
         [HttpPost]
         public RegisterCreditCardWithVerificationResults RegisterCardWithRecharge(string ALIAS, string CVV, string customerName)
@@ -695,6 +704,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
+
 
         //[Route("SetDefaultPaymentMethod")]
         //[HttpPost]
@@ -849,6 +859,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+
         [Route("RegisterAndPayApple")]
         [HttpPost]
         public booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
@@ -926,6 +937,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             }
         }
 
+
         [Route("UserPaymentMethods")]
         [HttpGet]
         public PaymentMethodsResponse UserPaymentMethods()
@@ -1001,7 +1013,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
-
+        
         [Route("PayForEsimApplePay")]
         [HttpPost]
         public booleanResult PayForEsimApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation, string MSISDN)
@@ -1245,7 +1257,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
-
 
         [Route("KnetOnboarding")]
         [HttpPost]

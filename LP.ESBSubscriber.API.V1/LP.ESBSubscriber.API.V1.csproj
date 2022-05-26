@@ -148,6 +148,10 @@
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>
       <Name>LP.WSC.Micro.NBO.CommitReservation</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.PaymentManagement.API\LP.WSC.Micro.PaymentManagement.API.csproj">
+      <Project>{6b0a856f-6952-4671-8ca8-fca8878af375}</Project>
+      <Name>LP.WSC.Micro.PaymentManagement.API</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
