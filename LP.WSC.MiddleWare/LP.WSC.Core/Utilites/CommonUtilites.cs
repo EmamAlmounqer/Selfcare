@@ -2737,11 +2737,14 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherNeeded:
                                 //if (AgeRange != null)
                                 //{
-                                bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
-                                flowStatusFlags.Add(item.FlagsName, NeededAbsher);
-                                //}
-                                //else
-                                //    flowStatusFlags.Add(item.FlagsName, false);
+                                if (Convert.ToBoolean(ConfigurationManager.AppSettings["IsAbsherNeededForKuwait"]))
+                                {
+                                    bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
+                                    flowStatusFlags.Add(item.FlagsName, NeededAbsher);
+                                }
+
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
                             case (int)FlowStatusFlags.AbsherEligible:

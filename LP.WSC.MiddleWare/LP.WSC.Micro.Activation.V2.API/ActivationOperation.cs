@@ -2729,6 +2729,12 @@ namespace LP.WSC.Micro.Activation.V2.API
             RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
+                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                client.ClientCredentials.UserName.UserName = _activationUsername;
+                client.ClientCredentials.UserName.Password = _activationPassword;
+
+
                 ActivationService.EngineLanguage language;
                 string lang = HttpClientContext.Get("Lang").ToLower();
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;

@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -258,21 +258,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard
                         }
-                        if (newCard.response.IsSuccess != true)
-                        {
-                            var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
-                            foreach (var usercreditcard in RegisterdCreditCard)
-                            {
-                                var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
+                        //if (newCard.response.IsSuccess != true)DK-22136
+                        //{
+                        //    var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
+                        //    foreach (var usercreditcard in RegisterdCreditCard)
+                        //    {
+                        //        var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
 
-                                if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
-                                {
+                        //        if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
+                        //        {
 
-                                    responseCode = ResponseCode.Thecardisalreadyinuse;
-                                    return CreditCard;
-                                }
-                            }
-                        }
+                        //            responseCode = ResponseCode.Thecardisalreadyinuse;
+                        //            return CreditCard;
+                        //        }
+                        //    }
+                        //}
                         responseCode = ResponseCode.WaitingPaymentIdentification;
                         CreditCard.HTML_ANSWER = paymentresponse.HTML_ANSWER;
                         CreditCard.OrderID = paymentresponse.orderID;
@@ -1596,7 +1596,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefultforRecurringPayment = false;
 
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID);
+                        int CheckSupportRecurringPayment = paymentresponse.CARD_ID != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID) : 2; ;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -1779,7 +1779,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (CreditCard != null)
                     {
 
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(CreditCard.CreditID);
+                        int AllowedRecurringPayment = CreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(CreditCard.CreditID) : 2;
                         if (AllowedRecurringPayment == 0)
                         {
                             CreditCard.IsDefaultForTopUp = true;
@@ -1879,7 +1879,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (creditCard.CardType != "ApplePay") _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
                         DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
+                        int AllowedRecurringPayment = Paymentmethod.CreditID != 0 ? paymentgateway.GetCardBlockingById(Paymentmethod.CreditID) : 2;
                         if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
@@ -3040,7 +3040,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -3982,8 +3982,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
                             }
                             IRestResponse response = null;
-                            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CartAPIURL"], Method.GET);
+                            RestClient client = new RestClient(ConfigurationManager.AppSettings["FamilySCAPIBaseSelectedPlans"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["FamilyConfirmationApiURL"], Method.GET);
                             request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                             request.AddHeader("Channelid", ChannelID);
                             request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
@@ -4075,10 +4075,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 responseCode = ResponseCode.EmailIsNullOrEmpty;
                                 return kNETPayment;
                             }
-
-                            //Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                            //Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
-
+                            
                             if (number == null)
                             {
                                 number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 8 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
@@ -4092,6 +4089,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                             servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
+                            AmountWithVat = amount;
+                            //--check If the MSISDN --------------
+
                         }
                         catch (Exception ex)
                         {

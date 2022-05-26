@@ -513,6 +513,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (string.IsNullOrWhiteSpace(Amount))
+                Amount = "0";
             KNETPaymentResults = RegisterCCWVerify.KNETPayment(regId, MSISDN, Process, decimal.Parse(Amount), out responseCode);
             if (responseCode == ResponseCode.WaitingPaymentIdentification)
             {

@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;

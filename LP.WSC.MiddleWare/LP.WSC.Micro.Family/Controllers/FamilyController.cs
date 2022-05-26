@@ -1003,15 +1003,16 @@ namespace LP.WSC.Micro.Family.Controllers
         [APIResponse(-7126, "User has Pending Plans.")]
         [APIResponse(-27, "Please call login first.")]
         #endregion
+
         [Route("SaveSelectedPlan")]
         [HttpPost]
-        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes, string ProductCode)
+        public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs);
             param.Add("PromotionCodes", PromotionCodes);
-            param.Add("ProductCode", ProductCode);
+           
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1020,7 +1021,7 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes, ProductCode);
+                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilySaveSelectedPlan");
                     }

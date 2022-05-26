@@ -491,7 +491,7 @@ namespace LP.WSC.Micro.Family.V2
             //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
             if (process.ToLower() == "iot")
             {
-                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1&&x.RegId== registration.ID))
+                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == registration.ID))
                 {
                     return responseCode = 14;
                 }
@@ -666,6 +666,8 @@ namespace LP.WSC.Micro.Family.V2
                             SimDetails.BookedNumberID = booked_id;
                         UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_id);
+                        BookedNumber.ProductCode = UserPlan.ProductCode;
                         if (Customeroffers != null)
                         {
                             foreach (var Customeroffer in Customeroffers)
@@ -676,6 +678,10 @@ namespace LP.WSC.Micro.Family.V2
                                 }
                             }
                         }
+                    }
+                    else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
+                    {
+                        oCustomerAgeRange.BookedNumberId = booked_id;
                     }
                 }
                 db.SaveChanges();

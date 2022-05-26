@@ -625,7 +625,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                         if (itemThreshold != null)
                         {
-                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                            int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                             if (AllowedRecurringPayment != 0)
                             {
                                 HttpClientContext.Add("uniqueDeviceId", emailAddresss);
