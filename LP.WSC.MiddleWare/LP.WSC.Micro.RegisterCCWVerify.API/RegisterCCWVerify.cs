@@ -258,21 +258,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard
                         }
-                        if (newCard.response.IsSuccess != true)
-                        {
-                            var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
-                            foreach (var usercreditcard in RegisterdCreditCard)
-                            {
-                                var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
+                        //if (newCard.response.IsSuccess != true)DK-22136
+                        //{
+                        //    var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
+                        //    foreach (var usercreditcard in RegisterdCreditCard)
+                        //    {
+                        //        var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
 
-                                if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
-                                {
+                        //        if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
+                        //        {
 
-                                    responseCode = ResponseCode.Thecardisalreadyinuse;
-                                    return CreditCard;
-                                }
-                            }
-                        }
+                        //            responseCode = ResponseCode.Thecardisalreadyinuse;
+                        //            return CreditCard;
+                        //        }
+                        //    }
+                        //}
                         responseCode = ResponseCode.WaitingPaymentIdentification;
                         CreditCard.HTML_ANSWER = paymentresponse.HTML_ANSWER;
                         CreditCard.OrderID = paymentresponse.orderID;
