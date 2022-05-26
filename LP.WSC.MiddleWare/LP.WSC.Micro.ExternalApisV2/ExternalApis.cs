@@ -2080,7 +2080,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 #endregion ---------Update email in CAS & SRE----------
 
-                if (iSEmailUpdatedInCAS)
+                if (iSEmailUpdatedInCAS || ActiveNumber == null)
                 {
                     // string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
                     NotificationEngine notification = new NotificationEngine();
@@ -2124,8 +2124,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
-
-                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
+                        if (ActiveNumber != null)
+                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
 
                         #endregion ---------Update email in SRE----------
 
@@ -2142,7 +2142,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         if (!productcategory.Contains("Family"))
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID ,newemail = NewEmail, Action_Level = 1 });
                         }
                         else
                         {
@@ -2198,7 +2198,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         #endregion ---------Update email in selfCare DB----------
                     }
-                    else
+                    else if (ActiveNumber != null)
                     {
                         // CAS-Rollback
                         iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, OldEmail);
