@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             result = false;
                             return result;
                         }
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             HttpClientContext.Add("ResponseCode", "CreditCardNotSupportRecurringPayment");
@@ -560,7 +560,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                     if (_threshold.TypeID == 1)
                     {
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
@@ -684,7 +684,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                     else if (BookedNumberForChild.RegId != RegIdForCreditCardHolder && IfHaveAccess != null)
                     {
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);

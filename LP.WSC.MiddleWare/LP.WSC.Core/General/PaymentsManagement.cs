@@ -183,7 +183,7 @@ namespace LP.WSC.Core.General
                 //    paymentgateway.UnRegisterOldCreditCard(oldCreditCard.ID, card.CardId);
                 //}
                 //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(card.CardId);
+                int CheckSupportRecurringPayment = card.CardId != 0 ? paymentgateway.GetCardBlockingById(card.CardId) : 2;
                 if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                 if (oldCreditCard == null) IsDefaultForTopUp = true;
                 if (oldCreditCard == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -320,7 +320,7 @@ namespace LP.WSC.Core.General
             //}
 
             //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-            int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(cardid);
+            int CheckSupportRecurringPayment = cardid != 0 ? paymentgateway.GetCardBlockingById(cardid) : 2;
 
             if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
             if (oldCreditCard == null) IsDefaultForTopUp = true;
@@ -384,7 +384,7 @@ namespace LP.WSC.Core.General
             }
 
             //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-            int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(cardid);
+            int CheckSupportRecurringPayment = cardid != 0 ? paymentgateway.GetCardBlockingById(cardid) : 2; ;
             if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
             if (oldCreditCard == null) IsDefaultForTopUp = true;
             if (oldCreditCard == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;

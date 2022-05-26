@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.ChangePlans.API
+namespace LP.WSC.Micro.ChangePlans.API.V3
 {
     public static class WebApiConfig
     {

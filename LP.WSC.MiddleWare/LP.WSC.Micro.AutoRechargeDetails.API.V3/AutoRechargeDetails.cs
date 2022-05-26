@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     response = 0;
                                     return true;
                                 }
-                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                 if (AllowedRecurringPayment != 0)
                                 {
                                     response = -15;
@@ -264,7 +264,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 if (AutoRechargeStatus == true && Amount != 0)
                                 {
-                                    int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                    int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                     if (AllowedRecurringPayment != 0)
                                     {
                                         response = -15;
@@ -375,7 +375,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             response = -3;
                             return false;
                         }
-                        int AllowedRecurringPayment = paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID);
+                        int AllowedRecurringPayment = CreditCardInformation.CreditID != 0 ? paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             response = -15;

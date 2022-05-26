@@ -990,7 +990,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         //Add Payment on the user selected plan table 
                         UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
                         if (UserPlan != null)
+                        {
                             UserPlan.ServicePayment = servicePayment;
+                            UserPlan.ServicePaymentId = servicePayment.ID;
+                        }
 
                     }
                     db.SaveChanges();
