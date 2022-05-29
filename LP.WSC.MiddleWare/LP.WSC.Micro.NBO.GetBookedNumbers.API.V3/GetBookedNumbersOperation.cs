@@ -740,8 +740,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                             }
                         }
                     }
-
-                    response.Add(bookedNumber);
+                    if (!number.IsMNP || !number.IsHidden)
+                        response.Add(bookedNumber);
                 }
                 //}
                 return response;

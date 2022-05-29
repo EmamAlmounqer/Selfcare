@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.MNP.API
                         Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
                     }
 
-                    if (MNPStatus.MNP_Details.MNPRetryCounter > MNPNumberOfRetries)
+                    if (MNPStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries && MNPStatus.MNPStatusID != (int)eMNPStatus.Rejected && MNPStatus.MNPStatusID != (int)eMNPStatus.Cancel)
                         Result.CanRetry = true;
                     else
                         Result.CanRetry = false;

@@ -6284,24 +6284,27 @@ namespace LP.WSC.Micro.ExternalApis
                             if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
-                                saveplan.PromotionIDs.Trim();
-                                List<string> promolist = saveplan.PromotionIDs.ToStringList();
-                                foreach (string promo in promolist)
+                                ///saveplan.PromotionIDs.Trim();
+                                if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                 {
-                                    PromotionIDs Promotion = new PromotionIDs();
-                                    string[] strList = promo.Split('_');
-
-                                    List<string> PromoDetailsList = new List<string>();
-                                    for (int i = 0; i < strList.Length; i++)
+                                    List<string> promolist = saveplan.PromotionIDs.ToStringList();
+                                    foreach (string promo in promolist)
                                     {
-                                        PromoDetailsList.Add(strList[i].Trim());
-                                    }
-                                    PromotionRequest promoRequest = new PromotionRequest();
-                                    Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    if (PromoDetailsList.Count > 1)
-                                        Promotion.PluginCode = PromoDetailsList[1];
+                                        PromotionIDs Promotion = new PromotionIDs();
+                                        string[] strList = promo.Split('_');
 
-                                    SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                        List<string> PromoDetailsList = new List<string>();
+                                        for (int i = 0; i < strList.Length; i++)
+                                        {
+                                            PromoDetailsList.Add(strList[i].Trim());
+                                        }
+                                        PromotionRequest promoRequest = new PromotionRequest();
+                                        Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        if (PromoDetailsList.Count > 1)
+                                            Promotion.PluginCode = PromoDetailsList[1];
+
+                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                    }
                                 }
                             }
 
