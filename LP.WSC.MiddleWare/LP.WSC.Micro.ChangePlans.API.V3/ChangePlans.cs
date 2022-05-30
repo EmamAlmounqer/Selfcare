@@ -255,7 +255,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     }
                     else
                     {
-                        var lstCustomerServices = customerPlanInfo.CustomerServices.ToList();
+                        var lstCustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceStatus == eSubscriptionStatus.InActive).ToList();
                         foreach (CustomerService item in lstCustomerServices)
                         {
                             if (!servicesList.Any(x => x == item.CurrentServiceID))
