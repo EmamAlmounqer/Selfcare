@@ -255,6 +255,12 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     }
                     else
                     {
+                        var lstCustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceStatus == eSubscriptionStatus.InActive).ToList();
+                        foreach (CustomerService item in lstCustomerServices)
+                        {
+                            if (!servicesList.Any(x => x == item.CurrentServiceID))
+                                servicesList.Add(item.CurrentServiceID);
+                        }
                         Client.ChangeNextPlans(MSISDN, servicesList, null, Convert.ToInt32(ProductCode), 0, promotionRequest, out resultCode);
                     }
                 }
@@ -272,7 +278,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     code = -1;
                     result = resultCode;
                     return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                }               
+                }
             }
         }
 
