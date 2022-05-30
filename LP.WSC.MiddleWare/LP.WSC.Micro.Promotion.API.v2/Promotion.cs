@@ -434,7 +434,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 _IsPromotion = false;
                             }
-                            if (bookednumber != null)
+                            if (bookednumber != null && bookednumber.BookingStatus == 1)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
@@ -449,6 +449,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
                                 promotion.IsPromotion = _IsPromotion;
                             }
+
+                            //CustomersOffers offer = new CustomersOffers
+                            //{
+                            //    BookedNumberId = bookednumber?.ID,
+                            //    RegId = regId,
+                            //    GroupName = null,
+                            //    PromotionId = promocode.PromoID
+                            //};
+                            //db.CustomersOffers.Add(offer);
+                            //db.SaveChanges();
 
                             responseCode = ResponseCode.Success;
 

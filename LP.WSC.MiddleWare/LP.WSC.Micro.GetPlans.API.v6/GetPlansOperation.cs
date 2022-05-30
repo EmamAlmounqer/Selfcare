@@ -42,7 +42,15 @@ namespace LP.WSC.Micro.GetPlans.API
                     MSISDN = ClientContext.Instance["BookedNumber"].Trim();
                 }
             }
-
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.BookingStatus == 1);
+                if (userNumber == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                    return Response;
+                }
+            }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
             Response = getPlansObj.GetCurrentPlans(MSISDN, regId, IncludeExpiredPromo, isIncludePromotion, out responseCode);

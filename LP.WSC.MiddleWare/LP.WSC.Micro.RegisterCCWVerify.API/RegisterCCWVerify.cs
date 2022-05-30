@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 ////////////////////////////////////////////////////////Extra Check If the user try to register credit card already registered for him ////////////////////////////////////////////////////////////////////////////////////////////
                 var newCard = paymentgateway.GetSavedCard(ALIAS, eCardBy.Alias);
-                List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive).ToList();
+                List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive && p.CreditID != 0).ToList();
                 //if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
                 //{
                 //    foreach (var creditcard in RegisterdCreditCard)
@@ -258,21 +258,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard
                         }
-                        //if (newCard.response.IsSuccess != true)DK-22136
-                        //{
-                        //    var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
-                        //    foreach (var usercreditcard in RegisterdCreditCard)
-                        //    {
-                        //        var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
+                        if (newCard.response.IsSuccess != true)
+                        {
+                            var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
+                            foreach (var usercreditcard in RegisterdCreditCard)
+                            {
+                                var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
 
-                        //        if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
-                        //        {
+                                if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
+                                {
 
-                        //            responseCode = ResponseCode.Thecardisalreadyinuse;
-                        //            return CreditCard;
-                        //        }
-                        //    }
-                        //}
+                                    responseCode = ResponseCode.Thecardisalreadyinuse;
+                                    return CreditCard;
+                                }
+                            }
+                        }
                         responseCode = ResponseCode.WaitingPaymentIdentification;
                         CreditCard.HTML_ANSWER = paymentresponse.HTML_ANSWER;
                         CreditCard.OrderID = paymentresponse.orderID;
