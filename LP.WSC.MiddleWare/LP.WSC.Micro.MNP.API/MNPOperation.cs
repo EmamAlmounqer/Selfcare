@@ -172,10 +172,11 @@ namespace LP.WSC.Micro.MNP.API
 
         public MNPStatusResponse CheckStatus(string MSISDN)
         {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             MNPStatusResponse Result = new MNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && /*(x.ReservationStatus == 1 || x.ReservationStatus == 3) &&*/ x.IsMNP == true && x.RegId == regId);
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
@@ -185,7 +186,7 @@ namespace LP.WSC.Micro.MNP.API
                         Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
                     }
 
-                    if (MNPStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries && MNPStatus.MNPStatusID != (int)eMNPStatus.Rejected && MNPStatus.MNPStatusID != (int)eMNPStatus.Cancel)
+                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID== (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
                         Result.CanRetry = true;
                     else
                         Result.CanRetry = false;

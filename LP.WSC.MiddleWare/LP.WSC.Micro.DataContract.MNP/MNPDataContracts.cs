@@ -111,6 +111,8 @@ namespace LP.WSC.Micro.DataContract.MNP
         MNPDonePendingActivation = 11,
         [EnumMember]
         ActivationReceived = 12,
+        [EnumMember]
+        MNPSubmissionFailed = 13,
 
 
     }
