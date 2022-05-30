@@ -420,7 +420,6 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-
                                 promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
                             }
 

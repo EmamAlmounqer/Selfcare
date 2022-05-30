@@ -1931,6 +1931,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         ActivationReceived = 12,
 
+        [EnumMember]
+        MNPSubmissionFailed = 13,
+
 
 
     }
