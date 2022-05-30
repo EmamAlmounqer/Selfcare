@@ -150,7 +150,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3.Controllers
             param.Add("MSISDN", MSISDN);
             param.Add("ID", newID);
             param.Add("PromotionIDs", PromotionCodes);
-
+            param.Add("ProductCode", ProductCode);
             var outParam = new Dictionary<string, object>();
             ChangePlanResponse boolResult = new ChangePlanResponse();
             WebAPIResponse faildresponse;

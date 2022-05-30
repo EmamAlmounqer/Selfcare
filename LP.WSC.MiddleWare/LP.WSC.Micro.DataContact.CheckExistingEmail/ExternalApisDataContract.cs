@@ -2526,4 +2526,86 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int? PlanPaymentTransactionId { set; get; }
     }
+
+
+
+    public class UpdateUserIdentityResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UserIdentitys
+    {
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public string IDNumber { get; set; }
+        [DataMember]
+        public Nullable<int> IDType { get; set; }
+        [DataMember]
+        public string FirstName { get; set; }
+        [DataMember]
+        public string SecondName { get; set; }
+        [DataMember]
+        public string ThirdName { get; set; }
+        [DataMember]
+        public string LastName { get; set; }
+        [DataMember]
+        public string NationalityID { get; set; }
+        [DataMember]
+        public string NationalityName { get; set; }
+        [DataMember]
+        public DateTime? DateOfBirth { get; set; }
+        [DataMember]
+        public DateTime? ExpiryDate { get; set; }
+        [DataMember]
+        public int? Gender { get; set; }
+        [DataMember]
+        public string PACINumber { get; set; }
+        [DataMember]
+        public string ContactNumber { get; set; }
+        [DataMember]
+        public int? Provider { get; set; }
+        [DataMember]
+        public string Channel { get; set; }
+        [DataMember]
+        public IdentityAddress IdentityAddress { get; set; }
+
+        [DataMember]
+        public List<Documents> Documents { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class IdentityAddress
+    {
+        [DataMember]
+        public int GovernorateID { get; set; }
+        [DataMember]
+        public int AreaID { get; set; }
+        [DataMember]
+        public string Area { get; set; }
+        [DataMember]
+        public string Block { get; set; }
+        [DataMember]
+        public string Street { get; set; }
+        [DataMember]
+        public string Building { get; set; }
+        [DataMember]
+        public string Floor { get; set; }
+        [DataMember]
+        public string Direction { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Documents
+    {
+        [DataMember]
+        public int TypeID { get; set; }
+        [DataMember]
+        public string Base64String { get; set; }
+    }
 }
