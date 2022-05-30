@@ -1245,7 +1245,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId, int code, string message,string IMSI , bool IsEsim)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool IsEsim)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1257,9 +1257,6 @@ namespace LP.WSC.Micro.ExternalApis
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
                     UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
                     UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
-                    ClientContext.Instance.Add("RegId", UpdateBookedNumberStatus.RegId.ToString());
-                    HttpClientContext.Add("RegId", UpdateBookedNumberStatus.RegId);
-
                     switch (statusId)
                     {
                         case 2:
@@ -1326,17 +1323,26 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "ActivationReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.ActivationState = 1;
-                            if(!string.IsNullOrEmpty(IMSI) || IsEsim)
+                            if (!string.IsNullOrEmpty(IMSI) || IsEsim)
                             {
-                                ESimDetails NewSIM = new ESimDetails()
+                                var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
+                                if (ESimDetails == null)
                                 {
-                                    IMSI = IMSI,
-                                    IsESIM = IsEsim,
-                                    BookedNumberID = UpdateBookedNumberStatus.ID,
-                                    RegID = UpdateBookedNumberStatus.RegId ?? 0,
-                                    IsValid = true
-                                };
-                                db.ESimDetails.Add(NewSIM);
+                                    ESimDetails NewSIM = new ESimDetails()
+                                    {
+                                        IMSI = IMSI,
+                                        IsESIM = IsEsim,
+                                        BookedNumberID = UpdateBookedNumberStatus.ID,
+                                        RegID = UpdateBookedNumberStatus.RegId ?? 0,
+                                        IsValid = true
+                                    };
+                                    db.ESimDetails.Add(NewSIM);
+                                }
+                                else
+                                {
+                                    ESimDetails.IMSI = IMSI;
+                                    ESimDetails.IsESIM = IsEsim;
+                                }
                                 db.SaveChanges();
                             }
 

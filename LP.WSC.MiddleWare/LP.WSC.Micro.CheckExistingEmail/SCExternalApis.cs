@@ -3364,7 +3364,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public void MNPStatus(string MSISDN, int statusId,int code , string message , string IMSI, bool IsEsim)
+        public void MNPStatus(string MSISDN, int statusId,int code , string message, string IMSI, bool IsEsim)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
