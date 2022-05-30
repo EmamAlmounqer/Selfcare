@@ -14,6 +14,8 @@ using LP.WSC.Core;
 using System.ServiceModel;
 using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.POPlanServices;
+using System.Configuration;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
@@ -439,12 +441,72 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
 
+            //--------------Check If A canceld Or expired Paied For the Customer ----------------------
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && x.ReservationStatus != (int)ReservationType.Termination).OrderByDescending(y=>y.ReservationTime).FirstOrDefault();
+            if (paidNumber != null)
+            {
+                if (paidNumber.IsMNP)
+                {
+                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                    foreach (var item in prefixesList)
+                    {
+                        dict.Add(item[0], item[1]);
+                    }
+
+                    string MSISDNWithoutCountry = paidNumber.BookedNumber;
+
+                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                    }
+
+                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[paidNumber.BookedNumber[3].ToString()]);
+                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                    if ((decimal)accountVerification.CurrentBalance == 0)
+                    {
+                        booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                        booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                        VanityLevels vanitylevels = new VanityLevels();
+                        vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == booked_numbers.VanityLevelId);
+                        string commitPeriod = "";
+                        commitPeriod = vanitylevels.CommitPeriod;
+                        booked_numbers.CommitReservationTime = DateTime.Now;
+                        DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                        booked_numbers.BookingExpiryDate = commitexpiryDate;
+                        booked_numbers.ProductCode = paidNumber.ProductCode;
+                    }
+                }
+                else
+                {
+                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                    VanityLevels vanitylevels = new VanityLevels();
+
+                    string commitPeriod = "";
+                    commitPeriod = vanityDetails.CommitPeriod;
+                    booked_numbers.CommitReservationTime = DateTime.Now;
+                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                    booked_numbers.BookingExpiryDate = commitexpiryDate;
+                    booked_numbers.ProductCode = paidNumber.ProductCode;
+                }
+
+            }
+
+
+
             db.Booked_Numbers.Add(booked_numbers);
             Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
 
             if (UserRegistration.ProductCode == null)
             {
-               var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ??null);
+                var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
             }
 

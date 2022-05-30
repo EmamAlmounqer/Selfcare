@@ -1245,7 +1245,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId, int code, string message)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message,string IMSI , bool IsEsim)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1326,6 +1326,21 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "ActivationReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.ActivationState = 1;
+                            if(!string.IsNullOrEmpty(IMSI) || IsEsim)
+                            {
+                                ESimDetails NewSIM = new ESimDetails()
+                                {
+                                    IMSI = IMSI,
+                                    IsESIM = IsEsim,
+                                    BookedNumberID = UpdateBookedNumberStatus.ID,
+                                    RegID = UpdateBookedNumberStatus.RegId ?? 0,
+                                    IsValid = true
+                                };
+                                db.ESimDetails.Add(NewSIM);
+                                db.SaveChanges();
+                            }
+
+                            //------------------------
                             break;
                         case 13:
                             HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");

@@ -285,6 +285,65 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         {
                                             MNPBookedNumber.MNPDetailsID = mnpdetails.Id;
                                         }
+
+                                        //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && x.ReservationStatus != (int)ReservationType.Termination && x.VanityLevelId == 0);
+                                        if (paidNumber != null)
+                                        {
+                                            if (paidNumber.IsMNP)
+                                            {
+                                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                foreach (var item in prefixesList)
+                                                {
+                                                    dict.Add(item[0], item[1]);
+                                                }
+
+                                                string MSISDNWithoutCountry = paidNumber.BookedNumber;
+
+                                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                {
+                                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                }
+
+                                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[paidNumber.BookedNumber[3].ToString()]);
+                                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                                if ((decimal)accountVerification.CurrentBalance == 0)
+                                                {
+                                                    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                                    VanityLevels vanitylevels = new VanityLevels();
+                                                    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                    string commitPeriod = "";
+                                                    commitPeriod = vanitylevels.CommitPeriod;
+                                                    MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+
+                                                }
+                                            }
+                                            else
+                                            {
+                                                MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                                VanityLevels vanitylevels = new VanityLevels();
+                                                vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                string commitPeriod = "";
+                                                commitPeriod = vanitylevels.CommitPeriod;
+                                                MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                            }
+                                        }
+                                        //-------------------------------------------------------------------------------------------------------------------
                                         db.Booked_Numbers.Add(MNPBookedNumber);
                                         if (process == "family_new_email_onboarding")
                                         {

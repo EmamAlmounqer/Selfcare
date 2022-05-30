@@ -17,6 +17,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Text.RegularExpressions;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -176,7 +177,7 @@ namespace LP.WSC.Micro.MNP.API
             MNPStatusResponse Result = new MNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && /*(x.ReservationStatus == 1 || x.ReservationStatus == 3) &&*/ x.IsMNP == true && x.RegId == regId);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && /*(x.ReservationStatus == 1 || x.ReservationStatus == 3) &&*/ x.IsMNP == true && x.RegId == regId);
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
@@ -186,7 +187,7 @@ namespace LP.WSC.Micro.MNP.API
                         Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
                     }
 
-                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID== (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
+                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
                         Result.CanRetry = true;
                     else
                         Result.CanRetry = false;
@@ -284,6 +285,62 @@ namespace LP.WSC.Micro.MNP.API
                                     MNPBookedNumber.Email = UserRegistration.Email;
                                 }
 
+                                //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
+                                Booked_Numbers paidNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && x.ReservationStatus != (int)ReservationType.Termination && x.VanityLevelId == 0);
+                                if (paidNumber != null)
+                                {
+                                    if (paidNumber.IsMNP)
+                                    {
+                                        string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                        Dictionary<string, string> dict = new Dictionary<string, string>();
+                                        foreach (var item in prefixesList)
+                                        {
+                                            dict.Add(item[0], item[1]);
+                                        }
+
+                                        string MSISDNWithoutCountry = paidNumber.BookedNumber;
+
+                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                        {
+                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                        }
+
+                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[paidNumber.BookedNumber[3].ToString()]);
+                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                        if ((decimal)accountVerification.CurrentBalance == 0)
+                                        {
+                                            MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                            MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                            VanityLevels vanitylevels = new VanityLevels();
+                                            vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                            string commitPeriod = "";
+                                            commitPeriod = vanitylevels.CommitPeriod;
+                                            MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                            DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                            MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+
+                                        }
+                                    }
+                                    else
+                                    {
+                                        MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                        MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                        VanityLevels vanitylevels = new VanityLevels();
+                                        vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                        string commitPeriod = "";
+                                        commitPeriod = vanitylevels.CommitPeriod;
+                                        MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                        DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                        MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                    }
+                                }
+                                //-------------------------------------------------------------------------------------------------------------------
 
                                 db.Booked_Numbers.Add(MNPBookedNumber);
                                 db.SaveChanges();
