@@ -3363,8 +3363,8 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
-        public void MNPStatus(string MSISDN, int statusId,int code , string message, string IMSI, bool IsEsim)
+        
+        public void MNPStatus(string MSISDN, int statusId,int code , string message, string IMSI, bool? IsEsim = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3376,7 +3376,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    opration.MNPStatus(MSISDN, statusId , code,  message, IMSI, IsEsim);
+                    opration.MNPStatus(MSISDN, statusId , code,  message, IMSI, IsEsim ?? false);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "MNPStatus");
                     //return returnParam;
