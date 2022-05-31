@@ -1535,6 +1535,7 @@ namespace LP.WSC.Micro.Activation.API
                                     if (isPlansPaid)
                                     {
                                         UserCommitNumber.ActivationState = 1;
+                                        
                                         db.SaveChanges();
                                         absherToken = CheckIdentity.AbsherToken;
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));

@@ -2142,7 +2142,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         if (!productcategory.Contains("Family"))
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID ,newemail = NewEmail, Action_Level = 1 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
                         }
                         else
                         {
@@ -2884,11 +2884,11 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(UserRegistrationDetails.ProductCode)))
                 {
-                    AccountType = "Family Account";
+                    AccountType = "Main Account";
                 }
                 else
                 {
-                    AccountType = "Main Account";
+                    AccountType = "Family Account";
                 }
 
                 AccountCreated.OnboardingItemType = "Account Created";

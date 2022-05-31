@@ -285,6 +285,68 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         {
                                             MNPBookedNumber.MNPDetailsID = mnpdetails.Id;
                                         }
+
+                                        //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus!=1).OrderByDescending(x=>x.ReservationStatus).FirstOrDefault();
+                                        if (paidNumber != null)
+                                        {
+                                            //if (paidNumber.IsMNP)
+                                            //{
+                                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                foreach (var item in prefixesList)
+                                                {
+                                                    dict.Add(item[0], item[1]);
+                                                }
+
+                                                string MSISDNWithoutCountry = MNPBookedNumber.BookedNumber;
+
+                                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                {
+                                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                }
+
+                                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MNPBookedNumber.BookedNumber[3].ToString()]);
+                                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                                if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                    accountVerification.CurrentBalance = 0.0;
+
+                                                if ((decimal)accountVerification.CurrentBalance == 0)
+                                                {
+                                                    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                                    VanityLevels vanitylevels = new VanityLevels();
+                                                    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                    string commitPeriod = "";
+                                                    commitPeriod = vanitylevels.CommitPeriod;
+                                                    MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+
+                                                }
+                                            //}
+                                            //else
+                                            //{
+                                            //    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                            //    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                            //    VanityLevels vanitylevels = new VanityLevels();
+                                            //    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                            //    string commitPeriod = "";
+                                            //    commitPeriod = vanitylevels.CommitPeriod;
+                                            //    MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                            //    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                            //    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                            //    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                            //}
+                                        }
+                                        //-------------------------------------------------------------------------------------------------------------------
                                         db.Booked_Numbers.Add(MNPBookedNumber);
                                         if (process == "family_new_email_onboarding")
                                         {
@@ -322,7 +384,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                         if (process == "family_same_email_onboarding")
                                         {
-                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
+                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                             if (UserplansDetails != null )
                                             {
@@ -528,7 +590,8 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                     eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
 
-
+                    if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                        accountVerification.CurrentBalance = 0;
                     Result.Amount = accountVerification.CurrentBalance;
                     Result.OperatorName = donor.CompanyName;
                     Result.OperatorId = donor.CompanyID.ToString();

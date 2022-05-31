@@ -129,6 +129,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult BlockSIM(string MSISDN, bool block);
 
+        [OperationContract]
+        UpdateUserIdentityResponse UpdateUserIdentity(UserIdentitys UserIdentity);
+
 
     }
 }

@@ -14,6 +14,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.MNPIntegration;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -247,14 +248,38 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 {
                                     MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
                                 }
-
+                                string donorID = string.Empty;
                                 List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                 var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
+
+
+                                MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                if (broadcast.recipientId != null)
+                                {
+                                    donorID = broadcast.recipientId;
+                                    string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                    var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                    Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                    foreach (var item in mappingList)
+                                    {
+                                        mapDict.Add(item[0], item[1]);
+                                    }
+                                    donorID = mapDict[donorID];
+                                    donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                }
+                                else
+                                {
+                                    donorID = donor.DonorId.ToString();
+                                }
+
+
                                 eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
 
                                 if (accountVerification.MobileType == "PostPaid")
                                 {
                                     Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                        Response.OutstandingAmount = 0;
 
                                     if (!Response.IsNumberPaid)
                                     {

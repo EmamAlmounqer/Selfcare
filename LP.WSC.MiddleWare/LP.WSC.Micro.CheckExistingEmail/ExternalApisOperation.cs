@@ -1245,7 +1245,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId, int code, string message)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool IsEsim)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1257,7 +1257,6 @@ namespace LP.WSC.Micro.ExternalApis
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
                     UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
                     UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
-
                     switch (statusId)
                     {
                         case 2:
@@ -1287,10 +1286,12 @@ namespace LP.WSC.Micro.ExternalApis
                         case 7:
                             HttpClientContext.Add("ResponseCode", "SendSMS");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
                             break;
                         case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
                             break;
                         case 9:
                             HttpClientContext.Add("ResponseCode", "SMSNotReceived");
@@ -1299,6 +1300,7 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
                                 UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                UpdateBookedNumberStatus.ActivationState = null;
                             }
                             else
                             {
@@ -1306,6 +1308,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                                 UpdateBookedNumberStatus.BookingStatus = 0;
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
                             break;
                         case 10:
@@ -1321,13 +1324,38 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "ActivationReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.ActivationState = 1;
+                            if (!string.IsNullOrEmpty(IMSI) || IsEsim)
+                            {
+                                var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
+                                if (ESimDetails == null)
+                                {
+                                    ESimDetails NewSIM = new ESimDetails()
+                                    {
+                                        IMSI = IMSI,
+                                        IsESIM = IsEsim,
+                                        BookedNumberID = UpdateBookedNumberStatus.ID,
+                                        RegID = UpdateBookedNumberStatus.RegId ?? 0,
+                                        IsValid = true
+                                    };
+                                    db.ESimDetails.Add(NewSIM);
+                                }
+                                else
+                                {
+                                    ESimDetails.IMSI = IMSI;
+                                    ESimDetails.IsESIM = IsEsim;
+                                    ESimDetails.IsValid = true;
+                                }
+                                db.SaveChanges();
+                            }
+
+                            //------------------------
                             break;
                         case 13:
                             HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
                             {
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Pending;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
                                 UpdateBookedNumberStatus.ActivationState = null;
                                 UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
@@ -1337,6 +1365,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                                 UpdateBookedNumberStatus.BookingStatus = 0;
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
                             break;
                         default:
