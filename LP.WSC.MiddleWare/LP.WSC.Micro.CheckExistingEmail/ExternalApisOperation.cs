@@ -1300,6 +1300,7 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
                                 UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                UpdateBookedNumberStatus.ActivationState = null;
                             }
                             else
                             {
