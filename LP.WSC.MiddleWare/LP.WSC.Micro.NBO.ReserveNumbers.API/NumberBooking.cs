@@ -512,6 +512,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
             }
+            else if(UserRegistration.ProductCode != booked_numbers.ProductCode)
+            {
+                UserRegistration.ProductCode = booked_numbers.ProductCode;
+            }
 
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
@@ -524,6 +528,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
 
                 SavedPlan.BookedNumberId = booked_numbers.ID;
+                if (SavedPlan.ProductCode != null)
+                {
+                    UserRegistration.ProductCode = SavedPlan.ProductCode;
+                    booked_numbers.ProductCode= SavedPlan.ProductCode;
+                }
                 if (SavedPlan.IsPlanPaid)
                 {
                     DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);

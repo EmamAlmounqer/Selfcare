@@ -473,6 +473,13 @@ namespace LP.WSC.Micro.UserIdentity.API
                                     age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
                                 Result.Age = age.ToString();
 
+                            if(!checkEligibility.IsEligible)
+                            {
+                                Result.ResponseCode = checkEligibility.ResponseCode;
+                                Result.ResponseMessage = checkEligibility.ResponseMessage;
+
+                            }
+
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }

@@ -280,56 +280,58 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
                                         };
 
-                                        MNP_Details mnpdetails = db.MNP_Details.OrderByDescending(x=>x.SubmitDate).FirstOrDefault(x => x.MNPNumber == MNPNumber);
+                                        MNP_Details mnpdetails = db.MNP_Details.OrderByDescending(x => x.SubmitDate).FirstOrDefault(x => x.MNPNumber == MNPNumber);
                                         if (mnpdetails != null)
                                         {
                                             MNPBookedNumber.MNPDetailsID = mnpdetails.Id;
                                         }
 
                                         //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
-                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus!=1).OrderByDescending(x=>x.ReservationStatus).FirstOrDefault();
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
                                         if (paidNumber != null)
                                         {
                                             //if (paidNumber.IsMNP)
                                             //{
-                                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                            string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                            var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
 
-                                                Dictionary<string, string> dict = new Dictionary<string, string>();
-                                                foreach (var item in prefixesList)
-                                                {
-                                                    dict.Add(item[0], item[1]);
-                                                }
+                                            Dictionary<string, string> dict = new Dictionary<string, string>();
+                                            foreach (var item in prefixesList)
+                                            {
+                                                dict.Add(item[0], item[1]);
+                                            }
 
-                                                string MSISDNWithoutCountry = MNPBookedNumber.BookedNumber;
+                                            string MSISDNWithoutCountry = MNPBookedNumber.BookedNumber;
 
-                                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
-                                                {
-                                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                                }
+                                            if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                            {
+                                                MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                            }
 
-                                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MNPBookedNumber.BookedNumber[3].ToString()]);
-                                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                            List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                            var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MNPBookedNumber.BookedNumber[3].ToString()]);
+                                            eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
 
-                                                if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                    accountVerification.CurrentBalance = 0.0;
+                                            if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                accountVerification.CurrentBalance = 0.0;
 
-                                                if ((decimal)accountVerification.CurrentBalance == 0)
-                                                {
-                                                    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
-                                                    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+                                            if ((decimal)accountVerification.CurrentBalance == 0)
+                                            {
+                                                MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
 
-                                                    VanityLevels vanitylevels = new VanityLevels();
-                                                    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
-                                                    string commitPeriod = "";
-                                                    commitPeriod = vanitylevels.CommitPeriod;
-                                                    MNPBookedNumber.CommitReservationTime = DateTime.Now;
-                                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                                                    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
-                                                    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                                VanityLevels vanitylevels = new VanityLevels();
+                                                vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                string commitPeriod = "";
+                                                commitPeriod = vanitylevels.CommitPeriod;
+                                                MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                                if (UserRegistration.ProductCode != null && UserRegistration.ProductCode != paidNumber.ProductCode)
+                                                    UserRegistration.ProductCode = paidNumber.ProductCode;
 
-                                                }
+                                            }
                                             //}
                                             //else
                                             //{
@@ -379,19 +381,19 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         }
                                         db.SaveChanges();
 
-                                       
+
 
                                         //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                         if (process == "family_same_email_onboarding")
                                         {
                                             UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
-                                            if (UserplansDetails != null )
+                                            if (UserplansDetails != null)
                                             {
 
 
 
-                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus==0);
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0);
                                                 if (!IsNumberExpired)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
@@ -549,7 +551,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                         return Result;
                     }
 
-                    
+
 
 
                     string MSISDN_To_Send = MSISDN.Remove(0, 3);
@@ -562,7 +564,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                         dict.Add(item[0], item[1]);
                     }
 
-                    
+
 
 
 
@@ -602,18 +604,18 @@ namespace LP.WSC.Micro.MNP.V2.API
                     //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     //if (number != null)
                     //{
-                        var mnp_details = new MNP_Details()
-                        {
-                            SubmitDate = DateTime.Now,
-                            Operator = donor.CompanyName,
-                            MNPRetryCounter=0,
-                            MNPNumber= MSISDN
+                    var mnp_details = new MNP_Details()
+                    {
+                        SubmitDate = DateTime.Now,
+                        Operator = donor.CompanyName,
+                        MNPRetryCounter = 0,
+                        MNPNumber = MSISDN
 
-                        };
-                        db.MNP_Details.Add(mnp_details);
-                        db.SaveChanges();
-                        //number.MNPDetailsID = mnp_details.Id;
-                        //db.SaveChanges();
+                    };
+                    db.MNP_Details.Add(mnp_details);
+                    db.SaveChanges();
+                    //number.MNPDetailsID = mnp_details.Id;
+                    //db.SaveChanges();
                     //}
 
 
@@ -633,6 +635,6 @@ namespace LP.WSC.Micro.MNP.V2.API
             }
         }
 
-      
+
     }
 }

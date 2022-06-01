@@ -56,6 +56,10 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         public string IdNumber { set; get; }
         [DataMember]
         public string Age { set; get; }
+        [DataMember]
+        public string ResponseCode { set; get; }
+        [DataMember]
+        public string ResponseMessage { set; get; }
     }
 
     [Serializable]
