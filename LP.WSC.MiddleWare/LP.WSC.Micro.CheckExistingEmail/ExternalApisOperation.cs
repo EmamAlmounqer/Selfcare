@@ -1300,6 +1300,7 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
                                 UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                UpdateBookedNumberStatus.ActivationState = null;
                             }
                             else
                             {
@@ -1342,6 +1343,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 {
                                     ESimDetails.IMSI = IMSI;
                                     ESimDetails.IsESIM = IsEsim;
+                                    ESimDetails.IsValid = true;
                                 }
                                 db.SaveChanges();
                             }
