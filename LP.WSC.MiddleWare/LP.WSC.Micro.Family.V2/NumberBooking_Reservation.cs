@@ -682,6 +682,7 @@ namespace LP.WSC.Micro.Family.V2
                     else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
                     {
                         oCustomerAgeRange.BookedNumberId = booked_id;
+                        UserPlan.BookedNumberId = booked_id;
                     }
                 }
                 db.SaveChanges();
