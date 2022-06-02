@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.Family.V2
                             }
 
                             result.Response = validationMsg[ResponseCode.registeredEmail].Result;
-                            return result; 
+                            return result;
 
                         }
 
@@ -920,7 +920,8 @@ namespace LP.WSC.Micro.Family.V2
                                                 ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                            oBooked_Numbers.ProductCode = productCode;
+                                            if (oBooked_Numbers != null)
+                                                oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             //vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
@@ -1024,7 +1025,7 @@ namespace LP.WSC.Micro.Family.V2
             catch (Exception)
             {
                 booleanResult Results = new booleanResult();
-                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return Results;
             }
         }
