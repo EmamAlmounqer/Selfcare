@@ -264,7 +264,7 @@ namespace LP.WSC.Micro.Product.API
                             else
                             {
                                 product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
-                                registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                                registration.ProductCode = product.ProductCode.ToString();
                             }
                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
                             //registration.ProductCode = product.ProductCode.ToString();
