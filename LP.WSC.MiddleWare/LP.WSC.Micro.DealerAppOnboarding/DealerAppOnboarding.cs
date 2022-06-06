@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                     if (UserReg != null)
                     {
-                        Booked_Numbers bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                        Booked_Numbers bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         var paymentgateway = new PaymentGateWayAPIs();
 
                         #region "Mobile App Flag"
@@ -218,7 +218,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             Dictionary<string, string> _PromoDetails = new Dictionary<string, string>();
 
 
-                            numbers = db.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                            numbers = db.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber)).ToList<Booked_Numbers>();
                             accesses = db.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
                             IsUserHasActiveNumber = db.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                             List<ESimDetails> _esimDetails = db.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
@@ -1031,7 +1031,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     return new List<DataContact.DealerAppOnboarding.BookedNumber>();
                 }
 
-                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber)).ToList<Booked_Numbers>();
                 accesses = context.Access/*.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog")*/.Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
 
                 POPlanServices clientPoplan = new POPlanServices();
@@ -1253,7 +1253,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 try
                 {
-                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
 
                     if (bookednumbers != null)
                     {
@@ -1639,7 +1639,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                                 }
 
-                               
+
                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registrationTbl.ID).ToList();
                                 if (Customeroffer != null && Customeroffer.Count > 0)
                                 {
@@ -2499,7 +2499,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
 
-                    Booked_Numbers number = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && x.RegId == registrationTbl.ID && x.ReservationStatus == 1).OrderByDescending(x => x.ReservationTime).FirstOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).OrderByDescending(x => x.ReservationTime).FirstOrDefault();
 
                     if (number != null)
                     {
@@ -2550,7 +2550,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 //string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
-                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 // var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
@@ -2631,7 +2631,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         #endregion
 
                         #region ---------------- members ------------------
-                        const int resType = (int)ReservationType.initial;
+                        //const int resType = (int)ReservationType.initial;
                         const int commitResType = (int)ReservationType.commit;
                         bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
                         #endregion
@@ -2639,7 +2639,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         if (booked_numbers != null && !paymentProcessed)
                         {
                             #region ----------------- if reservation status is initial ------------------
-                            if (booked_numbers.ReservationStatus == resType)
+                            if (booked_numbers.ReservationStatus == (int)ReservationType.initial  || booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                             {
                                 #region ----------------- if number is free committed directly --------------------
                                 Commit(booked_numbers, regId, db, out MSISDN);
@@ -2730,7 +2730,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             DateTime commitexpiryDate = Intervalfun(commitPeriod);
             booked_numbers.CommitReservationTime = DateTime.Now;
             booked_numbers.BookingStatus = 0;
-            booked_numbers.ReservationStatus = (int)ReservationType.commit;
+            if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+                booked_numbers.ReservationStatus = (int)ReservationType.commitToChangeNumber;
+            else
+                booked_numbers.ReservationStatus = (int)ReservationType.commit;
             if (booked_numbers.ProductCode == "7")
                 booked_numbers.ServicePaymentId = 7138;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
@@ -3136,7 +3139,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial|| x.ReservationStatus == (int)ReservationType.commit|| x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;
@@ -3918,7 +3921,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     int regId = user.ID;
 
                     ServicePayment servicePayment = null;
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber|| p.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                     if (number != null)
                     {
                         using (PaymentGateWayAPIs Client = new PaymentGateWayAPIs())
@@ -3954,7 +3957,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 //    number.ServicePaymentId = servicePayment.ID;
                                 //}
 
-                                if (number.ServicePayment == null || number.ReservationStatus != (int)ReservationType.commit)
+                                if (number.ServicePayment == null || (number.ReservationStatus != (int)ReservationType.commit || number.ReservationStatus != (int)ReservationType.commitToChangeNumber))
                                 {
                                     number.ServicePaymentId = servicePayment.ID;
                                 }
@@ -4531,7 +4534,97 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         }
 
 
+        public booleanResult ReserveNumberforChangeOwner(string MSISDN, string Email, out int responseCode)
+        {
+            booleanResult RandomNumbersResponseobj = new booleanResult();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
 
+            using (WSCEntities db = new WSCEntities())
+            {
+                var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (registrationTbl != null)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    if (bookednumber != null)
+                    {
+                        POPlanServices client = new POPlanServices();
+                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+
+                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+
+                        string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                        Booked_Numbers RandomNumbers = new Booked_Numbers();
+                        RandomNumbers.RegId = registrationTbl.ID;
+                        RandomNumbers.BookedNumber = MSISDN;
+                        RandomNumbers.ReservationTime = DateTime.Now;
+                        RandomNumbers.ReservationStatus = (int)ReservationType.InitialToChangeNumber;
+                        RandomNumbers.BookingStatus = 0;
+                        RandomNumbers.NumberBookingCode = bookingCode;
+                        RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+                        RandomNumbers.Email = Email;
+                        RandomNumbers.UserIP = "10.10.10.10";
+                        RandomNumbers.VanityLevelId = bookednumber.VanityLevelId;
+                        RandomNumbers.Language = "en";
+                        RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        RandomNumbers.IsPrimary = true;
+                        db.Booked_Numbers.Add(RandomNumbers);
+                        db.SaveChanges();
+                        responseCode = 0;
+
+                        #region Update Plan
+                        var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registrationTbl.ID);
+
+                        if (SavedPlan != null)
+                        {
+
+                            SavedPlan.BookedNumberId = RandomNumbers.ID;
+                            if (SavedPlan.IsPlanPaid)
+                            {
+                                DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+                                RandomNumbers.BookingExpiryDate = commitexpiryDateWithPromo;
+
+                            }
+                            db.SaveChanges();
+
+                        }
+
+
+                        List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registrationTbl.ID).ToList();
+                        if (Customeroffer != null && Customeroffer.Count > 0)
+                        {
+                            Customeroffer.ForEach(x => x.BookedNumberId = RandomNumbers.ID);
+                            db.SaveChanges();
+                        }
+                        #endregion
+
+                        return RandomNumbersResponseobj;
+                    }
+
+
+                    else
+                    {
+                        responseCode = -1;
+                        return RandomNumbersResponseobj;
+                    }
+
+
+                }
+                else
+                {
+                    responseCode = -3;
+                    return RandomNumbersResponseobj;
+                }
+
+
+            }
+
+
+
+        }
     }
 }
 

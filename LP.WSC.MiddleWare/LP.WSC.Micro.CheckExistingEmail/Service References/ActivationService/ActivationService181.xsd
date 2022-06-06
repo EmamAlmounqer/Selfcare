@@ -1,15 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+  <xs:complexType name="ArrayOfProductCatalog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProductCatalog" nillable="true" type="tns:ProductCatalog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProductCatalog" nillable="true" type="tns:ArrayOfProductCatalog" />
+  <xs:complexType name="ProductCatalog">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q1:BrandsEnum" />
+      <xs:element minOccurs="0" name="Description_AR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description_EN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name_AR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name_EN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceVATIncluded" type="xs:decimal" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="QuikPlusProductType" type="q2:QuikPlusProductType" />
+      <xs:element minOccurs="0" name="STCCProductCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionManagementId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionTypeId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductCatalog" nillable="true" type="tns:ProductCatalog" />
+  <xs:complexType name="FingerPrint">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DeviceId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="FP_Type" type="q3:FP_Type" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="FingerPosition" type="q4:FingerPosition" />
+      <xs:element minOccurs="0" name="FingerPrintText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsDiplomatic" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSematiOTPUsed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NFIQValue" type="xs:int" />
+      <xs:element minOccurs="0" name="SematiOTP" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FingerPrint" nillable="true" type="tns:FingerPrint" />
+  <xs:complexType name="SematiLoginRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Fingerprint" nillable="true" type="tns:FingerPrint" />
+      <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SematiLoginRequest" nillable="true" type="tns:SematiLoginRequest" />
   <xs:complexType name="ActivationRequest">
     <xs:sequence>
-      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ActivationPackageServiceDetails" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ActivationPackageServiceDetails" nillable="true" type="q5:ArrayOfstring" />
       <xs:element minOccurs="0" name="ActivationPlanCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ActivationProcessId" type="xs:int" />
-      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="ActivationSource" type="q2:ActivationSource" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="ActivationSource" type="q6:ActivationSource" />
       <xs:element minOccurs="0" name="BundleVoucherCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DealerAppOnboardedDetailsDTO" nillable="true" type="tns:DealerAppOnboardedDetailsDTO" />
       <xs:element minOccurs="0" name="FamilyMemberMSISDN" nillable="true" type="xs:string" />
@@ -22,17 +66,17 @@
       <xs:element minOccurs="0" name="IsRequesterFBO" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsWalletDeductionEnabled" type="xs:boolean" />
       <xs:element minOccurs="0" name="KitID" nillable="true" type="xs:string" />
-      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q3:EngineLanguage" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q7:EngineLanguage" />
       <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="LocationID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
-      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q4:MNPPortIn" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q8:MNPPortIn" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PUK" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PlanVoucherNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PortInRequest" nillable="true" type="tns:PortInRequest" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
-      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="RatePlan" type="q5:VirginSubscriptionType" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="RatePlan" type="q9:VirginSubscriptionType" />
       <xs:element minOccurs="0" name="RechargeAmount" type="xs:int" />
       <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ReferralCode" nillable="true" type="xs:string" />
@@ -105,23 +149,10 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="FileContent" nillable="true" type="xs:base64Binary" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
-      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Type" type="q6:DocumentType" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Type" type="q10:DocumentType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Document" nillable="true" type="tns:Document" />
-  <xs:complexType name="FingerPrint">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="DeviceId" nillable="true" type="xs:string" />
-      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="FP_Type" type="q7:FP_Type" />
-      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="FingerPosition" type="q8:FingerPosition" />
-      <xs:element minOccurs="0" name="FingerPrintText" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="IsDiplomatic" type="xs:boolean" />
-      <xs:element minOccurs="0" name="IsSematiOTPUsed" type="xs:boolean" />
-      <xs:element minOccurs="0" name="NFIQValue" type="xs:int" />
-      <xs:element minOccurs="0" name="SematiOTP" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="FingerPrint" nillable="true" type="tns:FingerPrint" />
   <xs:complexType name="ActivationPlanDetails">
     <xs:sequence>
       <xs:element minOccurs="0" name="IsPaid" type="xs:boolean" />
@@ -138,7 +169,7 @@
       <xs:element minOccurs="0" name="DATE_OF_BIRTH" type="xs:dateTime" />
       <xs:element minOccurs="0" name="DATE_VISA_ISSUE" type="xs:dateTime" />
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Documents" nillable="true" type="q9:ArrayOfbase64Binary" />
+      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Documents" nillable="true" type="q11:ArrayOfbase64Binary" />
       <xs:element minOccurs="0" name="EMAIL" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ENUMBER" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FIRST_NAME" nillable="true" type="xs:string" />
@@ -162,10 +193,10 @@
   <xs:complexType name="CustomerSubscription">
     <xs:sequence>
       <xs:element minOccurs="0" name="ActivationId" type="xs:int" />
-      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q10:BrandsEnum" />
-      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="IdentityVerificationStatus" type="q11:IdentityVerificationStatus" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q12:BrandsEnum" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="IdentityVerificationStatus" type="q13:IdentityVerificationStatus" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q12:ActivationSubscriptionType" />
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q14:ActivationSubscriptionType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CustomerSubscription" nillable="true" type="tns:CustomerSubscription" />
@@ -297,7 +328,7 @@
   <xs:complexType name="ChangeOfOwnerRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="ActivationID" type="xs:int" />
-      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q13:BrandsEnum" />
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q15:BrandsEnum" />
       <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FormSerial" nillable="true" type="xs:string" />
@@ -322,8 +353,9 @@
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductID" type="xs:int" />
       <xs:element minOccurs="0" name="ProductSellingTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QuickPlusProductSubscriptionManagementId" type="xs:int" />
       <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
-      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q14:BrandsEnum" />
+      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q16:BrandsEnum" />
       <xs:element minOccurs="0" name="SourceLanguage" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -352,15 +384,15 @@
   <xs:complexType name="ProductDC">
     <xs:sequence>
       <xs:element minOccurs="0" name="DealerCommission" type="xs:double" />
-      <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Details" nillable="true" type="q15:ArrayOfstring" />
+      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Details" nillable="true" type="q17:ArrayOfstring" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
-      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="NewPropositionDetails" nillable="true" type="q16:ArrayOfPlanInfo" />
+      <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="NewPropositionDetails" nillable="true" type="q18:ArrayOfPlanInfo" />
       <xs:element minOccurs="0" name="OldPrice" type="xs:double" />
       <xs:element minOccurs="0" name="Price" type="xs:double" />
       <xs:element minOccurs="0" name="PriceWithoutVAT" type="xs:double" />
-      <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="Promotions" nillable="true" type="q17:ArrayOfPlanInfo" />
-      <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="PromotionsDTO" nillable="true" type="q18:ArrayOfPromotionsDTO" />
+      <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="Promotions" nillable="true" type="q19:ArrayOfPlanInfo" />
+      <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="PromotionsDTO" nillable="true" type="q20:ArrayOfPromotionsDTO" />
       <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
@@ -377,14 +409,6 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="VASCOActivationDetail" nillable="true" type="tns:VASCOActivationDetail" />
-  <xs:complexType name="SematiLoginRequest">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Fingerprint" nillable="true" type="tns:FingerPrint" />
-      <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="SematiLoginRequest" nillable="true" type="tns:SematiLoginRequest" />
   <xs:complexType name="ArrayOfFingerprintNFIQTrialInfo">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="FingerprintNFIQTrialInfo" nillable="true" type="tns:FingerprintNFIQTrialInfo" />
@@ -434,7 +458,7 @@
       <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SIMCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q19:BrandsEnum" />
+      <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q21:BrandsEnum" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SIMReplacementRequest" nillable="true" type="tns:SIMReplacementRequest" />
@@ -457,7 +481,7 @@
       <xs:element minOccurs="0" name="NewOwnerIDNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NewOwnerIDType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NewOwnerSignature" nillable="true" type="xs:base64Binary" />
-      <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Process" type="q20:OwnerShipProcess" />
+      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Process" type="q22:OwnerShipProcess" />
       <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SourceBrand" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -543,10 +567,10 @@
   <xs:element name="VerifyVirginCustomerId" nillable="true" type="tns:VerifyVirginCustomerId" />
   <xs:complexType name="AddOns">
     <xs:sequence>
-      <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="None" nillable="true" type="q21:None" />
-      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Product" nillable="true" type="q22:ProductAddOn" />
-      <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Topup" nillable="true" type="q23:Topup" />
-      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Voucher" nillable="true" type="q24:VoucherAddOn" />
+      <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="None" nillable="true" type="q23:None" />
+      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Product" nillable="true" type="q24:ProductAddOn" />
+      <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Topup" nillable="true" type="q25:Topup" />
+      <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="Voucher" nillable="true" type="q26:VoucherAddOn" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="AddOns" nillable="true" type="tns:AddOns" />
@@ -600,7 +624,7 @@
   <xs:element name="TelecomProvider" nillable="true" type="tns:TelecomProvider" />
   <xs:complexType name="CancelPortInRequest">
     <xs:sequence>
-      <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q25:BrandsEnum" />
+      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q27:BrandsEnum" />
       <xs:element minOccurs="0" name="CancelPortInDocument" nillable="true" type="tns:Document" />
       <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -702,7 +726,7 @@
   <xs:element name="PersonResponse" nillable="true" type="tns:PersonResponse" />
   <xs:complexType name="ShopSimAssociationRequest">
     <xs:sequence>
-      <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q26:BrandsEnum" />
+      <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q28:BrandsEnum" />
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FromKitId" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ToKitId" nillable="true" type="xs:string" />
@@ -753,7 +777,7 @@
   <xs:complexType name="ActivateByIAMTokenRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="Address" nillable="true" type="xs:string" />
-      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q27:BrandsEnum" />
+      <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q29:BrandsEnum" />
       <xs:element minOccurs="0" name="CityID" type="xs:int" />
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
@@ -763,18 +787,18 @@
       <xs:element minOccurs="0" name="IsDefaultSubscription" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsESIMActivation" type="xs:boolean" />
       <xs:element minOccurs="0" name="KitID" nillable="true" type="xs:string" />
-      <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q28:EngineLanguage" />
-      <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q29:MNPPortIn" />
+      <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q30:EngineLanguage" />
+      <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q31:MNPPortIn" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ParentCRMAccountId" nillable="true" type="xs:string" />
-      <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Process" type="q30:SelfActivationProcess" />
+      <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Process" type="q32:SelfActivationProcess" />
       <xs:element minOccurs="0" name="RatePlan" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ActivateByIAMTokenRequest" nillable="true" type="tns:ActivateByIAMTokenRequest" />
   <xs:complexType name="ActivateByIAMTokenResponse">
     <xs:sequence>
-      <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ESIMData" nillable="true" type="q31:ESIMData" />
+      <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ESIMData" nillable="true" type="q33:ESIMData" />
       <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ResponseCode" nillable="true" type="xs:string" />
@@ -784,7 +808,7 @@
   <xs:element name="ActivateByIAMTokenResponse" nillable="true" type="tns:ActivateByIAMTokenResponse" />
   <xs:complexType name="ValidateSimCardRequest">
     <xs:sequence>
-      <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q32:BrandsEnum" />
+      <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q34:BrandsEnum" />
       <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SIM" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -801,7 +825,7 @@
   <xs:complexType name="PromotionDetails">
     <xs:sequence>
       <xs:element minOccurs="0" name="PromotionID" type="xs:int" />
-      <xs:element xmlns:q33="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Services" nillable="true" type="q33:ArrayOfint" />
+      <xs:element xmlns:q35="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Services" nillable="true" type="q35:ArrayOfint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionDetails" nillable="true" type="tns:PromotionDetails" />
@@ -892,7 +916,7 @@
       <xs:element minOccurs="0" name="PaymentTransactionId" type="xs:int" />
       <xs:element minOccurs="0" name="SIMCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SimPrice" type="xs:decimal" />
-      <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q34:BrandsEnum" />
+      <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SourceBrand" type="q36:BrandsEnum" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SelfCareSIMReplacementRequest" nillable="true" type="tns:SelfCareSIMReplacementRequest" />

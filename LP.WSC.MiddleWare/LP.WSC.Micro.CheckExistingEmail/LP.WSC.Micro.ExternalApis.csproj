@@ -14,8 +14,8 @@
     <RootNamespace>LP.WSC.Micro.ExternalApis</RootNamespace>
     <AssemblyName>LP.WSC.Micro.ExternalApis</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44371</IISExpressSSLPort>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort>44374</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -106,61 +106,7 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="Service References\ActivationService\ActivationService.wsdl" />
-    <None Include="Service References\ActivationService\ActivationService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService14.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService15.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService16.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService17.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ActivationService\ActivationService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Service References\ActivationService\ActivationService1.disco" />
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.AccountDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -389,6 +335,70 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VirginKitStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\ActivationService\ActivationService1.wsdl" />
+    <None Include="Service References\ActivationService\ActivationService18.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService181.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1810.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1811.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1812.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1813.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1814.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1815.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1816.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService1817.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService182.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService183.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService184.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService185.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService186.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService187.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService188.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActivationService\ActivationService189.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateSIMSTCCActivateSIMSTCCResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductCatalog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\AddToQueue\esbAddToQueue2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -450,7 +460,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\ActivationService\ActivationService.disco" />
     <None Include="Service References\ActivationService\configuration91.svcinfo" />
     <None Include="Service References\ActivationService\configuration.svcinfo" />
     <None Include="Service References\ActivationService\Reference.svcmap">
@@ -1042,7 +1051,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>60286</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60281/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.ExternalApis</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

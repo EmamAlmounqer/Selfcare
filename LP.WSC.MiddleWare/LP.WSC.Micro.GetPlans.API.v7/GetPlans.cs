@@ -282,7 +282,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Freeservices.Unit = _freePlanService.Unit;
                                         Freeservices.CountryCode = null;//_freePlanService.CountryCode;
                                         Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
-                                        Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
+                                        Freeservices.TimeSegment = AvailableService.FirstOrDefault(x=>x.Id == _freePlanService.ID).TimeSegment.ToString(); //_freePlanService.TimeSegment.ToString();
                                         Freeservices.IsEligible = true;
                                         pack.Services.Add(Freeservices);
                                     }

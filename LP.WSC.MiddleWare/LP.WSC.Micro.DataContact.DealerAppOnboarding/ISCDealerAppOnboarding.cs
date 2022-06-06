@@ -70,5 +70,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "BlockSIM")]
         booleanResult BlockSIM(string MSISDN, bool block);
+
+        [OperationContract(Name = "ReserveNumberforChangeOwner")]
+        booleanResult ReserveNumberforChangeOwner(string MSISDN, string Email);
     }
 }

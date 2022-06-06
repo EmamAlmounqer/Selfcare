@@ -3605,6 +3605,8 @@ namespace LP.WSC.Core.Utilites
         Recovery = 13,
         [EnumMember]
         MNPActivated = 14,
+        [EnumMember]
+        commitToChangeNumber = 15,
     }
 
     [Serializable]

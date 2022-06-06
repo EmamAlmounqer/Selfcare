@@ -1396,6 +1396,15 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
+                    //----------------Check for change oner Number -----------
+
+                    Booked_Numbers ChangeOwnerNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commitToChangeNumber);
+                    if (ChangeOwnerNumber != null)
+                    {
+                        ChangeOwnerNumber.ReservationStatus = (int)ReservationType.commit;
+                    }
+
+                    //------------------------------------------------------------------------------
                     db.SaveChanges();
 
                     POPlanServices Client = new POPlanServices();
@@ -2583,12 +2592,19 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (bookedNumber.BookingStatus == 1)
                         {
-                            var casService = new Core.Integration.CAS_ServicesIntegration();
-                            var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
-                            if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
+                            try
                             {
-                                responseCode = -2;
-                                return false;
+                                var casService = new Core.Integration.CAS_ServicesIntegration();
+                                var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
+                                if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
+                                {
+                                    responseCode = -2;
+                                    return false;
+                                }
+                            }
+                            catch (Exception e)
+                            {
+
                             }
                         }
                         else
@@ -6500,7 +6516,7 @@ namespace LP.WSC.Micro.ExternalApis
                         //}
 
                         if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
-                            SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x=>x.Value).ToList();
+                            SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x => x.Value).ToList();
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
