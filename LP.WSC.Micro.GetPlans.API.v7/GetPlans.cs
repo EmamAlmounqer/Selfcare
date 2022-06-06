@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
                             if (productCodes == 5)
                             {
-                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion } }, out resultCode);
                             }
                             else
                             {
@@ -221,28 +221,28 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
-                                if(productCodes==5)
+                                if (productCodes == 5)
                                 {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
-                                }
-                                else
-                                {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter,MSISDN = MSISDN }, out resultCode);
-                                }
-                                
-                            }
-                            else
-                            {
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
-                                if(productCodes==5)
-                                {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN,ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion } }, out resultCode);
                                 }
                                 else
                                 {
                                     AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN }, out resultCode);
                                 }
-                               
+
+                            }
+                            else
+                            {
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
+                                if (productCodes == 5)
+                                {
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                                }
+                                else
+                                {
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN }, out resultCode);
+                                }
+
                             }
 
                         }
@@ -283,20 +283,20 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 if (productCodes == 5)
                                 {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion } }, out resultCode);
                                 }
                                 else
                                 {
-                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs}, out resultCode);
+                                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs }, out resultCode);
                                 }
                             }
                             else
                             {
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
                                     //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
                                     if (productCodes == 5)
                                     {
-                                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle , eServiceChargingType.Promotion } }, out resultCode);
                                     }
                                     else
                                     {
@@ -391,7 +391,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             Freeservices.Unit = _freePlanService.Unit;
                                             Freeservices.CountryCode = null;//_freePlanService.CountryCode;
                                             Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
-                                            Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
+                                            Freeservices.TimeSegment = Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).TimeSegment.ToString(); //_freePlanService.TimeSegment.ToString();
                                             pack.Services.Add(Freeservices);
                                         }
 
@@ -429,131 +429,135 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var availableService in AvailableService)
                         {
-                            List<string> PackCountries = new List<string>();
-                            List<string> PackZones = new List<string>();
+                            if (availableService.ChargingType != eServiceChargingType.Promotion)
+                            {
 
-                            availablePacks pack = new availablePacks();
-                            pack.Services = new List<DataContract.GetPlans.Services>();
-                            LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
-                            services.ID = availableService.Id;
-                            services.Name = availableService.Name;
-                            services.Price = availableService.Cost;
-                            services.Type = availableService.ServiceType.ToString().Replace('_', '-');
-                            services.PriceVATExc = availableService.CostVATExc;
-                            services.VATPercentage = availableService.VATPercentage;
-                            services.ValidityInDays = availableService.DurationInDays;
-                            services.Value = availableService.InitialValue;
-                            services.Unit = UnitMaping(availableService.Unit);
-                            services.CountryCode = availableService.CountryCode;
-                            services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
-                            services.TimeSegment = availableService.TimeSegment.ToString();
-                            services.IsEligible = availableService.IsEnabled;
-                            if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
-                            {
-                                pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
-                            }
-                            else
-                            {
-                                pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
-                            }
-                            if (availableService.QuotaInfo != null)
-                            {
-                                services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                List<string> PackCountries = new List<string>();
+                                List<string> PackZones = new List<string>();
+
+                                availablePacks pack = new availablePacks();
+                                pack.Services = new List<DataContract.GetPlans.Services>();
+                                LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
+                                services.ID = availableService.Id;
+                                services.Name = availableService.Name;
+                                services.Price = availableService.Cost;
+                                services.Type = availableService.ServiceType.ToString().Replace('_', '-');
+                                services.PriceVATExc = availableService.CostVATExc;
+                                services.VATPercentage = availableService.VATPercentage;
+                                services.ValidityInDays = availableService.DurationInDays;
+                                services.Value = availableService.InitialValue;
+                                services.Unit = UnitMaping(availableService.Unit);
+                                services.CountryCode = availableService.CountryCode;
+                                services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
+                                services.TimeSegment = availableService.TimeSegment.ToString();
+                                services.IsEligible = availableService.IsEnabled;
+                                if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
                                 {
-                                    Frequency = availableService.QuotaInfo.Frequency,
-                                    Limit = availableService.QuotaInfo.Limit,
-                                };
-                            }
-
-                            if (availableService.ZoneIds != null)
-                            {
-                                services.Countries = new List<string>();
-                                services.Zones = new List<string>();
-                                string ISO3 = null;
-                                foreach (int ZoneId in availableService.ZoneIds)
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
+                                }
+                                else
                                 {
-
-
-                                    List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId)).ToList();
-
-                                    //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
-                                    //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
-
-                                    foreach (var Countrie in CountriesAndZonesDetails)
+                                    pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                }
+                                if (availableService.QuotaInfo != null)
+                                {
+                                    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
                                     {
-                                        services.Countries.Add(Countrie.CountryCodeISO3);
-                                        PackCountries.Add(Countrie.CountryCodeISO3);
-                                    }
-
-                                    foreach (var Zones in CountriesAndZonesDetails)
-                                    {
-                                        services.Zones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
-                                        PackZones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
-
-                                    }
-                                    //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
-                                    //services.Countries.Add(ISO3);
-                                    //PacksCountries.Add(ISO3);
-
-
+                                        Frequency = availableService.QuotaInfo.Frequency,
+                                        Limit = availableService.QuotaInfo.Limit,
+                                    };
                                 }
 
-                            }
-                            pack.Services.Add(services);
-                            //------------------------------------Free plans -------------------------------------------------------------
-                            PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(availableService.Id));
-                            if (freePlan != null)
-                            {
-                                List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
-
-                                if (freePlanService != null)
+                                if (availableService.ZoneIds != null)
                                 {
-                                    foreach (var _freePlanService in freePlanService)
+                                    services.Countries = new List<string>();
+                                    services.Zones = new List<string>();
+                                    string ISO3 = null;
+                                    foreach (int ZoneId in availableService.ZoneIds)
                                     {
-                                        if (_freePlanService != null)
+
+
+                                        List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId)).ToList();
+
+                                        //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
+                                        //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
+
+                                        foreach (var Countrie in CountriesAndZonesDetails)
                                         {
-                                            LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
-                                            Freeservices.ID = _freePlanService.ID;
-                                            Freeservices.Name = _freePlanService.GroupName;
-                                            Freeservices.Price = 0;
-                                            Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
-                                            Freeservices.PriceVATExc = 0;
-                                            Freeservices.VATPercentage = 0;
-                                            Freeservices.ValidityInDays = _freePlanService.Duration;
-                                            Freeservices.Value = _freePlanService.Value;
-                                            Freeservices.Unit = _freePlanService.Unit;
-                                            Freeservices.CountryCode = null;//_freePlanService.CountryCode;
-                                            Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
-                                            Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
-                                            pack.Services.Add(Freeservices);
+                                            services.Countries.Add(Countrie.CountryCodeISO3);
+                                            PackCountries.Add(Countrie.CountryCodeISO3);
                                         }
+
+                                        foreach (var Zones in CountriesAndZonesDetails)
+                                        {
+                                            services.Zones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
+                                            PackZones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
+
+                                        }
+                                        //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
+                                        //services.Countries.Add(ISO3);
+                                        //PacksCountries.Add(ISO3);
+
+
                                     }
 
-
                                 }
-                            }
-                            //---------------------------------------------------------------------------------------------------------------------------------
-                            // pack.Services.Add(services);
-                            pack.ID = availableService.Id.ToString();
-                            pack.Countries = PackCountries.Distinct().ToList();
-                            pack.Zones = PackZones.Distinct().ToList();
-                            pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
-                            pack.Price = availableService.Cost;
-                            pack.ValidityInDays = availableService.DurationInDays;
-                            pack.ChargingType = availableService.ChargingType.ToString();
-                            pack.packCode = "Single" + "_" + availableService.Id;
-                            pack.IsEligible = availableService.IsEnabled;
-                            if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
-                            {
-                                pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
-                            }
-                            else
-                            {
-                                pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
-                            }
-                            AvailablePacks.Add(pack);
+                                pack.Services.Add(services);
+                                //------------------------------------Free plans -------------------------------------------------------------
+                                PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(availableService.Id));
+                                if (freePlan != null)
+                                {
+                                    List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
+
+                                    if (freePlanService != null)
+                                    {
+                                        foreach (var _freePlanService in freePlanService)
+                                        {
+                                            if (_freePlanService != null)
+                                            {
+                                                LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
+                                                Freeservices.ID = _freePlanService.ID;
+                                                Freeservices.Name = _freePlanService.GroupName;
+                                                Freeservices.Price = 0;
+                                                Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
+                                                Freeservices.PriceVATExc = 0;
+                                                Freeservices.VATPercentage = 0;
+                                                Freeservices.ValidityInDays = _freePlanService.Duration;
+                                                Freeservices.Value = _freePlanService.Value;
+                                                Freeservices.Unit = _freePlanService.Unit;
+                                                Freeservices.CountryCode = null;//_freePlanService.CountryCode;
+                                                Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
+                                                Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID)?.TimeSegment.ToString() ?? null; //_freePlanService.TimeSegment.ToString();
+                                                pack.Services.Add(Freeservices);
+                                            }
+                                        }
 
 
+                                    }
+                                }
+                                //---------------------------------------------------------------------------------------------------------------------------------
+                                // pack.Services.Add(services);
+                                pack.ID = availableService.Id.ToString();
+                                pack.Countries = PackCountries.Distinct().ToList();
+                                pack.Zones = PackZones.Distinct().ToList();
+                                pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
+                                pack.Price = availableService.Cost;
+                                pack.ValidityInDays = availableService.DurationInDays;
+                                pack.ChargingType = availableService.ChargingType.ToString();
+                                pack.packCode = "Single" + "_" + availableService.Id;
+                                pack.IsEligible = availableService.IsEnabled;
+                                if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
+                                {
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
+                                }
+                                else
+                                {
+                                    pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                }
+                                AvailablePacks.Add(pack);
+
+
+                            }
                         }
                     }
 
