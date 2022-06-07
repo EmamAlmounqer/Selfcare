@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
         {
             string Email = string.Empty;
             int responseCode = -1;
+            string paidNumber = null;
             ConfirmRegisterCreditCardWithVerificationResult Result = new ConfirmRegisterCreditCardWithVerificationResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -34,13 +35,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
             bool response = false;
             RegisterCCWVerify RegisterCCWVerifyObj = new RegisterCCWVerify();
-            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode ,out paidNumber);
 
             Result.result = response;
             if (responseCode == 0)
             {
                 NumberBooking CommitNumber = new NumberBooking();
-                CommitNumber.commitReservation(bookingCode,out responseCode);
+                CommitNumber.commitReservation(bookingCode, paidNumber, out responseCode);
 
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }

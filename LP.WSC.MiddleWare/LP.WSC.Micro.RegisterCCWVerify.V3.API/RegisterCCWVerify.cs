@@ -500,8 +500,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode)
+        public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode, out string paidNumber)
         {
+            paidNumber = null;
             bool WithoutCountryCode = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["WithoutCountryCode"] ?? "false");
 
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -530,13 +531,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
                                 var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
-                                if (number.IsMNP)
+                                //if (number.IsMNP)
+                                //{
+                                using (var pay = new PaymentGateWayAPIs())
                                 {
-                                    using (var pay = new PaymentGateWayAPIs())
+                                    var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                    var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                    if (transaction != null)
                                     {
-                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
-                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
-                                        if (transaction != null)
+                                        if (number.IsMNP)
                                         {
                                             var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
 
@@ -571,8 +574,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
                                             }
                                         }
+
+                                        //------------Ckeck if the PlanId's --------------------------
+                                        UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                        if (userSelectedPlan != null)
+                                        {
+                                            string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
+                                            if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                            {
+                                                userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                                db.SaveChanges();
+                                            }
+                                        }
+
+                                        //------------------------------------------------------------
+
+                                        //-----------Get The Number from transaction------------------
+                                        paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING).ExtraDetails;
+                                        //------------------------------------------------------------
                                     }
                                 }
+                                //}
                             }
                         }
 
@@ -592,7 +614,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 HttpClientContext.Add("MSISDN", bookednumber.BookedNumber);
 
                             if (bookednumber.ReservationStatus == (int)ReservationType.commit)
-                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");  
+                                HttpClientContext.Add("ResponseCode", "DuplicateNotification");
                         }
                         else
                         {

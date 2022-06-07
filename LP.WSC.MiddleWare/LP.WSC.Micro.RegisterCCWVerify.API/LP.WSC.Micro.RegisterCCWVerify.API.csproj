@@ -416,6 +416,10 @@
       <Project>{256C8144-251B-471C-B1F6-3AA2447C9A30}</Project>
       <Name>LP.WSC.Micro.ExternalApis</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.ReserveNumbers\LP.WSC.Micro.DataContact.NBO.ReserveNumbers.csproj">
+      <Project>{3E785C79-AEE7-40F2-AA05-10904AA20BF7}</Project>
+      <Name>LP.WSC.Micro.DataContact.NBO.ReserveNumbers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
