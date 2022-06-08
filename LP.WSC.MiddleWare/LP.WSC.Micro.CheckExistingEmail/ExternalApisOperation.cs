@@ -1286,7 +1286,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 7:
                             HttpClientContext.Add("ResponseCode", "SendSMS");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
                             break;
                         case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");

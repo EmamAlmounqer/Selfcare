@@ -2683,6 +2683,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 Task.Run(() => ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, Process, absherToken, isESIM, userIMSI, RegId));
 
 
+                                if (UserCommitNumber.IsMNP)
+                                {
+                                    UserCommitNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                    UserCommitNumber.ActivationState = 1;
+                                }
+                                db.SaveChanges();
+
                                 requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return requestActivation;
 
@@ -2770,8 +2777,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                         {
                             if (!BookedNumber.IsMNP)
                                 BookedNumber.ActivationState = 2;
-                            else
-                                BookedNumber.ActivationState = 1;
+                            //else
+                            //{
+                            //    BookedNumber.ActivationState = 1;
+                            //    BookedNumber.MNPStatusID = (int)MNPStatus.Pending;
+                            //}
                             if (absherToken != null)
                                 db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();

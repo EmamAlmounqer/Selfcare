@@ -2061,8 +2061,15 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 else if (db.Registration.Any(p => p.Email.Equals(NewEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
                 {
-                    responseCode = -4;
-                    return ChangeEmail;
+                    //responseCode = -4;
+                    //return ChangeEmail;
+                    var regold = db.Registration.FirstOrDefault(p => p.Email.Equals(NewEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive));
+                    regold.Email = "";
+                    foreach (LP.WSC.DataAccess.Booked_Numbers number in regold.Booked_Numbers)
+                    {
+                        number.Email = "";
+                    }
+
                 }
 
                 #endregion ---------Validations----------

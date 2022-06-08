@@ -776,7 +776,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 return SIMResult;
                             }
                         }
-                        if (IsESIM == true && IMSI == null)
+                        if (IsESIM == true && string.IsNullOrWhiteSpace(IMSI))
                         {
                             ESimDetails eSimDetails = (new ESimDetails
                             {
@@ -934,7 +934,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
         }
 
-        public  booleanResult BlockSIM(string MSISDN, bool block)
+        public booleanResult BlockSIM(string MSISDN, bool block)
         {
             int result = 0;
             booleanResult Result = new booleanResult();

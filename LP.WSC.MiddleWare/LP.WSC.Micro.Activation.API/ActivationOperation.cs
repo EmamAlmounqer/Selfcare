@@ -1500,7 +1500,8 @@ namespace LP.WSC.Micro.Activation.API
                             requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return requestActivation;
                         }
-                        //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        //string absherTo
+                        //ken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                         var CheckIdentity = CheckUserIdentity(regId);
 
                         if (/*absherToken != ""*/ CheckIdentity.Response.IsSuccess == true && CheckIdentity.Response.Code == 8)
@@ -1535,11 +1536,18 @@ namespace LP.WSC.Micro.Activation.API
                                     if (isPlansPaid)
                                     {
                                         UserCommitNumber.ActivationState = 1;
-                                        
+
                                         db.SaveChanges();
                                         absherToken = CheckIdentity.AbsherToken;
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        if (UserCommitNumber.IsMNP)
+                                        {
+                                            UserCommitNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                            UserCommitNumber.ActivationState = 1;
+                                        }
+                                        db.SaveChanges();
                                         return requestActivation;
                                     }
                                     else
@@ -1645,8 +1653,11 @@ namespace LP.WSC.Micro.Activation.API
                                 catch { };
                                 if (!BookedNumber.IsMNP)
                                     BookedNumber.ActivationState = 2;
-                                else
-                                    BookedNumber.ActivationState = 1;
+                                //else
+                                //{
+                                //    BookedNumber.ActivationState = 1;
+                                //    BookedNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                //}
                                 if (absherToken != null)
                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                                 db.SaveChanges();
