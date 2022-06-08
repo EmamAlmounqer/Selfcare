@@ -2045,8 +2045,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 reservationDate = string.Empty;
                 _bookingCode = string.Empty;
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
-                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == 3);
-                if (UserReg != null)
+                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && ((x.ReservationStatus == (int)ReservationType.commit  && x.BookingStatus==0) || x.ReservationStatus == (int)ReservationType.initial));
+                if (UserReg != null && userbookingNumber==null)
                 {
                     string IsRandomOrResserveWitheNumber = "InitialReservation";
 
