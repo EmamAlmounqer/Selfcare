@@ -491,11 +491,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                         }
 
-
+                        Promotion = new List<PackagePromotion>();
 
                         if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
                         {
-                            Promotion = new List<PackagePromotion>();
+                            
                             service.PlanPrice.Promotions.ForEach(p =>
                             {
                                 if (p.PromotionDTO != null)
