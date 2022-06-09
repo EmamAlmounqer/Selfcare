@@ -235,8 +235,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             }
             else
             {
-                ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                return listofmainCategoires;
+                Brand = (int)eBrand.NONVirgin;
             }
             
             List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(Brand);

@@ -23,6 +23,8 @@ namespace LP.WSC.Micro.WebComplaints.API
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        private static string DummyPhoneNumberForNONVirginNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForNONVirginNumbers"].ToString();
+        
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -30,45 +32,45 @@ namespace LP.WSC.Micro.WebComplaints.API
             NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
             if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-            if (customerDetails == 0)
-            {
-                WSCEntities db = new WSCEntities();
-                VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
-                if (ExistVerification != null)
-                    verficationCode = ExistVerification.Code;
-                else
-                {
-                    verficationCode = CommonUtilites.GeneratePin();
-                    //ADD RECORD TO VERFICATION TABLE
-                    VerificationOTP verficationOTPTbl = (new VerificationOTP
-                    {
-                        MSISDN = MSISDN,
-                        Code = verficationCode,
-                        CodeDateTime = DateTime.Now,
-                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                        Status = 1
-                    });
-                    db.VerificationOTP.Add(verficationOTPTbl);
-                    db.SaveChanges();
-                }
-
-
-                NotificationEngine notification = new NotificationEngine();
-                List<EventParam> parameterList = new List<EventParam>();
-
-                parameterList = new List<EventParam>();
-                parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
-                //parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
-
-                notification.CallNotification("Check/SendOTP", MSISDN, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
-
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-            }
+            //if (customerDetails == 0)
+            //{
+            WSCEntities db = new WSCEntities();
+            VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
+            if (ExistVerification != null)
+                verficationCode = ExistVerification.Code;
             else
             {
-                Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                verficationCode = CommonUtilites.GeneratePin();
+                //ADD RECORD TO VERFICATION TABLE
+                VerificationOTP verficationOTPTbl = (new VerificationOTP
+                {
+                    MSISDN = MSISDN,
+                    Code = verficationCode,
+                    CodeDateTime = DateTime.Now,
+                    ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                    Status = 1
+                });
+                db.VerificationOTP.Add(verficationOTPTbl);
+                db.SaveChanges();
             }
+
+
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
+
+            parameterList = new List<EventParam>();
+            parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
+            //parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
+
+            notification.CallNotification("Check/SendOTP", MSISDN, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            //}
+            //else
+            //{
+            //    Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            //}
 
             return Results;
 
@@ -136,8 +138,9 @@ namespace LP.WSC.Micro.WebComplaints.API
                     }
                     else
                     {
-                        Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                        return Results;
+                        ContactPhone = PhoneNo;
+                        PhoneNo = DummyPhoneNumberForNONVirginNumbers;
+                        Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
                     }
                     //----------------------------------------------------CRM Call------------------------------------------------------------------------/
                     AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
