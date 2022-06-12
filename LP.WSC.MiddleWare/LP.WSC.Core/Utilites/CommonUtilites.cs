@@ -2255,7 +2255,7 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
-                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0  && p.ServicePaymentId == null))
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevels.Price != 0 && p.ServicePaymentId == null))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
 
