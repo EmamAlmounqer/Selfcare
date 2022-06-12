@@ -3368,7 +3368,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-            { "MSISDN", MSISDN },{"statusId", statusId} , {"code" , code  }, {"message",message } };
+            { "MSISDN", MSISDN },{"statusId", statusId} , {"code" , code  }, {"message",message },{"IMSI",IMSI },{"IsEsim",IsEsim } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))

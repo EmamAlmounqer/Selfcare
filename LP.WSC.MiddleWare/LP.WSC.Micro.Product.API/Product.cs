@@ -187,17 +187,17 @@ namespace LP.WSC.Micro.Product.API
                             ProductResult.AllowedFeatures = allowedFeatures;
                             allowedFeatures = new List<AllowedFeature>();
                         }
-                     
+
                         foreach (var item in product.ProductPaymentMethods)
                         {
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
-                     
-                       
+
+
                         productListResult.Add(ProductResult);
 
                     }
-                    
+
                 }
             }
             return productListResult;
@@ -226,26 +226,50 @@ namespace LP.WSC.Micro.Product.API
                     Core.POPlanServices.ResultCode resultCode;
                     Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    UserSelectedPlan CustomerPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                     if (registration != null)
                     {
                         //if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
                         //{
                         if (customerDetails != null && customerDetails.Count > 0)
                         {
-                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                           
                             if (registration.ProductCode == null) registration.ProductCode = "1";
-                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
-                            registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                            if (CustomerPlan != null)
+                            {
+                                product = client.GetProductByCode(Convert.ToInt16(CustomerPlan.ProductCode), out resultCode);
+                                registration.ProductCode = CustomerPlan.ProductCode;
+                            }
+                            else
+                            {
+                                productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                                registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                            }
+
+
+                            ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+
 
                         }
                         else
                         {
-                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
+
+                            //product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
                             if (registration.ProductCode == null) registration.ProductCode = "1";
+                            if (CustomerPlan != null)
+                            {
+                                product = client.GetProductByCode(Convert.ToInt16(CustomerPlan.ProductCode), out resultCode);
+                                registration.ProductCode = CustomerPlan.ProductCode;
+                            }
+                            else
+                            {
+                                product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
+                                registration.ProductCode = product.ProductCode.ToString();
+                            }
                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
-                            registration.ProductCode = product.ProductCode.ToString();
+                            //registration.ProductCode = product.ProductCode.ToString();
                         }
-                       // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         if (registration.ProductCode == null) registration.ProductCode = "1";
                         //}
                         //else

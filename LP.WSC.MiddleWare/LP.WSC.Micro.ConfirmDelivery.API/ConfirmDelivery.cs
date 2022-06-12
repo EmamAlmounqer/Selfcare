@@ -390,7 +390,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                         {
                                             Response_Code = responseresultobj.code;
                                             return ConfirmDeliverSIMNowCancellationobj;
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            
                                         }
                                         else
                                         {
