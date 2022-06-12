@@ -2194,7 +2194,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsMnp:
                                 if (SimActivated == true)
                                     break;
-                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && !x.IsHidden)) && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2255,7 +2255,7 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
-                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevels.Price != 0 && p.ServicePaymentId == null))
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && (p.VanityLevels.Price == 0 && !p.IsMNP) && p.ServicePaymentId == null))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
 
