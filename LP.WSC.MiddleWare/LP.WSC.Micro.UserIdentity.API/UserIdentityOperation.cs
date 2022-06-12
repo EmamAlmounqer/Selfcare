@@ -58,6 +58,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                 //    return Result;
                 //}
 
+                IDNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(IDNumber);
                 if (db.UserIdentity.Any(x => x.RegId == regId))
                 {
                     if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
@@ -65,7 +66,6 @@ namespace LP.WSC.Micro.UserIdentity.API
                         Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
                         return Result;
                     }
-
                     DataAccess.UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
                     identity.IDNumber = IDNumber;
                     identity.IDType = IDType;
@@ -407,90 +407,90 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                     //if (image != null)
                     //{
-                        string IDTypeValue = string.Empty;
-                        switch (userIdentity.IDType.Value)
-                        {
-                            case (int)IdType.Passport:
-                                IDTypeValue = "P";
-                                break;
-                            case (int)IdType.CivilID:
-                                IDTypeValue = "K";
-                                break;
-                            case (int)IdType.GCCId:
-                                IDTypeValue = "G";
-                                break;
-                        }
+                    string IDTypeValue = string.Empty;
+                    switch (userIdentity.IDType.Value)
+                    {
+                        case (int)IdType.Passport:
+                            IDTypeValue = "P";
+                            break;
+                        case (int)IdType.CivilID:
+                            IDTypeValue = "K";
+                            break;
+                        case (int)IdType.GCCId:
+                            IDTypeValue = "G";
+                            break;
+                    }
 
-                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                        if (UserRegistration.CustomerEligibililty == null)
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (UserRegistration.CustomerEligibililty == null)
+                    {
+                        UserRegistration.CustomerEligibililty = new CustomerEligibililty()
                         {
-                            UserRegistration.CustomerEligibililty = new CustomerEligibililty()
+                            IDNumber = userIdentity.IDNumber,
+                            IDType = IDTypeValue,
+                            NationalityID = userIdentity.NationalityID,
+                            //CityID = CityId
+                        };
+
+                    }
+                    else
+                    {
+                        UserRegistration.CustomerEligibililty.IDNumber = userIdentity.IDNumber;
+                        UserRegistration.CustomerEligibililty.IDType = IDTypeValue;
+                        UserRegistration.CustomerEligibililty.NationalityID = userIdentity.NationalityID;
+                        //UserRegistration.CustomerEligibililty.CityID = CityId;
+                    }
+
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                    {
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+
+
+                        try
+                        {
+                            ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
+                            checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest
                             {
                                 IDNumber = userIdentity.IDNumber,
-                                IDType = IDTypeValue,
-                                NationalityID = userIdentity.NationalityID,
-                                //CityID = CityId
-                            };
-
-                        }
-                        else
-                        {
-                            UserRegistration.CustomerEligibililty.IDNumber = userIdentity.IDNumber;
-                            UserRegistration.CustomerEligibililty.IDType = IDTypeValue;
-                            UserRegistration.CustomerEligibililty.NationalityID = userIdentity.NationalityID;
-                            //UserRegistration.CustomerEligibililty.CityID = CityId;
-                        }
-
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-                        {
-                            client.ClientCredentials.UserName.UserName = _activationUsername;
-                            client.ClientCredentials.UserName.Password = _activationPassword;
+                                IDType = userIdentity.IDType.ToString(),
+                                NationalityCode = userIdentity.NationalityID,
+                                SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
+                            });
+                            Result.IsEligible = checkEligibility.IsEligible;
+                            UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
+                            db.SaveChanges();
 
 
-                            try
-                            {
-                                ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
-                                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest
-                                {
-                                    IDNumber = userIdentity.IDNumber,
-                                    IDType = userIdentity.IDType.ToString(),
-                                    NationalityCode = userIdentity.NationalityID,
-                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
-                                });
-                                Result.IsEligible = checkEligibility.IsEligible;
-                                UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
-                                db.SaveChanges();
+                            Result.IdType = userIdentity.IDType.ToString();
+                            Result.Nationalitydescription = userIdentity.NationalityName;
+                            Result.IdNumber = userIdentity.IDNumber;
 
+                            int age = 0;
+                            if (userIdentity.DateOfBirth.HasValue)
+                                age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
+                            Result.Age = age.ToString();
 
-                                Result.IdType = userIdentity.IDType.ToString();
-                                Result.Nationalitydescription = userIdentity.NationalityName;
-                                Result.IdNumber = userIdentity.IDNumber;
-
-                                int age = 0;
-                                if (userIdentity.DateOfBirth.HasValue)
-                                    age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
-                                Result.Age = age.ToString();
-
-                            if(!checkEligibility.IsEligible)
+                            if (!checkEligibility.IsEligible)
                             {
                                 Result.ResponseCode = checkEligibility.ResponseCode;
                                 Result.ResponseMessage = checkEligibility.ResponseMessage;
 
                             }
 
-                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Result;
-                            }
-                            catch (Exception ex)
-                            {
-                                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                                db.SaveChanges();
-                                return Result;
-                            }
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
                         }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                            db.SaveChanges();
+                            return Result;
+                        }
+                    }
                     //}
                     //else
                     //{

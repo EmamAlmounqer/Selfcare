@@ -91,6 +91,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
             }
+            
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -767,7 +768,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                         usereSimDetails.ForEach(x => x.IsValid = false);
                         db.SaveChanges();
-                        if (IMSI != null && IMSI != null && IMSI != string.Empty)
+                        if (!string.IsNullOrEmpty(IMSI))
                         {
                             bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
                             if (IMSIUsed)
@@ -790,7 +791,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             db.SaveChanges();
 
                         }
-                        else if (IsESIM == false && IMSI != null)
+                        else if (IsESIM == false && !string.IsNullOrEmpty(IMSI))
                         {
                             ESimDetails eSimDetails = (new ESimDetails
                             {
@@ -893,7 +894,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 }
                             }
                         }
-                        else if (IsESIM == false && IMSI == null)
+                        else if (IsESIM == false && string.IsNullOrEmpty(IMSI))
                         {
 
                             usereSimDetails.ForEach(x => x.IsValid = false);
@@ -1030,6 +1031,41 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                 }
             }
+        }
+
+        public booleanResult ReserveNumberforChangeOwner(string MSISDN, string Email)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.ReserveNumberforChangeOwner(MSISDN, Email, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
         }
     }
 }

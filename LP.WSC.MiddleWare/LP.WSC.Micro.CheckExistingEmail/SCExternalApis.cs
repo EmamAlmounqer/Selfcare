@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
+        
         /// <summary>
         /// to get MNP requests
         /// </summary>

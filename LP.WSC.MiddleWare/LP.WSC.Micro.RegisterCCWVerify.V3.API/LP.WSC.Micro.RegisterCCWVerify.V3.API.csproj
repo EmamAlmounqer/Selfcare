@@ -394,6 +394,10 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.ReserveNumbers\LP.WSC.Micro.DataContact.NBO.ReserveNumbers.csproj">
+      <Project>{3E785C79-AEE7-40F2-AA05-10904AA20BF7}</Project>
+      <Name>LP.WSC.Micro.DataContact.NBO.ReserveNumbers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
@@ -413,6 +417,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33ACDE7E-0EC4-4EE0-B628-678A4311F011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
