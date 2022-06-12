@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
         public PaymentTransactionsLogs _GetPaymentTransactionsHistory(string fromDate, string toDate, string MSISDN)
         {
-            DateTime UserActivationDateTime = DateTime.Now;
+         // DateTime UserActivationDateTime = DateTime.Now;
             string _method;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
@@ -127,19 +127,19 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                  //ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                     try
                     {
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
-                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        if (ChangeOwnerHistoryDetails != null)
-                        {
-                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                            {
-                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                            }
-                        }
+                        //UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        ////-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        //if (ChangeOwnerHistoryDetails != null)
+                        //{
+                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                        //    {
+                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                        //    }
+                        //}
                         //------------------------------------------------------------------------------------------------------------------------
                     }
                     catch
@@ -768,7 +768,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             #endregion
 
-            #region Event charges & Voucher Refills
+            //#region Event charges & Voucher Refills
 
             //using (DWHStagingDataEntities db = new DWHStagingDataEntities())
             //{
@@ -838,13 +838,13 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //            transaction.ServiceTypeDetails = null;
             //            transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                        transaction.ServiceTypeDetails = null;
-                        transaction.CardType = "VISA";
-                        transaction.CardNumber = "4111111111111111";
+            //            transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
+            //            transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
+            //            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+            //            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+            //            transaction.ServiceTypeDetails = null;
+            //            transaction.CardType = "VISA";
+            //            transaction.CardNumber = "4111111111111111";
 
             //            TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
             //            Response.PaymentTransaction.Add(transaction);
@@ -857,7 +857,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //}
 
 
-            #endregion
+            //#endregion
 
             #region PAYG DATA
             IRestResponse response = null;

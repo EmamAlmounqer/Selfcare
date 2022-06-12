@@ -619,7 +619,7 @@ namespace LP.WSC.Micro.Register.API
                 var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                 if (current != null && current.CustomerServices != null && current.CustomerServices.Any(p => p.ServiceChargingType == eServiceChargingType.RenewableBundle))
                 {
-
+                //  planServices.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = MSISDN, Email = Email }
                     HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
                 }
                 else
