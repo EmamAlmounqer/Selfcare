@@ -3303,6 +3303,21 @@ namespace LP.WSC.Core.Utilites
             return AccountNumber;
         }
 
+
+        public static string GetNobillAccountNumberV2(string msisdn, out SubscribtionData subscribtionDataDetails)
+        {
+            string AccountNumber = "";
+            //subscriptionType = "";
+            subscribtionDataDetails = null;
+            NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDataDetails);
+            if (subscribtionDataDetails != null)
+            {
+                AccountNumber = subscribtionDataDetails.account_number;
+                //subscriptionType = subscribtionDataDetails.subscriptiontype;
+            }
+            return AccountNumber;
+        }
+
         public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType, string customerId)
         {
             CheckIdStatus checkidstatus = new CheckIdStatus();

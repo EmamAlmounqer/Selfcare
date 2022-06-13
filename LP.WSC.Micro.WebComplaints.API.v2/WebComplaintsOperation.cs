@@ -218,12 +218,12 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
             int Brand = 0;
-            string subscriptionType = string.Empty;
-            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+            SubscribtionData subscriptionType = null;
+            string NobillAccountNo = CommonUtilites.GetNobillAccountNumberV2(MSISDN, out subscriptionType);
             if (!string.IsNullOrWhiteSpace(NobillAccountNo))
             {
                 //Validate the subscription type before proceed with registrtion
-                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType.subscriptiontype))
                 {
                     Brand = (int)eBrand.FA;
                 }
