@@ -575,7 +575,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                             }
                                         }
 
-                                        //------------Ckeck if the PlanId's --------------------------
+                                        //------------Ckeck the Paid PlanId's --------------------------
                                         UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                         if (userSelectedPlan != null)
                                         {
@@ -590,7 +590,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                         //------------------------------------------------------------
 
                                         //-----------Get The Number from transaction------------------
-                                        paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING).ExtraDetails;
+                                        paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING || x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER).ExtraDetails;
                                         //------------------------------------------------------------
                                     }
                                 }

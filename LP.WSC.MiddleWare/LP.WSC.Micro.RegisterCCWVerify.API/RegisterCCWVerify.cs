@@ -1027,22 +1027,22 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                             //------------------------------------------------------------
 
-                                            //-----------Get The Number from transaction------------------
-                                            paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING).ExtraDetails;
-                                            Booked_Numbers currentSelectedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ReservationStatus == (int)ReservationType.initial);
-                                            if (!string.IsNullOrEmpty(paidNumber) && currentSelectedNumber.BookedNumber != paidNumber)
-                                            {
+                                            ////-----------Get The Number from transaction------------------
+                                            //paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING).ExtraDetails;
+                                            //Booked_Numbers currentSelectedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ReservationStatus == (int)ReservationType.initial);
+                                            //if (!string.IsNullOrEmpty(paidNumber) && currentSelectedNumber.BookedNumber != paidNumber)
+                                            //{
 
-                                                string BookingCode;
-                                                if (CancelUnpaidNumber(currentSelectedNumber))
-                                                {
-                                                    if (ReReservePaidNumber(paidNumber, out BookingCode))
-                                                    {
+                                            //    string BookingCode;
+                                            //    if (CancelUnpaidNumber(currentSelectedNumber))
+                                            //    {
+                                            //        if (ReReservePaidNumber(paidNumber, out BookingCode))
+                                            //        {
 
-                                                    }
-                                                }
+                                            //        }
+                                            //    }
 
-                                            }
+                                            //}
                                             //------------------------------------------------------------
                                         }
                                     }
@@ -4660,70 +4660,70 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
 
 
-    private bool CancelUnpaidNumber(Booked_Numbers NumberDetails)
-    {
-        int responseCode = -1;
-        responseCode = NumberBookingAPIs.UnReserveNumber(NumberDetails.BookedNumber);
-        if (responseCode == 0)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
+//    private bool CancelUnpaidNumber(Booked_Numbers NumberDetails)
+//    {
+//        int responseCode = -1;
+//        responseCode = NumberBookingAPIs.UnReserveNumber(NumberDetails.BookedNumber);
+//        if (responseCode == 0)
+//        {
+//            using (WSCEntities db = new WSCEntities())
+//            {
 
-                NumberDetails.ReservationStatus = (int)ReservationType.cancel;
-                NumberDetails.CancelReservationTime = DateTime.Now;
-                db.SaveChanges();
-                return true;
-            }
-
-
-
-        }
-        else
-        {
-            return false;
-        }
-    }
-
-    private bool ReReservePaidNumber(string paidNumber, out string BookingCode)
-    {
-        BookingCode = null;
-
-        string ChannelID = "Android";
-        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
-        {
-            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
-        }
-        string DeviceID = string.Empty;
-        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
-        {
-            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
-        }
-        IRestResponse response = null;
-        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseNumbersURL"]);
-        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], Method.POST);
-        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-        request.AddHeader("Channelid", ChannelID);
-        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-        request.AddParameter("MSISDN", paidNumber, ParameterType.QueryString);
-
-        response = client.Execute(request);
-        ReservationResponse Resresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
-        if (Resresult.Response.IsSuccess)
-        {
-            BookingCode = Resresult.bookingCode;
-            return true;
-        }
-        else
-            return false;
+//                NumberDetails.ReservationStatus = (int)ReservationType.cancel;
+//                NumberDetails.CancelReservationTime = DateTime.Now;
+//                db.SaveChanges();
+//                return true;
+//            }
 
 
 
-    }
-}
+//        }
+//        else
+//        {
+//            return false;
+//        }
+//    }
+
+//    private bool ReReservePaidNumber(string paidNumber, out string BookingCode)
+//    {
+//        BookingCode = null;
+
+//        string ChannelID = "Android";
+//        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+//        {
+//            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+//        }
+//        string DeviceID = string.Empty;
+//        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+//        {
+//            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+//        }
+//        IRestResponse response = null;
+//        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseNumbersURL"]);
+//        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], Method.POST);
+//        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+//        request.AddHeader("Channelid", ChannelID);
+//        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+//        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+//        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+//        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+//        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+//        request.AddParameter("MSISDN", paidNumber, ParameterType.QueryString);
+
+//        response = client.Execute(request);
+//        ReservationResponse Resresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+//        if (Resresult.Response.IsSuccess)
+//        {
+//            BookingCode = Resresult.bookingCode;
+//            return true;
+//        }
+//        else
+//            return false;
+
+
+
+//    }
+//}
 }
 
 

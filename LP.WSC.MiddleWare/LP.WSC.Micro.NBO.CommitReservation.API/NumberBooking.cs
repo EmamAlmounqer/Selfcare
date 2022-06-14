@@ -57,13 +57,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 if (bookingNumber == null)
                 {
-                    bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
-                    bookingCode = bookingNumber.NumberBookingCode;
-                    if (bookingNumber == null)
-                    {
+                    //bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
+                    //bookingCode = bookingNumber.NumberBookingCode;
+                    //if (bookingNumber == null)
+                    //{
                         responseCode = 2;
                         return commitResult;
-                    }
+                    //}
 
                 }
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);

@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
     {
 
 
-        public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationAndCommitNumber(string orderId, string status,string bookingCode)
+        public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationAndCommitNumber(string orderId, string status, string bookingCode)
         {
             string Email = string.Empty;
             int responseCode = -1;
@@ -35,15 +35,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
             bool response = false;
             RegisterCCWVerify RegisterCCWVerifyObj = new RegisterCCWVerify();
-            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode ,out paidNumber);
+            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode, out paidNumber);
 
             Result.result = response;
             if (responseCode == 0)
             {
                 NumberBooking CommitNumber = new NumberBooking();
                 CommitNumber.commitReservation(bookingCode, paidNumber, out responseCode);
-
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                if (responseCode == 2)
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                else
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;

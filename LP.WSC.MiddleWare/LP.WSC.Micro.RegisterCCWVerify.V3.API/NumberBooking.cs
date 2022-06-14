@@ -48,6 +48,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string templet = string.Empty;
             #endregion
 
+            string BookingCode;
+
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
@@ -59,15 +61,35 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
 
+
                 if (bookingNumber == null)
                 {
-                    responseCode = 2;
-                    return commitResult;
+                    bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.RegId == regId);
+                    if (bookingNumber.ReservationStatus == (int)ReservationType.autoCancel || bookingNumber.ReservationStatus == (int)ReservationType.cancel)
+                    {
+
+                        //check if there is another Initial Number for the same user 
+                        Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
+                        if (number != null)
+                            CancelUnpaidNumber(number);
+
+                        if (ReReservePaidNumber(paidNumber, out BookingCode))
+                        {
+                            bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == BookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                            bookingCode = BookingCode;
+                        }
+
+                    }
+                    else
+                    {
+                        responseCode = 2;
+                        return commitResult;
+                    }
                 }
                 //----------------------validet if the bookingCode for same paidNumber-------------------
                 if (!string.IsNullOrEmpty(paidNumber) && bookingNumber.BookedNumber != paidNumber)
                 {
-                    string BookingCode;
+
                     if (CancelUnpaidNumber(bookingNumber))
                     {
                         if (ReReservePaidNumber(paidNumber, out BookingCode))
@@ -78,6 +100,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     }
                 }
                 //---------------------------------------------------------------------------------------
+
 
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);
                 if (access != null || bookingNumber.RegId == regId)

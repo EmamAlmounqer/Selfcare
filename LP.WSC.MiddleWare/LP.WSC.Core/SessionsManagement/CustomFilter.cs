@@ -20,7 +20,6 @@ using System.Text;
 namespace LP.WSC.Core.SessionsManagement
 {
     public class CustomFilter : ActionFilterAttribute
-
     {
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
@@ -33,7 +32,7 @@ namespace LP.WSC.Core.SessionsManagement
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"]; 
+        public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -187,7 +186,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             HttpClientContext.Add("MethodName", MethodName);
 
-            if(MethodName == "ClientCallBackPACI")
+            if (MethodName == "ClientCallBackPACI")
             {
                 return new object();
             }
@@ -343,7 +342,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
             }
-            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation"|| MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires")
+            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation" || MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires")
             {
                 if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
@@ -633,7 +632,7 @@ namespace LP.WSC.Core.SessionsManagement
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
-                          
+
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
