@@ -19,7 +19,6 @@ namespace LP.WSC.Micro.WebComplaints.API.v2.Controllers
     public class WebComplaintsController : ApiControllerMaster
     {
 
-
         #region API Validation MSG       
         [APIResponse(-8002, "Invalid MSISDN.")]
         #endregion

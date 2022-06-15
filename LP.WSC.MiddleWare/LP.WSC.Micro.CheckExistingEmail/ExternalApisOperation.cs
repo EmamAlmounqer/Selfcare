@@ -1329,6 +1329,10 @@ namespace LP.WSC.Micro.ExternalApis
                                 var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
                                 if (ESimDetails == null)
                                 {
+                                    if(string.IsNullOrWhiteSpace(IMSI))
+                                    {
+                                        IMSI = null;
+                                    }
                                     ESimDetails NewSIM = new ESimDetails()
                                     {
                                         IMSI = IMSI,
@@ -1341,6 +1345,10 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else
                                 {
+                                    if (string.IsNullOrWhiteSpace(IMSI))
+                                    {
+                                        IMSI = null;
+                                    }
                                     ESimDetails.IMSI = IMSI;
                                     ESimDetails.IsESIM = IsEsim;
                                     ESimDetails.IsValid = true;
