@@ -526,7 +526,7 @@ namespace LP.WSC.Micro.GetPlans.API
             string pluginCode = null;
             if (regId != 0)
             {
-                if ((fromServiseId == ToServiseId) && (fromServiseId!=0 && ToServiseId != 0))
+                if ((fromServiseId == ToServiseId) && (fromServiseId != 0 && ToServiseId != 0))
                 {
                     oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
                     return oSwitchContentServiceResponse;
@@ -605,23 +605,26 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         oAvaliableContentServicesResponse.Services = new List<ContentServicesToSwitch>();
-                        foreach (EligibileContentServices item in EligibileContentServices)
+                        if (EligibileContentServices != null && EligibileContentServices.Count > 0)
                         {
-                            oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                            foreach (EligibileContentServices item in EligibileContentServices)
                             {
-                                AlreadyStarted = item.IsSelected,
-                                IsSelected = item.IsSelected,//item.Services.,
-                                AlreadyUsed = false,
-                                Duration = Convert.ToDecimal(item.PromotionBenefit.FreePlan.Duration),
-                                GroupName = item.PromotionBenefit.Name,
-                                Unit = item.PromotionBenefit.FreePlan.Unit.ToString(),
-                                Type = item.PromotionBenefit.FreePlan.Type.ToString(),
-                                ID = item.PromotionBenefit.FreePlan.ID,
-                                Value = 0,
-                                ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
-                                Status = item.IsSelected ? "Active" : "NotActive",
-                                PromotionCode= item.PromotionBenefit.PromotionId.ToString() + '_' + item.PromotionBenefit.PluginCode,
-                            });
+                                oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                                {
+                                    AlreadyStarted = item.IsSelected,
+                                    IsSelected = item.IsSelected,//item.Services.,
+                                    AlreadyUsed = false,
+                                    Duration = Convert.ToDecimal(item.PromotionBenefit.FreePlan.Duration),
+                                    GroupName = item.PromotionBenefit.Name,
+                                    Unit = item.PromotionBenefit.FreePlan.Unit.ToString(),
+                                    Type = item.PromotionBenefit.FreePlan.Type.ToString(),
+                                    ID = item.PromotionBenefit.FreePlan.ID,
+                                    Value = 0,
+                                    ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
+                                    Status = item.IsSelected ? "Active" : "NotActive",
+                                    PromotionCode = item.PromotionBenefit.PromotionId.ToString() + '_' + item.PromotionBenefit.PluginCode,
+                                });
+                            }
                         }
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

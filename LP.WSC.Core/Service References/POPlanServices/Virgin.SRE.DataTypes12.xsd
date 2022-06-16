@@ -1918,6 +1918,7 @@
   <xs:complexType name="RetryRenewSubscription">
     <xs:sequence>
       <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackageType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PaidAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionStatus" type="tns:eSubscriptionStatus" />

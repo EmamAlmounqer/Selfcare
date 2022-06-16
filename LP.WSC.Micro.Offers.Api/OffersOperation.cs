@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
                                     PromoCode=null,
                                     IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??90,
 
 
 

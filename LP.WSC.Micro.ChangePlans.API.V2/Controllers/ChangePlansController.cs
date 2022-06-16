@@ -542,7 +542,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     {
                         returnParam = opration.RetryRenwal(SubscriptionIds, MSISDN, Promocode);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "ConfirmRenewNow");
+                        audit.NotifyOutputParameters(outParam, "", "RetryRenwal");
                     }
                 }
                 catch (FaultException ex)

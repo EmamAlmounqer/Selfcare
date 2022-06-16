@@ -324,8 +324,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 }
             }
         }
-
-
+        
         [Route("ReBookMNP")]
         [HttpPost]
         public RebookMNPResponse RebookMNP(string MSISDN, string Email, string process)
@@ -404,8 +403,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 }
             }
         }
-
-
+        
         [Route("AcknowledgeNumberStatus")]
         [HttpPost]
         public booleanResult AcknowledgeNumberStatus(string MSISDN)

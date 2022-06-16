@@ -724,11 +724,11 @@ namespace LP.WSC.Micro.ChangePlans.API
                         oRetryRenwalResponse.RetryRenwal = new List<RetryRenwal>();
                         foreach (RetryRenewSubscription item in SubscriptionServices)
                         {
-                            string serviceType = "Plan";
-                            if (CustomerCurrentPlan != null && CustomerCurrentPlan.CustomerServices.Count > 0)
-                                serviceType = CustomerCurrentPlan.CustomerServices.FirstOrDefault(x => x.SubscriptionId == item.SubscriptionId).ServiceType.ToString();
+                            //string serviceType = "Plan";
+                            //if (CustomerCurrentPlan != null && CustomerCurrentPlan.CustomerServices.Count > 0)
+                            //    serviceType = CustomerCurrentPlan.CustomerServices.FirstOrDefault(x => x.SubscriptionId == item.SubscriptionId)?.ServiceType.ToString();
 
-                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = serviceType, Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
+                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = item.PackageType, Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
 
 
                         }

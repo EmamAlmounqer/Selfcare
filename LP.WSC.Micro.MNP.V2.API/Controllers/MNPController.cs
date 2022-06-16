@@ -94,7 +94,6 @@ namespace LP.WSC.Micro.MNP.V2.API.Controllers
             }
         }
 
-
         [Route("NumberDetails")]
         [HttpGet]
         public NumberDetailsResponse NumberDetails(string MSISDN)

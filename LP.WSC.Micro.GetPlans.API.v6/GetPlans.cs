@@ -686,10 +686,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
 
 
-
-
-
-
                                 }
 
                                 if (IsChangeBase /*|| (subscription.ServiceChargingType == eServiceChargingType.Promotion && IsChangeBase==false)*/)

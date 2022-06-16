@@ -157,7 +157,7 @@ namespace LP.WSC.Micro.Deactivation.API
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p =>  p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                         if (oBooked_Numbers != null)
                         {
                             try
@@ -322,8 +322,8 @@ namespace LP.WSC.Micro.Deactivation.API
                                     oOTPRequest.UserEmail = oBooked_Numbers.Email;
                                     oOTPRequest.CallerName = ActivationCallerName;
                                     oOTPRequest.OTPType = Convert.ToInt32(ActivationOTPType);
-                                    oOTPRequest.CallerName = "Web";
-                                    oOTPRequest.TerminationRequest = new ActivationService.TerminationRequest() { MSISDN = MSISDN, Email = oBooked_Numbers.Email, TerminationReasonId = ReasonId, IdNumber= IDNumber,IdType= IDType };
+                                    oOTPRequest.Channel = "Web";
+                                    oOTPRequest.TerminationRequest = new ActivationService.TerminationRequest() { MSISDN = MSISDN, Email = oBooked_Numbers.Email, TerminationReasonId = ReasonId, IdNumber = IDNumber, IdType = IDType };
                                     var oRequest = client.SendOTP(oOTPRequest);
                                     if (oRequest.isValid && !string.IsNullOrEmpty(oRequest.ReferenceNo))
                                     {
