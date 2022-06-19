@@ -1046,7 +1046,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs)
         {
             var outParam = new Dictionary<string, object>();
