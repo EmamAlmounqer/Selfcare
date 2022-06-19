@@ -870,7 +870,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // end of IOT Handling Code 
 
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
