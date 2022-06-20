@@ -20,7 +20,8 @@ namespace LP.WSC.Micro.WebComplaints.API
         private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
-        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _lstVirginDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _lstFRiEnDiDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiEnDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private static string DummyPhoneNumberForNONVirginNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForNONVirginNumbers"].ToString();
@@ -121,7 +122,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
                         //Validate the subscription type before proceed with registrtion
-                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        if (_lstFRiEnDiDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
 
@@ -130,10 +131,16 @@ namespace LP.WSC.Micro.WebComplaints.API
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
-                        else
+                        else if(_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
+                        }
+                        else
+                        {
+                            ContactPhone = PhoneNo;
+                            PhoneNo = DummyPhoneNumberForNONVirginNumbers;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
                         }
                     }
                     else

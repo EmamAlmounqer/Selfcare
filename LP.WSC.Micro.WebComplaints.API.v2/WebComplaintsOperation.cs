@@ -20,7 +20,8 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
         private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
-        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _lstVirginDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _lstFRiEnDiDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiEnDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool ISKSA = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISKSA"]);
         private bool ISOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISOman"]);
         public booleanResult CheckCustomerWithOTP(string MSISDN)
@@ -119,7 +120,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
                         //Validate the subscription type before proceed with registrtion
-                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        if (_lstFRiEnDiDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
 
@@ -128,10 +129,15 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
-                        else
+                        else if(_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
+                        }
+                        else
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Results;
                         }
                     }
                     else
@@ -223,13 +229,17 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             if (!string.IsNullOrWhiteSpace(NobillAccountNo))
             {
                 //Validate the subscription type before proceed with registrtion
-                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType.subscriptiontype))
+                if (_lstFRiEnDiDigitalSubsriptionTypes.Any(s => s == subscriptionType.subscriptiontype))
                 {
                     Brand = (int)eBrand.FA;
                 }
-                else
+                else if(_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType.subscriptiontype))
                 {
                     Brand = (int)eBrand.VM;
+                }
+                else
+                {
+                    Brand = (int)eBrand.NONVirgin;
                 }
 
             }
