@@ -563,6 +563,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails = new NextPlansRenewalDetails();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Select(x => x.PackCode).FirstOrDefault();
 
                         foreach (var current in currents.CustomerServices)
@@ -2238,7 +2239,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost  , VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost=item.MonthlyNetCost };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 

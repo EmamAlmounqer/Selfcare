@@ -640,6 +640,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string RenewalDate { get; set; }
         [DataMember]
+        public string PaymentDate { get; set; }
+        [DataMember]
         public decimal PackagePrice { get; set; }
         [DataMember]
         public bool IsPlanPaused { get; set; }
