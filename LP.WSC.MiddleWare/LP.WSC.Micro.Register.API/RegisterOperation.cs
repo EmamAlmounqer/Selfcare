@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.Register.API
 
                                     }
                                 }
-                                //AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                                AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                                 registration.Email = string.Empty;
                                 registration.DeviceId = string.Empty;
 
