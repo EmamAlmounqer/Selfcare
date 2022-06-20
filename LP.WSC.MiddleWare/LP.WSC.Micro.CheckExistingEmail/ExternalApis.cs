@@ -257,7 +257,8 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
-                                SavedPlanResponseObj.ProductCode = bookednumbers?.Registration.ProductCode;
+                                POPlanServices client = new POPlanServices();
+                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
                             }
                             else
                             {
@@ -6252,7 +6253,8 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
-                                SavedPlanResponseObj.ProductCode = bookednumbers?.Registration.ProductCode;
+                                POPlanServices client = new POPlanServices();
+                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
                             }
                             else
                             {
