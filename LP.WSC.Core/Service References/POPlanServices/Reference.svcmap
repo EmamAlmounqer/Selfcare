@@ -30,7 +30,6 @@
     <MetadataFile FileName="Virgin.SRE.DataTypes12.xsd" MetadataType="Schema" ID="01406fb7-8f1b-424d-a70f-57a20a385db3" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex" />
     <MetadataFile FileName="Arrays12.xsd" MetadataType="Schema" ID="80317280-34e9-4b2a-9a9a-b3c08d73b313" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex" />
     <MetadataFile FileName="Virgin.SRE.Common12.xsd" MetadataType="Schema" ID="ac7f8a1f-3b37-4aed-bffb-18b7746ad9a1" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex" />
-    <MetadataFile FileName="System.Collections.Generic.xsd" MetadataType="Schema" ID="bc4482f2-af4e-4a49-8148-ac90ea0b1052" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

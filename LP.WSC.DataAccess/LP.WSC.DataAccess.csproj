@@ -145,6 +145,9 @@
     <Compile Include="ActivationModules.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ActivationNumbers_BK.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AddOn.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -273,6 +276,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="CRM_LogTransaction.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerAdsConsumption.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -622,19 +628,13 @@
     <Compile Include="Preference.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Prepaid20150409.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ProAdsParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProcessFulfuilments.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Product.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductSelling.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductSellingException.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromoCode.cs">
@@ -794,11 +794,11 @@
     <Compile Include="SubscripthionPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>

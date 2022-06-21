@@ -12,18 +12,12 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class ProductSelling
+    public partial class Temp_ActiveSIMCAS_BL
     {
-        public long ID { get; set; }
-        public long TransactionId { get; set; }
-        public System.Guid ReferenceID { get; set; }
-        public int ActivationCommissionDataID { get; set; }
-        public int ProductID { get; set; }
         public string MSISDN { get; set; }
-        public string AccountNo { get; set; }
-        public System.DateTime TransactionDate { get; set; }
-        public System.DateTime CreationDate { get; set; }
-    
-        public virtual Product Product { get; set; }
+        public string IMSI { get; set; }
+        public System.DateTime ActivationDate { get; set; }
+        public string CustomerID { get; set; }
+        public string Email { get; set; }
     }
 }
