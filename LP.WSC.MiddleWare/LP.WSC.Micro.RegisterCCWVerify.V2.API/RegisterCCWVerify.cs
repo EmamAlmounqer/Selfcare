@@ -72,21 +72,28 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                     Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingStatus == 1*/);
                     Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regId && x.AccessTypeID == 1);
-                    if (BookedNumberDetails.RegId == regId || AccessDetails != null)
+                    if (BookedNumberDetails != null)
                     {
-                        Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1 && x.TypeID == 3);
-                        if (ThresholdDetails != null)
+                        if (BookedNumberDetails.RegId == regId || AccessDetails != null)
                         {
-                            PaymentMethodId = ThresholdDetails.CardId ?? 0;
-                            if (PaymentMethodId != 0) ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId)?.CreditID ?? 0;
-                            else ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1 && x.TypeID == 3);
+                            if (ThresholdDetails != null)
+                            {
+                                PaymentMethodId = ThresholdDetails.CardId ?? 0;
+                                if (PaymentMethodId != 0) ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId)?.CreditID ?? 0;
+                                else ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+
+                            }
+                            else
+                            {
+                                ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            }
 
                         }
                         else
                         {
-                            ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            Results.PaymentMethods = new List<PaymentMethod>();
                         }
-
                     }
 
                     else
@@ -698,7 +705,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;

@@ -630,7 +630,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                if (responseCode == 1)
+                else if (responseCode == 1)
                     result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 else if (responseCode == 5)
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;

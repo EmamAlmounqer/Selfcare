@@ -22,6 +22,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.ServiceModel.Web;
+using Service = LP.WSC.Core.POPlanServices.Service;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
@@ -405,7 +406,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         _promoId = vanitydetails.PromotionID;
                         _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } };
                     }
-
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -438,7 +439,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                         OperatorId = number.OperatorId ?? 0,
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false
+                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
+                        HasLostSIM = hasLostSIM,
+
                     };
                     response.Add(bookedNumber);
                 }
@@ -2058,8 +2061,15 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 else if (db.Registration.Any(p => p.Email.Equals(NewEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
                 {
-                    responseCode = -4;
-                    return ChangeEmail;
+                    //responseCode = -4;
+                    //return ChangeEmail;
+                    var regold = db.Registration.FirstOrDefault(p => p.Email.Equals(NewEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive));
+                    regold.Email = "";
+                    foreach (LP.WSC.DataAccess.Booked_Numbers number in regold.Booked_Numbers)
+                    {
+                        number.Email = "";
+                    }
+
                 }
 
                 #endregion ---------Validations----------
@@ -2077,7 +2087,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 #endregion ---------Update email in CAS & SRE----------
 
-                if (iSEmailUpdatedInCAS)
+                if (iSEmailUpdatedInCAS || ActiveNumber == null)
                 {
                     // string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
                     NotificationEngine notification = new NotificationEngine();
@@ -2121,8 +2131,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
-
-                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
+                        if (ActiveNumber != null)
+                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
 
                         #endregion ---------Update email in SRE----------
 
@@ -2195,7 +2205,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         #endregion ---------Update email in selfCare DB----------
                     }
-                    else
+                    else if (ActiveNumber != null)
                     {
                         // CAS-Rollback
                         iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, OldEmail);
@@ -2772,11 +2782,6 @@ namespace LP.WSC.Micro.ExternalApisV2
                     return Results;
                 }
 
-
-
-
-
-
                 UserBookedNumbers = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsPrimary == true);
                 //if (UserBookedNumbers == null && UserRegistrationDetails.Booked_Numbers.Any(x => x.RegId == UserRegistrationDetails.ID && x.BookingStatus == 1))
                 //{
@@ -2815,7 +2820,12 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     NumberSelctionDetails.OnboardingItemType = "Number Selection";
 
-                    if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) NumberSelctionDetails.Key = null;
+                    if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit)
+                    {
+                        if (UserPaymentDetails == null)
+                            UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == UserBookedNumbers.ServicePaymentId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
+                        NumberSelctionDetails.Key = null;
+                    }
                     else NumberSelctionDetails.Key = UserBookedNumbers.ID.ToString();
                     NumberSelctionDetails.ExtraData = new Dictionary<string, string>() { { "MSISDN", UserBookedNumbers.BookedNumber }, { "Vanity level", UserBookedNumbers.VanityLevels.Description }, { "Reservation Date", UserBookedNumbers.ReservationTime.ToString() }, { "Expiry Date", UserBookedNumbers.BookingExpiryDate.ToString() } };
                     NumberSelctionDetails.IsFulfilled = true;
@@ -2849,7 +2859,22 @@ namespace LP.WSC.Micro.ExternalApisV2
                     if (UserBookedNumbers != null && UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) PlanSelection.Key = null;
                     else PlanSelection.Key = UserRegistrationDetails.ID.ToString();
                     double dplanPrice = (double)planPrice.NetCostVATExc;
-                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planPrice.PaymentComment }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + CURRENCY }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
+
+                    List<Service> AvailableService = clinet.GetServices(new ServiceRequest { /* ProductCode = int.Parse(booked_numbers.ProductCode),*/ IncludeDisabledServices = true, ServiceIds = ListIDs }, out resultCode);
+
+                    string planList = string.Empty;
+                    foreach (var subscription in AvailableService)
+                    {
+                        if (subscription != null)
+                        {
+                            planList = planList + subscription.Name + ",";
+
+                        }
+                    }
+                    planList = planList.Remove(planList.Length - 1);
+
+
+                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planList }, { "Price", string.Format("{0:0.00}", dplanPrice) + " " + CURRENCY }, { "Promotions", string.Join("/", Promotions) }, { "Promo Id", userPromo?.PromoCodeID.ToString() ?? null } };
                     PlanSelection.IsFulfilled = true;
                     Results.Fulfilments.Add(PlanSelection);
                 }
@@ -2861,13 +2886,16 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 string AccountType;
-                if (UserRegistrationDetails.ProductCode == "2")
+                POPlanServices PoClient = new POPlanServices();
+                var POFamilyProdact = PoClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
+                if (POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(UserRegistrationDetails.ProductCode)))
                 {
-                    AccountType = "Family Account";
+                    AccountType = "Main Account";
                 }
                 else
                 {
-                    AccountType = "Main Account";
+                    AccountType = "Family Account";
                 }
 
                 AccountCreated.OnboardingItemType = "Account Created";
@@ -2889,9 +2917,19 @@ namespace LP.WSC.Micro.ExternalApisV2
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
                     }
+
                     else
                     {
-                        _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
+                        if ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId) == ePaymentTypes.Shop)
+                            if (UserPaymentDetails.OrderID.StartsWith("CASH_SHOP_"))
+                                _method = "DA Cash";
+                            else
+                                _method = "DA " + UserPaymentDetails.OrderID.Split('-')[1];
+
+                        else
+
+                            _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
+
 
                     }
 
@@ -2933,9 +2971,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (SimDetails != null)
                 {
                     string SimType;
-                    if (UserRegistrationDetails.ProductCode == "2")
+                    if (SimDetails.IsESIM == true)
                     {
-                        SimType = "Family";
+                        SimType = "E-Sim";
                     }
                     else
                     {
@@ -2990,8 +3028,10 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 //add Identity info
                 UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
+
                 if (identity != null)
                 {
+
                     Results.Fulfilments.Add(new Fulfilment()
                     {
                         OnboardingItemType = "Customer Identity",
@@ -3000,7 +3040,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         ExtraData = new Dictionary<string, string>()
                         {
                             {"IDNumber",identity.IDNumber},
-                            {"IDType", identity.IDType.Value.ToString()},
+                            {"IDType",Enum.GetName(typeof(IdTypeDisplay),identity.IDType.Value).ToString()},
                             {"FirstName", identity.FirstName},
                             {"SecondName", identity.SecondName},
                             {"ThirdName", identity.ThirdName},
@@ -3009,9 +3049,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {"NationalityName", identity.NationalityName},
                             {"DateOfBirth", identity.DateOfBirth.GetValueOrDefault().ToString()},
                             {"ExpiryDate", identity.ExpiryDate.GetValueOrDefault().ToString()},
-                            {"Gender", identity.Gender.GetValueOrDefault().ToString()},
+                            {"Gender", identity.Gender.GetValueOrDefault().ToString() == "1" ? "Male" :identity.Gender.GetValueOrDefault().ToString() == "2" ? "Female":"" },
                             {"ContactNumber", identity.ContactNumber},
-                            {"PACINumber", identity.PACINumber}
+                            {"PACINumber", identity.PACINumber},
+
                         }
                     });
 
@@ -3034,6 +3075,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                     IdentityAddresses address = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == identity.ID);
                     if (address != null)
                     {
+                        List<Governorates> governorates = db.Governorates.ToList();
+                        string Address = address.GovernorateAreas.Name;
                         Results.Fulfilments.Add(new Fulfilment()
                         {
                             OnboardingItemType = "Customer Address",
@@ -3041,20 +3084,22 @@ namespace LP.WSC.Micro.ExternalApisV2
                             Key = "CustomerAddress",
                             ExtraData = new Dictionary<string, string>()
                         {
-                            {"GovernorateID",address.GovernorateID.ToString()},
-                            {"AreaID",address.AreaID.ToString()},
+                            //{"GovernorateID",address.GovernorateID.ToString()},
+                             {"Governorate",governorates.FirstOrDefault(x=>x.ID==address.GovernorateID).Name},
+                            //{"AreaID",address.AreaID.ToString()},
                             {"Area",address.Area},
                             {"Block",address.Block},
                             {"Street",address.Street},
                             {"Building",address.Building},
                             {"Floor",address.Floor},
-                            {"Direction",address.Direction}
+                            {"Direction",address.Direction},
+
                         }
                         });
                     }
                 }
 
-                
+
 
                 result = 0;
                 return Results;

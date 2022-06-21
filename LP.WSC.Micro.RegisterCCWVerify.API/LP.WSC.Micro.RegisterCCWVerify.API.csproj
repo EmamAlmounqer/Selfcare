@@ -362,6 +362,10 @@
       <Project>{256c8144-251b-471c-b1f6-3aa2447c9a30}</Project>
       <Name>LP.WSC.Micro.ExternalApis</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.ReserveNumbers\LP.WSC.Micro.DataContact.NBO.ReserveNumbers.csproj">
+      <Project>{3E785C79-AEE7-40F2-AA05-10904AA20BF7}</Project>
+      <Name>LP.WSC.Micro.DataContact.NBO.ReserveNumbers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
@@ -381,6 +385,14 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.Cart\LP.WSC.Micro.Family.DataContract.Cart.csproj">
+      <Project>{b6e5d33c-9ff3-4800-bf69-516189d9ef04}</Project>
+      <Name>LP.WSC.Micro.Family.DataContract.Cart</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
+      <Project>{94B352D0-3D6E-417A-92BB-80BD8E7EEA3D}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572CC5DD-2895-48C1-98EE-E3749BCE14B7}</Project>

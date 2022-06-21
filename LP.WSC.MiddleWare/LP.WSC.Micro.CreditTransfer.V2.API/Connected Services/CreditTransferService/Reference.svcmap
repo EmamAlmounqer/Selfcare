@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="f62c03bd-c9ce-4531-8282-3d436d79f82d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="CreditTransferService.disco" MetadataType="Disco" ID="3bc878d1-d190-482d-9b27-87000ed5e3c1" SourceId="1" SourceUrl="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?disco" />
+    <MetadataFile FileName="CreditTransferService.xsd" MetadataType="Schema" ID="a5e46572-8933-436c-b72b-9bd72f1ce5ce" SourceId="1" SourceUrl="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CreditTransferService1.xsd" MetadataType="Schema" ID="ca01070c-3932-4d54-a4c8-b77e87b6f011" SourceId="1" SourceUrl="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CreditTransferService2.xsd" MetadataType="Schema" ID="7b76854b-eee0-4cfb-9ea0-6369f38c091c" SourceId="1" SourceUrl="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CreditTransferService.wsdl" MetadataType="Wsdl" ID="c20f4fe8-ea62-4bb9-9f45-ebfecd30a84d" SourceId="1" SourceUrl="http://lp-proxyapp-prod.virginkuwait.local/CreditTransfer/CreditTransferService.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -7,6 +7,7 @@ using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.SessionsManagement;
 using System.Configuration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.Family.Cart.V2
 {
@@ -33,8 +34,11 @@ namespace LP.WSC.Micro.Family.Cart.V2
 
                 if (UIProcess.ToLower() == "family")
                 {
+                    POPlanServices POClient = new POPlanServices();
+                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                     product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                    productcodes = new List<string> { "1", "2" };
+                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
                 }
                 else
                 {

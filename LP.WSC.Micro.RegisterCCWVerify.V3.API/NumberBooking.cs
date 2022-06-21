@@ -11,6 +11,10 @@ using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using System.Threading.Tasks;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.NobillCommunicator;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.NBO.CommitReservation.API
 {
@@ -32,7 +36,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
-        public CommitResult commitReservation(string bookingCode, out int responseCode)
+        public CommitResult commitReservation(string bookingCode, string paidNumber, out int responseCode)
         {
             #region ----------- members ----------
             CommitResult commitResult = new CommitResult();
@@ -43,6 +47,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             responseCode = 1;
             string templet = string.Empty;
             #endregion
+
+            string BookingCode;
 
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             string Email = ClientContext.Instance["Email"].Trim();
@@ -55,11 +61,47 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
 
+
                 if (bookingNumber == null)
                 {
-                    responseCode = 2;
-                    return commitResult;
+                    bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.RegId == regId);
+                    if (bookingNumber.ReservationStatus == (int)ReservationType.autoCancel || bookingNumber.ReservationStatus == (int)ReservationType.cancel)
+                    {
+
+                        //check if there is another Initial Number for the same user 
+                        Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
+                        if (number != null)
+                            CancelUnpaidNumber(number);
+
+                        if (ReReservePaidNumber(paidNumber, out BookingCode))
+                        {
+                            bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == BookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                            bookingCode = BookingCode;
+                        }
+
+                    }
+                    else
+                    {
+                        responseCode = 2;
+                        return commitResult;
+                    }
                 }
+                //----------------------validet if the bookingCode for same paidNumber-------------------
+                if (!string.IsNullOrEmpty(paidNumber) && bookingNumber.BookedNumber != paidNumber)
+                {
+
+                    if (CancelUnpaidNumber(bookingNumber))
+                    {
+                        if (ReReservePaidNumber(paidNumber, out BookingCode))
+                        {
+                            bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == BookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                            bookingCode = BookingCode;
+                        }
+                    }
+                }
+                //---------------------------------------------------------------------------------------
+
+
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);
                 if (access != null || bookingNumber.RegId == regId)
                 {
@@ -83,7 +125,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         }
                         #region ---------- select email template ----------
 
-                      
+
                         #endregion
 
                         #region ---------------- members ------------------
@@ -739,6 +781,70 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 }
             }
             return service;
+        }
+
+        private bool CancelUnpaidNumber(Booked_Numbers NumberDetails)
+        {
+            int responseCode = -1;
+            responseCode = NumberBookingAPIs.UnReserveNumber(NumberDetails.BookedNumber);
+            if (responseCode == 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    NumberDetails.ReservationStatus = (int)ReservationType.cancel;
+                    NumberDetails.CancelReservationTime = DateTime.Now;
+                    db.SaveChanges();
+                    return true;
+                }
+
+
+
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        private bool ReReservePaidNumber(string paidNumber, out string BookingCode)
+        {
+            BookingCode = null;
+
+            string ChannelID = "Android";
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+            {
+                ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+            }
+            string DeviceID = string.Empty;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+            {
+                DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+            }
+            IRestResponse response = null;
+            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseNumbersURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", ChannelID);
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", paidNumber, ParameterType.QueryString);
+
+            response = client.Execute(request);
+            ReservationResponse Resresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+            if (Resresult.Response.IsSuccess)
+            {
+                BookingCode = Resresult.bookingCode;
+                return true;
+            }
+            else
+                return false;
+
+
+
         }
     }
 }

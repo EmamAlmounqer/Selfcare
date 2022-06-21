@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
+        
         /// <summary>
         /// to get MNP requests
         /// </summary>
@@ -1045,7 +1045,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs)
         {
@@ -3363,12 +3362,12 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
-        public void MNPStatus(string MSISDN, int statusId)
+        
+        public void MNPStatus(string MSISDN, int statusId,int code , string message, string IMSI, bool? IsEsim = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-            { "MSISDN", MSISDN },{"statusId", statusId} };
+            { "MSISDN", MSISDN },{"statusId", statusId} , {"code" , code  }, {"message",message },{"IMSI",IMSI },{"IsEsim",IsEsim } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -3376,7 +3375,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    opration.MNPStatus(MSISDN, statusId);
+                    opration.MNPStatus(MSISDN, statusId , code,  message, IMSI, IsEsim ?? false);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "MNPStatus");
                     //return returnParam;
@@ -4437,6 +4436,105 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "MSISDN", MSISDN }};
+            ReservedNumberDetails returnParam = new ReservedNumberDetails();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.GetReservedNumberDetails(MSISDN);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetReservedNumberDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "block", block } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.BlockSIM(MSISDN, block);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "BlockSIM");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+
 
     }
 }

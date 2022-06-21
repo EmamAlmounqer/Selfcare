@@ -20,7 +20,6 @@ using System.Text;
 namespace LP.WSC.Core.SessionsManagement
 {
     public class CustomFilter : ActionFilterAttribute
-
     {
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://nobill-seta.apps.vmmea.local";
@@ -34,7 +33,7 @@ namespace LP.WSC.Core.SessionsManagement
         
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-       
+        public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -194,7 +193,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             HttpClientContext.Add("MethodName", MethodName);
 
-            if(MethodName == "ClientCallBackPACI")
+            if (MethodName == "ClientCallBackPACI")
             {
                 return new object();
             }
@@ -660,7 +659,7 @@ namespace LP.WSC.Core.SessionsManagement
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
-                          
+
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }

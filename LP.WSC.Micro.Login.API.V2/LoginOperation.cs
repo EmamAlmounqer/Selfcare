@@ -22,6 +22,7 @@ using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Core.NotificationIntegration;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.Login.API.V2
 {
@@ -37,6 +38,8 @@ namespace LP.WSC.Micro.Login.API.V2
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
+        private string AllowedChannel = System.Configuration.ConfigurationManager.AppSettings["AllowedChannel"];
+
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -152,35 +155,39 @@ namespace LP.WSC.Micro.Login.API.V2
             int scheduledaction = 0;
             bool hadbookednumber = false;
             UserProfileData = null;
+            bool TakingPassword = false;
             string OwnerEmail;
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
 
+
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                if (string.IsNullOrWhiteSpace(Password))
+                if (string.IsNullOrWhiteSpace(Password) && !isSocial)
                 {
                     //if (!isSocial)
                     //{
-                        if (user != null)
-                        {
-                            hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
-                        }
+                    if (user != null)
+                    {
+                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
 
-                        //add this code for checking, if the email  had commited or initial numbers
-
-                        if (hadbookednumber == false)
-                        {
-
-                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
-
-                            if (bookednumber == null)
-                            {
-                                hadbookednumber = true;
-                            }
-
-                        }
                     }
+
+                    //add this code for checking, if the email  had commited or initial numbers
+                    //to avoid infinte loop and prevent code to call registeration more than 1 time
+
+                    if (hadbookednumber == false)
+                    {
+
+                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+
+                        if (bookednumber == null)
+                        {
+                            hadbookednumber = true;
+                        }
+
+                    }
+                    //}
                     else
                     {
                         hadbookednumber = true;
@@ -188,13 +195,14 @@ namespace LP.WSC.Micro.Login.API.V2
                 }
                 else
                 {
-                    hadbookednumber = true;
-                }
-                if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
-                {
-                    Response.loginStatus = LoginStatus.Terminated;
-                    Response.Email = null;
-                    return Response;
+                    if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
+                    {
+
+                        TakingPassword = true;
+                        hadbookednumber = false;
+                    }
+                    else { hadbookednumber = true; }
+
                 }
                 //-------------------------------------------------------
                 //if (user != null && hadbookednumber)
@@ -340,6 +348,22 @@ namespace LP.WSC.Micro.Login.API.V2
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         ClientContext.Instance.Add("RegId", user.ID.ToString());
 
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
@@ -373,6 +397,7 @@ namespace LP.WSC.Micro.Login.API.V2
                             string lang = (string)HttpClientContext.Get("Lang");
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login", lang: lang)).Start();
+                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = user.CustomerID, LanguagePreference = Lang }));
                             //try
                             //{
                             /*new System.Threading.Tasks.Task(() =>*/
@@ -397,7 +422,7 @@ namespace LP.WSC.Micro.Login.API.V2
                 }
                 else
                 {
-                    if (string.IsNullOrWhiteSpace(Password))
+                    if (string.IsNullOrWhiteSpace(Password) || TakingPassword)
                     {
 
                         //using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
@@ -419,7 +444,8 @@ namespace LP.WSC.Micro.Login.API.V2
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request.AddParameter("Email", Email, ParameterType.QueryString);
-                        request.AddParameter("password", "", ParameterType.QueryString);
+                        if (TakingPassword && Password!=null) request.AddParameter("password", Password, ParameterType.QueryString);
+                        else request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);
                         request.AddParameter("ChannelID", ChannelID, ParameterType.QueryString);
                         request.AddParameter("DeviceID", DeviceID, ParameterType.QueryString);
@@ -532,6 +558,7 @@ namespace LP.WSC.Micro.Login.API.V2
                   ));
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                // Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { LanguagePreference = Lang }));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
@@ -720,7 +747,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     {
                         //First Registration
                         //ADD Registration
-                        registrationID = NewSocialRegistration(SocialLoginResult, providerType, token);
+                        registrationID = NewSocialRegistration(SocialLoginResult, providerType, token, lang);
                         if (registrationID == -1)
                         {
                             logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
@@ -757,8 +784,9 @@ namespace LP.WSC.Micro.Login.API.V2
             return logindata;
         }
 
-        int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token)
+        int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token, string lang)
         {
+            Stopwatch processStopwatch = null;
             string DeviceId = string.Empty;
             string ChannelID = "Web";
             int registrationID = 0;
@@ -850,6 +878,106 @@ namespace LP.WSC.Micro.Login.API.V2
 
                 }
                 registrationID = registrationTbl.ID;
+                try
+                {
+                    var identity = db.UserIdentity.Include("IdentityImages").FirstOrDefault(x => x.RegId == registrationTbl.ID);
+                    var identityAddress = identity?.IdentityAddresses.FirstOrDefault();
+                    if (identity != null)
+                    {
+                        List<Documents> docs = new List<Documents>();
+
+
+
+                        foreach (var image in identity.IdentityImages)
+                            docs.Add(new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), image.Type), Key = image.Base64String });
+
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
+                        if (identity.Provider == 2)
+                        {
+                            PACIRequests PACIRequest = db.PACIRequests.FirstOrDefault(x => x.RegId == registrationTbl.ID && x.IsActive);
+                            string _verificationchannel;
+                            if (PACIRequest.VerificationLevel == 30)
+                            {
+                                _verificationchannel = "High";
+                            }
+                            else if (PACIRequest.VerificationLevel == 20)
+                            {
+                                _verificationchannel = "Medium";
+                            }
+                            else if (PACIRequest.VerificationLevel == 10)
+                            {
+                                _verificationchannel = "Low";
+                            }
+                            else
+                            {
+                                _verificationchannel = "None";
+                            }
+
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                            {
+                                contactid = registrationTbl.CustomerID,
+                                emailaddress = registrationTbl.Email,
+                                mobilephone = identity.ContactNumber,
+                                firstname = identity.FirstName,
+                                lastname = identity.LastName,
+                                idnumber = identity.IDNumber,
+                                idtype = identity.IDType.ToString(),
+                                nationality = identity.NationalityName,
+                                GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                verificationdate = PACIRequest.CallBackTime ?? DateTime.Now,
+                                verificationstatus = "Verified",
+                                verificationchannel = "SC-PACI-" + _verificationchannel,
+                                LanguagePreference = lang,
+                                Document = docs,
+                                Governerate = identityAddress?.Governorates.Name,
+                                Area = identityAddress?.GovernorateAreas.Name,
+                                BlockNumber = identityAddress?.Block,
+                                BuildingNumber = identityAddress?.Building,
+                                FloorNumber = identityAddress?.Floor,
+                                PaciBuildingNumber = identity?.PACINumber,
+                                StreetName = identityAddress?.Street,
+                                address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+                            });
+                        }
+                        else
+                        {
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                            {
+                                contactid = registrationTbl.CustomerID,
+                                emailaddress = registrationTbl.Email,
+                                mobilephone = identity.ContactNumber,
+                                firstname = identity.FirstName,
+                                lastname = identity.LastName,
+                                idnumber = identity.IDNumber,
+                                idtype = identity.IDType.ToString(),
+                                nationality = identity.NationalityName,
+                                GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                LanguagePreference = lang,
+                                Document = docs,
+                                Governerate = identityAddress?.Governorates.Name,
+                                Area = identityAddress?.GovernorateAreas.Name,
+                                BlockNumber = identityAddress?.Block,
+                                BuildingNumber = identityAddress?.Building,
+                                FloorNumber = identityAddress?.Floor,
+                                PaciBuildingNumber = identity?.PACINumber,
+                                StreetName = identityAddress?.Street,
+                                address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+
+                            });
+                        }
+                    }
+                    processStopwatch.Stop();
+                    LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                }
+                catch { }
+
             }
             return registrationID;
         }

@@ -265,20 +265,6 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         Response.Offers = new List<FamilyOffer>();
 
-                                        //{
-                                        //    new FamilyOffer()
-                                        //    {
-                                        //        PromotionId=OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() +'_' +OffersList.Select(x => x.PluginCode).FirstOrDefault(),
-                                        //        NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
-                                        //        OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
-                                        //        Name=promotionBenefit.Name,
-                                        //        Unit=null,
-                                        //        Value=0,
-                                        //        IsApplied=SimType?.IsESIM??false,
-                                        //        IsEligible=false,
-
-                                        //    }
-                                        //};
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     }
                                 }
@@ -386,7 +372,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
                             if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
                             {
-                                if(Response.Offers==null)
+                                if (Response.Offers == null)
                                 {
                                     Response.Offers = new List<FamilyOffer>();
                                 }
@@ -404,8 +390,9 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.Value = 0;//oPromotionDetails.PromotionBenefit.FreePlan.Value;
                                 oNewFamilyOffer.NavigationKey = "";
 
-                                oNewFamilyOffer.IsApplied = _IsApplied;
-                                oNewFamilyOffer.IsEligible = true;
+                                oNewFamilyOffer.IsApplied = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : _IsApplied;
+                                oNewFamilyOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
+
                                 oNewFamilyOffer.OfferType = Offer.OfferType;
                                 oNewFamilyOffer.IsOfferRemovable = false;
                                 oNewFamilyOffer.GroupName = Offer.GroupName;
@@ -456,30 +443,6 @@ namespace LP.WSC.Micro.FamilyOffers
                                 _IsApplied = false;
 
                             }
-
-
-                            //----------------Check If BTL Is A Offer 
-
-                            //if (MSISDN != null)
-                            //{
-                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
-                            //    using (new OperationContextScope(client.InnerChannel))
-                            //    {
-
-                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, MSISDN, null, null);
-                            //    }
-                            //}
-                            //else
-                            //{
-                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
-                            //    using (new OperationContextScope(client.InnerChannel))
-                            //    {
-
-                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, null, null, promotionDetails);
-                            //    }
-                            //}
 
                             PromotionService.PromotionServiceClient Poclient = new PromotionService.PromotionServiceClient();
                             LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails();
@@ -532,10 +495,35 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
 
+                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (ApplayedOffer == null || ApplayedOffer.Count() == 0))
+                                {
+
+                                    oNewOffer.IsApplied = true;
+
+                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+
+                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                    if (bookednumber != null)
+                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                    else
+                                        AddCustomerOffer.BookedNumberId = null;
+
+                                    AddCustomerOffer.RegId = RegID;
+                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                    AddCustomerOffer.GroupName = null;
+                                    db.CustomersOffers.Add(AddCustomerOffer);
+                                    db.SaveChanges();
+                                }
+
+
                                 Response.Offers.Add(oNewOffer);
                             }
+
+
                         }
                     }
+
+
                     //----------------------------------------------------------------------------------------------------------------------
 
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -675,7 +663,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             }
                             else
                             {
-                    
+
                                 foreach (string Promo in PromosList)
                                 {
                                     string[] strPromo = Promo.Split('_');
@@ -760,7 +748,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus!=0) || x.ReservationStatus == (int)ReservationType.initial));
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus != 0) || x.ReservationStatus == (int)ReservationType.initial));
                         if (oBooked_Numbers != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();

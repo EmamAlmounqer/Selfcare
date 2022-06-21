@@ -56,6 +56,10 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
         public string IdNumber { set; get; }
         [DataMember]
         public string Age { set; get; }
+        [DataMember]
+        public string ResponseCode { set; get; }
+        [DataMember]
+        public string ResponseMessage { set; get; }
     }
 
     [Serializable]
@@ -123,11 +127,13 @@ namespace LP.WSC.Micro.DataContract.UserIdentity
     public enum IdType
     {
         [EnumMember]
-        Passport = 1,
+        CivilID = 1,
         [EnumMember]
-        CivilID = 2,
+        Passport = 2,
         [EnumMember]
-        GCCId = 3
+        GCCId = 3,
+        [EnumMember]
+        Bedon = 4
     }
 
     [Serializable]

@@ -299,13 +299,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         poPromo.PromotionDetails = _PromotionDetails;
                                         Promotions.Add(poPromo);
                                     }
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN, Promotions = Promotions, /*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotions = Promotions, /*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
 
                                 }
                                 else
                                 {
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN, Promotion = null }, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotion = null }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
                                 }
 
@@ -349,13 +349,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         poPromo.PromotionDetails = _PromotionDetails;
                                         Promotions.Add(poPromo);
                                     }
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotions = Promotions/*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } */}, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions/*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } */}, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
 
                                 }
                                 else
                                 {
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = null }, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
                                 }
                             }
@@ -427,12 +427,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     Promotions.Add(poPromo);
 
                                 }
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                             else
                             {
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = null }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                         }
@@ -519,20 +519,22 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         new PreDefinedBundleV3()
                         {
                             IsPopular = service.IsPopular,
-                            DiscountedPrice = service.PlanPrice.NetCost,
+                            //DiscountedPrice = service.PlanPrice.NetCost,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
                             ID = service.Id,
                             Name = service.PredefinedPlanNameEn,
                             //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
-                            OriginalPrice = service.PlanPrice.TotalCost,
-                            DiscountValue = service.PlanPrice.DiscountAmount,
+                            OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
+                            DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
+                            DiscountValue =  service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans,
                             Promotions = Promotion,
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                            PlanCode = service.PredefinedPlanNameEn
+                            PlanCode = service.PredefinedPlanNameEn,
+                            MonthlyNetCost= service.PlanPrice.MonthlyNetCost,
 
 
 

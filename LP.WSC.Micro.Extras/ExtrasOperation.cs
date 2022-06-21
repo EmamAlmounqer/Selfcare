@@ -943,6 +943,29 @@ namespace LP.WSC.Micro.Extras
                     }
                 }
 
+                if (request.Extras.Select(x => x.Type.ToLower() == "refill").FirstOrDefault())
+                {
+                    AddOn addonValue = db.AddOn.FirstOrDefault(x => x.Name == "Refill");
+
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOnID == addonValue.ID) != null);
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                        {
+                            db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.Value == customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault().Value));
+
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
+                        }
+                    }
+                }
+
             }
 
             Selection.Response = (new ValidationMsg())[ResponseCode.Success].Result;

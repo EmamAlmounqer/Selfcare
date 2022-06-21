@@ -2854,22 +2854,16 @@ namespace LP.WSC.Core.General
         CustomerHasNoActiveContentService,
 
         [Description("Sim Replacement Already Paid")]
-        [WSCEnumAttribute("-7234")]
+        [WSCEnumAttribute("-7271")]
+        SimReplacementAlreadyPaid,
 
+        [Description("Booking Cancelled.")]
+        [WSCEnumAttribute("-7272")]
+        BookingCancelled,
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+        [Description("Payment Failure")]
+        [WSCEnumAttribute("-7279")]
+        PaymentFailure,
     }
 
     public class ValidationMsg

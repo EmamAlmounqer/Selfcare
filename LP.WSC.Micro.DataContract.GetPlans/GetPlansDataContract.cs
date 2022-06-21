@@ -611,6 +611,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool IsVocherPlan { get; set; }
 
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
 
 
         [DataMember]
@@ -671,6 +673,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        
 
     }
     [Serializable]
@@ -758,6 +761,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string RenewalDate { get; set; }
         [DataMember]
+        public string PaymentDate { get; set; }
+        [DataMember]
         public decimal PackagePrice { get; set; }
         [DataMember]
         public bool IsPlanPaused { get; set; }
@@ -834,6 +839,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
 
     }
 

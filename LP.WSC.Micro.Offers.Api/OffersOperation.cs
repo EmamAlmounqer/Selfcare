@@ -372,7 +372,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 {
 
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, null, null);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], null);
                                 }
                             }
                             else
@@ -380,9 +380,13 @@ namespace LP.WSC.Micro.Offers.Api
                                 PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
-
+                                    if (string.IsNullOrWhiteSpace(MSISDN))
+                                    {
+                                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                        MSISDN = bookednumber.BookedNumber;
+                                    }
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, null, null, promotionDetails);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
                                 }
                             }
 
@@ -390,7 +394,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null || (NumbersDetails != null && NumbersDetails.BookingStatus != 1)))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount") /*|| (NumbersDetails != null && NumbersDetails.BookingStatus != 1)*/))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -410,9 +414,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.Unit = "";
                                 oNewOffer.Value = 0;
                                 oNewOffer.NavigationKey = "";
-                                oNewOffer.IsApplied = _IsApplied;
+                                oNewOffer.IsApplied = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : _IsApplied;
 
-                                oNewOffer.IsEligible = true;
+                                oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
                                 oNewOffer.OfferType = Offer.OfferType;
                                 oNewOffer.IsOfferRemovable = false;
                                 oNewOffer.GroupName = Offer.GroupName;
@@ -432,9 +436,9 @@ namespace LP.WSC.Micro.Offers.Api
                     //---- Add BTL Promo To the List 
                     List<PromoCode> BTLPromotions = db.PromoCode.ToList();
                     List<PromoForLater> SelectedBTLPromo = null;
-                    if(lstApplayedOffer==null)
+                    if (lstApplayedOffer == null || lstApplayedOffer.Count() == 0)
                     {
-                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID ).ToList();
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
                     }
                     if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
                     {
@@ -542,7 +546,13 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsApplied = true;
 
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                    AddCustomerOffer.BookedNumberId = null;
+
+                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                    if (bookednumber != null)
+                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                    else
+                                        AddCustomerOffer.BookedNumberId = null;
+
                                     AddCustomerOffer.RegId = RegID;
                                     AddCustomerOffer.PromotionId = promoDetails.PromoID;
                                     if (promoDetails.PromoID == 29)
@@ -735,7 +745,7 @@ namespace LP.WSC.Micro.Offers.Api
                     {
 
                         List<OffersDetail> offersList = db.OffersDetail.ToList();
-                        CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID);
+                        List<CustomersOffers> SelectedOffers = db.CustomersOffers.Where(x => x.RegId == nRegID).ToList();
                         foreach (string promo in PromosList)
                         {
                             string[] strPromo = promo.Split('_');
@@ -752,10 +762,16 @@ namespace LP.WSC.Micro.Offers.Api
                             if (SelectedOffers != null && offer != null)
                             {
 
-                                if (SelectedOffers.GroupName == offer.GroupName)
+                                if (SelectedOffers.Any(x => x.GroupName == offer.GroupName))
                                 {
-                                    SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    db.SaveChanges();
+
+                                    var SelectedOffer = SelectedOffers.FirstOrDefault(x => x.GroupName == offer.GroupName && x.PromotionId != Convert.ToInt16(PromoDetailsList[0]));
+                                    if (SelectedOffer != null)
+                                    {
+                                        SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        db.SaveChanges();
+                                    }
+
                                 }
                                 else
                                 {

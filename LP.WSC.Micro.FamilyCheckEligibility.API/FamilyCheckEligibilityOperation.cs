@@ -55,6 +55,11 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 else
                                     _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
 
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
+
                                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                 else language = ActivationService.EngineLanguage.Local;
                                 var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
@@ -103,6 +108,11 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                         {
                             try
                             {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
+
                                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                 else language = ActivationService.EngineLanguage.Local;
                                 var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest

@@ -306,8 +306,9 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
                         RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee )
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
                             rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
 
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment)
                         {
@@ -333,7 +334,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
-                            
+                            db.SaveChanges();
+
                         }
                         if(servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
                         {
@@ -344,8 +346,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                         {
                             LP.WSC.Micro.RegisterCCWVerify.RegisterCCWVerify registerCCWVerify = new LP.WSC.Micro.RegisterCCWVerify.RegisterCCWVerify();
-                            registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(servicepayment.PaymentTransactionId??0, orderId, ePaymentStatus.COMPLETED, out responseCode);
-                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId??0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
 
                         PlanTransactionHistory PlanTransactionHistory = db.PlanTransactionHistory.FirstOrDefault(x => x.PaymentTransactionsID == servicepayment.PaymentTransactionId);
@@ -375,6 +377,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
 
                             db.SaveChanges();
                         }
+
+
                     }
                 }
                 responseCode = 0;
@@ -404,7 +408,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                     else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         responseCode = -8;
                     else
-                        responseCode = -2;
+                        responseCode = -70;
                     return false;
                 }
 
@@ -420,7 +424,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             PlanPrice planPrice;
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } },true, out resultCode);
+            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, true, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 return planPrice.NetCost;

@@ -644,7 +644,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                                     }
                                 }
 
-                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                 if (AllowedRecurringPayment != 0)
                                 {
                                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);

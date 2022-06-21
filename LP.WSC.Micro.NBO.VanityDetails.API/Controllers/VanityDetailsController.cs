@@ -26,15 +26,15 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API.Controllers
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
             WebAPIResponse faildresponse;
-            //using (Audit audit = new Audit(param, () => returnParam))
-            //{
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
             try
             {
                 using (VanityDetailsOperation opration = new VanityDetailsOperation())
                 {
                     returnParam = opration.GetVanityDetails();
                     outParam.Add("returnParam", returnParam);
-                    // audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
+                     audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
                     //var statusCode = returnParam.VanityDetailsDataContracts == null || !returnParam.VanityDetailsDataContracts.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                     //return SendResponse(returnParam, statusCode);
                 }
@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API.Controllers
                 return returnParam;
             }
 
-            //}
+            }
 
         }
 

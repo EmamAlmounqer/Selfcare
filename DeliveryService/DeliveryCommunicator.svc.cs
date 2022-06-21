@@ -119,7 +119,7 @@ namespace DeliveryService
             int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(), COD);
             if (ProvinceId != -1)
             {
-                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
+                //var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true);
                 //if (StcAllowedCOD == false)
                 //{
                 //    if (COD == false && doublectcourier.Count() > 1)

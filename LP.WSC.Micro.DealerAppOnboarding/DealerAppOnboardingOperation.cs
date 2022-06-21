@@ -7,11 +7,17 @@ using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.CRMIntegration;
+using System.Configuration;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
     public class DealerAppOnboardingOperation
     {
+        private string CRMSIMType = ConfigurationManager.AppSettings.Get("CRMSIMType");
+
+
         DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
 
 
@@ -85,6 +91,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
             }
+            
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -545,10 +552,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             }
-            else if (Response != null && responseCode == 2)
-                Response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
-            else if (Response != null && responseCode == 4)
-                Response.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -583,7 +586,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booleanResult Response = new booleanResult();
             DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
             int responseCode = 0;
-            Response = DealerAppOnboardingObj.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature,provider, PACINumber, ContactNumber, out responseCode);
+            Response = DealerAppOnboardingObj.OCRData(Email, IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, provider, PACINumber, ContactNumber, out responseCode);
             string errorMsg = Response.Response.ErrorMessage;
             if (Response != null && responseCode == 0)
             {
@@ -688,6 +691,382 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             return Response;
         }
 
+        public booleanResult UpdateSimReplacement(string MSISDN)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.UpdateSimReplacement(MSISDN, out responseCode);
+            string errorMsg = Response.Response.ErrorMessage;
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoSimReplacementRequest].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public simResult SIM(bool IsESIM, string IMSI, string Email)
+        {
+            ActivationService.ValidateSimCardResponse Result = new ActivationService.ValidateSimCardResponse();
+            int ValidateSimCardResponse = 0;
+            simResult SIMResult = new simResult();
+            //nt regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            //if (regId != 0)
+            //{
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                string strListOfPlanIds;
+                UserSelectedPlan UserPlan = new UserSelectedPlan();
+                Registration UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (UserRegistration != null)
+                {
+
+                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserRegistration.ID && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 /*&& x.BookingStatus == 0*/)) && x.BookingExpiryDate > DateTime.Now);
+                    if (UserBookedNumber == null)
+                    {
+                        UserBookedNumber = new Booked_Numbers();
+                        UserBookedNumber.ID = 0;
+                    }
+                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                    {
+                        //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        //client.ClientCredentials.UserName.UserName = _activationUsername;
+                        //client.ClientCredentials.UserName.Password = _activationPassword;
+
+                        //if (!IsESIM && IMSI != null)
+                        //{
+                        //    Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = !string.IsNullOrEmpty(UserRegistration.ProductCode) ? UserRegistration.ProductCode : "1" });
+                        //    ValidateSimCardResponse = Result.ResponseCode;
+
+                        //    if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
+                        //    {
+                        //        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
+                        //        //return SIMResult;
+                        //    }
+                        //}
+
+                        List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID).ToList();
+
+
+                        usereSimDetails.ForEach(x => x.IsValid = false);
+                        db.SaveChanges();
+                        if (!string.IsNullOrEmpty(IMSI))
+                        {
+                            bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
+                            if (IMSIUsed)
+                            {
+                                SIMResult.Response = (new ValidationMsg())[ResponseCode.IMSIUsed].Result;
+                                return SIMResult;
+                            }
+                        }
+                        if (IsESIM == true && string.IsNullOrWhiteSpace(IMSI))
+                        {
+                            ESimDetails eSimDetails = (new ESimDetails
+                            {
+                                RegID = UserRegistration.ID,
+                                //IMSI = IMSI,
+                                IsValid = true,
+                                IsESIM = IsESIM,
+                                BookedNumberID = UserBookedNumber.ID
+                            });
+                            db.ESimDetails.Add(eSimDetails);
+                            db.SaveChanges();
+
+                        }
+                        else if (IsESIM == false && !string.IsNullOrEmpty(IMSI))
+                        {
+                            ESimDetails eSimDetails = (new ESimDetails
+                            {
+                                RegID = UserRegistration.ID,
+                                IMSI = IMSI,
+                                IsValid = true,
+                                IsESIM = IsESIM,
+                                BookedNumberID = UserBookedNumber.ID
+                            });
+                            if (ValidateSimCardResponse == 0/* && Result.IsValid*/)
+                            {
+                                //if (Result.Promotion.PromotionID != 0)
+                                //{
+                                //    List<int> IntListOfPlanIds = Result.Promotion.Services.ToList();
+                                //    if (IntListOfPlanIds.Count >= 2)
+                                //    {
+                                //        strListOfPlanIds = string.Join(",", IntListOfPlanIds);
+                                //    }
+                                //    else
+                                //    {
+                                //        SIMResult.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+                                //        return SIMResult;
+                                //    }
+                                //    if (UserBookedNumber.ID != 0) UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == UserBookedNumber.ID && x.RegId == UserRegistration.ID);
+                                //    else UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID);
+                                //    if (UserPlan != null)
+                                //    {
+                                //        if (UserPlan.SubscriptionTypeIDs == "1,2" || UserPlan.PromotionId != null)
+                                //        {
+                                //            UserPlan.RegId = UserRegistration.ID;
+                                //            UserPlan.CreationDate = DateTime.Now;
+                                //            UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
+                                //            UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
+                                //            UserPlan.IsPlanPaid = true;
+                                //            eSimDetails.IsQSA = true;
+                                //            SIMResult.IsQSA = true;
+
+                                //            if (UserPlan.SubscriptionTypeIDs == "1,2")
+                                //            {
+                                //                eSimDetails.IsQSA = false;
+                                //                SIMResult.IsQSA = false;
+                                //                UserPlan.IsPlanPaid = false;
+                                //            }
+
+                                //        }
+                                //        else
+                                //        {
+                                //            SIMResult.Response = (new ValidationMsg())[ResponseCode.PendingPlans].Result;
+                                //            return SIMResult;
+                                //        }
+
+                                //    }
+                                //    else
+                                //    {
+                                //        UserPlan = new UserSelectedPlan();
+                                //        UserPlan.RegId = UserRegistration.ID;
+                                //        UserPlan.CreationDate = DateTime.Now;
+                                //        UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
+                                //        UserPlan.PromotionId = Result.Promotion.PromotionID;
+                                //        UserPlan.BookedNumberId = UserBookedNumber.ID;
+                                //        UserPlan.IsPlanPaid = true;
+                                //        eSimDetails.IsQSA = true;
+                                //        SIMResult.IsQSA = true;
+
+                                //        if (strListOfPlanIds == "1,2" || strListOfPlanIds == "2,1")
+                                //        {
+                                //            UserPlan.IsPlanPaid = false;
+                                //            eSimDetails.IsQSA = false;
+                                //            SIMResult.IsQSA = false;
+                                //        }
+                                //        db.UserSelectedPlan.Add(UserPlan);
+                                //    }
+                                //}
+                                db.ESimDetails.Add(eSimDetails);
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                switch (ValidateSimCardResponse)
+                                {
+                                    case 1:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
+                                        return SIMResult;
+                                    case 2:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
+                                        return SIMResult;
+                                    case 3:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
+                                        return SIMResult;
+                                    case 4:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
+                                        return SIMResult;
+                                    case 5:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
+                                        return SIMResult;
+                                    default:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        return SIMResult;
+
+                                }
+                            }
+                        }
+                        else if (IsESIM == false && string.IsNullOrEmpty(IMSI))
+                        {
+
+                            usereSimDetails.ForEach(x => x.IsValid = false);
+                            db.SaveChanges();
+                        }
+
+                        if (SIMResult.Response.Code == 0)
+                        {
+                            try
+                            {
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistration.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = IsESIM ? "eSIM" : "normal SIM" });
+                            }
+                            catch (Exception e)
+                            {
+
+                            }
+
+                            SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+
+                    }
+
+                }
+                else
+                {
+                    SIMResult.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                    return SIMResult;
+                }
+            }
+
+            return SIMResult;
+            //}
+            //else
+            //{
+            //    SIMResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return SIMResult;
+            //}
+
+        }
+
+        public booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            int result = 0;
+            booleanResult Result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                if (BookedNumberDetails != null)
+                {
+                    if (block)
+                    {
+
+                        if (BookedNumberDetails.LostSIMsLogs.Count() == 0 || BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == true)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            if (result == 0)
+                            {
+                                //if (BookedNumberDetails.LostSIMsLogs.Count() == 0  )
+                                //{
+                                LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = BookedNumberDetails.ID, CreationDate = DateTime.Now, IsReplaced = false };
+                                db.LostSIMsLogs.Add(log);
+                                //}
+                                //else
+                                //{
+                                //    BookedNumberDetails.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced =false;
+                                //}
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                    else
+                    {
+                        if (BookedNumberDetails.LostSIMsLogs.Count > 0)
+                        {
+                            if (BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == false)
+                            {
+                                NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                                if (result == 0)
+                                {
+                                    BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced = true;
+
+                                    db.SaveChanges();
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Result;
+
+
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                }
+                else
+                {
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+
+                }
+            }
+        }
+
+        public booleanResult ReserveNumberforChangeOwner(string MSISDN, string Email)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.ReserveNumberforChangeOwner(MSISDN, Email, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
     }
 }
 

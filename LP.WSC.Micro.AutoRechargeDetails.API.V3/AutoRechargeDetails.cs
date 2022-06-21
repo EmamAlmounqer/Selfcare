@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     response = 0;
                                     return true;
                                 }
-                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                 if (AllowedRecurringPayment != 0)
                                 {
                                     response = -15;
@@ -268,7 +268,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 if (AutoRechargeStatus == true && Amount != 0)
                                 {
-                                    int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                    int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                     if (AllowedRecurringPayment != 0)
                                     {
                                         response = -15;
@@ -379,7 +379,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             response = -3;
                             return false;
                         }
-                        int AllowedRecurringPayment = paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID);
+                        int AllowedRecurringPayment = CreditCardInformation.CreditID != 0 ? paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             response = -15;
@@ -689,7 +689,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.Automatic_Recharge_From_Card);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Waitingpaymentconfirmation;
                     // if(paymentTypeId == 3)
                     // {
@@ -961,7 +961,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);

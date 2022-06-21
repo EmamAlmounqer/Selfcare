@@ -7,6 +7,8 @@ using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
 using System.Configuration;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -14,6 +16,8 @@ namespace LP.WSC.Micro.ExternalApis
     {
         ExternalApis ExternalApisObj = new ExternalApis();
         private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
+
+        private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
         {
@@ -1245,7 +1249,7 @@ namespace LP.WSC.Micro.ExternalApis
         //    return Results;
         //}
 
-        public void MNPStatus(string MSISDN, int statusId)
+        public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool IsEsim)
         {
             booleanResult Results = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -1255,7 +1259,8 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
                     switch (statusId)
                     {
                         case 2:
@@ -1283,14 +1288,105 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
                         case 7:
+                            HttpClientContext.Add("ResponseCode", "SendSMS");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            break;
+                        case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            break;
+                        case 9:
+                            HttpClientContext.Add("ResponseCode", "SMSNotReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                            {
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                UpdateBookedNumberStatus.ActivationState = null;
+                            }
+                            else
+                            {
+                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                UpdateBookedNumberStatus.BookingStatus = 0;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                            }
+                            break;
+                        case 10:
+                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+
+                            break;
+                        case 11:
+                            HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 12:
+                            HttpClientContext.Add("ResponseCode", "ActivationReceived");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.ActivationState = 1;
+                            if (!string.IsNullOrEmpty(IMSI) || IsEsim)
+                            {
+                                var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
+                                if (ESimDetails == null)
+                                {
+                                    if(string.IsNullOrWhiteSpace(IMSI))
+                                    {
+                                        IMSI = null;
+                                    }
+                                    ESimDetails NewSIM = new ESimDetails()
+                                    {
+                                        IMSI = IMSI,
+                                        IsESIM = IsEsim,
+                                        BookedNumberID = UpdateBookedNumberStatus.ID,
+                                        RegID = UpdateBookedNumberStatus.RegId ?? 0,
+                                        IsValid = true
+                                    };
+                                    db.ESimDetails.Add(NewSIM);
+                                }
+                                else
+                                {
+                                    if (string.IsNullOrWhiteSpace(IMSI))
+                                    {
+                                        IMSI = null;
+                                    }
+                                    ESimDetails.IMSI = IMSI;
+                                    ESimDetails.IsESIM = IsEsim;
+                                    ESimDetails.IsValid = true;
+                                }
+                                db.SaveChanges();
+                            }
+
+                            //------------------------
+                            break;
+                        case 13:
+                            HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                            {
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
+                                UpdateBookedNumberStatus.ActivationState = null;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                            }
+                            else
+                            {
+                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                UpdateBookedNumberStatus.BookingStatus = 0;
+                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                            }
                             break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
+
+
 
                     db.SaveChanges();
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1751,6 +1847,129 @@ namespace LP.WSC.Micro.ExternalApis
             }
             return Response;
         }
+
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN)
+        {
+            ReservedNumberDetails Response = new ReservedNumberDetails();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetReservedNumberDetails(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+
+        public static booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            int result = 0;
+            booleanResult Result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                if (BookedNumberDetails != null)
+                {
+                    if (block)
+                    {
+
+                        if (BookedNumberDetails.LostSIMsLogs.Count() == 0 || BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == true)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            if (result == 0)
+                            {
+                                //if (BookedNumberDetails.LostSIMsLogs.Count() == 0  )
+                                //{
+                                LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = BookedNumberDetails.ID, CreationDate = DateTime.Now, IsReplaced = false };
+                                db.LostSIMsLogs.Add(log);
+                                //}
+                                //else
+                                //{
+                                //    BookedNumberDetails.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced =false;
+                                //}
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                    else
+                    {
+                        if (BookedNumberDetails.LostSIMsLogs.Count > 0)
+                        {
+                            if (BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == false)
+                            {
+                                NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                                if (result == 0)
+                                {
+                                    BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced = true;
+
+                                    db.SaveChanges();
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Result;
+
+
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                }
+                else
+                {
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+
+                }
+            }
+        }
+
+
+
 
     }
 }
