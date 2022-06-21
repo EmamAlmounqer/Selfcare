@@ -560,13 +560,27 @@ namespace LP.WSC.Micro.GetPlans.API
                     //}
                     POPlanServices client = new POPlanServices();
                     //var contentSubscriptionStatus = ;
-                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId, PromotionId, PluginCode))
+
+                    if (client.SwitchContentService(MSISDN, fromServiseId, ToServiseId, PromotionId, PluginCode, out resultCode))
                     {
                         oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
                     else
                     {
-                        oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        if (resultCode.ErrorCode == "172")
+                        {
+                            oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.CustomerIsNotSubscribedToTheService].Result;
+                        }
+                        else if (resultCode.ErrorCode == "173")
+                        {
+                            oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.MaxAllowedSwitchContentReached].Result;
+                        }
+                        else if (resultCode.ErrorCode == "174")
+                        {
+                            oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveContentService].Result;
+                        }
+                        else
+                            oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     }
                 }
             }

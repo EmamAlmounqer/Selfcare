@@ -2624,8 +2624,9 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId,int PromotionId, string PluginCode)
+        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId,int PromotionId, string PluginCode, out ResultCode resultCode)
         {
+            resultCode = _resultCode;
             bool bIsSuccsess = false;
             try
             {
@@ -2640,11 +2641,13 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (FaultException<ResultCode> ex)
             {
+                resultCode = ex.Detail;
                 bIsSuccsess = false;
                 //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
                 bIsSuccsess = false;
                 //resultCode.MessageDetails = "Renewal-GeneralError";
                 //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);

@@ -2839,8 +2839,22 @@ namespace LP.WSC.Core.General
         [Description("There Is A Pending Payment for This User.")]
         [WSCEnumAttribute("-7230")]
         ThereIsAPendingPaymentforthisUser,
-
         
+        [Description("Customer is not subscribed to the Service.")]
+        [WSCEnumAttribute("-7231")]
+        CustomerIsNotSubscribedToTheService,
+
+        [Description("Max allowed switch content reached. ")]
+        [WSCEnumAttribute("-7232")]
+        MaxAllowedSwitchContentReached,
+
+
+        [Description("Customer has no active content service")]
+        [WSCEnumAttribute("-7233")]
+        CustomerHasNoActiveContentService,
+
+
+
 
 
 
