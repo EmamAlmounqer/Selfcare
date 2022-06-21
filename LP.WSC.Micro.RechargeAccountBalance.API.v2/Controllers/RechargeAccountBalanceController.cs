@@ -621,13 +621,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        //returnParam = opration.SetOneOffPaymentMethod(PaymentMethodId);
+                        returnParam = opration.RechargeUsingDebitCardWeb(MSISDN, PaymentAmount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeUsingDebitCardWeb");
-                        returnParam.HTML = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=22123tn8dDl2YNEhUIlneSn755rtp9";
-                        returnParam.OrderID = "252277189620214a01c042-9af5-4f";
-                        returnParam.Status = "14";
-                        returnParam.Response.Code = 8;
+                       
                         //return returnParam;
                     }
                 }

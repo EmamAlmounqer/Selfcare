@@ -190,9 +190,6 @@
     <None Include="Web References\VMNobillAPIs\AccountData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-    <None Include="Web References\VMNobillAPIs\BarringGroupsDTO.datasource">
-      <DependentUpon>Reference.map</DependentUpon>
-    </None>
     <None Include="Web References\VMNobillAPIs\collectionData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
@@ -215,6 +212,9 @@
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\CustomerServiceDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\CustomerSummary.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\DRMSActivity.datasource">

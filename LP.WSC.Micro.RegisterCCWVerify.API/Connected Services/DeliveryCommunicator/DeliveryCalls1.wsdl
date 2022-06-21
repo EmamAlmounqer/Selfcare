@@ -56,12 +56,6 @@
   <wsdl:message name="IDeliveryCommunicator_IsTripEnded_OutputMessage">
     <wsdl:part name="parameters" element="tns:IsTripEndedResponse" />
   </wsdl:message>
-  <wsdl:message name="IDeliveryCommunicator_UpdateDeliveryRequest_InputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateDeliveryRequest" />
-  </wsdl:message>
-  <wsdl:message name="IDeliveryCommunicator_UpdateDeliveryRequest_OutputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateDeliveryRequestResponse" />
-  </wsdl:message>
   <wsdl:message name="IDeliveryCommunicator_IsTripCompleted_InputMessage">
     <wsdl:part name="parameters" element="tns:IsTripCompleted" />
   </wsdl:message>
@@ -100,10 +94,6 @@
     <wsdl:operation name="IsTripEnded">
       <wsdl:input wsaw:Action="http://tempuri.org/IDeliveryCommunicator/IsTripEnded" message="tns:IDeliveryCommunicator_IsTripEnded_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IDeliveryCommunicator/IsTripEndedResponse" message="tns:IDeliveryCommunicator_IsTripEnded_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="UpdateDeliveryRequest">
-      <wsdl:input wsaw:Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest" message="tns:IDeliveryCommunicator_UpdateDeliveryRequest_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequestResponse" message="tns:IDeliveryCommunicator_UpdateDeliveryRequest_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="IsTripCompleted">
       <wsdl:input wsaw:Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted" message="tns:IDeliveryCommunicator_IsTripCompleted_InputMessage" />
@@ -177,15 +167,6 @@
     </wsdl:operation>
     <wsdl:operation name="IsTripEnded">
       <soap:operation soapAction="http://tempuri.org/IDeliveryCommunicator/IsTripEnded" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="UpdateDeliveryRequest">
-      <soap:operation soapAction="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

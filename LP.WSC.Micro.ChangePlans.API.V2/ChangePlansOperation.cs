@@ -590,7 +590,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     {
                         if (resultCode.ErrorCode == "160")
                         {
-                            result.Response = (new ValidationMsg())[ResponseCode.RenewWithin12Hours].Result;                        
+                            result.Response = (new ValidationMsg())[ResponseCode.RenewWithin12Hours].Result;
                             result.Response.IsSuccess = false;
                             LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" + " " + resultCode.MessageDetails + " " + "ResponseCode=" + " " + resultCode.ErrorCode, null);
                             return result;
@@ -635,7 +635,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                         result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return result;
                     }
-                    
+
                     string encryptedPassword = CommonSecurity.EncryptPassword(Password);
                     bool ifExist = db.Registration.Any(x => x.ID == regId && x.Password == encryptedPassword);
                     if (!ifExist)
@@ -743,5 +743,54 @@ namespace LP.WSC.Micro.ChangePlans.API
 
         }
 
+
+        public RetryRenwalResponse RetryRenwal(string SubscriptionIds, string MSISDN, string Promocode)
+        {
+            RetryRenwalResponse oRetryRenwalResponse = new RetryRenwalResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            List<LP.WSC.Core.POPlanServices.PaymentHistory> ObjEarlyRenew = new List<PaymentHistory>();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (number == null)
+                    {
+                        oRetryRenwalResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return oRetryRenwalResponse;
+                    }
+                    List<int> lstSubscriptionIDs = SubscriptionIds.ToIntegerList();
+                    POPlanServices client = new POPlanServices();
+                    var SubscriptionServices = client.RetryRenew(MSISDN, lstSubscriptionIDs, out resultCode);
+                   
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        var CustomerCurrentPlan = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out resultCode);
+
+                        oRetryRenwalResponse.RetryRenwal = new List<RetryRenwal>();
+                        foreach (RetryRenewSubscription item in SubscriptionServices)
+                        {
+                            //string serviceType = "Plan";
+                            //if (CustomerCurrentPlan != null && CustomerCurrentPlan.CustomerServices.Count > 0)
+                            //    serviceType = CustomerCurrentPlan.CustomerServices.FirstOrDefault(x => x.SubscriptionId == item.SubscriptionId)?.ServiceType.ToString();
+
+                            oRetryRenwalResponse.RetryRenwal.Add(new RetryRenwal() { ServiceType = item.PackageType, Price = item.PaidAmount, Status = item.SubscriptionStatus.ToString() });
+
+
+                        }
+                    }
+
+                    oRetryRenwalResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+            }
+            else
+            {
+                oRetryRenwalResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return oRetryRenwalResponse;
+            }
+            return oRetryRenwalResponse;
+        }
     }
 }

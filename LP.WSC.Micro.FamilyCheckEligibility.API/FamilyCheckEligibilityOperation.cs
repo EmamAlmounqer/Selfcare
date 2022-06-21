@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
     public class FamilyCheckEligibilityOperation : OperationBase
     {
         string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
+        private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
 
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
@@ -47,13 +48,20 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                         {
                             try
                             {
+                                ActivationService.ActivationSubscriptionType _SubscriptionType;
+
+                                if (ratePlan == "postpaid")
+                                    _SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid;
+                                else
+                                    _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
+
                                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                 else language = ActivationService.EngineLanguage.Local;
                                 var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
                                 {
                                     MSISDN = MainAccountMSISD.BookedNumber,
                                     NobillAccountNumber = accountNumber,
-                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid,
+                                    SubscriptionType = _SubscriptionType,
                                     Language = language
                                 };
                                 ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);

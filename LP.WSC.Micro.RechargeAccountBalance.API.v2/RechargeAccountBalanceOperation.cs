@@ -73,6 +73,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                 else if (responseCode == 33)
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else if (responseCode == 34)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
             }
@@ -212,6 +214,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
                 else if (responseCode == 33)
                     result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                else if (responseCode == 34)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
@@ -587,6 +591,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         Result.Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result;
 
                     }
+
                 }
             }
             else
@@ -659,6 +664,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
                 else if (responseCode == 33)
                     result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                else if (responseCode == 34)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
@@ -703,6 +710,54 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                 else if (responceCode == -10)
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else
+                    Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public RechargeUsingDebitCardWebResponse RechargeUsingDebitCardWeb(string MSISDN, float PaymentAmount)
+        {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            string Email = string.Empty;
+            int responceCode = -1;
+            RechargeUsingDebitCardWebResponse Response = new RechargeUsingDebitCardWebResponse();
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
+            RechargeUsingDebitCardWebResponse result = RechargeAccountBalanceobj.RechargeUsingDebitCardWeb(MSISDN, PaymentAmount, regId, out responceCode);
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                if (responceCode == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else if (responceCode == -1)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    //return Response;
+                }
+                else if (responceCode == -4)
+                    Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responceCode == -5)
+                    Response.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                else if (responceCode == -6)
+                    Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                else if (responceCode == -8)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    //return Response;
+                }
+                else if (responceCode == -3)
+                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responceCode == -10)
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responceCode == 34)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount].Result;
                 else
                     Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
 

@@ -289,7 +289,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         {
             SummaryResult summaryResult = null;
             var client = new RestClient(_summaryAPIURL);
-            var request = new RestRequest(Method.GET);
+            var request = new RestRequest(RestSharp.Method.GET);
             request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
             request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
             request.AddHeader("Content-Type", "application/json");
@@ -570,13 +570,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
+        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode,bool AutoRenew)
         {
             ResultCode result = new ResultCode();
             try
             {
                 DataContract.SaveSelectedPlansV3.PackSubscribeResponse response = new DataContract.SaveSelectedPlansV3.PackSubscribeResponse();
-
+                response.AddedPromotions = new List<AddedPromotions>();
                 List<PaymentHistory> payments = new List<PaymentHistory>();
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
                 using (WSCEntities db = new WSCEntities())
@@ -611,9 +611,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     using (POPlanServices Client = new POPlanServices())
                     {
                         if (Code != string.Empty)
+                        {
+                            if(AutoRenew)
                             payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                        }
+                            
                         else
-                            payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        {
+                            if (AutoRenew)
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        }
+                           
 
 
                         if (result.ErrorCode == "000")
@@ -629,17 +641,25 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                     if (promoCode != null && promoCode.PluginCode != null)
                                     {
-                                        response.AddedPromotions = new List<AddedPromotions>();
                                         SubscribtionData subscribtionDetails = null;
                                         DateTime UserActivationDateTime;
                                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                                         if (NobillResult == 0)
                                         {
                                             string accountNumber = subscribtionDetails.account_number;
-                                            ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            #region KSA
+                                            //ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            //try
+                                            //{
+                                            //    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+
+                                            #endregion
+                                            ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
                                             try
                                             {
-                                                UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                                // Only for Oman
+                                                var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                                UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
                                             }
                                             catch
                                             {

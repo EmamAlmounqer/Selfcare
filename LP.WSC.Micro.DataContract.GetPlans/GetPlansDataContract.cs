@@ -34,6 +34,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public int Commitment { get; set; }
 
+        [DataMember]
+        public bool CanSwitch { get; set; }
+
+        [DataMember]
+        public bool IsScheduled { get; set; }
 
         public SubscribedPlan()
         {
@@ -307,6 +312,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public PlanSuspension PlanSuspension { get; set; }
 
+        [DataMember]
+        public decimal PlanPrice { get; set; }
+        [DataMember]
+        public decimal DiscountedPrice { get; set; }
+
 
 
     }
@@ -396,6 +406,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Countries { set; get; }
         [DataMember]
         public List<string> Zones { set; get; }
+
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
         //[DataMember]
         //public SocialChannels SocialChannels { get; set; }
 
@@ -411,6 +424,71 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class SwitchContentServiceResponse : ReturnResponse
+    {
+
+
+
+    }
+    [Serializable]
+
+
+    [DataContract]
+    public class AvaliableContentServicesResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<ContentServicesToSwitch> Services { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ContentServicesToSwitch
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public decimal Duration { set; get; }
+        [DataMember]
+        public int Commitment { set; get; }
+        [DataMember]
+        public int PromotionDuration { set; get; }
+        [DataMember]
+        public bool AlreadyUsed { set; get; }
+        [DataMember]
+        public bool AlreadyStarted { set; get; }
+        [DataMember]
+        public decimal Worth { set; get; }
+        [DataMember]
+        public bool IsOptional { set; get; }
+        [DataMember]
+        public bool IsSelected { set; get; }
+        [DataMember]
+        public string GroupName { set; get; }
+        [DataMember]
+        public decimal WalletTopupTriggerValue { set; get; }
+        [DataMember]
+        public bool IsDouble { set; get; }
+        [DataMember]
+        public bool Scheduled { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string Status { set; get; }
+        [DataMember]
+        public string PromotionCode { set; get; }
+    }
+
 
     [Serializable]
     [DataContract]
@@ -450,7 +528,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool? IsEligible { set; get; }
 
-
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
 
 
@@ -683,6 +762,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool IsPlanPaused { get; set; }
 
+        [DataMember]
+        public decimal PlanPrice { get; set; }
+        [DataMember]
+        public decimal DiscountedPrice { get; set; }
+
 
 
     }
@@ -808,6 +892,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int packagestatus { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        [DataMember]
+        public string ServiceStatus { get; set; }
+
+  
+
     }
 
     [Serializable]

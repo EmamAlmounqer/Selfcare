@@ -106,6 +106,13 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public string CardNumber { get; set; }
         [DataMember]
         public string CardType { get; set; }
+        [DataMember]
+        public availablePacks StandalonePack { get; set; }
+
+        [DataMember]
+        public string DestinatonNumber { get; set; }
+        
+
 
 
     }

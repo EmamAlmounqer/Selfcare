@@ -69,12 +69,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripEnded", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripEndedResponse")]
         System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest", ReplyAction="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequestResponse")]
-        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest", ReplyAction="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequestResponse")]
-        System.Threading.Tasks.Task UpdateDeliveryRequestAsync(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripCompletedResponse")]
         bool IsTripCompleted(string bookingId, int regId);
         
@@ -302,14 +296,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator {
         
         public System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId) {
             return base.Channel.IsTripEndedAsync(bookingId, regId);
-        }
-        
-        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected) {
-            base.Channel.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
-        }
-        
-        public System.Threading.Tasks.Task UpdateDeliveryRequestAsync(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected) {
-            return base.Channel.UpdateDeliveryRequestAsync(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
         }
         
         public bool IsTripCompleted(string bookingId, int regId) {

@@ -633,6 +633,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
                             Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                             if (itemThreshold != null)
                             {
+                                if(itemThreshold.CardId!=null && itemThreshold.CardId!=0)
+                                {
+                                    UserCreditCard ThresholdCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.CreditID == itemThreshold.CardId);
+                                    if(ThresholdCard!=null)
+                                    {
+                                        userCreditCard = ThresholdCard;
+                                    }
+                                }
                                 int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
                                 if (AllowedRecurringPayment != 0)
                                 {

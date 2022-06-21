@@ -219,44 +219,44 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                     DeliveryBookingID = BookingsResponseobj.booking_id,
                                 };
                                 Response_Code = TripInformationResponseobj.code;
-                                //try
-                                //{
-                                //    for (int i = 0; i < 9; i++)
-                                //    {
-                                //        if (flag == false)
-                                //        {
-                                //            try
-                                //            {
-                                //                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
-                                //                flag = true;
-                                //            }
-                                //            catch
-                                //            {
-                                //                flag = false;
-                                //            }
-                                //        }
-                                //        else
-                                //        {
-                                //            break;
-                                //        }
-                                //    }
-                                //    switch (operation)
-                                //    {
-                                //        case (int)Core.Utilites.OperationType.ActivationSIM:
-                                //            HttpClientContext.Add("ResponseCode", "1000");
-                                //            break;
-                                //        case (int)Core.Utilites.OperationType.VerificationOnly:
-                                //            HttpClientContext.Add("ResponseCode", "2000");
-                                //            break;
-                                //        case (int)Core.Utilites.OperationType.LostSIM:
-                                //            HttpClientContext.Add("ResponseCode", "3000");
-                                //            break;
-                                //    }
-                                //}
-                                //catch (Exception ex)
-                                //{
-                                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                //}
+                                try
+                                {
+                                    for (int i = 0; i < 9; i++)
+                                    {
+                                        if (flag == false)
+                                        {
+                                            try
+                                            {
+                                                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
+                                                flag = true;
+                                            }
+                                            catch
+                                            {
+                                                flag = false;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            break;
+                                        }
+                                    }
+                                    switch (operation)
+                                    {
+                                        case (int)Core.Utilites.OperationType.ActivationSIM:
+                                            HttpClientContext.Add("ResponseCode", "1000");
+                                            break;
+                                        case (int)Core.Utilites.OperationType.VerificationOnly:
+                                            HttpClientContext.Add("ResponseCode", "2000");
+                                            break;
+                                        case (int)Core.Utilites.OperationType.LostSIM:
+                                            HttpClientContext.Add("ResponseCode", "3000");
+                                            break;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                }
                                 return ConfirmDeliveryResponseobj;
                             }
                             else

@@ -30,6 +30,10 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
             SubscribtionData subscribtionDetails = null;
             using (WSCEntities db = new WSCEntities())
             {
+                if (!string.IsNullOrEmpty(voucherCode))
+                    voucherCode = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(voucherCode);
+
+
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegId);
                 if (bookednumber == null)
@@ -69,6 +73,15 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
                 }
             }
             return rechargeResponse;
+        }
+
+
+        public static List<int> StringToAscii(string voucherCode)
+        {
+            if (string.IsNullOrEmpty(voucherCode))
+                throw new ArgumentException("Value cannot be null or empty.", nameof(voucherCode));
+
+            return voucherCode.Select(System.Convert.ToInt32).ToList();
         }
     }
 }

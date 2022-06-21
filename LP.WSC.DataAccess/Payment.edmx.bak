@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="PaymentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="PaymentTransactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="CardNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="CardALIAS" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CardBrand" Type="nvarchar" MaxLength="50" />
+          <Property Name="OrderID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PaymentID" Type="nvarchar" MaxLength="100" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="Currency" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="Response" Type="nvarchar(max)" />
+          <Property Name="UserIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserEmail" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorID" Type="int" />
+          <Property Name="ErrorDescription" Type="nvarchar(max)" />
+          <Property Name="RetriesCount" Type="int" Nullable="false" />
+          <Property Name="BatchID" Type="int" />
+          <Property Name="PaymentDueDate" Type="datetime" />
+          <Property Name="PaymentMethodID" Type="int" />
+          <Property Name="CheckDate" Type="datetime" />
+          <Property Name="OrderDescription" Type="nvarchar(max)" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="500" />
+          <Property Name="Uid" Type="varchar" MaxLength="200" />
+          <Property Name="Benefited_UID" Type="varchar" MaxLength="50" />
+          <Property Name="IsInstalmentPayment" Type="bit" />
+          <Property Name="ProcessorResponseCode" Type="varchar" MaxLength="10" />
+          <Property Name="RequestorID" Type="int" />
+          <Property Name="AcquirerResponseCode" Type="varchar" MaxLength="10" />
+          <Property Name="PaymentChannelID" Type="int" />
+          <Property Name="CardExpiryDate" Type="date" />
+        </EntityType>
+        <EntityType Name="PaymentTransactionsHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="Response" Type="nvarchar(max)" />
+          <Property Name="ErrorID" Type="int" />
+          <Property Name="ErrorDescription" Type="nvarchar(max)" />
+          <Property Name="PaymentTransactionId" Type="int" Nullable="false" />
+          <Property Name="Request" Type="nvarchar(max)" />
+          <Property Name="Uid" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <Association Name="FK_PaymentTransactionsHistory_PaymentTransactions">
+          <End Role="PaymentTransactions" Type="Self.PaymentTransactions" Multiplicity="1" />
+          <End Role="PaymentTransactionsHistory" Type="Self.PaymentTransactionsHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentTransactions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentTransactionsHistory">
+              <PropertyRef Name="PaymentTransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PaymentModelStoreContainer">
+          <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentTransactionsHistory" EntityType="Self.PaymentTransactionsHistory" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_PaymentTransactionsHistory_PaymentTransactions" Association="Self.FK_PaymentTransactionsHistory_PaymentTransactions">
+            <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
+            <End Role="PaymentTransactionsHistory" EntitySet="PaymentTransactionsHistory" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PaymentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="PaymentTransaction">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CardNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CardALIAS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CardBrand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OrderID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PaymentID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="Currency" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="UserIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorID" Type="Int32" />
+          <Property Name="ErrorDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RetriesCount" Type="Int32" Nullable="false" />
+          <Property Name="BatchID" Type="Int32" />
+          <Property Name="PaymentDueDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentMethodID" Type="Int32" />
+          <Property Name="CheckDate" Type="DateTime" Precision="3" />
+          <Property Name="OrderDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Uid" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Benefited_UID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsInstalmentPayment" Type="Boolean" />
+          <Property Name="ProcessorResponseCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="RequestorID" Type="Int32" />
+          <Property Name="AcquirerResponseCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentChannelID" Type="Int32" />
+          <Property Name="CardExpiryDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="PaymentTransactionsHistories" Relationship="Self.FK_PaymentTransactionsHistory_PaymentTransactions" FromRole="PaymentTransactions" ToRole="PaymentTransactionsHistory" />
+        </EntityType>
+        <EntityType Name="PaymentTransactionsHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorID" Type="Int32" />
+          <Property Name="ErrorDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentTransactionId" Type="Int32" Nullable="false" />
+          <Property Name="Request" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Uid" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PaymentTransaction" Relationship="Self.FK_PaymentTransactionsHistory_PaymentTransactions" FromRole="PaymentTransactionsHistory" ToRole="PaymentTransactions" />
+        </EntityType>
+        <Association Name="FK_PaymentTransactionsHistory_PaymentTransactions">
+          <End Role="PaymentTransactions" Type="Self.PaymentTransaction" Multiplicity="1" />
+          <End Role="PaymentTransactionsHistory" Type="Self.PaymentTransactionsHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentTransactions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentTransactionsHistory">
+              <PropertyRef Name="PaymentTransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PaymentEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransaction" />
+          <EntitySet Name="PaymentTransactionsHistories" EntityType="Self.PaymentTransactionsHistory" />
+          <AssociationSet Name="FK_PaymentTransactionsHistory_PaymentTransactions" Association="Self.FK_PaymentTransactionsHistory_PaymentTransactions">
+            <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
+            <End Role="PaymentTransactionsHistory" EntitySet="PaymentTransactionsHistories" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PaymentModelStoreContainer" CdmEntityContainer="PaymentEntities1">
+          <EntitySetMapping Name="PaymentTransactions">
+            <EntityTypeMapping TypeName="PaymentModel.PaymentTransaction">
+              <MappingFragment StoreEntitySet="PaymentTransactions">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
+                <ScalarProperty Name="CardALIAS" ColumnName="CardALIAS" />
+                <ScalarProperty Name="CardBrand" ColumnName="CardBrand" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Currency" ColumnName="Currency" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="UserIP" ColumnName="UserIP" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="ErrorDescription" ColumnName="ErrorDescription" />
+                <ScalarProperty Name="RetriesCount" ColumnName="RetriesCount" />
+                <ScalarProperty Name="BatchID" ColumnName="BatchID" />
+                <ScalarProperty Name="PaymentDueDate" ColumnName="PaymentDueDate" />
+                <ScalarProperty Name="PaymentMethodID" ColumnName="PaymentMethodID" />
+                <ScalarProperty Name="CheckDate" ColumnName="CheckDate" />
+                <ScalarProperty Name="OrderDescription" ColumnName="OrderDescription" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Uid" ColumnName="Uid" />
+                <ScalarProperty Name="Benefited_UID" ColumnName="Benefited_UID" />
+                <ScalarProperty Name="IsInstalmentPayment" ColumnName="IsInstalmentPayment" />
+                <ScalarProperty Name="ProcessorResponseCode" ColumnName="ProcessorResponseCode" />
+                <ScalarProperty Name="RequestorID" ColumnName="RequestorID" />
+                <ScalarProperty Name="AcquirerResponseCode" ColumnName="AcquirerResponseCode" />
+                <ScalarProperty Name="PaymentChannelID" ColumnName="PaymentChannelID" />
+                <ScalarProperty Name="CardExpiryDate" ColumnName="CardExpiryDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentTransactionsHistories">
+            <EntityTypeMapping TypeName="PaymentModel.PaymentTransactionsHistory">
+              <MappingFragment StoreEntitySet="PaymentTransactionsHistory">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="ErrorDescription" ColumnName="ErrorDescription" />
+                <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="Uid" ColumnName="Uid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

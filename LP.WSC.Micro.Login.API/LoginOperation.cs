@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.Login.API
                         {
                             IRestResponse response = null;
                             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], RestSharp.Method.POST);
                             request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                             request.AddHeader("Channelid", ChannelID);
                             request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
@@ -476,7 +476,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], RestSharp.Method.POST);
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                         request.AddParameter("Email", Email, ParameterType.QueryString);
@@ -960,7 +960,7 @@ namespace LP.WSC.Micro.Login.API
             //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePasswordMGMTURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], Method.POST);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], RestSharp.Method.POST);
             //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
             request.AddHeader("Loginid", LoginId);
             request.AddHeader("Sectokn", SecTokn);
@@ -1976,7 +1976,7 @@ namespace LP.WSC.Micro.Login.API
                     }
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], Method.POST);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], RestSharp.Method.POST);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                     request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                     request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
