@@ -33,7 +33,7 @@ namespace LP.WSC.Core.SessionsManagement
         
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-        public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+       
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {

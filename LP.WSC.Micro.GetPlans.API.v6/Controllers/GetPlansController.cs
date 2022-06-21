@@ -1326,60 +1326,60 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 //                 WalletTopupTriggerValue = null
                 //             }
 
-        //        //         },
-        //        //        Validity = null,
-        //        //        Price = (decimal)0.5,
-        //        //        ExpiryDate = null,
-        //        //        packagestatus = 0,
-        //        //        PausedRenewal = false,
-        //        //        ChargingType = "NonRenewableBundle",
-        //        //        PackageType = "DATA",
-        //        //        ValidityInDays = 5.0,
-        //        //        packCode = "Single_99",
-        //        //        Countries = new List<string>(),
-        //        //        Zones = new List<string>()
-        //        //    };
+                //        //         },
+                //        //        Validity = null,
+                //        //        Price = (decimal)0.5,
+                //        //        ExpiryDate = null,
+                //        //        packagestatus = 0,
+                //        //        PausedRenewal = false,
+                //        //        ChargingType = "NonRenewableBundle",
+                //        //        PackageType = "DATA",
+                //        //        ValidityInDays = 5.0,
+                //        //        packCode = "Single_99",
+                //        //        Countries = new List<string>(),
+                //        //        Zones = new List<string>()
+                //        //    };
 
 
-        //        //    outParam.Add("returnParam", returnParam);
-        //        //    audit.NotifyOutputParameters(outParam, "", "PackDetails");
-        //        //    returnParam.Response.Code = 8;
-        //        //}
+                //        //    outParam.Add("returnParam", returnParam);
+                //        //    audit.NotifyOutputParameters(outParam, "", "PackDetails");
+                //        //    returnParam.Response.Code = 8;
+                //        //}
 
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //        }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
 
-        //        if (returnParam.Response.Code == 8)
-        //            return SendResponse(returnParam, HttpStatusCode.OK);
-        //        else
-        //        {
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //            return returnParam;
-        //        }
-        //    }
-        //}
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
 
         [Route("SwitchContentService")]
         [HttpPost]

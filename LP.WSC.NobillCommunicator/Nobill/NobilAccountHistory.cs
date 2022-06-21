@@ -9,8 +9,8 @@ namespace LP.WSC.NobillCommunicator
 {
     public class NobilAccountHistory
     {
-        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"] ?? "apita_test";
-        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"] ?? "Api@2020!";
+        private static string userName = ConfigurationManager.AppSettings.Get("NobillCallsServiceUserName") ?? "wsc";
+        private static string password = ConfigurationManager.AppSettings.Get("NobillCallsServicePassword") ?? "p@ssw0rd";
 
         public static UserAccountHistory[] GetTransactionData(UserAccountHistoryRequest request)
         {
@@ -32,7 +32,7 @@ namespace LP.WSC.NobillCommunicator
             UserAccountHistory[] finalData = null;
             int returnValue;
             request.fromDate = DateTime.Now.AddDays(-10);
-            
+
             using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
@@ -80,7 +80,7 @@ namespace LP.WSC.NobillCommunicator
                             if ((m == "call_details" && (arr[0] == "1")) && (request.eventType == eEventType.call || request.eventType == eEventType.all))//call
                             {
                                 isValideRecorde = false;
-                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_CallValues, "internalreferenceid")]; 
+                                UserAccountHistoryObj.InternalReferenceId = arr[Array.IndexOf(_CallValues, "internalreferenceid")];
                                 if (arr[Array.IndexOf(_CallValues, "calltype")].ToLower().Contains("roam"))
                                 {
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingCall_In.ToString();
@@ -177,7 +177,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.eventDateTimeField = arr[Array.IndexOf(_GPRSValues, "timestamp")];
                                 UserAccountHistoryObj.dateTimeOrdering = arr[Array.IndexOf(_GPRSValues, "timestamp")];
                                 UserAccountHistoryObj.durationField = arr[Array.IndexOf(_PADSValues, "duration")];
-                                
+
                                 if (arr[Array.IndexOf(_PADSValues, "currency")].Trim().ToUpper() == CURRENCY)
                                 {
                                     UserAccountHistoryObj.amountField = (Convert.ToDecimal(arr[Array.IndexOf(_PADSValues, "amount")]) * -1).ToString();
@@ -193,26 +193,7 @@ namespace LP.WSC.NobillCommunicator
                                 //UserAccountHistoryObj.CounterTypeName = arr[Array.IndexOf(_PADSValues, "countertype")];
                                 isValideRecorde = true;
 
-                                    UserAccountHistoryObj.eventTypeField =
-                                        eEventType.creditcardrecharge.ToString();
-                                }
-                                else
-                                {
-
-                                    UserAccountHistoryObj.eventTypeField = eEventType.adjustments.ToString();
-                                }
-
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-
-                                UserAccountHistoryObj.amountField = arr[5];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
-
-                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
-                                //  UserAccountHistoryObj.SourceMSISDN = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
-                                isValideRecorde = true;
-                            }//end oa recharge
+                            }//end of details
                             //else if ((m == "adjustment_details" && (arr[0] == "voucher" || arr[4] == "Amount_From_Card")) && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
                             //{
                             //    UserAccountHistoryObj.InternalReferenceId = arr[9];

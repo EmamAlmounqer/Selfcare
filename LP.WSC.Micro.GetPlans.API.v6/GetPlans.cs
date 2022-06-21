@@ -1919,10 +1919,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 }
 
-
-
                 return CurrentPlansResponseobj;
-            }
+            
             #endregion
             catch (Exception ex)
             {
