@@ -18,6 +18,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
         private static string PATTERN_SYMBOL = ConfigurationManager.AppSettings.Get("PATTERN_SYMBOL");
         private static string First3DigitsForClosestNumber = ConfigurationManager.AppSettings.Get("First3DigitsForClosestNumber") ?? "*";
         //private static string vanityLevelIDs = ConfigurationManager.AppSettings.Get("LstVanityIds") ?? "1,2,3,4";
+        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         internal SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, string vanityLevelIDs, int pageNumber = 1, int pageSize = 10, bool containClosetNumbers = false)
         {
@@ -78,7 +79,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
 
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num, VanityLevel = item.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : item.Category*/ });
             }
             return AvailableNumbersList;

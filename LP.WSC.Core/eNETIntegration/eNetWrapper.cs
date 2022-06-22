@@ -154,8 +154,16 @@ namespace LP.WSC.Core.eNETIntegration
 
                 HttpResponseMessage response = Task.Run(() => client.PostAsync(url, null)).Result;
 
-                transactionConfirmationResponse.StatusCode = (int)response.StatusCode;
-                transactionConfirmationResponse.Result = response.Content.ReadAsStringAsync().Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    transactionConfirmationResponse.StatusCode = (int)response.StatusCode;
+                    transactionConfirmationResponse.Result = response.Content.ReadAsStringAsync().Result;
+                }
+                else
+                {
+                    //PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.eNET, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("eNET-TransactionConfirmation", "StatusCode: " + response.StatusCode);
+                }
             }
             catch (Exception ex)
             {
@@ -164,8 +172,6 @@ namespace LP.WSC.Core.eNETIntegration
             }
             return transactionConfirmationResponse;
         }
-
-
 
         public static eNETTransactionResponse TransactionByMSISDN(eNETTransactionByMSISDNRequest transactionByMSISDN)
         {

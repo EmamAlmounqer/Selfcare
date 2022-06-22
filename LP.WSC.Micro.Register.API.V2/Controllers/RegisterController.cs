@@ -281,7 +281,7 @@ namespace LP.WSC.Micro.Register.API.V2.Controllers
 				{
 					RegisterOperation wscOperation = new RegisterOperation();
 					outParam.Add("returnParam", returnParam);
-					audit.NotifyOutputParameters(outParam, "", "RegisterByMSISDN");
+					audit.NotifyOutputParameters(outParam, "", "RegisterByMSISDN_V2");
 					returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP);
 				}
 				catch (Exception ex)

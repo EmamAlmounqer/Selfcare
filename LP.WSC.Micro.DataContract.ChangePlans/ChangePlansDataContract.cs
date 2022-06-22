@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
         [DataMember]
         public List<PaymentMethod> PaymentMethod { set; get; }
     }
-   
+
     [Serializable]
     [DataContract]
     public class PaymentMethod
@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
     [DataContract]
     public class PlanUpgrade : ReturnResponse
     {
-        
+
     }
 
     [Serializable]
@@ -77,5 +77,26 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
     {
         [DataMember]
         public bool HasEligiblePlanForUpdate{ set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RetryRenwalResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<RetryRenwal> RetryRenwal { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RetryRenwal
+    {
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+
     }
 }

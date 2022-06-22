@@ -2649,6 +2649,7 @@ namespace LP.WSC.Core.General
         [Description("Exceeded the limit of daily duplicated tickets at the same source. ")]
         [WSCEnumAttribute("-7210")]
         Exceededthelimitofdailyduplicatedticketsatthesamesource,
+
         [Description("Same Ticket has been reported. Duplicated Tickets are not allowed.. ")]
         [WSCEnumAttribute("-7211")]
         SameTickethasbeenreportedDuplicatedTicketsarenotallowed,
@@ -2782,11 +2783,87 @@ namespace LP.WSC.Core.General
 
         [Description("Customer Does Not Allowed To Do Extend Suspension.")]
         [WSCEnumAttribute("-7270")]
-        CustomerDoeasNotAllowedToDoExtendSuspension,
+        CustomerDoeasNotAllowedToDoExtendSuspension,  
+        
+        [Description("Invalid Reason Id.")]
+        [WSCEnumAttribute("-7271")]
+        InvalidReasonId,
+
+        [Description("Port In Process Not Completed.")]
+        [WSCEnumAttribute("-7272")]
+        PortInProcessNotCompleted,    
+        
+        [Description("Not Valid Subscription Type For Termination.")]
+        [WSCEnumAttribute("-7273")]
+        NotValidSubscriptionTypeForTermination,
+
+        [Description("COD Not Available.")]
+        [WSCEnumAttribute("-7271")]
+        CODNotAvailable,
+
+        [Description("Customer Does Not Have Suspended Subscription.")]
+        [WSCEnumAttribute("-7272")]
+        CustomerDoesNotHaveSuspendedSubscription,
+
+        [Description("Customer Has No scheduled Extend Suspension Plan Action.")]
+        [WSCEnumAttribute("-7223")]
+        CustomerhasNoscheduledextendsuspensionplanaction,
+
+        [Description("Customer Already Has Suspended Plan.")]
+        [WSCEnumAttribute("-7224")]
+        Customeralreadyhassuspendedplan,
+
+        [Description("Not Eligible Redemption For This Duration.")]
+        [WSCEnumAttribute("-7225")]
+        Noteligibleredemptionforthisduration,
+
+
+        [Description("This Customer Already Redeemed MGM Code.")]
+        [WSCEnumAttribute("-7226")]
+        ThisCustomerAlreadyRedeemedMGMCode,
+
+        [Description("Transferring credit for the selected country is not supported at themoment.")]
+        [WSCEnumAttribute("-7227")]
+        Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
+
+
+        [Description("Customer reached the Maximum Allowed Recharge Amount.")]
+        [WSCEnumAttribute("-7228")]
+        CustomerReachedTheMaximumAllowedRechargeAmount,
+
+
+        [Description("There Is A Success Payment For This User.")]
+        [WSCEnumAttribute("-7229")]
+        ThereIsASuccessPaymentForthisUser,
+
+        [Description("There Is A Pending Payment for This User.")]
+        [WSCEnumAttribute("-7230")]
+        ThereIsAPendingPaymentforthisUser,
+        
+        [Description("Customer is not subscribed to the Service.")]
+        [WSCEnumAttribute("-7231")]
+        CustomerIsNotSubscribedToTheService,
+
+        [Description("Max allowed switch content reached. ")]
+        [WSCEnumAttribute("-7232")]
+        MaxAllowedSwitchContentReached,
+
+
+        [Description("Customer has no active content service")]
+        [WSCEnumAttribute("-7233")]
+        CustomerHasNoActiveContentService,
 
         [Description("Sim Replacement Already Paid")]
         [WSCEnumAttribute("-7271")]
         SimReplacementAlreadyPaid,
+
+        [Description("Booking Cancelled.")]
+        [WSCEnumAttribute("-7272")]
+        BookingCancelled,
+
+        [Description("Payment Failure")]
+        [WSCEnumAttribute("-7279")]
+        PaymentFailure,
     }
 
     public class ValidationMsg

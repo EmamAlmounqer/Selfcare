@@ -19,15 +19,11 @@ namespace LP.WSC.DataAccess
         {
             this.Access = new HashSet<Access>();
             this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.BoostersHistory = new HashSet<BoostersHistory>();
             this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
             this.CreditCardRegistration = new HashSet<CreditCardRegistration>();
-            this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
-            this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
             this.CustomerFlowStatusFlags = new HashSet<CustomerFlowStatusFlags>();
             this.CustomerIdUpdate = new HashSet<CustomerIdUpdate>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.MNPChangeNumberLog = new HashSet<MNPChangeNumberLog>();
             this.NPSLogs = new HashSet<NPSLogs>();
             this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
@@ -40,7 +36,6 @@ namespace LP.WSC.DataAccess
             this.SocialQueueHistory = new HashSet<SocialQueueHistory>();
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
-            this.UserIdentity = new HashSet<UserIdentity>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
             this.UserSignature = new HashSet<UserSignature>();
@@ -49,9 +44,9 @@ namespace LP.WSC.DataAccess
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.UserIdentity = new HashSet<UserIdentity>();
             this.PACIRequests = new HashSet<PACIRequests>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int ID { get; set; }
@@ -83,13 +78,12 @@ namespace LP.WSC.DataAccess
         public bool IsDealerReg { get; set; }
         public Nullable<int> CustomerEligibililtyID { get; set; }
         public bool IsEmailValidated { get; set; }
+        public bool IsLoggedin { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BoostersHistory> BoostersHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -97,16 +91,9 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CreditCardRegistration> CreditCardRegistration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
-        public virtual CustomerEligibililty CustomerEligibililty { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -117,6 +104,10 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Recurrent> Recurrent { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserDevices> UserDevices { get; set; }
+        public virtual Registration Registration1 { get; set; }
+        public virtual Registration Registration2 { get; set; }
+        public virtual Registration Registration11 { get; set; }
+        public virtual Registration Registration3 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -131,8 +122,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<SubscribeBilling> SubscribeBilling { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UserIdentity> UserIdentity { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserNotificationPermissions> UserNotificationPermissions { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -151,10 +140,10 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserIdentity> UserIdentity { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PACIRequests> PACIRequests { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

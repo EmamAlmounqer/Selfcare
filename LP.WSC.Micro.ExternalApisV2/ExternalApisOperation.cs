@@ -1,8 +1,12 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -805,7 +809,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                         result.Email = user.Email;
 
                         result.CustomerID = user.CustomerID;
-                        result.OnboardingType = LastBookedNumber.ProductCode == "2" ? "Family" : "Normal";
+                        POPlanServices Client = new POPlanServices();
+                        var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        result.OnboardingType = POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(LastBookedNumber.ProductCode)) ? "Family" : "Normal";
 
                         ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == user.ID && x.BookedNumberID == LastBookedNumber.ID && x.IsValid == true);
                         if (simDetails != null)
@@ -964,7 +970,217 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         #endregion
 
+        public static booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            int result = 0;
+            booleanResult Result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
 
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                if (BookedNumberDetails != null)
+                {
+                    if (block)
+                    {
+
+                        if (BookedNumberDetails.LostSIMsLogs.Count() == 0 || BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == true)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            if (result == 0)
+                            {
+                                //if (BookedNumberDetails.LostSIMsLogs.Count() == 0  )
+                                //{
+                                LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = BookedNumberDetails.ID, CreationDate = DateTime.Now, IsReplaced = false };
+                                db.LostSIMsLogs.Add(log);
+                                //}
+                                //else
+                                //{
+                                //    BookedNumberDetails.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced =false;
+                                //}
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                    else
+                    {
+
+                        if (BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced == false)
+                        {
+                            NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                            if (result == 0)
+                            {
+                                BookedNumberDetails.LostSIMsLogs.OrderByDescending(y => y.CreationDate).FirstOrDefault(x => x.BookedNumberId == BookedNumberDetails.ID).IsReplaced = true;
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+
+                    }
+                }
+                else
+                {
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+
+                }
+            }
+        }
+        public static UpdateUserIdentityResponse UpdateUserIdentity(UserIdentitys UserIdentity)
+        {
+            UpdateUserIdentityResponse Result = new UpdateUserIdentityResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration oRegistration = db.Registration.FirstOrDefault(x => x.Email == UserIdentity.Email);
+                if (oRegistration == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                }
+                else
+                {
+                    var oUserIdentity = db.UserIdentity.FirstOrDefault(x => (int)x.RegId == oRegistration.ID);
+                    if (oUserIdentity == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                    else
+                    {
+                        if (!Enum.IsDefined(typeof(IdType), UserIdentity.IDType))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
+                            return Result;
+                        }
+
+                        if (string.IsNullOrEmpty(UserIdentity.NationalityID))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
+                            return Result;
+                        }
+                        oUserIdentity.IDNumber = UserIdentity.IDNumber;
+                        oUserIdentity.IDType = UserIdentity.IDType;
+                        oUserIdentity.FirstName = UserIdentity.FirstName;
+                        oUserIdentity.SecondName = UserIdentity.SecondName;
+                        oUserIdentity.ThirdName = UserIdentity.ThirdName;
+                        oUserIdentity.LastName = UserIdentity.LastName;
+                        oUserIdentity.NationalityID = UserIdentity.NationalityID;
+                        oUserIdentity.NationalityName = UserIdentity.NationalityName;
+                        oUserIdentity.DateOfBirth = UserIdentity.DateOfBirth;
+                        oUserIdentity.ExpiryDate = UserIdentity.ExpiryDate;
+                        oUserIdentity.Gender = UserIdentity.Gender;
+                        oUserIdentity.PACINumber = UserIdentity.PACINumber;
+                        oUserIdentity.ContactNumber = UserIdentity.ContactNumber;
+                        oUserIdentity.Provider = UserIdentity.Provider;
+                        oUserIdentity.Channel = UserIdentity.Channel;
+
+                        var oIdentityAddresses = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == oUserIdentity.ID);
+                        if (oIdentityAddresses != null && UserIdentity.IdentityAddress != null)
+                        {
+                            oIdentityAddresses.GovernorateID = UserIdentity.IdentityAddress.GovernorateID;
+                            oIdentityAddresses.AreaID = UserIdentity.IdentityAddress.AreaID;
+                            oIdentityAddresses.Area = UserIdentity.IdentityAddress.Area;
+                            oIdentityAddresses.Block = UserIdentity.IdentityAddress.Block;
+                            oIdentityAddresses.Street = UserIdentity.IdentityAddress.Street;
+                            oIdentityAddresses.Building = UserIdentity.IdentityAddress.Building;
+                            oIdentityAddresses.Floor = UserIdentity.IdentityAddress.Floor;
+                            oIdentityAddresses.Direction = UserIdentity.IdentityAddress.Direction;
+                        }
+                        db.SaveChanges();
+
+                        if (UserIdentity.Documents != null)
+                        {
+                            foreach (LP.WSC.Micro.DataContact.ExternalApis.Documents Doc in UserIdentity.Documents)
+                            {
+                                if (oUserIdentity.IdentityImages.FirstOrDefault(x => x.Type == Doc.TypeID) != null)
+                                {
+                                    oUserIdentity.IdentityImages.FirstOrDefault(x => x.Type == Doc.TypeID).Base64String = Doc.Base64String;
+                                }
+                                else
+                                {
+                                    oUserIdentity.IdentityImages.Add(new IdentityImages()
+                                    {
+                                        Base64String = Doc.Base64String,
+                                        Type = Doc.TypeID,
+                                        UserIdentityID = oUserIdentity.ID
+                                    });
+                                }
+                            }
+                            db.SaveChanges();
+                        }
+                        #region CRM
+                        List<Core.CRMIntegration.Documents> UserDocuments = new List<Core.CRMIntegration.Documents>();
+                        if (UserIdentity.Documents != null)
+                        {
+                            foreach (var image in UserIdentity.Documents)
+                                UserDocuments.Add(new Core.CRMIntegration.Documents { DocumentType = Enum.GetName(typeof(Core.Utilites.IdentityImageType), image.TypeID), Key = image.Base64String });
+                        }
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                        {
+                            contactid = oRegistration.CustomerID,
+                            emailaddress = oRegistration.Email,
+                            mobilephone = oUserIdentity.ContactNumber,
+                            firstname = oUserIdentity.FirstName,
+                            lastname = oUserIdentity.LastName,
+                            idnumber = oUserIdentity.IDNumber,
+                            idtype = oUserIdentity.IDType.ToString(),
+                            nationality = oUserIdentity.NationalityName,
+                            GenderCode = oUserIdentity.Gender.GetValueOrDefault().ToString(),
+                            birthdate = oUserIdentity.DateOfBirth.GetValueOrDefault(),
+                            expirydate = oUserIdentity.ExpiryDate.GetValueOrDefault(),
+                            PaciBuildingNumber = oUserIdentity.PACINumber,
+                            issueddate = Convert.ToDateTime(oUserIdentity.DateOfBirth),
+                            Document = UserDocuments,
+                            Governerate = oIdentityAddresses?.Governorates.Name,
+                            Area = oIdentityAddresses?.GovernorateAreas.Name,
+                            BlockNumber = oIdentityAddresses?.Block,
+                            BuildingNumber = oIdentityAddresses?.Building,
+                            FloorNumber = oIdentityAddresses?.Floor,
+                            StreetName = oIdentityAddresses?.Street,
+                            address = oIdentityAddresses?.Governorates.Name + " - " + oIdentityAddresses?.GovernorateAreas.Name + " - " + oIdentityAddresses?.Street,
+                        });
+                        #endregion
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                }
+            }
+
+
+            return Result;
+        }
 
 
     }

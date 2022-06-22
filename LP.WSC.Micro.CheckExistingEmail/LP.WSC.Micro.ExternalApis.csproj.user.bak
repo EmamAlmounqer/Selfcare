@@ -1,0 +1,25 @@
+﻿
+
+
+sprint 71 : 
+
+KSA
+
+1.CanSwich falge in current API 
+
+2.renwalstatus for single service / 
+
+3.new Api for Upseling Plan (MSISDN)
+
+4.new Api for Switch Contant Servise (from Serviseid , toServiseId , msisdn )
+
+5.new Api for RetryRenwal (Serviseids , MSISDN , Promocode)
+
+OMAN 
+
+1.Add new  ServiceType = VOICE-FLEXI , PlanType =  VOICE-FLEXI 
+
+2.notifiy po online 
+
+3.
+

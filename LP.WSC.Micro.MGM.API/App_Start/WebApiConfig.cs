@@ -15,10 +15,14 @@ namespace LP.WSC.Micro.MGM.API
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(
-                name: "DefaultApi",
-                routeTemplate: "api/{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
-            );
+                 name: "DefaultApi",
+                 routeTemplate: "{id}",
+                 defaults: new
+                 {
+                     controller = "MGM",
+                     id = RouteParameter.Optional
+                 }
+             );
         }
     }
 }

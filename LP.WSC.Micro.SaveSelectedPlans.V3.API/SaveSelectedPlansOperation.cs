@@ -14,6 +14,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.MNPIntegration;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -175,21 +176,27 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             if (Response != null && responseCode == 0)
             {
-                decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                decimal planCost = 0;
+                if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
+                    planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
 
-                if (!(Response.isPlanPaid && Response.NumberDetails.IsNumberPaid))
+
+                Response.TotalAmountVatExcluded = 0;
+                if (!Response.NumberDetails.IsNumberPaid)
                 {
-                    if (Response.NumberDetails.IsNumberPaid)
-                    {
-                        Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
-                    }
-                    else
-                    {
-                        Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
-                    }
-                    Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                    Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                    Response.TotalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
                 }
+                if (!isPlanPaid)
+                {
+                    Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                }
+                //else
+                //{
+                //    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                //}
+                Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+
 
                 if (Response.NumberDetails.MSISDN == null)
                 {
@@ -212,12 +219,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-
+               
                 if (Response.NumberDetails != null)
                 {
+                    Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
+
                     if (Response.NumberDetails.IsMNP)
                     {
                         Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                        string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
                         if (IseNET)
                         {
                             if (Response.NumberDetails.MSISDN != null)
@@ -231,17 +242,55 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     dict.Add(item[0], item[1]);
                                 }
 
+                                string MSISDNWithoutCountry = Response.NumberDetails.MSISDN;
+
+                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                {
+                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                }
+                                string donorID = string.Empty;
                                 List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                 var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = Response.NumberDetails.MSISDN, DonorId = donor.DonorId.ToString() });
-                                Response.OutstandingAmount = accountVerification.CurrentBalance;
+
+
+                                MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                if (broadcast.recipientId != null)
+                                {
+                                    donorID = broadcast.recipientId;
+                                    string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                    var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                    Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                    foreach (var item in mappingList)
+                                    {
+                                        mapDict.Add(item[0], item[1]);
+                                    }
+                                    donorID = mapDict[donorID];
+                                    donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                }
+                                else
+                                {
+                                    donorID = donor.DonorId.ToString();
+                                }
+
+
+                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                if (accountVerification.MobileType == "PostPaid")
+                                {
+                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                        Response.OutstandingAmount = 0;
+
+                                    if (!Response.IsNumberPaid)
+                                    {
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
+                                        Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                    }
+                                }
                             }
                         }
                     }
-
-
-                    Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
-
                 }
 
 
@@ -289,7 +338,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         {
             SummaryResult summaryResult = null;
             var client = new RestClient(_summaryAPIURL);
-            var request = new RestRequest(Method.GET);
+            var request = new RestRequest(RestSharp.Method.GET);
             request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
             request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
             request.AddHeader("Content-Type", "application/json");
@@ -570,13 +619,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
+        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode,bool AutoRenew)
         {
             ResultCode result = new ResultCode();
             try
             {
                 DataContract.SaveSelectedPlansV3.PackSubscribeResponse response = new DataContract.SaveSelectedPlansV3.PackSubscribeResponse();
-
+                response.AddedPromotions = new List<AddedPromotions>();
                 List<PaymentHistory> payments = new List<PaymentHistory>();
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
                 using (WSCEntities db = new WSCEntities())
@@ -611,9 +660,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     using (POPlanServices Client = new POPlanServices())
                     {
                         if (Code != string.Empty)
+                        {
+                            if(AutoRenew)
                             payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                        }
+                            
                         else
-                            payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        {
+                            if (AutoRenew)
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                            else
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                        }
+                           
 
 
                         if (result.ErrorCode == "000")
@@ -629,17 +690,25 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                     if (promoCode != null && promoCode.PluginCode != null)
                                     {
-                                        response.AddedPromotions = new List<AddedPromotions>();
                                         SubscribtionData subscribtionDetails = null;
                                         DateTime UserActivationDateTime;
                                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                                         if (NobillResult == 0)
                                         {
                                             string accountNumber = subscribtionDetails.account_number;
-                                            ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            #region KSA
+                                            //ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                            //try
+                                            //{
+                                            //    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+
+                                            #endregion
+                                            ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
                                             try
                                             {
-                                                UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                                // Only for Oman
+                                                var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                                UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
                                             }
                                             catch
                                             {
@@ -918,6 +987,54 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 }
                 Client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), promoRequest.PromotionId, promoRequest.PluginCode, MSISDN, null, out result);
+            }
+            if (result.ErrorCode == "000")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+        }
+
+
+        public DataContract.SaveSelectedPlansV3.booleanResult ActivateServiceBundle(string MSISDN, int ServiceID)
+        {
+            Booked_Numbers bookednumber;
+            DataContract.SaveSelectedPlansV3.booleanResult Response = new DataContract.SaveSelectedPlansV3.booleanResult();
+            ResultCode result = new ResultCode();
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (bookednumber == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+            }
+
+
+            using (POPlanServices Client = new POPlanServices())
+            {
+                List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                PromotionRequest promoRequest = new PromotionRequest();
+                List<int> promotionIDs = new List<int>();
+                
+                Client.ActivateInactiveSubscriptionService(MSISDN,0, ServiceID, out result);
             }
             if (result.ErrorCode == "000")
             {

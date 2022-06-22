@@ -113,6 +113,8 @@ namespace LP.WSC.Micro.DataContract.MGM
         public List<string> Countries { set; get; }
         [DataMember]
         public List<string> Zones { set; get; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
 
@@ -177,8 +179,21 @@ namespace LP.WSC.Micro.DataContract.MGM
         public SocialChannels SocialChannels { get; set; }
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
+        
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public decimal Value { get; set; }
+    }
+
 
     [Serializable]
     [DataContract]

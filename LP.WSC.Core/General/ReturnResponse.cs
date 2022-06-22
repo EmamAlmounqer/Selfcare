@@ -128,6 +128,8 @@ namespace LP.WSC.Core.General
     [DataContract]
     public class Response
     {
+        public static object loginStatus;
+
         [DataMember]
         public string url { get; set; }
     }

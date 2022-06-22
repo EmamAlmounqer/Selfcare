@@ -482,6 +482,7 @@ namespace LP.WSC.Micro.MGM.API
                             services.ValidityInDays = availableService.DurationInDays;
                             services.Value = availableService.InitialValue;
                             services.Unit = UnitMaping(availableService.Unit);
+                            
                             //services.SubscriptionID = Service.SubscriptionId;
                             //services.RemainingUnit = Service.MeasurementUnit.ToString();
                             //services.Remaining = Remaining;
@@ -519,6 +520,7 @@ namespace LP.WSC.Micro.MGM.API
 
 
                             }
+                            pack.PriceDetails = availableService.PriceDetails == null ? null : availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             pack.Services.Add(services);
                             pack.ID = availableService.Id.ToString();
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;

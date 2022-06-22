@@ -8,6 +8,10 @@ using System.Text;
 using LP.PaymentManagement.DataContracts;
 using System;
 using System.ServiceModel;
+using LP.WSC.DataAccess;
+using System.Diagnostics;
+using RestSharp;
+
 namespace LP.ESBSubscriber.API.V1.Controllers
 {
     public class ESBSubscriberController : ApiController
@@ -48,15 +52,15 @@ namespace LP.ESBSubscriber.API.V1.Controllers
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.ESBErrorLogs("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), ex);
+                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), ex);
                 result = false;
             }
 
-           
-                LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
-           
-           
-          
+
+            LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
+
+
+
         }
 
         [Route("UpdatePaymentNotification")]
@@ -66,5 +70,35 @@ namespace LP.ESBSubscriber.API.V1.Controllers
             ConfirmPayfortPayment confirmPayfortPayment = new ConfirmPayfortPayment();
             confirmPayfortPayment.UpdatePaymentNotification(orderNumber);
         }
+
+
+        [Route("PaymentHotFix")]
+        [HttpPost]
+        public void PaymentHotFix()
+        {
+            EventLog eventLog = new EventLog("Application");
+            eventLog.Source = "Application";
+            eventLog.WriteEntry("Onbordeing Payment Fix Start ", EventLogEntryType.Information);
+
+            PaymentEntities PAYdb = new PaymentEntities();
+
+            WSCEntities SCdb = new WSCEntities();
+
+            List<ServicePayment> Query2 = SCdb.ServicePayment.SqlQuery("select   A.*  FROM ServicePayment A inner join [10.4.95.34].[Payment].[dbo].[PaymentTransactions] B on A.PaymentTransactionId = B.id where[IsServiceDelivered] = 0 and B.[StatusID] = 4 and([IsConfirmed] is null or[IsConfirmed] = 0) and B.[amount] !=0 and b.[CreationDate]>'2022-05-08 00:00' and (ServiceId = 20 or ServiceId = 26)  order by 1 desc").ToList();
+             
+
+            foreach (var Query in Query2)
+            {
+                bool checkbookednumber = SCdb.Booked_Numbers.Any(x => x.RegId == Query.RegId && x.ReservationStatus == 1);
+                if (checkbookednumber)
+                    NotifyPaymentStatusChange(Query.PaymentTransactionId ?? 0, Query.OrderID, ePaymentStatus.COMPLETED);
+            }
+
+
+            eventLog.Source = "Application";
+            eventLog.WriteEntry("Onbordeing Payment Fix End ", EventLogEntryType.Information);
+        }
+
+        
     }
 }

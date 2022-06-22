@@ -186,7 +186,7 @@ namespace LP.WSC.WindowsHost
         {
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConnectApiURL"], Method.GET);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConnectApiURL"], RestSharp.Method.GET);
             request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
             request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
             request.AddHeader("UserIP", "10.10.10.10");
@@ -206,7 +206,7 @@ namespace LP.WSC.WindowsHost
         {
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["LogoutApiURL"], Method.GET);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["LogoutApiURL"], RestSharp.Method.GET);
             request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
             request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
             request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);

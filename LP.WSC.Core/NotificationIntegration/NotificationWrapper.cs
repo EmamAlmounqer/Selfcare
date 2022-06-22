@@ -286,7 +286,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", Method.POST);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", RestSharp.Method.POST);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
@@ -377,7 +377,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", Method.POST);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", RestSharp.Method.POST);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
@@ -470,7 +470,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", Method.POST);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", RestSharp.Method.POST);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
@@ -561,7 +561,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        RestRequest request1 = new RestRequest(ToParentApiNameUrl, Method.POST);
+                        RestRequest request1 = new RestRequest(ToParentApiNameUrl, RestSharp.Method.POST);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("email", email, ParameterType.QueryString);

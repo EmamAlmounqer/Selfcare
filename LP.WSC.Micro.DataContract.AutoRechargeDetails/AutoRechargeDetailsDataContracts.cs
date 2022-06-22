@@ -169,7 +169,5 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         [DataMember]
         public decimal BonusTopup { set; get; }
 
-        
-
     }
 }

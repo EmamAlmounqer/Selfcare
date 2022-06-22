@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
         #region private members
         private string DefaultSearchPattern = ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
         private string GetGoldAndSilverVanityLevelIDs = ConfigurationManager.AppSettings["GetGoldAndSilverVanityLevelIDs"];
+        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
+        private string SearchNumbersWithVanityPrefix = ConfigurationManager.AppSettings["SearchNumbersWithVanityPrefix"] ?? "9665*";
         private List<string> additionalVanityLevelsForAvaiableNumbers = ConfigurationManager.AppSettings["AdditionalVanityLevelsForAvaiableNumbers"]?.Split('|').ToList(); 
         #endregion
 
@@ -75,7 +77,8 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                 }
                 else
                 {
-                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanity("9665*", vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+                    //numberCollection = NumberBookingAPIs.SearchNumbersWithVanity("9665*", vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(SearchNumbersWithVanityPrefix, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
                 }
             }
 
@@ -96,9 +99,10 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
         private List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> convertToList(NobillCommunicator.NumberManagementCalls.Number[] numberList)
         {
             List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumbersList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();
+
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers() { phoneNumber = num, VanityLevel = /*item.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free :*/ item.Category });
             }
             return AvailableNumbersList;

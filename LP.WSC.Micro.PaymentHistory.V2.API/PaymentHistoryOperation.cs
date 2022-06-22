@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
         public PaymentTransactionsLogs _GetPaymentTransactionsHistory(string fromDate, string toDate, string MSISDN)
         {
-            DateTime UserActivationDateTime = DateTime.Now;
+         // DateTime UserActivationDateTime = DateTime.Now;
             string _method;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                  //ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                     try
                     {
                         string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
@@ -191,27 +191,27 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             }
 
-            //#region Recharges History
-            ////if (!number.IsPrimary || number.ProductCode != "1")
-            ////{
-            //foreach (var recharge in Recharges)
+            #region Recharges History
+            //if (!number.IsPrimary || number.ProductCode != "1")
             //{
-            //    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-            //    transaction.ServiceTypeDetails = null;
-            //    transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
+            foreach (var recharge in Recharges)
+            {
+                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                transaction.ServiceTypeDetails = null;
+                transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
 
-            //    transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
-            //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
-            //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-            //    transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
-            //    TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
-            //    transaction.ServiceTypeDetails = null;
+                transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
+                TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.ServiceTypeDetails = null;
 
-            //    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
-            //        Response.PaymentTransaction.Add(transaction);
+                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
+                    Response.PaymentTransaction.Add(transaction);
+            }
             //}
-            ////}
-            //#endregion Recharges History
+            #endregion Recharges History
 
             #region Payment History
 
@@ -220,6 +220,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                 if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                 else _method = ePaymentTypes.ApplePay.ToString();
+
+                if (item.CardType.ToLower() == "knet")
+                    _method = "KNET";
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     //if (number.IsPrimary || (item.PaymentService != Core.wsPaymentGateWay.Services.OneTimeRecharge && item.PaymentService != Core.wsPaymentGateWay.Services.TOPUP && item.PaymentService != Core.wsPaymentGateWay.Services.RecurrentRecharge))
@@ -263,10 +266,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                 transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                transaction.Amount = Convert.ToDouble(decimalAmount);
                                 transaction.PaymentMethod = _method;//Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                                transaction.CardType = "VISA";
+
+                                if (item.CardType.ToLower() == "knet")
+                                    transaction.CardType = "KNET";
+                                else
+                                    transaction.CardType = item.CardType;
+
+
                                 transaction.CardNumber = "4111111111111111";
 
 
@@ -291,13 +301,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 {
                                     transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                     transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);//Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                     transaction.PaymentMethod = _method;
                                     if (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE)
                                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     else
                                         transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                                    transaction.CardType = "VISA";
+                                    if (item.CardType.ToLower() == "knet")
+                                        transaction.CardType = "KNET";
+                                    else
+                                        transaction.CardType = item.CardType;
                                     transaction.CardNumber = "4111111111111111";
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                     TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
@@ -339,7 +353,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 if (detail.Amount != 0)
                                 {
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);
                                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                     transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
@@ -716,30 +731,30 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             #endregion
 
-            #region Credit Transfer Data
+            //#region Credit Transfer Data
 
-            using (CreditTransferEntities db = new CreditTransferEntities())
-            {
-                List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
+            //using (CreditTransferEntities db = new CreditTransferEntities())
+            //{
+            //    List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
 
-                foreach (GetCreditTransferTransactions_Result item in result)
-                {
-                    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                    transaction.ServiceTypeDetails = null;
-                    transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
-                    //transaction.Amount = Convert.ToDouble(item.Amount);
+            //    foreach (GetCreditTransferTransactions_Result item in result)
+            //    {
+            //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+            //        transaction.ServiceTypeDetails = null;
+            //        transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
+            //        //transaction.Amount = Convert.ToDouble(item.Amount);
 
-                    if (item.TransferType == "MoneyIn")
-                    {
-                        if (item.Amount != 0)
-                        {
-                            transaction.Amount = Convert.ToDouble(item.Amount);
-                            transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
-                            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-                            transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
-                            transaction.CardType = "VISA";
-                            transaction.CardNumber = "4111111111111111";
-                            transaction.ServiceTypeDetails = null;
+            //        if (item.TransferType == "MoneyIn")
+            //        {
+            //            if (item.Amount != 0)
+            //            {
+            //                transaction.Amount = Convert.ToDouble(item.Amount);
+            //                transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
+            //                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
+            //                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+            //                transaction.CardType = "VISA";
+            //                transaction.CardNumber = "4111111111111111";
+            //                transaction.ServiceTypeDetails = null;
 
 
                             transaction.DestinatonNumber = item.MSISDN;
@@ -767,14 +782,14 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         }
                     }
 
-                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
-                        Response.PaymentTransaction.Add(transaction);
-                }
-            }
+            //        if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+            //            Response.PaymentTransaction.Add(transaction);
+            //    }
+            //}
 
-            #endregion
+            //#endregion
 
-            #region Event charges & Voucher Refills
+            //#region Event charges & Voucher Refills
 
             //using (DWHStagingDataEntities db = new DWHStagingDataEntities())
             //{
@@ -844,13 +859,13 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //            transaction.ServiceTypeDetails = null;
             //            transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                        transaction.ServiceTypeDetails = null;
-                        transaction.CardType = "VISA";
-                        transaction.CardNumber = "4111111111111111";
+            //            transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
+            //            transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
+            //            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+            //            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+            //            transaction.ServiceTypeDetails = null;
+            //            transaction.CardType = "VISA";
+            //            transaction.CardNumber = "4111111111111111";
 
             //            TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
             //            Response.PaymentTransaction.Add(transaction);
@@ -863,7 +878,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //}
 
 
-            #endregion
+            //#endregion
 
             #region PAYG DATA
             IRestResponse response = null;
@@ -1081,13 +1096,15 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             try
             {
                 VerticaConnection DWHConnection = new VerticaConnection();
+                string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
+
                 DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
 
                 DWHConnection.Open();
 
                 VerticaCommand command = DWHConnection.CreateCommand();
 
-                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @fromDateDWH  AND num = @accountNumber";
+                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM " + TableName + " WHERE  snapshotdate = @fromDateDWH  AND num = @accountNumber";
                 command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                 command.Parameters.Add(new VerticaParameter("fromDateDWH", VerticaType.VarChar));
                 command.Parameters["accountNumber"].Value = AccountNumber;
@@ -1123,13 +1140,14 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 try
                 {
                     VerticaConnection DWHConnection = new VerticaConnection();
+                    string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
                     DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
 
                     DWHConnection.Open();
 
                     VerticaCommand command = DWHConnection.CreateCommand();
 
-                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
+                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM " + TableName + " WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
                     command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                     command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
                     command.Parameters["accountNumber"].Value = AccountNumber;

@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\LP-MohammadS\Source\Repos\MasterNew\LP.WSC.MiddleWare\LP.WSC.DataAccess\payment.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.DataAccess\Payment.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

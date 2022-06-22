@@ -16,8 +16,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5.Controllers
     [RoutePrefix("")]
     public class AutoRechargeDetailsV5Controller : ApiControllerMaster
     {
-
-     
         [Route("AvailableTopupDenominations")]
         [HttpGet]
         public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN)

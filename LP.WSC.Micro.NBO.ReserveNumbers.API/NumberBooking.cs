@@ -14,6 +14,8 @@ using LP.WSC.Core;
 using System.ServiceModel;
 using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.POPlanServices;
+using System.Configuration;
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
@@ -37,6 +39,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
         private string CommitexpiryDateWithPromo = System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
+        private string NumPrefix = System.Configuration.ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -355,7 +358,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
-            if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId== registration.ID))
+            if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId == registration.ID))
             {
                 return responseCode = 6;
             }
@@ -438,9 +441,81 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
 
+            //--------------Check If A canceld Or expired Paied For the Customer ----------------------
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y=>y.ReservationTime).FirstOrDefault();
+            if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
+            {
+                //if (paidNumber.IsMNP)
+                //{
+                //    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                //    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                //    Dictionary<string, string> dict = new Dictionary<string, string>();
+                //    foreach (var item in prefixesList)
+                //    {
+                //        dict.Add(item[0], item[1]);
+                //    }
+
+                //    string MSISDNWithoutCountry = paidNumber.BookedNumber;
+
+                //    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                //    {
+                //        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                //    }
+
+                //    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                //    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[paidNumber.BookedNumber[3].ToString()]);
+                //    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                //    if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                //        accountVerification.CurrentBalance = 0.0;
+
+                //    if ((decimal)accountVerification.CurrentBalance == 0)
+                //    {
+                //        booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                //        booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                //        VanityLevels vanitylevels = new VanityLevels();
+                //        vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == booked_numbers.VanityLevelId);
+                //        string commitPeriod = "";
+                //        commitPeriod = vanitylevels.CommitPeriod;
+                //        booked_numbers.CommitReservationTime = DateTime.Now;
+                //        DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                //        booked_numbers.BookingExpiryDate = commitexpiryDate;
+                //        booked_numbers.ProductCode = paidNumber.ProductCode;
+                //    }
+                //}
+                //else
+                //{
+                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                    VanityLevels vanitylevels = new VanityLevels();
+
+                    string commitPeriod = "";
+                    commitPeriod = vanityDetails.CommitPeriod;
+                    booked_numbers.CommitReservationTime = DateTime.Now;
+                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                    booked_numbers.BookingExpiryDate = commitexpiryDate;
+                    booked_numbers.ProductCode = paidNumber.ProductCode;
+                //}
+
+            }
+
+
+
             db.Booked_Numbers.Add(booked_numbers);
             Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
-            if (UserRegistration.ProductCode == null) UserRegistration.ProductCode = "1";
+
+            if (UserRegistration.ProductCode == null)
+            {
+                var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
+            }
+            else if(UserRegistration.ProductCode != booked_numbers.ProductCode)
+            {
+                UserRegistration.ProductCode = booked_numbers.ProductCode;
+            }
 
             db.SaveChanges();
             HttpClientContext.Add("VanityLevelId", vanityDetails.VanityID.ToString());
@@ -455,6 +530,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
 
                 SavedPlan.BookedNumberId = booked_numbers.ID;
+                if (SavedPlan.ProductCode != null)
+                {
+                    UserRegistration.ProductCode = SavedPlan.ProductCode;
+                    booked_numbers.ProductCode= SavedPlan.ProductCode;
+                }
                 if (SavedPlan.IsPlanPaid)
                 {
                     DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
@@ -489,7 +569,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
 
-            
+
             try
             {
                 using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
@@ -571,7 +651,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     AvailableNumbers AvailableNumber = new AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = DeliveryFees;
@@ -655,7 +735,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
             }
             return AvailableNumbersList;
@@ -802,6 +882,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                         VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId,
                         MNPRecentStatus = (int)TransferStatus.noSubmitted
                     };
+
+                    bookednumber.MSISDN = NumPrefix + bookednumber.MSISDN.Remove(0, 3);
                 }
             }
             return bookednumber;

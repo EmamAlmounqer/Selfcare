@@ -495,6 +495,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         #region API Validation MSG
         [APIResponse(-575, "Transfer to is not a VM customer.")]
         #endregion
+        [Route("ValidateMSISDN")]
         [HttpPost]
         public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
         {

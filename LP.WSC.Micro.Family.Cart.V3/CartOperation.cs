@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -31,7 +32,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                     List<FamilySimCard> details = new List<FamilySimCard>();
                     List<SubscriptionType> Promotions = new List<SubscriptionType>();
-                    details = CartObj.GetNumberDetails(FatherRegidInt, UIProcess);
+                    bool isPlanPaid = false;
+                    details = CartObj.GetNumberDetails(FatherRegidInt, UIProcess, out isPlanPaid);
 
                     //plan Price Detaile 
                     decimal planCost = 0;
@@ -59,15 +61,19 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 if (oCustomerAgeRange.BookedNumberId != null)
                                 {
-                                    var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
-                                    if (priceResultCode.ErrorCode == "000")
-                                    {
-                                        planCost = (decimal)planprice.NetCostVATExc;
-                                        foreach (var Simplan in details)
-                                        {
-                                            Simplan.PlanPrice = planCost;
-                                        }
 
+                                    if (!isPlanPaid)
+                                    {
+                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                        if (priceResultCode.ErrorCode == "000")
+                                        {
+                                            planCost = (decimal)planprice.NetCostVATExc;
+                                            foreach (var Simplan in details)
+                                            {
+                                                Simplan.PlanPrice = planCost;
+                                            }
+
+                                        }
                                     }
                                 }
                             }
@@ -101,6 +107,68 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         TotalVatIncluded = _totalVatIncluded
                     };
                     Response.SimCards = details;
+
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
+                        ResultCode Result;
+                        List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
+
+                        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                        {
+                            if (packagePriceList.Count() > 0)
+                                Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+                        }
+                    }
+                    if (Response.SimCards != null && Response.SimCards.Count() > 0)
+                    {
+
+                        if (Response.SimCards.FirstOrDefault().IsMNP)
+                        {
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                            string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
+                            if (IseNET)
+                            {
+                                if (Response.SimCards.FirstOrDefault().MSISDN != null)
+                                {
+                                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                                    foreach (var item in prefixesList)
+                                    {
+                                        dict.Add(item[0], item[1]);
+                                    }
+
+                                    string MSISDNWithoutCountry = Response.SimCards.FirstOrDefault().MSISDN;
+
+                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                    {
+                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                    }
+
+                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                    if (accountVerification.MobileType == "PostPaid")
+                                    {
+                                        Response.OutstandingAmount = accountVerification.CurrentBalance;
+
+
+                                        if (!Response.SimCards.FirstOrDefault().IsNumberPaid)
+                                        {
+                                            //Response.Payment.TotalVatIncluded += (decimal)Response.OutstandingAmount;
+                                            Response.Payment.VatAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                            Response.Payment.TotalVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.Payment.VatAmount) * multiplier) / multiplier;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
                 catch (Exception ex)
@@ -141,7 +209,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (process.ToLower() == "family")
                             {
                                 product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                                productcodes = new List<string> { "1", "2" };
+                                POPlanServices POClient = new POPlanServices();
+                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                                productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+
+                                //productcodes = new List<string> { "1", "2" };
+
+
                             }
                             else
                             {
@@ -162,7 +237,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 if (Process.ToLower() == "family")
                                 {
                                     product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                                    productcodes = new List<string> { "1", "2" };
+                                    POPlanServices POClient = new POPlanServices();
+                                    var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                                    productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                    //productcodes = new List<string> { "1", "2" };
+                                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+
 
                                 }
                                 else

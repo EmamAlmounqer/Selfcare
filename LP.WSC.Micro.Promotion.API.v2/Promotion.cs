@@ -137,7 +137,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     BookedNumberID = bookednumber?.ID ?? 0,
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
-                                    RegID = regId                                    
+                                    RegID = regId
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();
@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         /// <returns></returns>
         public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
-            PromotionBenefit promotionBenefit = new PromotionBenefit();
+            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit();
             PromoCode promocode = null;
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers bookednumber = null;
@@ -305,14 +305,28 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
+
                 if (promocode != null && promocode.PluginCode != null)
                 {
                     if (MSISDN != null)
                     {
                         if (promocode.IsMGM != true)
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+
+
+                        }
                         else
                         {
+
+                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.IsReserved == true);
+                            if (promoforlater != null)
+                            {
+                                if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
+                                {
+                                    responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                    return promotion;
+                                }
+                            }
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                             if (bookednumber != null && bookednumber.ID == promocode.BookedNumberId)
                             {
@@ -326,11 +340,26 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             return promotion;
                         }
                     }
-                    using (POPlanServices client = new POPlanServices())
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
-                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
+                        POPlanServices POclient = new POPlanServices();
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus == 1 && promocode.IsMGM != true)
                         {
-                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
+                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                            var CustomerSubscripthioninfo = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                            if (resultCode.ErrorCode == "000" && CustomerSubscripthioninfo != null)
+                            {
+                                List<CustomerService> promos = CustomerSubscripthioninfo.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.Promotion).ToList();
+
+                                foreach (var promo in promos)
+                                {
+                                    if (promo.FreePlanSubscription != null && promo.FreePlanSubscription.PromotionId == promocode.PromoID)
+                                    {
+                                        responseCode = ResponseCode.YouAluradyhavethispromo;
+                                        return promotion;
+                                    }
+                                }
+                            }
                         }
                         else
                         {
@@ -387,22 +416,35 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     return promotion;
                                 }
                             }
+                            if (string.IsNullOrWhiteSpace(MSISDN))
+                            {
+                                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                MSISDN = bookednumber.BookedNumber;
+                            }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList, out resultCode);
+                                int[] ArServicesList = servicesList.ToArray();
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ArServicesList, null);
                             }
                             else
                             {
-                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
                             }
 
                         }
 
-                        if (resultCode.ErrorCode == "000")
+
+                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                         {
-                            if (bookednumber != null && bookednumber.BookingStatus==1)
+                            bool _IsPromotion = true;
+                            OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
+                            if (Offers != null)
+                            {
+                                _IsPromotion = false;
+                            }
+                            if (bookednumber != null && bookednumber.BookingStatus == 1)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
@@ -412,9 +454,28 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-                                promotion.Type = promotionBenefit.PromotionDTO.Type;
-                                promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                if(promotionBenefit.PromotionDTO!=null)
+                                {
+                                    promotion.Type = promotionBenefit?.PromotionDTO.Type;
+                                    promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                }
+                                else
+                                {
+                                    promotion.Type = "FreePlan";
+                                    promotion.Value = null;
+                                }
+                               
                             }
+
+                            //CustomersOffers offer = new CustomersOffers
+                            //{
+                            //    BookedNumberId = bookednumber?.ID,
+                            //    RegId = regId,
+                            //    GroupName = null,
+                            //    PromotionId = promocode.PromoID
+                            //};
+                            //db.CustomersOffers.Add(offer);
+                            //db.SaveChanges();
 
                             responseCode = ResponseCode.Success;
 
@@ -449,7 +510,34 @@ namespace LP.WSC.Micro.Promotion.API.v2
             return data;
         }
 
+        public int GetProductCodeByRegid(int regId)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (rege != null && rege.ProductCode != null)
+                    return Convert.ToInt32(rege.ProductCode);
+                else
+                    return DefaultProduct;
+            }
 
+        }
+
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+
+        }
 
 
     }

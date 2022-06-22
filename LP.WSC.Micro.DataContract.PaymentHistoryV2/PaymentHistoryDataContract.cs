@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public double Amount { set; get; }
         [DataMember]
-        public double VAT { set { } get { return (ServiceType != Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString() && Amount > 0) ? Amount * 0.05 : 0.00; } }
+        public double VAT { set { } get { return (ServiceType != Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString() && Amount > 0) ? Amount * Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["Vat"]) : 0.00; } }
         [DataMember]
         public string Datetime { set; get; }
         [DataMember]
@@ -106,6 +106,13 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public string CardNumber { get; set; }
         [DataMember]
         public string CardType { get; set; }
+        [DataMember]
+        public availablePacks StandalonePack { get; set; }
+
+        [DataMember]
+        public string DestinatonNumber { get; set; }
+        
+
 
 
     }

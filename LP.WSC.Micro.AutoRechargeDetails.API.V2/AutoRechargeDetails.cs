@@ -629,13 +629,22 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                         // if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
                         if (userCreditCard != null)
                         {
-                            
+
 
                             emailAddresss = user.Email;
                             Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                             if (itemThreshold != null)
                             {
-                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                if (itemThreshold.CardId != null && itemThreshold.CardId != 0)
+                                {
+                                    UserCreditCard ThresholdCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.CreditID == itemThreshold.CardId);
+                                    if (ThresholdCard != null)
+                                    {
+                                        userCreditCard = ThresholdCard;
+                                    }
+                                }
+
+                                int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                 if (AllowedRecurringPayment != 0)
                                 {
                                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
@@ -715,7 +724,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                                         {
                                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
-                                           // var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                            // var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                             DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                             string comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                             int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);

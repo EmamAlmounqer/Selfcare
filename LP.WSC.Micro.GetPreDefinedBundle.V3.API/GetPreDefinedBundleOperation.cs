@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes,string MSISDN)
+        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
@@ -59,9 +59,39 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else
-            Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
+        }
+
+        public GetUpsellingPlanResponse Upselling(int productCodes, string MSISDN)
+        {
+            //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
+            GetPreDefinedBundle oGetPreDefinedBundle = new GetPreDefinedBundle();
+            GetUpsellingPlanResponse oGetUpsellingPlanResponse = new GetUpsellingPlanResponse();
+            int nRegId = -1;
+            string responseCode = "-1";
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                nRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            else
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return oGetUpsellingPlanResponse;
+            }
+            oGetUpsellingPlanResponse.Plan = oGetPreDefinedBundle.GetUpsellingPlan(productCodes, nRegId, MSISDN, out responseCode);
+            if (responseCode == "-1")
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (responseCode == "-2")
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            if (oGetUpsellingPlanResponse != null && responseCode == "000")
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return oGetUpsellingPlanResponse;
         }
     }
 }
-   
+

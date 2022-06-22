@@ -90,10 +90,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
 
-                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.IsPrimary);
                                 if (OwnerBookedNumber == null)
                                 {
-                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.IsPrimary);
 
                                 }
 
@@ -196,7 +196,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         {
                             if (customerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
-                                userdata.BirthDate = customerData.Data.birthdate !=null ?  DateTime.ParseExact(customerData.Data.birthdate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss"): null ;
+                                userdata.BirthDate = DateTime.ParseExact(customerData.Data.birthdate, new string[] { "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm:ss" }, null, System.Globalization.DateTimeStyles.None).ToString("dd-MM-yyyy HH:mm:ss");
                                 userdata.SpokenLanguage = customerData.Data.languagepreference;
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = customerData.Data.lastname;
@@ -205,23 +205,25 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                                 {
                                     userdata.VATDetails = new DataContract.GetUserProfile.VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
                                 }
-                                userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
+                                userdata.IsUnderRecurringPaymentAge = false;//!string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
                                 if (customerData.Data.idtype != null)
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
                                     userdata.nationality = customerData.Data.nationality;
-                                if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
-                                {
-                                    userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
-                                    if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
-                                    {
-                                        var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
-                                        userdata.IDStatus = checkidstatus.IDStatus;
-                                        userdata.IDRenewDate = checkidstatus.IDRenewDate;
-                                        userdata.SuspensionDate = checkidstatus.SuspensionDate;
-                                        userdata.INTerminationDate = checkidstatus.INTerminationDate;
-                                    }
-                                }
+                                //Commented out by adham since there is no logic for Suspension or termintaion on ID expiry 
+                                //if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
+                                //{
+                                //    userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                                //    if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
+                                //    {
+                                //        var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
+                                //        userdata.IDStatus = checkidstatus.IDStatus;
+                                //        userdata.IDRenewDate = checkidstatus.IDRenewDate;
+                                //        userdata.SuspensionDate = checkidstatus.SuspensionDate;
+                                //        userdata.INTerminationDate = checkidstatus.INTerminationDate;
+                                //    }
+                                //}
+                                //End of Commented out by adham since there is no logic for Suspension or termintaion on ID expiry
                                 //if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
                                 //{
                                 //    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);

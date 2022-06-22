@@ -613,6 +613,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public int eNETTransactionCode { get; set; }
+
+        [DataMember]
+        public bool HasLostSIM { get; set; }
     }
 
     [Serializable]
@@ -1906,9 +1909,32 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         Accepted = 5,
 
-
         [EnumMember]
         Submitted = 6,
+
+        [EnumMember]
+        SendSMS = 7,
+
+        [EnumMember]
+        SMSReceived = 8,
+
+
+        [EnumMember]
+        SMSNotReceived = 9,
+
+        [EnumMember]
+        ActivationFailed = 10,
+
+        [EnumMember]
+        MNPDonePendingActivation = 11,
+
+        [EnumMember]
+        ActivationReceived = 12,
+
+        [EnumMember]
+        MNPSubmissionFailed = 13,
+
+
 
     }
     [Serializable]
@@ -1961,7 +1987,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string DocumentId { get; set; }
     }
 
-    public  class CustomerAddress
+    public class CustomerAddress
     {
         public int GovernorateID { get; set; }
         public int AreaID { get; set; }
@@ -2060,14 +2086,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public DeliveryDetails DeliveryDetails { set; get; }
 
-        
+
 
     }
 
 
-   
 
-   [Serializable]
+
+    [Serializable]
     [DataContract]
     public class DeliveryCoordinates
     {
@@ -2077,7 +2103,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public double latitude { set; get; }
 
-        
+
 
 
     }
@@ -2233,7 +2259,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         OneTime_Refill = 8
     }
 
-
+    public enum IdTypeDisplay
+    {
+        [EnumMember]
+        Civil_ID = 1,
+        [EnumMember]
+        Passport = 2,
+        [EnumMember]
+        GCC = 3,
+        [EnumMember]
+        Bedoon = 4
+    }
     //[Serializable]
     //[DataContract]
     //public class PaymentTransactionsLogs : ReturnResponse
@@ -2466,6 +2502,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    public class ReservedNumberDetails : ReturnResponse
+    {
+        [DataMember]
+        public DateTime? PaymentDate { set; get; }
+
+        [DataMember]
+        public int ReservationStatus { set; get; }
+
+        [DataMember]
+        public int BookingStatus { set; get; }
+
+        [DataMember]
+        public int VanityLevel { set; get; }
+
+        [DataMember]
+        public bool? IsMNP { set; get; }
+
+    }
+
     public class PaymentTransactionObj
     {
         [DataMember]
@@ -2473,5 +2528,87 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public int? PlanPaymentTransactionId { set; get; }
+    }
+
+
+
+    public class UpdateUserIdentityResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UserIdentitys
+    {
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public string IDNumber { get; set; }
+        [DataMember]
+        public Nullable<int> IDType { get; set; }
+        [DataMember]
+        public string FirstName { get; set; }
+        [DataMember]
+        public string SecondName { get; set; }
+        [DataMember]
+        public string ThirdName { get; set; }
+        [DataMember]
+        public string LastName { get; set; }
+        [DataMember]
+        public string NationalityID { get; set; }
+        [DataMember]
+        public string NationalityName { get; set; }
+        [DataMember]
+        public DateTime? DateOfBirth { get; set; }
+        [DataMember]
+        public DateTime? ExpiryDate { get; set; }
+        [DataMember]
+        public int? Gender { get; set; }
+        [DataMember]
+        public string PACINumber { get; set; }
+        [DataMember]
+        public string ContactNumber { get; set; }
+        [DataMember]
+        public int? Provider { get; set; }
+        [DataMember]
+        public string Channel { get; set; }
+        [DataMember]
+        public IdentityAddress IdentityAddress { get; set; }
+
+        [DataMember]
+        public List<Documents> Documents { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class IdentityAddress
+    {
+        [DataMember]
+        public int GovernorateID { get; set; }
+        [DataMember]
+        public int AreaID { get; set; }
+        [DataMember]
+        public string Area { get; set; }
+        [DataMember]
+        public string Block { get; set; }
+        [DataMember]
+        public string Street { get; set; }
+        [DataMember]
+        public string Building { get; set; }
+        [DataMember]
+        public string Floor { get; set; }
+        [DataMember]
+        public string Direction { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Documents
+    {
+        [DataMember]
+        public int TypeID { get; set; }
+        [DataMember]
+        public string Base64String { get; set; }
     }
 }

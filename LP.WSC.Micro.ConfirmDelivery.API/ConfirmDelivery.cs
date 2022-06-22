@@ -219,44 +219,44 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                     DeliveryBookingID = BookingsResponseobj.booking_id,
                                 };
                                 Response_Code = TripInformationResponseobj.code;
-                                //try
-                                //{
-                                //    for (int i = 0; i < 9; i++)
-                                //    {
-                                //        if (flag == false)
-                                //        {
-                                //            try
-                                //            {
-                                //                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
-                                //                flag = true;
-                                //            }
-                                //            catch
-                                //            {
-                                //                flag = false;
-                                //            }
-                                //        }
-                                //        else
-                                //        {
-                                //            break;
-                                //        }
-                                //    }
-                                //    switch (operation)
-                                //    {
-                                //        case (int)Core.Utilites.OperationType.ActivationSIM:
-                                //            HttpClientContext.Add("ResponseCode", "1000");
-                                //            break;
-                                //        case (int)Core.Utilites.OperationType.VerificationOnly:
-                                //            HttpClientContext.Add("ResponseCode", "2000");
-                                //            break;
-                                //        case (int)Core.Utilites.OperationType.LostSIM:
-                                //            HttpClientContext.Add("ResponseCode", "3000");
-                                //            break;
-                                //    }
-                                //}
-                                //catch (Exception ex)
-                                //{
-                                //    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                //}
+                                try
+                                {
+                                    for (int i = 0; i < 9; i++)
+                                    {
+                                        if (flag == false)
+                                        {
+                                            try
+                                            {
+                                                Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
+                                                flag = true;
+                                            }
+                                            catch
+                                            {
+                                                flag = false;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            break;
+                                        }
+                                    }
+                                    switch (operation)
+                                    {
+                                        case (int)Core.Utilites.OperationType.ActivationSIM:
+                                            HttpClientContext.Add("ResponseCode", "1000");
+                                            break;
+                                        case (int)Core.Utilites.OperationType.VerificationOnly:
+                                            HttpClientContext.Add("ResponseCode", "2000");
+                                            break;
+                                        case (int)Core.Utilites.OperationType.LostSIM:
+                                            HttpClientContext.Add("ResponseCode", "3000");
+                                            break;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                }
                                 return ConfirmDeliveryResponseobj;
                             }
                             else
@@ -388,7 +388,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                         {
                                             Response_Code = responseresultobj.code;
                                             return ConfirmDeliverSIMNowCancellationobj;
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            
                                         }
                                         else
                                         {
@@ -561,8 +561,12 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 //productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters());
                                 //productList.Where(x => x. == dicSelectorConfig);
                                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
-                                IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => x.ProductCode == "3").Count();
-                                FamilySimNumbetCount = BookedNumbersDetails.Where(x => x.ProductCode == "1" || x.ProductCode == "2").Count();
+                                POPlanServices Client = new POPlanServices();
+                                var POMainProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                                var POFamiltProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                                var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                                IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => POiotProdact.Any(n => n.ProductCode == Convert.ToInt32( x.ProductCode))).Count();
+                                FamilySimNumbetCount = BookedNumbersDetails.Where(x => POMainProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)) || POFamiltProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode))).Count();
                                 if (IOTDeviceNumbetCount != 0 && FamilySimNumbetCount != 0)
                                 {
                                     PackageName = "SimAndDevice";

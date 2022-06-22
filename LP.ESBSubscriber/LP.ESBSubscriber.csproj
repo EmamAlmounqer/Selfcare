@@ -199,6 +199,10 @@
       <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify.API\LP.WSC.Micro.RegisterCCWVerify.API.csproj">
+      <Project>{3b0d9647-0ff7-473b-8df4-a986747c6f8d}</Project>
+      <Name>LP.WSC.Micro.RegisterCCWVerify.API</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify\LP.WSC.Micro.RegisterCCWVerify.csproj">
       <Project>{cc171f90-dc36-4869-94d9-a7382ce04939}</Project>
       <Name>LP.WSC.Micro.RegisterCCWVerify</Name>
