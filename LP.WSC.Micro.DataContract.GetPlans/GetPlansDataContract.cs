@@ -614,10 +614,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
 
-
-        [DataMember]
-        public List<SocialChannels> SocialChannels { get; set; }
-
         [DataMember]
         public QuotaInfo QuotaInfo { get; set; }
 
