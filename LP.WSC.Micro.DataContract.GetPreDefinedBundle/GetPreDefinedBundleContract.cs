@@ -125,12 +125,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
-        public string PaymentFrequency { get; set; }
-        [DataMember]
-        public string PlanCode { get; set; }
-        [DataMember]
         public decimal MonthlyNetCost { get; set; }
 
+    }
 
 
     [Serializable]
@@ -143,7 +140,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public bool IsMetrics { get; set; }
 
     }
-   
+
     [Serializable]
     [DataContract]
     public class PreDefinedPlan
@@ -161,6 +158,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public string ChargingType { get; set; }
     }
+
+
     public class SizeType
     {
         public string Type { set; get; }
@@ -168,4 +167,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     }
 
 }
+
+
+
+
 

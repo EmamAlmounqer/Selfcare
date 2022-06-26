@@ -23,7 +23,6 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> CheckPaymentDate { get; set; }
         public Nullable<int> CRMLogId { get; set; }
     
-        public virtual CRM_LogTransaction CRM_LogTransaction { get; set; }
         public virtual PaymentTransactions PaymentTransactions { get; set; }
         public virtual TransactionStatus TransactionStatus { get; set; }
     }

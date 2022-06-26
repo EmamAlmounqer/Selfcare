@@ -12,12 +12,10 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class Temp_ActiveSIMCAS_BL
+    public partial class AdvanceCreditFeeLookups
     {
-        public string MSISDN { get; set; }
-        public string IMSI { get; set; }
-        public System.DateTime ActivationDate { get; set; }
-        public string CustomerID { get; set; }
-        public string Email { get; set; }
+        public int Id { get; set; }
+        public Nullable<decimal> Value { get; set; }
+        public Nullable<decimal> Fee { get; set; }
     }
 }

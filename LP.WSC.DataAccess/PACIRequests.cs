@@ -26,10 +26,10 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> InitiateAuthRequestPNResponseTime { get; set; }
         public Nullable<int> InitiateAuthRequestPNSendTimeElapsed { get; set; }
         public Nullable<System.DateTime> CallBackTime { get; set; }
-        public string Response { get; set; }
-        public bool IsActive { get; set; }
         public string DSPCorrelationID { get; set; }
         public string InitiateAuthRequestPNRequest { get; set; }
+        public string Response { get; set; }
+        public bool IsActive { get; set; }
     
         public virtual Registration Registration { get; set; }
     }

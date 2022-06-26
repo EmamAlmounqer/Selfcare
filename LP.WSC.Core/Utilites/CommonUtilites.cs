@@ -2432,11 +2432,11 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (userIdentity.Channel == "DST")
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else if (userIdentity.Provider == 2)
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
+                                    //if (userIdentity.Channel == "DST")
+                                    //    flowStatusFlags.Add(item.FlagsName, true);
+                                    //else if (userIdentity.Provider == 2)
+                                    //    flowStatusFlags.Add(item.FlagsName, true);
+                                    //else
                                         flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 else

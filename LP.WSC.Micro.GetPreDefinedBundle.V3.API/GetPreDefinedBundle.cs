@@ -585,7 +585,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 
 
-                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && PredefinedPlanService!=null)
                 {
 
 
