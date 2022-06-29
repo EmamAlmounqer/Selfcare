@@ -284,9 +284,9 @@ namespace LP.WSC.Micro.Deactivation.API
         public RequestOTPResponse RequestOTPForWeb(string MSISDN, string ReasonId, string IDNumber, string IDType)
         {
             RequestOTPResponse oRequestOTPResponse = new RequestOTPResponse();
-            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-            {
-                int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            //if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            //{
+                //int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
                 if (string.IsNullOrEmpty(ReasonId))
                 {
@@ -307,14 +307,14 @@ namespace LP.WSC.Micro.Deactivation.API
                         {
                             try
                             {
-                                if (oBooked_Numbers.RegId != nRegID)
-                                {
-                                    if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
-                                    {
-                                        oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                        return oRequestOTPResponse;
-                                    }
-                                }
+                                //if (oBooked_Numbers.RegId != nRegID)
+                                //{
+                                //    if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
+                                //    {
+                                //        oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                //        return oRequestOTPResponse;
+                                //    }
+                                //}
                                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                 {
                                     ActivationService.OTPRequest oOTPRequest = new ActivationService.OTPRequest();
@@ -356,12 +356,12 @@ namespace LP.WSC.Micro.Deactivation.API
                         return oRequestOTPResponse;
                     }
                 }
-            }
-            else
-            {
-                oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return oRequestOTPResponse;
-            }
+            //}
+            //else
+            //{
+            //    oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return oRequestOTPResponse;
+            //}
         }
 
     }

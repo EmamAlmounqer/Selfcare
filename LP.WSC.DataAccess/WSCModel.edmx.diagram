@@ -369,7 +369,6 @@
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="11.375" PointY="22.75" />
-        <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -1205,49 +1205,6 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        //public booleanResult MNPStatus(string MSISDN, int statusId)
-        //{
-        //    booleanResult Results = new booleanResult();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
-        //        if (UpdateBookedNumberStatus != null)
-        //        {
-        //            UpdateBookedNumberStatus.MNPStatusID = statusId;
-        //            db.SaveChanges();
-        //            switch (statusId)
-        //            {
-
-        //                case 2:
-        //                    HttpClientContext.Add("ResponseCode", "Rejected");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 3:
-        //                    HttpClientContext.Add("ResponseCode", "Activated");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 1:
-        //                    HttpClientContext.Add("ResponseCode", "Accepted");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                default:
-        //                    HttpClientContext.Add("ResponseCode", "8");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //            }
-        //            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-        //        }
-        //        else
-        //        {
-
-        //            Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-        //        }
-
-        //    }
-
-        //    return Results;
-        //}
 
         public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool IsEsim)
         {
@@ -1333,7 +1290,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
                                 if (ESimDetails == null)
                                 {
-                                    if(string.IsNullOrWhiteSpace(IMSI))
+                                    if (string.IsNullOrWhiteSpace(IMSI))
                                     {
                                         IMSI = null;
                                     }

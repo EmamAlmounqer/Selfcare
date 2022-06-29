@@ -71,7 +71,6 @@ namespace LP.ESBSubscriber.API.V1.Controllers
             confirmPayfortPayment.UpdatePaymentNotification(orderNumber);
         }
 
-
         [Route("PaymentHotFix")]
         [HttpPost]
         public void PaymentHotFix()

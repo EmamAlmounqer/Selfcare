@@ -2844,7 +2844,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7231")]
         CustomerIsNotSubscribedToTheService,
 
-        [Description("Max allowed switch content reached. ")]
+        [Description("The switch will be allowed only in case there’s more than 30 days of free promotional subscription left. ")]
         [WSCEnumAttribute("-7232")]
         MaxAllowedSwitchContentReached,
 

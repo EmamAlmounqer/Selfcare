@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.ExternalApis.V2
 {
-    public class SCExternalApis : ISCExternalApis
+    public class SCExternalApis : ISCSupportService
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
         /// <summary>

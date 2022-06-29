@@ -299,7 +299,6 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                 {
                     using (GetLookUpsOperation getLookUpsOperation = new GetLookUpsOperation())
                     {
-
                         getCurrentDateTimeResponse = getLookUpsOperation.GetCurrentDateTime();
                         outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentDateTime");
