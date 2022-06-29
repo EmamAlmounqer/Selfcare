@@ -346,6 +346,9 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.DealerAppOnboarding.ActivationService.SelfCareSIMReplacementResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.DealerAppOnboarding.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.DealerAppOnboarding.ActivationService.Subscription.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>

@@ -10820,6 +10820,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
         System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResultCodeFau" +
             "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11637,6 +11644,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
             return base.Channel.SwitchContentServiceAsync(MSISDN, fromServiceId, toServiceId, pluginCode, promotionId);
+        }
+        
+        public void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyPromotionBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyPromotionBeforeExpiryAsync(MSISDN, subscriptionId);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.EligibileContentServices> GetEligibileContentServicesForSwitch(string MSISDN, System.Collections.Generic.List<int> subscriptionIds) {

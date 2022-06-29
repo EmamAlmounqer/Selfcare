@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="924285f8-b705-411c-94a5-c350d2eee819" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="bba61cc1-a2eb-48ed-be1b-bdc242d62d4f" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -19,13 +19,13 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="SCesbAddToQueue1.wsdl" MetadataType="Wsdl" ID="30d3ab14-e778-41a4-9eaa-8e3d306d7615" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?wsdl" />
-    <MetadataFile FileName="esbAddToQueue2.xsd" MetadataType="Schema" ID="96344024-6cbe-45d4-bacf-3fb7beb66b69" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd1" />
-    <MetadataFile FileName="esbAddToQueue1.disco" MetadataType="Disco" ID="a93ccb41-e01c-435a-abde-2587a33d5f49" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?disco" />
-    <MetadataFile FileName="esbAddToQueue21.xsd" MetadataType="Schema" ID="934caa27-5e04-408d-9c6c-530fe94412b9" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd0" />
+    <MetadataFile FileName="SCesbAddToQueue1.wsdl" MetadataType="Wsdl" ID="cb4c8f20-5dfe-4365-987b-81b6ca61dffb" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?wsdl" />
+    <MetadataFile FileName="esbAddToQueue2.xsd" MetadataType="Schema" ID="35f28622-bcf7-4c40-9d57-a0114187e9b9" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd1" />
+    <MetadataFile FileName="esbAddToQueue1.disco" MetadataType="Disco" ID="65892401-335d-4001-9c74-5dc0180739c8" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?disco" />
+    <MetadataFile FileName="esbAddToQueue21.xsd" MetadataType="Schema" ID="caa69f7e-ddf2-4b55-a443-ed4c0170352f" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd0" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -39,7 +39,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool IsScheduled { get; set; }
-
+        [DataMember]
+        public int promotionDuration { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();
@@ -100,6 +101,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ServiceStatus { get; set; }
         [DataMember]
         public decimal PromotionDuration { get; set; }
+        [DataMember]
+        public int promotionDuration { get; set; }
         [DataMember]
         public string PromotionExpiryDate { get; set; }
         [DataMember]
@@ -610,10 +613,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public bool IsVocherPlan { get; set; }
-
-        [DataMember]
-        public List<SocialChannels> SocialChannels { get; set; }
-
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }

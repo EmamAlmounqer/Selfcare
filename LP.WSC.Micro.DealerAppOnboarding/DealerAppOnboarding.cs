@@ -3274,7 +3274,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         RegId = RegID,
                                         IsProductB = Convert.ToBoolean(IsProductB),
-                                        BookedNumberId = bookednumber.ID,
+                                        BookedNumberId = bookedNumberId,
                                         IsPlanPaid = false
                                     };
                                 }
@@ -3287,7 +3287,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         RegId = RegID,
                                         IsProductB = Convert.ToBoolean(IsProductB),
-                                        BookedNumberId = bookednumber.ID,
+                                        BookedNumberId = bookedNumberId,
                                         IsPlanPaid = true,
                                         ServicePaymentId = 7138
                                     };
@@ -3334,7 +3334,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     RegId = -1,
                                     DeviceId = deviceId,
                                     IsProductB = Convert.ToBoolean(IsProductB),
-                                    BookedNumberId = bookednumber.ID,
+                                    BookedNumberId = bookedNumberId,
                                     ProductCode = productCode,
                                     IsPlanPaid = false
                                 };
@@ -3349,7 +3349,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     RegId = -1,
                                     DeviceId = deviceId,
                                     IsProductB = Convert.ToBoolean(IsProductB),
-                                    BookedNumberId = bookednumber.ID,
+                                    BookedNumberId = bookedNumberId,
                                     ProductCode = productCode,
                                     IsPlanPaid = true,
                                     ServicePaymentId = 7138

@@ -219,7 +219,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
         public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
         public virtual DbSet<ActionParamsMap> ActionParamsMap { get; set; }
-        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
@@ -246,6 +245,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<MNP_Details> MNP_Details { get; set; }
-        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
+        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
+        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
     }
 }

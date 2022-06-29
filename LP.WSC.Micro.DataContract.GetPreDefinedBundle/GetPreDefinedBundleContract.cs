@@ -125,13 +125,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
-        public string PaymentFrequency { get; set; }
-        [DataMember]
-        public string PlanCode { get; set; }
-        [DataMember]
         public decimal MonthlyNetCost { get; set; }
 
-
+    }
 
     [Serializable]
     [DataContract]

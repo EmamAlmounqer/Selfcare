@@ -360,7 +360,7 @@ namespace LP.WSC.Micro.Termination.API
         {
             try
             {
-                using (Micro.Termination.esbAddToQueue.CSesbAddToQueueClient client = new Micro.Termination.esbAddToQueue.CSesbAddToQueueClient())
+                using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
                 {
                     if (client.AddScheduleAccountTermination(email, scheduleDate))
                         return true;
