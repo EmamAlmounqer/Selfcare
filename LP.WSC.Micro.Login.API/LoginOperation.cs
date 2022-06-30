@@ -403,11 +403,11 @@ namespace LP.WSC.Micro.Login.API
                             List<string> AllowedChannellist = AllowedChannel.ToStringList();
                             foreach (string channel in AllowedChannellist)
                             {
-                                if (channel.ToLower() == _channelID)
-                                {
-                                    user.IsLoggedin = true;
-                                    db.SaveChanges();
-                                }
+                                //if (channel.ToLower() == _channelID)
+                                //{
+                                //    user.IsLoggedin = true;
+                                //    db.SaveChanges();
+                                //}
                             }
                         }
                         //--------------------------------------------------------------------------------------------------
@@ -698,11 +698,11 @@ namespace LP.WSC.Micro.Login.API
                             List<string> AllowedChannellist = AllowedChannel.ToStringList();
                             foreach (string channel in AllowedChannellist)
                             {
-                                if (channel.ToLower() == _channelID)
-                                {
-                                    user.IsLoggedin = true;
-                                    db.SaveChanges();
-                                }
+                                //if (channel.ToLower() == _channelID)
+                                //{
+                                //    user.IsLoggedin = true;
+                                //    db.SaveChanges();
+                                //}
                             }
                         }
                         //--------------------------------------------------------------------------------------------------

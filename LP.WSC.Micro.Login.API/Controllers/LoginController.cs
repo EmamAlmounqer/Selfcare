@@ -782,7 +782,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
             param.Add("Email", Email);
             param.Add("lang", lang ?? string.Empty);
             param.Add("OTP", OTP);
-          
+
             LoginData returnParam = new LoginData();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -791,9 +791,20 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 {
                     LoginOperation wscOperation = new LoginOperation();
 
-                        //returnParam.Response.Code = 8;
-                        //-------------------------------------------------------------------------------------------------
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "RegisterAndLogin");
+                    bool registrationResults = wscOperation.RegisterAndLogin(MSISDN, Email, OTP, lang);
+                    if (registrationResults)
+                    {
+                        returnParam = LoginByMsisdnUsingOTP(MSISDN, OTP, lang);
                     }
+                    else
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                    //-------------------------------------------------------------------------------------------
+
+
                 }
                 catch (FaultException ex)
                 {
