@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="121">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="63">
         <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="7.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="14.75" PointY="4.5" />
         <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="17" PointY="4" />
@@ -140,7 +140,7 @@
         <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="0.75" PointY="60.875" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="8.625" PointY="29" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="3.5" PointY="26.625" />
-        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="22.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="22.75" PointY="11.625" />
         <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="22.75" PointY="14.75" />
         <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="8.25" PointY="48.375" />
         <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="61.375" />
@@ -369,6 +369,8 @@
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="11.375" PointY="22.75" />
+        <EntityTypeShape EntityType="WSCModel.CallMeBackHistory" Width="1.5" PointX="30.375" PointY="30.75" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

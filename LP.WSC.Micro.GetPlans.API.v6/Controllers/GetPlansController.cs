@@ -1279,7 +1279,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        //returnParam = opration.PackDetails(MSISDN, SeviceIds);
+                        returnParam = opration.PackDetails(MSISDN, SeviceIds);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackDetails");
                     }

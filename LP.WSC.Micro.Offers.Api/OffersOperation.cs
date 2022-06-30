@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.Offers.Api
     public class OffersOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private string DefaultPromo= System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
+        private string DefaultPromo = System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
         public OffersListResponse OffersList(string MSISDN)
         {
             bool isApplied = false;
@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.Offers.Api
                     }
                     else
                     {
-                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID ).ToList();
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
                     }
 
 
@@ -446,7 +446,7 @@ namespace LP.WSC.Micro.Offers.Api
                     }
                     else
                     {
-                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0  ).ToList();
+                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0).ToList();
                     }
                     if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
@@ -468,7 +468,7 @@ namespace LP.WSC.Micro.Offers.Api
                             }
 
 
-                           
+
 
                             PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                             LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails();
@@ -538,10 +538,10 @@ namespace LP.WSC.Micro.Offers.Api
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
 
-                               
+
 
                                 //-------------Add BTL on CustomersOffers if there is offers in the list and it is the only prom --------------
-                                if(SelectedBTLPromo.Count==1 && OffersList.Count()==0  && (lstApplayedOffer == null || lstApplayedOffer.Count()==0))
+                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (lstApplayedOffer == null || lstApplayedOffer.Count() == 0))
                                 {
                                     oNewOffer.IsApplied = true;
 
@@ -557,17 +557,17 @@ namespace LP.WSC.Micro.Offers.Api
                                     AddCustomerOffer.PromotionId = promoDetails.PromoID;
                                     if (promoDetails.PromoID == 29)
                                     {
-                                        AddCustomerOffer.GroupName = "Group_A"; 
+                                        AddCustomerOffer.GroupName = "Group_A";
                                     }
                                     else
                                     {
                                         AddCustomerOffer.GroupName = null;
                                     }
-                                    
+
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
 
-                                    
+
                                 }
 
                                 //-------------------------------------------------------------------------------------------------------------

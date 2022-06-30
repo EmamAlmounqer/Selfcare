@@ -38,24 +38,6 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
                         audit.NotifyOutputParameters(outParam, "", "OffersList");
                     }
 
-                    //returnParam.Offers = new List<Offer>()
-                    //{
-                    //    new Offer()
-                    //    {
-                    //        PromotionId="22_eSimDoubleData3M",
-                    //        Name="eSim double data",
-                    //        Unit="bytes",
-                    //        Value=1073741824,
-                    //        NavigationKey="SWITCH_TO_ESIM",
-                    //        IsApplied=true,
-                    //        IsEligible=true,
-                    //        OfferType="ESIM_DOUBLE_DATA"
-                    //    }
-                    //};
-
-                    //returnParam.Response.Code = 8;
-                    //return returnParam;
-                    //}
                 }
                 catch (FaultException ex)
                 {
