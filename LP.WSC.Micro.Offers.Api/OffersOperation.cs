@@ -383,7 +383,8 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (string.IsNullOrWhiteSpace(MSISDN))
                                     {
                                         var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                        MSISDN = bookednumber.BookedNumber;
+                                        if (bookednumber != null)
+                                            MSISDN = bookednumber.BookedNumber;
                                     }
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                     oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
@@ -422,7 +423,11 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 30;
+                                if (Offer.OfferType == "DOUBLE_DATA")
+                                    oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 90;
+                                else
+
+                                    oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
