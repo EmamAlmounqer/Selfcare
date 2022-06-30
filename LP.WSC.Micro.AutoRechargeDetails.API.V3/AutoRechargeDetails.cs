@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private decimal BonusPercentageTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageTopUp"]);
         private decimal BonusPercentageAutoTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageAutoTopUp"]);
 
-        
+
 
 
 
@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
                     if (objThreshold != null && objThreshold.Amount > 0)
                         PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
-                    else 
+                    else
                         PromoDetails = db.PromotionDenominations.FirstOrDefault();
                     if (objThreshold != null)
                     {
@@ -1368,42 +1368,42 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.Where(x=>x.Brand == "Virgin").ToList();
+                Denominations = db.PromotionDenominations.Where(x => x.Brand == "Virgin").ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
                     //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     //{
-                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
-                        //{
+                    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
+                    //{
 
-                            AutoTopUpListDenomination =
+                    AutoTopUpListDenomination =
 
-                                new denomination
-                                {
-                                    Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
+                        new denomination
+                        {
+                            Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
+                            BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
 
-                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-
-
+                            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
 
 
-                                };
 
 
-                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        //}
+                        };
 
 
-                        OneOffDenomination =
-                            new denomination
-                            {
-                                Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
+                    Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                    //}
+
+
+                    OneOffDenomination =
+                        new denomination
+                        {
+                            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
+                            BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                            };
+                        };
 
-                        Results.DenominationsTopUp.Add(OneOffDenomination);
+                    Results.DenominationsTopUp.Add(OneOffDenomination);
 
 
                     //}

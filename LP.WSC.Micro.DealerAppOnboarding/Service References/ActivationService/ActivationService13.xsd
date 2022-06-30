@@ -1,0 +1,2045 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Integration" />
+  <xs:element name="DoSIMSwapProvisioning">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="sIMSwap" nillable="true" type="q1:SIMSwapDTO" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoSIMSwapProvisioningResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DoSIMSwapProvisioningResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDataForCRMByNobillAccountNo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NobillAccountNo" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDataForCRMByNobillAccountNoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" minOccurs="0" name="GetActivationDataForCRMByNobillAccountNoResult" nillable="true" type="q2:ActivationData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareSIMTermination">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="request" nillable="true" type="q3:SelfCareTerminationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareSIMTerminationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="SelfCareSIMTerminationResult" nillable="true" type="q4:SelfCareSIMTerminationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetProductsCatalogs">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetProductsCatalogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetProductsCatalogsResult" nillable="true" type="q5:ArrayOfProductCatalog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateSIMSTCC">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="request" nillable="true" type="q6:ActivateSIMSTCC.ActivateSIMSTCCRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateSIMSTCCResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="ActivateSIMSTCCResult" nillable="true" type="q7:ActivateSIMSTCC.ActivateSIMSTCCResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="STCCLoginToSemati">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="request" nillable="true" type="q8:ActivateSIMSTCC.STCCLoginToSematiRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="STCCLoginToSematiResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="STCCLoginToSematiResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Test">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="getInvoice" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TestResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Activate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="activationRequest" nillable="true" type="q9:ActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ActivateResult" nillable="true" type="q10:ActivationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateMerchant">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateMerchantResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActivateMerchantResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVirgin">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="activationRequest" nillable="true" type="q11:ActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVirginResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ActivateVirginResult" nillable="true" type="q12:ActivationResponse" />
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objActivationPlanDetails" nillable="true" type="q13:ActivationPlanDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVirginVanityNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objActivationRequest" nillable="true" type="q14:ActivationRequest" />
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="objReservationInfo" nillable="true" type="q15:ReservationInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVirginVanityNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActivateVirginVanityNumberResult" type="xs:boolean" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objActivationPlanDetails" nillable="true" type="q16:ActivationPlanDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVASCOCustomer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objVASCOActivationRequest" nillable="true" type="q17:VASCOActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateVASCOCustomerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActivateVASCOCustomerResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="responseMessage" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="responseCategory" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BatchActivation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsiRangeStart" type="xs:long" />
+        <xs:element minOccurs="0" name="imsiRangeEnd" type="xs:long" />
+        <xs:element minOccurs="0" name="nobillCustomerTempalte" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="vanityLevel" type="xs:int" />
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q18:BrandsEnum" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BatchActivationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BatchActivationResult" nillable="true" type="q19:ArrayOfKeyValueOfstringstring" />
+        <xs:element minOccurs="0" name="response" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCustomerSubscriptions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objCustomerInfo" nillable="true" type="q20:CustomerInfo" />
+        <xs:element minOccurs="0" name="throwBizException" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCustomerSubscriptionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckCustomerSubscriptionsResult" type="xs:boolean" />
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="lstCustomerSubscription" nillable="true" type="q21:ArrayOfCustomerSubscription" />
+        <xs:element minOccurs="0" name="responseCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelCustomerSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idTypeCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="iccid" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="MSISDNType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerIdNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerIDType" type="xs:int" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelCustomerSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CancelCustomerSIMResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" minOccurs="0" name="subscriptionMigrationProcess" type="q22:SubscriptionMigrationProcess" />
+        <xs:element minOccurs="0" name="nationalityCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="AbshirOTP" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="changeSubscriptionTypeDealerHistoryId" type="xs:int" />
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" minOccurs="0" name="ChangeSubscriptionTypeResult" nillable="true" type="q23:ChangeSubscriptionTypeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckSematiAuthentication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="fingerprintDeviceSerial" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckSematiAuthenticationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckSematiAuthenticationResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckProductSellingEligibility">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckProductSellingEligibilityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckProductSellingEligibilityResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeliveryReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="physicalFormStatus" type="q24:PhysicalFormStatus" />
+        <xs:element minOccurs="0" name="SalesPerson" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="DateFrom" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="DateTo" type="xs:dateTime" />
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="deliveryDateFilter" type="q25:DeliveryDateFilter" />
+        <xs:element minOccurs="0" name="PageID" type="xs:int" />
+        <xs:element minOccurs="0" name="RecordCount" type="xs:int" />
+        <xs:element minOccurs="0" name="SortBy" nillable="true" type="xs:string" />
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="orderType" type="q26:SortDeliveryOrder" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeliveryReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="DeliveryReportResult" nillable="true" type="q27:ArrayOfDeliveryContract" />
+        <xs:element minOccurs="0" name="totalCount" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationCountForTheMonth">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationCountForTheMonthResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetDealerActivationCountForTheMonthResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationCountForToday">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationCountForTodayResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetDealerActivationCountForTodayResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDailyActivations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="reportDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDailyActivationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetDailyActivationsResult" nillable="true" type="q28:ArrayOfDealerActivation" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIdTypeList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q29:EngineLanguage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIdTypeListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetIdTypeListResult" nillable="true" type="q30:ArrayOfIdTypeContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountryList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q31:EngineLanguage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountryListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetCountryListResult" nillable="true" type="q32:ArrayOfCountryContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetGenderList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q33:EngineLanguage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetGenderListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetGenderListResult" nillable="true" type="q34:ArrayOfGenderContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedInUserClass">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoggedInUserClassResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="GetLoggedInUserClassResult" type="q35:RequesterClass" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dtFrom" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="dtTo" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationsResult" nillable="true" type="q36:ArrayOfActivationContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationCounters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="Dates" nillable="true" type="q37:ArrayOfTupleOfdateTimedateTime" />
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationCountersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetActivationCountersResult" nillable="true" type="q38:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCommissionReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dtFrom" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="dtTo" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCommissionReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetCommissionReportResult" nillable="true" type="q39:ArrayOfCommissionReport" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirginKitStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="kitId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirginKitStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="GetVirginKitStatusResult" type="q40:VirginKitStatus" />
+        <xs:element minOccurs="0" name="primaryIMSI" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscriptionBrand">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscriptionBrandResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="GetSubscriptionBrandResult" type="q41:BrandsEnum" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountBalance">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountBalanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetAccountBalanceResult" type="xs:float" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNationalityList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q42:EngineLanguage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNationalityListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetNationalityListResult" nillable="true" type="q43:ArrayOfCountryContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFailedOwnerChangeRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="PageNumber" type="xs:int" />
+        <xs:element minOccurs="0" name="PageSize" type="xs:int" />
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Brand" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFailedOwnerChangeRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetFailedOwnerChangeRequestResult" nillable="true" type="q44:ChangeOfOwnerResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableProducts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q45:ProductSellingRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableProductsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAvailableProductsResult" nillable="true" type="q46:ArrayOfProductCategoryDC" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVASCOActivationDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVASCOActivationDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetVASCOActivationDetailsResult" nillable="true" type="q47:VASCOActivationDetail" />
+        <xs:element minOccurs="0" name="responseMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsPhysicalFormDelivered">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsPhysicalFormDeliveredResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsPhysicalFormDeliveredResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="deliveryDate" nillable="true" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginToSemati">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q48:SematiLoginRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginToSematiResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="LoginToSematiResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogFingerprintNFIQTrials">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="trials" nillable="true" type="q49:ArrayOfFingerprintNFIQTrialInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogFingerprintNFIQTrialsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="LogFingerprintNFIQTrialsResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MobileTrasnfer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idTypeCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="hijriIdExpiryDate" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="hijriVisaIssueDate" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="countryCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="APICallerId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MobileTrasnferResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyFirstChargeableEvent">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="phoneNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="notificationTimeStamp" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyFirstChargeableEventResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NotifyFirstChargeableEventResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyPapersEvent">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="action" type="q50:DropFileAction" />
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="customerInfo" nillable="true" type="q51:CustomerInfo" />
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="subscriptionInfo" nillable="true" type="q52:SubscriptionInfo" />
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="qualityMetrics" nillable="true" type="q53:QualityMetrics" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyPapersEventResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyActivate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="customerInfo" nillable="true" type="q54:CustomerInfo" />
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="subscriptionInfo" nillable="true" type="q55:SubscriptionInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyActivateResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyChangeOwner">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="customerInfo" nillable="true" type="q56:CustomerInfo" />
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="subscriptionInfo" nillable="true" type="q57:SubscriptionInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyChangeOwnerResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyRequestAction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="action" type="q58:RequestAction" />
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="grade" type="q59:QualityGrade" />
+        <xs:element minOccurs="0" name="actionPayLoad" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="nationalityId" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyRequestActionResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyFirstActivityEvent">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="notificationTimeStamp" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyFirstActivityEventResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NotifyFirstActivityEventResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResubmitRejectedRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element xmlns:q60="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="lstResubmissionDocuments" nillable="true" type="q60:ArrayOfbase64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResubmitRejectedRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ResubmitRejectedRequestResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResubmitRejectedRequestVirgin">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element xmlns:q61="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="lstResubmissionDocuments" nillable="true" type="q61:ArrayOfbase64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResubmitRejectedRequestVirginResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ResubmitRejectedRequestVirginResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollBackActivation">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollBackActivationResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReSubmitFailedOwnershipChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q62="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="FailedMethodSteps" nillable="true" type="q62:ArrayOfint" />
+        <xs:element minOccurs="0" name="OwnerChangeId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReSubmitFailedOwnershipChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ReSubmitFailedOwnershipChangeResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q63="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q63:SIMReplacementRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ReplaceSIMResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="needResubmission" type="xs:boolean" />
+        <xs:element minOccurs="0" name="SMDB" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollbackActivationByForm">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="formSerial" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IsDataSim" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollbackActivationByFormResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="RollbackActivationByFormResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="errMsg" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollbackOwnershipChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="formSerial" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RollbackOwnershipChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="RollbackOwnershipChangeResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="errMsg" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendEmail">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="from" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="to" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="title" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="body" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="APICallerId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendEmailResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SendEmailResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="LogType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Details" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/DataAccess.Models" minOccurs="0" name="SearchLogsResult" nillable="true" type="q64:ArrayOfErrorLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitOwnershipChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q65:OwnerChangeRequest" />
+        <xs:element minOccurs="0" name="throwBizException" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitOwnershipChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SubmitOwnershipChangeResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitProductSelling">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q66:ProductSellingRequest" />
+        <xs:element minOccurs="0" name="isDealerHasPlanChangeRight" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitProductSellingResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="SubmitProductSellingResult" nillable="true" type="q67:ProductSellingResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TerminateSubscriptionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionEX">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionEXResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TerminateSubscriptionEXResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UmrahBatchActivation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objUmrahActivationRequest" nillable="true" type="q68:UmrahActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UmrahBatchActivationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="UmrahBatchActivationResult" type="q69:UmrahOperationResponse" />
+        <xs:element minOccurs="0" name="totalRecharges" type="xs:int" />
+        <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="lstUmrahIMSIActivationResponses" nillable="true" type="q70:ArrayOfUmrahIMSIActivationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVirginVanityNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q71="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objVerifyVirginVanityNumber" nillable="true" type="q71:VerifyVirginVanityNumber" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVirginVanityNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="VerifyVirginVanityNumberResult" nillable="true" type="q72:ReservationInfo" />
+        <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objActivationPlanDetails" nillable="true" type="q73:ActivationPlanDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyIMSI">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="fromIMSI" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="toIMSI" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="verifyRange" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyIMSIResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="VerifyIMSIResult" nillable="true" type="q74:ArrayOfIMSIStatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateUpateIdentityMaster">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="identityMasterId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateUpateIdentityMasterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ValidateUpateIdentityMasterResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="responseMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomerId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idTypeCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="fingerPrint" nillable="true" type="q75:FingerPrint" />
+        <xs:element minOccurs="0" name="throwBizException" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomerIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VerifyCustomerIdResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="responseCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomerSubscriptions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objCustomerInfo" nillable="true" type="q76:CustomerInfo" />
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="lstVerifyCustomerSubscriptions" nillable="true" type="q77:ArrayOfVerifyCustomerSubscription" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomerSubscriptionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="VerifyCustomerSubscriptionsResult" nillable="true" type="q78:ArrayOfKeyValueOfstringstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVirginCustomerId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objVerifyVirginCustomerId" nillable="true" type="q79:VerifyVirginCustomerId" />
+        <xs:element minOccurs="0" name="throwBizException" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVirginCustomerIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VerifyVirginCustomerIdResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="responseCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="objActivationPlanDetails" nillable="true" type="q80:ActivationPlanDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyOwnershipChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q81:OwnerChangeRequest" />
+        <xs:element minOccurs="0" name="throwBizException" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyOwnershipChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VerifyOwnershipChangeResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateGeoLocationTest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="request" nillable="true" type="xs:anyType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateGeoLocationTestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ValidateGeoLocationTestResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateReplaceSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q82:SIMReplacementRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateReplaceSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ValidateReplaceSIMResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="WriteToLocalFolder">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="WriteToLocalFolderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="WriteToLocalFolderResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllowedIDTypesByIMSI">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q83:EngineLanguage" />
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q84:BrandsEnum" />
+        <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="propositionType" type="q85:PropositionType" />
+        <xs:element minOccurs="0" name="hasActivateOnlyDigitalRight" type="xs:boolean" />
+        <xs:element minOccurs="0" name="isEsimActivation" type="xs:boolean" />
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="dealerRights" nillable="true" type="q86:ArrayOfDealerRightsDTO" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllowedIDTypesByIMSIResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAllowedIDTypesByIMSIResult" nillable="true" type="q87:ArrayOfIdTypeContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableProductsBySubscriptionType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="request" nillable="true" type="q88:ProductSellingBySubscriptionTypeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableProductsBySubscriptionTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAvailableProductsBySubscriptionTypeResult" nillable="true" type="q89:ArrayOfProductCategoryDC" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscriptionTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="customerIdType" nillable="true" type="xs:string" />
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q90:EngineLanguage" />
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q91:BrandsEnum" />
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="onboardingType" type="q92:OnboardingType" />
+        <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="activationTypePrivilege" type="q93:ActivationTypePrivilege" />
+        <xs:element minOccurs="0" name="hasActivateOnlyDigitalRight" type="xs:boolean" />
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="isEsimActivation" type="xs:boolean" />
+        <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="dealerRights" nillable="true" type="q94:ArrayOfDealerRightsDTO" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscriptionTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q95="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetSubscriptionTypesResult" nillable="true" type="q95:ArrayOfSubscription" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVanityActivationRatePlan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idType" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVanityActivationRatePlanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetVanityActivationRatePlanResult" nillable="true" type="q96:ArrayOfVanityRatePlan" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsIdVerified">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="customerID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsIdVerifiedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="IsIdVerifiedResult" nillable="true" type="q97:IdVerificationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateEmail">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="newEmail" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateEmailResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationDetailsResult" nillable="true" type="q98:ActivationDetailsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationsByDealerList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q99="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DealerCodes" nillable="true" type="q99:ArrayOfstring" />
+        <xs:element minOccurs="0" name="dtFrom" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="dtTo" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationsByDealerListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetActivationsByDealerListResult" nillable="true" type="q100:ArrayOfDealerActivationByCreationDate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceProviders">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceProvidersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q101="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetServiceProvidersResult" nillable="true" type="q101:ArrayOfTelecomProvider" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelPortInRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q102:CancelPortInRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelPortInRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="CancelPortInRequestResult" nillable="true" type="q103:CancelPortInResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateCancelPortInRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q104:CancelPortInRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateCancelPortInRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="ValidateCancelPortInRequestResult" nillable="true" type="q105:CancelPortInResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateMSISDNInActivation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateMSISDNInActivationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TerminateMSISDNInActivationResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="message" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationGradeSummaryReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q106:DisplayBasedOnBrand" />
+        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationGradeSummaryReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationGradeSummaryReportResult" nillable="true" type="q107:ActivationGradeReportSummary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationFPESummaryReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q108:DisplayBasedOnBrand" />
+        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationFPESummaryReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationFPESummaryReportResult" nillable="true" type="q109:ActivationSummaryReportFPE" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDetailsReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="searchCriteria" type="q110:SearchCriteria" />
+        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q111:DisplayBasedOnBrand" />
+        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDetailsReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationDetailsReportResult" nillable="true" type="q112:ArrayOfActivationDetailsReport" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCityList">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCityListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/DataAccess.Models" minOccurs="0" name="GetCityListResult" nillable="true" type="q113:ArrayOfCity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerActivationCount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerActivationCountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCustomerActivationCountResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerActivationCountByIdNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerActivationCountByIdNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCustomerActivationCountByIdNumberResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckActivationStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckActivationStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckActivationStatusResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTopupAmounts">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTopupAmountsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q114="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetTopupAmountsResult" nillable="true" type="q114:ArrayOfdecimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerEligibleForDSTOnboarding">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerEligibleForDSTOnboardingResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsCustomerEligibleForDSTOnboardingResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateNotification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q115="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q115:UpdateSematiServiceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateNotificationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="UpdateNotificationResult" nillable="true" type="q116:BaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionWithDetailedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionWithDetailedResponseResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q117="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="TerminateSubscriptionWithDetailedResponseResult" nillable="true" type="q117:NotifyCustomerActionResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AssociateScannedSim">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q118:ShopSimAssociationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AssociateScannedSimResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AssociateScannedSimResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssociatedShops">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="page" type="xs:int" />
+        <xs:element minOccurs="0" name="pageSize" type="xs:int" />
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="KitID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssociatedShopsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q119="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAssociatedShopsResult" nillable="true" type="q119:PagedResultOfShopAssociatedSIMsCHzowRbZ" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionUponPortInCancelation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionUponPortInCancelationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TerminateSubscriptionUponPortInCancelationResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateByIAMToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q120="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q120:ActivateByIAMTokenRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateByIAMTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="ActivateByIAMTokenResult" nillable="true" type="q121:ActivateByIAMTokenResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAndReserveESIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="esimReservationRequest" nillable="true" type="q122:EsimReservationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAndReserveESIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetAndReserveESIMResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsActiveCustomer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsActiveCustomerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsActiveCustomerResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsOwnerChanged">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IDNumberToCompare" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsOwnerChangedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsOwnerChangedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CallNotification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="code" nillable="true" type="xs:string" />
+        <xs:element xmlns:q123="http://schemas.datacontract.org/2004/07/Integration" minOccurs="0" name="NEPostEventData" nillable="true" type="q123:NEPostEventData" />
+        <xs:element xmlns:q124="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="uniqueDeviceIds" nillable="true" type="q124:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CallNotificationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CallNotificationResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateSimCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q125="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q125:ValidateSimCardRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateSimCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q126="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="ValidateSimCardResult" nillable="true" type="q126:ValidateSimCardResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEligibilityService">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q127="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="request" nillable="true" type="q127:EligibilityServiceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEligibilityServiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q128="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="CheckEligibilityServiceResult" nillable="true" type="q128:EligibilityServiceResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEligibilityServiceByMSISDN">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q129="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="request" nillable="true" type="q129:CheckEligibilityServiceByMSISDNRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEligibilityServiceByMSISDNResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q130="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="CheckEligibilityServiceByMSISDNResult" nillable="true" type="q130:CheckEligibilityServiceByMSISDNResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateCity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NobillAccountNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateCityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ValidateCityResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NobillAccountNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CityId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UpdateCityResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNationalityListByIDType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q131:EngineLanguage" />
+        <xs:element minOccurs="0" name="idType" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNationalityListByIDTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetNationalityListByIDTypeResult" nillable="true" type="q132:ArrayOfCountryContract" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBorderNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBorderNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetBorderNumberResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDateByAccountNo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NobillAccountNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDateByAccountNoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetActivationDateByAccountNoResult" nillable="true" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllNumbersRealtedByNumberId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllNumbersRealtedByNumberIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetAllNumbersRealtedByNumberIdResult" nillable="true" type="q133:ArrayOfNumberInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendOTP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q134="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="OTPRequest" nillable="true" type="q134:OTPRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendOTPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="SendOTPResult" nillable="true" type="q135:OTPResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateOTP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="OTP" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="referanceNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="OTPType" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateOTPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q136="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ValidateOTPResult" nillable="true" type="q136:OTPResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsIdTypeEligibleForAbsher">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idType" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsIdTypeEligibleForAbsherResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsIdTypeEligibleForAbsherResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SIMTermination">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q137="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="terminationRequest" nillable="true" type="q137:TerminationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SIMTerminationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q138="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="SIMTerminationResult" nillable="true" type="q138:TerminationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTerminationReasonsList">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTerminationReasonsListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q139="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetTerminationReasonsListResult" nillable="true" type="q139:ArrayOfTerminationReasonModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeActivationSubtypeInSemati">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idTypeCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ActivationMSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CurrentMSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="nationalityCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="subscriptionType" type="xs:int" />
+        <xs:element minOccurs="0" name="MSISDNType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerIdNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dealerIDType" type="xs:int" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeActivationSubtypeInSematiResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ChangeActivationSubtypeInSematiResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerSubscriptionInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerSubscriptionInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q140="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetCustomerSubscriptionInfoResult" nillable="true" type="q140:CustomerActivePlanDetailsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResendEsimQR">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResendEsimQRResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ResendEsimQRResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSMDPByMSISDN">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSMDPByMSISDNResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetSMDPByMSISDNResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerfityChangeSubscriptionType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q141="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q141:VerifyChangeSubscriptionTypeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerfityChangeSubscriptionTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q142="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="VerfityChangeSubscriptionTypeResult" nillable="true" type="q142:VerifyChangeSubscriptionTypeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionTypeDST">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="AbshirOTPValue" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ReferanceNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="TargetSubscriptionType" type="xs:int" />
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="BrandId" type="xs:int" />
+        <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Address" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Signature" nillable="true" type="xs:base64Binary" />
+        <xs:element minOccurs="0" name="LocationID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionTypeDSTResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ChangeSubscriptionTypeDSTResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchModernTrade">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q143="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q143:ModernTradeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchModernTradeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q144="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="SearchModernTradeResult" nillable="true" type="q144:ModernTradeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareReplaceSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q145="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q145:SelfCareSIMReplacementRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareReplaceSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q146="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="SelfCareReplaceSIMResult" nillable="true" type="q146:SelfCareSIMReplacementResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTotalSIMsCashCollection">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q147="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q147:MTData.MTReportRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTotalSIMsCashCollectionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q148="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetTotalSIMsCashCollectionResult" nillable="true" type="q148:ArrayOfMTData.CustomeMTReportResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsNumberQuarantined">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q149="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="request" nillable="true" type="q149:MNPQuarantineStatusRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsNumberQuarantinedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsNumberQuarantinedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyMFSusers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q150="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q150:VerifyMFSusersRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyMFSusersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q151="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="VerifyMFSusersResult" nillable="true" type="q151:VerifyMFSusersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CustomerActivations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q152="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q152:CustomerActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CustomerActivationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q153="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="CustomerActivationsResult" nillable="true" type="q153:ArrayOfCustomerActivation" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVanityTypes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVanityTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q154="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetVanityTypesResult" nillable="true" type="q154:ArrayOfVanityTypeDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableNumbers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q155="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q155:AvailableNumberRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableNumbersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q156="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAvailableNumbersResult" nillable="true" type="q156:ArrayOfAvailableNumber" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateIDBooking">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q157="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q157:ValidateIDBookingRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateIDBookingResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q158="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="ValidateIDBookingResult" nillable="true" type="q158:ValidateIDBookingResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BookNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q159="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q159:BookNumberRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BookNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="BookNumberResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelBookingNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q160="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q160:CancelBookingNumberRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelBookingNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CancelBookingNumberResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q161="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAccountDetailsResult" nillable="true" type="q161:AccountDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDataForCRM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IsSubscriptionContractRequired" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationDataForCRMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q162="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" minOccurs="0" name="GetActivationDataForCRMResult" nillable="true" type="q162:ActivationData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoActivationProvisioning">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q163="http://schemas.datacontract.org/2004/07/Integration.Objects" minOccurs="0" name="provisioning" nillable="true" type="q163:ProvisioningDTO" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoActivationProvisioningResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

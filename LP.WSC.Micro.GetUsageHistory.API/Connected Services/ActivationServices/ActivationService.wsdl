@@ -11,21 +11,66 @@
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Integration" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Integration" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" />
     </xsd:schema>
   </wsdl:types>
+  <wsdl:message name="IActivationService_DoSIMSwapProvisioning_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoSIMSwapProvisioning" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_DoSIMSwapProvisioning_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoSIMSwapProvisioningResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRMByNobillAccountNo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRMByNobillAccountNo" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRMByNobillAccountNo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRMByNobillAccountNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareSIMTermination_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareSIMTermination" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareSIMTermination_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareSIMTerminationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetProductsCatalogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductsCatalogs" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetProductsCatalogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductsCatalogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ActivateSIMSTCC_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateSIMSTCC" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ActivateSIMSTCC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateSIMSTCCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_STCCLoginToSemati_InputMessage">
+    <wsdl:part name="parameters" element="tns:STCCLoginToSemati" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_STCCLoginToSemati_OutputMessage">
+    <wsdl:part name="parameters" element="tns:STCCLoginToSematiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_Test_InputMessage">
+    <wsdl:part name="parameters" element="tns:Test" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_Test_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TestResponse" />
+  </wsdl:message>
   <wsdl:message name="IActivationService_Activate_InputMessage">
     <wsdl:part name="parameters" element="tns:Activate" />
   </wsdl:message>
@@ -638,7 +683,191 @@
   <wsdl:message name="IActivationService_GetActivationDateByAccountNo_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetActivationDateByAccountNoResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_GetAllNumbersRealtedByNumberId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllNumbersRealtedByNumberId" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAllNumbersRealtedByNumberId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllNumbersRealtedByNumberIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SendOTP_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendOTP" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SendOTP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendOTPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateOTP_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateOTP" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateOTP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateOTPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_IsIdTypeEligibleForAbsher_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsIdTypeEligibleForAbsher" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_IsIdTypeEligibleForAbsher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsIdTypeEligibleForAbsherResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SIMTermination_InputMessage">
+    <wsdl:part name="parameters" element="tns:SIMTermination" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SIMTermination_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SIMTerminationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetTerminationReasonsList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTerminationReasonsList" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetTerminationReasonsList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTerminationReasonsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeActivationSubtypeInSemati_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeActivationSubtypeInSemati" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeActivationSubtypeInSemati_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeActivationSubtypeInSematiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetCustomerSubscriptionInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfo" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetCustomerSubscriptionInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ResendEsimQR_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResendEsimQR" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ResendEsimQR_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResendEsimQRResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetSMDPByMSISDN_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSMDPByMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetSMDPByMSISDN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSMDPByMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_VerfityChangeSubscriptionType_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerfityChangeSubscriptionType" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_VerfityChangeSubscriptionType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerfityChangeSubscriptionTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeSubscriptionTypeDST_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeSubscriptionTypeDST" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeSubscriptionTypeDST_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeSubscriptionTypeDSTResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SearchModernTrade_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchModernTrade" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SearchModernTrade_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchModernTradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareReplaceSIM_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareReplaceSIM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareReplaceSIM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareReplaceSIMResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetTotalSIMsCashCollection_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalSIMsCashCollection" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetTotalSIMsCashCollection_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalSIMsCashCollectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_IsNumberQuarantined_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsNumberQuarantined" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_IsNumberQuarantined_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsNumberQuarantinedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_VerifyMFSusers_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyMFSusers" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_VerifyMFSusers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyMFSusersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CustomerActivations_InputMessage">
+    <wsdl:part name="parameters" element="tns:CustomerActivations" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CustomerActivations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CustomerActivationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetVanityTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVanityTypes" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetVanityTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVanityTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAvailableNumbers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailableNumbers" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAvailableNumbers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailableNumbersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateIDBooking_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateIDBooking" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateIDBooking_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateIDBookingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_BookNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:BookNumber" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_BookNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BookNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CancelBookingNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelBookingNumber" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CancelBookingNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelBookingNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAccountDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountDetails" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAccountDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRM_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRMResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_DoActivationProvisioning_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoActivationProvisioning" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_DoActivationProvisioning_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoActivationProvisioningResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationService">
+    <wsdl:operation name="DoSIMSwapProvisioning">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/DoSIMSwapProvisioning" message="tns:IActivationService_DoSIMSwapProvisioning_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/DoSIMSwapProvisioningResponse" message="tns:IActivationService_DoSIMSwapProvisioning_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRMByNobillAccountNo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNo" message="tns:IActivationService_GetActivationDataForCRMByNobillAccountNo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoResponse" message="tns:IActivationService_GetActivationDataForCRMByNobillAccountNo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareSIMTermination">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SelfCareSIMTermination" message="tns:IActivationService_SelfCareSIMTermination_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SelfCareSIMTerminationResponse" message="tns:IActivationService_SelfCareSIMTermination_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductsCatalogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetProductsCatalogs" message="tns:IActivationService_GetProductsCatalogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetProductsCatalogsResponse" message="tns:IActivationService_GetProductsCatalogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateSIMSTCC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ActivateSIMSTCC" message="tns:IActivationService_ActivateSIMSTCC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ActivateSIMSTCCResponse" message="tns:IActivationService_ActivateSIMSTCC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="STCCLoginToSemati">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/STCCLoginToSemati" message="tns:IActivationService_STCCLoginToSemati_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/STCCLoginToSematiResponse" message="tns:IActivationService_STCCLoginToSemati_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Test">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Test" message="tns:IActivationService_Test_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/TestResponse" message="tns:IActivationService_Test_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ActivateResponse" message="tns:IActivationService_Activate_OutputMessage" />
@@ -1047,10 +1276,177 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNo" message="tns:IActivationService_GetActivationDateByAccountNo_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNoResponse" message="tns:IActivationService_GetActivationDateByAccountNo_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetAllNumbersRealtedByNumberId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId" message="tns:IActivationService_GetAllNumbersRealtedByNumberId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse" message="tns:IActivationService_GetAllNumbersRealtedByNumberId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOTP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SendOTP" message="tns:IActivationService_SendOTP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SendOTPResponse" message="tns:IActivationService_SendOTP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateOTP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ValidateOTP" message="tns:IActivationService_ValidateOTP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ValidateOTPResponse" message="tns:IActivationService_ValidateOTP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsIdTypeEligibleForAbsher">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher" message="tns:IActivationService_IsIdTypeEligibleForAbsher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse" message="tns:IActivationService_IsIdTypeEligibleForAbsher_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SIMTermination">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SIMTermination" message="tns:IActivationService_SIMTermination_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SIMTerminationResponse" message="tns:IActivationService_SIMTermination_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTerminationReasonsList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetTerminationReasonsList" message="tns:IActivationService_GetTerminationReasonsList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse" message="tns:IActivationService_GetTerminationReasonsList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeActivationSubtypeInSemati">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati" message="tns:IActivationService_ChangeActivationSubtypeInSemati_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse" message="tns:IActivationService_ChangeActivationSubtypeInSemati_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo" message="tns:IActivationService_GetCustomerSubscriptionInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse" message="tns:IActivationService_GetCustomerSubscriptionInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResendEsimQR">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ResendEsimQR" message="tns:IActivationService_ResendEsimQR_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ResendEsimQRResponse" message="tns:IActivationService_ResendEsimQR_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSMDPByMSISDN">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetSMDPByMSISDN" message="tns:IActivationService_GetSMDPByMSISDN_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetSMDPByMSISDNResponse" message="tns:IActivationService_GetSMDPByMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerfityChangeSubscriptionType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType" message="tns:IActivationService_VerfityChangeSubscriptionType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse" message="tns:IActivationService_VerfityChangeSubscriptionType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionTypeDST">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST" message="tns:IActivationService_ChangeSubscriptionTypeDST_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDSTResponse" message="tns:IActivationService_ChangeSubscriptionTypeDST_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchModernTrade">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SearchModernTrade" message="tns:IActivationService_SearchModernTrade_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SearchModernTradeResponse" message="tns:IActivationService_SearchModernTrade_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareReplaceSIM">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM" message="tns:IActivationService_SelfCareReplaceSIM_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse" message="tns:IActivationService_SelfCareReplaceSIM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTotalSIMsCashCollection">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection" message="tns:IActivationService_GetTotalSIMsCashCollection_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollectionResponse" message="tns:IActivationService_GetTotalSIMsCashCollection_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsNumberQuarantined">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/IsNumberQuarantined" message="tns:IActivationService_IsNumberQuarantined_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/IsNumberQuarantinedResponse" message="tns:IActivationService_IsNumberQuarantined_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyMFSusers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/VerifyMFSusers" message="tns:IActivationService_VerifyMFSusers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/VerifyMFSusersResponse" message="tns:IActivationService_VerifyMFSusers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CustomerActivations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CustomerActivations" message="tns:IActivationService_CustomerActivations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CustomerActivationsResponse" message="tns:IActivationService_CustomerActivations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVanityTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetVanityTypes" message="tns:IActivationService_GetVanityTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetVanityTypesResponse" message="tns:IActivationService_GetVanityTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNumbers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetAvailableNumbers" message="tns:IActivationService_GetAvailableNumbers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetAvailableNumbersResponse" message="tns:IActivationService_GetAvailableNumbers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateIDBooking">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ValidateIDBooking" message="tns:IActivationService_ValidateIDBooking_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ValidateIDBookingResponse" message="tns:IActivationService_ValidateIDBooking_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BookNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/BookNumber" message="tns:IActivationService_BookNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/BookNumberResponse" message="tns:IActivationService_BookNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelBookingNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CancelBookingNumber" message="tns:IActivationService_CancelBookingNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CancelBookingNumberResponse" message="tns:IActivationService_CancelBookingNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetAccountDetails" message="tns:IActivationService_GetAccountDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetAccountDetailsResponse" message="tns:IActivationService_GetAccountDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRM">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRM" message="tns:IActivationService_GetActivationDataForCRM_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRMResponse" message="tns:IActivationService_GetActivationDataForCRM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoActivationProvisioning">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/DoActivationProvisioning" message="tns:IActivationService_DoActivationProvisioning_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/DoActivationProvisioningResponse" message="tns:IActivationService_DoActivationProvisioning_OutputMessage" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
     <wsp:PolicyReference URI="#WSHttpBinding_IActivationService_policy" />
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoSIMSwapProvisioning">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/DoSIMSwapProvisioning" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRMByNobillAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareSIMTermination">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SelfCareSIMTermination" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductsCatalogs">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetProductsCatalogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateSIMSTCC">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateSIMSTCC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="STCCLoginToSemati">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/STCCLoginToSemati" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Test">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/Test" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="Activate">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/Activate" style="document" />
       <wsdl:input>
@@ -1962,6 +2358,240 @@
     </wsdl:operation>
     <wsdl:operation name="GetActivationDateByAccountNo">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllNumbersRealtedByNumberId">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOTP">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SendOTP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateOTP">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateOTP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsIdTypeEligibleForAbsher">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SIMTermination">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SIMTermination" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTerminationReasonsList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTerminationReasonsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeActivationSubtypeInSemati">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfo">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResendEsimQR">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ResendEsimQR" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMDPByMSISDN">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSMDPByMSISDN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerfityChangeSubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionTypeDST">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchModernTrade">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SearchModernTrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareReplaceSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SelfCareReplaceSIM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTotalSIMsCashCollection">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsNumberQuarantined">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsNumberQuarantined" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyMFSusers">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyMFSusers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerActivations">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CustomerActivations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVanityTypes">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetVanityTypes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNumbers">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAvailableNumbers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateIDBooking">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateIDBooking" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BookNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/BookNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelBookingNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CancelBookingNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAccountDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDataForCRM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoActivationProvisioning">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/DoActivationProvisioning" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

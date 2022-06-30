@@ -312,9 +312,6 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         if (promocode.IsMGM != true)
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-
-
-                        }
                         else
                         {
 
@@ -454,7 +451,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-                                if(promotionBenefit.PromotionDTO!=null)
+                                if (promotionBenefit.PromotionDTO != null)
                                 {
                                     promotion.Type = promotionBenefit?.PromotionDTO.Type;
                                     promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
@@ -464,7 +461,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     promotion.Type = "FreePlan";
                                     promotion.Value = null;
                                 }
-                               
+
                             }
 
                             //CustomersOffers offer = new CustomersOffers

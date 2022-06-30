@@ -917,7 +917,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
 
             ReplacmentSimActivationResponse Results = new ReplacmentSimActivationResponse();
-            
+
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -929,10 +929,10 @@ namespace LP.WSC.Micro.SimReplacement.API
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
                     //AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
                     var CheckIdentity = CheckUserIdentity(Regid);
+                    //Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
+                    //AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
+                    //if (absherDetails == null)
                     if (/*absherDetails == null*/ CheckIdentity.Response.IsSuccess == false || CheckIdentity.Response.Code != 8)
-                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
-                    AbsherDetails absherDetails = db.AbsherDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
-                    if (absherDetails == null)
                     {
 
                         //Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
@@ -942,8 +942,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                     ESimDetails IMSIDetails = null;
                     POPlanServices Client = new POPlanServices();
                     var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                    
-                    if (/*NumberDetails.ProductCode == "2"*/POProdact.Any(x=>x.ProductCode== Convert.ToInt16(NumberDetails.ProductCode)))
+
+                    if (/*NumberDetails.ProductCode == "2"*/POProdact.Any(x => x.ProductCode == Convert.ToInt16(NumberDetails.ProductCode)))
                     {
                         IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == NumberDetails.RegId && x.BookedNumberID == NumberDetails.ID);
                     }
@@ -999,7 +999,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                     if (NumberDetails.RegId == Regid && NumberDetails.SimReplacement.IsBlocked == true)
                     {
-                        
+
 
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {

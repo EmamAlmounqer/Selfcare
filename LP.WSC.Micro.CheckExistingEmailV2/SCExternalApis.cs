@@ -17,6 +17,194 @@ namespace LP.WSC.Micro.ExternalApis.V2
     public class SCExternalApis : ISCSupportService
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
+
+        public booleanResult EditPromoCode(PromoCodeEditModel promoCode)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "promoCode", promoCode } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.EditPromoCode(promoCode);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public GetPromoCodeResponse GetPromoCodeByID(int id)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "id", id } };
+            GetPromoCodeResponse returnParam = new GetPromoCodeResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.GetPromoCodeByID(id);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, DateTime? fromExpiryDate, DateTime? toExpiryDate, string code = "", int pageSize = 0, int pageIndex = 0, string sortBy = "", bool getActualNumberOfUses = true)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "plugins", plugins }, { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex }, { "toExpiryDate", toExpiryDate }, { "fromExpiryDate", fromExpiryDate }, { "getActualNumberOfUses", getActualNumberOfUses } };
+            SearchPromoCodesResponse returnParam = new SearchPromoCodesResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.SearchPromoCodes(plugins, numberOfUses, code, pageSize, pageIndex, sortBy, fromExpiryDate, toExpiryDate, getActualNumberOfUses);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodesList)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "promoCodesList", promoCodesList } };
+            SavePromoCodesResponse returnParam = new SavePromoCodesResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.SavePromoCodes(promoCodesList);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -3670,6 +3858,760 @@ namespace LP.WSC.Micro.ExternalApis.V2
                     returnParam = opration.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ReBookExpiredNumber");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", email } };
+            var Extra = new Dictionary<string, string> { { "Numberselection", "96657123456" } };
+            GetOnboardingFulfillmentsResponse returnParam = new GetOnboardingFulfillmentsResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+                try
+                {
+                    returnParam = ExternalApisOperation.GetOnboardingFulfillments(email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetOnboardingFulfillments");
+
+                    //returnParam.ListOf = new List<OnboardingFulfillment>();
+
+                    //OnboardingFulfillment NumberSelection = new OnboardingFulfillment();
+                    //NumberSelection.OnboardingItemType = "Number Selection";
+                    //Item ListOfItems1 = new Item();
+                    //ListOfItems1.Key = "60142";
+                    //ListOfItems1.ExtraData = new Dictionary<string, string> { { "MSISDN", "966573890886" } };
+                    //NumberSelection.ListOfItems = new List<Item>();
+                    //NumberSelection.ListOfItems.Add(ListOfItems1);
+                    //Item ListOfItems2 = new Item();
+                    //ListOfItems2.ExtraData = new Dictionary<string, string> { { "Vanity level", "legendary" } };
+                    //ListOfItems2.Key = "60142";
+                    //NumberSelection.ListOfItems.Add(ListOfItems2);
+                    //Item ListOfItems3 = new Item();
+                    //ListOfItems3.ExtraData = new Dictionary<string, string> { { "Reservation Date", "2020-03-23 14:30:28.460" } };
+                    //ListOfItems3.Key = "60142";
+                    //NumberSelection.ListOfItems.Add(ListOfItems3);
+                    //Item ListOfItems4 = new Item();
+                    //ListOfItems4.ExtraData = new Dictionary<string, string> { { "Expiry Date", "2020-04-22 14:34:35.180" } };
+                    //ListOfItems4.Key = "60142";
+                    //NumberSelection.ListOfItems.Add(ListOfItems3);
+                    //returnParam.ListOf.Add(NumberSelection);
+
+
+                    //OnboardingFulfillment PlanSelection = new OnboardingFulfillment();
+                    //PlanSelection.OnboardingItemType = "Plan Selection";
+                    //Item ListOfItemsp = new Item();
+                    //ListOfItemsp.Key = "78371";
+                    //ListOfItemsp.ExtraData = new Dictionary<string, string> { { "plan Ids", "9,54" } };
+                    //PlanSelection.ListOfItems = new List<Item>();
+                    //PlanSelection.ListOfItems.Add(ListOfItemsp);131
+
+                    //Item ListOfItemsp2 = new Item();
+                    //ListOfItemsp2.ExtraData = new Dictionary<string, string> { { "promo Id", "7" } };
+                    //ListOfItemsp2.Key = "78371";
+                    //PlanSelection.ListOfItems.Add(ListOfItemsp2);
+
+                    //returnParam.ListOf.Add(PlanSelection);
+
+                    //OnboardingFulfillment AccountCreated = new OnboardingFulfillment();
+                    //AccountCreated.OnboardingItemType = "Account Created";
+                    //Item ListOfItemsA = new Item();
+                    //ListOfItemsA.Key = "78371";
+                    //ListOfItemsA.ExtraData = new Dictionary<string, string> { { "Email", "plan1002@mailinator.com" } };
+                    //AccountCreated.ListOfItems = new List<Item>();
+                    //AccountCreated.ListOfItems.Add(ListOfItemsA);
+
+                    //Item ListOfItemspA2 = new Item();
+                    //ListOfItemspA2.ExtraData = new Dictionary<string, string> { { "Registration Date", "2020-03-23 14:31:59.700" } };
+                    //ListOfItemspA2.Key = "78371";
+                    //AccountCreated.ListOfItems.Add(ListOfItemspA2);
+
+                    //Item ListOfItemspA3 = new Item();
+                    //ListOfItemspA3.ExtraData = new Dictionary<string, string> { { "Account Type", "Main Account" } };
+                    //ListOfItemspA3.Key = "78371";
+                    //AccountCreated.ListOfItems.Add(ListOfItemspA3);
+
+                    //returnParam.ListOf.Add(AccountCreated);
+
+                    //OnboardingFulfillment Payment = new OnboardingFulfillment();
+                    //Payment.OnboardingItemType = "Payment";
+                    //Item ListOfItemsPayment = new Item();
+                    //ListOfItemsPayment.Key = null;
+                    //ListOfItemsPayment.ExtraData = new Dictionary<string, string> { { "Amount", "1000" } };
+                    //Payment.ListOfItems = new List<Item>();
+                    //Payment.ListOfItems.Add(ListOfItemsPayment);
+
+                    //Item ListOfItemspPayment2 = new Item();
+                    //ListOfItemspPayment2.ExtraData = new Dictionary<string, string> { { "Payment Date", "2020-03-23 14:31:59.700" } };
+                    //ListOfItemspPayment2.Key = null;
+                    //Payment.ListOfItems.Add(ListOfItemspPayment2);
+                    //returnParam.ListOf.Add(Payment);
+
+                    //OnboardingFulfillment Delivery = new OnboardingFulfillment();
+                    //Delivery.OnboardingItemType = "Delivery";
+                    //Item ListOfItemsDelivery = new Item();
+                    //ListOfItemsDelivery.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    //ListOfItemsDelivery.ExtraData = new Dictionary<string, string> { { "Request Time", "2020-03-23 14:31:59.700" } };
+                    //Delivery.ListOfItems = new List<Item>();
+                    //Delivery.ListOfItems.Add(ListOfItemsDelivery);
+
+                    //Item ListOfItemspDelivery2 = new Item();
+                    //ListOfItemspDelivery2.ExtraData = new Dictionary<string, string> { { "Driver Name", "Ahmad" } };
+                    //ListOfItemspDelivery2.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    //NumberSelection.ListOfItems.Add(ListOfItemspDelivery2);
+
+                    //Item ListOfItemspDelivery3 = new Item();
+                    //ListOfItemspDelivery3.ExtraData = new Dictionary<string, string> { { "Request Status", "Delivered" } };
+                    //ListOfItemspDelivery3.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    //Delivery.ListOfItems.Add(ListOfItemspDelivery3);
+
+
+                    //returnParam.ListOf.Add(Delivery);
+
+                    //OnboardingFulfillment SIMScan = new OnboardingFulfillment();
+                    //SIMScan.OnboardingItemType = "SIM Scan";
+                    //Item ListOfItemsSIMScan = new Item();
+                    //ListOfItemsSIMScan.Key = "60537";
+                    //ListOfItemsSIMScan.ExtraData = new Dictionary<string, string> { { "IMSI", "1009389634" } };
+                    //SIMScan.ListOfItems = new List<Item>();
+                    //SIMScan.ListOfItems.Add(ListOfItemsSIMScan);
+
+                    //Item ListOfItemspSIMScan2 = new Item();
+                    //ListOfItemspSIMScan2.ExtraData = new Dictionary<string, string> { { "Sim Type", "Ahmad" } };
+                    //ListOfItemspSIMScan2.Key = "60537";
+                    //SIMScan.ListOfItems.Add(ListOfItemspDelivery2);
+
+
+
+
+                    //returnParam.ListOf.Add(SIMScan);
+
+
+
+                    return returnParam;
+
+
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+        }
+
+        public booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "email", Email },{"OnboardingItemType",OnboardingItemType },{"Key",Key } };
+
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    //ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = ExternalApisOperation.InvalidateFulfilledOnboarding(Email, OnboardingItemType, Key);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "InvalidateFulfilledOnboarding");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public DevicePropertiesResponse GetDevicePropertyByDeviceId(string deviceId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "deviceId", deviceId }};
+
+            DevicePropertiesResponse returnParam = new DevicePropertiesResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+
+                    returnParam = ExternalApisOperation.GetDevicePropertyByDeviceId(deviceId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByDeviceId");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public DevicePropertiesResponse GetDevicePropertyByEmail(string Email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "email", Email }};
+
+            DevicePropertiesResponse returnParam = new DevicePropertiesResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+
+                    returnParam = ExternalApisOperation.GetDevicePropertyByEmail(Email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByEmail");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public CustomerDetailsAllStatusResponse GetCustomerDetailsAllStatus(string Email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "Email", Email }};
+            CustomerDetailsAllStatusResponse returnParam = new CustomerDetailsAllStatusResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.GetCustomerDetailsAllStatus(Email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+
+        public GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "Email", Email } , { "FromDate", FromDate}, {"ToDate",ToDate } };
+            GetEligibilityDetails returnParam = new GetEligibilityDetails();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+
+                    returnParam = ExternalApisOperation.GetEligibilityDetails(Email, FromDate, ToDate);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetEligibilityDetails");
+                    //returnParam.EligibilityDetail = new List<EligibilityDetail>()
+                    //{
+                    //    new EligibilityDetail
+                    //    {
+                    //        Email="promoesim00009@mailinator.com",
+                    //        BookedNumber="966573993265",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-22 17:10:14.010"),
+                    //        ReservationState="Commit",
+                    //        ActivationState="Active",
+                    //        Name="Test",
+                    //        ContactNumber="966573993265",
+                    //        CityID="1",
+                    //        IDNumber="2000000006",
+                    //        IDType="I",
+                    //        IsEligible=true,
+                    //        NationalityID="321",
+
+                    //    },
+                    //    new EligibilityDetail
+                    //    {
+                    //        Email="uattest01234@mailinator.com",
+                    //        BookedNumber="966573993321",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-21 17:10:14.010"),
+                    //        ReservationState="Cancel",
+                    //        ActivationState="NotActive",
+                    //        Name="Test2",
+                    //        ContactNumber="966573993300",
+                    //        CityID="1",
+                    //        IDNumber="2000000006",
+                    //        IDType="I",
+                    //        IsEligible=true,
+                    //        NationalityID="321",
+                    //    },
+                    //     new EligibilityDetail
+                    //    {
+                    //        Email="plan1000001@mailinator.com",
+                    //        BookedNumber="966573993039",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-20 17:10:14.010"),
+                    //        ReservationState="initial",
+                    //        ActivationState="NotActive",
+                    //        Name="Test2",
+                    //        ContactNumber="966573993039",
+                    //        CityID=string.Empty,
+                    //        IDNumber=string.Empty,
+                    //        IDType=string.Empty,
+                    //        IsEligible=false,
+                    //        NationalityID=string.Empty,
+                    //    },
+
+
+                    //};
+                    //returnParam.Response.IsSuccess = true;
+                    //returnParam.Response.Code = 8;
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "fromDate", FromDate }, { "toDate", ToDate }, { "MSISDN", MSISDN } };
+            PaymentTransactionsLogs returnParam = new PaymentTransactionsLogs();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.GetPaymentTransactions(FromDate, ToDate, MSISDN);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+
+        #region Methods :: OffersDetails
+        public booleanResult AddOfferDetails(int PromotionId, string PluginCode, string OfferType, string GroupName, string PreRequisite, bool IsAdvertising, string NavigationKey)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "PromotionId", PromotionId }, { "PluginCode", PluginCode }, { "OfferType", OfferType }, { "GroupName", GroupName }, { "PreRequisite", PreRequisite }, { "IsAdvertising", IsAdvertising }, { "NavigationKey", NavigationKey } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.AddOfferDetails(PromotionId, PluginCode, OfferType, GroupName, PreRequisite, IsAdvertising, NavigationKey);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "AddOfferDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public booleanResult DeleteOfferDetails(int PromotionId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "Id", PromotionId } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.DeleteOfferDetails(PromotionId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "DeleteOfferDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public GetOffersDetailsResponse GetOffersDetails()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            GetOffersDetailsResponse returnParam = new GetOffersDetailsResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.GetOffersDetails();
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetOffersDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+        #endregion
+
+
+
+        public booleanResult BlockSIM(string MSISDN, bool block)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "block", block } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.BlockSIM(MSISDN, block);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "BlockSIM");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public UpdateUserIdentityResponse UpdateUserIdentity(UserIdentitys UserIdentity)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "UserIdentity", UserIdentity } };
+            UpdateUserIdentityResponse returnParam = new UpdateUserIdentityResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.UpdateUserIdentity(UserIdentity);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "UpdateUserIdentity");
                     return returnParam;
                 }
                 catch (FaultException ex)

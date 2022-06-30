@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
@@ -8,23 +7,17 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetUsageHistory;
 using VMSA.Common.AuditLog;
-
-using Newtonsoft.Json;
-using System.Text;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 using System.IO;
-using System.Threading.Tasks;
-using NReco.PdfGenerator;
 
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 {
-  
+
     [RoutePrefix("")]
     public class GetUsageHistoryController : ApiControllerMaster
     {
-        public string UsageSummaryPath_Pdf = System.Configuration.ConfigurationManager.AppSettings["UsageSummaryPath_Pdf"];
+        private static string UsageSummaryPath_Pdf = System.Configuration.ConfigurationManager.AppSettings["UsageSummaryPath_Pdf"];
+        private static bool IsOMAN = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOMAN"]);
 
         #region API Validation MSG
         [APIResponse(-5003, "Phone Number not found.")]
@@ -34,9 +27,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
         [APIResponse(-27, "Please call login first.")]
         [APIResponse(-180, "FAILED.")]
         #endregion
-        private static string UsageSummaryPath_Pdf = System.Configuration.ConfigurationManager.AppSettings["UsageSummaryPath_Pdf"];
-        private static bool IsOMAN = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOMAN"]);
-
         [Route("DailySummary")]
         [HttpGet]
         public UsageDailyDetails_ResponseV2 DailySummary(string planTypes, string MSISDN, int filterId)

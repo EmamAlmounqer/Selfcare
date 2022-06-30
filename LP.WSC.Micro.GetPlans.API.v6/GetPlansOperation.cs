@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, bool IncludeExpiredPromo, bool isIncludePromotion)
+              public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, bool IncludeExpiredPromo, bool isIncludePromotion)
         {
             LocalAndRoamingAndInternationalResponse Response = new LocalAndRoamingAndInternationalResponse();
             string Email = string.Empty;
@@ -658,6 +658,58 @@ namespace LP.WSC.Micro.GetPlans.API
                 return oAvaliableContentServicesResponse;
             }
             return oAvaliableContentServicesResponse;
+        }
+        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
+        {
+            PackDetailsResponse Results = new PackDetailsResponse();
+
+            int regId = 0;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Results;
+                }
+
+                if (!string.IsNullOrEmpty(MSISDN))
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Results;
+                }
+
+                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                                                                                && x.BookedNumber == MSISDN
+                                                                                && x.ReservationStatus == (int)ReservationType.commit);
+                if (number == null)
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                    return Results;
+                }
+            }
+
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, out responseCode);
+            if (Results != null && responseCode == "000")
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (responseCode == "-1")
+                Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            if (responseCode == "-2")
+                Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            if (responseCode == "001")
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Results;
         }
     }
 }

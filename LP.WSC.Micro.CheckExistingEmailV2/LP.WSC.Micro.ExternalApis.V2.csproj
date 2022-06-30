@@ -65,6 +65,7 @@
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -96,6 +97,13 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.BookingsResponse1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.CarryDataContracts.activateOrderResult1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.ProductsResponse1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.ResponseResult1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TimeResponse1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TrackInformationResponse1.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TripInformationResponse1.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Service References\AddToQueue\esbAddToQueue2.xsd">
       <SubType>Designer</SubType>
@@ -126,6 +134,9 @@
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator43.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -468,8 +479,8 @@
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
-      <Project>{a5f01782-cbb8-498d-a048-6312a2fa2c78}</Project>
+    <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
+      <Project>{f27e2806-4ff2-45fa-9262-13f11b53fc0b}</Project>
       <Name>LP.WSC.Micro.NBO.ReserveNumbers</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
