@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.ShipaCallBack
                 {
                     List<string> ListOfMSISDN = new List<string>();
                     RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
-                    RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     ConfirmationRequest.AddHeader("Sectokn", RequestSecTokn/* HttpClientContext.Get("SecTokn")*/);
                     ConfirmationRequest.AddHeader("Loginid", RequestLoginid/*HttpClientContext.Get("LoginId")*/);
                     ConfirmationRequest.AddHeader("Content-Type", "application/json");
@@ -279,7 +279,7 @@ namespace LP.WSC.Micro.ShipaCallBack
                     List<string> ListOfMSISDN = new List<string>();
                     CartSummary Results;
                     RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"]);
-                    RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], Method.GET);
+                    RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], RestSharp.Method.GET);
                     SummaryRequest.AddHeader("Sectokn", RequestSecTokn /*HttpClientContext.Get("SecTokn")*/);
                     SummaryRequest.AddHeader("Loginid", RequestLoginid/*HttpClientContext.Get("LoginId")*/);
                     SummaryRequest.AddHeader("Content-Type", "application/json");

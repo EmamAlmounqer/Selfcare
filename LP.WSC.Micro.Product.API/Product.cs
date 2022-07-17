@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.Product.API
                     ProductResult = new DataContract.Product.Product()
                     {
                         CustomerProfile = product?.INProfile?.CustomerProfile,
-                        CurrencyDesc = "SAR",
+                        CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                         EndDateTime = product?.EndDate.ToWSCFormat(),
                         Name = product.Name,
                         ProductCode = product.ProductCode,
@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.Product.API
                         ProductResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
-                            CurrencyDesc = "SAR",
+                            CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                             EndDateTime = product?.EndDate.ToWSCFormat(),
                             Name = product.Name,
                             ProductCode = product.ProductCode,
@@ -154,7 +154,7 @@ namespace LP.WSC.Micro.Product.API
                         ProductResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
-                            CurrencyDesc = "SAR",
+                            CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                             EndDateTime = product?.EndDate.ToWSCFormat(),
                             Name = product.Name,
                             ProductCode = product.ProductCode,
@@ -227,6 +227,7 @@ namespace LP.WSC.Micro.Product.API
                     Core.POPlanServices.ResultCode resultCode;
                     Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    UserSelectedPlan CustomerPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                     if (registration != null)
                     {
                         //if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
@@ -263,7 +264,7 @@ namespace LP.WSC.Micro.Product.API
 
                             }
                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
-                            registration.ProductCode = product.ProductCode.ToString();
+                            //registration.ProductCode = product.ProductCode.ToString();
                         }
                         // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         if (registration.ProductCode == null)
@@ -300,7 +301,7 @@ namespace LP.WSC.Micro.Product.API
                         productResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
-                            CurrencyDesc = "SAR",
+                            CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                             EndDateTime = product?.EndDate.ToWSCFormat(),
                             Name = product.Name,
                             ProductCode = product.ProductCode,
@@ -345,7 +346,7 @@ namespace LP.WSC.Micro.Product.API
                             productResult = new DataContract.Product.Product()
                             {
                                 CustomerProfile = productL?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
+                                CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                                 EndDateTime = productL?.EndDate.ToWSCFormat(),
                                 Name = productL.Name,
                                 ProductCode = productL.ProductCode,
@@ -401,7 +402,7 @@ namespace LP.WSC.Micro.Product.API
                         ProductResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
-                            CurrencyDesc = "SAR",
+                            CurrencyDesc = ConfigurationManager.AppSettings.Get("CurrencyDesc") ?? "SAR",
                             EndDateTime = product?.EndDate.ToWSCFormat(),
                             Name = product.Name,
                             ProductCode = product.ProductCode,

@@ -16,8 +16,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
 {
     public class CheckEligibilitOperation : OperationBase
     {
-        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+        //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+        //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+        private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
@@ -165,10 +166,17 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
                             try
                             {
-                                client.ClientCredentials.UserName.UserName = _activationUsername;
-                                client.ClientCredentials.UserName.Password = _activationPassword;
+                                //client.ClientCredentials.UserName.UserName = _activationUsername;
+                                //client.ClientCredentials.UserName.Password = _activationPassword;
                                 ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
-                                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
+
+                                ActivationService.ActivationSubscriptionType _SubscriptionType;
+                                if (ratePlan == "postpaid")
+                                    _SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid;
+                                else
+                                    _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
+
+                                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = _SubscriptionType /*ActivationService.ActivationSubscriptionType.Postpaid */ });
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
                                 db.SaveChanges();
@@ -178,8 +186,8 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                     //UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
                                     db.SaveChanges();
                                 }
-                              
-                              
+
+
 
 
 

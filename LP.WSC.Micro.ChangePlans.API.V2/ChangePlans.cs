@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 using (POPlanServices Client = new POPlanServices())
                 {
                     List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
-                   
+
                     // code to fix IOT to be removed later -- Adham 
                     List<int> servicesList = newID.ToIntegerList();
                     List<int> promotionIDs = new List<int>();
@@ -81,8 +81,8 @@ namespace LP.WSC.Micro.ChangePlans.API
                             }
                             PromotionRequest promoRequest = new PromotionRequest();
                             promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                            if(PromoDetailsList.Count>1)
-                            promoRequest.PluginCode = PromoDetailsList[1];
+                            if (PromoDetailsList.Count > 1)
+                                promoRequest.PluginCode = PromoDetailsList[1];
                             promotionRequest.Add(promoRequest);
                         }
 
@@ -100,8 +100,10 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    //if (customerPlanInfo.CustomerServices.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)//DK-21854
                     customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if (customerPlanInfo.CustomerServices.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
+                    var CustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_LCL || x.ServiceType == eServiceType.DATA);
+                    if (CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL).ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG)
                     {
                         Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID, MSISDN) }, ServiceIds = servicesList, Promotions = promotionRequest ?? new List<PromotionRequest>() }, out resultCode);
                     }
@@ -234,7 +236,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 Core.POPlanServices.ResultCode Result;
                 List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID),true, out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID), true, out Result);
                 if (Result.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return packagePriceTables;
@@ -262,7 +264,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew },true, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew }, true, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;
@@ -377,7 +379,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 {
 
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                   
+
                     Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), promotionRequest, out resultCode);
 
                 }

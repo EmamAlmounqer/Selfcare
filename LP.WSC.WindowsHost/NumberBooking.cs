@@ -182,7 +182,10 @@ namespace LP.WSC.WindowsHost
 
 
                             CancelUserSelectedPlanWithVanityNumber(number.RegId);
-
+                            if (Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowRemovePlanForExpiredNumber"] ?? "false"))
+                            {
+                                CancelUserSelectedPlan(number.Registration);
+                            }
                             //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
                             context.SaveChanges();
                             //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
@@ -287,6 +290,11 @@ namespace LP.WSC.WindowsHost
                             //{
                             //    CancelUserSelectedPlan(number.Registration);
                             //}
+
+                            if(Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowRemovePlanForExpiredNumber"] ?? "false"))
+                            {
+                                CancelUserSelectedPlan(number.Registration);
+                            }
                             context.SaveChanges();
                             if (IsKWT)
                             {

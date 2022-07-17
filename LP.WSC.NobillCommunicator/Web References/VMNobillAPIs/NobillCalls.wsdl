@@ -768,71 +768,34 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallBarringList">
+      <s:element name="modifySubscribtionEx">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallBarringListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallBarringListResult" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="barringGroups" type="tns:BarringGroupsDTO" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="BarringGroupsDTO">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="Countries" type="tns:ArrayOfCountryDTO" />
-          <s:element minOccurs="0" maxOccurs="1" name="Numbers" type="tns:ArrayOfString" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="ArrayOfString">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="CallBarring">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="barringType" type="tns:BarringType" />
-            <s:element minOccurs="0" maxOccurs="1" name="numberOrGroup" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:simpleType name="BarringType">
+      <s:simpleType name="SubscribtionPropertyName">
         <s:restriction base="s:string">
-          <s:enumeration value="NotSet" />
-          <s:enumeration value="Country" />
-          <s:enumeration value="Number" />
+          <s:enumeration value="phoneno" />
+          <s:enumeration value="locale" />
+          <s:enumeration value="sendpostcallbalance" />
+          <s:enumeration value="spokenlocale" />
+          <s:enumeration value="password" />
+          <s:enumeration value="expiry_date" />
+          <s:enumeration value="status" />
+          <s:enumeration value="subscriptiontype" />
+          <s:enumeration value="blocked" />
+          <s:enumeration value="unbarrefill" />
+          <s:enumeration value="sharing_allowed" />
         </s:restriction>
       </s:simpleType>
-      <s:element name="CallBarringResponse">
+      <s:element name="modifySubscribtionExResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallBarringResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="CallUnBarring">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="barringType" type="tns:BarringType" />
-            <s:element minOccurs="0" maxOccurs="1" name="numberOrGroup" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="CallUnBarringResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallUnBarringResult" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionExResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -860,21 +823,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:simpleType name="SubscribtionPropertyName">
-        <s:restriction base="s:string">
-          <s:enumeration value="phoneno" />
-          <s:enumeration value="locale" />
-          <s:enumeration value="sendpostcallbalance" />
-          <s:enumeration value="spokenlocale" />
-          <s:enumeration value="password" />
-          <s:enumeration value="expiry_date" />
-          <s:enumeration value="status" />
-          <s:enumeration value="subscriptiontype" />
-          <s:enumeration value="blocked" />
-          <s:enumeration value="unbarrefill" />
-          <s:enumeration value="sharing_allowed" />
-        </s:restriction>
-      </s:simpleType>
       <s:element name="modifySubscribtionExOldINResponse">
         <s:complexType>
           <s:sequence>
@@ -1029,6 +977,11 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
       <s:element name="GetAccountCustomerServicesListInternal">
         <s:complexType>
           <s:sequence>
@@ -3828,6 +3781,22 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="DeleteCustomerWithForceControl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isForcedelete" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerWithForceControlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteCustomerWithForceControlResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="DeleteCustomerByCustomerNumber">
         <s:complexType>
           <s:sequence>
@@ -4282,16 +4251,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="SendTestEmail">
-        <s:complexType />
-      </s:element>
-      <s:element name="SendTestEmailResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="SendTestEmailResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="AdjustCounterValueByServiceKey">
         <s:complexType>
           <s:sequence>
@@ -4445,6 +4404,31 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetCustomerSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCustomerSummaryResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="details" type="tns:CustomerSummary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CustomerSummary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DOB" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerGender" type="tns:Gender" />
+          <s:element minOccurs="0" maxOccurs="1" name="CivilID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nationality" type="s:string" />
+        </s:sequence>
+      </s:complexType>
       <s:element name="GetSubscribtionData">
         <s:complexType>
           <s:sequence>
@@ -4803,22 +4787,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="modifySubscribtionEx">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
-            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifySubscribtionExResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionExResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
   <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNoSoapIn">
@@ -5019,23 +4987,11 @@
   <wsdl:message name="GetCountryByCodeSoapOut">
     <wsdl:part name="parameters" element="tns:GetCountryByCodeResponse" />
   </wsdl:message>
-  <wsdl:message name="CallBarringListSoapIn">
-    <wsdl:part name="parameters" element="tns:CallBarringList" />
+  <wsdl:message name="modifySubscribtionExSoapIn">
+    <wsdl:part name="parameters" element="tns:modifySubscribtionEx" />
   </wsdl:message>
-  <wsdl:message name="CallBarringListSoapOut">
-    <wsdl:part name="parameters" element="tns:CallBarringListResponse" />
-  </wsdl:message>
-  <wsdl:message name="CallBarringSoapIn">
-    <wsdl:part name="parameters" element="tns:CallBarring" />
-  </wsdl:message>
-  <wsdl:message name="CallBarringSoapOut">
-    <wsdl:part name="parameters" element="tns:CallBarringResponse" />
-  </wsdl:message>
-  <wsdl:message name="CallUnBarringSoapIn">
-    <wsdl:part name="parameters" element="tns:CallUnBarring" />
-  </wsdl:message>
-  <wsdl:message name="CallUnBarringSoapOut">
-    <wsdl:part name="parameters" element="tns:CallUnBarringResponse" />
+  <wsdl:message name="modifySubscribtionExSoapOut">
+    <wsdl:part name="parameters" element="tns:modifySubscribtionExResponse" />
   </wsdl:message>
   <wsdl:message name="modifyAccountTypeSoapIn">
     <wsdl:part name="parameters" element="tns:modifyAccountType" />
@@ -5991,6 +5947,12 @@
   <wsdl:message name="DeleteCustomerSoapOut">
     <wsdl:part name="parameters" element="tns:DeleteCustomerResponse" />
   </wsdl:message>
+  <wsdl:message name="DeleteCustomerWithForceControlSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerWithForceControl" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerWithForceControlSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerWithForceControlResponse" />
+  </wsdl:message>
   <wsdl:message name="DeleteCustomerByCustomerNumberSoapIn">
     <wsdl:part name="parameters" element="tns:DeleteCustomerByCustomerNumber" />
   </wsdl:message>
@@ -6159,12 +6121,6 @@
   <wsdl:message name="AdjustCounterBalanceSoapOut">
     <wsdl:part name="parameters" element="tns:AdjustCounterBalanceResponse" />
   </wsdl:message>
-  <wsdl:message name="SendTestEmailSoapIn">
-    <wsdl:part name="parameters" element="tns:SendTestEmail" />
-  </wsdl:message>
-  <wsdl:message name="SendTestEmailSoapOut">
-    <wsdl:part name="parameters" element="tns:SendTestEmailResponse" />
-  </wsdl:message>
   <wsdl:message name="AdjustCounterValueByServiceKeySoapIn">
     <wsdl:part name="parameters" element="tns:AdjustCounterValueByServiceKey" />
   </wsdl:message>
@@ -6212,6 +6168,12 @@
   </wsdl:message>
   <wsdl:message name="GetCustomerDataSoapOut">
     <wsdl:part name="parameters" element="tns:GetCustomerDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerSummaryResponse" />
   </wsdl:message>
   <wsdl:message name="GetSubscribtionDataSoapIn">
     <wsdl:part name="parameters" element="tns:GetSubscribtionData" />
@@ -6314,12 +6276,6 @@
   </wsdl:message>
   <wsdl:message name="modifyCounterByAccountNoSoapOut">
     <wsdl:part name="parameters" element="tns:modifyCounterByAccountNoResponse" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionExSoapIn">
-    <wsdl:part name="parameters" element="tns:modifySubscribtionEx" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionExSoapOut">
-    <wsdl:part name="parameters" element="tns:modifySubscribtionExResponse" />
   </wsdl:message>
   <wsdl:portType name="NobillCallsSoap">
     <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
@@ -6454,17 +6410,9 @@
       <wsdl:input message="tns:GetCountryByCodeSoapIn" />
       <wsdl:output message="tns:GetCountryByCodeSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <wsdl:input message="tns:CallBarringListSoapIn" />
-      <wsdl:output message="tns:CallBarringListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <wsdl:input message="tns:CallBarringSoapIn" />
-      <wsdl:output message="tns:CallBarringSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <wsdl:input message="tns:CallUnBarringSoapIn" />
-      <wsdl:output message="tns:CallUnBarringSoapOut" />
+    <wsdl:operation name="modifySubscribtionEx">
+      <wsdl:input message="tns:modifySubscribtionExSoapIn" />
+      <wsdl:output message="tns:modifySubscribtionExSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="modifyAccountType">
       <wsdl:input message="tns:modifyAccountTypeSoapIn" />
@@ -7102,6 +7050,10 @@
       <wsdl:input message="tns:DeleteCustomerSoapIn" />
       <wsdl:output message="tns:DeleteCustomerSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <wsdl:input message="tns:DeleteCustomerWithForceControlSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerWithForceControlSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <wsdl:input message="tns:DeleteCustomerByCustomerNumberSoapIn" />
       <wsdl:output message="tns:DeleteCustomerByCustomerNumberSoapOut" />
@@ -7214,10 +7166,6 @@
       <wsdl:input message="tns:AdjustCounterBalanceSoapIn" />
       <wsdl:output message="tns:AdjustCounterBalanceSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <wsdl:input message="tns:SendTestEmailSoapIn" />
-      <wsdl:output message="tns:SendTestEmailSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="AdjustCounterValueByServiceKey">
       <wsdl:input message="tns:AdjustCounterValueByServiceKeySoapIn" />
       <wsdl:output message="tns:AdjustCounterValueByServiceKeySoapOut" />
@@ -7249,6 +7197,10 @@
     <wsdl:operation name="GetCustomerData">
       <wsdl:input message="tns:GetCustomerDataSoapIn" />
       <wsdl:output message="tns:GetCustomerDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <wsdl:input message="tns:GetCustomerSummarySoapIn" />
+      <wsdl:output message="tns:GetCustomerSummarySoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetSubscribtionData">
       <wsdl:input message="tns:GetSubscribtionDataSoapIn" />
@@ -7317,10 +7269,6 @@
     <wsdl:operation name="modifyCounterByAccountNo">
       <wsdl:input message="tns:modifyCounterByAccountNoSoapIn" />
       <wsdl:output message="tns:modifyCounterByAccountNoSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <wsdl:input message="tns:modifySubscribtionExSoapIn" />
-      <wsdl:output message="tns:modifySubscribtionExSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NobillCallsSoap" type="tns:NobillCallsSoap">
@@ -7622,26 +7570,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <soap:operation soapAction="http://tempuri.org/CallBarringList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <soap:operation soapAction="http://tempuri.org/CallBarring" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <soap:operation soapAction="http://tempuri.org/CallUnBarring" style="document" />
+    <wsdl:operation name="modifySubscribtionEx">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9080,6 +9010,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerWithForceControl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <soap:operation soapAction="http://tempuri.org/DeleteCustomerByCustomerNumber" style="document" />
       <wsdl:input>
@@ -9332,15 +9271,6 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <soap:operation soapAction="http://tempuri.org/SendTestEmail" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="AdjustCounterValueByServiceKey">
       <soap:operation soapAction="http://tempuri.org/AdjustCounterValueByServiceKey" style="document" />
       <wsdl:input>
@@ -9406,6 +9336,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerData">
       <soap:operation soapAction="http://tempuri.org/GetCustomerData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerSummary" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9559,15 +9498,6 @@
     </wsdl:operation>
     <wsdl:operation name="modifyCounterByAccountNo">
       <soap:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <soap:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9875,26 +9805,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <soap12:operation soapAction="http://tempuri.org/CallBarringList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <soap12:operation soapAction="http://tempuri.org/CallBarring" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <soap12:operation soapAction="http://tempuri.org/CallUnBarring" style="document" />
+    <wsdl:operation name="modifySubscribtionEx">
+      <soap12:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -11333,6 +11245,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <soap12:operation soapAction="http://tempuri.org/DeleteCustomerWithForceControl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <soap12:operation soapAction="http://tempuri.org/DeleteCustomerByCustomerNumber" style="document" />
       <wsdl:input>
@@ -11585,15 +11506,6 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <soap12:operation soapAction="http://tempuri.org/SendTestEmail" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="AdjustCounterValueByServiceKey">
       <soap12:operation soapAction="http://tempuri.org/AdjustCounterValueByServiceKey" style="document" />
       <wsdl:input>
@@ -11659,6 +11571,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerData">
       <soap12:operation soapAction="http://tempuri.org/GetCustomerData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerSummary" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -11819,22 +11740,13 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <soap12:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
+      <soap:address location="http://nobill-integration-seta.apps-preprod.virginkuwait.local/services/nobill" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
+      <soap12:address location="http://nobill-integration-seta.apps-preprod.virginkuwait.local/services/nobill" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

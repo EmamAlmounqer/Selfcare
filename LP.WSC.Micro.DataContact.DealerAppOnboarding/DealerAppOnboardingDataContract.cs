@@ -56,6 +56,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public Nullable<System.DateTime> ExpiryDate { set; get; }
         public string PACINumber { get; set; }
         public string ContactNumber { get; set; }
+        [DataMember]
+        public List<UserIdentityImage> UserIdentityImages { get; set; }
+        
     }
 
     [Serializable]
@@ -63,13 +66,24 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
     public enum IdType
     {
         [EnumMember]
-        Passport = 1,
+        CivilID = 1,
         [EnumMember]
-        CivilID = 2,
+        Passport = 2,
         [EnumMember]
-        GCCId = 3
+        GCCId = 3,
+        [EnumMember]
+        Bedon = 4
     }
 
+    [Serializable]
+    [DataContract]
+    public class UserIdentityImage
+    {
+        [DataMember]
+        public string Image { get; set; }
+        [DataMember]
+        public string ImageType { get; set; }
+    }
     public class CustomerAddress
     {
         public int GovernorateID { get; set; }
@@ -80,7 +94,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public string Building { get; set; }
         public string Floor { get; set; }
         public string Direction { get; set; }
-        
+
     }
 
     [Serializable]
@@ -547,6 +561,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [DataMember]
         public int eNETTransactionCode { get; set; }
+
+        [DataMember]
+        public bool HasLostSIM { get; set; }
     }
 
 
@@ -715,6 +732,22 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         Accepted = 5,
         [EnumMember]
         Submitted = 6,
+
+        [EnumMember]
+        SendSMS = 7,
+
+        [EnumMember]
+        SMSReceived = 8,
+
+        [EnumMember]
+        SMSNotReceived = 9,
+
+        [EnumMember]
+        ActivationFailed = 10,
+
+        [EnumMember]
+        MNPDonePendingActivation = 11,
+
 
     }
 
@@ -901,5 +934,13 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         PACI = 2,
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class simResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsQSA { get; set; }
+    }
 
 }

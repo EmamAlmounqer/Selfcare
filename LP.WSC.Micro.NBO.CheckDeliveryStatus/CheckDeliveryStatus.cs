@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                                 {
                                     if (TrackInformationResponseobj.driver_location_details == null)
                                     {
-                                        TrackInformationResponseobj.driver_location_details = new DeliveryCommunicator.DriverLocationDetails();
+                                        TrackInformationResponseobj.driver_location_details = new IDeliveryCommunicator.DriverLocationDetails();
                                     }
                                     status = new DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
                                     UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, TrackInformationResponseobj.eta, false);

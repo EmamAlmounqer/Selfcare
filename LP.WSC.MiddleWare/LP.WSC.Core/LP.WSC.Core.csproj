@@ -1,0 +1,1405 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{31E06681-30A3-422C-8760-B9EF7EF49947}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LP.WSC.Core</RootNamespace>
+    <AssemblyName>LP.WSC.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>0</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|AnyCPU'">
+    <OutputPath>bin\KWA_UAT\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_UAT|x86'">
+    <OutputPath>bin\x86\KWA_UAT\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|AnyCPU'">
+    <OutputPath>bin\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod|x86'">
+    <OutputPath>bin\x86\KWA_Prod\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|AnyCPU'">
+    <OutputPath>bin\KWA_Prod_2\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|x86'">
+    <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="aspsnippets.facebookapi">
+      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
+    </Reference>
+    <Reference Include="ASPSnippets.GoogleAPI">
+      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Facebook">
+      <HintPath>..\External\Dlls\Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
+    </Reference>
+    <Reference Include="Mandrill, Version=2.2.12.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Mandrill.2.2.12.0\lib\net45\Mandrill.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ServiceModel.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt">
+      <HintPath>..\External\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activation" />
+    <Reference Include="System.ServiceModel.Channels" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApiControllerMaster.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="CRMIntegration\CRMContract.cs" />
+    <Compile Include="CRMIntegration\CRMWrapper.cs" />
+    <Compile Include="DMSIntegration\DMSContract.cs" />
+    <Compile Include="DMSIntegration\DMSWrapper.cs" />
+    <Compile Include="eNETIntegration\eNETContract.cs" />
+    <Compile Include="eNETIntegration\eNetWrapper.cs" />
+    <Compile Include="General\BaseSwaggerConfig.cs" />
+    <Compile Include="General\CustomExceptions.cs" />
+    <Compile Include="General\ActionMonitoringModule.cs" />
+    <Compile Include="General\OperationBase.cs" />
+    <Compile Include="General\PaymentGateWayAPIs.cs" />
+    <Compile Include="General\PaymentsManagement.cs" />
+    <Compile Include="General\ResponseCodes.cs" />
+    <Compile Include="General\ReturnResponse.cs" />
+    <Compile Include="General\WSCExtensions.cs" />
+    <Compile Include="Integration\CheckBlackList.cs" />
+    <Compile Include="Integration\CAS-ServicesIntegration.cs" />
+    <Compile Include="Integration\IntegrationDataContract.cs" />
+    <Compile Include="Logs\CustomerDelivaryErrors.cs">
+      <DependentUpon>LogsModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Logs\Log.cs">
+      <DependentUpon>LogsModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Logs\Logs.cs" />
+    <Compile Include="Logs\LogsModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LogsModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Logs\LogsModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LogsModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Logs\LogsModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LogsModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="MNPIntegration\MNPContract.cs" />
+    <Compile Include="MNPIntegration\MNPWrapper.cs" />
+    <Compile Include="MNPValidation\MNPValidation.cs" />
+    <Compile Include="NotificationIntegration\NotificationContract.cs" />
+    <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
+    <Compile Include="PlanServices\PlanServices.cs" />
+    <Compile Include="POPlanServices\POPlanServices.cs" />
+    <Compile Include="POPlanServices\POPlanServicesDataContract.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SecurityManagement\BasicAuthenticationHostFactory.cs" />
+    <Compile Include="SecurityManagement\DeviceWithSessionBinding .cs" />
+    <Compile Include="SecurityManagement\CommonSecurity.cs" />
+    <Compile Include="SecurityManagement\ConfigurationEncryptor.cs" />
+    <Compile Include="SecurityManagement\CustomMembershipProvider.cs" />
+    <Compile Include="SecurityManagement\RijndaelManagedEncryption.cs" />
+    <Compile Include="Service References\ActvationService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CASService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CommitReservation\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\DeliveryCommunicator\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ExtendedService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ExternalProductAPIs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\PlanServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\POPlanServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\PricingServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SaveSelectedPlans\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SendEmailPRTGAndCriticalError\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\TraccarProxy\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\wsPaymentGateWay\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="SessionsManagement\APISession.cs" />
+    <Compile Include="SessionsManagement\ClientContext.cs" />
+    <Compile Include="SessionsManagement\CommonSession.cs" />
+    <Compile Include="SessionsManagement\CustomDataOperationBehavior.cs" />
+    <Compile Include="SessionsManagement\CustomFilter.cs" />
+    <Compile Include="SessionsManagement\CustomInspectorBehavior.cs" />
+    <Compile Include="SessionsManagement\CustomInspectorBehaviorExtension.cs" />
+    <Compile Include="SessionsManagement\DicCollection.cs" />
+    <Compile Include="SessionsManagement\NotificationContract.cs" />
+    <Compile Include="SessionsManagement\ParameterInspection.cs" />
+    <Compile Include="SessionsManagement\VMKSAAuthentication.cs" />
+    <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemContract.cs" />
+    <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemWrapper.cs" />
+    <Compile Include="Utilites\CommonUtilites.cs" />
+    <Compile Include="Utilites\DeepLinkingGeneration.cs" />
+    <Compile Include="Utilites\NotificationIntegration.cs" />
+    <Compile Include="ValidateVanityNumberWithPlans.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
+      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
+      <Name>LP.Core.Utilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
+      <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
+      <Name>VMSA.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataContracts\LP.WSC.DataContracts.csproj">
+      <Project>{50c844d6-c547-4863-8bb6-4b629b58acf5}</Project>
+      <Name>LP.WSC.DataContracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
+      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
+      <Name>SocialMediaProxy</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
+      <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>
+      <Name>WCF.Validation.Engine</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <EntityDeploy Include="Logs\LogsModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>LogsModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Logs\LogsModel.edmx.diagram">
+      <DependentUpon>LogsModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationInfo.datasource" />
+    <None Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
+    <None Include="Service References\ActvationService\ActivationService.wsdl" />
+    <None Include="Service References\ActvationService\ActivationService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\ActivationService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivateVASCOCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivateVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivateVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.BatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ChangeOfOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CheckCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CommissionReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CountryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CustomerSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DealerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DeliveryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DeliveryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ErrorLog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.GenderContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.GetVASCOActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.GetVirginKitStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.IdTypeContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.IdVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.IMSIStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.RequesterClass.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.RollbackActivationByFormResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.RollbackOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.UmrahBatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.UmrahOperationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ValidateUpateIdentityMasterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VanityRatePlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VASCOActivationDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VerifyCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VerifyVirginCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VerifyVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.VirginKitStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM.wsdl" />
+    <None Include="Service References\CASService\ActivationSIM.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM1.wsdl" />
+    <None Include="Service References\CASService\ActivationSIM1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM611.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM613.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM66.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM69.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\ActivationSIM9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivateIMSIRangeForDummyIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivateTestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivationReportCountersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivationSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.BusinessBaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.CustomerInformationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.CustomerMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.DealerActivationListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.IDVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.NumberChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.SIMActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.TerminateCASSubscriptionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.TerminateSubscriptionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.UpdateIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.UserDetailsMatchedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.UserDetailsMatchingResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ValidationSIMNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.VideoVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CommitReservation\CommitReservation.wsdl" />
+    <None Include="Service References\CommitReservation\CommitReservation.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CommitReservation\CommitReservation1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CommitReservation\CommitReservation2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CommitReservation\CommitReservation3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CommitReservation\CommitReservation4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CommitReservation\LP.WSC.Core.CommitReservation.CommitResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CommitReservation\SCCommitReservation.wsdl" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.BookingsResponse11.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.ProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.ResponseResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.TimeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService.wsdl" />
+    <None Include="Service References\ExtendedService\ExtendedService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.Core.ExtendedService.CustomerRequest.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.wsdl" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ConfigurationItem.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Country.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Feature.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Plugin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.PluginInstance.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Product.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ServiceChargingType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ServiceType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Zone.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\Arrays.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.ContentSubscriptionStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CustomerRoamingSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CustomerSubscriptionInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.MGMDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PaymentHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanPricePerProduct.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanShareSetting.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingEligibilityDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSuspensionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SharedPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SRECustomerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SubscriptionActionHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.TransferDenominiationHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\PlanService.wsdl" />
+    <None Include="Service References\PlanServices\PlanService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService1.wsdl" />
+    <None Include="Service References\PlanServices\PlanService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService2.wsdl" />
+    <None Include="Service References\PlanServices\PlanService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\service.wsdl" />
+    <None Include="Service References\PlanServices\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\System.Collections.Generic.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\Virgin.SRE.Common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\Virgin.SRE.DataTypes.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Arrays.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Arrays1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Arrays3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerRoamingSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.EligibileContentServices.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.MGMDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PaymentHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanPricePerProduct.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanShareSetting.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSuspensionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.RetryRenewSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SharedPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SRECustomerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionActionHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.TransferDenominiationHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService1.wsdl" />
+    <None Include="Service References\POPlanServices\PlanService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService61.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService62.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService63.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService64.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService65.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service.wsdl" />
+    <None Include="Service References\POPlanServices\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service1.wsdl" />
+    <None Include="Service References\POPlanServices\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service3.wsdl" />
+    <None Include="Service References\POPlanServices\service3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.GetEventPaymentDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.GetPlanPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices.wsdl" />
+    <None Include="Service References\PricingServices\PricingServices.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\LP.WSC.Core.SaveSelectedPlans.SavedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\LP.WSC.Core.SaveSelectedPlans.SaveSelectedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.wsdl" />
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SCSaveSelectedPlans.wsdl" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.wsdl" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError31.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError32.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.ActivateLocatorDeviceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.BaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.Device.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.User.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\Service.wsdl" />
+    <None Include="Service References\TraccarProxy\Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TraccarProxy\Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TraccarProxy\Service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.InstalmentDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentTransaction.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentTransactionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PublicKeyDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.Requestor.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.VoucherInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ActvationService\" />
+    <WCFMetadataStorage Include="Service References\CASService\" />
+    <WCFMetadataStorage Include="Service References\CommitReservation\" />
+    <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
+    <WCFMetadataStorage Include="Service References\ExtendedService\" />
+    <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
+    <WCFMetadataStorage Include="Service References\PlanServices\" />
+    <WCFMetadataStorage Include="Service References\POPlanServices\" />
+    <WCFMetadataStorage Include="Service References\PricingServices\" />
+    <WCFMetadataStorage Include="Service References\SaveSelectedPlans\" />
+    <WCFMetadataStorage Include="Service References\SendEmailPRTGAndCriticalError\" />
+    <WCFMetadataStorage Include="Service References\TraccarProxy\" />
+    <WCFMetadataStorage Include="Service References\wsPaymentGateWay\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DeliveryCommunicator\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DeliveryCommunicator\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CASService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CASService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CASService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Logs\LogsModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>LogsModel.edmx</DependentUpon>
+      <LastGenOutput>LogsModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Logs\LogsModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>LogsModel.edmx</DependentUpon>
+      <LastGenOutput>LogsModel.cs</LastGenOutput>
+    </Content>
+    <None Include="Service References\PlanServices\PlanService1.disco" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
+    <None Include="Service References\PlanServices\PlanService.disco" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
+    <None Include="Service References\POPlanServices\PlanService1.disco" />
+    <None Include="Service References\POPlanServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\POPlanServices\configuration.svcinfo" />
+    <None Include="Service References\POPlanServices\configuration91.svcinfo" />
+    <None Include="Service References\ActvationService\ActivationService.disco" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\configuration.svcinfo" />
+    <None Include="Service References\wsPaymentGateWay\configuration91.svcinfo" />
+    <None Include="Service References\PlanServices\PlanService.disco" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
+    <None Include="Service References\POPlanServices\PlanService1.disco" />
+    <None Include="Service References\POPlanServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\POPlanServices\configuration.svcinfo" />
+    <None Include="Service References\POPlanServices\configuration91.svcinfo" />
+    <None Include="Service References\ActvationService\ActivationService.disco" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
+    <None Include="Service References\TraccarProxy\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\TraccarProxy\configuration.svcinfo" />
+    <None Include="Service References\TraccarProxy\configuration91.svcinfo" />
+    <None Include="Service References\TraccarProxy\Service.disco" />
+    <None Include="Service References\ActvationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ActvationService\configuration.svcinfo" />
+    <None Include="Service References\ActvationService\configuration91.svcinfo" />
+    <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
+    <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
+    <None Include="Service References\SaveSelectedPlans\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\configuration.svcinfo" />
+    <None Include="Service References\SaveSelectedPlans\configuration91.svcinfo" />
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.disco" />
+    <None Include="Service References\ExtendedService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ExtendedService\configuration.svcinfo" />
+    <None Include="Service References\ExtendedService\configuration91.svcinfo" />
+    <None Include="Service References\ExtendedService\ExtendedService.disco" />
+    <None Include="Service References\CommitReservation\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\CommitReservation\configuration.svcinfo" />
+    <None Include="Service References\CommitReservation\configuration91.svcinfo" />
+    <None Include="Service References\CommitReservation\CommitReservation.disco" />
+    <None Include="Service References\PricingServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\PricingServices\configuration.svcinfo" />
+    <None Include="Service References\PricingServices\configuration91.svcinfo" />
+    <None Include="Service References\PlanServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\PlanServices\configuration.svcinfo" />
+    <None Include="Service References\PlanServices\configuration91.svcinfo" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SendEmailPRTGAndCriticalError\configuration.svcinfo" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\configuration91.svcinfo" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

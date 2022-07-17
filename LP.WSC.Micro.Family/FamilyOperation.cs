@@ -130,10 +130,10 @@ namespace LP.WSC.Micro.Family
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
                                                                                                           // var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
                     var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
-                    if (FatherRegistration.ProductCode == null)
-                    {
-                        FatherRegistration.ProductCode = "1";
-                    }
+                    //if (FatherRegistration.ProductCode == null)
+                    //{
+                    //    FatherRegistration.ProductCode = "1";
+                    //}
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
@@ -950,7 +950,12 @@ namespace LP.WSC.Micro.Family
 
                 if (UIProcess.ToLower() == "family")
                 {
-                    productcodes = new List<string> { "1", "2" };
+                    POPlanServices POClient = new POPlanServices();
+                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());// waiting change for sub account
+                    //productcodes = new List<string> { "1", "2" };
+                    //productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+
                 }
                 else
                 {
@@ -1718,7 +1723,7 @@ namespace LP.WSC.Micro.Family
                                 {
                                     esimDetails.IsValid = false;
                                 }
-                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId &&  x.BookedNumberId == null).ToList();
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == null).ToList();
                                 if (Customeroffers != null)
                                 {
                                     foreach (var Customeroffer in Customeroffers)
@@ -1739,7 +1744,7 @@ namespace LP.WSC.Micro.Family
                                 {
                                     if (oPlanDetails != null)
                                         db.UserSelectedPlan.Remove(oPlanDetails);
-                                    
+
 
                                     ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
                                     if (esimDetails != null)
@@ -1747,7 +1752,7 @@ namespace LP.WSC.Micro.Family
                                         esimDetails.IsValid = false;
                                     }
 
-                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId== PendingCustomer.BookedNumberId).ToList();
+                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == PendingCustomer.BookedNumberId).ToList();
                                     if (Customeroffers != null)
                                     {
                                         foreach (var Customeroffer in Customeroffers)
@@ -1821,9 +1826,9 @@ namespace LP.WSC.Micro.Family
                                 {
                                     foreach (var Customeroffer in Customeroffers)
                                     {
-                                        
-                                            db.CustomersOffers.Remove(Customeroffer);
-                                       
+
+                                        db.CustomersOffers.Remove(Customeroffer);
+
                                     }
                                 }
                                 PendingCustomer.Registration.Email = "";
@@ -1833,7 +1838,7 @@ namespace LP.WSC.Micro.Family
 
                         }
 
-                        if(PendingCustomer!=null)
+                        if (PendingCustomer != null)
                         {
                             db.CustomerAgeRange.Remove(PendingCustomer);
                         }
@@ -2109,6 +2114,7 @@ namespace LP.WSC.Micro.Family
             oUserSelectedPlan.CreationDate = DateTime.Now;
             oUserSelectedPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
             oUserSelectedPlan.PromotionIDs = PromotionCodes;
+            //oUserSelectedPlan.ProductCode = productCode;
         }
 
         internal class APIResponse

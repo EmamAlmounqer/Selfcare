@@ -203,7 +203,7 @@ namespace LP.WSC.Micro.Extras
 
                         if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                         {
-                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                             userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                             userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                             {
@@ -215,7 +215,7 @@ namespace LP.WSC.Micro.Extras
                         }
                         else
                         {
-                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                             userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                             userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                             {
@@ -239,7 +239,7 @@ namespace LP.WSC.Micro.Extras
 
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Extras
 
                             else
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -278,7 +278,7 @@ namespace LP.WSC.Micro.Extras
 
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -291,7 +291,7 @@ namespace LP.WSC.Micro.Extras
 
                             else
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -317,7 +317,7 @@ namespace LP.WSC.Micro.Extras
 
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.Extras
 
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
-                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                                 {
@@ -395,7 +395,7 @@ namespace LP.WSC.Micro.Extras
 
                         //if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                         //{
-                        var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                        var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 3, StatusId = 1, BookedNumberId = bookedNumber.ID };
                         userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                         userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                         {
@@ -423,7 +423,7 @@ namespace LP.WSC.Micro.Extras
                     }
                     else if (request.Extras.Select(x => x.Type == "ContentServiceType" && string.IsNullOrEmpty(x.Value)).FirstOrDefault())
                     {
-                        var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 3 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         if (customerAddOns != null)
                         {
                             if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -468,7 +468,7 @@ namespace LP.WSC.Micro.Extras
             {
                 Booked_Numbers BookedNumberDetails = new Booked_Numbers();
                 BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).ToList();
+                var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId &&( p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1).ToList();
 
                 if (lstCustomerAddOns.Count > 0)
                 {
@@ -562,7 +562,7 @@ namespace LP.WSC.Micro.Extras
                     decimal valueBaseAddOnsPrice = 0;
                     if (db.Booked_Numbers.Any(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0))
                         bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0);
-                    List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID.ID)).OrderByDescending(p => p.CreationDate).ToList();
+                    List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID.ID)).OrderByDescending(p => p.CreationDate).ToList();
 
                     if (objSingupAddOns != null && objSingupAddOns.Count > 0)
                     {
@@ -628,8 +628,8 @@ namespace LP.WSC.Micro.Extras
                                 }
 
                                 //}
-                                summary.CostVATex =  priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                                summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                                summary.CostVATex +=  priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                                summary.VATAmount += summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
                                 summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
                             else
@@ -790,7 +790,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "AnghamiTrial" || x.ServiceTypeName == "AnghamiPluse").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -812,7 +812,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "StarzPlayTrial" || x.ServiceTypeName == "StarzPlayPaid").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -834,7 +834,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "OSNPaid" || x.ServiceTypeName == "OSNTrial").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -857,7 +857,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "DiscoveryTrial").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -879,7 +879,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "BluTVTrial").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -901,7 +901,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     List<string> addonValue = db.AddOn.Where(x => x.ServiceTypeName == "UFCPaid").Select(x => x.Value).ToList();
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => addonValue.Contains(x.Value)) != null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
@@ -924,12 +924,35 @@ namespace LP.WSC.Micro.Extras
                     List<string> addonValue = db.AddOn.Where(x => x.Name == "Refill").Select(x => x.Value).ToList();
                     string value = request.Extras.FirstOrDefault(v => v.Type == "Refill").Value;
 
-                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => x.Value== value)!=null);
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => x.Value== value)!=null);
                     if (customerAddOns != null)
                     {
                         if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
                         {
                             db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.Value == value));
+
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
+                        }
+                    }
+                }
+
+                if (request.Extras.Select(x => x.Type.ToLower() == "refill").FirstOrDefault())
+                {
+                    AddOn addonValue = db.AddOn.FirstOrDefault(x => x.Name == "Refill");
+
+                    UserSelectedAddOns customerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && p.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOnID == addonValue.ID) != null);
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                        {
+                            db.UserSelectedAddOnsDetails.Remove(customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.Value == customerAddOns.UserSelectedAddOnsDetails.FirstOrDefault().Value));
 
                             db.UserSelectedAddOns.Remove(customerAddOns);
                             db.SaveChanges();

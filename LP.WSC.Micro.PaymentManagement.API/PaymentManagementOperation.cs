@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                 else if (responceCode == -3)
                     Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                 else
-                    Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
 
                 return Response;
             }

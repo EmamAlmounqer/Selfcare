@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private decimal BonusPercentageTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageTopUp"]);
         private decimal BonusPercentageAutoTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageAutoTopUp"]);
 
-        
+
 
 
 
@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
                     if (objThreshold != null && objThreshold.Amount > 0)
                         PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
-                    else 
+                    else
                         PromoDetails = db.PromotionDenominations.FirstOrDefault();
                     if (objThreshold != null)
                     {
@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     response = 0;
                                     return true;
                                 }
-                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                 if (AllowedRecurringPayment != 0)
                                 {
                                     response = -15;
@@ -268,7 +268,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 if (AutoRechargeStatus == true && Amount != 0)
                                 {
-                                    int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                    int AllowedRecurringPayment = userCreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(userCreditCard.CreditID) : 2;
                                     if (AllowedRecurringPayment != 0)
                                     {
                                         response = -15;
@@ -379,7 +379,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             response = -3;
                             return false;
                         }
-                        int AllowedRecurringPayment = paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID);
+                        int AllowedRecurringPayment = CreditCardInformation.CreditID != 0 ? paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID) : 2;
                         if (AllowedRecurringPayment != 0)
                         {
                             response = -15;
@@ -689,7 +689,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.Automatic_Recharge_From_Card);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Waitingpaymentconfirmation;
                     // if(paymentTypeId == 3)
                     // {
@@ -961,7 +961,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)DataContact.RegisterCCWVerify.RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
@@ -1368,42 +1368,42 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.Where(x=>x.Brand == "Virgin").ToList();
+                Denominations = db.PromotionDenominations.Where(x => x.Brand == "Virgin").ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
                     //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     //{
-                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
-                        //{
+                    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
+                    //{
 
-                            AutoTopUpListDenomination =
+                    AutoTopUpListDenomination =
 
-                                new denomination
-                                {
-                                    Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
+                        new denomination
+                        {
+                            Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
+                            BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
 
-                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-
-
+                            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
 
 
-                                };
 
 
-                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        //}
+                        };
 
 
-                        OneOffDenomination =
-                            new denomination
-                            {
-                                Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
+                    Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                    //}
+
+
+                    OneOffDenomination =
+                        new denomination
+                        {
+                            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
+                            BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                            };
+                        };
 
-                        Results.DenominationsTopUp.Add(OneOffDenomination);
+                    Results.DenominationsTopUp.Add(OneOffDenomination);
 
 
                     //}

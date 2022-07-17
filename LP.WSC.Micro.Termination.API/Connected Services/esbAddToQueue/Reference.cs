@@ -26,6 +26,12 @@ namespace LP.WSC.Micro.Termination.API.esbAddToQueue {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICSesbAddToQueue/AddScheduleAccountTermination", ReplyAction="http://tempuri.org/ICSesbAddToQueue/AddScheduleAccountTerminationResponse")]
         System.Threading.Tasks.Task<bool> AddScheduleAccountTerminationAsync(string email, System.DateTime scheduleDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICSesbAddToQueue/ScheduleRecharge", ReplyAction="http://tempuri.org/ICSesbAddToQueue/ScheduleRechargeResponse")]
+        bool ScheduleRecharge(int thresholdID, System.DateTime scheduleDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICSesbAddToQueue/ScheduleRecharge", ReplyAction="http://tempuri.org/ICSesbAddToQueue/ScheduleRechargeResponse")]
+        System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(int thresholdID, System.DateTime scheduleDate);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -69,6 +75,14 @@ namespace LP.WSC.Micro.Termination.API.esbAddToQueue {
         
         public System.Threading.Tasks.Task<bool> AddScheduleAccountTerminationAsync(string email, System.DateTime scheduleDate) {
             return base.Channel.AddScheduleAccountTerminationAsync(email, scheduleDate);
+        }
+        
+        public bool ScheduleRecharge(int thresholdID, System.DateTime scheduleDate) {
+            return base.Channel.ScheduleRecharge(thresholdID, scheduleDate);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(int thresholdID, System.DateTime scheduleDate) {
+            return base.Channel.ScheduleRechargeAsync(thresholdID, scheduleDate);
         }
     }
 }

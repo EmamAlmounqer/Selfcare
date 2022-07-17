@@ -1,0 +1,679 @@
+{
+    "PreDefinedBundles": [
+        {
+            "PreDefinedBundle": [
+                {
+                    "ID": 26,
+                    "Name": "VMK-BTL-KD7",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 9.978,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 7.000,
+                    "DiscountValue": 2.978,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 7.000,
+                    "OriginalPriceVATExc": 9.978,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "230 GB",
+                            "Type": "DATA",
+                            "Value": 246960619520.0,
+                            "Unit": "bytes",
+                            "PlanID": 11,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "100 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 6000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 12,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 27,
+                    "Name": "VMK-BTL-KD11",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 13.341,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 11.000,
+                    "DiscountValue": 2.341,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 11.000,
+                    "OriginalPriceVATExc": 13.341,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "400 GB",
+                            "Type": "DATA",
+                            "Value": 429496729600.0,
+                            "Unit": "bytes",
+                            "PlanID": 13,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "300 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 18000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 14,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 28,
+                    "Name": "VMK-BTL-KD15",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 16.772,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 15.000,
+                    "DiscountValue": 1.772,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 15.000,
+                    "OriginalPriceVATExc": 16.772,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "650 GB",
+                            "Type": "DATA",
+                            "Value": 697932185600.0,
+                            "Unit": "bytes",
+                            "PlanID": 15,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "600 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 36000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 16,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 29,
+                    "Name": "VMK-BTL-KD19",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 20.647,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 19.000,
+                    "DiscountValue": 1.647,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 19.000,
+                    "OriginalPriceVATExc": 20.647,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "1024 GB",
+                            "Type": "DATA",
+                            "Value": 1099511627776.0,
+                            "Unit": "bytes",
+                            "PlanID": 17,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Unlimited Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": -1.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 18,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                }
+            ],
+            "ProductCode": 1
+        },
+        {
+            "PreDefinedBundle": [
+                {
+                    "ID": 42,
+                    "Name": "VMK-BTL-KD7",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 59.868,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 35.70000,
+                    "DiscountValue": 17.868,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 35.70000,
+                    "OriginalPriceVATExc": 59.868,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "230 GB",
+                            "Type": "DATA",
+                            "Value": 246960619520.0,
+                            "Unit": "bytes",
+                            "PlanID": 11,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "100 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 6000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 12,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 43,
+                    "Name": "VMK-BTL-KD11",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 80.046,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 56.10000,
+                    "DiscountValue": 14.046,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 56.10000,
+                    "OriginalPriceVATExc": 80.046,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "400 GB",
+                            "Type": "DATA",
+                            "Value": 429496729600.0,
+                            "Unit": "bytes",
+                            "PlanID": 13,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "300 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 18000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 14,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 44,
+                    "Name": "VMK-BTL-KD15",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 100.632,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 76.50000,
+                    "DiscountValue": 10.632,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 76.50000,
+                    "OriginalPriceVATExc": 100.632,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "650 GB",
+                            "Type": "DATA",
+                            "Value": 697932185600.0,
+                            "Unit": "bytes",
+                            "PlanID": 15,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "600 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 36000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 16,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 45,
+                    "Name": "VMK-BTL-KD19",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 123.882,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 96.90000,
+                    "DiscountValue": 9.882,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 96.90000,
+                    "OriginalPriceVATExc": 123.882,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "1024 GB",
+                            "Type": "DATA",
+                            "Value": 1099511627776.0,
+                            "Unit": "bytes",
+                            "PlanID": 17,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Unlimited Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": -1.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 18,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                }
+            ],
+            "ProductCode": 3
+        },
+        {
+            "PreDefinedBundle": [
+                {
+                    "ID": 18,
+                    "Name": "VMK-BTL-KD7",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 119.736,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 63.00000,
+                    "DiscountValue": 35.736,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 63.00000,
+                    "OriginalPriceVATExc": 119.736,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "230 GB",
+                            "Type": "DATA",
+                            "Value": 246960619520.0,
+                            "Unit": "bytes",
+                            "PlanID": 11,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "100 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 6000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 12,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 19,
+                    "Name": "VMK-BTL-KD11",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 160.092,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 99.00000,
+                    "DiscountValue": 28.092,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 99.00000,
+                    "OriginalPriceVATExc": 160.092,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "400 GB",
+                            "Type": "DATA",
+                            "Value": 429496729600.0,
+                            "Unit": "bytes",
+                            "PlanID": 13,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "300 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 18000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 14,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 20,
+                    "Name": "VMK-BTL-KD15",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 201.264,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 135.00000,
+                    "DiscountValue": 21.264,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 135.00000,
+                    "OriginalPriceVATExc": 201.264,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "650 GB",
+                            "Type": "DATA",
+                            "Value": 697932185600.0,
+                            "Unit": "bytes",
+                            "PlanID": 15,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "600 Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": 36000000.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 16,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                },
+                {
+                    "ID": 21,
+                    "Name": "VMK-BTL-KD19",
+                    "Validity": "1/1/0001 12:00:00 AM",
+                    "IsPopular": false,
+                    "OriginalPrice": 247.764,
+                    "DiscountPercentage": 0.0,
+                    "DiscountedPrice": 171.00000,
+                    "DiscountValue": 19.764,
+                    "VATPercentage": 0.0,
+                    "DiscountedPriceVATExc": 171.00000,
+                    "OriginalPriceVATExc": 247.764,
+                    "Plan": [
+                        {
+                            "Name": "International PAYG",
+                            "Type": "VOICE-INT",
+                            "Value": 0.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 3,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "1024 GB",
+                            "Type": "DATA",
+                            "Value": 1099511627776.0,
+                            "Unit": "bytes",
+                            "PlanID": 17,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Unlimited Local Min",
+                            "Type": "VOICE-LCL",
+                            "Value": -1.0,
+                            "Unit": "milliseconds",
+                            "PlanID": 18,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "Anghami",
+                            "Type": "ANGHAMI",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 43,
+                            "ChargingType": null
+                        },
+                        {
+                            "Name": "StarzPlay",
+                            "Type": "STARZPLAY",
+                            "Value": 0.0,
+                            "Unit": "bytes",
+                            "PlanID": 44,
+                            "ChargingType": null
+                        }
+                    ]
+                }
+            ],
+            "ProductCode": 4
+        }
+    ]
+}

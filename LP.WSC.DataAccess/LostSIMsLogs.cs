@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         public int Id { get; set; }
         public int BookedNumberId { get; set; }
         public System.DateTime CreationDate { get; set; }
+        public Nullable<bool> IsReplaced { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
     }

@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.DataContract.MNP
     [DataContract]
     public class MNPResponse : ReturnResponse
     {
-       
+
     }
 
     [Serializable]
@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.DataContract.MNP
         [DataMember]
         public List<ListOfOperators> Operators { set; get; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class ListOfOperators : ReturnResponse
@@ -41,15 +41,24 @@ namespace LP.WSC.Micro.DataContract.MNP
 
         [DataMember]
         public string Operator { set; get; }
-        
+
         [DataMember]
         public string SubmitDate { set; get; }
+
+        [DataMember]
+        public bool CanRetry  { set; get; }
+
+        [DataMember]
+        public int Code { set; get; }
+
+        [DataMember]
+        public string Message { set; get; }
     }
     [Serializable]
     [DataContract]
     public class SubmitFormAndVerifyResponse : ReturnResponse
     {
-       
+
     }
 
     [Serializable]
@@ -90,6 +99,21 @@ namespace LP.WSC.Micro.DataContract.MNP
         Accepted = 5,
         [EnumMember]
         Submitted = 6,
+        [EnumMember]
+        SendSMS = 7,
+        [EnumMember]
+        SMSReceived = 8,
+        [EnumMember]
+        SMSNotReceived = 9,
+        [EnumMember]
+        ActivationFailed = 10,
+        [EnumMember]
+        MNPDonePendingActivation = 11,
+        [EnumMember]
+        ActivationReceived = 12,
+        [EnumMember]
+        MNPSubmissionFailed = 13,
+
 
     }
 
@@ -105,7 +129,7 @@ namespace LP.WSC.Micro.DataContract.MNP
         AlreadyCanceled = 3,
         [EnumMember]
         CanNotBeCancel = 4,
-        
+
 
     }
 
@@ -119,7 +143,7 @@ namespace LP.WSC.Micro.DataContract.MNP
         regular = 1,
         [EnumMember]
         family = 2,
-        
+
 
     }
 

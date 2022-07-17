@@ -40,6 +40,7 @@ namespace LP.WSC.Micro.Family.V2
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
+        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         public bool InitialReservation(string Email, string MSISDN, string lang, string process, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -490,7 +491,7 @@ namespace LP.WSC.Micro.Family.V2
             //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
             if (process.ToLower() == "iot")
             {
-                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1&&x.RegId== registration.ID))
+                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == registration.ID))
                 {
                     return responseCode = 14;
                 }
@@ -634,6 +635,7 @@ namespace LP.WSC.Micro.Family.V2
                 booked_numbers.TagName = TageName;
                 //add booked Number Id in user selected plan table 
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                var FatherbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1 && x.IsPrimary);
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
                 List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
@@ -665,6 +667,8 @@ namespace LP.WSC.Micro.Family.V2
                             SimDetails.BookedNumberID = booked_id;
                         UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_id);
+                        BookedNumber.ProductCode = UserPlan.ProductCode;
                         if (Customeroffers != null)
                         {
                             foreach (var Customeroffer in Customeroffers)
@@ -674,6 +678,15 @@ namespace LP.WSC.Micro.Family.V2
                                     Customeroffer.BookedNumberId = booked_id;
                                 }
                             }
+                        }
+                    }
+                    else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
+                    {
+                        oCustomerAgeRange.BookedNumberId = booked_id;
+                        if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
+                        {
+                            if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
+                                UserPlan.BookedNumberId = booked_id;
                         }
                     }
                 }
@@ -728,7 +741,7 @@ namespace LP.WSC.Micro.Family.V2
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     AvailableNumbers AvailableNumber = new AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = DeliveryFees;
@@ -812,7 +825,7 @@ namespace LP.WSC.Micro.Family.V2
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
-                string num = "0" + item.Value.Substring(3);
+                string num = NumPrefix + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
             }
             return AvailableNumbersList;

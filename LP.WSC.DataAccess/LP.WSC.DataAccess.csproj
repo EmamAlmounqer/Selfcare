@@ -145,6 +145,9 @@
     <Compile Include="ActivationModules.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ActivationNumbers_BK.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AddOn.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -152,6 +155,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="AddOnType.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AdvanceCreditFeeLookups.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="AgeRangeLookup.cs">
@@ -194,9 +200,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="BusinessSettings.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CallMeBackHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ChangeNumberLog.cs">
@@ -273,6 +276,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="CRM_LogTransaction.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerAdsConsumption.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -514,6 +520,9 @@
     <Compile Include="MNPStatuses.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="MNP_Details.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ModuleDialogues.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -577,17 +586,17 @@
     <Compile Include="payment.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.Context.tt</DependentUpon>
+      <DependentUpon>Payment.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.cs">
+    <Compile Include="Payment.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.Designer.cs">
+    <Compile Include="Payment.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.edmx</DependentUpon>
+      <DependentUpon>Payment.edmx</DependentUpon>
     </Compile>
     <Compile Include="PaymentBatchTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -596,7 +605,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransaction.cs">
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -622,19 +631,13 @@
     <Compile Include="Preference.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Prepaid20150409.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ProAdsParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProcessFulfuilments.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Product.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductSelling.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductSellingException.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromoCode.cs">
@@ -794,11 +797,11 @@
     <Compile Include="SubscripthionPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -961,12 +964,12 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <EntityDeploy Include="payment.edmx">
+    <EntityDeploy Include="Payment.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>payment.Designer.cs</LastGenOutput>
+      <LastGenOutput>Payment.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="payment.edmx.diagram">
-      <DependentUpon>payment.edmx</DependentUpon>
+    <None Include="Payment.edmx.diagram">
+      <DependentUpon>Payment.edmx</DependentUpon>
     </None>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>
@@ -996,15 +999,15 @@
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
       <LastGenOutput>CreditTransferModel.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.Context.tt">
+    <Content Include="Payment.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.Context.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.tt">
+    <Content Include="Payment.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.cs</LastGenOutput>
     </Content>
     <Content Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

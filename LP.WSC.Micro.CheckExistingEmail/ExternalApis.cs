@@ -66,6 +66,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //private string periodToGetInitialNumbers = System.Configuration.ConfigurationManager.AppSettings["periodToGetInitialNumbers"];
         private static bool EnableEnet = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableEnet"]);
+        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -236,7 +237,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
-                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
+                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && (((p.ProcessID == 1 || p.ProcessID == 3)&& p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -256,7 +257,8 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
-                                SavedPlanResponseObj.ProductCode = bookednumbers?.Registration.ProductCode;
+                                POPlanServices client = new POPlanServices();
+                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
                             }
                             else
                             {
@@ -301,7 +303,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (saveplan.PromotionIDs != null)
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -332,7 +334,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
-                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
+                                    if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                     {
                                         PromotionIDs Promotion = new PromotionIDs();
                                         Promotion.PluginCode = promocode.PluginCode;
@@ -456,7 +458,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             SavedPlanResponseObj.ExtrasSummary = new DataContract.Extras.SummaryResult();
                             var priceBaseAddOnsPrice = 0;
-                            var valueBaseAddOnsPrice=0.0m;
+                            var valueBaseAddOnsPrice = 0.0m;
 
 
                             if (SavedPlanResponseObj == null) SavedPlanResponseObj = new SavedPlanResponse();
@@ -464,14 +466,24 @@ namespace LP.WSC.Micro.ExternalApis
 
                             foreach (var extra in extras)
                             {
-                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
-                                 priceBaseAddOnsPrice = 0;
-                                 valueBaseAddOnsPrice = extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price,Ispaid=extra.ServicePaymentId!=null?true: p.AddOn.Price==0?true:false }));
+                                
+                                priceBaseAddOnsPrice = 0;
+
+                               if(extra.ProcessID==3)
+                                {
+                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p =>p.AddOn.Price);
+                                }
+                               else
+                                {
+                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                }
+                               
                             }
 
 
 
-                           
+
 
                             SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                             SavedPlanResponseObj.ExtrasSummary.VATAmount = SavedPlanResponseObj.ExtrasSummary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
@@ -603,7 +615,7 @@ namespace LP.WSC.Micro.ExternalApis
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
-                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan.Ids != null && SavedPlanResponse.Plan != null)
+                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan?.Ids != null && SavedPlanResponse.Plan != null)
                     {
                         if (SavedPlanResponse.Plan != null)
                         {
@@ -681,7 +693,7 @@ namespace LP.WSC.Micro.ExternalApis
                     //    eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
                     //    eNETTransactionCode = res.TransactionId;
                     //}
-
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -716,7 +728,8 @@ namespace LP.WSC.Micro.ExternalApis
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
-                        eNETTransactionCode = eNETTransactionCode
+                        eNETTransactionCode = eNETTransactionCode,
+                        HasLostSIM = hasLostSIM
 
                     };
                     if (bookedNumber.IsEsim)
@@ -1287,6 +1300,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 RandomNumbers.UserIP = "10.10.10.10";
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
+                                RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
                                 responseCode = 0;
@@ -1405,8 +1419,19 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
+                    //----------------Check for change oner Number -----------
+
+                    Booked_Numbers ChangeOwnerNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commitToChangeNumber);
+                    if (ChangeOwnerNumber != null)
+                    {
+                        ChangeOwnerNumber.ReservationStatus = (int)ReservationType.commit;
+                    }
+
+                    //------------------------------------------------------------------------------
                     db.SaveChanges();
 
+                    POPlanServices Client = new POPlanServices();
+                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                     try
                     {
                         NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
@@ -1414,15 +1439,17 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     catch (Exception ex) { }
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
-                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    if (POProdact.Any(y => y.ProductCode == Convert.ToInt16(number.ProductCode)) && number.IsPrimary == true)
                     {
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                        var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
                         if (UserBookedNumber != null)
                         {
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(x.ProductCode))))
                         {
                             responseCode = 0;
                             return true;
@@ -1546,16 +1573,25 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
-                    else number.MNPStatusID = (int)eMNPStatus.Submitted;
+                    else if (number.MNPStatusID == (int)eMNPStatus.Pending || number.MNPStatusID == 0)
+                    {
+                        number.MNPStatusID = (int)eMNPStatus.Submitted;
+                    }
+
+                    if (number.IsMNP)
+                        number.ActivationState = 2;
 
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
 
                     try
                     {
+                        POPlanServices Clinet = new POPlanServices();
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
-                        if (number.ProductCode == "2")
+                        if (POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
                         {
                             Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                             if (AccesDetails != null)
@@ -1725,23 +1761,33 @@ namespace LP.WSC.Micro.ExternalApis
 
                     //------------------------Redeem Extras---------------------------------------------------------------------------------
 
-                    var lstCustomerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
-                    if (lstCustomerAddOns != null)
+                    var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 3 && p.StatusId == 1).ToList();
+                    if (lstCustomerAddOns != null && lstCustomerAddOns.Count!=0)
                     {
-                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 || x.AddOn.Price == 0)) != null)
+                        
+                        foreach (var  lstCustomerAddOn in lstCustomerAddOns)
                         {
-                            try
+
+
+                            if (lstCustomerAddOn.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 || x.AddOn.Price == 0)) != null)
                             {
-                                List<int> serviceIds = new List<int>();
-                                int serviceId = Convert.ToInt16(lstCustomerAddOns.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
-                                serviceIds.Add(serviceId);
-                                POPlanServices client = new POPlanServices();
-                                List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                                try
+                                {
+                                    List<int> serviceIds = new List<int>();
+                                    int serviceId = Convert.ToInt16(lstCustomerAddOn.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
+                                    serviceIds.Add(serviceId);
+                                    POPlanServices client = new POPlanServices();
+                                    List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+
+
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex );
+                                    //LP.WSC.Core.Logs.Logs.Error(ex, "Exception while calling Subscribe Api for Extras in Redeemnumber Api");
+                                    //return true;
+                                };
                             }
-                            catch
-                            {
-                                return true;
-                            };
                         }
                     }
 
@@ -1769,7 +1815,7 @@ namespace LP.WSC.Micro.ExternalApis
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     DataContact.ExternalApis.AvailableNumbers AvailableNumber = new DataContact.ExternalApis.AvailableNumbers();
-                    string num = "0" + numberArr[0].Substring(3);
+                    string num = NumPrefix + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = "0";
@@ -2579,12 +2625,19 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (bookedNumber.BookingStatus == 1)
                         {
-                            var casService = new Core.Integration.CAS_ServicesIntegration();
-                            var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
-                            if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
+                            try
                             {
-                                responseCode = -2;
-                                return false;
+                                var casService = new Core.Integration.CAS_ServicesIntegration();
+                                var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
+                                if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
+                                {
+                                    responseCode = -2;
+                                    return false;
+                                }
+                            }
+                            catch (Exception e)
+                            {
+
                             }
                         }
                         else
@@ -6051,9 +6104,13 @@ namespace LP.WSC.Micro.ExternalApis
                         Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { MSISDN = new List<string> { MSISDN }, OperationType = "UNREGISTER" }));
                     }
                     catch (Exception ex) { }
+                    POPlanServices Client = new POPlanServices();
+                    var PORegularProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                    var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                    var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
 
                     //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
-                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    if (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)) && number.IsPrimary == true)
                     {
 
                         Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
@@ -6061,8 +6118,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             cRMAccountId = UserDetails.AccountNumber;
                         }
-
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && PORegularProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
 
                         if (UserBookedNumber != null)
                         {
@@ -6081,7 +6137,7 @@ namespace LP.WSC.Micro.ExternalApis
                             db.SaveChanges();
 
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "3"))
+                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode))))
                         {
                             ChangeOwnerHistory ChageOwnerDetails = new ChangeOwnerHistory();
                             ChageOwnerDetails.MSISDN = MSISDN;
@@ -6135,7 +6191,7 @@ namespace LP.WSC.Micro.ExternalApis
                             db.SaveChanges();
                         }
                     }
-                    else if (number.ProductCode == "2")
+                    else if (POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(number.ProductCode)))
                     {
                         Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
                         if (UserDetails != null)
@@ -6229,7 +6285,8 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
-                                SavedPlanResponseObj.ProductCode = bookednumbers?.Registration.ProductCode;
+                                POPlanServices client = new POPlanServices();
+                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
                             }
                             else
                             {
@@ -6274,27 +6331,30 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (saveplan.PromotionIDs != null)
+                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
-                                saveplan.PromotionIDs.Trim();
-                                List<string> promolist = saveplan.PromotionIDs.ToStringList();
-                                foreach (string promo in promolist)
+                                ///saveplan.PromotionIDs.Trim();
+                                if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                 {
-                                    PromotionIDs Promotion = new PromotionIDs();
-                                    string[] strList = promo.Split('_');
-
-                                    List<string> PromoDetailsList = new List<string>();
-                                    for (int i = 0; i < strList.Length; i++)
+                                    List<string> promolist = saveplan.PromotionIDs.ToStringList();
+                                    foreach (string promo in promolist)
                                     {
-                                        PromoDetailsList.Add(strList[i].Trim());
-                                    }
-                                    PromotionRequest promoRequest = new PromotionRequest();
-                                    Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    if (PromoDetailsList.Count > 1)
-                                        Promotion.PluginCode = PromoDetailsList[1];
+                                        PromotionIDs Promotion = new PromotionIDs();
+                                        string[] strList = promo.Split('_');
 
-                                    SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                        List<string> PromoDetailsList = new List<string>();
+                                        for (int i = 0; i < strList.Length; i++)
+                                        {
+                                            PromoDetailsList.Add(strList[i].Trim());
+                                        }
+                                        PromotionRequest promoRequest = new PromotionRequest();
+                                        Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        if (PromoDetailsList.Count > 1)
+                                            Promotion.PluginCode = PromoDetailsList[1];
+
+                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                    }
                                 }
                             }
 
@@ -6489,6 +6549,9 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         //}
 
+                        if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
+                            SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x => x.Value).ToList();
+
                         responseCode = 0;
                         return SavedPlanResponseObj;
                     }
@@ -6504,6 +6567,40 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = -3;
                     return SavedPlanResponseObj;
                 }
+            }
+        }
+
+        public ReservedNumberDetails GetReservedNumberDetails(string MSISDN, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                ReservedNumberDetails reservedNumberDetails = new ReservedNumberDetails();
+                try
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+
+                    if (bookednumber != null)
+                    {
+                        reservedNumberDetails = new ReservedNumberDetails
+                        {
+                            BookingStatus = bookednumber.BookingStatus ?? 0,
+                            IsMNP = bookednumber.IsMNP,
+                            PaymentDate = bookednumber.CommitReservationTime,
+                            ReservationStatus = bookednumber.ReservationStatus ?? 0,
+                            VanityLevel = bookednumber.VanityLevelId ?? 0,
+                        };
+                        responseCode = 0;
+                    }
+                    else
+                        responseCode = -2;
+
+
+                }
+                catch
+                {
+                    responseCode = -29;
+                }
+                return reservedNumberDetails;
             }
         }
     }

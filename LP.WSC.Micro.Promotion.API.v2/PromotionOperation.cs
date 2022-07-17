@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
-                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null);
+                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null,null);
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     };
 
@@ -375,7 +375,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     //-----------------------------------------------------------------------------------------------
                     using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
-                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null);
+                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null,null);
 
                         if (promo != null && promo.PromotionDTO != null)
                         {

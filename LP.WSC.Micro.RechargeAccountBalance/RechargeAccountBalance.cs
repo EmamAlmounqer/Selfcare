@@ -469,16 +469,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                         var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
                                         if (cardInfo.CARDNO != null)
                                         {
-                                            if(!string.IsNullOrEmpty(cardInfo.ExpiryDate))
+                                            if (!string.IsNullOrEmpty(cardInfo.ExpiryDate))
                                             {
                                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
                                             }
                                             else
                                             {
-                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) +  ";;" + servicepayment.PAYID;
+                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";;" + servicepayment.PAYID;
                                             }
-                                            
+
                                         }
                                         else
                                         {
@@ -487,7 +487,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                     }
                                     else
                                     {
-                                         comment = "DEBITCARD;" + servicepayment.PAYID;
+                                        comment = "DEBITCARD;" + servicepayment.PAYID;
                                     }
                                 }
                                 else
@@ -499,7 +499,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 {
                                     if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
                                     {
-                                        onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                        if (onetimerechargebycardlog != null)
+                                            onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
 
                                         db.SaveChanges();
                                         return true;

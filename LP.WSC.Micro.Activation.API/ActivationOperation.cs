@@ -1486,8 +1486,9 @@ namespace LP.WSC.Micro.Activation.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-
-                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                //Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                //Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && /*(*//*(*/x.ReservationStatus == 3 && x.BookingStatus == 0/*)*/ /*|| (x.ReservationStatus == 1)*//*)*/ && x.BookingExpiryDate >= DateTime.Now);
+                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
 
                 CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
 
@@ -1500,7 +1501,8 @@ namespace LP.WSC.Micro.Activation.API
                             requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return requestActivation;
                         }
-                        //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                        //string absherTo
+                        //ken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                         var CheckIdentity = CheckUserIdentity(regId);
 
                         if (/*absherToken != ""*/ CheckIdentity.Response.IsSuccess == true && CheckIdentity.Response.Code == 8)
@@ -1535,12 +1537,20 @@ namespace LP.WSC.Micro.Activation.API
                                     if (isPlansPaid)
                                     {
                                         UserCommitNumber.ActivationState = 1;
+
                                         db.SaveChanges();
 
                                         absherToken = CheckIdentity.AbsherToken;
 
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        if (UserCommitNumber.IsMNP)
+                                        {
+                                            UserCommitNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                            UserCommitNumber.ActivationState = 1;
+                                        }
+                                        db.SaveChanges();
                                         return requestActivation;
                                     }
                                     else
@@ -1584,83 +1594,91 @@ namespace LP.WSC.Micro.Activation.API
                     return requestActivation;
                 }
             }
-
         }
+
+
+
 
         public void ActivationServiceClient(Registration UserRegistrationDetails, CustomerEligibililty customerEligibililtyDetails, Booked_Numbers UserCommitNumber, string absherToken, bool isESIM, string userIMSI, int regId)
         {
-            RequestActivation requestActivation = new RequestActivation();
-            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            try
             {
-                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                client.ClientCredentials.UserName.UserName = _activationUsername;
-                client.ClientCredentials.UserName.Password = _activationPassword;
-
-                ActivationService.EngineLanguage language;
-                string lang = HttpClientContext.Get("Lang").ToLower();
-                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
-                else language = ActivationService.EngineLanguage.Local;
-                var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
+                RequestActivation requestActivation = new RequestActivation();
+                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                 {
-                    Email = UserRegistrationDetails.Email,
-                    ParentCRMAccountId = UserRegistrationDetails.AccountNumber,
-                    Process = ActivationService.SelfActivationProcess.Normal,
-                    IDNumber = customerEligibililtyDetails.IDNumber,
-                    IDTypeCode = customerEligibililtyDetails.IDType,
-                    CountryCode = customerEligibililtyDetails.NationalityID,
-                    MSISDN = UserCommitNumber.BookedNumber,
-                    IAMToken = absherToken,
-                    IsESIMActivation = isESIM,
-                    Brand = ActivationService.BrandsEnum.Virgin,
-                    CityID = Convert.ToInt32(customerEligibililtyDetails.CityID),
-                    Address = string.Empty,
-                    RatePlan = ratePlan,
-                    IsDefaultSubscription = true,
-                    Language = language,
-                    KitID = userIMSI ?? null,
-                    MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+
+                    ActivationService.EngineLanguage language;
+                    string lang = HttpClientContext.Get("Lang").ToLower();
+                    if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                    else language = ActivationService.EngineLanguage.Local;
+                    var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                     {
-                        ContactNumber = UserCommitNumber.MNPContactNumber,
+                        Email = UserRegistrationDetails.Email,
+                        ParentCRMAccountId = UserRegistrationDetails.AccountNumber,
+                        Process = ActivationService.SelfActivationProcess.Normal,
+                        IDNumber = customerEligibililtyDetails.IDNumber,
+                        IDTypeCode = customerEligibililtyDetails.IDType,
+                        CountryCode = customerEligibililtyDetails.NationalityID,
                         MSISDN = UserCommitNumber.BookedNumber,
-                        OperatorID = UserCommitNumber.OperatorId ?? 0,
-                        IsPortIn = true
-                    } : new ActivationService.MNPPortIn()
-                });
-
-                using (WSCEntities db = new WSCEntities())
-                {
-                    if (Results.IsSuccess == true)
-                    {
-                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        if (BookedNumber != null)
+                        IAMToken = absherToken,
+                        IsESIMActivation = isESIM,
+                        Brand = ActivationService.BrandsEnum.Virgin,
+                        CityID = Convert.ToInt32(customerEligibililtyDetails.CityID),
+                        Address = string.Empty,
+                        RatePlan = ratePlan,
+                        IsDefaultSubscription = true,
+                        Language = language,
+                        KitID = userIMSI ?? null,
+                        MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                         {
-                            try
+                            ContactNumber = UserCommitNumber.MNPContactNumber,
+                            MSISDN = UserCommitNumber.BookedNumber,
+                            OperatorID = UserCommitNumber.OperatorId ?? 0,
+                            IsPortIn = true
+                        } : new ActivationService.MNPPortIn()
+                    });
+
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        if (Results.IsSuccess == true)
+                        {
+                            var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                            if (BookedNumber != null)
                             {
-
-                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistrationDetails.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = isESIM ? "eSIM" : "normal SIM" });
+                                try
+                                {
+                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistrationDetails.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = isESIM ? "eSIM" : "normal SIM" });
+                                }
+                                catch { };
+                                if (!BookedNumber.IsMNP)
+                                    BookedNumber.ActivationState = 2;
+                                //else
+                                //{
+                                //    BookedNumber.ActivationState = 1;
+                                //    BookedNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                //}
+                                if (absherToken != null)
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                db.SaveChanges();
                             }
-                            catch { };
-
-                            BookedNumber.ActivationState = 2;
-                            if (absherToken != null)
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
-                            db.SaveChanges();
                         }
-                    }
-                    else
-                    {
-                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        if (BookedNumber != null)
+                        else
                         {
-                            BookedNumber.ActivationState = 3;
-                            if (absherToken != null)
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
-                            db.SaveChanges();
-                            requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
-                            LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
+                            var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                            if (BookedNumber != null)
+                            {
+                                BookedNumber.ActivationState = 3;
+                                if (absherToken != null)
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                db.SaveChanges();
+                                requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
+                                LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
+                            }
                         }
-
 
 
 
@@ -1670,6 +1688,11 @@ namespace LP.WSC.Micro.Activation.API
                     }
 
                 }
+            }
+            catch (Exception e)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + e /*+ "" + "ResponseCode=" + requestActivation.Response.Code*/, null);
             }
         }
 

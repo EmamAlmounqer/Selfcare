@@ -41,6 +41,7 @@ namespace LP.WSC.Micro.Login.API
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
+        private string AllowedChannel = ConfigurationManager.AppSettings["AllowedChannel"];
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -103,7 +104,7 @@ namespace LP.WSC.Micro.Login.API
                         {
                             IRestResponse response = null;
                             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], RestSharp.Method.POST);
                             request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                             request.AddHeader("Channelid", ChannelID);
                             request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
@@ -357,13 +358,14 @@ namespace LP.WSC.Micro.Login.API
                         {
                             if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
+                                bool IsCRM_Name = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsCRMname"] ?? "false");
 
                                 UserProfileData.BirthDate = CustomerData.Data.birthdate;
                                 UserProfileData.SpokenLanguage = CustomerData.Data.languagepreference;
                                 UserProfileData.FirstName = CustomerData.Data.firstname;
-                                UserProfileData.LastName = CustomerData.Data.lastname;
+                                UserProfileData.LastName = IsCRM_Name ? "" : CustomerData.Data.lastname; ;
                                 UserProfileData.gender = CustomerData.Data.gender;
-                                UserProfileData.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
+                                UserProfileData.IsUnderRecurringPaymentAge = false;//!string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
                                 if (CustomerData.Data.nationality != null)
                                 {
                                     UserProfileData.nationality = CustomerData.Data.nationality;
@@ -391,6 +393,24 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+
+
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
                         //{
@@ -434,6 +454,7 @@ namespace LP.WSC.Micro.Login.API
                             string lang = (string)HttpClientContext.Get("Lang");
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login", lang: lang)).Start();
+                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = user.CustomerID, LanguagePreference = Lang }));
                             //try
                             //{
                             /*new System.Threading.Tasks.Task(() =>*/
@@ -476,7 +497,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], RestSharp.Method.POST);
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                         request.AddParameter("Email", Email, ParameterType.QueryString);
@@ -669,6 +690,22 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+                        //-------------------ADD New Changes for to check if it is a app login -----------------------------
+
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
                         //{
@@ -899,6 +936,7 @@ namespace LP.WSC.Micro.Login.API
                 //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
@@ -960,7 +998,7 @@ namespace LP.WSC.Micro.Login.API
             //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePasswordMGMTURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], Method.POST);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], RestSharp.Method.POST);
             //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
             request.AddHeader("Loginid", LoginId);
             request.AddHeader("Sectokn", SecTokn);
@@ -1976,7 +2014,7 @@ namespace LP.WSC.Micro.Login.API
                     }
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], Method.POST);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], RestSharp.Method.POST);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                     request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                     request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));

@@ -5,10 +5,10 @@ using System.Web;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.NBO.CommitReservation;
-using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
+using LP.WSC.Micro.RegisterCCWVerify.API;
 
 namespace LP.ESBSubscriber
 {
@@ -36,6 +36,13 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment:
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    if (responseCode == 8 || responseCode == 5)
+                        result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.Onboarding:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    if (responseCode == 8 || responseCode == 5)
+                        result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
@@ -53,9 +60,7 @@ namespace LP.ESBSubscriber
                 case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
                     result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
                     break;
-                //case (int)LP.WSC.Core.Utilites.Services.NumbeChangeFee:
-                //    result = changenumber.ConfirmChangeNumberOnlinePaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
-                //    break;
+                
                 case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge:
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);

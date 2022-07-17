@@ -26,12 +26,16 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
-using LP.WSC.Micro.ExternalApis;
+
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.NBO.DeliveryInformation.API;
 using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Micro.Family.DataContract.PaymentManagement;
+using LP.WSC.Micro.DataContract.Cart;
+using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -56,6 +60,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
         private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
+        private static string _eSBSubscriberURL = ConfigurationManager.AppSettings["ESBSubscriberURL"];
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -102,21 +107,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 ////////////////////////////////////////////////////////Extra Check If the user try to register credit card already registered for him ////////////////////////////////////////////////////////////////////////////////////////////
                 var newCard = paymentgateway.GetSavedCard(ALIAS, eCardBy.Alias);
-                List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive).ToList();
-                if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
-                {
-                    foreach (var creditcard in RegisterdCreditCard)
-                    {
-                        var CurrentCard = paymentgateway.GetCreditCardInfo(creditcard.CreditID);
+                List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive && p.CreditID != 0).ToList();
+                //if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
+                //{
+                //    foreach (var creditcard in RegisterdCreditCard)
+                //    {
+                //        var CurrentCard = paymentgateway.GetCreditCardInfo(creditcard.CreditID);
 
-                        if (CurrentCard.CARDNO == newCard.CARDNO && newCard.ExpiryDate == CurrentCard.ExpiryDate)
-                        {
+                //        if (CurrentCard.CARDNO == newCard.CARDNO && newCard.ExpiryDate == CurrentCard.ExpiryDate)
+                //        {
 
-                            responseCode = ResponseCode.Thecardisalreadyinuse;
-                            return CreditCard;
-                        }
-                    }
-                }
+                //            responseCode = ResponseCode.Thecardisalreadyinuse;
+                //            return CreditCard;
+                //        }
+                //    }
+                //}
                 //-------------------------------------------------------------------------------------------------------------------------------------------------
                 UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID != 0 /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;
@@ -144,7 +149,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.PaymentError;
                         HttpClientContext.Add("ResponseCode", "PaymentError");
                     }
-                    if (Convert.ToInt32(paymentresponse.STATUS) == 0)
+                    if ((Convert.ToInt32(paymentresponse.STATUS) == 0) || (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0")))
                     {
                         var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
                         if (CardInfo != null)
@@ -178,7 +183,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -364,6 +369,38 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
+                    //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true)
+                        {
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return CreditCard;
+                        }
+
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+
+                            if (payment.StatusID == 3)
+                            {
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return CreditCard;
+
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                return CreditCard;
+                            }
+
+                        }
+                    }
+
+                    //----------------------------------------------------------------------------------------------------------
                     CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
@@ -391,68 +428,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x?.Key?.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value);
-                    //List<Core.POPlanServices.Service> Services = null;
-                    //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId);
+
                     string plansList = string.Empty;
-
-                    //if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
-                    //{
-                    //    responseCode = ResponseCode.NoPlansSelected;
-                    //    return CreditCard;
-                    //}
-                    //if (number?.VanityLevelId == (int)VanityLevelId.Gold || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Gold))
-                    //{
-                    //    PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
-                    //    if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).SequenceEqual(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
-                    //    {
-                    //        userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
-                    //    }
-                    //    if (number?.PromotionID != null)
-                    //    {
-                    //        number.PromotionID = null;
-                    //        number.IDNumber = null;
-                    //    }
-                    //}
-                    //else if (number?.VanityLevelId == (int)VanityLevelId.Silver || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Silver))
-                    //{
-                    //    PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
-                    //    if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).Equals(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
-                    //    {
-                    //        userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
-                    //    }
-                    //    if (number?.PromotionID != null)
-                    //    {
-                    //        number.PromotionID = null;
-                    //        number.IDNumber = null;
-                    //    }
-                    //}
-                    //db.SaveChanges();
-
-                    //Services = planServices.GetServices(new ServiceRequest { MSISDN = number?.BookedNumber, ProductCode = planServices.GetProductCode(regId) }, out resultCode);
-                    //List<int> PlanIDs = new List<int>();
-                    //amount = GetPlanPrice(regId, Services, userReg.Email, userReg.AccountNumber, out PlanIDs);
-                    //if (amount == -1)
-                    //{
-                    //    responseCode = ResponseCode.FAILED;
-                    //    return CreditCard;
-                    //}
-                    //foreach (int item in PlanIDs.OrderBy(p => p))
-                    //{
-                    //    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
-                    //        plansList += "-";
-                    //    if (Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
-                    //        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA).Name;
-                    //}
-                    //foreach (int item in PlanIDs.OrderBy(p => p))
-                    //{
-                    //    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
-                    //        plansList += "-";
-                    //    if (Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
-                    //        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA).Name;
-                    //}
-                    //HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                    //deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
-                    //string ChannelID = "Android";
 
                     string DeviceID = string.Empty;
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
@@ -462,7 +439,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);
@@ -483,8 +460,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        plansList = summaryResponse.NumberDetails.Cateogry;
-                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        if (summaryResponse.SavedPlans.Count > 0)
+                        {
+                            plansList = summaryResponse.NumberDetails.Cateogry;
+                            plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        }
 
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
@@ -494,7 +474,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
 
                             if (plansCostVatIncluded > 0)
-                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
+                            {
+                                string plansListId = string.Join(",", summaryResponse.SavedPlans[0].Plans.Select(p => p.ID).ToList());
+                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
+                            }
+
                         }
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
                         {
@@ -526,12 +510,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     }
 
-                    //if (PlanIDs.Count == 0 || PlanIDs == null)
-                    //if (!isPlansSelected)
-                    //{
-                    //    responseCode = ResponseCode.NoPlansSelected;
-                    //    return CreditCard;
-                    //}
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
@@ -564,7 +542,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
 
@@ -637,6 +657,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             responseCode = 8;
             bool IsSavedCardId = false;
             PaymentsManagement paymentsManagement = new PaymentsManagement();
+
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
@@ -678,32 +699,39 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding))
                                             {
-                                                if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                if (userselectedplan.IsPlanPaid == false)
+                                                {
+                                                    userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                    userselectedplan.IsPlanPaid = true;
+                                                }
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
 
                                                 //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
-                                                var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == bookednumber.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                                var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == bookednumber.RegId && (p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1).OrderByDescending(p => p.CreationDate).ToList();
                                                 if (objSingupAddOns != null)
                                                 {
-                                                    List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns.ID).ToList();
-                                                    foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
+                                                    foreach (var _objSingupAddOns in objSingupAddOns)
                                                     {
-                                                        if (_objSingupAddOnsDetails.ServesPaymentId == null)
+                                                        List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == _objSingupAddOns.ID).ToList();
+                                                        foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
                                                         {
-
-                                                            _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
-                                                            objSingupAddOns.ServicePaymentId = servicePayment.ID;
-                                                            db.SaveChanges();
-                                                        }
-                                                        else
-                                                        {
-
-                                                            var IspaymentConfirmed = db.ServicePayment.FirstOrDefault(x => x.ID == _objSingupAddOnsDetails.ServesPaymentId && x.PaymentStatus == 4);
-                                                            if (IspaymentConfirmed == null)
+                                                            if (_objSingupAddOnsDetails.ServesPaymentId == null)
                                                             {
+
                                                                 _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
-                                                                objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                                                _objSingupAddOns.ServicePaymentId = servicePayment.ID;
                                                                 db.SaveChanges();
+                                                            }
+                                                            else
+                                                            {
+
+                                                                var IspaymentConfirmed = db.ServicePayment.FirstOrDefault(x => x.ID == _objSingupAddOnsDetails.ServesPaymentId && x.PaymentStatus == 4);
+                                                                if (IspaymentConfirmed == null)
+                                                                {
+                                                                    _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
+                                                                    _objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                                                    db.SaveChanges();
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -767,7 +795,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     }
 
                                     //new chnage for svaed creditcard 
-                                    if (IsSavedCardId == false && servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                                    if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment))
                                     {
                                         //double Appversion = Convert.ToDouble(HttpClientContext.Get("AppVersion"));
                                         //if(Appversion!=0 && Appversion <= 2.11) paymentsManagement.SaveCreditCard_Payfort_ForOldVirgin_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -826,6 +854,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     //};
                                     #endregion ---------Home screen Notification for CC Expire----------
                                     db.SaveChanges();
+
+
+
                                 }
                                 else
                                 {
@@ -833,6 +864,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 }
                             }
                             paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
+
+
+
+
+
                             result = true;
                         }
                         catch (Exception ex)
@@ -868,7 +904,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode)
         {
             bool WithoutCountryCode = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["WithoutCountryCode"] ?? "false");
-
+            string paidNumber;
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             System.Threading.Thread.Sleep(ConfirmSleep);
             var Response = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
@@ -887,7 +923,94 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.Onboarding || p.ServiceId == (int)Core.Utilites.Services.KNetOnboarding) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                         {
-                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            bool result = ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (result && IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+
+                                if (number != null)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            if (number.IsMNP)
+                                            {
+
+                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                                if (payment != null)
+                                                {
+                                                    var amount = payment.Amount;
+                                                    if (amount > 0)
+                                                    {
+                                                        string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                        Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                        foreach (var item in prefixesList)
+                                                        {
+                                                            dict.Add(item[0], item[1]);
+                                                        }
+
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                        {
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                        }
+
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                    }
+
+                                                }
+                                            }
+
+                                            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                            if (userSelectedPlan != null)
+                                            {
+                                                string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
+                                                if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                                {
+                                                    userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                                    db.SaveChanges();
+                                                }
+                                            }
+
+                                            //------------------------------------------------------------
+
+                                            ////-----------Get The Number from transaction------------------
+                                            //paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING).ExtraDetails;
+                                            //Booked_Numbers currentSelectedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ReservationStatus == (int)ReservationType.initial);
+                                            //if (!string.IsNullOrEmpty(paidNumber) && currentSelectedNumber.BookedNumber != paidNumber)
+                                            //{
+
+                                            //    string BookingCode;
+                                            //    if (CancelUnpaidNumber(currentSelectedNumber))
+                                            //    {
+                                            //        if (ReReservePaidNumber(paidNumber, out BookingCode))
+                                            //        {
+
+                                            //        }
+                                            //    }
+
+                                            //}
+                                            //------------------------------------------------------------
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         //Generat QR Code For Email 
@@ -1435,7 +1558,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.SaveChanges();
 
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer) || (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0")))
                     {
                         responseCode = 0;
                         //var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CARD_ID);
@@ -1476,49 +1599,60 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefultforRecurringPayment = false;
 
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID);
+                        int CheckSupportRecurringPayment = paymentresponse.CARD_ID != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID) : 2; ;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
                         //-----------------------------------------------------------------------------------------------------------------
-
-                        UserCreditCard Newcredit = new UserCreditCard
+                        List<UserCreditCard> UserAllCard = db.UserCreditCard.Where(x => x.RegID == regId).ToList();
+                        if (!(UserAllCard.Count > 0 && UserAllCard.Any(x => x.CreditID == paymentresponse.CARD_ID)))
                         {
-                            CreditID = paymentresponse.CARD_ID,
-                            RegID = regId,
-                            IsActive = true,
-                            PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                            CreationDate = DateTime.Now,
-                            SupportRecurringPayment = SupportRecurringPayment,
-                            IsDefaultForTopUp = IsDefaultForTopUp,
-                            IsDefultforRecurringPayment = IsDefultforRecurringPayment
+                            UserCreditCard Newcredit = new UserCreditCard
+                            {
+                                CreditID = paymentresponse.CARD_ID,
+                                RegID = regId,
+                                IsActive = true,
+                                PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                CreationDate = DateTime.Now,
+                                SupportRecurringPayment = SupportRecurringPayment,
+                                IsDefaultForTopUp = IsDefaultForTopUp,
+                                IsDefultforRecurringPayment = IsDefultforRecurringPayment
 
-                        };
-
-                        db.UserCreditCard.Add(Newcredit);
-                        decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
-                        paymentgateway.UpdateCardLimit(Newcredit.CreditID, SpendLimit, Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
-                        if (credit == null)
-                        {
-                            db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = Newcredit.CreditID, DateTime = DateTime.Now, RegId = Convert.ToInt32(regId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
-                            db.SaveChanges();
-                        }
-                        if (credit != null)
-                        {
-                            credit.IsActive = false;
-                            paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
-                            HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
+                            };
+                            db.UserCreditCard.Add(Newcredit);
+                            decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
+                            paymentgateway.UpdateCardLimit(Newcredit.CreditID, SpendLimit, Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
+                            if (credit == null)
+                            {
+                                db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = Newcredit.CreditID, DateTime = DateTime.Now, RegId = Convert.ToInt32(regId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
+                                db.SaveChanges();
+                            }
                         }
                         else
                         {
-                            if (userReg.ChannelID.ToUpper() == "DST")
-                            {
-                                if (number.PromotionID != null)
-                                    HttpClientContext.Add("ResponseCode", "12");
-                                else
-                                    HttpClientContext.Add("ResponseCode", "11");
-                            }
+                            UserAllCard.FirstOrDefault(x => x.CreditID == paymentresponse.CARD_ID).IsActive = true;
+                            db.SaveChanges();
                         }
+
+
+
+
+                        //if (credit != null)
+                        //{
+                        //    credit.IsActive = false;
+                        //    paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
+                        //    HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
+                        //}
+                        //else
+                        //{
+                        //    if (userReg.ChannelID.ToUpper() == "DST")
+                        //    {
+                        //        if (number.PromotionID != null)
+                        //            HttpClientContext.Add("ResponseCode", "12");
+                        //        else
+                        //            HttpClientContext.Add("ResponseCode", "11");
+                        //    }
+                        //}
                         CreditCardInfo CreditCardInfo = GetCreditCardInfo(userReg.ID);
                         if (CreditCardInfo != null)
                         {
@@ -1648,7 +1782,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (CreditCard != null)
                     {
 
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(CreditCard.CreditID);
+                        int AllowedRecurringPayment = CreditCard.CreditID != 0 ? paymentgateway.GetCardBlockingById(CreditCard.CreditID) : 2;
                         if (AllowedRecurringPayment == 0)
                         {
                             CreditCard.IsDefaultForTopUp = true;
@@ -1733,7 +1867,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             bool DefultforRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
-            Results.PaymentMethods = new List<PaymentMethod>();
+            Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1742,13 +1876,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        DataContact.RegisterCCWVerify.PaymentMethod _paymentmethode = new DataContact.RegisterCCWVerify.PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.CardType != "ApplePay") _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
                         DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
+                        int AllowedRecurringPayment = Paymentmethod.CreditID != 0 ? paymentgateway.GetCardBlockingById(Paymentmethod.CreditID) : 2;
                         if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
@@ -1768,7 +1902,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 else
                 {
-                    Results.PaymentMethods = new List<PaymentMethod>();
+                    Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
                 }
 
             }
@@ -1839,6 +1973,48 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
+                    //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true)
+                        {
+                            orderID = null;
+                            statusID = null;
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return result;
+
+
+
+
+                        }
+
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+
+                            if (payment.StatusID == 3)
+                            {
+                                orderID = null;
+                                statusID = null;
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return result;
+
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                orderID = null;
+                                statusID = null;
+                                return result;
+                            }
+
+                        }
+                    }
+
+                    //----------------------------------------------------------------------------------------------------------
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
 
@@ -1881,7 +2057,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request.AddHeader("Channelid", ChannelID);
@@ -1912,7 +2088,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
 
                                 if (plansCostVatIncluded > 0)
-                                    lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
+                                {
+                                    string plansListId = string.Join(",", summaryResponse.SavedPlans[0].Plans.Select(p => p.ID).ToList());
+                                    lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
+                                }
+
                             }
                             if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
                             {
@@ -2203,7 +2383,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePaymentManagementURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmOnlinePaymentTransactionApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmOnlinePaymentTransactionResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
                         return CreditCard;
@@ -2867,7 +3089,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bool IsDefaultForTopUp = false;
                         bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
-                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        int CheckSupportRecurringPayment = paymentresponse.CreditCardId != 0 ? paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId) : 2;
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
                         if (credit == null) IsDefaultForTopUp = true;
                         if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
@@ -3046,6 +3268,39 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
+
+                    //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                    ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding));
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true)
+                        {
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return CreditCard;
+                        }
+
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+
+                            if (payment.StatusID == 3)
+                            {
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return CreditCard;
+
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                return CreditCard;
+                            }
+
+                        }
+                    }
+
+                    //----------------------------------------------------------------------------------------------------------
                     //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
@@ -3086,7 +3341,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);
@@ -3107,13 +3362,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
-                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null))
+                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null) && summaryResponse.isPlanPaid == false)
                         {
                             plansList = summaryResponse.NumberDetails.Cateogry;
                             plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
                         }
 
-                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
+                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                             decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
@@ -3121,9 +3376,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
 
                             if (plansCostVatIncluded > 0)
-                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
+                            {
+                                string plansListId = string.Join(",", summaryResponse.SavedPlans[0].Plans.Select(p => p.ID).ToList());
+                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
+                            }
+
                         }
-                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
+                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
                             decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
@@ -3134,22 +3393,31 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         }
 
-                        decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                        decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                        decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                        if (summaryResponse.IsNumberPaid == false)
+                        {
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
 
-                        if (NumberCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
+                            if (NumberCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
 
 
-                        decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
-                        if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
-                        if (SIMCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+                            decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
+                            if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
+                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            if (SIMCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+
+                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            {
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                            }
+                        }
+
 
                     }
 
@@ -3181,10 +3449,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.UID = userReg.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                            //if (string.IsNullOrWhiteSpace(plansList))
+                            //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber;
+                            //else
+                            //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList;
+
                             if (string.IsNullOrWhiteSpace(plansList))
                                 paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber;
+                            else if (number.ReservationStatus == (int)ReservationType.commit)
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + plansList;
                             else
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
 
                             //paymentRequest.PaymentTransActionId = -1;
                             //paymentRequest.IsOnlinePayment = true;
@@ -3199,7 +3474,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.CardAlias = ALIAS;
-                        paymentRequest.CVV = CVV;
+                        //paymentRequest.CVV = CVV;
                         paymentRequest.Items = lstpayment.ToArray();
                         paymentRequest.EmailAddresss = emailAddresss;
                         paymentRequest.UserIp = userIp;
@@ -3227,6 +3502,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     else
                         serviceId = (int)LP.WSC.Core.Utilites.Services.Onboarding;
 
+
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -3241,8 +3517,49 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     };
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
 
-                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
 
@@ -3402,7 +3719,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     request.AddHeader("Channelid", ChannelID);
@@ -3437,7 +3754,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
 
                             if (plansCostVatIncluded > 0)
-                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
+                            {
+                                string plansListId = string.Join(",", summaryResponse.SavedPlans[0].Plans.Select(p => p.ID).ToList());
+                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
+                            }
+
                         }
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
@@ -3468,7 +3789,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+
+                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            {
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                            }
                         }
+
 
                     }
 
@@ -3490,7 +3817,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
                     if (string.IsNullOrWhiteSpace(plansList))
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber;
-                    else if (number.ReservationStatus != (int)ReservationType.commit)
+                    else if (number.ReservationStatus == (int)ReservationType.commit)
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + plansList;
                     else
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
@@ -3516,6 +3843,45 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
 
+                    //if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    //{
+
+                    //    // call Confirm Payment 
+
+                    //    IRestResponse Response = null;
+                    //    RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                    //    RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                    //    ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    //    request.AddHeader("Channelid", ChannelID);
+                    //    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    //    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    //    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    //    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    //    request.AddHeader("Virgin-Device-Id", DeviceID);
+                    //    ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                    //    ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                    //    ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                    //    Response = ConfirmClient.Execute(request);
+                    //    var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(response.Content);
+
+                    //    if (ConfirmResponse.Response.Code == 8)
+                    //    {
+                    //        responseCode = 0;
+
+                    //        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                    //        return CreditCard;
+                    //    }
+                    //    else
+                    //    {
+                    //        responseCode = (ResponseCode)ConfirmResponse.Response.Code;
+                    //        return CreditCard;
+                    //    }
+                    //}
+                    /* else */
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
@@ -3565,6 +3931,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         }
 
+
+        private void ConfiermPaymentAndCommitNumber(int paymentTransactionID, string orderNumber, ePaymentStatus status)
+        {
+            int responseCode = 0;
+            var client = new RestClient(string.Format(_eSBSubscriberURL, paymentTransactionID, orderNumber, status));
+            var request = new RestRequest(Method.POST);
+            //request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
+            //request.AddHeader("Userip", "00.1.0.0");
+            IRestResponse response = client.Execute(request);
+
+            //if (!response.IsSuccessful)
+            //{
+            //    var errorResponse = JsonConvert.DeserializeObject<WebAPIResponse>(response.Content);
+            //    if (errorResponse != null)
+            //    {
+            //        responseCode = errorResponse.ErrorCode;
+            //    }
+            //}
+            //return responseCode;
+        }
+
         public KNETPaymentResults KNETPayment(int regId, string MSISDN, string Process, decimal Amount, out ResponseCode responseCode)
         {
             if (MSISDN != null)
@@ -3590,7 +3977,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit);
+                    Booked_Numbers number = null;
+
+                    if (Process.ToUpper() == "FAMILY")
+                    {
+                        number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.initial);
+                    }
+                    else
+                    {
+                        number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    }
+
                     if (number == null)
                     {
                         responseCode = ResponseCode.NoReservedNumber;
@@ -3683,6 +4080,139 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         }
                     }
+                    else if (Process.ToUpper() == "FAMILY")
+                    {
+                        decimal amount = 0;
+                        PaymentsManagement paymentsmanagement = new PaymentsManagement();
+                        string SimsList = "Payment For ";
+                        try
+                        {
+                            string DeviceID = string.Empty;
+                            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                            {
+                                DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                            }
+                            IRestResponse response = null;
+                            RestClient client = new RestClient(ConfigurationManager.AppSettings["FamilySCAPIBaseSelectedPlans"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["FamilyConfirmationApiURL"], Method.GET);
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddHeader("Virgin-Device-Id", DeviceID);
+                            request.AddParameter("UIProcess", "Family", ParameterType.QueryString);
+
+                            response = client.Execute(request);
+                            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                            {
+
+                                responseCode = ResponseCode.InvalidMSISDN;
+                                return kNETPayment;
+                            }
+
+                            var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
+
+                            decimal paymentAmount = 0;
+                            var lstpayment = new List<PaymentItem>();
+                            decimal multiplier = (decimal)Math.Pow(10, 2);
+                            bool isPlansSelected = false;
+                            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                            {
+                                paymentAmount = cartResponse.Payment.TotalVatIncluded;
+
+                                foreach (FamilySimCard sim in cartResponse.SimCards)
+                                {
+                                    SimsList += "--" + sim.MSISDN;
+
+                                    if (sim.Allowance != 0)
+                                    {
+                                        decimal Allowance = (decimal)sim.Allowance;
+                                        decimal AllowanceFinalCost = Math.Ceiling((Allowance * multiplier)) / multiplier;
+                                        decimal AllowanceVATAmount = Math.Ceiling(((AllowanceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal AllowanceCostVatIncluded = Math.Ceiling((AllowanceFinalCost + AllowanceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = AllowanceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += AllowanceCostVatIncluded;
+                                    }
+
+                                    if (sim.PlanPrice != 0)
+                                    {
+                                        decimal planprice = (decimal)sim.PlanPrice;
+                                        decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                        decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += PlanPriceCostVatIncluded;
+                                    }
+
+                                    if (sim.DevicePrice != 0)
+                                    {
+                                        decimal DevicePrice = (decimal)sim.DevicePrice;
+                                        decimal DevicePriceFinalCost = Math.Ceiling((DevicePrice * multiplier)) / multiplier;
+                                        decimal DevicePriceVATAmount = Math.Ceiling(((DevicePriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal DevicePriceCostVatIncluded = Math.Ceiling((DevicePriceFinalCost + DevicePriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.DEVICE_PRICE, ExtraDetails = sim.MSISDN });
+                                        amount += DevicePriceCostVatIncluded;
+                                    }
+
+                                    decimal NumberCost = sim.NumberPrice;
+                                    decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                                    decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                    decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+
+                                    if (NumberCostVatIncluded > 0)
+                                        lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = sim.MSISDN });
+                                    amount += NumberCostVatIncluded;
+                                    if (sim.SimPrice != 0 && sim.DevicePrice == 0)
+                                    {
+                                        decimal SIMCost = !isPlansSelected ? (decimal)sim.SimPrice : 0;
+                                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                                        if (SIMCostVatIncluded > 0)
+                                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = sim.MSISDN });
+                                        amount += SIMCost;
+                                    }
+                                }
+                            }
+
+                            if (string.IsNullOrEmpty(emailAddresss))
+                            {
+
+                                responseCode = ResponseCode.EmailIsNullOrEmpty;
+                                return kNETPayment;
+                            }
+
+                            if (number == null)
+                            {
+                                number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 8 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
+                            }
+                            string MainUaid = userReg.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = number.CRMAccountID;
+                            }
+
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+                            servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
+                            AmountWithVat = amount;
+                            //--check If the MSISDN --------------
+
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "FamilyKNETPayment");
+                            responseCode = ResponseCode.FAILED;
+                            return kNETPayment;
+                        }
+
+
+                    }
                     else
                     {
                         responseCode = ResponseCode.InvalidProcessName;
@@ -3747,6 +4277,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         public DataContact.RegisterCCWVerify.booleanResult ConfirmZeroPayment(int regId)
         {
+            string ChannelID = (string)HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
                 var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
@@ -3754,13 +4285,494 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result };
                 }
+                else
+                {
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                    {
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                    }
 
-                userSelectedPlan.IsPlanPaid = true;
-                db.SaveChanges();
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                    request.AddHeader("Channelid", ChannelID);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddHeader("Virgin-Device-Id", DeviceID);
+
+                    response = client.Execute(request);
+                    var summaryResponse = JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
+
+                    decimal paymentAmount = 0;
+                    var lstpayment = new List<PaymentItem>();
+                    decimal multiplier = (decimal)Math.Pow(10, 2);
+                    bool isPlansSelected = false;
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                    {
+                        if (/*summaryResponse.IsNumberPaid && summaryResponse.isPlanPaid &&*/ summaryResponse.TotalAmountVatIncluded == 0)
+                        {
+                            userSelectedPlan.IsPlanPaid = true;
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result };
+                        }
+
+                    }
+                    else
+                    {
+                        return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result };
+                    }
+
+
+
+
+                }
             }
+
+
+
+            return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
         }
+
+
+
+        public RegisterCreditCardWithVerificationResults CompleteOnboardingPayment(string CVV, int PaymentMethodId, int regId, out ResponseCode responseCode)
+        {
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            decimal amount = 0;
+            var paymentgateway = new PaymentGateWayAPIs();
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            PaymentClientResponse paymentresponse;
+            Booked_Numbers initialToChangeNumber = null;
+            POPlanServices planServices = new POPlanServices();
+            RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
+            using (WSCEntities db = new WSCEntities())
+            {
+                //-----------------------------block Payment if the customer Ask for delivery 
+                if (BlockPaymentAfterDelivery)
+                {
+                    bool IsTripCompleted = false;
+                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
+                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+
+                        if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                        {
+                            int DeliveryOperation = 0;
+                            try
+                            {
+                                IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
+                                tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+
+                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
+                                {
+
+                                    responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
+                                    return CreditCard;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                delivery = null;
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            }
+
+
+                        }
+                    }
+                }
+                //----------------------------------------------------------------------------
+                try
+                {
+                    //------------------------Get The payment method by PaymentMethodId---------------------------
+                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1 && p.CreditID == PaymentMethodId);
+                    if (userCreditCard == null)
+                    {
+                        responseCode = ResponseCode.SavedCreditCardNotFound;
+                        return CreditCard;
+                    }
+                    if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
+                    {
+                        responseCode = ResponseCode.TheCreditCardHadBeenExpired;
+                        return CreditCard;
+                    }
+                    bool skipPendingPaymentCheck = false;
+
+                    if (paymentsmanagement.CheckPendingPayments((int)LP.WSC.Core.Utilites.Services.OneTimeRecharge, regId, skipPendingPaymentCheck))
+                    {
+                        responseCode = ResponseCode.PendingPayments;
+                        return CreditCard;
+                    }
+
+                    //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
+                    var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    if (number != null)
+                    {
+                        initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.NoReservedNumber;
+                        return CreditCard;
+                    }
+                    //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                    //{
+                    //    responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                    //    return CreditCard;
+                    //}
+                    if (number != null)
+                    {
+                        if (initialToChangeNumber == null)
+                            number.BookingExpiryDate = number.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        else
+                            initialToChangeNumber.BookingExpiryDate = initialToChangeNumber.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        db.SaveChanges();
+                    }
+                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(userReg.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x?.Key?.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value);
+
+                    string plansList = string.Empty;
+
+
+
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                    {
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                    }
+
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                    request.AddHeader("Channelid", ChannelID);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddHeader("Virgin-Device-Id", DeviceID);
+
+                    response = client.Execute(request);
+                    var summaryResponse = JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
+
+                    decimal paymentAmount = 0;
+                    var lstpayment = new List<PaymentItem>();
+                    decimal multiplier = (decimal)Math.Pow(10, 2);
+                    bool isPlansSelected = false;
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                    {
+                        paymentAmount = summaryResponse.TotalAmountVatIncluded;
+                        isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
+                        if (summaryResponse.SavedPlans.Any(x => x.Plans != null))
+                        {
+                            plansList = summaryResponse.NumberDetails.Cateogry;
+                            plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        }
+
+                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
+                        {
+                            decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
+                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+
+                            if (plansCostVatIncluded > 0)
+                            {
+                                string plansListId = string.Join(",", summaryResponse.SavedPlans[0].Plans.Select(p => p.ID).ToList());
+                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
+                            }
+
+                        }
+                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
+                        {
+                            decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
+                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
+                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+
+                            lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
+
+                        }
+
+                        if (summaryResponse.IsNumberPaid == false)
+                        {
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+
+                            if (NumberCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
+
+
+                            decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
+                            if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
+                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            if (SIMCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
+
+                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            {
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                            }
+                        }
+                    }
+
+
+                    if (string.IsNullOrEmpty(emailAddresss))
+                    {
+                        responseCode = ResponseCode.EmailIsNullOrEmpty;
+                        return CreditCard;
+                    }
+                    //int currentCreditCardId = -99;
+                    //UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
+                    //if (credit != null)
+                    //{
+                    //    currentCreditCardId = credit.CreditID;
+                    //}
+
+                    PaymentRequest paymentRequest = new PaymentRequest();
+                    paymentRequest.CVV = CVV;
+                    paymentRequest.Items = lstpayment.ToArray();
+                    paymentRequest.EmailAddresss = emailAddresss;
+                    paymentRequest.UserIp = userIp;
+                    paymentRequest.UID = userReg.AccountNumber;
+                    paymentRequest.Channel = ChannelID;
+                    paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                    //if (string.IsNullOrWhiteSpace(plansList))
+                    //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber;
+                    //else
+                    //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
+
+                    if (string.IsNullOrWhiteSpace(plansList))
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + number.BookedNumber;
+                    else if (number.ReservationStatus == (int)ReservationType.commit)
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + plansList;
+                    else
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_" + plansList;
+
+
+                    paymentRequest.PaymentTransActionId = -1;
+                    paymentRequest.IsOnlinePayment = true;
+                    paymentRequest.Benefited_UID = userReg.AccountNumber;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                    paymentRequest.CardId = userCreditCard.CreditID;
+
+                    paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
+
+                    //usedCardId
+                    //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, "Onboarding"/*Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() */+ "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
+
+
+                    int serviceId = (int)LP.WSC.Core.Utilites.Services.Onboarding;
+
+                    var servicePayment = new ServicePayment
+                    {
+                        PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                        ServiceId = serviceId,
+                        MSISDN = number.BookedNumber,
+                        CreationDate = DateTime.Now,
+                        RegId = regId,
+                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                        Amount = paymentAmount,
+                        PAYID = paymentresponse.PAYID,
+                        OrderID = paymentresponse.OrderId
+                    };
+                    db.ServicePayment.Add(servicePayment);
+                    db.SaveChanges();
+
+                    if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                    {
+
+                        // call Confirm Payment 
+
+                        IRestResponse Response = null;
+                        RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseConfirmURL"]);
+                        RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmRegistrationAndCommitNumberApiURL"], Method.POST);
+
+                        ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        ConfirmRequest.AddHeader("Channelid", ChannelID);
+                        ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmRequest.AddHeader("Virgin-Device-Id", DeviceID);
+                        ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                        ConfirmRequest.AddParameter("bookingCode", number.NumberBookingCode, ParameterType.QueryString);
+
+
+                        Response = ConfirmClient.Execute(ConfirmRequest);
+                        var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmRegisterCreditCardWithVerificationResult>(Response.Content);
+
+                        if (ConfirmResponse.Response.Code == 0)
+                        {
+                            responseCode = ResponseCode.Success;
+
+                            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                            return CreditCard;
+                        }
+                        else
+                        {
+
+                            CreditCard.Response.Code = ConfirmResponse.Response.Code;
+                            CreditCard.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                            CreditCard.Response.IsSuccess = false;
+                            responseCode = 0;
+                            return CreditCard;
+                        }
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    {
+                        responseCode = 0;
+
+
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+
+
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                    {
+                        CreditCard.HTML_ANSWER = paymentresponse.HtmlAnswer;
+                        CreditCard.OrderID = paymentresponse.OrderId;
+                        CreditCard.Status = "2";
+                        db.SaveChanges();
+                        responseCode = ResponseCode.WaitingPaymentIdentification;
+                        //if (SaveCard)
+                        //{
+                        //    try
+                        //    {
+
+                        //        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + "Waiting Payment Identification.", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        //    }
+                        //    catch (Exception ex)
+                        //    {
+                        //        LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        //    };
+                        //}
+
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 5)
+                    {
+                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.Thecardisalreadyinuse;
+
+                        //if (SaveCard)
+                        //    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + "The card is already in use", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                        return CreditCard;
+                    }
+                    else
+                    {
+                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + paymentresponse.NCERROR, customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                        return CreditCard;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "PayForPlansWithCCRegistration");
+                    responseCode = ResponseCode.FAILED;
+                    return CreditCard;
+                }
+
+            }
+
+        }
+
+
+
+        //    private bool CancelUnpaidNumber(Booked_Numbers NumberDetails)
+        //    {
+        //        int responseCode = -1;
+        //        responseCode = NumberBookingAPIs.UnReserveNumber(NumberDetails.BookedNumber);
+        //        if (responseCode == 0)
+        //        {
+        //            using (WSCEntities db = new WSCEntities())
+        //            {
+
+        //                NumberDetails.ReservationStatus = (int)ReservationType.cancel;
+        //                NumberDetails.CancelReservationTime = DateTime.Now;
+        //                db.SaveChanges();
+        //                return true;
+        //            }
+
+
+
+        //        }
+        //        else
+        //        {
+        //            return false;
+        //        }
+        //    }
+
+        //    private bool ReReservePaidNumber(string paidNumber, out string BookingCode)
+        //    {
+        //        BookingCode = null;
+
+        //        string ChannelID = "Android";
+        //        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+        //        {
+        //            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+        //        }
+        //        string DeviceID = string.Empty;
+        //        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+        //        {
+        //            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+        //        }
+        //        IRestResponse response = null;
+        //        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseNumbersURL"]);
+        //        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], Method.POST);
+        //        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+        //        request.AddHeader("Channelid", ChannelID);
+        //        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+        //        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+        //        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+        //        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+        //        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+        //        request.AddParameter("MSISDN", paidNumber, ParameterType.QueryString);
+
+        //        response = client.Execute(request);
+        //        ReservationResponse Resresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+        //        if (Resresult.Response.IsSuccess)
+        //        {
+        //            BookingCode = Resresult.bookingCode;
+        //            return true;
+        //        }
+        //        else
+        //            return false;
+
+
+
+        //    }
+        //}
     }
 }
 

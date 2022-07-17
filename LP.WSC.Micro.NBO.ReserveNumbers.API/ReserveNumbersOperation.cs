@@ -8,11 +8,13 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 using System.Configuration;
 using System.Runtime.Remoting.Messaging;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
     public class ReserveNumbersOperation : OperationBase
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
@@ -304,15 +306,36 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 Registration RegistrationDetails = context.Registration.FirstOrDefault(x => x.ID == RegidInt);
                 string userEmail = RegistrationDetails.Email;
                 string UsePassword = RegistrationDetails.Password;
-                if (userEmail != null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
+
+                if ((userEmail != null && UsePassword != null) || (RegistrationDetails.RegistrationLoginProvider != null && RegistrationDetails.RegistrationLoginProvider.Count() != 0)) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
+
                 if (bookedNumber != null)
                 {
-                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);
-                   
+                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x => x.RegID == RegidInt && x.IsValid == true);
+
 
                     if (IMSE_Details != null)
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
+
+                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == bookedNumber.VanityLevelId && (x.ReservationStatus == (int)ReservationType.cancel|| x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                        if (paidNumber != null)
+                        {
+                            VanityLevels vanityDetails = context.VanityLevels.FirstOrDefault(x => x.VanityID == bookedNumber.VanityLevelId && (x.Version == VanityVersion || x.Version == null));
+                            bookedNumber.ReservationStatus = (int)ReservationType.commit;
+                            bookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                            VanityLevels vanitylevels = new VanityLevels();
+
+                            string commitPeriod = "";
+                            commitPeriod = vanityDetails.CommitPeriod;
+                            bookedNumber.CommitReservationTime = DateTime.Now;
+                            DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                            bookedNumber.BookingExpiryDate = commitexpiryDate;
+                            bookedNumber.ProductCode = paidNumber.ProductCode;
+
+
+                        }
                         context.SaveChanges();
 
                         HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
@@ -321,6 +344,26 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     else
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
+
+                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == bookedNumber.VanityLevelId && x.ReservationStatus != (int)ReservationType.Termination).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                        if (paidNumber != null)
+                        {
+                            VanityLevels vanityDetails = context.VanityLevels.FirstOrDefault(x => x.VanityID == bookedNumber.VanityLevelId && (x.Version == VanityVersion || x.Version == null));
+                            bookedNumber.ReservationStatus = (int)ReservationType.commit;
+                            bookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                            VanityLevels vanitylevels = new VanityLevels();
+
+                            string commitPeriod = "";
+                            commitPeriod = vanityDetails.CommitPeriod;
+                            bookedNumber.CommitReservationTime = DateTime.Now;
+                            DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                            bookedNumber.BookingExpiryDate = commitexpiryDate;
+                            bookedNumber.ProductCode = paidNumber.ProductCode;
+
+
+                        }
+
                         context.SaveChanges();
                         HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber.Remove(0, 3));
                         HttpClientContext.Add("ResponseCode", "8");
@@ -347,5 +390,27 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
         }
 
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
     }
 }

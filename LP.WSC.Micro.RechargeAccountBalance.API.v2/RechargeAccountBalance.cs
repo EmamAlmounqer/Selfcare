@@ -13,6 +13,10 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
+using RestSharp;
+using System.Configuration;
+using Newtonsoft.Json;
+using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 //using LP.WSC.Core.NotificationContract;
 //using LP.WSC.Micro.Notification;
 
@@ -27,7 +31,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string defaultRecordforUnreigesterdUsers = System.Configuration.ConfigurationManager.AppSettings["defaultRecordforUnreigesterdUsers"] ?? "966000000000";
         private string FriendiFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["FriendiFreeDataCS"] ?? "CS_FA_0_Data_Bonus_3DSecure_10MB";
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
-
+        private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
+        private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
+        
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -38,8 +44,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, int PaymentMethodId, out int responseCode)
         {
-            //ePaymentStatus status1 = ePaymentStatus.COMPLETED;
-            //ConfirmOneTimeRecharge(5185, "31652131598020190acd8d3c-6b92-", status1, out responseCode);
+           
 
             bool result = false;
             string ChannelID = "Web";
@@ -58,13 +63,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+
+            if (IsOman)
+            {
+                if (amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    result = false;
+                    return result;
+                }
+            }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var threshold = db.Threshold.FirstOrDefault(x => x.IsActive == 1 && x.RegId == regId && x.TypeID == 1);
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId== regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
@@ -800,6 +815,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+            if (IsOman)
+            {
+                if (amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
+            }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (var db = new WSCEntities())
@@ -966,7 +989,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 oneTimeRechargeByCardLog.ServicePaymentId = servicepayment.ID;
                                 db.SaveChanges();
-                                if (Convert.ToInt32(paymentresponse.Status) == 9)
+                                if (Convert.ToInt32(paymentresponse.Status) == 9 || (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     // cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -1827,7 +1850,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     {
                         oneTimeRechargeByCardLog.ServicePaymentId = servicepayment.ID;
                         db.SaveChanges();
-                        if (Convert.ToInt32(paymentresponse.Status) == 9)
+                        if (Convert.ToInt32(paymentresponse.Status) == 9 || (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
                         {
                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                             //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -2124,6 +2147,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (IsOman)
+            {
+                
+                if (Convert.ToDecimal(PaymentAmount) > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
             }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
@@ -2544,6 +2576,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+            if (IsOman)
+            {
+
+                if (Amount > MaxRechargeAmount)
+                {
+                    responseCode = 34;
+                    return paymentonetimeresults;
+                }
+            }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (var db = new WSCEntities())
@@ -2642,7 +2683,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 paymentRequest.UserIp = userIp;
                                 paymentRequest.UID = MainUaid;
                                 paymentRequest.Channel = ChannelID;
-                                paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE; 
+                                paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
                                 paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
                                 //paymentRequest.PaymentTransActionId = -1;
@@ -2730,7 +2771,49 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 oneTimeRechargeByCardLog.ServicePaymentId = servicepayment.ID;
                                 db.SaveChanges();
-                                if (Convert.ToInt32(paymentresponse.Status) == 9)
+                                if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                                {
+
+                                    // call Confirm Payment 
+
+                                    IRestResponse Response = null;
+                                    RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePaymentManagementURL"]);
+                                    RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmOnlinePaymentTransactionApiURL"], Method.POST);
+
+                                    ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                    ConfirmRequest.AddHeader("Channelid", ChannelID);
+                                    ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                    ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                    ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                    ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                    ConfirmRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                    ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                                    ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+
+
+
+                                    Response = ConfirmClient.Execute(ConfirmRequest);
+                                    var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmOnlinePaymentTransactionResult>(Response.Content);
+
+                                    if (ConfirmResponse.Response.Code == 0)
+                                    {
+                                        responseCode = 0;
+
+                                        //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                                        return paymentonetimeresults;
+                                    }
+                                    else
+                                    {
+
+                                        paymentonetimeresults.Response.Code = ConfirmResponse.Response.Code;
+                                        paymentonetimeresults.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                                        paymentonetimeresults.Response.IsSuccess = false;
+                                        responseCode = 0;
+                                        return paymentonetimeresults;
+                                    }
+                                }
+                                else if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     // cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);

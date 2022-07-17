@@ -5,10 +5,13 @@ using System.Web;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.NBO.CommitReservation;
-using LP.WSC.Micro.RegisterCCWVerify.API;
+using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
+using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.Micro.RegisterCCWVerify.API;
+using LP.WSC.Micro.PaymentManagement.API;
 
 namespace LP.ESBSubscriber
 {
@@ -22,6 +25,7 @@ namespace LP.ESBSubscriber
             NumberBooking numberBookingObj = new NumberBooking();
             RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
             RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
+            LP.WSC.Micro.PaymentManagement.API.PaymentManagement _paymentManagement = new LP.WSC.Micro.PaymentManagement.API.PaymentManagement();
             // ChangeNumber changenumber = new ChangeNumber();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
 
@@ -72,6 +76,11 @@ namespace LP.ESBSubscriber
                 //    break;
                 case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge:
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+
+                case (int)LP.WSC.Core.Utilites.Services.FamilyPayment:
+                    result = _paymentManagement.ConfirmOnlinePaymentTransaction(orderId, "2", out responseCode);
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     break;
 

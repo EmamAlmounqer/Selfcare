@@ -57,8 +57,9 @@ namespace Lp.WSC.Micro.DataSharing.Api
                         numbersWitheAcces.AddRange(CustomerSubNumbers);
                     }
                 }
-
-                List<Booked_Numbers> primaryNumber = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.ProductCode != "3").ToList<Booked_Numbers>();
+                POPlanServices Client = new POPlanServices();
+                var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                List<Booked_Numbers> primaryNumber = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && !(POiotProdact.Any(x => x.ProductCode == Convert.ToInt16(y.ProductCode)))).ToList<Booked_Numbers>();
                 if (primaryNumber == null)
                 {
                     results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -794,7 +795,9 @@ namespace Lp.WSC.Micro.DataSharing.Api
             {
                 List<string> numbers = new List<string>();
                 List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
-                List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.ProductCode != "3").ToList<Booked_Numbers>();
+                POPlanServices Client = new POPlanServices();
+                var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && !(POiotProdact.Any(x => x.ProductCode == Convert.ToInt16(y.ProductCode)))).ToList<Booked_Numbers>();
                 if (NumbersDetails.Count > 0 && NumbersDetails.Any(x => x.BookedNumber == MSISDN))
                 {
                     LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails PoCheckAbilityREsponse = new PlanSharingEligibilityDetails();
