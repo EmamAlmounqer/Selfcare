@@ -943,4 +943,37 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public bool IsQSA { get; set; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class GetEmailByMsisdinResponse : ReturnResponse
+    {
+        [DataMember]
+        public string email { set; get; }
+    }
+
+
+
+    
+    [Serializable]
+    [DataContract]
+    public class CheckEligiiblityStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+        [DataMember]
+        public string IdType { set; get; }
+        [DataMember]
+        public string Nationalitydescription { set; get; }
+        [DataMember]
+        public string IdNumber { set; get; }
+        [DataMember]
+        public string Age { set; get; }
+        [DataMember]
+        public string ResponseCode { set; get; }
+        [DataMember]
+        public string ResponseMessage { set; get; }
+    }
+
+    
 }

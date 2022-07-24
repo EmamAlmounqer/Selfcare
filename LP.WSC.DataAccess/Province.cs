@@ -18,6 +18,7 @@ namespace LP.WSC.DataAccess
         public Province()
         {
             this.Courier = new HashSet<Courier>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int Id { get; set; }
@@ -26,5 +27,7 @@ namespace LP.WSC.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Courier> Courier { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

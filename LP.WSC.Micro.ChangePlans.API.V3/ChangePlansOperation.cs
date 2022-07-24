@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
 
                 }
                 booleanResult _IsUpgradePlan = new booleanResult();
-                _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, out PIsUpgradePlanresult, out IsUpgradePlancode);
+                _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, productCode, out PIsUpgradePlanresult, out IsUpgradePlancode);
                 if (_IsUpgradePlan.IsUpgradePlan == false)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.NoUpGradePlan].Result;
@@ -232,6 +232,232 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                 }
 
                 result.PaymentMethod = changePlans.ChangePlan(MSISDN, newID.Trim(), PromotionCodes, regId, productCode, out resultCode, out code);
+                if (code == 0)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+
+                else if (resultCode.ErrorCode == "001")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+                }
+                else if (resultCode.ErrorCode == "016")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+                }
+                else if (resultCode.ErrorCode == "014")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+                }
+                else if (resultCode.ErrorCode == "015")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                }
+                else if (resultCode.ErrorCode == "069")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                }
+                else if (resultCode.ErrorCode == "002")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+                }
+                else if (resultCode.ErrorCode == "018")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
+                }
+                else if (resultCode.ErrorCode == "019")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                }
+                else if (resultCode.ErrorCode == "020")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                }
+
+                else if (resultCode.ErrorCode == "084")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                }
+                else if (resultCode.ErrorCode == "085")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                }
+
+                else if (code == -6)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                }
+                else if (code == -1)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+                }
+                else if (code == 5)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
+                else
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    // result.Response.ErrorMessage = resultCode.Message;
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            }
+            return result;
+        }
+
+        public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds , string ProductCode)
+        {
+            PlanUpgradeCostResponse result = new PlanUpgradeCostResponse();
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            List<string> strList = WhiteListNumber.Split(',').ToList();
+            if (strList != null)
+            {
+                string items = strList.Find(item => item == MSISDN);
+                if (items == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                    {
+                        MSISDN = TestPhoneNumber;
+                    }
+                }
+            }
+
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                ChangePlans changePlans = new ChangePlans();
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                int code = -1;
+
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+                    if (number == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return result;
+                    }
+                }
+                int productCode = Convert.ToInt16(ProductCode);
+                result = changePlans.PlanUpgradeCost(MSISDN, DistinationPlanIds.Trim(), productCode, regId, out resultCode, out code);
+                if (code == 0)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+
+                else if (resultCode.ErrorCode == "001")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+                }
+                else if (resultCode.ErrorCode == "016")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+                }
+                else if (resultCode.ErrorCode == "014")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+                }
+                else if (resultCode.ErrorCode == "015")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                }
+                else if (resultCode.ErrorCode == "069")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                }
+                else if (resultCode.ErrorCode == "002")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+                }
+                else if (resultCode.ErrorCode == "018")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
+                }
+                else if (resultCode.ErrorCode == "019")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                }
+                else if (resultCode.ErrorCode == "020")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                }
+
+                else if (resultCode.ErrorCode == "084")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                }
+                else if (resultCode.ErrorCode == "085")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                }
+
+                else if (code == -6)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                }
+                else if (code == -1)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+                }
+                else if (code == 5)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
+                else
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    // result.Response.ErrorMessage = resultCode.Message;
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            }
+            return result;
+
+        }
+
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds,string ProductCode)
+        {
+
+            booleanResult result = new booleanResult();
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            List<string> strList = WhiteListNumber.Split(',').ToList();
+            if (strList != null)
+            {
+                string items = strList.Find(item => item == MSISDN);
+                if (items == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                    {
+                        MSISDN = TestPhoneNumber;
+                    }
+                }
+            }
+
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                ChangePlans changePlans = new ChangePlans();
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                int code = -1;
+
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+                    if (number == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return result;
+                    }
+                }
+
+                result = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds.Trim(), ProductCode, out resultCode, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

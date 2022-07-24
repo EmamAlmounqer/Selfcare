@@ -28,9 +28,10 @@ namespace LP.WSC.Micro.CheckEmail.API
         private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ?? "false");
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
-        private static bool IsOmanOperation= Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
+        private static bool IsOmanOperation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -64,7 +65,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 if (user != null)
                 {
                     POPlanServices Client = new POPlanServices();
-                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                    var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null).Select(x => x.ProductCode.ToString()).ToList();
                     if (DeviceId != null)
                     {
                         new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
@@ -81,7 +82,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && POProdact.Any(e => e.ProductCode == Convert.ToInt16(e.ProductCode)))))
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && POProdact.Any(e => e == x.ProductCode))))
                     {
                         List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                         if (!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.AccessTypeID == 1 /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
@@ -342,7 +343,34 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
-                            status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+
+                            if (BookedNumber.BookingStatus == 1)
+                            {
+                                string subscriptionType = string.Empty;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    string brand = HttpClientContext.Get("Virgin-Brand");
+                                    if (brand != null && brand.ToLower() == "friendi")
+                                    {
+                                        //Validate the subscription type before proceed with registrtion
+                                        if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotFRiENDiDigital].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                    }
+                                }
+                                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                            }
                         }
                         else
                         {
@@ -379,11 +407,23 @@ namespace LP.WSC.Micro.CheckEmail.API
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
-                        //Validate the subscription type before proceed with registrtion
-                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        string brand = HttpClientContext.Get("Virgin-Brand");
+                        if (brand != null && brand.ToLower() == "friendi")
                         {
-                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
-                            return checkmsisdnresp;
+                            //Validate the subscription type before proceed with registrtion
+                            if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotFRiENDiDigital].Result;
+                                return checkmsisdnresp;
+                            }
+                        }
+                        else
+                        {
+                            if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                return checkmsisdnresp;
+                            }
                         }
 
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);

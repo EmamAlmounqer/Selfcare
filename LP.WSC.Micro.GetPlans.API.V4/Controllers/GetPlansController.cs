@@ -603,7 +603,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                     {
                         returnParam = opration._RenewCurrent(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
+                        audit.NotifyOutputParameters(outParam, "", "RetryRenewal");
                         //return returnParam;
                     }
                 }

@@ -18,7 +18,7 @@ namespace LP.WSC.DataAccess
         public string Name { get; set; }
         public string Latitude { get; set; }
         public string Longtiude { get; set; }
-        public decimal ThumbnailZoom { get; set; }
-        public decimal Zoom { get; set; }
+        public int ThumbnailZoom { get; set; }
+        public int Zoom { get; set; }
     }
 }

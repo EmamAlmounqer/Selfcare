@@ -933,11 +933,11 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
 
-                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-RetryRenewal", "", ex);
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-RetryRenewal", "", ex);
             }
         }
 
@@ -1023,18 +1023,20 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
-        public bool IsPlanUpgrade(string MSISDN, List<int> serviceIds, out ResultCode resultCode)
+        public bool IsPlanUpgrade(string MSISDN, List<int> serviceIds, string ProductCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
 
             try
             {
+
+                int productCode = Convert.ToInt16(ProductCode);
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        return client.IsPlanUpgrade(MSISDN, serviceIds);
+                        return client.IsPlanUpgrade(MSISDN, serviceIds, productCode);
                     }
                 }
             }
@@ -1579,7 +1581,7 @@ namespace LP.WSC.Core.POPlanServices
                             CustomerParameters.ExtraData = new Dictionary<string, string>();
                             CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                         }
-
+                        product = client.SelectProduct(CustomerParameters);
                     }
                 }
             }
@@ -2682,7 +2684,7 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId,int PromotionId, string PluginCode, out ResultCode resultCode)
+        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, int PromotionId, string PluginCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             bool bIsSuccsess = false;
@@ -2780,7 +2782,7 @@ namespace LP.WSC.Core.POPlanServices
             return customerSubscriptionInfo;
         }
 
-        public bool ActivateInactiveSubscriptionService(string MSISDN ,int subscriptionId, int serviceID, out ResultCode resultCode)
+        public bool ActivateInactiveSubscriptionService(string MSISDN, int subscriptionId, int serviceID, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             bool IsSuccess = false;

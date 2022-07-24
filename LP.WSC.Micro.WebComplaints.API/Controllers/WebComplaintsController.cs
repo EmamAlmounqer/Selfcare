@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
                 {
                     using (WebComplaintsOperation opration = new WebComplaintsOperation())
                     {
-                        returnParam = opration.SubmitTicket(PhoneNo,Summary,Description,TicketCategory,TicketSubCategory, ContactPhone, OTP);
+                        returnParam = opration.SubmitTicket(PhoneNo,Summary,Description,TicketCategory,TicketSubCategory, ContactPhone, Email , OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SubmitTicket");
                         //returnParam.Response.Code = 8;
@@ -269,7 +269,6 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
                 }
             }
         }
-
 
         #region API Validation MSG       
      

@@ -49,5 +49,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "BlockSIM")]
         booleanResult BlockSIM(string MSISDN, bool block);
+
+        [OperationContract(Name = "CheckEligiiblityStatus")]
+        CheckEligiiblityStatusResponse CheckEligiiblityStatus(string MSISDN);
     }
 }

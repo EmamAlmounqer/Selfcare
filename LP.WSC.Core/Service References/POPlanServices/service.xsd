@@ -533,6 +533,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element xmlns:q50="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="lstDestinationServiceIDs" nillable="true" type="q50:ArrayOfint" />
+        <xs:element minOccurs="0" name="destinationProductCode" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

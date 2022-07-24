@@ -162,12 +162,12 @@ namespace LP.WSC.WindowsHost
         {
             responseCode = -1;
             Booked_Numbers bookedNumberLatest = context.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID);
-            if (bookedNumberLatest.ReservationStatus == number.ReservationStatus)
+            if (bookedNumberLatest.ReservationStatus == number.ReservationStatus && number.ReservationStatus!=(int)ReservationType.commit)
             {
                 Stopwatch sw = new Stopwatch();
                 sw.Start();
 
-                if (!number.IsMNP)
+                if (!number.IsMNP )
                 {
                     responseCode = NumberBookingAPIs.UnReserveNumber(BookedMSISDN1);
                     if (responseCode == 0 || responseCode == 5)
@@ -265,7 +265,7 @@ namespace LP.WSC.WindowsHost
                 //    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
 
             }
-            else if (bookedNumberLatest.ReservationStatus == number.ReservationStatus)
+            else if (bookedNumberLatest.ReservationStatus == number.ReservationStatus && number.ReservationStatus!=(int)ReservationType.commit)
             {
                 if (!number.IsMNP)
                 {

@@ -10,6 +10,7 @@ using LP.WSC.Core.CRMIntegration;
 using System.Configuration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using IdType = LP.WSC.Micro.DataContact.DealerAppOnboarding.IdType;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -1039,6 +1040,192 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
             int responseCode = 0;
             Response = DealerAppOnboardingObj.ReserveNumberforChangeOwner(MSISDN, Email, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
+        {
+            GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = -1;
+            booleanResultobj.email = DealerAppOnboardingObj.GetEmailByMsisdin(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        //public CheckEligiiblityStatusResponse CheckEligiiblityStatus(string MSISDN)
+        //{
+        //    CheckEligiiblityStatusResponse Result = new CheckEligiiblityStatusResponse();
+
+        //    int regId = 0;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        try
+        //        {
+        //            Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+        //            if(NumberDetails!=null)
+        //            {
+        //                regId = NumberDetails.RegId??0;
+        //            }
+        //            else
+        //            {
+        //                Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //                return Result;
+        //            }
+        //        }
+        //        catch
+        //        {
+        //            Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //            return Result;
+        //        }
+
+        //        DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+        //        if (userIdentity != null)
+        //        {
+        //            //IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
+
+        //            //if (image != null)
+        //            //{
+        //            string IDTypeValue = string.Empty;
+        //            switch (userIdentity.IDType.Value)
+        //            {
+        //                case (int)IdType.Passport:
+        //                    IDTypeValue = "P";
+        //                    break;
+        //                case (int)IdType.CivilID:
+        //                    IDTypeValue = "K";
+        //                    break;
+        //                case (int)IdType.GCCId:
+        //                    IDTypeValue = "G";
+        //                    break;
+        //            }
+
+        //            Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+        //            if (UserRegistration.CustomerEligibililty == null)
+        //            {
+        //                UserRegistration.CustomerEligibililty = new CustomerEligibililty()
+        //                {
+        //                    IDNumber = userIdentity.IDNumber,
+        //                    IDType = IDTypeValue,
+        //                    NationalityID = userIdentity.NationalityID,
+        //                    //CityID = CityId
+        //                };
+
+        //            }
+        //            else
+        //            {
+        //                UserRegistration.CustomerEligibililty.IDNumber = userIdentity.IDNumber;
+        //                UserRegistration.CustomerEligibililty.IDType = IDTypeValue;
+        //                UserRegistration.CustomerEligibililty.NationalityID = userIdentity.NationalityID;
+        //                //UserRegistration.CustomerEligibililty.CityID = CityId;
+        //            }
+
+        //            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+        //            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+        //            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+        //            {
+        //                client.ClientCredentials.UserName.UserName = _activationUsername;
+        //                client.ClientCredentials.UserName.Password = _activationPassword;
+
+
+        //                try
+        //                {
+        //                    ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
+        //                    checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest
+        //                    {
+        //                        IDNumber = userIdentity.IDNumber,
+        //                        IDType = userIdentity.IDType.ToString(),
+        //                        NationalityCode = userIdentity.NationalityID,
+        //                        SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
+        //                    });
+        //                    Result.IsEligible = checkEligibility.IsEligible;
+        //                    UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
+        //                    db.SaveChanges();
+
+
+        //                    Result.IdType = userIdentity.IDType.ToString();
+        //                    Result.Nationalitydescription = userIdentity.NationalityName;
+        //                    Result.IdNumber = userIdentity.IDNumber;
+
+        //                    int age = 0;
+        //                    if (userIdentity.DateOfBirth.HasValue)
+        //                        age = DateTime.Now.AddYears(-userIdentity.DateOfBirth.Value.Year).Year;
+        //                    Result.Age = age.ToString();
+
+        //                    if (!checkEligibility.IsEligible)
+        //                    {
+        //                        Result.ResponseCode = checkEligibility.ResponseCode;
+        //                        Result.ResponseMessage = checkEligibility.ResponseMessage;
+
+        //                    }
+
+        //                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //                    return Result;
+        //                }
+        //                catch (Exception ex)
+        //                {
+        //                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //                    Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //                    db.SaveChanges();
+        //                    return Result;
+        //                }
+        //            }
+        //            //}
+        //            //else
+        //            //{
+        //            //    Result.Response = (new ValidationMsg())[ResponseCode.NoUserSignatureData].Result;
+        //            //    return Result;
+        //            //}
+        //        }
+        //        else
+        //        {
+        //            Result.Response = (new ValidationMsg())[ResponseCode.NoIdentityData].Result;
+        //            return Result;
+        //        }
+        //    }
+        //}
+
+
+        public booleanResult NotifyChangeOwnerLogin(string MSISDN)
+        {
+            booleanResult Response = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = 0;
+            Response = DealerAppOnboardingObj.NotifyChangeOwnerLogin(MSISDN, out responseCode);
             if (Response != null && responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -968,9 +968,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                                         var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
-                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                        if (!string.IsNullOrEmpty(transactionId))
-                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                                        if (accountVerification.MobileType == "PostPaid")
+                                                        {
+                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                                accountVerification.CurrentBalance = 0;
+
+                                                            if (accountVerification.CurrentBalance > 0)
+                                                            {
+                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                                if (!string.IsNullOrEmpty(transactionId))
+                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                            }
+                                                        }
 
                                                     }
 
@@ -4200,6 +4211,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                             servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
+                            Booked_Numbers PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == userReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
+                            servicePayment.MSISDN = PrimaryNumber.BookedNumber != null ? PrimaryNumber.BookedNumber : number.BookedNumber;
                             AmountWithVat = amount;
                             //--check If the MSISDN --------------
 
@@ -4223,7 +4236,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
 
                     servicePayment.PaymentTransactionId = paymentresponse.PaymentTransactionsId;
-                    servicePayment.MSISDN = number.BookedNumber;
+                    if (Process.ToUpper() != "FAMILY")
+                    {
+                        servicePayment.MSISDN = number.BookedNumber;
+                    }
                     servicePayment.CreationDate = DateTime.Now;
                     servicePayment.RegId = regId;
                     servicePayment.PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.KNet;
@@ -4233,6 +4249,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
+
+                    if (Process.ToUpper() == "FAMILY")
+                    {
+                        number.ServicePayment = servicePayment;
+                        UserSelectedPlan userPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == userReg.ID && x.BookedNumberId == number.ID);
+                        if (userPlan != null)
+                            userPlan.ServicePayment = servicePayment;
+
+                        db.SaveChanges();
+                    }
+
 
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {

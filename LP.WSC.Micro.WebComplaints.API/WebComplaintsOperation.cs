@@ -105,13 +105,25 @@ namespace LP.WSC.Micro.WebComplaints.API
 
         }
 
-        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string OTP)
+        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string Email,string OTP)
         {
+           
+            int Brand;
             string subscriptionType;
             SubmitTicketResponse Results = new SubmitTicketResponse();
             WSCEntities db = new WSCEntities();
             if (!PhoneNo.StartsWith(COUNTRY_CODE)) PhoneNo = CommonUtilites.AddCountryCodeToMSISDN(PhoneNo);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == PhoneNo && p.Code == OTP && p.Status == 1);
+            ////-------------------------------check if User Exist in SC --------------------------//
+            //Booked_Numbers UserNmber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.BookedNumber == PhoneNo);
+            //if (UserNmber != null)
+            //{
+            //    Email = UserNmber.Email;
+            //}
+
+            ////------------------------------------------------------------------------------------//
+
+
             if (ExistVerification != null || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
             {
                 if (((ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
@@ -125,7 +137,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                         if (_lstFRiEnDiDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
-
+                            Brand = Brand = (int)eBrand.FA;
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForFrindiNumbers;
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
@@ -133,11 +145,12 @@ namespace LP.WSC.Micro.WebComplaints.API
                         }
                         else if(_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
-
+                            Brand = Brand = (int)eBrand.VM;
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
                         }
                         else
                         {
+                            Brand = Brand = (int)eBrand.NONVirgin;
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForNONVirginNumbers;
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
@@ -145,6 +158,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                     }
                     else
                     {
+                        Brand = Brand = (int)eBrand.NONVirgin;
                         ContactPhone = PhoneNo;
                         PhoneNo = DummyPhoneNumberForNONVirginNumbers;
                         Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
@@ -166,7 +180,12 @@ namespace LP.WSC.Micro.WebComplaints.API
                         PendingFor = "",
                         Source = "",
                         numberLimit = "",
-                        FileName = ""
+                        FileName = "",
+                        Brand= Brand,
+                        Email= Email
+
+
+
                     });
 
                     if (AddTicket.ErrorCode == "0")

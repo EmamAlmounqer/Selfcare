@@ -384,9 +384,9 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Is-Push-Notification-Blocked-By-User", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Is-Push-Notification-Blocked-By-User").Value.FirstOrDefault());
             }
 
-            if (filterContext.Request.Headers.Contains("brand"))
+            if (filterContext.Request.Headers.Contains("Virgin-Brand"))
             {
-                HttpClientContext.Add("brand", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "brand").Value.FirstOrDefault());
+                HttpClientContext.Add("Virgin-Brand", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Brand").Value.FirstOrDefault());
             }
 
 

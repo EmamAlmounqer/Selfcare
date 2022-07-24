@@ -18,12 +18,12 @@ namespace LP.WSC.DataAccess
         public int UserIdentityID { get; set; }
         public int GovernorateID { get; set; }
         public int AreaID { get; set; }
-        public string Area { get; set; }
         public string Block { get; set; }
         public string Street { get; set; }
         public string Building { get; set; }
         public string Floor { get; set; }
         public string Direction { get; set; }
+        public string Area { get; set; }
     
         public virtual GovernorateAreas GovernorateAreas { get; set; }
         public virtual Governorates Governorates { get; set; }

@@ -18,15 +18,15 @@ namespace LP.WSC.DataAccess
         public Booked_Numbers()
         {
             this.Access = new HashSet<Access>();
-            this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
-            this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
-            this.PromoCode1 = new HashSet<PromoCode>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
+            this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
+            this.PromoCode1 = new HashSet<PromoCode>();
+            this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
         }
     
         public int ID { get; set; }
@@ -82,22 +82,17 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ActivationState { get; set; }
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
+        public Nullable<int> MNPDetailsID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual PromoCode PromoCode { get; set; }
-        public virtual Registration Registration { get; set; }
-        public virtual ServicePayment ServicePayment { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -105,10 +100,18 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPStaging> MNPStaging { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
+        public virtual Registration Registration { get; set; }
+        public virtual ServicePayment ServicePayment { get; set; }
+        public virtual Province Province1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
+        public virtual MNP_Details MNP_Details { get; set; }
     }
 }

@@ -558,12 +558,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
             //IF The Number Had PromoId The Expirey Date Extend To 30 Dayes
 
-            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
-            if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid)
-            {
-                DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
-                booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
-            }
+            //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
+            //if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid)
+            //{
+            //    DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+            //    booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
+            //}
 
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();

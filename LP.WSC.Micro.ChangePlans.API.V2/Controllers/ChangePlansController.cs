@@ -168,7 +168,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
                         //boolResult = new booleanResult
                         //{
-                        //    Transformation = true
+                        //    IsUpgradePlan = false
 
                         //};
 

@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.Customer.API
 
         public void SaveCustomerProduct(string productCode, int regID, out ResponseCode responseCode)
         {
-            string brand = HttpClientContext.Get("brand");
+            string brand = HttpClientContext.Get("Virgin-Brand");
             using (WSCEntities db = new WSCEntities())
             {
                 if (string.IsNullOrEmpty(productCode) || string.IsNullOrWhiteSpace(productCode))
@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.Customer.API
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
 
-                    string brand = HttpClientContext.Get("brand");
+                    string brand = HttpClientContext.Get("Virgin-Brand");
                     if (brand != null && brand.ToLower() == "friendi")
                         registration.ProductCode = "5";
 

@@ -615,7 +615,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "packCode", packCode } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "packCode", packCode },{ "AutoRenew", AutoRenew } };
 
             PackSubscribeResponse returnParam = new PackSubscribeResponse();
             WebAPIResponse faildresponse;

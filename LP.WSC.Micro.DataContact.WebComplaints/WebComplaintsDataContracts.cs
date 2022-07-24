@@ -61,8 +61,6 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         [EnumMember]
         VM = 2,
         [EnumMember]
-        Both = 3,
-        [EnumMember]
         NONVirgin = 3,
 
     }

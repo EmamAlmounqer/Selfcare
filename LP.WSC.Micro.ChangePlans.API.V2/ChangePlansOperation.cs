@@ -767,7 +767,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                    
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
-                        var CustomerCurrentPlan = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out resultCode);
+                        var CustomerCurrentPlan = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
 
                         oRetryRenwalResponse.RetryRenwal = new List<RetryRenwal>();
                         foreach (RetryRenewSubscription item in SubscriptionServices)

@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -1241,7 +1241,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
@@ -1253,17 +1253,17 @@
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">

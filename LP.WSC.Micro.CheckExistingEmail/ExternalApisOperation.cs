@@ -16,7 +16,6 @@ namespace LP.WSC.Micro.ExternalApis
     {
         ExternalApis ExternalApisObj = new ExternalApis();
         private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
-
         private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
@@ -1252,7 +1251,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
                             break;
                         case 9:
                             HttpClientContext.Add("ResponseCode", "SMSNotReceived");

@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.MNP.API
                     POPlanServices client = new POPlanServices();
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
                     //---------------------------------
-                    string brand = HttpClientContext.Get("brand");
+                    string brand = HttpClientContext.Get("Virgin-Brand");
                     string process = "Virgin";
                     if (brand != null && brand.ToLower() == "friendi")
                         process = "Friendi";

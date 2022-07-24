@@ -200,6 +200,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 else
                 {
+                    
                     if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
@@ -403,11 +404,11 @@ namespace LP.WSC.Micro.Login.API
                             List<string> AllowedChannellist = AllowedChannel.ToStringList();
                             foreach (string channel in AllowedChannellist)
                             {
-                                //if (channel.ToLower() == _channelID)
-                                //{
-                                //    user.IsLoggedin = true;
-                                //    db.SaveChanges();
-                                //}
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
                             }
                         }
                         //--------------------------------------------------------------------------------------------------
@@ -1596,7 +1597,7 @@ namespace LP.WSC.Micro.Login.API
                     return logindata;
                 }
                 //---------------Prodact Type ---------------------
-                string brand = HttpClientContext.Get("brand");
+                string brand = HttpClientContext.Get("Virgin-Brand");
                 string process = "Virgin";
                 if (brand != null && brand.ToLower() == "friendi")
                     process = "Friendi";

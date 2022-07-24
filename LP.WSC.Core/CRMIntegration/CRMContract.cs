@@ -529,6 +529,8 @@ namespace LP.WSC.Core.CRMIntegration
         public string Source { get; set; }
         public string numberLimit { get; set; }
         public string FileName { get; set; }
+        public int Brand { get; set; }
+        public string Email { get; set; }
 
 
     }
@@ -561,7 +563,7 @@ namespace LP.WSC.Core.CRMIntegration
     }
 
 
-   
+
 
 
 
@@ -603,7 +605,7 @@ namespace LP.WSC.Core.CRMIntegration
     //    public int ID { get; set; }
     //    public string Name { get; set; }
     //}
-   
+
 
     public class TicketCategory
     {

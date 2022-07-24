@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
 
         }
 
-        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds, out Core.POPlanServices.ResultCode result, out int code)
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds,string ProductCode, out Core.POPlanServices.ResultCode result, out int code)
         {
             if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
             {
@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                IsUpgradePlanResult = Client.IsPlanUpgrade(MSISDN, DistinationPlanIds.ToIntegerList(), out resultCode);
+                IsUpgradePlanResult = Client.IsPlanUpgrade(MSISDN, DistinationPlanIds.ToIntegerList(), ProductCode, out resultCode);
 
             }
             result = resultCode;
@@ -255,12 +255,12 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     }
                     else
                     {
-                        var lstCustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceStatus == eSubscriptionStatus.InActive).ToList();
-                        foreach (CustomerService item in lstCustomerServices)
-                        {
-                            if (!servicesList.Any(x => x == item.CurrentServiceID))
-                                servicesList.Add(item.CurrentServiceID);
-                        }
+                        //var lstCustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceStatus == eSubscriptionStatus.InActive).ToList();
+                        //foreach (CustomerService item in lstCustomerServices)
+                        //{
+                        //    if (!servicesList.Any(x => x == item.CurrentServiceID))
+                        //        servicesList.Add(item.CurrentServiceID);
+                        //}
                         Client.ChangeNextPlans(MSISDN, servicesList, null, Convert.ToInt32(ProductCode), 0, promotionRequest, out resultCode);
                     }
                 }
@@ -281,6 +281,8 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                 }
             }
         }
+
+       
 
     }
 }
