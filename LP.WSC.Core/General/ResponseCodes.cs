@@ -2844,7 +2844,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7231")]
         CustomerIsNotSubscribedToTheService,
 
-        [Description("Max allowed switch content reached. ")]
+        [Description("Max allowed switch content Reached. ")]
         [WSCEnumAttribute("-7232")]
         MaxAllowedSwitchContentReached,
 
@@ -2864,6 +2864,29 @@ namespace LP.WSC.Core.General
         [Description("Payment Failure")]
         [WSCEnumAttribute("-7279")]
         PaymentFailure,
+
+        [Description("Customer has reached his limit for the international Plan")]
+        [WSCEnumAttribute("-7280")]
+        CustomerhasreachedhislimitfortheinternationalPlan,
+
+        [Description("Invalid Identity")]
+        [WSCEnumAttribute("-7281")]
+        InvalidIdentity,
+
+        [Description("The switch will be allowed only in case there’s more than 30 days of free promotional subscription left. ")]
+        [WSCEnumAttribute("-7282")]
+        NotAllowedSwitchContentReachePromoLeftd,
+
+
+        [Description("This MSISDN can't singup as digital FRiENDi customer")]
+        [WSCEnumAttribute("-7283")]
+        SubscriptionTypeIsNotFRiENDiDigital,
+
+        [Description("This MSISDN can't singup as digital Virgin customer")]
+        [WSCEnumAttribute("-7284")]
+        SubscriptionTypeIsNotVirginDigital,
+
+
     }
 
     public class ValidationMsg

@@ -67,16 +67,16 @@ namespace LP.WSC.Micro.Family
                             throw new ApplicationException();
                         }
 
-                        ServicePayment payment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true && x.RegId == booked_numbers.RegId);
-                        if (payment!=null)
-                        {
-                            booked_numbers.ServicePaymentId = payment.ID;
-                            UserSelectedPlan UserPaln = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
-                            if(UserPaln!=null)
-                            {
-                                UserPaln.ServicePaymentId = payment.ID;
-                            }
-                        }
+                        //ServicePayment payment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true && x.RegId == booked_numbers.RegId);
+                        //if (payment!=null)
+                        //{
+                        //    booked_numbers.ServicePaymentId = payment.ID;
+                        //    UserSelectedPlan UserPaln = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID);
+                        //    if(UserPaln!=null)
+                        //    {
+                        //        UserPaln.ServicePaymentId = payment.ID;
+                        //    }
+                        //}
                         // booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
                         Registrtationdetails.CustomerID = FatherRegistration.CustomerID;
                         booked_numbers.CRMAccountID = AddAccounts.Data.AccountNo;

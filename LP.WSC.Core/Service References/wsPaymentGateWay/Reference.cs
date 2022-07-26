@@ -2473,6 +2473,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ANGHAMI = 50,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MNPOutstanding = 51,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

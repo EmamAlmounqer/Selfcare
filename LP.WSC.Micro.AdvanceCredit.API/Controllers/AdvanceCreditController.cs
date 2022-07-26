@@ -28,14 +28,13 @@ namespace LP.WSC.Micro.AdvanceCredit.API.Controllers
             {
                 try
                 {
-                    //using (AdvanceCreditOperation AdvanceCreditOperation = new AdvanceCreditOperation())
-                    //{
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SubscribeAdvanceCredit");
-                    returnParam.Response.Code = 8;
-                    return returnParam;
-                    //}
+                    using (AdvanceCreditOperation AdvanceCreditOperation = new AdvanceCreditOperation())
+                    {
+                        returnParam = AdvanceCreditOperation.SubscribeAdvance(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SubscribeAdvanceCredit");
+                        
+                    }
                 }
                 catch (FaultException ex)
                 {

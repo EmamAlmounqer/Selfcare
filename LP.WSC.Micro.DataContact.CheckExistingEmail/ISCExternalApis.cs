@@ -105,6 +105,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         PaymentTestToolResponse PaymentTestTool(string Regids);
         [OperationContract]
         booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId);
+
         [OperationContract]
         booleanResult BlockSIM(string MSISDN, bool block);
 
@@ -189,7 +190,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult CancelDelarRegistertion(string MSISDN);
 
         [OperationContract]
-        void MNPStatus(string MSISDN, int statusId, int code, string message , string IMSI, bool? IsEsim = false);
+        void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool? IsEsim = false);
 
         [OperationContract]
         booleanResult CancelInitialReservation(string MSISDN, string Email);
@@ -238,5 +239,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         ReservedNumberDetails GetReservedNumberDetails(string MSISDN);
+
+        [OperationContract]
+        booleanResult notifyProductChange(string MSISDN, string ProductCode);
     }
 }

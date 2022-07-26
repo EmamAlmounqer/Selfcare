@@ -86,7 +86,7 @@ namespace LP.WSC.Core.General
 
             operation.parameters.Add(new Parameter
             {
-                name = "brand",
+                name = "Virgin-Brand",
                 @in = "header",
                 type = "string",
                 required = false

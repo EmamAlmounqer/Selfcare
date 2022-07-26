@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.Product.API
         /// <returns></returns>
         public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
         {
-            string brand = HttpClientContext.Get("brand");
+            string brand = HttpClientContext.Get("Virgin-Brand");
             List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
             AllowedFeature allowedFeature = new AllowedFeature();
             DataContract.Product.Product productResult = new DataContract.Product.Product();

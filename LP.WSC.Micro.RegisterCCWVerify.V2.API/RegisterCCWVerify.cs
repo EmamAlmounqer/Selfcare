@@ -21,8 +21,6 @@ using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using LP.WSC.Micro.DataContract.Extras;
 using System.Threading.Tasks;
-using Gma.QrCodeNet.Encoding;
-using Gma.QrCodeNet.Encoding.Windows.Render;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;

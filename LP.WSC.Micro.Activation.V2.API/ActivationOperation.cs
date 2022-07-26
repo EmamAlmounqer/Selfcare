@@ -2661,8 +2661,8 @@ namespace LP.WSC.Micro.Activation.V2.API
                 //Extra Call to get the Father Crm Account Id 
                 Registration ParentCrmAccountId = db.Registration.FirstOrDefault(x => x.ID == RegId);
 
-                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                if (UserCommitNumber != null)
+                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) /*|| (x.ReservationStatus == 1)*/) && x.BookingExpiryDate >= DateTime.Now);
+                if (UserCommitNumber != null )
                 {
 
                     //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
@@ -2685,7 +2685,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
                             else Process = ActivationService.SelfActivationProcess.Family;
 
-                            if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit)
+                            if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit && UserCommitNumber.ServicePaymentId != null && UserCommitNumber.ServicePayment.IsServiceDelivered == true && UserCommitNumber.ServicePayment.IsConfirmed == true)
                             {
                                 UserCommitNumber.ActivationState = 1;
                                 db.SaveChanges();

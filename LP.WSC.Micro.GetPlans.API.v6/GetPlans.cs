@@ -868,6 +868,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                 }
 
+
                 var plan = currents.CustomerServices.Where(x => x.IsBooster == false && x.IsBonus == false && x.ServiceStatus == eSubscriptionStatus.Active && x.InitialBalance != 0 && (x.ServiceType == eServiceType.DATA || x.ServiceType == eServiceType.VOICE_INT || x.ServiceType == eServiceType.VOICE_LCL)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -2667,7 +2668,11 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
                             if (Service.FreePlan != null)
-                                Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? 0;
+                            {
+                                Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? null;
+                                Services.WalletTopupTriggerValueV2 = Service.FreePlan.WalletTopupTriggerValueV2 ?? null;
+                                Services.PromotionClass = Service.FreePlan.PromotionClass;
+                            }
                             if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
                             {
                                 Services.SocialChannels = new List<SocialChannels>();
@@ -2691,14 +2696,14 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
 
 
-                            //if(Service.QuotaInfo!=null)
-                            //{
-                            //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                            //    {
-                            //        Frequency = Service.QuotaInfo.Frequency,
-                            //        Limit = Service.QuotaInfo.Limit,
-                            //    };
-                            //}
+                            if (Service.QuotaInfo != null)
+                            {
+                                Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
+                                {
+                                    Frequency = Service.QuotaInfo.Frequency,
+                                    Limit = Service.QuotaInfo.Limit,
+                                };
+                            }
                             //else
                             //{
                             //    Services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()

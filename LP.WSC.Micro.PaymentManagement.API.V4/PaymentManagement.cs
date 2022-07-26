@@ -167,7 +167,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
 
                     if (number == null)
                     {
@@ -588,7 +588,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
 
 
 
@@ -741,38 +741,38 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
             PaymentClientResponse paymentresponse;
             using (WSCEntities db = new WSCEntities())
             {
-                //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.FamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
-                if (oldPayment != null)
-                {
-                    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true)
-                    {
-                        responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
-                        return new SubmitFamilyTransactionOnlinePaymentResult();
-                    }
+                ////----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                //ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.FamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
+                //if (oldPayment != null)
+                //{
+                //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddSeconds(30)>DateTime.Now)
+                //    {
+                //        responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
+                //        return new SubmitFamilyTransactionOnlinePaymentResult();
+                //    }
 
-                    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                    {
-                        var pay = new PaymentGateWayAPIs();
-                        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+                //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                //    {
+                //        var pay = new PaymentGateWayAPIs();
+                //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
-                        if (payment.StatusID == 3)
-                        {
-                            responseCode = (int)ResponseCode.ThereIsAPendingPaymentforthisUser;
-                            return new SubmitFamilyTransactionOnlinePaymentResult();
+                //        if (payment.StatusID == 3)
+                //        {
+                //            responseCode = (int)ResponseCode.ThereIsAPendingPaymentforthisUser;
+                //            return new SubmitFamilyTransactionOnlinePaymentResult();
                         
-                        }
-                        else if (payment.StatusID == 4)
-                        {
-                            //ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                            responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
-                            return new SubmitFamilyTransactionOnlinePaymentResult();
-                        }
+                //        }
+                //        else if (payment.StatusID == 4)
+                //        {
+                //            //ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                //            responseCode = (int)ResponseCode.ThereIsASuccessPaymentForthisUser;
+                //            return new SubmitFamilyTransactionOnlinePaymentResult();
+                //        }
 
-                    }
-                }
+                //    }
+                //}
 
-                //----------------------------------------------------------------------------------------------------------
+                ////----------------------------------------------------------------------------------------------------------
                 try
                 {
                     string DeviceID = string.Empty;
@@ -886,7 +886,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
 
                     if (number == null)
                     {

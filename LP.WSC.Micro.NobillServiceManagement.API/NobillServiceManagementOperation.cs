@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.NobillServiceManagement.API
                 }
                 using (WSCEntities db = new WSCEntities())
                 {
-                    string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                    string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true)?.BookedNumber??null;
                     if (BookedNumber != null)
                     {
                         foreach (var service in _ServiceInfo)

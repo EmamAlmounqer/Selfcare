@@ -1526,13 +1526,11 @@ namespace LP.WSC.Micro.Activation.API
                                     }
                                     else
                                     {
-                                        if (ifUserHadServicePaymentId.PromotionId != null && ifUserHadServicePaymentId.PromotionId != 0)
+                                        if ((ifUserHadServicePaymentId.PromotionId != null && ifUserHadServicePaymentId.PromotionId != 0 ) || ifUserHadServicePaymentId.IsPlanPaid)
                                         {
                                             isPlansPaid = true;
                                         }
                                     }
-
-
 
                                     if (isPlansPaid)
                                     {

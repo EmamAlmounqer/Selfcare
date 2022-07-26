@@ -10404,10 +10404,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs);
+        bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs, int destinationProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
-        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs);
+        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs, int destinationProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11174,12 +11174,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPlanRefundAsync(MSISDN);
         }
         
-        public bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs) {
-            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs);
+        public bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs, int destinationProductCode) {
+            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs, destinationProductCode);
         }
         
-        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs) {
-            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs);
+        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs, int destinationProductCode) {
+            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs, destinationProductCode);
         }
         
         public void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> promotions) {

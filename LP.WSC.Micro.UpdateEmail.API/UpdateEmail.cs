@@ -733,7 +733,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         if (!productcategory.Contains("Family"))
                         {
 
-                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, Action_Level = 1,oldemail= CurrentEmail,accountno= AccountNumber });
+                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, Action_Level = 1, oldemail = CurrentEmail, accountno = AccountNumber });
                         }
                         else
                         {
@@ -771,6 +771,16 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             {
                                 currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = newEmail;
                             }
+                            db.UpdateEmailRequest.Add(new UpdateEmailRequest
+                            {
+                                Code = verficationCode,
+                                Email = user.Email,
+                                NewEmail = newEmail,
+                                RegId = user.ID,
+                                RequestDate = DateTime.Now,
+                                CodeExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_VerficationCodeExpiryPeriod)),
+                            });
+
                             db.SaveChanges();
                             //------------------------------------------------------------
                             #endregion ---------Update email in selfCare DB ---------
@@ -816,6 +826,15 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", newEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
 
                             #endregion ---------Update email in NE----------
+
+
+                            //-------------
+
+
+
+
+
+
                         }
                         else
                         {

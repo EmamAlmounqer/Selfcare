@@ -2045,8 +2045,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 reservationDate = string.Empty;
                 _bookingCode = string.Empty;
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
-                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && ((x.ReservationStatus == (int)ReservationType.commit  && x.BookingStatus==0) || x.ReservationStatus == (int)ReservationType.initial));
-                if (UserReg != null && userbookingNumber==null)
+                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial));
+                if (UserReg != null && userbookingNumber == null)
                 {
                     string IsRandomOrResserveWitheNumber = "InitialReservation";
 
@@ -2639,7 +2639,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         if (booked_numbers != null && !paymentProcessed)
                         {
                             #region ----------------- if reservation status is initial ------------------
-                            if (booked_numbers.ReservationStatus == (int)ReservationType.initial  || booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+                            if (booked_numbers.ReservationStatus == (int)ReservationType.initial || booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                             {
                                 #region ----------------- if number is free committed directly --------------------
                                 Commit(booked_numbers, regId, db, out MSISDN);
@@ -3139,7 +3139,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial|| x.ReservationStatus == (int)ReservationType.commit|| x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;
@@ -3921,7 +3921,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     int regId = user.ID;
 
                     ServicePayment servicePayment = null;
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber|| p.ReservationStatus == (int)ReservationType.commitToChangeNumber));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber || p.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                     if (number != null)
                     {
                         using (PaymentGateWayAPIs Client = new PaymentGateWayAPIs())
@@ -4305,39 +4305,39 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                     db.SaveChanges();
 
-                    //#region Update Customer CRM
-                    //string customerAddress = string.Empty;
-                    //string governerate = string.Empty;
-                    //if (Regex.IsMatch(Area, @"\p{IsArabic}"))
-                    //{
-                    //    governerate = governorateAreas.Governorates.NameAr;
-                    //    customerAddress += governorateAreas.Governorates.NameAr;
-                    //}
-                    //else
-                    //{
-                    //    governerate = governorateAreas.Governorates.Name;
-                    //    customerAddress += governorateAreas.Governorates.Name;
-                    //}
-                    //customerAddress += "-" + closest + "-" + Street;
-                    //if (!string.IsNullOrEmpty(user.CustomerID))
-                    //{
-                    //    var updateCustomerRequest = new UpdateCustomerRequest()
-                    //    {
-                    //        contactid = user.CustomerID,
-                    //        address = customerAddress,
-                    //        Governerate = governerate,
-                    //        Area = closest,
-                    //        BlockNumber = Block,
-                    //        BuildingNumber = Building,
-                    //        StreetName = Street
-                    //    };
+                    #region Update Customer CRM
+                    string customerAddress = string.Empty;
+                    string governerate = string.Empty;
+                    if (Regex.IsMatch(Area, @"\p{IsArabic}"))
+                    {
+                        governerate = governorateAreas.Governorates.NameAr;
+                        customerAddress += governorateAreas.Governorates.NameAr;
+                    }
+                    else
+                    {
+                        governerate = governorateAreas.Governorates.Name;
+                        customerAddress += governorateAreas.Governorates.Name;
+                    }
+                    customerAddress += "-" + closest + "-" + Street;
+                    if (!string.IsNullOrEmpty(user.CustomerID))
+                    {
+                        var updateCustomerRequest = new UpdateCustomerRequest()
+                        {
+                            contactid = user.CustomerID,
+                            address = customerAddress,
+                            Governerate = governerate,
+                            Area = closest,
+                            BlockNumber = Block,
+                            BuildingNumber = Building,
+                            StreetName = Street
+                        };
 
-                    //    if (!string.IsNullOrEmpty(Floor))
-                    //        updateCustomerRequest.FloorNumber = Floor;
+                        if (!string.IsNullOrEmpty(Floor))
+                            updateCustomerRequest.FloorNumber = Floor;
 
-                    //    CRMWrapper.UpdateCustomer(updateCustomerRequest);
-                    //}
-                    //#endregion
+                        CRMWrapper.UpdateCustomer(updateCustomerRequest);
+                    }
+                    #endregion
 
 
                     responseCodeOut = 0;
@@ -4547,7 +4547,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                 if (registrationTbl != null)
                 {
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
                     if (bookednumber != null)
                     {
                         POPlanServices client = new POPlanServices();
@@ -4624,6 +4624,85 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
 
 
+        }
+
+        public string GetEmailByMsisdin(string MSISDN, out int responseCode)
+        {
+            string email = "";
+            using (WSCEntities db = new WSCEntities())
+            {
+                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                if (usernumber != null)
+                {
+                    if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
+                    else email = usernumber.Registration.Email;
+                }
+                responseCode = 0;
+                return email;
+            }
+        }
+
+        public booleanResult NotifyChangeOwnerLogin(string MSISDN, out int responseCode)
+        {
+            booleanResult NotifyChangeOwnerLoginResponseobj = new booleanResult();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Booked_Numbers> NumbersDetail = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+
+                if (NumbersDetail.Count == 2)
+                {
+                    //------------Active Number to terminat--------
+                    Booked_Numbers ActiveNumber = NumbersDetail.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    ActiveNumber.ReservationStatus = (int)ReservationType.Termination;
+                    ActiveNumber.TerminationTime = DateTime.Now;
+
+                    //----------- InitialToChangeNumber  To Activated and Assigne the old Crm Account 
+                    Booked_Numbers ChangeNumber = NumbersDetail.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
+                    ChangeNumber.ReservationStatus = (int)ReservationType.commit;
+                    ChangeNumber.BookingStatus = 1;
+                    ChangeNumber.RedemptionTime = DateTime.Now;
+
+
+
+                    //--------------DeActivact The New Account In CRM and Update The Old Email  ---------------------//
+                    #region Update Customer CRM
+                    if (!string.IsNullOrEmpty(ActiveNumber.Registration.CustomerID))
+                    {
+                        CRMWrapper.DeleteCustomer(new DeleteCustomerRequest()
+                        {
+                            contactid = ChangeNumber.Registration.CustomerID,
+
+                        });
+
+                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest()
+                        {
+                            contactid = ActiveNumber.Registration.CustomerID,
+                            accountno = ActiveNumber.Registration.AccountNumber,
+                            newemail = ChangeNumber.Registration.Email,
+                            oldemail = ActiveNumber.Registration.Email,
+                            Action_Level = 1
+
+                        });
+                    }
+                    #endregion
+
+                    ChangeNumber.Registration.CustomerID = ActiveNumber.Registration.CustomerID;
+                    ChangeNumber.Registration.AccountNumber = ActiveNumber.Registration.AccountNumber;
+                    db.SaveChanges();
+                    responseCode = 0;
+                    return NotifyChangeOwnerLoginResponseobj;
+                }
+                else
+                {
+                    responseCode = -3;
+                    return NotifyChangeOwnerLoginResponseobj;
+                }
+            }
         }
     }
 }

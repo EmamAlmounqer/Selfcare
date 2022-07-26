@@ -50,7 +50,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
         private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
-        private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
+        private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings["CRMOnboardingPayment"];
+        private bool _checkSubscriptionTypeIDs = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["CheckSubscriptionTypeIDs"]);
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -566,9 +567,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
                                                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                                     var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
-                                                    string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                    if (!string.IsNullOrEmpty(transactionId))
-                                                        eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                                    if (accountVerification.MobileType == "PostPaid")
+                                                    {
+                                                        if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                            accountVerification.CurrentBalance = 0;
+
+                                                        if (accountVerification.CurrentBalance > 0)
+                                                        {
+                                                            string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                            if (!string.IsNullOrEmpty(transactionId))
+                                                                eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                        }
+                                                    }
 
                                                 }
 
@@ -576,21 +588,24 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                         }
 
                                         //------------Ckeck the Paid PlanId's --------------------------
-                                        UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
-                                        if (userSelectedPlan != null)
+
+                                        if (_checkSubscriptionTypeIDs)
                                         {
-                                            string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
-                                            if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                            if (userSelectedPlan != null)
                                             {
-                                                userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
-                                                db.SaveChanges();
+                                                string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION)?.ExtraDetails ?? null;
+                                                if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                                {
+                                                    userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                                    db.SaveChanges();
+                                                }
                                             }
                                         }
-
                                         //------------------------------------------------------------
 
                                         //-----------Get The Number from transaction------------------
-                                        paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING || x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER).ExtraDetails;
+                                        //paidNumber = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING || x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER).ExtraDetails;
                                         //------------------------------------------------------------
                                     }
                                 }

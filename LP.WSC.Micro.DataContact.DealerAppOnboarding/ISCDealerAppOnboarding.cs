@@ -73,5 +73,17 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "ReserveNumberforChangeOwner")]
         booleanResult ReserveNumberforChangeOwner(string MSISDN, string Email);
+
+        [OperationContract(Name = "GetEmailByMsisdin")]
+        GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN);
+
+        //[OperationContract(Name = "CheckEligiiblityStatus")]
+        //CheckEligiiblityStatusResponse CheckEligiiblityStatus(string MSISDN);
+
+
+        [OperationContract(Name = "NotifyChangeOwnerLogin")]
+        booleanResult NotifyChangeOwnerLogin(string MSISDN);
+
+
     }
 }

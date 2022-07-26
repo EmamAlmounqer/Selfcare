@@ -320,7 +320,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             notification.CallNotification("CreditCard/PayForEsim", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
                         }
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment)
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;

@@ -168,7 +168,7 @@ namespace LP.WSC.Micro.Register.API
                     //}
 
                     //-------prodact code By Type -----------
-                    string brand = HttpClientContext.Get("brand");
+                    string brand = HttpClientContext.Get("Virgin-Brand");
                     string process = "Virgin";
                     if (brand != null && brand.ToLower() == "friendi")
                         process = "Friendi";
@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.Register.API
                     else
                         process = "Virgin";
                     //POPlanServices client = new POPlanServices();
-                    
+
 
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["Brand"] = process;
@@ -243,192 +243,195 @@ namespace LP.WSC.Micro.Register.API
                     reg.IsEmailVerified = isSocial ? true : false;
                     //db.SaveChanges();
 
-                    #region Update CRM Onboarding Status
 
-                    string Channel = HttpClientContext.Get(ChannelID);
-                    string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
-                    string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
-                    string CRMBooking = ConfigurationManager.AppSettings["CRMOnboardingStatus_NumberBooking"];
-                    string CRMPlans = ConfigurationManager.AppSettings["CRMOnboardingStatus_SelectedPlans"];
-
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == 1 && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
-                    //if (number != null)
-                    //{
-                    //    number.ProductCode = prodactcode;
-                    //}
-                    processStopwatch = new Stopwatch();
-                    processStopwatch.Start();
-                    db.SaveChanges();
-                    processStopwatch.Stop();
-                    LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).FirstOrDefault();
-
-                    processStopwatch = new Stopwatch();
-                    processStopwatch.Start();
-                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
-                    processStopwatch.Stop();
-                    LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    processStopwatch = new Stopwatch();
-                    processStopwatch.Start();
-                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
-                    processStopwatch.Stop();
-                    LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    if (number != null)
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings["UpdateCRMOnboardingStatusForKuwait"])) 
                     {
+                        #region Update CRM Onboarding Status
+
+                        string Channel = HttpClientContext.Get(ChannelID);
+                        string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
+                        string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
+                        string CRMBooking = ConfigurationManager.AppSettings["CRMOnboardingStatus_NumberBooking"];
+                        string CRMPlans = ConfigurationManager.AppSettings["CRMOnboardingStatus_SelectedPlans"];
+
+                        Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == 1 && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                        //if (number != null)
+                        //{
+                        //    number.ProductCode = prodactcode;
+                        //}
                         processStopwatch = new Stopwatch();
                         processStopwatch.Start();
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
+                        db.SaveChanges();
+                        processStopwatch.Stop();
+                        LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                        UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).FirstOrDefault();
+
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
                         processStopwatch.Stop();
                         LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    }
-                    if (plan != null)
-                    {
-                        var PlanDetails = new List<LP.WSC.Core.POPlanServices.Service>();
-                        using (PlanServiceClient client = new PlanServiceClient())
+                        processStopwatch = new Stopwatch();
+                        processStopwatch.Start();
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
+                        processStopwatch.Stop();
+                        LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                        if (number != null)
                         {
-                            List<int> ListIDs = plan.SubscriptionTypeIDs.ToIntegerList();
                             processStopwatch = new Stopwatch();
                             processStopwatch.Start();
-                            PlanDetails = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, IncludeDisabledServices = true });
-                            processStopwatch.Stop();
-                            LP.WSC.Core.Logs.Logs.Information("PO GetServices Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                        }
-                        if (PlanDetails.Count > 0)
-                        {
-                            List<String> ListOfPlanIds = new List<string>();
-                            foreach (var Servic in PlanDetails)
-                            {
-                                ListOfPlanIds.Add(Servic.Name);
-                            }
-                            string strListOfPlan = string.Join(",", ListOfPlanIds);
-                            processStopwatch = new Stopwatch();
-                            processStopwatch.Start();
-                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
                             processStopwatch.Stop();
                             LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                        }
+                        if (plan != null)
+                        {
+                            var PlanDetails = new List<LP.WSC.Core.POPlanServices.Service>();
+                            using (PlanServiceClient client = new PlanServiceClient())
+                            {
+                                List<int> ListIDs = plan.SubscriptionTypeIDs.ToIntegerList();
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                PlanDetails = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, IncludeDisabledServices = true });
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("PO GetServices Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                            }
+                            if (PlanDetails.Count > 0)
+                            {
+                                List<String> ListOfPlanIds = new List<string>();
+                                foreach (var Servic in PlanDetails)
+                                {
+                                    ListOfPlanIds.Add(Servic.Name);
+                                }
+                                string strListOfPlan = string.Join(",", ListOfPlanIds);
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                            }
+                            else
+                            {
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                            }
                         }
                         else
                         {
                             processStopwatch = new Stopwatch();
                             processStopwatch.Start();
-                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
                             processStopwatch.Stop();
                             LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                         }
-                    }
-                    else
-                    {
-                        processStopwatch = new Stopwatch();
-                        processStopwatch.Start();
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
-                        processStopwatch.Stop();
-                        LP.WSC.Core.Logs.Logs.Information("CRMFlowStatus Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    }
 
-                    #endregion Update CRM Onboarding Status 
+                        #endregion Update CRM Onboarding Status 
 
-                    #region Update CRM Customer
-                    try
-                    {
-                        var identity = db.UserIdentity.Include("IdentityImages").FirstOrDefault(x => x.RegId == reg.ID);
-                        var identityAddress = identity?.IdentityAddresses.FirstOrDefault();
-                        if (identity != null)
+                        #region Update CRM Customer
+                        try
                         {
-                            List<Documents> docs = new List<Documents>();
-
-
-
-                            foreach (var image in identity.IdentityImages)
-                                docs.Add(new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), image.Type), Key = image.Base64String });
-
-                            processStopwatch = new Stopwatch();
-                            processStopwatch.Start();
-                            if (identity.Provider == 2)
+                            var identity = db.UserIdentity.Include("IdentityImages").FirstOrDefault(x => x.RegId == reg.ID);
+                            var identityAddress = identity?.IdentityAddresses.FirstOrDefault();
+                            if (identity != null)
                             {
-                                PACIRequests PACIRequest = db.PACIRequests.FirstOrDefault(x => x.RegId == reg.ID && x.IsActive);
-                                string _verificationchannel;
-                                if (PACIRequest.VerificationLevel == 30)
-                                {
-                                    _verificationchannel = "High";
-                                }
-                                else if (PACIRequest.VerificationLevel == 20)
-                                {
-                                    _verificationchannel = "Medium";
-                                }
-                                else if (PACIRequest.VerificationLevel == 10)
-                                {
-                                    _verificationchannel = "Low";
-                                }
-                                else
-                                {
-                                    _verificationchannel = "None";
-                                }
+                                List<Documents> docs = new List<Documents>();
 
-                                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
-                                {
-                                    contactid = reg.CustomerID,
-                                    emailaddress = reg.Email,
-                                    mobilephone = identity.ContactNumber,
-                                    firstname = identity.FirstName,
-                                    lastname = identity.LastName,
-                                    idnumber = identity.IDNumber,
-                                    idtype = identity.IDType.ToString(),
-                                    nationality = identity.NationalityName,
-                                    GenderCode = identity.Gender.GetValueOrDefault().ToString(),
-                                    birthdate = identity.DateOfBirth.GetValueOrDefault(),
-                                    expirydate = identity.ExpiryDate.GetValueOrDefault(),
-                                    issueddate = Convert.ToDateTime(identity.DateOfBirth),
-                                    verificationdate = PACIRequest.CallBackTime ?? DateTime.Now,
-                                    verificationstatus = "Verified",
-                                    verificationchannel = "SC-PACI-" + _verificationchannel,
-                                    LanguagePreference = lang,
-                                    Document = docs,
-                                    Governerate = identityAddress?.Governorates.Name,
-                                    Area = identityAddress?.GovernorateAreas.Name,
-                                    BlockNumber = identityAddress?.Block,
-                                    BuildingNumber = identityAddress?.Building,
-                                    FloorNumber = identityAddress?.Floor,
-                                    PaciBuildingNumber = identity?.PACINumber,
-                                    StreetName = identityAddress?.Street,
-                                    address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
-                                });
-                            }
-                            else
-                            {
-                                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
-                                {
-                                    contactid = reg.CustomerID,
-                                    emailaddress = reg.Email,
-                                    mobilephone = identity.ContactNumber,
-                                    firstname = identity.FirstName,
-                                    lastname = identity.LastName,
-                                    idnumber = identity.IDNumber,
-                                    idtype = identity.IDType.ToString(),
-                                    nationality = identity.NationalityName,
-                                    GenderCode = identity.Gender.GetValueOrDefault().ToString(),
-                                    birthdate = identity.DateOfBirth.GetValueOrDefault(),
-                                    expirydate = identity.ExpiryDate.GetValueOrDefault(),
-                                    issueddate = Convert.ToDateTime(identity.DateOfBirth),
-                                    LanguagePreference = lang,
-                                    Document = docs,
-                                    Governerate = identityAddress?.Governorates.Name,
-                                    Area = identityAddress?.GovernorateAreas.Name,
-                                    BlockNumber = identityAddress?.Block,
-                                    BuildingNumber = identityAddress?.Building,
-                                    FloorNumber = identityAddress?.Floor,
-                                    PaciBuildingNumber = identity?.PACINumber,
-                                    StreetName = identityAddress?.Street,
-                                    address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
 
-                                });
+
+                                foreach (var image in identity.IdentityImages)
+                                    docs.Add(new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), image.Type), Key = image.Base64String });
+
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                //if (identity.Provider == 2)
+                                //{
+                                //    PACIRequests PACIRequest = db.PACIRequests.FirstOrDefault(x => x.RegId == reg.ID && x.IsActive);
+                                //    string _verificationchannel;
+                                //    if (PACIRequest.VerificationLevel == 30)
+                                //    {
+                                //        _verificationchannel = "High";
+                                //    }
+                                //    else if (PACIRequest.VerificationLevel == 20)
+                                //    {
+                                //        _verificationchannel = "Medium";
+                                //    }
+                                //    else if (PACIRequest.VerificationLevel == 10)
+                                //    {
+                                //        _verificationchannel = "Low";
+                                //    }
+                                //    else
+                                //    {
+                                //        _verificationchannel = "None";
+                                //    }
+
+                                //    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                                //    {
+                                //        contactid = reg.CustomerID,
+                                //        emailaddress = reg.Email,
+                                //        mobilephone = identity.ContactNumber,
+                                //        firstname = identity.FirstName,
+                                //        lastname = identity.LastName,
+                                //        idnumber = identity.IDNumber,
+                                //        idtype = identity.IDType.ToString(),
+                                //        nationality = identity.NationalityName,
+                                //        GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                //        birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                //        expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                //        issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                //        verificationdate = PACIRequest.CallBackTime ?? DateTime.Now,
+                                //        verificationstatus = "Verified",
+                                //        verificationchannel = "SC-PACI-" + _verificationchannel,
+                                //        LanguagePreference = lang,
+                                //        Document = docs,
+                                //        Governerate = identityAddress?.Governorates.Name,
+                                //        Area = identityAddress?.GovernorateAreas.Name,
+                                //        BlockNumber = identityAddress?.Block,
+                                //        BuildingNumber = identityAddress?.Building,
+                                //        FloorNumber = identityAddress?.Floor,
+                                //        PaciBuildingNumber = identity?.PACINumber,
+                                //        StreetName = identityAddress?.Street,
+                                //        address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+                                //    });
+                                //}
+                                //else
+                                //{
+                                //    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
+                                //    {
+                                //        contactid = reg.CustomerID,
+                                //        emailaddress = reg.Email,
+                                //        mobilephone = identity.ContactNumber,
+                                //        firstname = identity.FirstName,
+                                //        lastname = identity.LastName,
+                                //        idnumber = identity.IDNumber,
+                                //        idtype = identity.IDType.ToString(),
+                                //        nationality = identity.NationalityName,
+                                //        GenderCode = identity.Gender.GetValueOrDefault().ToString(),
+                                //        birthdate = identity.DateOfBirth.GetValueOrDefault(),
+                                //        expirydate = identity.ExpiryDate.GetValueOrDefault(),
+                                //        issueddate = Convert.ToDateTime(identity.DateOfBirth),
+                                //        LanguagePreference = lang,
+                                //        Document = docs,
+                                //        Governerate = identityAddress?.Governorates.Name,
+                                //        Area = identityAddress?.GovernorateAreas.Name,
+                                //        BlockNumber = identityAddress?.Block,
+                                //        BuildingNumber = identityAddress?.Building,
+                                //        FloorNumber = identityAddress?.Floor,
+                                //        PaciBuildingNumber = identity?.PACINumber,
+                                //        StreetName = identityAddress?.Street,
+                                //        address = identityAddress?.Governorates.Name + " - " + identityAddress?.GovernorateAreas.Name + " - " + identityAddress?.Street,
+
+                                //    });
+                                //}
                             }
+                            processStopwatch.Stop();
+                            LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
                         }
-                        processStopwatch.Stop();
-                        LP.WSC.Core.Logs.Logs.Information("CRM UpdateCustomer Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                        catch { }
+                        #endregion
                     }
-                    catch { }
-                    #endregion
-
                     RegistarionId = reg.ID;
 
 
@@ -597,7 +600,7 @@ namespace LP.WSC.Micro.Register.API
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
-            string brand = HttpClientContext.Get("brand");
+            string brand = HttpClientContext.Get("Virgin-Brand");
 
             if (brand != null && brand.ToLower() == "friendi")
                 ProductCode = "5";
@@ -792,7 +795,7 @@ namespace LP.WSC.Micro.Register.API
                 var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                 if (current != null && current.CustomerServices != null && current.CustomerServices.Any(p => p.ServiceChargingType == eServiceChargingType.RenewableBundle))
                 {
-                    planServices.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = MSISDN, Email = Email } , out resultCode);
+                    planServices.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = MSISDN, Email = Email }, out resultCode);
 
                     HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
                 }

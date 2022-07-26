@@ -587,6 +587,11 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveContentService].Result;
                         }
+                        else if (resultCode.ErrorCode == "176")
+                        {
+                            oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.NotAllowedSwitchContentReachePromoLeftd].Result;
+                        }
+                        
                         else
                             oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     }

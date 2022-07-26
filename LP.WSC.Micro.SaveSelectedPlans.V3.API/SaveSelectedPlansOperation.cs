@@ -582,6 +582,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                         }
+                        else if (result.ErrorCode == "177")
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.CustomerhasreachedhislimitfortheinternationalPlan].Result;
+                        }
                         else
                         {
                             response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -886,8 +890,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex );
                 return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
             }
         }

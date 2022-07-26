@@ -272,7 +272,7 @@ namespace LP.WSC.Micro.Register.API.V2
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
-            string brand = HttpClientContext.Get("brand");
+            string brand = HttpClientContext.Get("Virgin-Brand");
             ProductCode = brand != null && brand.ToLower() == "friendi" ? "5" : "1";
 
             using (WSCEntities db = new WSCEntities())

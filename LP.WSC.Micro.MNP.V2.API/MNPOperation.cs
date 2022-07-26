@@ -564,11 +564,6 @@ namespace LP.WSC.Micro.MNP.V2.API
                         dict.Add(item[0], item[1]);
                     }
 
-
-
-
-
-
                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                     eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
                     MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });

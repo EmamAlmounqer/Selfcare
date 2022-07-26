@@ -429,17 +429,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             // Add The Service Details this For Oman You need to Add config 
 
                             Service serviceDetails = AvailableServices.FirstOrDefault(x => x.Id == plan.Id);
-                            if(serviceDetails!=null)
+                            if (serviceDetails != null)
                             {
                                 transaction.StandalonePack = new availablePacks();
-                               
+
 
                                 transaction.StandalonePack.Services = new List<DataContract.PaymentHistoryV2.Services>();
-                                
+
                                 DataContract.PaymentHistoryV2.Services services = new DataContract.PaymentHistoryV2.Services();
                                 services.ID = serviceDetails.Id;
                                 services.Name = serviceDetails.Name;
-                                 services.Price = serviceDetails.Cost;
+                                services.Price = serviceDetails.Cost;
                                 services.Type = serviceDetails.ServiceType.ToString().Replace('_', '-');
                                 services.PriceVATExc = serviceDetails.CostVATExc;
                                 services.VATPercentage = serviceDetails.VATPercentage;
@@ -457,12 +457,12 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                                     foreach (int ZoneId in serviceDetails.ZoneIds)
                                     {
-                                      
+
                                         var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
                                         ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
                                         services.Countries.AddRange(ISO3);
                                     }
-                                    
+
                                 }
                                 transaction.StandalonePack.Services.Add(services);
                                 transaction.StandalonePack.ID = serviceDetails.Id.ToString();
@@ -472,13 +472,13 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                                 transaction.StandalonePack.ChargingType = serviceDetails.ChargingType.ToString();
                                 transaction.StandalonePack.packCode = "Single" + "_" + serviceDetails.Id;
-                                
+
                             }
                             else
                             {
                                 transaction.StandalonePack = new availablePacks();
                             }
-                           
+
 
 
 
@@ -819,33 +819,6 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                 #endregion
 
-                //#region Event Charges
-
-                //List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-                ////events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-
-                //foreach (GetEventCharges_Result item in events)
-                //{
-                //    if (item.amount != 0)
-                //    {
-                //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-
-                //        transaction.ServiceTypeDetails = null;
-                //        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-                //        transaction.Amount = Convert.ToDouble(item.amount);
-                //        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
-                //        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
-                //        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                //        transaction.ServiceTypeDetails = null;
-
-                //        TotalAmount += Convert.ToDouble(item.amount);
-
-                //        Response.PaymentTransaction.Add(transaction);
-                //    }
-                //}
-
-                //#endregion
-
                 #region Event Charges
 
                 List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
@@ -856,184 +829,214 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     if (item.amount != 0)
                     {
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+
                         transaction.ServiceTypeDetails = null;
                         transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.Amount = Convert.ToDouble(item.amount);
+                        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
+                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                         transaction.ServiceTypeDetails = null;
-                        transaction.CardType = "VISA";
-                        transaction.CardNumber = "4111111111111111";
 
-                        TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                        TotalAmount += Convert.ToDouble(item.amount);
+
                         Response.PaymentTransaction.Add(transaction);
                     }
                 }
 
+                #endregion
+
+                //    #region Event Charges
+
+                //    List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                //    //events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+
+                //    foreach (GetEventCharges_Result item in events)
+                //    {
+                //        if (item.amount != 0)
+                //        {
+                //            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                //            transaction.ServiceTypeDetails = null;
+                //            transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+
+                //            transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //            transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
+                //            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+                //            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                //            transaction.ServiceTypeDetails = null;
+                //            transaction.CardType = "VISA";
+                //            transaction.CardNumber = "4111111111111111";
+
+                //            TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //            Response.PaymentTransaction.Add(transaction);
+                //        }
+                //    }
+
+
+                //    #endregion
+
+                //}
+
+
+                //#endregion
 
                 #endregion
 
-            }
+                #region PAYG DATA
+                IRestResponse response = null;
+                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], Method.GET);
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
+                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                request.AddParameter("planTypes", "all", ParameterType.QueryString);
+                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+                request.AddParameter("fromDate", FromDate, ParameterType.QueryString);
+                request.AddParameter("toDate", ToDate, ParameterType.QueryString);
 
-            #endregion
-
-            #region PAYG DATA
-            IRestResponse response = null;
-            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], Method.GET);
-            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
-            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-            request.AddParameter("planTypes", "all", ParameterType.QueryString);
-            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-            request.AddParameter("fromDate", FromDate, ParameterType.QueryString);
-            request.AddParameter("toDate", ToDate, ParameterType.QueryString);
-
-            response = client1.Execute(request);
-            if (response.StatusCode == System.Net.HttpStatusCode.OK)
-            {
-
-
-
-                UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
-
-                foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
+                response = client1.Execute(request);
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    foreach (var item1 in item.Data)
+
+
+
+                    UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
+
+                    foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
                     {
-                        if (item.Data != null && item1.Cost != 0)
+                        foreach (var item1 in item.Data)
                         {
-                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                            transaction.ServiceTypeDetails = null;
-                            // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-
-                            transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
-                            transaction.ServiceType = item1.Type;
-                            transaction.PaymentMethod = item.Source;
-                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                            transaction.ServiceTypeDetails = null;
-                            transaction.Datetime = item1.Timestamp.ToString();
-                            transaction.CardType = "VISA";
-                            transaction.CardNumber = "4111111111111111";
-
-
-                            //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                            Response.PaymentTransaction.Add(transaction);
-                        }
-                    }
-                }
-            }
-            #endregion
-
-
-            #region Data Transfer Data
-
-            using (POPlanServices client = new POPlanServices())
-          {
-                ResultCode resultCode = new ResultCode();
-                List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> OTransferDenominiationHistory = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, FromDate, ToDate, "all", out resultCode);
-                if (resultCode.ErrorCode == "000")
-                {
-                    foreach (TransferDenominiationHistory item in OTransferDenominiationHistory)
-                    {
-                        if (item.IsSuccess)
-                        {
-                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                            transaction.ServiceTypeDetails = null;
-                            transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
-                            //transaction.Amount = Convert.ToDouble(item.Amount);
-
-                            if (item.TransferToMSISDN == MSISDN)
+                            if (item.Data != null && item1.Cost != 0)
                             {
+                                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                                transaction.ServiceTypeDetails = null;
+                                // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                                //transaction.Amount = Convert.ToDouble(item.Amount);
-                                transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
-                                transaction.PaymentMethod = "DataTransfer";
-                                transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount);
-                                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
-                                transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
-                                transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
-                                {
-
-                                    Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
-                                    Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                    Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
-                                    Unit =/* item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
-
-                                });
-
-
-                                transaction.DestinatonNumber = item.TransferToMSISDN;
-
-
-
-                               
-
-                            }
-                            else
-                            {
-
-                                transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount) * -1;
-                                transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
-                                transaction.PaymentMethod = "DataTransfer";
+                                transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
+                                transaction.ServiceType = item1.Type;
+                                transaction.PaymentMethod = item.Source;
                                 transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                                transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
-                                transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
-                                {
-
-                                    Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
-                                    Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                    Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
-                                    Unit = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
-
-                                });
+                                transaction.ServiceTypeDetails = null;
+                                transaction.Datetime = item1.Timestamp.ToString();
+                                transaction.CardType = "VISA";
+                                transaction.CardNumber = "4111111111111111";
 
 
-                                transaction.DestinatonNumber = item.TransferToMSISDN;
-
-                            }
-
-                            if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+                                //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
                                 Response.PaymentTransaction.Add(transaction);
+                            }
                         }
                     }
-
                 }
-            }
-
-            #endregion
+                #endregion
 
 
+                #region Data Transfer Data
 
-            List<int> CountOfMonths = new List<int>();//count of months had Transaction
-            Response.PaymentTransaction.ForEach(p =>
-            {
+                using (POPlanServices client = new POPlanServices())
+                {
+                    ResultCode resultCode = new ResultCode();
+                    List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> OTransferDenominiationHistory = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, FromDate, ToDate, "all", out resultCode);
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        foreach (TransferDenominiationHistory item in OTransferDenominiationHistory)
+                        {
+                            if (item.IsSuccess)
+                            {
+                                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                                transaction.ServiceTypeDetails = null;
+                                transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
+                                //transaction.Amount = Convert.ToDouble(item.Amount);
 
-                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
-            });
-            Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
-            CountOfMonths = CountOfMonths.Distinct().ToList();
-            if (CountOfMonths.Count == 0)
-            {
-                Response.SpendingAverage = 0;
-            }
-            else
-            {
-                if (CountOfMonths.Count > 0)
-                    Response.SpendingAverage = Math.Round((double)TotalAmount / CountOfMonths.Count, 2);
-                else
+                                if (item.TransferToMSISDN == MSISDN)
+                                {
+
+                                    //transaction.Amount = Convert.ToDouble(item.Amount);
+                                    transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                    transaction.PaymentMethod = "DataTransfer";
+                                    transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount);
+                                    transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                                    transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                                    transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                    {
+
+                                        Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                        Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                        Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
+                                        Unit =/* item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                    });
+
+
+                                    transaction.DestinatonNumber = item.TransferToMSISDN;
+
+
+
+
+
+                                }
+                                else
+                                {
+
+                                    transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount) * -1;
+                                    transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                    transaction.PaymentMethod = "DataTransfer";
+                                    transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                                    transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                                    transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                    {
+
+                                        Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                        Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                        Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
+                                        Unit = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                    });
+
+
+                                    transaction.DestinatonNumber = item.TransferToMSISDN;
+
+                                }
+
+                                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+                                    Response.PaymentTransaction.Add(transaction);
+                            }
+                        }
+
+                    }
+                }
+
+                #endregion
+
+
+
+                List<int> CountOfMonths = new List<int>();//count of months had Transaction
+                Response.PaymentTransaction.ForEach(p =>
+                {
+
+                    CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
+                });
+                Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
+                CountOfMonths = CountOfMonths.Distinct().ToList();
+                if (CountOfMonths.Count == 0)
+                {
                     Response.SpendingAverage = 0;
+                }
+                else
+                {
+                    if (CountOfMonths.Count > 0)
+                        Response.SpendingAverage = Math.Round((double)TotalAmount / CountOfMonths.Count, 2);
+                    else
+                        Response.SpendingAverage = 0;
+                }
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
             }
-            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Response;
         }
 
 
