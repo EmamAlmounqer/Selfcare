@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.MNP.V2.API
 
 
 
-                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0);
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                                                 if (!IsNumberExpired)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
