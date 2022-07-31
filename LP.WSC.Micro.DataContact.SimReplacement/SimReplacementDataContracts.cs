@@ -77,11 +77,7 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
         PaidNotCharged = 5,
     }
 
-    public enum ereplacementOperation
-    {
-        SIM,
-        eSIM
-    }
+   
 
 
 }

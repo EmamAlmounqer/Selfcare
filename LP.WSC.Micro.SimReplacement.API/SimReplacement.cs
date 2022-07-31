@@ -88,6 +88,9 @@ namespace LP.WSC.Micro.SimReplacement.API
                             client.ClientCredentials.UserName.Password = _activationPassword;
                             _esimQR = client.GetSMDPByMSISDN(MSISDN);
                         }
+                        if (isIntoEsim) BookedNumberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                        else BookedNumberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
+                        db.SaveChanges();
                         //ESIM To ESIM 
                         if (isIntoEsim && (_esimQR != null && _esimQR != string.Empty))
                         {
@@ -1035,7 +1038,9 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     NumberDetails.SimReplacement.IsActivated = true;
                                     NumberDetails.SimReplacement.IsBlocked = false;
                                 }
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
+                                bool ISKSA = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISKSA"]);
+                                if (ISKSA)
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
                                 db.SaveChanges();
                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Results;

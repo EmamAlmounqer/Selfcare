@@ -4047,11 +4047,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         }
 
                         bool isIntoEsim = false;
-                        var eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == number.ID);
-                        if (eSimDetails != null)
-                        {
-                            isIntoEsim = eSimDetails.IsESIM.GetValueOrDefault();
-                        }
+                        number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        isIntoEsim = number.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString();
 
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSimReplacement"]);

@@ -393,8 +393,8 @@ namespace LP.WSC.Micro.MNP.V2.API
 
 
 
-                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                                if (!IsNumberExpired)
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
+                                                if (IsNumberExpired)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
@@ -450,6 +450,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     }
 
                                                     db.SaveChanges();
+                                                }
+                                                else
+                                                {
+                                                    CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
+                                                    if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                                        pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                 }
                                             }
                                         }
