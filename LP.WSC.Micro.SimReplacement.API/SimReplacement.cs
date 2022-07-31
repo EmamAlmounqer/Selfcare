@@ -1003,24 +1003,38 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
-                            client.ClientCredentials.UserName.UserName = _activationUsername;
-                            client.ClientCredentials.UserName.Password = _activationPassword;
+                            LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = new ActivationService.SelfCareSIMReplacementResponse();
 
-                            LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = client.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
+                            try
                             {
-                                IAMToken = CheckIdentity.AbsherToken,
-                                IsESIM = IMSIDetails.IsESIM ?? false,
-                                MSISDN = NumberDetails.BookedNumber,
-                                SIMCode = IMSIDetails.IMSI,
-                                IDType = string.Empty,
-                                IDNumber = string.Empty,
-                                SourceBrand = ActivationService.BrandsEnum.Virgin,
-                                CountryCode = COUNTRY_CODE,
-                                CRMAccountId = UserRegistrationDetails.CustomerID,
-                                PaymentTransactionId = PaymentTransactionId,
-                                SimPrice = simPrice
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
 
-                            });
+                                ActivationResults = client.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
+                                {
+                                    IAMToken = CheckIdentity.AbsherToken,
+                                    IsESIM = IMSIDetails.IsESIM ?? false,
+                                    MSISDN = NumberDetails.BookedNumber,
+                                    SIMCode = IMSIDetails.IMSI,
+                                    IDType = string.Empty,
+                                    IDNumber = string.Empty,
+                                    SourceBrand = ActivationService.BrandsEnum.Virgin,
+                                    CountryCode = COUNTRY_CODE,
+                                    CRMAccountId = UserRegistrationDetails.CustomerID,
+                                    PaymentTransactionId = PaymentTransactionId,
+                                    SimPrice = simPrice
+
+                                });
+                            }
+                            catch (Exception ex )
+                            {
+
+                                throw;
+                            }
+
+
+
+
                             if (ActivationResults.IsPassed == true)
                             {
                                 if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())

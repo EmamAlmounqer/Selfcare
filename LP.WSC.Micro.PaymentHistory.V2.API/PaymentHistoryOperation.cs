@@ -127,16 +127,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
                     try
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
 
-                        Client.ClientCredentials.UserName.UserName = _activationUsername;
-                        Client.ClientCredentials.UserName.Password = _activationPassword;
+                        //Client.ClientCredentials.UserName.UserName = _activationUsername;
+                        //Client.ClientCredentials.UserName.Password = _activationPassword;
 
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                        UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
                         ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
                         if (ChangeOwnerHistoryDetails != null)
@@ -145,6 +146,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
                             }
+
+
+                            
                         }
                         //------------------------------------------------------------------------------------------------------------------------
                     }

@@ -162,7 +162,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
 
 
 
-                        string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
+                       // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
                         //float.Parse(EligibilityAmount) == float.Parse("0.200") ? float.Parse("0.020")
                         //    : float.Parse(EligibilityAmount) == float.Parse("0.450") ? float.Parse("0.050")
                         //    : float.Parse(EligibilityAmount) == float.Parse("0.900") ? float.Parse("0.100") : 0;
@@ -171,7 +171,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         result.AdvanceAllowance = Convert.ToInt32(EligibilityAmount);
                         result.ShouldAllowAdvance = _shouldAllowAdvance;
                         result.AdvanceCredit = float.Parse(SOSStatusCheck.OutstandingAmount);
-                        result.AdvanceFee = float.Parse(nAdvanceFee);
+                        //result.AdvanceFee = float.Parse(nAdvanceFee);
                         result.AdvanceDuration = 30;
                         result.AdvanceExpiryDate = DateTime.Now.AddDays(30).ToShortDateString();
                     }

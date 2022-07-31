@@ -283,7 +283,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.Code( MSISDN, Code);
+                        returnParam = opration.Code(MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPromoCode");
 
@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
 
         #region API Validation MSG
-        [APIResponse(-7129, "No Promo Code Set For User.")]     
+        [APIResponse(-7129, "No Promo Code Set For User.")]
         [APIResponse(-27, "Please call login first.")]
         #endregion
         [HttpGet]
@@ -451,24 +451,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                     {
 
                         returnParam = opration.GetAvailableEventsPromotion(EventName, MSISDN, out ListResult);
-                        //returnParam = new List<AvailableEventsPromotionResponse>()
-                        //{
-                        //    new AvailableEventsPromotionResponse
-                        //    {
-                        //        Code="2_Anghami6M",
-                        //        Type="FreePlan",
-                        //        DTO="{\"ID\":187,\"Type\":\"DATA-SOCIAL\",\"Unit\":\"BYTES\",\"Value\":-1,\"Duration\":0.0,\"Commitment\":0,\"PromotionDuration\":0,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":0.0,\"IsOptional\":false,\"IsSelected\":false,\"GroupName\":\"\",\"WalletTopupTriggerValue\":0.0}",
-                        //    },
-                        //    new AvailableEventsPromotionResponse
-                        //    {
-                        //        Code="2_StarzPlay6M",
-                        //        Type="FreePlan",
-                        //        DTO="{\"ID\":194,\"Type\":\"STARZPLAY\",\"Unit\":\"BYTES\",\"Value\":0,\"Duration\":30.0,\"Commitment\":1,\"PromotionDuration\":180,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":7.000,\"IsOptional\":true,\"IsSelected\":false,\"GroupName\":\"Content6M\",\"WalletTopupTriggerValue\":0.0}",
-                        //    }
-                        //};
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailableEventsPromotion");
-                        //return returnParam;
+
                     }
                 }
                 catch (FaultException ex)

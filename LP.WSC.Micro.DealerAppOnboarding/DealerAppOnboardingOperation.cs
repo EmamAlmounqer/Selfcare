@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
             }
-            
+
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -1253,6 +1253,39 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
             return Response;
+        }
+
+
+        public booleanResult RegisterWithoutCRMAccountCreation(string email, string contactNumber, string productCode)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
+            int responseCode = -1;
+          
+            booleanResultobj = DealerAppOnboardingObj.RegisterWithoutCRMAccountCreation(email, "", "", contactNumber, productCode, out responseCode);
+
+            //CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { emailaddress = email, contactid = "1034", mobilephone = contactNumber });
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
+            }
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
         }
     }
 }

@@ -27,7 +27,7 @@ namespace LP.WSC.DataAccess
         public string UserIP { get; set; }
         public Nullable<int> Rating { get; set; }
     
-        public virtual Registration Registration { get; set; }
         public virtual SCChannels SCChannels { get; set; }
+        public virtual Registration Registration { get; set; }
     }
 }

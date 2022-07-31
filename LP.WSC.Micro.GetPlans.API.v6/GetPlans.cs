@@ -555,7 +555,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
 
                             availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
-                            List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
+                            List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster ).Select(x => x.CurrentServiceID).ToList();
                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
                                 CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
@@ -878,12 +878,13 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
-                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                  //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
                         NextPlansList.Add(item.CurrentServiceID);
+                        IsChangeBaseList = IsChangeBaseList.Distinct().ToList();
                     }
 
                     // end of IOT Handling Code 
@@ -2779,9 +2780,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             bool BuyAgain = false;
                             if (group.Any(x => x.PackCode != null))
-                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID);
+                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType!=eServiceChargingType.Promotion);
                             else
-                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
+                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
                             if (BuyAgain)
                             {
                                 packs.CanBuyAgain = true;

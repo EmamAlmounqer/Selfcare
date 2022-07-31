@@ -430,6 +430,7 @@ namespace LP.WSC.Micro.MGM.API
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
+                List<string> countryList = new List<string>();
                 PromotionService.PromotionDetails[] promotionEligibilityDetails = client.GetPromotionEligibilityDetails(productCode, PromoID);
 
                 foreach (var item in promotionEligibilityDetails)
@@ -495,6 +496,7 @@ namespace LP.WSC.Micro.MGM.API
                             services.TimeSegment = availableService.TimeSegment.ToString();
                             if (availableService.ZoneIds != null)
                             {
+                                countryList = new List<string>();
                                 services.Countries = new List<string>();
 
                                 List<string> ISO3 = null;
@@ -511,6 +513,7 @@ namespace LP.WSC.Micro.MGM.API
                                     var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
                                     ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
                                     services.Countries.AddRange(ISO3);
+                                    countryList.AddRange(ISO3);
 
 
 
@@ -526,6 +529,7 @@ namespace LP.WSC.Micro.MGM.API
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                             pack.Price = availableService.CostVATExc;
                             pack.ValidityInDays = availableService.DurationInDays;
+                            pack.Countries = countryList;
                             //pack.ExpiryDate = availableService.va.ToWSCFormat();
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;

@@ -84,6 +84,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "NotifyChangeOwnerLogin")]
         booleanResult NotifyChangeOwnerLogin(string MSISDN);
 
+        [OperationContract(Name = "RegisterWithoutCRMAccountCreation")]
+        booleanResult RegisterWithoutCRMAccountCreation(string email, string contactNumber, string productCode);
+
 
     }
 }

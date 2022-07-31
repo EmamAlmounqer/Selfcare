@@ -176,8 +176,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             if (Response != null && responseCode == 0)
             {
-                decimal planCost = 0;
-                if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
+                  decimal planCost = 0;
+                //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
                     planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
 
 
@@ -186,10 +186,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 {
                     Response.TotalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
                 }
-                if (!isPlanPaid)
-                {
+                //if (!isPlanPaid)
+                //{
                     Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
-                }
+                //}
                 //else
                 //{
                 //    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;

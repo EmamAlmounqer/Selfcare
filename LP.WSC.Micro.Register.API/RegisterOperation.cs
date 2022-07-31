@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.Register.API
                     //db.SaveChanges();
 
 
-                    if (Convert.ToBoolean(ConfigurationManager.AppSettings["UpdateCRMOnboardingStatusForKuwait"])) 
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings["UpdateCRMOnboardingStatusForKuwait"]))
                     {
                         #region Update CRM Onboarding Status
 
@@ -968,6 +968,195 @@ namespace LP.WSC.Micro.Register.API
                 results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                 return results;
             }
+        }
+
+
+        public booleanResult RegisterWithoutCRM(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial, string productCode)
+        {
+            var UserAgent = HttpClientContext.Get("User-Agent");
+            var Appversion = HttpClientContext.Get("Appversion");
+            //string Lang1 = HttpClientContext.Get(" Virgin-Lan");   
+            HttpClientContext.Add("Virgin-Device-Id", DeviceID);
+            string VDeviceID = HttpClientContext.Get("Virgin-Device-Id");
+            POPlanServices cleint = new POPlanServices();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Registration reg = new Registration();
+            Registration regUsingDeviceID = null;
+            int RegistarionId = 0;
+            booleanResult result = new booleanResult();
+            Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+            customerDetails["UserAgent"] = UserAgent;
+            customerDetails["Appversion"] = Appversion;
+            customerDetails["Email"] = Email;
+            Stopwatch processStopwatch = null;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+
+                    var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                    if (registration != null)
+                    {
+
+                        List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
+                        if (bookednumber == null || bookednumber.Count <= 0)
+                        {
+
+                            if (!(db.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.Termination && x.RegId == registration.ID)))
+                            {
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("CleanupOnboardingActivation Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success) /*|| DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))*/
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in Register API , Email=" + registration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                    return result;
+                                }
+                                else
+                                {
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                    if (canceledNumbers != null || canceledNumbers.Count > 0)
+                                    {
+                                        foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                        {
+                                            canceledNumber.Email = string.Empty;
+
+                                        }
+                                    }
+
+                                    processStopwatch = new Stopwatch();
+                                    processStopwatch.Start();
+
+                                    processStopwatch.Stop();
+
+                                }
+                            }
+                            else
+                            {
+                                List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                if (canceledNumbers != null || canceledNumbers.Count > 0)
+                                {
+                                    foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                    {
+                                        canceledNumber.Email = string.Empty;
+
+                                    }
+                                }
+
+                                registration.Email = string.Empty;
+                                registration.DeviceId = string.Empty;
+
+                                processStopwatch = new Stopwatch();
+                                processStopwatch.Start();
+                                db.SaveChanges();
+                                processStopwatch.Stop();
+                                LP.WSC.Core.Logs.Logs.Information("db SaveChanges Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
+
+                            }
+
+
+                        }
+                        else
+                        {
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                            result.Response = validationMsg[ResponseCode.ThisEmailAlreadyExists].Result;
+                            return result;
+                        }
+                    }
+
+
+
+                    //}
+
+                    //-------prodact code By Type -----------
+                    string brand = HttpClientContext.Get("Virgin-Brand");
+                    string process = "Virgin";
+                    if (brand != null && brand.ToLower() == "friendi")
+                        process = "Friendi";
+
+                    else
+                        process = "Virgin";
+                    //POPlanServices client = new POPlanServices();
+
+
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    dicSelectorConfig["Brand"] = process;
+                    //---------------------------------------
+                    //customerDetails["DeviceID"] = DeviceID;
+                    // productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+                    string prodactcode = productCode;
+                    if (!string.IsNullOrEmpty(DeviceID))
+                        reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
+                    else
+                        reg = null;
+                    if (reg == null)
+                    {
+                        reg = new Registration()
+                        {
+                            Email = Email,
+                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                            DateTime = DateTime.Now,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                            DeviceId = DeviceID,
+                            ProductCode = productCode,
+                            IsEmailValidated = true,
+
+                        };
+
+                        db.Registration.Add(reg);
+                    }
+                    else
+                    {
+                        reg.Email = Email;
+                        reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
+                        reg.DateTime = DateTime.Now;
+                        reg.IsActive = true;
+                        reg.ChannelID = ChannelID;
+                        reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
+                        reg.DeviceId = DeviceID;
+                        //reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+
+                        reg.IsEmailValidated = true;
+                    }
+                    reg.IsEmailVerified = isSocial ? true : false;
+                    db.SaveChanges();
+
+
+
+                    RegistarionId = reg.ID;
+
+
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+                string BookedNumber = string.Empty;
+                if (regUsingDeviceID != null)
+                {
+                    Booked_Numbers number = regUsingDeviceID.Booked_Numbers.FirstOrDefault(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial);
+                    if (number != null)
+                        BookedNumber = number.BookedNumber;
+                    HttpClientContext.Add("BookedNumber", BookedNumber);
+                }
+                // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
+                Task.Run(() => CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email));
+            }
+
+            HttpClientContext.Add("Email",/* DeviceID*/Email);
+            HttpClientContext.Add("Lang", lang);
+
+            result.Response = validationMsg[ResponseCode.Success].Result;
+            return result;
         }
 
 

@@ -30,6 +30,7 @@ using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using LP.WSC.Core.ITgmaDMSIntegration;
+using LP.WSC.Micro.Register.API;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -4670,26 +4671,26 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
 
                     //--------------DeActivact The New Account In CRM and Update The Old Email  ---------------------//
-                    #region Update Customer CRM
-                    if (!string.IsNullOrEmpty(ActiveNumber.Registration.CustomerID))
-                    {
-                        CRMWrapper.DeleteCustomer(new DeleteCustomerRequest()
-                        {
-                            contactid = ChangeNumber.Registration.CustomerID,
+                    //#region Update Customer CRM
+                    //if (!string.IsNullOrEmpty(ActiveNumber.Registration.CustomerID))
+                    //{
+                    //    CRMWrapper.DeleteCustomer(new DeleteCustomerRequest()
+                    //    {
+                    //        contactid = ChangeNumber.Registration.CustomerID,
 
-                        });
+                    //    });
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest()
-                        {
-                            contactid = ActiveNumber.Registration.CustomerID,
-                            accountno = ActiveNumber.Registration.AccountNumber,
-                            newemail = ChangeNumber.Registration.Email,
-                            oldemail = ActiveNumber.Registration.Email,
-                            Action_Level = 1
+                    //    CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest()
+                    //    {
+                    //        contactid = ActiveNumber.Registration.CustomerID,
+                    //        accountno = ActiveNumber.Registration.AccountNumber,
+                    //        newemail = ChangeNumber.Registration.Email,
+                    //        oldemail = ActiveNumber.Registration.Email,
+                    //        Action_Level = 1
 
-                        });
-                    }
-                    #endregion
+                    //    });
+                    //}
+                    //#endregion
 
                     ChangeNumber.Registration.CustomerID = ActiveNumber.Registration.CustomerID;
                     ChangeNumber.Registration.AccountNumber = ActiveNumber.Registration.AccountNumber;
@@ -4704,6 +4705,53 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 }
             }
         }
+
+
+        public booleanResult RegisterWithoutCRMAccountCreation(string email, string password, string lang, string contactNumber, string productCode, out int responseCode)
+        {
+            booleanResult response = new booleanResult();
+            bool verifiEmail = VerifiEmailAddress(email);
+            if (!verifiEmail)
+            {
+                responseCode = -3;
+                return response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y => (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)));
+                if (userreg == null)
+                {
+                   
+                    LP.WSC.Micro.Register.API.RegisterOperation Client= new RegisterOperation();
+
+                   var RegisterRE= Client.RegisterWithoutCRM(email, password, lang, "DST", "", false, productCode);
+                    if(RegisterRE.Response.IsSuccess)
+                    {
+                        responseCode = 0;
+                        return response;
+                    }
+                    else
+                    {
+                        responseCode = -1;
+                       return response;
+                    }
+
+                }
+
+                else if (!userreg.IsActive)
+                {
+                    responseCode = -4;
+                    return response;
+                }
+                else
+                {
+                    responseCode = -2;
+                    return response;
+                }
+
+            }
+        }
+
     }
 }
 
