@@ -1925,6 +1925,29 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
+        public  booleanResult NotifyChangeProductCode(string MSISDN, string ProductCode)
+        {
+            booleanResult Result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                if (BookedNumberDetails != null)
+                {
+                    BookedNumberDetails.ProductCode = ProductCode;
+                    db.SaveChanges();
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                else
+                {
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+
+                }
+            }
+        }
 
 
     }

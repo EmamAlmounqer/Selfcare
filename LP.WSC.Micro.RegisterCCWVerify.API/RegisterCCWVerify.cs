@@ -4047,11 +4047,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         }
 
                         bool isIntoEsim = false;
-                        var eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == number.ID);
-                        if (eSimDetails != null)
-                        {
-                            isIntoEsim = eSimDetails.IsESIM.GetValueOrDefault();
-                        }
+                        number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        isIntoEsim = number.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString();
 
                         IRestResponse response = null;
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSimReplacement"]);
@@ -4343,6 +4340,33 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (/*summaryResponse.IsNumberPaid && summaryResponse.isPlanPaid &&*/ summaryResponse.TotalAmountVatIncluded == 0)
                         {
+                            var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 1);
+                            if (bookedNumber != null)
+                            {
+                                IRestResponse CommitResponse = null;
+                                RestClient Commitclient = new RestClient(ConfigurationManager.AppSettings["NumberSCAPIBaseURL"]);
+                                RestRequest Commitrequest = new RestRequest(ConfigurationManager.AppSettings["commitReservationApiURL"], Method.POST);
+                                Commitrequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                Commitrequest.AddParameter("bookingCode", bookedNumber.NumberBookingCode, ParameterType.QueryString);
+                                Commitrequest.AddHeader("Channelid", ChannelID);
+                                Commitrequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                Commitrequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                Commitrequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                Commitrequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                Commitrequest.AddHeader("Virgin-Device-Id", DeviceID);
+                                CommitResponse = Commitclient.Execute(Commitrequest);
+
+                                if (CommitResponse.StatusCode != System.Net.HttpStatusCode.OK)
+                                {
+                                    return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result };
+
+                                }
+                            }
+                            else
+                            {
+                                return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result };
+                            }
+
                             userSelectedPlan.IsPlanPaid = true;
                             db.SaveChanges();
                         }

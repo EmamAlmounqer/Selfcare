@@ -190,7 +190,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult CancelDelarRegistertion(string MSISDN);
 
         [OperationContract]
-        void MNPStatus(string MSISDN, int statusId, int code, string message , string IMSI, bool? IsEsim = false);
+        void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool? IsEsim = false);
 
         [OperationContract]
         booleanResult CancelInitialReservation(string MSISDN, string Email);
@@ -239,5 +239,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         ReservedNumberDetails GetReservedNumberDetails(string MSISDN);
+
+        [OperationContract]
+        booleanResult notifyProductChange(string MSISDN, string ProductCode);
     }
 }

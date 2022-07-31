@@ -4766,6 +4766,12 @@ namespace LP.WSC.Core.Utilites
         PACI = 2,
     }
 
+    public enum ereplacementOperation
+    {
+        SIM,
+        eSIM
+    }
+
     public static class SREPaymentActions
     {
         public const string DirectSubscribe = "directsubscribe";

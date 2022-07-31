@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-        
+
         /// <summary>
         /// to get MNP requests
         /// </summary>
@@ -3362,8 +3362,8 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        
-        public void MNPStatus(string MSISDN, int statusId,int code , string message, string IMSI, bool? IsEsim = false)
+
+        public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool? IsEsim = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3375,7 +3375,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    opration.MNPStatus(MSISDN, statusId , code,  message, IMSI, IsEsim ?? false);
+                    opration.MNPStatus(MSISDN, statusId, code, message, IMSI, IsEsim ?? false);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "MNPStatus");
                     //return returnParam;
@@ -4095,7 +4095,7 @@ namespace LP.WSC.Micro.ExternalApis
         public GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "fromDate", fromDate },{ "toDate", toDate } };
+            var param = new Dictionary<string, object> { { "fromDate", fromDate }, { "toDate", toDate } };
             GetInitialCustomersForCertainPeriodResponse returnParam = new GetInitialCustomersForCertainPeriodResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -4142,7 +4142,7 @@ namespace LP.WSC.Micro.ExternalApis
         public GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "properties", properties } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "properties", properties } };
             GetCustomerPropertiesResponse returnParam = new GetCustomerPropertiesResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -4240,7 +4240,7 @@ namespace LP.WSC.Micro.ExternalApis
         public PaymentTestToolResponse PaymentTestTool(string Regids)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Regids", Regids }};
+            var param = new Dictionary<string, object> { { "Regids", Regids } };
             PaymentTestToolResponse returnParam = new PaymentTestToolResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -4332,10 +4332,10 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult ChangeOwner(string UId, string MSISDN , string OldCustomerId , string NewCustomerId)
+        public booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {{"UId",UId },{ "MSISDN", MSISDN }, {"OldCustomerId",OldCustomerId },{ "NewCustomerId" , NewCustomerId} };
+            var param = new Dictionary<string, object> { { "UId", UId }, { "MSISDN", MSISDN }, { "OldCustomerId", OldCustomerId }, { "NewCustomerId", NewCustomerId } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -4534,6 +4534,55 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        public booleanResult notifyProductChange(string MSISDN, string ProductCode)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "MSISDN", MSISDN },{ "ProductCode",ProductCode} };
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.NotifyChangeProductCode(MSISDN, ProductCode);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "NotifyChangeProductCode");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
 
     }
