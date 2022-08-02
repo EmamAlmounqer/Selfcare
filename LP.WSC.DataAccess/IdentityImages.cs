@@ -18,7 +18,5 @@ namespace LP.WSC.DataAccess
         public Nullable<int> UserIdentityID { get; set; }
         public Nullable<int> Type { get; set; }
         public string Base64String { get; set; }
-    
-        public virtual UserIdentity UserIdentity { get; set; }
     }
 }

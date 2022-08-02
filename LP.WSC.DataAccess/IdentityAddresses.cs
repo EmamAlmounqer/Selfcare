@@ -25,7 +25,6 @@ namespace LP.WSC.DataAccess
         public string Direction { get; set; }
         public string Area { get; set; }
     
-        public virtual UserIdentity UserIdentity { get; set; }
         public virtual GovernorateAreas GovernorateAreas { get; set; }
         public virtual Governorates Governorates { get; set; }
     }

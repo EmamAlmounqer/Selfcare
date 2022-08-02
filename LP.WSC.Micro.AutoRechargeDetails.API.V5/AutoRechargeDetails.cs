@@ -76,25 +76,25 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-            using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
-            {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-            };
+            //using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
+            //{
+            //    _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+            //    _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+            //};
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if (NumberDetails == null)
-                {
-                    ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                    return Results;
-                }
-                Denominations = db.PromotionDenominations.Where(x=>x.Brand == "FRiENDi").ToList();
+                //Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                //if (NumberDetails == null)
+                //{
+                //    ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                //    return Results;
+                //}
+                Denominations = db.PromotionDenominations.ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
                     OneOffDenomination = new denominationV2()
                     {
-                        Value= PromotionDenomination.Value??0,
+                        Value= Convert.ToDouble(PromotionDenomination.Value),
                         BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion??0,
                         BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion??0))
                     };

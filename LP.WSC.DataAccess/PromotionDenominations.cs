@@ -15,7 +15,7 @@ namespace LP.WSC.DataAccess
     public partial class PromotionDenominations
     {
         public int id { get; set; }
-        public Nullable<int> Value { get; set; }
+        public Nullable<decimal> Value { get; set; }
         public Nullable<decimal> AutoTopUpInPeriodPromotion { get; set; }
         public Nullable<decimal> AutoTopUpOutPeriodPromotion { get; set; }
         public Nullable<decimal> OneOffTopUpInPeriodPromotion { get; set; }

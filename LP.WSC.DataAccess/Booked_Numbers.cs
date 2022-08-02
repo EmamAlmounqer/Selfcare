@@ -88,7 +88,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
-        public virtual MNP_Details MNP_Details { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
