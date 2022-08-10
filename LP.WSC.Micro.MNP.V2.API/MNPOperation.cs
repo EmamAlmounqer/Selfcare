@@ -455,7 +455,10 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                 {
                                                     CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
                                                     if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                                    {
                                                         pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
+                                                        db.SaveChanges();
+                                                    }
                                                 }
                                             }
                                         }

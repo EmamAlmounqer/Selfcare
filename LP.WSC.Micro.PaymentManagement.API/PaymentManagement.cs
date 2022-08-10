@@ -341,6 +341,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
+                            HttpClientContext.Add("ResponseCode", "8");
+                            HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
                         }
                         //---ask Adham
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)

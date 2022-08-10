@@ -176,9 +176,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             if (Response != null && responseCode == 0)
             {
-                  decimal planCost = 0;
+                decimal planCost = 0;
                 //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
-                    planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
 
 
                 Response.TotalAmountVatExcluded = 0;
@@ -188,7 +188,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 }
                 //if (!isPlanPaid)
                 //{
-                    Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
                 //}
                 //else
                 //{
@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-               
+
                 if (Response.NumberDetails != null)
                 {
                     Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
@@ -623,7 +623,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode,bool AutoRenew)
+        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode, bool AutoRenew)
         {
             ResultCode result = new ResultCode();
             try
@@ -665,12 +665,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
                         if (Code != string.Empty)
                         {
-                            if(AutoRenew)
-                            payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                            if (AutoRenew)
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
                             else
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
                         }
-                            
+
                         else
                         {
                             if (AutoRenew)
@@ -678,7 +678,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             else
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
                         }
-                           
+
 
 
                         if (result.ErrorCode == "000")
@@ -747,11 +747,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                     Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
                                                     promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
                                                     promotionDetails.Add("PlanID", planId.ToString());
-
-                                                    PromotionService.PromotionBenefit EvaluatePromotion = promoClient.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
-
-                                                    PromotionService.PromotionBenefit AddPromoresult = promoClient.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
-
+                                                    PromotionService.PromotionBenefit EvaluatePromotion = new PromotionService.PromotionBenefit();
+                                                    try
+                                                    {
+                                                        EvaluatePromotion = promoClient.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+                                                        LP.WSC.Core.Logs.Logs.IntegrationError("EvaluatePromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
+                                                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                        return response;
+                                                    }
+                                                    PromotionService.PromotionBenefit AddPromoresult = new PromotionService.PromotionBenefit();
+                                                    try
+                                                    {
+                                                        AddPromoresult = promoClient.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+                                                        LP.WSC.Core.Logs.Logs.IntegrationError("RedeemPromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
+                                                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                        return response;
+                                                    }
                                                     RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                                     {
                                                         BookedNumberID = bookednumber.ID,
@@ -892,7 +909,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex );
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex);
                 return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
             }
         }
@@ -1038,8 +1055,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
                 PromotionRequest promoRequest = new PromotionRequest();
                 List<int> promotionIDs = new List<int>();
-                
-                Client.ActivateInactiveSubscriptionService(MSISDN,0, ServiceID, out result);
+
+                Client.ActivateInactiveSubscriptionService(MSISDN, 0, ServiceID, out result);
             }
             if (result.ErrorCode == "000")
             {

@@ -690,6 +690,10 @@ namespace LP.WSC.Micro.Family.V2
                         }
                     }
                 }
+                else if (UserPlan == null && oCustomerAgeRange != null)
+                {
+                    oCustomerAgeRange.BookedNumberId = booked_id;
+                }
                 db.SaveChanges();
             }
             //----------------------------------------ReAssigned Allowance for the sub Account------------------------------------

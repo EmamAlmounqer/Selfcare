@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
                                 Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                                 product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                                string IOTProdactCode = product.ProductCode.ToString();
+                                string IOTProdactCode = product?.ProductCode.ToString();
                                 if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
                                 {
 

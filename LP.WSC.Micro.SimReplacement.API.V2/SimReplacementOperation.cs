@@ -57,7 +57,11 @@ namespace LP.WSC.Micro.SimReplacement.API.V2
                     result.Response = (new ValidationMsg())[ResponseCode.SimIsNotBlocked].Result;
                     return result;
                 }
-
+                else if (code == -6)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return result;
+                }
                 else
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

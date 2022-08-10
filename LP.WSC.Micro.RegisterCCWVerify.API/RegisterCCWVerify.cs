@@ -370,35 +370,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
-                    if (oldPayment != null)
-                    {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
-                        {
-                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                            return CreditCard;
-                        }
+                    //ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    //if (oldPayment != null)
+                    //{
+                    //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                    //    {
+                    //        responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                    //        return CreditCard;
+                    //    }
 
-                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                        {
-                            var pay = new PaymentGateWayAPIs();
-                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+                    //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                    //    {
+                    //        var pay = new PaymentGateWayAPIs();
+                    //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
-                            if (payment.StatusID == 3)
-                            {
-                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
-                                return CreditCard;
+                    //        if (payment.StatusID == 3)
+                    //        {
+                    //            responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                    //            return CreditCard;
 
-                            }
-                            else if (payment.StatusID == 4)
-                            {
-                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                                return CreditCard;
-                            }
+                    //        }
+                    //        else if (payment.StatusID == 4)
+                    //        {
+                    //            ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                    //            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                    //            return CreditCard;
+                    //        }
 
-                        }
-                    }
+                    //    }
+                    //}
 
                     //----------------------------------------------------------------------------------------------------------
                     CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
@@ -1985,45 +1985,45 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
-                    if (oldPayment != null)
-                    {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true &&  oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
-                        {
-                            orderID = null;
-                            statusID = null;
-                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                            return result;
+                    //ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    //if (oldPayment != null)
+                    //{
+                    //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true &&  oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                    //    {
+                    //        orderID = null;
+                    //        statusID = null;
+                    //        responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                    //        return result;
 
 
 
 
-                        }
+                    //    }
 
-                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                        {
-                            var pay = new PaymentGateWayAPIs();
-                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+                    //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                    //    {
+                    //        var pay = new PaymentGateWayAPIs();
+                    //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
-                            if (payment.StatusID == 3)
-                            {
-                                orderID = null;
-                                statusID = null;
-                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
-                                return result;
+                    //        if (payment.StatusID == 3)
+                    //        {
+                    //            orderID = null;
+                    //            statusID = null;
+                    //            responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                    //            return result;
 
-                            }
-                            else if (payment.StatusID == 4)
-                            {
-                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                                orderID = null;
-                                statusID = null;
-                                return result;
-                            }
+                    //        }
+                    //        else if (payment.StatusID == 4)
+                    //        {
+                    //            ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                    //            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                    //            orderID = null;
+                    //            statusID = null;
+                    //            return result;
+                    //        }
 
-                        }
-                    }
+                    //    }
+                    //}
 
                     //----------------------------------------------------------------------------------------------------------
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
@@ -3972,7 +3972,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 }
             }
-
+            bool isIntoEsim = false;
             string deviceId = string.Empty;
             string Url = string.Empty;
             var paymentgateway = new PaymentGateWayAPIs();
@@ -4040,13 +4040,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else if (Process.ToUpper() == "SIM_REPLACEMENT")
                     {
+                        decimal multiplier = (decimal)Math.Pow(10, 2);
                         string DeviceID = string.Empty;
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
                         {
                             DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
                         }
 
-                        bool isIntoEsim = false;
                         number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                         isIntoEsim = number.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString();
 
@@ -4070,6 +4070,33 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         if (response.StatusCode == System.Net.HttpStatusCode.OK)
                         {
+                            decimal SimReplacementPrice = summaryResponse.Price;
+                            decimal SimReplacementPriceFinalCost = Math.Ceiling((SimReplacementPrice * multiplier)) / multiplier;
+                            decimal EsimSIMVATAmount = Math.Ceiling(((SimReplacementPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal SIMCostVatIncluded = Math.Ceiling((SimReplacementPriceFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
+                            if (SIMCostVatIncluded == 0)
+                            {
+                                number.SimReplacement.SkipPayment = true;
+                                if (isIntoEsim) number.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                                else number.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
+                                responseCode = ResponseCode.WaitingPaymentIdentification;
+                                if (isIntoEsim)
+                                {
+                                    var _esimDetails = db.ESimDetails.Where(x => x.RegID == number.RegId && x.BookedNumberID == number.ID).ToList();
+                                    if (_esimDetails.Count > 0 && _esimDetails != null) _esimDetails.ForEach(x => x.IsValid = false);
+                                    ESimDetails SimDetails = (new ESimDetails
+                                    {
+                                        RegID = number.RegId ?? 0,
+                                        //IMSI = IMSI,
+                                        IsValid = true,
+                                        IsESIM = isIntoEsim,
+                                        BookedNumberID = number.ID
+                                    });
+                                    db.ESimDetails.Add(SimDetails);
+                                }
+                                db.SaveChanges();
+                                return kNETPayment;
+                            }
                             if (summaryResponse.isPaid)
                             {
                                 responseCode = ResponseCode.SimReplacementAlreadyPaid;
@@ -4260,6 +4287,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
+                        number.SimReplacement.ServesPaymentId = servicePayment.ID;
                         responseCode = 0;
                         return kNETPayment;
                     }
@@ -4268,6 +4296,25 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         kNETPayment.HTML_ANSWER = paymentresponse.HtmlAnswer;
                         kNETPayment.OrderID = paymentresponse.OrderId;
                         kNETPayment.Status = "2";
+                        if (Process.ToUpper() == "SIM_REPLACEMENT")
+                        {
+                            number.SimReplacement.ServesPaymentId = servicePayment.ID;
+                            if (isIntoEsim)
+                            {
+                                List<ESimDetails> _esimDetails = new List<ESimDetails>();
+                                _esimDetails = db.ESimDetails.Where(x => x.RegID == number.RegId && x.BookedNumberID == number.ID).ToList();
+                                if (_esimDetails.Count > 0 && _esimDetails != null) _esimDetails.ForEach(x => x.IsValid = false);
+                                ESimDetails SimDetails = (new ESimDetails
+                                {
+                                    RegID = number.RegId ?? 0,
+                                    //IMSI = IMSI,
+                                    IsValid = true,
+                                    IsESIM = isIntoEsim,
+                                    BookedNumberID = number.ID
+                                });
+                                db.ESimDetails.Add(SimDetails);
+                            }
+                        }
                         db.SaveChanges();
                         responseCode = ResponseCode.WaitingPaymentIdentification;
 
