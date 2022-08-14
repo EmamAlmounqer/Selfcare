@@ -26,7 +26,7 @@ using LP.WSC.Core.NotificationIntegration;
 using Newtonsoft.Json;
 using LP.WSC.Core.wsPaymentGateWay;
 
-namespace LP.WSC.Micro.ExternalApis.V2
+namespace LP.WSC.Micro.ExternalApisV2
 {
 
     public class ExternalApis
@@ -536,7 +536,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                             _simPrice = 0;
                         }
                     }
-
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -564,6 +564,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
+                        HasLostSIM= hasLostSIM
                         //IsMNP = number.IsMNP,
                         //IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         //OperatorId = number.OperatorId ?? 0

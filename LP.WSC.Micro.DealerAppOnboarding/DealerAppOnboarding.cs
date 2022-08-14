@@ -1850,7 +1850,13 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //    eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
                     //    eNETTransactionCode = res.TransactionId;
                     //}
-
+                    bool hasSimReplacement = false;
+                    if (number.SimReplacement != null && number.SimReplacement.IsBlocked == true)
+                    {
+                        int PaymentId = Convert.ToInt32(context.SimReplacement.FirstOrDefault(x => x.Id == number.SimReplacement.Id).ServesPaymentId);
+                        var PaymentDetails = context.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true);
+                        hasSimReplacement = PaymentDetails == null;
+                    }
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
 
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
@@ -1888,7 +1894,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         //IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
                         eNETTransactionCode = eNETTransactionCode,
-                        HasLostSIM = hasLostSIM
+                        HasLostSIM = hasLostSIM || hasSimReplacement
 
                     };
 
@@ -4500,13 +4506,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             return UpdateSimReplacementResponseobj;
                         }
 
-                        var sim = db.SimReplacement.FirstOrDefault(x => x.Id == number.SimReplacementId && x.IsActivated == true);
+                        var sim = db.SimReplacement.FirstOrDefault(x => x.Id == number.SimReplacementId);
 
 
-                        if (sim == null)
+                        if (sim == null || (sim != null && sim.IsActivated == true))
                         {
                             responseCodeOut = -3;
                             return UpdateSimReplacementResponseobj;
+                        }
+                        else if (sim != null && sim.IsBlocked == true)
+                        {
+                            sim.IsActivated = true;
+                            sim.IsBlocked = false;
+                            db.SaveChanges();
                         }
 
                         var simLog = db.LostSIMsLogs.FirstOrDefault(x => x.BookedNumberId == number.ID);
@@ -4721,11 +4733,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y => (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)));
                 if (userreg == null)
                 {
-                   
-                    LP.WSC.Micro.Register.API.RegisterOperation Client= new RegisterOperation();
 
-                   var RegisterRE= Client.RegisterWithoutCRM(email, password, lang, "DST", "", false, productCode);
-                    if(RegisterRE.Response.IsSuccess)
+                    LP.WSC.Micro.Register.API.RegisterOperation Client = new RegisterOperation();
+
+                    var RegisterRE = Client.RegisterWithoutCRM(email, password, lang, "DST", "", false, productCode);
+                    if (RegisterRE.Response.IsSuccess)
                     {
                         responseCode = 0;
                         return response;
@@ -4733,7 +4745,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     else
                     {
                         responseCode = -1;
-                       return response;
+                        return response;
                     }
 
                 }

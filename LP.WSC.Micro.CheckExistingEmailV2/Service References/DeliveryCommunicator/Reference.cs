@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
+namespace LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -22,11 +22,11 @@ namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
         System.Threading.Tasks.Task<CallDeliveryAPIs.ProductsResponse> GetAvaiableCarsAsync(double longitude, double latitude, int regId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/Bookings", ReplyAction="http://tempuri.org/IDeliveryCommunicator/BookingsResponse")]
-        LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse Bookings(LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest request);
+        LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse Bookings(LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/Bookings", ReplyAction="http://tempuri.org/IDeliveryCommunicator/BookingsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse> BookingsAsync(LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse> BookingsAsync(LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/GetTripInformation", ReplyAction="http://tempuri.org/IDeliveryCommunicator/GetTripInformationResponse")]
         CallDeliveryAPIs.TripInformationResponse GetTripInformation(string bookingId, int regId);
@@ -169,12 +169,12 @@ namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IDeliveryCommunicatorChannel : LP.WSC.Micro.ExternalApis.DeliveryCommunicator.IDeliveryCommunicator, System.ServiceModel.IClientChannel {
+    public interface IDeliveryCommunicatorChannel : LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.IDeliveryCommunicator, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class DeliveryCommunicatorClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApis.DeliveryCommunicator.IDeliveryCommunicator>, LP.WSC.Micro.ExternalApis.DeliveryCommunicator.IDeliveryCommunicator {
+    public partial class DeliveryCommunicatorClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.IDeliveryCommunicator>, LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.IDeliveryCommunicator {
         
         public DeliveryCommunicatorClient() {
         }
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse LP.WSC.Micro.ExternalApis.DeliveryCommunicator.IDeliveryCommunicator.Bookings(LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.IDeliveryCommunicator.Bookings(LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest request) {
             return base.Channel.Bookings(request);
         }
         
@@ -225,7 +225,7 @@ namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
                     string PackageName, 
                     decimal AmountToCollect, 
                     out CallDeliveryAPIs.TripInformationResponse TripInformation) {
-            LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest();
+            LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest();
             inValue.product_id = product_id;
             inValue.longitude = longitude;
             inValue.latitude = latitude;
@@ -241,12 +241,12 @@ namespace LP.WSC.Micro.ExternalApis.DeliveryCommunicator {
             inValue.PackageDescription = PackageDescription;
             inValue.PackageName = PackageName;
             inValue.AmountToCollect = AmountToCollect;
-            LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse retVal = ((LP.WSC.Micro.ExternalApis.DeliveryCommunicator.IDeliveryCommunicator)(this)).Bookings(inValue);
+            LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.IDeliveryCommunicator)(this)).Bookings(inValue);
             TripInformation = retVal.TripInformation;
             return retVal.BookingsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse> BookingsAsync(LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse> BookingsAsync(LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsRequest request) {
             return base.Channel.BookingsAsync(request);
         }
         

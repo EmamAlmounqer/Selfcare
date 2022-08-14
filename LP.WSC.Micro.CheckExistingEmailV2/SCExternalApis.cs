@@ -12,7 +12,7 @@ using System.Configuration;
 using Newtonsoft.Json;
 //using LP.WSC.Micro.DataContact.ExternalApis.SREServes;
 
-namespace LP.WSC.Micro.ExternalApis.V2
+namespace LP.WSC.Micro.ExternalApisV2
 {
     public class SCExternalApis : ISCSupportService
     {

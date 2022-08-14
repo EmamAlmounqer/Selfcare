@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using System.Net.Mail;
 using System.Web;
 
-namespace LP.WSC.Micro.ExternalApis.V2
+namespace LP.WSC.Micro.ExternalApisV2
 {
     /// <summary>
     /// Helpers

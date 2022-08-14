@@ -7,14 +7,14 @@ using LP.WSC.DataAccess;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
 using System.Linq.Expressions;
-using static LP.WSC.Micro.ExternalApis.V2.Helpers;
+using static LP.WSC.Micro.ExternalApisV2.Helpers;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.POPlanServices;
 using System.Transactions;
 using LP.WSC.Core.CRMIntegration;
 
-namespace LP.WSC.Micro.ExternalApis.V2
+namespace LP.WSC.Micro.ExternalApisV2
 {
     public class ExternalApisOperation
     {
