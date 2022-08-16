@@ -11,7 +11,7 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="4000" Nullable="false" />
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
         </EntityType>
@@ -152,7 +152,7 @@ warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a pr
           <Key>
             <PropertyRef Name="Id" />
           </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
           <Property Name="Value" Type="decimal" Precision="18" Scale="3" />
           <Property Name="Fee" Type="decimal" Precision="18" Scale="3" />
         </EntityType>
@@ -285,6 +285,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="ActivationState" Type="int" />
           <Property Name="Avatar" Type="nvarchar" MaxLength="150" />
           <Property Name="IsMainPlanShare" Type="bit" Nullable="false" />
+          <Property Name="MNPDetailsID" Type="int" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -548,12 +549,9 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="BookedNumberId" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="CustomerContactInfo">
           <Key>
             <PropertyRef Name="Id" />
-            
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" Nullable="false" />
@@ -901,7 +899,7 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="IsESIM" Type="bit" />
           <Property Name="BookedNumberID" Type="int" />
-          <Property Name="IsQSA" Type="bit" />
+          <Property Name="IsQSA" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -943,8 +941,9 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NameAr" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="GovernorateID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Governorates">
@@ -952,8 +951,9 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NameAr" Type="nvarchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <EntityType Name="HDPActivationArea">
           <Key>
@@ -1059,6 +1059,7 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="UserIdentityID" Type="int" Nullable="false" />
           <Property Name="GovernorateID" Type="int" Nullable="false" />
           <Property Name="AreaID" Type="int" Nullable="false" />
+          <Property Name="Area" Type="nvarchar" MaxLength="50" />
           <Property Name="Block" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Street" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Building" Type="nvarchar" MaxLength="50" Nullable="false" />
@@ -1073,6 +1074,16 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="UserIdentityID" Type="int" />
           <Property Name="Type" Type="int" />
           <Property Name="Base64String" Type="varchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.IdentityProviders' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="IdentityProviders">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -1165,6 +1176,7 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="BookedNumberId" Type="int" Nullable="false" />
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="IsReplaced" Type="bit" />
         </EntityType>
         <EntityType Name="MessagesTemplates">
           <Key>
@@ -1192,6 +1204,18 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="ResponseCode" Type="int" />
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
           <Property Name="RegID" Type="int" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SubmitDate" Type="datetime" />
+          <Property Name="Operator" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNPErrorCode" Type="int" />
+          <Property Name="MNPErrorMessage" Type="nvarchar(max)" />
+          <Property Name="MNPRetryCounter" Type="int" />
+          <Property Name="MNPNumber" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -1453,6 +1477,27 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="PACIRequests">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="CivilID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReferenceId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="HasMobileIDRequestTime" Type="datetime" Nullable="false" />
+          <Property Name="HasMobileIDResponseTime" Type="datetime" Nullable="false" />
+          <Property Name="HasMobileIDSendTimeElapsed" Type="int" Nullable="false" />
+          <Property Name="VerificationLevel" Type="int" Nullable="false" />
+          <Property Name="InitiateAuthRequestPNRequestTime" Type="datetime" />
+          <Property Name="InitiateAuthRequestPNResponseTime" Type="datetime" />
+          <Property Name="InitiateAuthRequestPNSendTimeElapsed" Type="int" />
+          <Property Name="CallBackTime" Type="datetime" />
+          <Property Name="DSPCorrelationID" Type="nvarchar" MaxLength="50" />
+          <Property Name="InitiateAuthRequestPNRequest" Type="nvarchar(max)" />
+          <Property Name="Response" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="PaymentBatchTransactions">
           <Key>
             <PropertyRef Name="Id" />
@@ -1693,7 +1738,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Value" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Value" Type="int" />
           <Property Name="AutoTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="OneOffTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
@@ -1842,6 +1887,7 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="IsDealerReg" Type="bit" Nullable="false" />
           <Property Name="CustomerEligibililtyID" Type="int" />
           <Property Name="IsEmailValidated" Type="bit" Nullable="false" />
+          <Property Name="IsLoggedin" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -2025,7 +2071,6 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MethodName" Type="nvarchar" MaxLength="100" />
           <Property Name="POFunctionKey" Type="nvarchar" MaxLength="100" />
-          <Property Name="POFeatureKey" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -2235,8 +2280,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
-          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="1" />
           <Property Name="IsActive" Type="int" />
           <Property Name="LastUpdate" Type="datetime" />
           <Property Name="CardId" Type="int" />
@@ -2318,6 +2363,29 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="ChannelID" Type="nvarchar" MaxLength="200" />
           <Property Name="CreationDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="UserIdentity">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="IDNumber" Type="nvarchar" MaxLength="25" />
+          <Property Name="IDType" Type="int" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="SecondName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ThirdName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalityID" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalityName" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateOfBirth" Type="datetime" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="Gender" Type="int" />
+          <Property Name="PACINumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Provider" Type="int" />
+          <Property Name="Channel" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="UserNotificationPermissions">
           <Key>
@@ -2723,14 +2791,26 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="Booked_Numbers1" Type="Self.Booked_Numbers" Multiplicity="0..1" />
           <ReferentialConstraint>
-            <Principal Role="Registration">
+            <Principal Role="Booked_Numbers">
               <PropertyRef Name="ID" />
             </Principal>
+            <Dependent Role="Booked_Numbers1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Role="MNP_Details" Type="Self.MNP_Details" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
             <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
+              <PropertyRef Name="MNPDetailsID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2755,6 +2835,30 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="Province" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_ServicePayment">
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="ServicePaymentId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3166,6 +3270,30 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_IdentityAddresses_UserIdentity">
+          <End Role="UserIdentity" Type="Self.UserIdentity" Multiplicity="1" />
+          <End Role="IdentityAddresses" Type="Self.IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="UserIdentityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityImages_UserIdentity">
+          <End Role="UserIdentity" Type="Self.UserIdentity" Multiplicity="0..1" />
+          <End Role="IdentityImages" Type="Self.IdentityImages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityImages">
+              <PropertyRef Name="UserIdentityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
           <End Role="PaymentTransactions" Type="Self.PaymentTransactions" Multiplicity="0..1" />
           <End Role="IncreaseCreditLimitByCardLog" Type="Self.IncreaseCreditLimitByCardLog" Multiplicity="*" />
@@ -3382,6 +3510,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_PACIRequests_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="PACIRequests" Type="Self.PACIRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PACIRequests">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_PaymentBatchTransactions_PaymentBatchTransactions">
           <End Role="Services" Type="Self.Services" Multiplicity="0..1" />
           <End Role="PaymentBatchTransactions" Type="Self.PaymentBatchTransactions" Multiplicity="*" />
@@ -3487,18 +3627,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="ProAdsParams">
               <PropertyRef Name="ProAdID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoCode_Booked_Numbers">
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="0..1" />
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="BookedNumberId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3922,6 +4050,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_UserIdentity_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="UserIdentity" Type="Self.UserIdentity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserIdentity">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_UserNotificationPermissions_NotificationChannels1">
           <End Role="NotificationChannels" Type="Self.NotificationChannels" Multiplicity="1" />
           <End Role="UserNotificationPermissions" Type="Self.UserNotificationPermissions" Multiplicity="*" />
@@ -4090,7 +4230,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSession_WSCSession2">
+        <Association Name="FK_WSCSession_WSCSession">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSession1" Type="Self.WSCSession" Multiplicity="0..1" />
           <ReferentialConstraint>
@@ -4102,7 +4242,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSessionData_WSCSessionData2">
+        <Association Name="FK_WSCSessionData_WSCSessionData">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSessionData" Type="Self.WSCSessionData" Multiplicity="*" />
           <ReferentialConstraint>
@@ -4158,6 +4298,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="Self.CustomerAdsConsumption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAgeRange" EntityType="Self.CustomerAgeRange" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -4213,6 +4354,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MNP_Details" EntityType="Self.MNP_Details" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
@@ -4233,6 +4375,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="OffersDetail" EntityType="Self.OffersDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OperationType" EntityType="Self.OperationType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PACIRequests" EntityType="Self.PACIRequests" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentBatchTransactions" EntityType="Self.PaymentBatchTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentStatus" EntityType="Self.PaymentStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" Schema="dbo" store:Type="Tables" />
@@ -4304,6 +4447,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserDevices" EntityType="Self.UserDevices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserIdentity" EntityType="Self.UserIdentity" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedAddOns" EntityType="Self.UserSelectedAddOns" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedAddOnsDetails" EntityType="Self.UserSelectedAddOnsDetails" Schema="dbo" store:Type="Tables" />
@@ -4364,14 +4508,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" store:Type="Tables" store:Schema="dbo">
+          <EntitySet Name="IdentityProviders" EntityType="Self.IdentityProviders" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
-    [CustomerContactInfo].[Id] AS [Id], 
-    [CustomerContactInfo].[RegId] AS [RegId], 
-    [CustomerContactInfo].[ContactNumber] AS [ContactNumber], 
-    [CustomerContactInfo].[Name] AS [Name], 
-    [CustomerContactInfo].[SubmitTime] AS [SubmitTime]
-    FROM [dbo].[CustomerContactInfo] AS [CustomerContactInfo]</DefiningQuery>
+    [IdentityProviders].[ID] AS [ID], 
+    [IdentityProviders].[Name] AS [Name]
+    FROM [dbo].[IdentityProviders] AS [IdentityProviders]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -4485,7 +4626,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="AddOnDetails" EntitySet="AddOnDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
-            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="Self.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
@@ -4494,6 +4639,14 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
             <End Role="Province" EntitySet="Province" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="Self.FK_Booked_Numbers_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="Self.FK_Booked_Numbers_SimReplacement">
@@ -4632,6 +4785,14 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Governorates" EntitySet="Governorates" />
             <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
           </AssociationSet>
+          <AssociationSet Name="FK_IdentityAddresses_UserIdentity" Association="Self.FK_IdentityAddresses_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityImages_UserIdentity" Association="Self.FK_IdentityImages_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityImages" EntitySet="IdentityImages" />
+          </AssociationSet>
           <AssociationSet Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions" Association="Self.FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
             <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
             <End Role="IncreaseCreditLimitByCardLog" EntitySet="IncreaseCreditLimitByCardLog" />
@@ -4704,6 +4865,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="OneTimeRechargeByCardLog" EntitySet="OneTimeRechargeByCardLog" />
           </AssociationSet>
+          <AssociationSet Name="FK_PACIRequests_Registration" Association="Self.FK_PACIRequests_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="PACIRequests" EntitySet="PACIRequests" />
+          </AssociationSet>
           <AssociationSet Name="FK_PaymentBatchTransactions_PaymentBatchTransactions" Association="Self.FK_PaymentBatchTransactions_PaymentBatchTransactions">
             <End Role="Services" EntitySet="Services" />
             <End Role="PaymentBatchTransactions" EntitySet="PaymentBatchTransactions" />
@@ -4739,10 +4904,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="Self.FK_ProAdsParams_PromotionalAds">
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
             <End Role="ProAdsParams" EntitySet="ProAdsParams" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoCode_Booked_Numbers" Association="Self.FK_PromoCode_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
           </AssociationSet>
           <AssociationSet Name="FK_PromoCode_PromoCode" Association="Self.FK_PromoCode_PromoCode">
             <End Role="PromoType" EntitySet="PromoType" />
@@ -4884,6 +5045,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
           </AssociationSet>
+          <AssociationSet Name="FK_UserIdentity_Registration" Association="Self.FK_UserIdentity_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+          </AssociationSet>
           <AssociationSet Name="FK_UserNotificationPermissions_NotificationChannels1" Association="Self.FK_UserNotificationPermissions_NotificationChannels1">
             <End Role="NotificationChannels" EntitySet="NotificationChannels" />
             <End Role="UserNotificationPermissions" EntitySet="UserNotificationPermissions" />
@@ -4940,11 +5105,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="SCChannels" EntitySet="SCChannels" />
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
           </AssociationSet>
-          <AssociationSet Name="FK_WSCSession_WSCSession2" Association="Self.FK_WSCSession_WSCSession2">
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSession1" EntitySet="WSCSession" />
           </AssociationSet>
-          <AssociationSet Name="FK_WSCSessionData_WSCSessionData2" Association="Self.FK_WSCSessionData_WSCSessionData2">
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
@@ -5425,6 +5590,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
             <End Role="ActionParamsMap" EntitySet="ActionParamsMap" />
           </AssociationSet>
+          <EntitySet Name="PromotionDenominations" EntityType="WSCModel.PromotionDenominations" />
           <EntitySet Name="SimReplacement" EntityType="WSCModel.SimReplacement" />
           <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           <EntitySet Name="UserSelectedPlan" EntityType="WSCModel.UserSelectedPlan" />
@@ -5476,10 +5642,21 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="IdentityAddresses" EntityType="WSCModel.IdentityAddresses" />
           <EntitySet Name="IdentityImages" EntityType="WSCModel.IdentityImages" />
           <EntitySet Name="Product" EntityType="WSCModel.Product" />
+          <EntitySet Name="UserIdentity" EntityType="WSCModel.UserIdentity" />
+          <AssociationSet Name="FK_IdentityAddresses_UserIdentity" Association="WSCModel.FK_IdentityAddresses_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IdentityImages_UserIdentity" Association="WSCModel.FK_IdentityImages_UserIdentity">
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+            <End Role="IdentityImages" EntitySet="IdentityImages" />
+          </AssociationSet>
           <EntitySet Name="AdvanceCreditFeeLookups" EntityType="WSCModel.AdvanceCreditFeeLookups" />
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
           <EntitySet Name="GovernorateAreas" EntityType="WSCModel.GovernorateAreas" />
           <EntitySet Name="Governorates" EntityType="WSCModel.Governorates" />
+          <EntitySet Name="MNP_Details" EntityType="WSCModel.MNP_Details" />
+          <EntitySet Name="PACIRequests" EntityType="WSCModel.PACIRequests" />
           <EntitySet Name="Registration" EntityType="WSCModel.Registration" />
           <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -5496,6 +5673,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="WSCModel.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
@@ -5601,6 +5782,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Governorates" EntitySet="Governorates" />
             <End Role="IdentityAddresses" EntitySet="IdentityAddresses" />
           </AssociationSet>
+          <AssociationSet Name="FK_MNP_Details_MNP_Details" Association="WSCModel.FK_MNP_Details_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
+            <End Role="MNP_Details1" EntitySet="MNP_Details" />
+          </AssociationSet>
           <AssociationSet Name="FK_MNPChangeNumberLog_Registration" Association="WSCModel.FK_MNPChangeNumberLog_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="MNPChangeNumberLog" EntitySet="MNPChangeNumberLog" />
@@ -5608,6 +5793,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <AssociationSet Name="FK_NPSLogs_Registration1" Association="WSCModel.FK_NPSLogs_Registration1">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="NPSLogs" EntitySet="NPSLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PACIRequests_Registration" Association="WSCModel.FK_PACIRequests_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="PACIRequests" EntitySet="PACIRequests" />
           </AssociationSet>
           <AssociationSet Name="FK_PlanTransactionHistory_Registration" Association="WSCModel.FK_PlanTransactionHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -5649,6 +5838,10 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
           </AssociationSet>
+          <AssociationSet Name="FK_UserIdentity_Registration" Association="WSCModel.FK_UserIdentity_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UserIdentity" EntitySet="UserIdentity" />
+          </AssociationSet>
           <AssociationSet Name="FK_UserNotificationPermissions_Registration1" Association="WSCModel.FK_UserNotificationPermissions_Registration1">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserNotificationPermissions" EntitySet="UserNotificationPermissions" />
@@ -5676,11 +5869,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="WSCAPIRoles" EntitySet="WSCAPIRoles" />
           </AssociationSet>
           <EntitySet Name="ImagesLookup" EntityType="WSCModel.ImagesLookup" />
+          <EntitySet Name="IdentityProviders" EntityType="WSCModel.IdentityProviders" />
           <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
             <End Role="Province" EntitySet="Province" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
-          <EntitySet Name="PromotionDenominations" EntityType="WSCModel.PromotionDenominations" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5688,7 +5881,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
           <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
         </EntityType>
@@ -7270,8 +7463,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="1" />
           <Property Name="IsActive" Type="Int32" />
           <Property Name="LastUpdate" Type="DateTime" Precision="3" />
           <Property Name="CardId" Type="Int32" />
@@ -8875,6 +9068,20 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="PromotionDenominations">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Value" Type="Int32" />
+          <Property Name="AutoTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AutoTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MinimumThresholdBalance" Type="Int32" />
+          <Property Name="EnableMinimumThresholdBalance" Type="Boolean" />
+          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
         <EntityType Name="SimReplacement">
           <Key>
             <PropertyRef Name="Id" />
@@ -8898,7 +9105,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
           <Property Name="IsESIM" Type="Boolean" />
           <Property Name="BookedNumberID" Type="Int32" />
-          <Property Name="IsQSA" Type="Boolean" />
+          <Property Name="IsQSA" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="UserSelectedPlan">
           <Key>
@@ -9175,6 +9382,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Building" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Floor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Direction" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="IdentityAddresses" ToRole="UserIdentity" />
           <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="GovernorateAreas" Relationship="WSCModel.FK_IdentityAddresses_GovernorateAreas" FromRole="IdentityAddresses" ToRole="GovernorateAreas" />
           <NavigationProperty Name="Governorates" Relationship="WSCModel.FK_IdentityAddresses_Governorates" FromRole="IdentityAddresses" ToRole="Governorates" />
@@ -9187,6 +9395,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="UserIdentityID" Type="Int32" />
           <Property Name="Type" Type="Int32" />
           <Property Name="Base64String" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_IdentityImages_UserIdentity" FromRole="IdentityImages" ToRole="UserIdentity" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -9197,6 +9406,56 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="CommissionableEventID" Type="Int32" Nullable="false" />
           <Property Name="RefID" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="UserIdentity">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="IDNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SecondName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ThirdName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalityID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalityName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateOfBirth" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="Gender" Type="Int32" />
+          <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_UserIdentity" FromRole="UserIdentity" ToRole="IdentityAddresses" />
+          <NavigationProperty Name="IdentityImages" Relationship="WSCModel.FK_IdentityImages_UserIdentity" FromRole="UserIdentity" ToRole="IdentityImages" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="PACINumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Provider" Type="Int32" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="UserIdentity" ToRole="Registration" />
+          <Property Name="Channel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_IdentityAddresses_UserIdentity">
+          <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="1" />
+          <End Type="WSCModel.IdentityAddresses" Role="IdentityAddresses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityAddresses">
+              <PropertyRef Name="UserIdentityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IdentityImages_UserIdentity">
+          <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="0..1" />
+          <End Type="WSCModel.IdentityImages" Role="IdentityImages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserIdentity">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="IdentityImages">
+              <PropertyRef Name="UserIdentityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityType Name="AdvanceCreditFeeLookups">
           <Key>
             <PropertyRef Name="Id" />
@@ -9266,6 +9525,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
           <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="MNP_Details" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="Booked_Numbers" ToRole="MNP_Details" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
           <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
@@ -9287,7 +9547,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="NameAr" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="GovernorateID" Type="Int32" Nullable="false" />
@@ -9299,11 +9559,48 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="NameAr" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="GovernorateAreas" Relationship="WSCModel.FK_GovernorateAreas_Governorates" FromRole="Governorates" ToRole="GovernorateAreas" />
           <NavigationProperty Name="IdentityAddresses" Relationship="WSCModel.FK_IdentityAddresses_Governorates" FromRole="Governorates" ToRole="IdentityAddresses" />
+        </EntityType>
+        <EntityType Name="MNP_Details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubmitDate" Type="DateTime" Precision="3" />
+          <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MNPErrorCode" Type="Int32" />
+          <Property Name="MNPErrorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MNPRetryCounter" Type="Int32" />
+          <Property Name="MNPNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_MNP_Details" FromRole="MNP_Details" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="MNP_Details1" Relationship="WSCModel.FK_MNP_Details_MNP_Details" FromRole="MNP_Details" ToRole="MNP_Details1" />
+          <NavigationProperty Name="MNP_Details2" Relationship="WSCModel.FK_MNP_Details_MNP_Details" FromRole="MNP_Details1" ToRole="MNP_Details" />
+        </EntityType>
+        <EntityType Name="PACIRequests">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="CivilID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReferenceId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HasMobileIDRequestTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="HasMobileIDResponseTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="HasMobileIDSendTimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="VerificationLevel" Type="Int32" Nullable="false" />
+          <Property Name="InitiateAuthRequestPNRequestTime" Type="DateTime" Precision="3" />
+          <Property Name="InitiateAuthRequestPNResponseTime" Type="DateTime" Precision="3" />
+          <Property Name="InitiateAuthRequestPNSendTimeElapsed" Type="Int32" />
+          <Property Name="CallBackTime" Type="DateTime" Precision="3" />
+          <Property Name="DSPCorrelationID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="InitiateAuthRequestPNRequest" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_PACIRequests_Registration" FromRole="PACIRequests" ToRole="Registration" />
         </EntityType>
         <EntityType Name="Registration">
           <Key>
@@ -9353,6 +9650,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="Registration" ToRole="DeliveryRequest" />
           <NavigationProperty Name="MNPChangeNumberLog" Relationship="WSCModel.FK_MNPChangeNumberLog_Registration" FromRole="Registration" ToRole="MNPChangeNumberLog" />
           <NavigationProperty Name="NPSLogs" Relationship="WSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
+          <NavigationProperty Name="PACIRequests" Relationship="WSCModel.FK_PACIRequests_Registration" FromRole="Registration" ToRole="PACIRequests" />
           <NavigationProperty Name="PlanTransactionHistory" Relationship="WSCModel.FK_PlanTransactionHistory_Registration" FromRole="Registration" ToRole="PlanTransactionHistory" />
           <NavigationProperty Name="Recurrent" Relationship="WSCModel.FK_Recurrent_Registration" FromRole="Registration" ToRole="Recurrent" />
           <NavigationProperty Name="UserDevices" Relationship="WSCModel.FK_Not_DevicesRegId_Registration_ID" FromRole="Registration" ToRole="UserDevices" />
@@ -9363,6 +9661,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="SocialQueueHistory" Relationship="WSCModel.FK_SocialQueueHistory_Registration" FromRole="Registration" ToRole="SocialQueueHistory" />
           <NavigationProperty Name="SubscribeBilling" Relationship="WSCModel.FK_SubscribeBilling_Registration" FromRole="Registration" ToRole="SubscribeBilling" />
           <NavigationProperty Name="UpdateEmailRequest" Relationship="WSCModel.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
+          <NavigationProperty Name="UserIdentity" Relationship="WSCModel.FK_UserIdentity_Registration" FromRole="Registration" ToRole="UserIdentity" />
           <NavigationProperty Name="UserNotificationPermissions" Relationship="WSCModel.FK_UserNotificationPermissions_Registration1" FromRole="Registration" ToRole="UserNotificationPermissions" />
           <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
           <NavigationProperty Name="UserSignature" Relationship="WSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
@@ -9414,6 +9713,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Principal>
             <Dependent Role="Booked_Numbers1">
               <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Type="WSCModel.MNP_Details" Role="MNP_Details" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="MNPDetailsID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9729,6 +10040,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_MNP_Details_MNP_Details">
+          <End Type="WSCModel.MNP_Details" Role="MNP_Details" Multiplicity="1" />
+          <End Type="WSCModel.MNP_Details" Role="MNP_Details1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MNP_Details1">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_MNPChangeNumberLog_Registration">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
           <End Type="WSCModel.MNPChangeNumberLog" Role="MNPChangeNumberLog" Multiplicity="*" />
@@ -9749,6 +10072,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="NPSLogs">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PACIRequests_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="WSCModel.PACIRequests" Role="PACIRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PACIRequests">
               <PropertyRef Name="RegId" />
             </Dependent>
           </ReferentialConstraint>
@@ -9873,6 +10208,18 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_UserIdentity_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="WSCModel.UserIdentity" Role="UserIdentity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserIdentity">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_UserNotificationPermissions_Registration1">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
           <End Type="WSCModel.UserNotificationPermissions" Role="UserNotificationPermissions" Multiplicity="*" />
@@ -9940,7 +10287,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="POFeatureKey" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -9969,6 +10315,14 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="IdentityProviders">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         <Association Name="FK_Booked_Numbers_Province">
           <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
@@ -9981,20 +10335,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="PromotionDenominations">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Value" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="AutoTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="AutoTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="OneOffTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="OneOffTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="MinimumThresholdBalance" Type="Int32" />
-          <Property Name="EnableMinimumThresholdBalance" Type="Boolean" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10768,6 +11108,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="LostSIMsLogs">
             <EntityTypeMapping TypeName="WSCModel.LostSIMsLogs">
               <MappingFragment StoreEntitySet="LostSIMsLogs">
+                <ScalarProperty Name="IsReplaced" ColumnName="IsReplaced" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -12368,6 +12709,21 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="PromotionDenominations">
+            <EntityTypeMapping TypeName="WSCModel.PromotionDenominations">
+              <MappingFragment StoreEntitySet="PromotionDenominations">
+                <ScalarProperty Name="Brand" ColumnName="Brand" />
+                <ScalarProperty Name="EnableMinimumThresholdBalance" ColumnName="EnableMinimumThresholdBalance" />
+                <ScalarProperty Name="MinimumThresholdBalance" ColumnName="MinimumThresholdBalance" />
+                <ScalarProperty Name="OneOffTopUpOutPeriodPromotion" ColumnName="OneOffTopUpOutPeriodPromotion" />
+                <ScalarProperty Name="OneOffTopUpInPeriodPromotion" ColumnName="OneOffTopUpInPeriodPromotion" />
+                <ScalarProperty Name="AutoTopUpOutPeriodPromotion" ColumnName="AutoTopUpOutPeriodPromotion" />
+                <ScalarProperty Name="AutoTopUpInPeriodPromotion" ColumnName="AutoTopUpInPeriodPromotion" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="SimReplacement">
             <EntityTypeMapping TypeName="WSCModel.SimReplacement">
               <MappingFragment StoreEntitySet="SimReplacement">
@@ -12562,6 +12918,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="IdentityAddresses">
             <EntityTypeMapping TypeName="WSCModel.IdentityAddresses">
               <MappingFragment StoreEntitySet="IdentityAddresses">
+                <ScalarProperty Name="Area" ColumnName="Area" />
                 <ScalarProperty Name="Direction" ColumnName="Direction" />
                 <ScalarProperty Name="Floor" ColumnName="Floor" />
                 <ScalarProperty Name="Building" ColumnName="Building" />
@@ -12594,6 +12951,30 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="UserIdentity">
+            <EntityTypeMapping TypeName="WSCModel.UserIdentity">
+              <MappingFragment StoreEntitySet="UserIdentity">
+                <ScalarProperty Name="Channel" ColumnName="Channel" />
+                <ScalarProperty Name="Provider" ColumnName="Provider" />
+                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
+                <ScalarProperty Name="PACINumber" ColumnName="PACINumber" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="NationalityName" ColumnName="NationalityName" />
+                <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="ThirdName" ColumnName="ThirdName" />
+                <ScalarProperty Name="SecondName" ColumnName="SecondName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="AdvanceCreditFeeLookups">
             <EntityTypeMapping TypeName="WSCModel.AdvanceCreditFeeLookups">
               <MappingFragment StoreEntitySet="AdvanceCreditFeeLookups">
@@ -12606,6 +12987,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="MNPDetailsID" ColumnName="MNPDetailsID" />
                 <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
                 <ScalarProperty Name="Avatar" ColumnName="Avatar" />
                 <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
@@ -12666,6 +13048,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <EntityTypeMapping TypeName="WSCModel.GovernorateAreas">
               <MappingFragment StoreEntitySet="GovernorateAreas">
                 <ScalarProperty Name="GovernorateID" ColumnName="GovernorateID" />
+                <ScalarProperty Name="NameAr" ColumnName="NameAr" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
@@ -12675,8 +13058,44 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Governorates">
             <EntityTypeMapping TypeName="WSCModel.Governorates">
               <MappingFragment StoreEntitySet="Governorates">
+                <ScalarProperty Name="NameAr" ColumnName="NameAr" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MNP_Details">
+            <EntityTypeMapping TypeName="WSCModel.MNP_Details">
+              <MappingFragment StoreEntitySet="MNP_Details">
+                <ScalarProperty Name="MNPNumber" ColumnName="MNPNumber" />
+                <ScalarProperty Name="MNPRetryCounter" ColumnName="MNPRetryCounter" />
+                <ScalarProperty Name="MNPErrorMessage" ColumnName="MNPErrorMessage" />
+                <ScalarProperty Name="MNPErrorCode" ColumnName="MNPErrorCode" />
+                <ScalarProperty Name="Operator" ColumnName="Operator" />
+                <ScalarProperty Name="SubmitDate" ColumnName="SubmitDate" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PACIRequests">
+            <EntityTypeMapping TypeName="WSCModel.PACIRequests">
+              <MappingFragment StoreEntitySet="PACIRequests">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="InitiateAuthRequestPNRequest" ColumnName="InitiateAuthRequestPNRequest" />
+                <ScalarProperty Name="DSPCorrelationID" ColumnName="DSPCorrelationID" />
+                <ScalarProperty Name="CallBackTime" ColumnName="CallBackTime" />
+                <ScalarProperty Name="InitiateAuthRequestPNSendTimeElapsed" ColumnName="InitiateAuthRequestPNSendTimeElapsed" />
+                <ScalarProperty Name="InitiateAuthRequestPNResponseTime" ColumnName="InitiateAuthRequestPNResponseTime" />
+                <ScalarProperty Name="InitiateAuthRequestPNRequestTime" ColumnName="InitiateAuthRequestPNRequestTime" />
+                <ScalarProperty Name="VerificationLevel" ColumnName="VerificationLevel" />
+                <ScalarProperty Name="HasMobileIDSendTimeElapsed" ColumnName="HasMobileIDSendTimeElapsed" />
+                <ScalarProperty Name="HasMobileIDResponseTime" ColumnName="HasMobileIDResponseTime" />
+                <ScalarProperty Name="HasMobileIDRequestTime" ColumnName="HasMobileIDRequestTime" />
+                <ScalarProperty Name="ReferenceId" ColumnName="ReferenceId" />
+                <ScalarProperty Name="CivilID" ColumnName="CivilID" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -12684,6 +13103,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="Registration">
             <EntityTypeMapping TypeName="WSCModel.Registration">
               <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="IsLoggedin" ColumnName="IsLoggedin" />
                 <ScalarProperty Name="IsEmailValidated" ColumnName="IsEmailValidated" />
                 <ScalarProperty Name="CustomerEligibililtyID" ColumnName="CustomerEligibililtyID" />
                 <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
@@ -12719,7 +13139,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="SCMethods">
             <EntityTypeMapping TypeName="WSCModel.SCMethods">
               <MappingFragment StoreEntitySet="SCMethods">
-                <ScalarProperty Name="POFeatureKey" ColumnName="POFeatureKey" />
                 <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -12742,18 +13161,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="PromotionDenominations">
-            <EntityTypeMapping TypeName="WSCModel.PromotionDenominations">
-              <MappingFragment StoreEntitySet="PromotionDenominations">
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="EnableMinimumThresholdBalance" ColumnName="EnableMinimumThresholdBalance" />
-                <ScalarProperty Name="MinimumThresholdBalance" ColumnName="MinimumThresholdBalance" />
-                <ScalarProperty Name="OneOffTopUpOutPeriodPromotion" ColumnName="OneOffTopUpOutPeriodPromotion" />
-                <ScalarProperty Name="OneOffTopUpInPeriodPromotion" ColumnName="OneOffTopUpInPeriodPromotion" />
-                <ScalarProperty Name="AutoTopUpOutPeriodPromotion" ColumnName="AutoTopUpOutPeriodPromotion" />
-                <ScalarProperty Name="AutoTopUpInPeriodPromotion" ColumnName="AutoTopUpInPeriodPromotion" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="id" ColumnName="id" />
+          <EntitySetMapping Name="IdentityProviders">
+            <EntityTypeMapping TypeName="WSCModel.IdentityProviders">
+              <MappingFragment StoreEntitySet="IdentityProviders">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

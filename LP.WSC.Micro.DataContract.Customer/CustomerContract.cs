@@ -261,10 +261,7 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string AvatarName { set; get; }
         [DataMember]
         public bool IsMainPlanShare { get; set; }
-        
-
-
-
+     
     }
 
     [Serializable]

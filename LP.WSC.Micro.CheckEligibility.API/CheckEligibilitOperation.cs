@@ -27,12 +27,20 @@ namespace LP.WSC.Micro.CheckEligibility.API
             string lang = HttpClientContext.Get("Lang").ToLower();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+                }
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                 else language = ActivationService.EngineLanguage.Local;
 
                 var Results = client.GetNationalityListByIDType(language, IdType);
                 foreach (var result in Results)
                 {
+
                     ListOfNationalities ListOfNationalitie = new ListOfNationalities()
                     {
                         Id = result.Code,
@@ -58,6 +66,13 @@ namespace LP.WSC.Micro.CheckEligibility.API
             string lang = HttpClientContext.Get("Lang").ToLower();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+                }
                 var Results = client.GetCityList();
                 if (lang == "ar")
                 {
@@ -106,6 +121,13 @@ namespace LP.WSC.Micro.CheckEligibility.API
             else language = ActivationService.EngineLanguage.Local;
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+                }
                 var Results = client.GetIdTypeList(language);
 
                 foreach (var result in Results)
@@ -166,8 +188,13 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
                             try
                             {
-                                //client.ClientCredentials.UserName.UserName = _activationUsername;
-                                //client.ClientCredentials.UserName.Password = _activationPassword;
+                                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                {
+                                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                                    client.ClientCredentials.UserName.Password = _activationPassword;
+                                }
                                 ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
 
                                 ActivationService.ActivationSubscriptionType _SubscriptionType;

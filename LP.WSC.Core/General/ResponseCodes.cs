@@ -2886,6 +2886,8 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7284")]
         SubscriptionTypeIsNotVirginDigital,
 
+   
+
 
     }
 

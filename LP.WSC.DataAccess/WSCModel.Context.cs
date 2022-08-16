@@ -145,6 +145,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SaveCustomerSelection> SaveCustomerSelection { get; set; }
         public virtual DbSet<SCChannels> SCChannels { get; set; }
         public virtual DbSet<ScheduleHistory> ScheduleHistory { get; set; }
+        public virtual DbSet<SCMethods> SCMethods { get; set; }
+        public virtual DbSet<SCModules> SCModules { get; set; }
         public virtual DbSet<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         public virtual DbSet<ServiceDeliveredLog> ServiceDeliveredLog { get; set; }
         public virtual DbSet<ServicePayment> ServicePayment { get; set; }
@@ -216,6 +218,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
         public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
         public virtual DbSet<ActionParamsMap> ActionParamsMap { get; set; }
+        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
@@ -231,18 +234,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomersOffers> CustomersOffers { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
-        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
-        public virtual DbSet<IdentityImages> IdentityImages { get; set; }
-        public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
-        public virtual DbSet<Governorates> Governorates { get; set; }
         public virtual DbSet<Registration> Registration { get; set; }
-        public virtual DbSet<SCMethods> SCMethods { get; set; }
-        public virtual DbSet<SCModules> SCModules { get; set; }
-        public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
-        public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
     }
 }

@@ -97,7 +97,13 @@
     <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.AccountDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivateByIAMTokenResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivateSIMSTCCActivateSIMSTCCResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivateVASCOCustomerResponse.datasource">
@@ -110,6 +116,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationDetailsReport.datasource">
@@ -130,6 +139,9 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationSummaryReportFPE.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.AvailableNumber.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.BaseResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -142,6 +154,9 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CancelPortInResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ChangeActivationSubtypeInSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ChangeOfOwnerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -151,6 +166,9 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckCustomerSubscriptionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.City.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -158,6 +176,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CountryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CustomerActivePlanDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CustomerSubscription.datasource">
@@ -184,6 +208,9 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.GenderContract.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.GetSubscriptionTypeInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.GetVASCOActivationDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -202,7 +229,31 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.MTDataCustomeMTReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.NumberInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.OTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ProductCatalog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ProductSellingResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ReplaceSIMResponse.datasource">
@@ -220,13 +271,28 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.RollbackOwnershipChangeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.SubscriptionTypeDTO.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.TelecomProvider.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.TerminationReasonModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.TerminationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.UmrahBatchActivationResponse.datasource">
@@ -238,6 +304,9 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.UmrahOperationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ValidateIDBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ValidateSimCardResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -247,10 +316,19 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VanityRatePlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VanityTypeDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VASCOActivationDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VerifyCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VerifyMFSusersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VerifyVirginCustomerIdResponse.datasource">
@@ -260,12 +338,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.VirginKitStatus.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ActivationService\Reference.svcmap">
@@ -314,6 +386,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ActivationService\ActivationService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService17.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ActivationService\ActivationService2.xsd">

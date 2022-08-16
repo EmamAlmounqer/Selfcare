@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="94">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="48">
         <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="33.75" PointY="27.75" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="34.75" PointY="12.75" />
         <EntityTypeShape EntityType="WSCModel.CVMFeedsJobMoniter" Width="1.5" PointX="16.75" PointY="6.75" />
@@ -335,22 +335,29 @@
         <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="23.5" PointY="77.25" />
-        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="0.75" PointY="79" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="0.75" PointY="2.5" />
+        <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_SCModules" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="31.375" PointY="24.75" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="20.5" PointY="44.625" />
+        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="0.75" PointY="79.25" />
         <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
-        <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" />
@@ -379,11 +386,6 @@
         <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" />
         <AssociationConnector Association="WSCModel.FK_Verification_Registration" />
         <AssociationConnector Association="WSCModel.FK_VerifyEmail_Registration" />
-        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="2.75" PointY="0.75" />
-        <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="0.75" PointY="2.5" />
-        <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_SCModules" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="31.375" PointY="24.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -53,6 +53,15 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         private bool IsAllowedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsApplicableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsIncludedWithOtherPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -217,6 +226,45 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsApplicable {
+            get {
+                return this.IsApplicableField;
+            }
+            set {
+                if ((this.IsApplicableField.Equals(value) != true)) {
+                    this.IsApplicableField = value;
+                    this.RaisePropertyChanged("IsApplicable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsAppliedPromotionWithSameServiceType {
+            get {
+                return this.IsAppliedPromotionWithSameServiceTypeField;
+            }
+            set {
+                if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
+                    this.IsAppliedPromotionWithSameServiceTypeField = value;
+                    this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsIncludedWithOtherPromotion {
+            get {
+                return this.IsIncludedWithOtherPromotionField;
+            }
+            set {
+                if ((this.IsIncludedWithOtherPromotionField.Equals(value) != true)) {
+                    this.IsIncludedWithOtherPromotionField = value;
+                    this.RaisePropertyChanged("IsIncludedWithOtherPromotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int LastRenewalFreeServiceId {
             get {
                 return this.LastRenewalFreeServiceIdField;
@@ -367,6 +415,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromotionClassField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionDurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -380,6 +431,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueV2Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal WorthField;
@@ -512,6 +566,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromotionClass {
+            get {
+                return this.PromotionClassField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionClassField, value) != true)) {
+                    this.PromotionClassField = value;
+                    this.RaisePropertyChanged("PromotionClass");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionDuration {
             get {
                 return this.PromotionDurationField;
@@ -572,6 +639,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
                 if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
                     this.WalletTopupTriggerValueField = value;
                     this.RaisePropertyChanged("WalletTopupTriggerValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValueV2 {
+            get {
+                return this.WalletTopupTriggerValueV2Field;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueV2Field.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueV2Field = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValueV2");
                 }
             }
         }
@@ -747,6 +827,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomCounterConfigField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -765,6 +848,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomCounterConfig {
+            get {
+                return this.CustomCounterConfigField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomCounterConfigField, value) != true)) {
+                    this.CustomCounterConfigField = value;
+                    this.RaisePropertyChanged("CustomCounterConfig");
+                }
             }
         }
         
@@ -848,6 +944,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InActive = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Action = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1308,17 +1407,17 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPromotionService/EvaluatePromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/EvaluatePromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPromotionService/EvaluatePromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/RedeemPromotion", ReplyAction="http://tempuri.org/IPromotionService/RedeemPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/RedeemPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/RedeemPromotion", ReplyAction="http://tempuri.org/IPromotionService/RedeemPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotionResultCodeFault" +
@@ -1337,10 +1436,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/HasPromotion", ReplyAction="http://tempuri.org/IPromotionService/HasPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/HasPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/HasPromotion", ReplyAction="http://tempuri.org/IPromotionService/HasPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResultCodeFault" +
@@ -1349,6 +1448,22 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails> GetPromotionDetailsByCustomerAsync(int productCode, int promotionId, string pluginCode, string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails[] GetPromotionEligibilityDetails(int productCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails[]> GetPromotionEligibilityDetailsAsync(int productCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails GetPromotionDetailsWithFilters(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails> GetPromotionDetailsWithFiltersAsync(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1378,20 +1493,20 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
                 base(binding, remoteAddress) {
         }
         
-        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.EvaluatePromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.EvaluatePromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.EvaluatePromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.EvaluatePromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.RedeemPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.RedeemPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.RedeemPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.RedeemPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
         public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit[] GetScheduledCustomerPromotion(string msisdn) {
@@ -1410,12 +1525,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
             return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
         }
         
-        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.HasPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.HasPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.HasPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.HasPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
         public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails GetPromotionDetailsByCustomer(int productCode, int promotionId, string pluginCode, string msisdn) {
@@ -1424,6 +1539,22 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails> GetPromotionDetailsByCustomerAsync(int productCode, int promotionId, string pluginCode, string msisdn) {
             return base.Channel.GetPromotionDetailsByCustomerAsync(productCode, promotionId, pluginCode, msisdn);
+        }
+        
+        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails[] GetPromotionEligibilityDetails(int productCode, int promotionId) {
+            return base.Channel.GetPromotionEligibilityDetails(productCode, promotionId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails[]> GetPromotionEligibilityDetailsAsync(int productCode, int promotionId) {
+            return base.Channel.GetPromotionEligibilityDetailsAsync(productCode, promotionId);
+        }
+        
+        public LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails GetPromotionDetailsWithFilters(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.GetPromotionDetailsWithFilters(productCode, promotionId, promotionDetails);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionDetails> GetPromotionDetailsWithFiltersAsync(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.GetPromotionDetailsWithFiltersAsync(productCode, promotionId, promotionDetails);
         }
     }
 }

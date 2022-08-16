@@ -157,9 +157,6 @@
     <Compile Include="AddOnType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="AdvanceCreditFeeLookups.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="AgeRangeLookup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -203,9 +200,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ChangeNumberLog.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ChangeOwnerHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ChangeSpendingLimitLog.cs">
@@ -436,12 +430,6 @@
     <Compile Include="GetVoucherRefills_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
-    <Compile Include="GovernorateAreas.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Governorates.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="HDPActivationArea.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -469,16 +457,7 @@
     <Compile Include="HomeScreenNotificationButton.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="IdentityAddresses.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="IdentityImages.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="IDType.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ImagesLookup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="IncreaseCreditLimitByCardLog.cs">
@@ -629,9 +608,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProcessFulfuilments.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Product.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromoCode.cs">

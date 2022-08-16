@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.ExternalApis.PlanServices {
+namespace LP.WSC.Micro.ExternalApisV2.PlanServices {
     using System.Runtime.Serialization;
     using System;
     
@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private string MessageDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.ResultCodeStatus ResultStatusField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCodeStatus ResultStatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCodeStatus ResultStatus {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCodeStatus ResultStatus {
             get {
                 return this.ResultStatusField;
             }
@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private bool IsSocialField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eMeasurementUnit MeasurementUnitField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long NobillSubscriptionTypeIDField;
@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private string ServiceNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -343,7 +343,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eMeasurementUnit MeasurementUnit {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
             }
@@ -434,7 +434,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -536,7 +536,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private string PredefinedPlanNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> ServiceListField;
+        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> ServiceListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ValidityField;
@@ -643,7 +643,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> ServiceList {
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> ServiceList {
             get {
                 return this.ServiceListField;
             }
@@ -761,7 +761,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private System.DateTime LastRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eMeasurementUnit MeasurementUnitField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RemainingBalanceField;
@@ -776,10 +776,10 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private string ServiceNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eCustomerPlanSubscriptionStatus ServiceStatusField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eCustomerPlanSubscriptionStatus ServiceStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIdField;
@@ -977,7 +977,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eMeasurementUnit MeasurementUnit {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
             }
@@ -1042,7 +1042,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eCustomerPlanSubscriptionStatus ServiceStatus {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eCustomerPlanSubscriptionStatus ServiceStatus {
             get {
                 return this.ServiceStatusField;
             }
@@ -1055,7 +1055,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -1196,7 +1196,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eEditAction ActionField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eEditAction ActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceIdField;
@@ -1212,7 +1212,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eEditAction Action {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eEditAction Action {
             get {
                 return this.ActionField;
             }
@@ -1277,7 +1277,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private decimal LimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eSetLimitPeriod LimitPeriodField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eSetLimitPeriod LimitPeriodField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1316,7 +1316,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eSetLimitPeriod LimitPeriod {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eSetLimitPeriod LimitPeriod {
             get {
                 return this.LimitPeriodField;
             }
@@ -1621,7 +1621,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private bool LowBalanceReachedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1647,7 +1647,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -1703,7 +1703,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private string PaymentOrderIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> ServicesField;
+        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> ServicesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1820,7 +1820,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> Services {
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> Services {
             get {
                 return this.ServicesField;
             }
@@ -2152,10 +2152,10 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private System.Nullable<System.DateTime> AutomaticResumePlanDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerService> CustomerServicesField;
+        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService> CustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.FUPDetails FUPDetailsField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.FUPDetails FUPDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> HibernateStartDateField;
@@ -2193,7 +2193,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerService> CustomerServices {
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService> CustomerServices {
             get {
                 return this.CustomerServicesField;
             }
@@ -2206,7 +2206,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.FUPDetails FUPDetails {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.FUPDetails FUPDetails {
             get {
                 return this.FUPDetailsField;
             }
@@ -2357,7 +2357,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private System.DateTime PlanRecommendationDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDsField;
+        private System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2396,7 +2396,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDs {
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDs {
             get {
                 return this.RecommendedPlansIDsField;
             }
@@ -2473,13 +2473,13 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.PlansStatus CurrentPlansStatusField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.PlansStatus CurrentPlansStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> HibernateStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.PlanServices.RenewalStatus LastRenewalStatusField;
+        private LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalStatus LastRenewalStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime NextRenewalDateField;
@@ -2495,7 +2495,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.PlansStatus CurrentPlansStatus {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.PlansStatus CurrentPlansStatus {
             get {
                 return this.CurrentPlansStatusField;
             }
@@ -2521,7 +2521,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.PlanServices.RenewalStatus LastRenewalStatus {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalStatus LastRenewalStatus {
             get {
                 return this.LastRenewalStatusField;
             }
@@ -2650,403 +2650,403 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public interface IPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailableServices", ReplyAction="http://tempuri.org/IPlanServices/GetAvailableServicesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesResponse GetAvailableServices(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse GetAvailableServices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailableServices", ReplyAction="http://tempuri.org/IPlanServices/GetAvailableServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesResponse> GetAvailableServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse> GetAvailableServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailableServicesForExistingCustomer", ReplyAction="http://tempuri.org/IPlanServices/GetAvailableServicesForExistingCustomerResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerResponse GetAvailableServicesForExistingCustomer(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse GetAvailableServicesForExistingCustomer(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailableServicesForExistingCustomer", ReplyAction="http://tempuri.org/IPlanServices/GetAvailableServicesForExistingCustomerResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerResponse> GetAvailableServicesForExistingCustomerAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse> GetAvailableServicesForExistingCustomerAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetEnabledServices", ReplyAction="http://tempuri.org/IPlanServices/GetEnabledServicesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesResponse GetEnabledServices(LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse GetEnabledServices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetEnabledServices", ReplyAction="http://tempuri.org/IPlanServices/GetEnabledServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesResponse> GetEnabledServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse> GetEnabledServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansResponse GetAvailablePredefinedPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse GetAvailablePredefinedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansResponse> GetAvailablePredefinedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse> GetAvailablePredefinedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansForExistingCustomer", ReplyAction="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansForExistingCustomerRe" +
             "sponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse GetAvailablePredefinedPlansForExistingCustomer(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse GetAvailablePredefinedPlansForExistingCustomer(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansForExistingCustomer", ReplyAction="http://tempuri.org/IPlanServices/GetAvailablePredefinedPlansForExistingCustomerRe" +
             "sponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse> GetAvailablePredefinedPlansForExistingCustomerAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse> GetAvailablePredefinedPlansForExistingCustomerAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeToPredefinedPlans", ReplyAction="http://tempuri.org/IPlanServices/SubscribeToPredefinedPlansResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansResponse SubscribeToPredefinedPlans(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse SubscribeToPredefinedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeToPredefinedPlans", ReplyAction="http://tempuri.org/IPlanServices/SubscribeToPredefinedPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansResponse> SubscribeToPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse> SubscribeToPredefinedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/GetCustomerSubscriptionsResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsResponse GetCustomerSubscriptions(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse GetCustomerSubscriptions(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/GetCustomerSubscriptionsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsResponse> GetCustomerSubscriptionsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse> GetCustomerSubscriptionsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Subscribe", ReplyAction="http://tempuri.org/IPlanServices/SubscribeResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeResponse Subscribe(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse Subscribe(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Subscribe", ReplyAction="http://tempuri.org/IPlanServices/SubscribeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeResponse> SubscribeAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse> SubscribeAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscription", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionResponse ChangeCustomerSubscription(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse ChangeCustomerSubscription(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscription", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionResponse> ChangeCustomerSubscriptionAsync(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse> ChangeCustomerSubscriptionAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardIdResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlanResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanResponse IsCustomerSubscribedToPlan(LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse IsCustomerSubscribedToPlan(LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlanResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanResponse> IsCustomerSubscribedToPlanAsync(LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse> IsCustomerSubscribedToPlanAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateMsisdn", ReplyAction="http://tempuri.org/IPlanServices/UpdateMsisdnResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateMsisdn", ReplyAction="http://tempuri.org/IPlanServices/UpdateMsisdnResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCardLimit", ReplyAction="http://tempuri.org/IPlanServices/GetCardLimitResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitResponse GetCardLimit(LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse GetCardLimit(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCardLimit", ReplyAction="http://tempuri.org/IPlanServices/GetCardLimitResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetails", ReplyAction="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetailsRespons" +
             "e")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse GetCustomerPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse GetCustomerPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetails", ReplyAction="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetailsRespons" +
             "e")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse> GetCustomerPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse> GetCustomerPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomersPlanSubscriptionPaymentDetails", ReplyAction="http://tempuri.org/IPlanServices/GetCustomersPlanSubscriptionPaymentDetailsRespon" +
             "se")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse GetCustomersPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse GetCustomersPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomersPlanSubscriptionPaymentDetails", ReplyAction="http://tempuri.org/IPlanServices/GetCustomersPlanSubscriptionPaymentDetailsRespon" +
             "se")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse> GetCustomersPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse> GetCustomersPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDate", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateResponse GetNextRenewalDate(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse GetNextRenewalDate(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDate", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateResponse> GetNextRenewalDateAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse> GetNextRenewalDateAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateV2Response")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Response GetNextRenewalDateV2(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response GetNextRenewalDateV2(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateV2Response")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPackagePrices", ReplyAction="http://tempuri.org/IPlanServices/GetPackagePricesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesResponse GetPackagePrices(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse GetPackagePrices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPackagePrices", ReplyAction="http://tempuri.org/IPlanServices/GetPackagePricesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesResponse> GetPackagePricesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse> GetPackagePricesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanServices/GetLowBalanceFlagsResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsResponse GetLowBalanceFlags(LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse GetLowBalanceFlags(LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanServices/GetLowBalanceFlagsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsResponse> GetLowBalanceFlagsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse> GetLowBalanceFlagsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/GetRecommendedBoosterResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterResponse GetRecommendedBooster(LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse GetRecommendedBooster(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/GetRecommendedBoosterResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoosters", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersResponse GetBoosters(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse GetBoosters(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoosters", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdResponse GetBoostersById(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse GetBoostersById(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServices", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesResponse RenewServices(LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse RenewServices(LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServices", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesResponse> RenewServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse> RenewServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsApplicableForSignupDoubleData", ReplyAction="http://tempuri.org/IPlanServices/IsApplicableForSignupDoubleDataResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataResponse IsApplicableForSignupDoubleData(LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse IsApplicableForSignupDoubleData(LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsApplicableForSignupDoubleData", ReplyAction="http://tempuri.org/IPlanServices/IsApplicableForSignupDoubleDataResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataResponse> IsApplicableForSignupDoubleDataAsync(LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse> IsApplicableForSignupDoubleDataAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionPlan", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionPlanResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanResponse ChangeCustomerSubscriptionPlan(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse ChangeCustomerSubscriptionPlan(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionPlan", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionPlanResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanResponse> ChangeCustomerSubscriptionPlanAsync(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse> ChangeCustomerSubscriptionPlanAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanServices/GetPackagePriceResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceResponse GetPackagePrice(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse GetPackagePrice(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanServices/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceResponse> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse> GetPackagePriceAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceRetryActivateServices", ReplyAction="http://tempuri.org/IPlanServices/ForceRetryActivateServicesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ForceRetryActivateServices(string msisdn, int cardId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ForceRetryActivateServices(string msisdn, int cardId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceRetryActivateServices", ReplyAction="http://tempuri.org/IPlanServices/ForceRetryActivateServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistoryResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryResponse GetSubscriptionsPaymentHistory(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse GetSubscriptionsPaymentHistory(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServices", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesResponse DirectSubscribeToServices(LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse DirectSubscribeToServices(LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServices", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalLowBalanceResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyInternationalLowBalance(string msisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyInternationalLowBalance(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalLowBalanceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyRoamingConsumedResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyRoamingConsumed(string msisdn, int eventId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyRoamingConsumed(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyRoamingConsumedResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBoosterResponse" +
             "")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBoosterResponse" +
             "")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyLocalMinConsumedResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyLocalMinConsumedResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumedResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumedResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifySMSLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifySMSLowBalanceResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifySMSLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifySMSLowBalanceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyLowBalanceResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyLowBalanceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEvent", ReplyAction="http://tempuri.org/IPlanServices/PayForEventResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.PayForEventResponse PayForEvent(LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse PayForEvent(LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEvent", ReplyAction="http://tempuri.org/IPlanServices/PayForEventResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanServices/TerminateSubscriptionResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode TerminateSubscription(string msisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode TerminateSubscription(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanServices/TerminateSubscriptionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> TerminateSubscriptionAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> TerminateSubscriptionAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRenewalsHistory", ReplyAction="http://tempuri.org/IPlanServices/GetRenewalsHistoryResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryResponse GetRenewalsHistory(LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse GetRenewalsHistory(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRenewalsHistory", ReplyAction="http://tempuri.org/IPlanServices/GetRenewalsHistoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/GetPromotionEquationResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationResponse GetPromotionEquation(LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse GetPromotionEquation(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/GetPromotionEquationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatusResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatusResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptionsResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SuspendCustomerSubscriptions(string msisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SuspendCustomerSubscriptions(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptionsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension", ReplyAction="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspensionResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CancelCustomerPlansSuspension(string msisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CancelCustomerPlansSuspension(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension", ReplyAction="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspensionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionPlansResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansResponse GetSubscriptionPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse GetSubscriptionPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetries", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesResponse SubscribeWithoutRetries(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse SubscribeWithoutRetries(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetries", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, int transactionId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, int transactionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType, int transactionId);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType, int transactionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewablePlansPriceResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceResponse GetNextRenewablePlansPrice(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse GetNextRenewablePlansPrice(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewablePlansPriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDateResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyRenewalBeforeActualDate(string msisdn);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyRenewalBeforeActualDate(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDateResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlansResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansResponse GetSubscriptionRecommendedPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse GetSubscriptionRecommendedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancelRe" +
             "sponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancelRe" +
             "sponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDetailsResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsResponse GetNextRenewalDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse GetNextRenewalDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
-        LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse CalculatePlanRecommendation(LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest request);
+        LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse CalculatePlanRecommendation(LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3071,15 +3071,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetAvailableServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServicesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices;
         
         public GetAvailableServicesResponse() {
         }
         
-        public GetAvailableServicesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServicesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
+        public GetAvailableServicesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServicesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
             this.GetAvailableServicesResult = GetAvailableServicesResult;
             this.availableServices = availableServices;
         }
@@ -3111,15 +3111,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetAvailableServicesForExistingCustomerResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices;
         
         public GetAvailableServicesForExistingCustomerResponse() {
         }
         
-        public GetAvailableServicesForExistingCustomerResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
+        public GetAvailableServicesForExistingCustomerResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
             this.GetAvailableServicesForExistingCustomerResult = GetAvailableServicesForExistingCustomerResult;
             this.availableServices = availableServices;
         }
@@ -3147,15 +3147,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetEnabledServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetEnabledServicesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetEnabledServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices;
         
         public GetEnabledServicesResponse() {
         }
         
-        public GetEnabledServicesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetEnabledServicesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
+        public GetEnabledServicesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetEnabledServicesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
             this.GetEnabledServicesResult = GetEnabledServicesResult;
             this.availableServices = availableServices;
         }
@@ -3187,15 +3187,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetAvailablePredefinedPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlansResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList;
         
         public GetAvailablePredefinedPlansResponse() {
         }
         
-        public GetAvailablePredefinedPlansResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlansResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlansResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList) {
             this.GetAvailablePredefinedPlansResult = GetAvailablePredefinedPlansResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -3223,15 +3223,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetAvailablePredefinedPlansForExistingCustomerResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList;
         
         public GetAvailablePredefinedPlansForExistingCustomerResponse() {
         }
         
-        public GetAvailablePredefinedPlansForExistingCustomerResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansForExistingCustomerResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList) {
             this.GetAvailablePredefinedPlansForExistingCustomerResult = GetAvailablePredefinedPlansForExistingCustomerResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -3255,7 +3255,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
         public string cardHolder;
@@ -3264,12 +3264,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string email;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public SubscribeToPredefinedPlansRequest() {
         }
         
-        public SubscribeToPredefinedPlansRequest(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public SubscribeToPredefinedPlansRequest(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.predefinedPlanId = predefinedPlanId;
             this.discountRangeId = discountRangeId;
@@ -3287,7 +3287,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class SubscribeToPredefinedPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeToPredefinedPlansResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeToPredefinedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -3298,7 +3298,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public SubscribeToPredefinedPlansResponse() {
         }
         
-        public SubscribeToPredefinedPlansResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeToPredefinedPlansResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public SubscribeToPredefinedPlansResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeToPredefinedPlansResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.SubscribeToPredefinedPlansResult = SubscribeToPredefinedPlansResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -3327,15 +3327,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetCustomerSubscriptionsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerSubscriptionsResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerSubscriptionsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerService> customerServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService> customerServices;
         
         public GetCustomerSubscriptionsResponse() {
         }
         
-        public GetCustomerSubscriptionsResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerService> customerServices) {
+        public GetCustomerSubscriptionsResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService> customerServices) {
             this.GetCustomerSubscriptionsResult = GetCustomerSubscriptionsResult;
             this.customerServices = customerServices;
         }
@@ -3353,13 +3353,13 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public System.Collections.Generic.List<int> serviceIdList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
         public string cardHolder;
@@ -3368,12 +3368,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string email;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public SubscribeRequest() {
         }
         
-        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.serviceIdList = serviceIdList;
             this.promotion = promotion;
@@ -3391,7 +3391,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class SubscribeResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -3402,7 +3402,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public SubscribeResponse() {
         }
         
-        public SubscribeResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public SubscribeResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.SubscribeResult = SubscribeResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -3418,18 +3418,18 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public ChangeCustomerSubscriptionRequest() {
         }
         
-        public ChangeCustomerSubscriptionRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public ChangeCustomerSubscriptionRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.changePlanList = changePlanList;
             this.cardId = cardId;
@@ -3443,7 +3443,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class ChangeCustomerSubscriptionResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscriptionResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscriptionResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -3454,7 +3454,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public ChangeCustomerSubscriptionResponse() {
         }
         
-        public ChangeCustomerSubscriptionResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscriptionResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public ChangeCustomerSubscriptionResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscriptionResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.ChangeCustomerSubscriptionResult = ChangeCustomerSubscriptionResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -3487,7 +3487,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class IsCustomerSubscribedToPlanResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsCustomerSubscribedToPlanResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsCustomerSubscribedToPlanResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isPlanCustomer;
@@ -3495,7 +3495,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public IsCustomerSubscribedToPlanResponse() {
         }
         
-        public IsCustomerSubscribedToPlanResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsCustomerSubscribedToPlanResult, bool isPlanCustomer) {
+        public IsCustomerSubscribedToPlanResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsCustomerSubscribedToPlanResult, bool isPlanCustomer) {
             this.IsCustomerSubscribedToPlanResult = IsCustomerSubscribedToPlanResult;
             this.isPlanCustomer = isPlanCustomer;
         }
@@ -3523,15 +3523,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetCardLimitResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCardLimitResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCardLimitResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.CardLimit cardLimit;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.CardLimit cardLimit;
         
         public GetCardLimitResponse() {
         }
         
-        public GetCardLimitResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCardLimitResult, LP.WSC.Micro.ExternalApis.PlanServices.CardLimit cardLimit) {
+        public GetCardLimitResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCardLimitResult, LP.WSC.Micro.ExternalApisV2.PlanServices.CardLimit cardLimit) {
             this.GetCardLimitResult = GetCardLimitResult;
             this.cardLimit = cardLimit;
         }
@@ -3567,15 +3567,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetCustomerPlanSubscriptionPaymentDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
         
         public GetCustomerPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomerPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomerPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             this.GetCustomerPlanSubscriptionPaymentDetailsResult = GetCustomerPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -3611,15 +3611,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetCustomersPlanSubscriptionPaymentDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
         
         public GetCustomersPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomersPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomersPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             this.GetCustomersPlanSubscriptionPaymentDetailsResult = GetCustomersPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -3647,7 +3647,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetNextRenewalDateResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDateResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDateResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isLastRenewalSuccess;
@@ -3658,7 +3658,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public GetNextRenewalDateResponse() {
         }
         
-        public GetNextRenewalDateResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDateResult, bool isLastRenewalSuccess, System.DateTime renewalDate) {
+        public GetNextRenewalDateResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDateResult, bool isLastRenewalSuccess, System.DateTime renewalDate) {
             this.GetNextRenewalDateResult = GetNextRenewalDateResult;
             this.isLastRenewalSuccess = isLastRenewalSuccess;
             this.renewalDate = renewalDate;
@@ -3687,7 +3687,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetNextRenewalDateV2Response {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDateV2Result;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDateV2Result;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isLastRenewalSuccess;
@@ -3701,7 +3701,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public GetNextRenewalDateV2Response() {
         }
         
-        public GetNextRenewalDateV2Response(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDateV2Result, bool isLastRenewalSuccess, System.DateTime renewalDate, bool isHibernatedPlans) {
+        public GetNextRenewalDateV2Response(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDateV2Result, bool isLastRenewalSuccess, System.DateTime renewalDate, bool isHibernatedPlans) {
             this.GetNextRenewalDateV2Result = GetNextRenewalDateV2Result;
             this.isLastRenewalSuccess = isLastRenewalSuccess;
             this.renewalDate = renewalDate;
@@ -3731,15 +3731,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetPackagePricesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePricesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePricesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice> PackagePrices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice> PackagePrices;
         
         public GetPackagePricesResponse() {
         }
         
-        public GetPackagePricesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePricesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice> PackagePrices) {
+        public GetPackagePricesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePricesResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice> PackagePrices) {
             this.GetPackagePricesResult = GetPackagePricesResult;
             this.PackagePrices = PackagePrices;
         }
@@ -3767,15 +3767,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetLowBalanceFlagsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetLowBalanceFlagsResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetLowBalanceFlagsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.LowBalanceService> lowBalanceServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.LowBalanceService> lowBalanceServices;
         
         public GetLowBalanceFlagsResponse() {
         }
         
-        public GetLowBalanceFlagsResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetLowBalanceFlagsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.LowBalanceService> lowBalanceServices) {
+        public GetLowBalanceFlagsResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetLowBalanceFlagsResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.LowBalanceService> lowBalanceServices) {
             this.GetLowBalanceFlagsResult = GetLowBalanceFlagsResult;
             this.lowBalanceServices = lowBalanceServices;
         }
@@ -3790,12 +3790,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType;
         
         public GetRecommendedBoosterRequest() {
         }
         
-        public GetRecommendedBoosterRequest(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType) {
+        public GetRecommendedBoosterRequest(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType) {
             this.msisdn = msisdn;
             this.serviceType = serviceType;
         }
@@ -3807,15 +3807,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetRecommendedBoosterResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRecommendedBoosterResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRecommendedBoosterResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.Service recommendedService;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.Service recommendedService;
         
         public GetRecommendedBoosterResponse() {
         }
         
-        public GetRecommendedBoosterResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRecommendedBoosterResult, LP.WSC.Micro.ExternalApis.PlanServices.Service recommendedService) {
+        public GetRecommendedBoosterResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRecommendedBoosterResult, LP.WSC.Micro.ExternalApisV2.PlanServices.Service recommendedService) {
             this.GetRecommendedBoosterResult = GetRecommendedBoosterResult;
             this.recommendedService = recommendedService;
         }
@@ -3830,12 +3830,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType;
         
         public GetBoostersRequest() {
         }
         
-        public GetBoostersRequest(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType) {
+        public GetBoostersRequest(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType) {
             this.msisdn = msisdn;
             this.serviceType = serviceType;
         }
@@ -3847,15 +3847,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetBoostersResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoostersResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoostersResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices;
         
         public GetBoostersResponse() {
         }
         
-        public GetBoostersResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoostersResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices) {
+        public GetBoostersResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoostersResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices) {
             this.GetBoostersResult = GetBoostersResult;
             this.boosterServices = boosterServices;
         }
@@ -3887,15 +3887,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetBoostersByIdResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoostersByIdResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoostersByIdResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices;
         
         public GetBoostersByIdResponse() {
         }
         
-        public GetBoostersByIdResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoostersByIdResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices) {
+        public GetBoostersByIdResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoostersByIdResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices) {
             this.GetBoostersByIdResult = GetBoostersByIdResult;
             this.boosterServices = boosterServices;
         }
@@ -3923,7 +3923,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class RenewServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode RenewServicesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode RenewServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -3934,7 +3934,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public RenewServicesResponse() {
         }
         
-        public RenewServicesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode RenewServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public RenewServicesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode RenewServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.RenewServicesResult = RenewServicesResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -3963,7 +3963,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class IsApplicableForSignupDoubleDataResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsApplicableForSignupDoubleDataResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsApplicableForSignupDoubleDataResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isApplicable;
@@ -3974,7 +3974,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public IsApplicableForSignupDoubleDataResponse() {
         }
         
-        public IsApplicableForSignupDoubleDataResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsApplicableForSignupDoubleDataResult, bool isApplicable, bool isBoosterApplicable) {
+        public IsApplicableForSignupDoubleDataResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsApplicableForSignupDoubleDataResult, bool isApplicable, bool isBoosterApplicable) {
             this.IsApplicableForSignupDoubleDataResult = IsApplicableForSignupDoubleDataResult;
             this.isApplicable = isApplicable;
             this.isBoosterApplicable = isBoosterApplicable;
@@ -3990,18 +3990,18 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public ChangeCustomerSubscriptionPlanRequest() {
         }
         
-        public ChangeCustomerSubscriptionPlanRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public ChangeCustomerSubscriptionPlanRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.changePlanList = changePlanList;
             this.cardId = cardId;
@@ -4015,7 +4015,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class ChangeCustomerSubscriptionPlanResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscriptionPlanResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscriptionPlanResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -4026,7 +4026,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public ChangeCustomerSubscriptionPlanResponse() {
         }
         
-        public ChangeCustomerSubscriptionPlanResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscriptionPlanResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public ChangeCustomerSubscriptionPlanResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscriptionPlanResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.ChangeCustomerSubscriptionPlanResult = ChangeCustomerSubscriptionPlanResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -4055,15 +4055,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetPackagePriceResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePriceResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePriceResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice;
         
         public GetPackagePriceResponse() {
         }
         
-        public GetPackagePriceResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePriceResult, LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice) {
+        public GetPackagePriceResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePriceResult, LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice) {
             this.GetPackagePriceResult = GetPackagePriceResult;
             this.packagePrice = packagePrice;
         }
@@ -4099,15 +4099,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetSubscriptionsPaymentHistoryResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionPaymentsHistory> payments;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionPaymentsHistory> payments;
         
         public GetSubscriptionsPaymentHistoryResponse() {
         }
         
-        public GetSubscriptionsPaymentHistoryResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionPaymentsHistory> payments) {
+        public GetSubscriptionsPaymentHistoryResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionPaymentsHistory> payments) {
             this.GetSubscriptionsPaymentHistoryResult = GetSubscriptionsPaymentHistoryResult;
             this.payments = payments;
         }
@@ -4128,12 +4128,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public DirectSubscribeToServicesRequest() {
         }
         
-        public DirectSubscribeToServicesRequest(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public DirectSubscribeToServicesRequest(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.servicesIds = servicesIds;
             this.cardId = cardId;
@@ -4147,7 +4147,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class DirectSubscribeToServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode DirectSubscribeToServicesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode DirectSubscribeToServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -4158,7 +4158,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public DirectSubscribeToServicesResponse() {
         }
         
-        public DirectSubscribeToServicesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode DirectSubscribeToServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public DirectSubscribeToServicesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode DirectSubscribeToServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.DirectSubscribeToServicesResult = DirectSubscribeToServicesResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -4186,12 +4186,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string paymentCom;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType;
         
         public PayForEventRequest() {
         }
         
-        public PayForEventRequest(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType) {
+        public PayForEventRequest(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType) {
             this.msisdn = msisdn;
             this.email = email;
             this.cardId = cardId;
@@ -4207,7 +4207,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class PayForEventResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode PayForEventResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode PayForEventResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -4218,7 +4218,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public PayForEventResponse() {
         }
         
-        public PayForEventResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode PayForEventResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public PayForEventResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode PayForEventResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.PayForEventResult = PayForEventResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -4255,15 +4255,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetRenewalsHistoryResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRenewalsHistoryResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRenewalsHistoryResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.RenewalHistory> renewalHistories;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalHistory> renewalHistories;
         
         public GetRenewalsHistoryResponse() {
         }
         
-        public GetRenewalsHistoryResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRenewalsHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.RenewalHistory> renewalHistories) {
+        public GetRenewalsHistoryResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRenewalsHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalHistory> renewalHistories) {
             this.GetRenewalsHistoryResult = GetRenewalsHistoryResult;
             this.renewalHistories = renewalHistories;
         }
@@ -4291,15 +4291,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetPromotionEquationResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPromotionEquationResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPromotionEquationResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.PromotionEquation promotionEquation;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.PromotionEquation promotionEquation;
         
         public GetPromotionEquationResponse() {
         }
         
-        public GetPromotionEquationResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPromotionEquationResult, LP.WSC.Micro.ExternalApis.PlanServices.PromotionEquation promotionEquation) {
+        public GetPromotionEquationResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPromotionEquationResult, LP.WSC.Micro.ExternalApisV2.PlanServices.PromotionEquation promotionEquation) {
             this.GetPromotionEquationResult = GetPromotionEquationResult;
             this.promotionEquation = promotionEquation;
         }
@@ -4327,15 +4327,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetSubscriptionPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionPlansResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.CustomerSubscription customerSubscription;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription customerSubscription;
         
         public GetSubscriptionPlansResponse() {
         }
         
-        public GetSubscriptionPlansResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionPlansResult, LP.WSC.Micro.ExternalApis.PlanServices.CustomerSubscription customerSubscription) {
+        public GetSubscriptionPlansResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionPlansResult, LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription customerSubscription) {
             this.GetSubscriptionPlansResult = GetSubscriptionPlansResult;
             this.customerSubscription = customerSubscription;
         }
@@ -4356,12 +4356,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public int cardId;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language;
         
         public SubscribeWithoutRetriesRequest() {
         }
         
-        public SubscribeWithoutRetriesRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language) {
+        public SubscribeWithoutRetriesRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.serviceIdList = serviceIdList;
             this.cardId = cardId;
@@ -4375,7 +4375,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class SubscribeWithoutRetriesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeWithoutRetriesResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeWithoutRetriesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -4386,7 +4386,7 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public SubscribeWithoutRetriesResponse() {
         }
         
-        public SubscribeWithoutRetriesResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeWithoutRetriesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public SubscribeWithoutRetriesResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeWithoutRetriesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.SubscribeWithoutRetriesResult = SubscribeWithoutRetriesResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -4415,15 +4415,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetNextRenewablePlansPriceResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewablePlansPriceResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewablePlansPriceResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice;
         
         public GetNextRenewablePlansPriceResponse() {
         }
         
-        public GetNextRenewablePlansPriceResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewablePlansPriceResult, LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice) {
+        public GetNextRenewablePlansPriceResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewablePlansPriceResult, LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice) {
             this.GetNextRenewablePlansPriceResult = GetNextRenewablePlansPriceResult;
             this.packagePrice = packagePrice;
         }
@@ -4451,15 +4451,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetSubscriptionRecommendedPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionRecommendedPlansResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionRecommendedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans;
         
         public GetSubscriptionRecommendedPlansResponse() {
         }
         
-        public GetSubscriptionRecommendedPlansResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionRecommendedPlansResult, LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
+        public GetSubscriptionRecommendedPlansResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionRecommendedPlansResult, LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
             this.GetSubscriptionRecommendedPlansResult = GetSubscriptionRecommendedPlansResult;
             this.objSubscriptionRecommendedPlans = objSubscriptionRecommendedPlans;
         }
@@ -4487,15 +4487,15 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class GetNextRenewalDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDetailsResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.NextRenewalDetails objNextRenewalDetails;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails objNextRenewalDetails;
         
         public GetNextRenewalDetailsResponse() {
         }
         
-        public GetNextRenewalDetailsResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDetailsResult, LP.WSC.Micro.ExternalApis.PlanServices.NextRenewalDetails objNextRenewalDetails) {
+        public GetNextRenewalDetailsResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDetailsResult, LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails objNextRenewalDetails) {
             this.GetNextRenewalDetailsResult = GetNextRenewalDetailsResult;
             this.objNextRenewalDetails = objNextRenewalDetails;
         }
@@ -4510,12 +4510,12 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.KeyValuePairOfstringint> plans;
+        public System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.KeyValuePairOfstringint> plans;
         
         public CalculatePlanRecommendationRequest() {
         }
         
-        public CalculatePlanRecommendationRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.KeyValuePairOfstringint> plans) {
+        public CalculatePlanRecommendationRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.KeyValuePairOfstringint> plans) {
             this.msisdn = msisdn;
             this.plans = plans;
         }
@@ -4527,27 +4527,27 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
     public partial class CalculatePlanRecommendationResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CalculatePlanRecommendationResult;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CalculatePlanRecommendationResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans recommendedServices;
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans recommendedServices;
         
         public CalculatePlanRecommendationResponse() {
         }
         
-        public CalculatePlanRecommendationResponse(LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CalculatePlanRecommendationResult, LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
+        public CalculatePlanRecommendationResponse(LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CalculatePlanRecommendationResult, LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             this.CalculatePlanRecommendationResult = CalculatePlanRecommendationResult;
             this.recommendedServices = recommendedServices;
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IPlanServicesChannel : LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices, System.ServiceModel.IClientChannel {
+    public interface IPlanServicesChannel : LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class PlanServicesClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices>, LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices {
+    public partial class PlanServicesClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices>, LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices {
         
         public PlanServicesClient() {
         }
@@ -4569,99 +4569,99 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetAvailableServices(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetAvailableServices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest request) {
             return base.Channel.GetAvailableServices(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetAvailableServices(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetAvailableServices(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetAvailableServicesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesResponse> GetAvailableServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse> GetAvailableServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesRequest request) {
             return base.Channel.GetAvailableServicesAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetAvailableServicesForExistingCustomer(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetAvailableServicesForExistingCustomer(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest request) {
             return base.Channel.GetAvailableServicesForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIdList = serviceTypeIdList;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetAvailableServicesForExistingCustomer(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetAvailableServicesForExistingCustomer(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetAvailableServicesForExistingCustomerResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerResponse> GetAvailableServicesForExistingCustomerAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailableServicesForExistingCustomerRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse> GetAvailableServicesForExistingCustomerAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerRequest request) {
             return base.Channel.GetAvailableServicesForExistingCustomerAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetEnabledServices(LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetEnabledServices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest request) {
             return base.Channel.GetEnabledServices(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetEnabledServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> availableServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetEnabledServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> availableServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetEnabledServices(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetEnabledServices(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetEnabledServicesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesResponse> GetEnabledServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetEnabledServicesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse> GetEnabledServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesRequest request) {
             return base.Channel.GetEnabledServicesAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetAvailablePredefinedPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetAvailablePredefinedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest request) {
             return base.Channel.GetAvailablePredefinedPlans(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest();
             inValue.subscriptionType = subscriptionType;
             inValue.discountRangeId = discountRangeId;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlans(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlans(inValue);
             predefinedPlanList = retVal.predefinedPlanList;
             return retVal.GetAvailablePredefinedPlansResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansResponse> GetAvailablePredefinedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse> GetAvailablePredefinedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansRequest request) {
             return base.Channel.GetAvailablePredefinedPlansAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetAvailablePredefinedPlansForExistingCustomer(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetAvailablePredefinedPlansForExistingCustomer(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request) {
             return base.Channel.GetAvailablePredefinedPlansForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PredefinedPlan> predefinedPlanList) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan> predefinedPlanList) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlansForExistingCustomer(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlansForExistingCustomer(inValue);
             predefinedPlanList = retVal.predefinedPlanList;
             return retVal.GetAvailablePredefinedPlansForExistingCustomerResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse> GetAvailablePredefinedPlansForExistingCustomerAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse> GetAvailablePredefinedPlansForExistingCustomerAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest request) {
             return base.Channel.GetAvailablePredefinedPlansForExistingCustomerAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.SubscribeToPredefinedPlans(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.SubscribeToPredefinedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest request) {
             return base.Channel.SubscribeToPredefinedPlans(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeToPredefinedPlans(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeToPredefinedPlans(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest();
             inValue.msisdn = msisdn;
             inValue.predefinedPlanId = predefinedPlanId;
             inValue.discountRangeId = discountRangeId;
@@ -4670,40 +4670,40 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
             inValue.cardHolder = cardHolder;
             inValue.email = email;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).SubscribeToPredefinedPlans(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).SubscribeToPredefinedPlans(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.SubscribeToPredefinedPlansResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansResponse> SubscribeToPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeToPredefinedPlansRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse> SubscribeToPredefinedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansRequest request) {
             return base.Channel.SubscribeToPredefinedPlansAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetCustomerSubscriptions(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetCustomerSubscriptions(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest request) {
             return base.Channel.GetCustomerSubscriptions(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerSubscriptions(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerService> customerServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerSubscriptions(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService> customerServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetCustomerSubscriptions(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetCustomerSubscriptions(inValue);
             customerServices = retVal.customerServices;
             return retVal.GetCustomerSubscriptionsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsResponse> GetCustomerSubscriptionsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerSubscriptionsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse> GetCustomerSubscriptionsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsRequest request) {
             return base.Channel.GetCustomerSubscriptionsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.Subscribe(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.Subscribe(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest request) {
             return base.Channel.Subscribe(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest();
             inValue.msisdn = msisdn;
             inValue.serviceIdList = serviceIdList;
             inValue.promotion = promotion;
@@ -4712,704 +4712,704 @@ namespace LP.WSC.Micro.ExternalApis.PlanServices {
             inValue.cardHolder = cardHolder;
             inValue.email = email;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).Subscribe(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).Subscribe(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.SubscribeResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeResponse> SubscribeAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse> SubscribeAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeRequest request) {
             return base.Channel.SubscribeAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.ChangeCustomerSubscription(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.ChangeCustomerSubscription(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest request) {
             return base.Channel.ChangeCustomerSubscription(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscription(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscription(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
             inValue.cardId = cardId;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).ChangeCustomerSubscription(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).ChangeCustomerSubscription(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.ChangeCustomerSubscriptionResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionResponse> ChangeCustomerSubscriptionAsync(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse> ChangeCustomerSubscriptionAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionRequest request) {
             return base.Channel.ChangeCustomerSubscriptionAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail) {
             return base.Channel.UpdateCustomerCreditCardId(msisdn, cardId, customerEmail);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail) {
             return base.Channel.UpdateCustomerCreditCardIdAsync(msisdn, cardId, customerEmail);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.IsCustomerSubscribedToPlan(LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.IsCustomerSubscribedToPlan(LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest request) {
             return base.Channel.IsCustomerSubscribedToPlan(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsCustomerSubscribedToPlan(string msisdn, System.Collections.Generic.List<int> serviceTypeIds, out bool isPlanCustomer) {
-            LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsCustomerSubscribedToPlan(string msisdn, System.Collections.Generic.List<int> serviceTypeIds, out bool isPlanCustomer) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIds = serviceTypeIds;
-            LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).IsCustomerSubscribedToPlan(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).IsCustomerSubscribedToPlan(inValue);
             isPlanCustomer = retVal.isPlanCustomer;
             return retVal.IsCustomerSubscribedToPlanResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanResponse> IsCustomerSubscribedToPlanAsync(LP.WSC.Micro.ExternalApis.PlanServices.IsCustomerSubscribedToPlanRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse> IsCustomerSubscribedToPlanAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanRequest request) {
             return base.Channel.IsCustomerSubscribedToPlanAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn) {
             return base.Channel.UpdateMsisdn(oldMsisdn, newMsisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn) {
             return base.Channel.UpdateMsisdnAsync(oldMsisdn, newMsisdn);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetCardLimit(LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetCardLimit(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest request) {
             return base.Channel.GetCardLimit(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCardLimit(string msisdn, out LP.WSC.Micro.ExternalApis.PlanServices.CardLimit cardLimit) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCardLimit(string msisdn, out LP.WSC.Micro.ExternalApisV2.PlanServices.CardLimit cardLimit) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetCardLimit(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetCardLimit(inValue);
             cardLimit = retVal.cardLimit;
             return retVal.GetCardLimitResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCardLimitRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitRequest request) {
             return base.Channel.GetCardLimitAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
             return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
             return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable) {
             return base.Channel.EnablDisablePlan(eventID, isEnable);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable) {
             return base.Channel.EnablDisablePlanAsync(eventID, isEnable);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetCustomerPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetCustomerPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request) {
             return base.Channel.GetCustomerPlanSubscriptionPaymentDetails(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdn = msisdn;
             inValue.fromDate = fromDate;
             inValue.toDate = toDate;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetCustomerPlanSubscriptionPaymentDetails(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetCustomerPlanSubscriptionPaymentDetails(inValue);
             CPSsPaymentDetails = retVal.CPSsPaymentDetails;
             return retVal.GetCustomerPlanSubscriptionPaymentDetailsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse> GetCustomerPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse> GetCustomerPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest request) {
             return base.Channel.GetCustomerPlanSubscriptionPaymentDetailsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetCustomersPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetCustomersPlanSubscriptionPaymentDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request) {
             return base.Channel.GetCustomersPlanSubscriptionPaymentDetails(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetails(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetails(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdns = msisdns;
             inValue.fromDate = fromDate;
             inValue.toDate = toDate;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetCustomersPlanSubscriptionPaymentDetails(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetCustomersPlanSubscriptionPaymentDetails(inValue);
             CPSsPaymentDetails = retVal.CPSsPaymentDetails;
             return retVal.GetCustomersPlanSubscriptionPaymentDetailsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse> GetCustomersPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse> GetCustomersPlanSubscriptionPaymentDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest request) {
             return base.Channel.GetCustomersPlanSubscriptionPaymentDetailsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetNextRenewalDate(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetNextRenewalDate(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest request) {
             return base.Channel.GetNextRenewalDate(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDate(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDate(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetNextRenewalDate(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetNextRenewalDate(inValue);
             isLastRenewalSuccess = retVal.isLastRenewalSuccess;
             renewalDate = retVal.renewalDate;
             return retVal.GetNextRenewalDateResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateResponse> GetNextRenewalDateAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse> GetNextRenewalDateAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateRequest request) {
             return base.Channel.GetNextRenewalDateAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Response LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetNextRenewalDateV2(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetNextRenewalDateV2(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request request) {
             return base.Channel.GetNextRenewalDateV2(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDateV2(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate, out bool isHibernatedPlans) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDateV2(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate, out bool isHibernatedPlans) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Response retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetNextRenewalDateV2(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetNextRenewalDateV2(inValue);
             isLastRenewalSuccess = retVal.isLastRenewalSuccess;
             renewalDate = retVal.renewalDate;
             isHibernatedPlans = retVal.isHibernatedPlans;
             return retVal.GetNextRenewalDateV2Result;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDateV2Request request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Request request) {
             return base.Channel.GetNextRenewalDateV2Async(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetPackagePrices(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetPackagePrices(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest request) {
             return base.Channel.GetPackagePrices(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePrices(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice> PackagePrices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePrices(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice> PackagePrices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetPackagePrices(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetPackagePrices(inValue);
             PackagePrices = retVal.PackagePrices;
             return retVal.GetPackagePricesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesResponse> GetPackagePricesAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePricesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse> GetPackagePricesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesRequest request) {
             return base.Channel.GetPackagePricesAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetLowBalanceFlags(LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetLowBalanceFlags(LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest request) {
             return base.Channel.GetLowBalanceFlags(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetLowBalanceFlags(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.LowBalanceService> lowBalanceServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetLowBalanceFlags(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.LowBalanceService> lowBalanceServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetLowBalanceFlags(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetLowBalanceFlags(inValue);
             lowBalanceServices = retVal.lowBalanceServices;
             return retVal.GetLowBalanceFlagsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsResponse> GetLowBalanceFlagsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetLowBalanceFlagsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse> GetLowBalanceFlagsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsRequest request) {
             return base.Channel.GetLowBalanceFlagsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetRecommendedBooster(LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetRecommendedBooster(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest request) {
             return base.Channel.GetRecommendedBooster(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType, out LP.WSC.Micro.ExternalApis.PlanServices.Service recommendedService) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType, out LP.WSC.Micro.ExternalApisV2.PlanServices.Service recommendedService) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetRecommendedBooster(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetRecommendedBooster(inValue);
             recommendedService = retVal.recommendedService;
             return retVal.GetRecommendedBoosterResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetRecommendedBoosterRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterRequest request) {
             return base.Channel.GetRecommendedBoosterAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetBoosters(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetBoosters(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest request) {
             return base.Channel.GetBoosters(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eServiceType serviceType, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceType serviceType, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetBoosters(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetBoosters(inValue);
             boosterServices = retVal.boosterServices;
             return retVal.GetBoostersResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersRequest request) {
             return base.Channel.GetBoostersAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetBoostersById(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetBoostersById(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest request) {
             return base.Channel.GetBoostersById(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetBoostersById(string msisdn, System.Collections.Generic.List<int> IDs, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.Service> boosterServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetBoostersById(string msisdn, System.Collections.Generic.List<int> IDs, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.Service> boosterServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest();
             inValue.msisdn = msisdn;
             inValue.IDs = IDs;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetBoostersById(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetBoostersById(inValue);
             boosterServices = retVal.boosterServices;
             return retVal.GetBoostersByIdResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetBoostersByIdRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdRequest request) {
             return base.Channel.GetBoostersByIdAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption) {
             return base.Channel.SetExhaustToPlan(msisdn, eventId, bundleType, USSDOption);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption) {
             return base.Channel.SetExhaustToPlanAsync(msisdn, eventId, bundleType, USSDOption);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.RenewServices(LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.RenewServices(LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest request) {
             return base.Channel.RenewServices(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode RenewServices(string msisdn, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode RenewServices(string msisdn, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).RenewServices(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).RenewServices(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.RenewServicesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesResponse> RenewServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.RenewServicesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse> RenewServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesRequest request) {
             return base.Channel.RenewServicesAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.IsApplicableForSignupDoubleData(LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.IsApplicableForSignupDoubleData(LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest request) {
             return base.Channel.IsApplicableForSignupDoubleData(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode IsApplicableForSignupDoubleData(string msisdn, out bool isApplicable, out bool isBoosterApplicable) {
-            LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode IsApplicableForSignupDoubleData(string msisdn, out bool isApplicable, out bool isBoosterApplicable) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).IsApplicableForSignupDoubleData(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).IsApplicableForSignupDoubleData(inValue);
             isApplicable = retVal.isApplicable;
             isBoosterApplicable = retVal.isBoosterApplicable;
             return retVal.IsApplicableForSignupDoubleDataResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataResponse> IsApplicableForSignupDoubleDataAsync(LP.WSC.Micro.ExternalApis.PlanServices.IsApplicableForSignupDoubleDataRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse> IsApplicableForSignupDoubleDataAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataRequest request) {
             return base.Channel.IsApplicableForSignupDoubleDataAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.ChangeCustomerSubscriptionPlan(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.ChangeCustomerSubscriptionPlan(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest request) {
             return base.Channel.ChangeCustomerSubscriptionPlan(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
             inValue.cardId = cardId;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).ChangeCustomerSubscriptionPlan(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).ChangeCustomerSubscriptionPlan(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.ChangeCustomerSubscriptionPlanResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanResponse> ChangeCustomerSubscriptionPlanAsync(LP.WSC.Micro.ExternalApis.PlanServices.ChangeCustomerSubscriptionPlanRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse> ChangeCustomerSubscriptionPlanAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanRequest request) {
             return base.Channel.ChangeCustomerSubscriptionPlanAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetPackagePrice(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetPackagePrice(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest request) {
             return base.Channel.GetPackagePrice(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPackagePrice(System.Collections.Generic.List<int> serviceIds, out LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPackagePrice(System.Collections.Generic.List<int> serviceIds, out LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest();
             inValue.serviceIds = serviceIds;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetPackagePrice(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetPackagePrice(inValue);
             packagePrice = retVal.packagePrice;
             return retVal.GetPackagePriceResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceResponse> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPackagePriceRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse> GetPackagePriceAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceRequest request) {
             return base.Channel.GetPackagePriceAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ForceRetryActivateServices(string msisdn, int cardId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ForceRetryActivateServices(string msisdn, int cardId) {
             return base.Channel.ForceRetryActivateServices(msisdn, cardId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId) {
             return base.Channel.ForceRetryActivateServicesAsync(msisdn, cardId);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetSubscriptionsPaymentHistory(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetSubscriptionsPaymentHistory(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest request) {
             return base.Channel.GetSubscriptionsPaymentHistory(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionsPaymentHistory(string msisdn, System.DateTime dateFrom, System.DateTime dateTo, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionPaymentsHistory> payments) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionsPaymentHistory(string msisdn, System.DateTime dateFrom, System.DateTime dateTo, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionPaymentsHistory> payments) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest();
             inValue.msisdn = msisdn;
             inValue.dateFrom = dateFrom;
             inValue.dateTo = dateTo;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetSubscriptionsPaymentHistory(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetSubscriptionsPaymentHistory(inValue);
             payments = retVal.payments;
             return retVal.GetSubscriptionsPaymentHistoryResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionsPaymentHistoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryRequest request) {
             return base.Channel.GetSubscriptionsPaymentHistoryAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.DirectSubscribeToServices(LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.DirectSubscribeToServices(LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest request) {
             return base.Channel.DirectSubscribeToServices(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest();
             inValue.msisdn = msisdn;
             inValue.servicesIds = servicesIds;
             inValue.cardId = cardId;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).DirectSubscribeToServices(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).DirectSubscribeToServices(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.DirectSubscribeToServicesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.ExternalApis.PlanServices.DirectSubscribeToServicesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesRequest request) {
             return base.Channel.DirectSubscribeToServicesAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyInternationalLowBalance(string msisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyInternationalLowBalance(string msisdn) {
             return base.Channel.NotifyInternationalLowBalance(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn) {
             return base.Channel.NotifyInternationalLowBalanceAsync(msisdn);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyRoamingConsumed(string msisdn, int eventId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyRoamingConsumed(string msisdn, int eventId) {
             return base.Channel.NotifyRoamingConsumed(msisdn, eventId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId) {
             return base.Channel.NotifyRoamingConsumedAsync(msisdn, eventId);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId) {
             return base.Channel.NotifyDataConsumedWithRecommendedBooster(msisdn, eventId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId) {
             return base.Channel.NotifyDataConsumedWithRecommendedBoosterAsync(msisdn, eventId);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId) {
             return base.Channel.NotifyLocalMinConsumed(msisdn, eventId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId) {
             return base.Channel.NotifyLocalMinConsumedAsync(msisdn, eventId);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId) {
             return base.Channel.NotifyInternationalMinConsumed(msisdn, eventId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId) {
             return base.Channel.NotifyInternationalMinConsumedAsync(msisdn, eventId);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost) {
             return base.Channel.NotifySMSLowBalance(msisdn, premiumSMSCost);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost) {
             return base.Channel.NotifySMSLowBalanceAsync(msisdn, premiumSMSCost);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType) {
             return base.Channel.NotifyLowBalance(msisdn, eventId, bundleType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType) {
             return base.Channel.NotifyLowBalanceAsync(msisdn, eventId, bundleType);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.PayForEventResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.PayForEvent(LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.PayForEvent(LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest request) {
             return base.Channel.PayForEvent(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode PayForEvent(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode PayForEvent(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest();
             inValue.msisdn = msisdn;
             inValue.email = email;
             inValue.cardId = cardId;
             inValue.eventID = eventID;
             inValue.paymentCom = paymentCom;
             inValue.eServiceType = eServiceType;
-            LP.WSC.Micro.ExternalApis.PlanServices.PayForEventResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).PayForEvent(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).PayForEvent(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.PayForEventResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.ExternalApis.PlanServices.PayForEventRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventRequest request) {
             return base.Channel.PayForEventAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode TerminateSubscription(string msisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode TerminateSubscription(string msisdn) {
             return base.Channel.TerminateSubscription(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> TerminateSubscriptionAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> TerminateSubscriptionAsync(string msisdn) {
             return base.Channel.TerminateSubscriptionAsync(msisdn);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetRenewalsHistory(LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetRenewalsHistory(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest request) {
             return base.Channel.GetRenewalsHistory(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetRenewalsHistory(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.RenewalHistory> renewalHistories) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetRenewalsHistory(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalHistory> renewalHistories) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest();
             inValue.msisdn = msisdn;
             inValue.fromDate = fromDate;
             inValue.toDate = toDate;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetRenewalsHistory(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetRenewalsHistory(inValue);
             renewalHistories = retVal.renewalHistories;
             return retVal.GetRenewalsHistoryResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetRenewalsHistoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryRequest request) {
             return base.Channel.GetRenewalsHistoryAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetPromotionEquation(LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetPromotionEquation(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest request) {
             return base.Channel.GetPromotionEquation(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetPromotionEquation(int equationID, out LP.WSC.Micro.ExternalApis.PlanServices.PromotionEquation promotionEquation) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetPromotionEquation(int equationID, out LP.WSC.Micro.ExternalApisV2.PlanServices.PromotionEquation promotionEquation) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest();
             inValue.equationID = equationID;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetPromotionEquation(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetPromotionEquation(inValue);
             promotionEquation = retVal.promotionEquation;
             return retVal.GetPromotionEquationResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetPromotionEquationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationRequest request) {
             return base.Channel.GetPromotionEquationAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType) {
             return base.Channel.NotifyDataRoamingBeforeExpiry(msisdn, eventId, bundleType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType) {
             return base.Channel.NotifyDataRoamingBeforeExpiryAsync(msisdn, eventId, bundleType);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions) {
             return base.Channel.ApplyCustomerPlansScheduleStatus(msisdn, eScheduledActions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions) {
             return base.Channel.ApplyCustomerPlansScheduleStatusAsync(msisdn, eScheduledActions);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions) {
             return base.Channel.CancleCustomerPlansScheduleStatus(msisdn, eScheduledActions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions) {
             return base.Channel.CancleCustomerPlansScheduleStatusAsync(msisdn, eScheduledActions);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SuspendCustomerSubscriptions(string msisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SuspendCustomerSubscriptions(string msisdn) {
             return base.Channel.SuspendCustomerSubscriptions(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn) {
             return base.Channel.SuspendCustomerSubscriptionsAsync(msisdn);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CancelCustomerPlansSuspension(string msisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CancelCustomerPlansSuspension(string msisdn) {
             return base.Channel.CancelCustomerPlansSuspension(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn) {
             return base.Channel.CancelCustomerPlansSuspensionAsync(msisdn);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetSubscriptionPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetSubscriptionPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest request) {
             return base.Channel.GetSubscriptionPlans(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionPlans(string msisdn, out LP.WSC.Micro.ExternalApis.PlanServices.CustomerSubscription customerSubscription) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionPlans(string msisdn, out LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription customerSubscription) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetSubscriptionPlans(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetSubscriptionPlans(inValue);
             customerSubscription = retVal.customerSubscription;
             return retVal.GetSubscriptionPlansResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionPlansRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansRequest request) {
             return base.Channel.GetSubscriptionPlansAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.SubscribeWithoutRetries(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.SubscribeWithoutRetries(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest request) {
             return base.Channel.SubscribeWithoutRetries(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest();
             inValue.msisdn = msisdn;
             inValue.serviceIdList = serviceIdList;
             inValue.cardId = cardId;
             inValue.language = language;
-            LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).SubscribeWithoutRetries(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).SubscribeWithoutRetries(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
             return retVal.SubscribeWithoutRetriesResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.ExternalApis.PlanServices.SubscribeWithoutRetriesRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesRequest request) {
             return base.Channel.SubscribeWithoutRetriesAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail) {
             return base.Channel.UpdateCustomerEmail(msisdn, customerEmail);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail) {
             return base.Channel.UpdateCustomerEmailAsync(msisdn, customerEmail);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, int transactionId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, int transactionId) {
             return base.Channel.SubscribeByTxdId(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApis.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApis.PlanServices.eLanguage language, int transactionId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.ExternalApisV2.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.ExternalApisV2.PlanServices.eLanguage language, int transactionId) {
             return base.Channel.SubscribeByTxdIdAsync(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType, int transactionId) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType, int transactionId) {
             return base.Channel.PayForEventByTxdId(msisdn, email, cardId, eventID, paymentCom, eServiceType, transactionId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApis.PlanServices.eServiceTypes eServiceType, int transactionId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.ExternalApisV2.PlanServices.eServiceTypes eServiceType, int transactionId) {
             return base.Channel.PayForEventByTxdIdAsync(msisdn, email, cardId, eventID, paymentCom, eServiceType, transactionId);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetNextRenewablePlansPrice(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetNextRenewablePlansPrice(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest request) {
             return base.Channel.GetNextRenewablePlansPrice(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewablePlansPrice(string msisdn, out LP.WSC.Micro.ExternalApis.PlanServices.PackagePrice packagePrice) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewablePlansPrice(string msisdn, out LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice packagePrice) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetNextRenewablePlansPrice(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetNextRenewablePlansPrice(inValue);
             packagePrice = retVal.packagePrice;
             return retVal.GetNextRenewablePlansPriceResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewablePlansPriceRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceRequest request) {
             return base.Channel.GetNextRenewablePlansPriceAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode NotifyRenewalBeforeActualDate(string msisdn) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode NotifyRenewalBeforeActualDate(string msisdn) {
             return base.Channel.NotifyRenewalBeforeActualDate(msisdn);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn) {
             return base.Channel.NotifyRenewalBeforeActualDateAsync(msisdn);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetSubscriptionRecommendedPlans(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetSubscriptionRecommendedPlans(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest request) {
             return base.Channel.GetSubscriptionRecommendedPlans(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetSubscriptionRecommendedPlans(string msisdn, out LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetSubscriptionRecommendedPlans(string msisdn, out LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetSubscriptionRecommendedPlans(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetSubscriptionRecommendedPlans(inValue);
             objSubscriptionRecommendedPlans = retVal.objSubscriptionRecommendedPlans;
             return retVal.GetSubscriptionRecommendedPlansResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetSubscriptionRecommendedPlansRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansRequest request) {
             return base.Channel.GetSubscriptionRecommendedPlansAsync(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
             return base.Channel.ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, eScheduledActions, autoCancelDate);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.ExternalApis.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.ExternalApisV2.PlanServices.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
             return base.Channel.ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(msisdn, eScheduledActions, autoCancelDate);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.GetNextRenewalDetails(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.GetNextRenewalDetails(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest request) {
             return base.Channel.GetNextRenewalDetails(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode GetNextRenewalDetails(string msisdn, out LP.WSC.Micro.ExternalApis.PlanServices.NextRenewalDetails objNextRenewalDetails) {
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode GetNextRenewalDetails(string msisdn, out LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails objNextRenewalDetails) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest();
             inValue.msisdn = msisdn;
-            LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).GetNextRenewalDetails(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).GetNextRenewalDetails(inValue);
             objNextRenewalDetails = retVal.objNextRenewalDetails;
             return retVal.GetNextRenewalDetailsResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.ExternalApis.PlanServices.GetNextRenewalDetailsRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsRequest request) {
             return base.Channel.GetNextRenewalDetailsAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices.CalculatePlanRecommendation(LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest request) {
+        LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices.CalculatePlanRecommendation(LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest request) {
             return base.Channel.CalculatePlanRecommendation(request);
         }
         
-        public LP.WSC.Micro.ExternalApis.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApis.PlanServices.KeyValuePairOfstringint> plans, out LP.WSC.Micro.ExternalApis.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
-            LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest inValue = new LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest();
+        public LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.ExternalApisV2.PlanServices.KeyValuePairOfstringint> plans, out LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
+            LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest inValue = new LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest();
             inValue.msisdn = msisdn;
             inValue.plans = plans;
-            LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse retVal = ((LP.WSC.Micro.ExternalApis.PlanServices.IPlanServices)(this)).CalculatePlanRecommendation(inValue);
+            LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse retVal = ((LP.WSC.Micro.ExternalApisV2.PlanServices.IPlanServices)(this)).CalculatePlanRecommendation(inValue);
             recommendedServices = retVal.recommendedServices;
             return retVal.CalculatePlanRecommendationResult;
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationRequest request) {
             return base.Channel.CalculatePlanRecommendationAsync(request);
         }
     }

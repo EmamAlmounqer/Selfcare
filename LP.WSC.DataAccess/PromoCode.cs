@@ -37,6 +37,5 @@ namespace LP.WSC.DataAccess
         public virtual PromoType PromoType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual Booked_Numbers Booked_Numbers1 { get; set; }
     }
 }

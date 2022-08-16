@@ -543,8 +543,25 @@ namespace LP.WSC.Micro.GetPlans.API
                                 RemaningSuspenssionsCount = currents.SuspensionDetails.RemainingSuspensions,
                                 Status = currents.SuspensionDetails.Status,
                                 Cost = Convert.ToDecimal(currents.SuspensionDetails.Cost),
-                                Duration = currents.SuspensionDetails.Duration
+                                Duration = currents.SuspensionDetails.Duration,
+
+
+
                             };
+
+                            if (currents.SuspensionDetails.Extension != null)
+                            {
+                                CurrentPlansResponseobj.Local.PlanSuspension.Extension = new Extension()
+                                {
+                                    ExtensionExpiryDate = currents.SuspensionDetails.Extension.EndDate.ToWSCFormat() ?? null,
+                                    ExtensionStartDate = currents.SuspensionDetails.Extension.StartDate.ToWSCFormat() ?? null,
+                                };
+                                
+                            }
+                            else
+                            {
+                                CurrentPlansResponseobj.Local.PlanSuspension.Extension = null;
+                            }
                         }
                         else
                         {
@@ -555,7 +572,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
 
                             availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
-                            List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster ).Select(x => x.CurrentServiceID).ToList();
+                            List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
                                 CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
@@ -696,7 +713,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
 
 
-                                    if ((subscription.ServiceStatus == eSubscriptionStatus.Active || subscription.ServiceStatus == eSubscriptionStatus.Failed) && subscription.IsBooster == false && subscription.IsBooster == false)
+                                    if ((subscription.ServiceStatus == eSubscriptionStatus.Active || subscription.ServiceStatus == eSubscriptionStatus.Failed || subscription.ServiceStatus == eSubscriptionStatus.Suspended) && subscription.IsBooster == false && subscription.IsBooster == false)
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
@@ -878,8 +895,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
-                  //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
+                                                                                                                                                                                            //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -2780,7 +2797,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             bool BuyAgain = false;
                             if (group.Any(x => x.PackCode != null))
-                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType!=eServiceChargingType.Promotion);
+                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
                             else
                                 BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
                             if (BuyAgain)

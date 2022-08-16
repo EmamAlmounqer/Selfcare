@@ -1,22 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:complexType name="NEPostEventData">
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ActivationData">
     <xs:sequence>
-      <xs:element minOccurs="0" name="EventParam" nillable="true" type="tns:ArrayOfEventParam" />
+      <xs:element minOccurs="0" name="BrandID" type="xs:int" />
+      <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMCustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CancelRequestDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NumberStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionContract" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="SubscriptionRequestDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransferNumberDate" type="xs:dateTime" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="NEPostEventData" nillable="true" type="tns:NEPostEventData" />
-  <xs:complexType name="ArrayOfEventParam">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="EventParam" nillable="true" type="tns:EventParam" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfEventParam" nillable="true" type="tns:ArrayOfEventParam" />
-  <xs:complexType name="EventParam">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="EventParam" nillable="true" type="tns:EventParam" />
+  <xs:element name="ActivationData" nillable="true" type="tns:ActivationData" />
 </xs:schema>

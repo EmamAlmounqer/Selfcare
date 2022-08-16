@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
+                    ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
                     try
                     {
                         //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
@@ -136,10 +136,10 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         //Client.ClientCredentials.UserName.UserName = _activationUsername;
                         //Client.ClientCredentials.UserName.Password = _activationPassword;
 
-                        var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                        UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
-                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                        //UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
+                       // --------------------------------------------------Get The Change Owner Date if it exist---------------------- -
+                       ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
                         if (ChangeOwnerHistoryDetails != null)
                         {
                             if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
@@ -148,9 +148,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             }
 
 
-                            
+
                         }
-                        //------------------------------------------------------------------------------------------------------------------------
+                       // ------------------------------------------------------------------------------------------------------------------------
                     }
                     catch
                     {
@@ -195,27 +195,27 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             }
 
-            #region Recharges History
-            //if (!number.IsPrimary || number.ProductCode != "1")
+            //#region Recharges History
+            ////if (!number.IsPrimary || number.ProductCode != "1")
+            ////{
+            //foreach (var recharge in Recharges)
             //{
-            foreach (var recharge in Recharges)
-            {
-                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                transaction.ServiceTypeDetails = null;
-                transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
+            //    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+            //    transaction.ServiceTypeDetails = null;
+            //    transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
 
-                transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
-                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
-                transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
-                TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
-                transaction.ServiceTypeDetails = null;
+            //    transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
+            //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+            //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+            //    transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
+            //    TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
+            //    transaction.ServiceTypeDetails = null;
 
-                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
-                    Response.PaymentTransaction.Add(transaction);
-            }
+            //    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
+            //        Response.PaymentTransaction.Add(transaction);
             //}
-            #endregion Recharges History
+            ////}
+            //#endregion Recharges History
 
             #region Payment History
 

@@ -132,10 +132,13 @@ namespace LP.WSC.Micro.Activation.API
                     }
                     using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                        client.ClientCredentials.UserName.UserName = _activationUsername;
-                        client.ClientCredentials.UserName.Password = _activationPassword;
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                        {
+                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
+                        }
 
                         if (!IsESIM && IMSI != null)
                         {
@@ -932,10 +935,15 @@ namespace LP.WSC.Micro.Activation.API
 
                                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                         {
+
+                                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials"))) { 
                                             string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
                                             string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
                                             client.ClientCredentials.UserName.UserName = _activationUsername;
                                             client.ClientCredentials.UserName.Password = _activationPassword;
+                                            }
+
+
 
                                             ActivationService.EngineLanguage language;
                                             string lang = HttpClientContext.Get("Lang").ToLower();
@@ -1028,7 +1036,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            //selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                             selfActivation.Response = CheckIdentity.Response;
                             return selfActivation;
                         }
@@ -1604,10 +1612,13 @@ namespace LP.WSC.Micro.Activation.API
                 RequestActivation requestActivation = new RequestActivation();
                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                 {
-                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                    client.ClientCredentials.UserName.UserName = _activationUsername;
-                    client.ClientCredentials.UserName.Password = _activationPassword;
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                    {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+                    }
 
                     ActivationService.EngineLanguage language;
                     string lang = HttpClientContext.Get("Lang").ToLower();
@@ -1751,6 +1762,7 @@ namespace LP.WSC.Micro.Activation.API
                 {
                     _userIdentity.AbsherToken = AbsherToken.Token;
                     _userIdentity.IsValid = true;
+                    _userIdentity.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
                 else if (db.UserIdentity.Any(x => x.RegId == RegId))
                 {

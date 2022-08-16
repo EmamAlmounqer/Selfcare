@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
                     {
-                        _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+                        _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
                     };
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
                     if (objThreshold != null && objThreshold.Amount > 0)
@@ -228,7 +228,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     {
                                         using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
                                         {
-                                            client.RedeemPromotion(GetProductCodeByMSISDN(RegId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+                                            client.RedeemPromotion(GetProductCodeByMSISDN(RegId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
                                         };
                                     }
                                 }
@@ -1357,8 +1357,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
             using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
             {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
+                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null,null);
             };
             using (WSCEntities db = new WSCEntities())
             {

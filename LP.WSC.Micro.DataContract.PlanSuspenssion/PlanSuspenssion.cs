@@ -32,7 +32,26 @@ namespace LP.WSC.Micro.DataContract.PlanSuspenssion
         public decimal Cost { set; get; }
         [DataMember]
         public decimal Duration { set; get; }
-        
+        [DataMember]
+        public Extension Extension { set; get; }
+
+
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class Extension
+    {
+
+        [DataMember]
+        public string ExtensionStartDate { get; set; }
+        [DataMember]
+        public string ExtensionExpiryDate { get; set; }
+
+
+
+    }
 }
+
+

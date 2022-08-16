@@ -225,6 +225,8 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             SubCategory subCategory = new SubCategory();
             int Brand = 0;
             SubscribtionData subscriptionType = null;
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string NobillAccountNo = CommonUtilites.GetNobillAccountNumberV2(MSISDN, out subscriptionType);
             if (!string.IsNullOrWhiteSpace(NobillAccountNo))
             {

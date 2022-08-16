@@ -60,6 +60,20 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.Response = (new ValidationMsg())[ResponseCode.CustomerReachedMaxLimitAllowedToPausePlan].Result;
                         return Response;
                     }
+                    else if (resultCode.ErrorCode == "167")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.CustomerDoesNotHaveSuspendedSubscription].Result;
+                        return Response;
+                    }
+                    else if (resultCode.ErrorCode == "169")
+                    {
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.CustomerDoesNotHaveSuspendedSubscription].Result;
+                        return Response;
+                    }
                     else if (resultCode.ErrorCode == "032")
                     {
 
@@ -74,6 +88,12 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                         return Response;
                     }
+                    else if (resultCode.ErrorCode == "170")
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SuspendCustomerPlan", "MSISDN=" + MSISDN + ",serviceTypes=" + 0 + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.Customeralreadyhassuspendedplan].Result;
+                        return Response;
+                    }
 
                     else
                     {
@@ -81,6 +101,7 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                         return Response;
                     }
+
 
                 }
                 else
@@ -124,7 +145,7 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                 {
                     POPlanServices client = new POPlanServices();
                     var PlanSuspensionDetails = client.GetPlanSuspensionDetails(MSISDN, out resultCode);
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString() && PlanSuspensionDetails!=null )
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString() && PlanSuspensionDetails != null)
                     {
                         Response.Cost = Convert.ToDecimal(PlanSuspensionDetails.Cost);
                         Response.Duration = PlanSuspensionDetails.Duration;
@@ -132,6 +153,18 @@ namespace LP.WSC.Micro.PlanSuspenssion.API
                         Response.RemaningSuspenssionsCount = PlanSuspensionDetails.RemainingSuspensions;
                         Response.Status = PlanSuspensionDetails.Status;
                         Response.StartDate = PlanSuspensionDetails.StartDate.ToWSCFormat() ?? null;
+                        if (PlanSuspensionDetails.Extension != null)
+                        {
+                            Response.Extension = new Extension()
+                            {
+                                ExtensionStartDate = PlanSuspensionDetails.Extension.StartDate.ToWSCFormat() ?? null,
+                                ExtensionExpiryDate = PlanSuspensionDetails.Extension.EndDate.ToWSCFormat() ?? null,
+                            };
+                        }
+                        else
+                        {
+                            Response.Extension = null;
+                        }
 
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Response;
