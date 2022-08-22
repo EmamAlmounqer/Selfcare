@@ -6,5 +6,9 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="NextRenewalDetails" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+<<<<<<< HEAD:LP.WSC.Micro.CheckExistingEmailV2/Service References/PlanServices/LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails.datasource
    <TypeInfo>LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails, Service References.PlanServices.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+=======
+   <TypeInfo>LP.WSC.Micro.ExternalApisV2.SREServices.NextRenewalDetails, Service References.SREServices.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+>>>>>>> 0065468a88b9e7aec4db656e6eaa833872efe365:LP.WSC.Micro.CheckExistingEmailV2/Service References/SREServices/LP.WSC.Micro.ExternalApisV2.SREServices.NextRenewalDetails1.datasource
 </GenericObjectDataSource>

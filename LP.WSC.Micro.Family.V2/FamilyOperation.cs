@@ -920,7 +920,7 @@ namespace LP.WSC.Micro.Family.V2
                                                 ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                            if (oBooked_Numbers != null)
+                                            if (!(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
                                                 oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -938,6 +938,9 @@ namespace LP.WSC.Micro.Family.V2
                                 }
                                 else
                                 {
+                                    var ChildNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.ReservationStatus == 1 && x.RegId == MainRegId);
+
+
                                     UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
                                     {
                                         CreationDate = DateTime.Now,
@@ -947,6 +950,7 @@ namespace LP.WSC.Micro.Family.V2
                                         RegId = MainRegId,
                                         IsProductB = false,
                                         ProductCode = productCode,
+                                        BookedNumberId = ChildNumber?.ID
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                     db.SaveChanges();

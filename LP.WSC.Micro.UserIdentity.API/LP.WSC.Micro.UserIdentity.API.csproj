@@ -123,7 +123,6 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.AccountDetails.datasource">
@@ -132,7 +131,13 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateByIAMTokenResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateSIMSTCCActivateSIMSTCCResponse.datasource">
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateByIAMTokenResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateMerchantResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivateVASCOCustomerResponse.datasource">
@@ -168,6 +173,12 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ActivationSummaryReportFPE.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ArrayOfKeyValueOfstringstringKeyValueOfstringstring.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.AssociateScannedSimResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.AvailableNumber.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -177,7 +188,22 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.BatchActivationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.BookNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CallNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CancelBookingNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CancelCustomerSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CancelPortInRequestResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CancelPortInResponse.datasource">
@@ -189,13 +215,37 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ChangeOfOwnerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ChangeSubscriptionTypeDSTResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ChangeSubscriptionTypeResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckActivationStatusResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckCustomerSubscriptionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckEligibilityServiceByMSISDNResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckEligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckEligibilityServiceV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckProductSellingEligibilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CheckSematiAuthenticationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.City.datasource">
@@ -208,6 +258,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CustomerActivationsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.CustomerActivePlanDetailsResponse.datasource">
@@ -228,6 +281,12 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.DeliveryReportResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.DoActivationProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.DoSIMSwapProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.EligibilityServiceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -235,6 +294,132 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GenderContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAccountBalanceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAccountDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationCountersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDateByAccountNoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDetailsReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationFPESummaryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationGradeSummaryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationsByDealerListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAllNumbersRealtedByNumberIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAllowedIDTypesByIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAndReserveESIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAssociatedShopsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAvailableNumbersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAvailableProductsBySubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetAvailableProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetBorderNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCommissionReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCountryListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCustomerActivationCountByIdNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCustomerActivationCountResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetCustomerSubscriptionInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetDailyActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetDealerActivationCountForTheMonthResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetDealerActivationCountForTodayResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetFailedOwnerChangeRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetGenderListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdTypeListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetNationalityListByIDTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetNationalityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetServiceProvidersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetSMDPByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetSubscriptionBrandResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetSubscriptionTypesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetTerminationReasonsListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetTopupAmountsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetTotalSIMsCashCollectionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetVanityActivationRatePlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetVanityTypesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.GetVASCOActivationDetailsResponse.datasource">
@@ -252,7 +437,40 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IMSIStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsActiveCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsCustomerEligibleForDSTOnboardingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsIdTypeEligibleForAbsherResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsIdVerifiedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsNumberQuarantinedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsOwnerChangedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.LogFingerprintNFIQTrialsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.LoginToSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.M2MActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.M2MActivationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.MobileTrasnferResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ModernTradeResponse.datasource">
@@ -261,7 +479,25 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.MTDataCustomeMTReportResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyActivateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyChangeOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyFirstActivityEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyFirstChargeableEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyPapersEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NotifyRequestActionResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.NumberInfo.datasource">
@@ -271,9 +507,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ProductCatalog.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ProductCategoryDC.datasource">
@@ -288,7 +521,19 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.RequesterClass.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ResendEsimQRResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ReservationInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ReSubmitFailedOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ResubmitRejectedRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ResubmitRejectedRequestVirginResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.RollbackActivationByFormResponse.datasource">
@@ -297,7 +542,37 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.RollbackOwnershipChangeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SearchLogsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SearchModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SendEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SendOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SubmitOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.SubmitProductSellingResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.Subscription.datasource">
@@ -307,6 +582,18 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminateSubscriptionEXResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminateSubscriptionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminateSubscriptionUponPortInCancelationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminateSubscriptionWithDetailedResponseResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.TerminationReasonModel.datasource">
@@ -324,10 +611,40 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.UmrahOperationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.UpdateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.UpdateEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.UpdateNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateCancelPortInRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateGeoLocationTestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateIDBookingResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateIDBookingResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateSimCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateSimCardResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.ValidateUpateIdentityMasterResponse.datasource">
@@ -342,13 +659,28 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VASCOActivationDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerfityChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyCustomerIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyMFSusersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyMFSusersResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyOwnershipChangeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VerifyVirginCustomerIdResponse.datasource">
@@ -358,6 +690,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.VirginKitStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.UserIdentity.API.ActivationService.WriteToLocalFolderResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ActivationService\Reference.svcmap">
@@ -385,60 +720,6 @@
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
     <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
-    <None Include="Connected Services\ActivationService\ActivationService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService14.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService16.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService17.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\ActivationService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

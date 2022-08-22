@@ -6,5 +6,9 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="CustomerSubscription" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+<<<<<<< HEAD:LP.WSC.Micro.CheckExistingEmailV2/Service References/PlanServices/LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription.datasource
    <TypeInfo>LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription, Service References.PlanServices.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+=======
+   <TypeInfo>LP.WSC.Core.ActivationService.CustomerSubscription, Service References.ActivationService.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+>>>>>>> 0065468a88b9e7aec4db656e6eaa833872efe365:LP.WSC.Core/Service References/ActivationService/LP.WSC.Core.ActivationService.CustomerSubscription.datasource
 </GenericObjectDataSource>

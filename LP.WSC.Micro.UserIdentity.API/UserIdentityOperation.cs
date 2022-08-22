@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using LP.WSC.Core.ITgmaDMSIntegration;
 using LP.WSC.Core.CRMIntegration;
 using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -451,12 +452,15 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                         try
                         {
+                            DateTime dtDateOfBirth = Convert.ToDateTime(userIdentity.DateOfBirth);
+                            string sDateOfBirth = dtDateOfBirth.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
                             ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
-                            checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest
+                            checkEligibility = client.CheckEligibilityServiceV2(new ActivationService.CheckEligibilityV2
                             {
                                 IDNumber = userIdentity.IDNumber,
                                 IDType = userIdentity.IDType.ToString(),
                                 NationalityCode = userIdentity.NationalityID,
+                                DoB = sDateOfBirth,
                                 SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
                             });
                             Result.IsEligible = checkEligibility.IsEligible;

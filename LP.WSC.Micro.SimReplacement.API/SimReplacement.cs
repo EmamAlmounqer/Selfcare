@@ -1008,8 +1008,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         {
                             LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = new ActivationService.SelfCareSIMReplacementResponse();
 
-                            try
-                            {
+                           
                                 client.ClientCredentials.UserName.UserName = _activationUsername;
                                 client.ClientCredentials.UserName.Password = _activationPassword;
 
@@ -1028,12 +1027,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     SimPrice = simPrice
 
                                 });
-                            }
-                            catch (Exception ex )
-                            {
-
-                                throw;
-                            }
+                            
 
 
 
