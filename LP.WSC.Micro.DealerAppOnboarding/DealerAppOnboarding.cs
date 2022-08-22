@@ -1629,7 +1629,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 if (SavedPlan != null)
                                 {
 
-                                    SavedPlan.BookedNumberId = RandomNumbers.ID;
+                                    SavedPlan.BookedNumberId = RandomNumbers.ID;                                   
                                     if (SavedPlan.IsPlanPaid)
                                     {
                                         DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
@@ -1850,13 +1850,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //    eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDN });
                     //    eNETTransactionCode = res.TransactionId;
                     //}
-                    bool hasSimReplacement = false;
-                    if (number.SimReplacement != null && number.SimReplacement.IsBlocked == true)
-                    {
-                        int PaymentId = Convert.ToInt32(context.SimReplacement.FirstOrDefault(x => x.Id == number.SimReplacement.Id).ServesPaymentId);
-                        var PaymentDetails = context.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true);
-                        hasSimReplacement = PaymentDetails == null;
-                    }
+                    bool hasSimReplacement = number.SimReplacement != null && number.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
 
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
@@ -2272,7 +2266,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             if (SavedPlan != null)
             {
 
-                SavedPlan.BookedNumberId = booked_numbers.ID;
+                SavedPlan.BookedNumberId = booked_numbers.ID;              
                 if (SavedPlan.IsPlanPaid)
                 {
                     DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
