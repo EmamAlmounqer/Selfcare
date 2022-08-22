@@ -76,7 +76,6 @@ namespace LP.WSC.DataAccess
         public bool IsDealerReg { get; set; }
         public Nullable<int> CustomerEligibililtyID { get; set; }
         public bool IsEmailValidated { get; set; }
-        public bool IsLoggedin { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }

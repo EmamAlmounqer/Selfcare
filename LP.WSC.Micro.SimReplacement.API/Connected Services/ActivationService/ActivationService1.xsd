@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" />
+  <xs:complexType name="SIMSwapDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Is4G" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewIMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewMSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OldIMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OldMSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SIMSwapDTO" nillable="true" type="tns:SIMSwapDTO" />
+  <xs:complexType name="ActivateSIMSTCC.ActivateSIMSTCCRequest">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q1:BrandsEnum" />
+      <xs:element minOccurs="0" name="CustomerCityId" type="xs:int" />
+      <xs:element minOccurs="0" name="CustomerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerIdNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerIdTypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerNationalAddress" nillable="true" type="tns:ActivateSIMSTCC.CustomerNationalAddress" />
+      <xs:element minOccurs="0" name="CustomerNationalityCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="FingerPrint" nillable="true" type="q2:FingerPrint" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="IdVerificationType" type="q3:SematiAuthenticationType" />
+      <xs:element minOccurs="0" name="IsESIM" type="xs:boolean" />
+      <xs:element minOccurs="0" name="KitId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q4:MNPPortIn" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OTPReferenceNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="RatePlan" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SessionToken" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Signature" nillable="true" type="xs:base64Binary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivateSIMSTCC.ActivateSIMSTCCRequest" nillable="true" type="tns:ActivateSIMSTCC.ActivateSIMSTCCRequest" />
+  <xs:complexType name="ActivateSIMSTCC.CustomerNationalAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BuildingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShortNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UnitNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ZipCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivateSIMSTCC.CustomerNationalAddress" nillable="true" type="tns:ActivateSIMSTCC.CustomerNationalAddress" />
+  <xs:complexType name="ActivateSIMSTCC.ActivateSIMSTCCResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ActivateSIMSTCC.ActivateSIMSTCCBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SMDP_URL" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivateSIMSTCC.ActivateSIMSTCCResponse" nillable="true" type="tns:ActivateSIMSTCC.ActivateSIMSTCCResponse" />
+  <xs:complexType name="ActivateSIMSTCC.ActivateSIMSTCCBaseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ResponseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResponseMsgAR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResponseMsgEN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivateSIMSTCC.ActivateSIMSTCCBaseResponse" nillable="true" type="tns:ActivateSIMSTCC.ActivateSIMSTCCBaseResponse" />
+  <xs:complexType name="ActivateSIMSTCC.STCCLoginToSematiRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" base="q5:SematiLoginRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SessionToken" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivateSIMSTCC.STCCLoginToSematiRequest" nillable="true" type="tns:ActivateSIMSTCC.STCCLoginToSematiRequest" />
+  <xs:complexType name="MNPQuarantineStatusRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MNPQuarantineStatusRequest" nillable="true" type="tns:MNPQuarantineStatusRequest" />
+  <xs:complexType name="ProvisioningDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSPID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Mode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" minOccurs="0" name="Packs" nillable="true" type="q6:ArrayOfSIMPack" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProvisioningDTO" nillable="true" type="tns:ProvisioningDTO" />
+</xs:schema>

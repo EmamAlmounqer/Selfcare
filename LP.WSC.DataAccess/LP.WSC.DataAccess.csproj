@@ -478,9 +478,6 @@
     <Compile Include="LookUpsTypes.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="LostSIMsLogs.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="MessagesTemplates.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

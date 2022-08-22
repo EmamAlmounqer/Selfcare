@@ -90,7 +90,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<LoginProvider> LoginProvider { get; set; }
         public virtual DbSet<LookUps> LookUps { get; set; }
         public virtual DbSet<LookUpsTypes> LookUpsTypes { get; set; }
-        public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
         public virtual DbSet<MessagesTemplates> MessagesTemplates { get; set; }
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }

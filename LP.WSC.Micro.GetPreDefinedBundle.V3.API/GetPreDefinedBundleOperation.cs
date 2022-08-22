@@ -77,6 +77,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return oGetUpsellingPlanResponse;
             }
+            oGetUpsellingPlanResponse.ProductCode = productCodes;
             oGetUpsellingPlanResponse.Plan = oGetPreDefinedBundle.GetUpsellingPlan(productCodes, nRegId, MSISDN, out responseCode);
             if (responseCode == "-1")
             {

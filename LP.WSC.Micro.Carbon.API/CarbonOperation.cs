@@ -60,7 +60,10 @@ namespace LP.WSC.Micro.Carbon.API
 
                             if (StatusresultCode.ErrorCode == "000" && CostresultCode.ErrorCode == "000")
                             {
-                                Response.Cost = services.FirstOrDefault().Cost;
+                                if (services.FirstOrDefault() == null)
+                                    Response.Cost = 0;
+                                else
+                                    Response.Cost = services.FirstOrDefault().Cost;
                                 Response.Status = Status;
                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Response;

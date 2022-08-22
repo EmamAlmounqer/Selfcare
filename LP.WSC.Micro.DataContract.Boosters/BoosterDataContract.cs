@@ -40,6 +40,8 @@ namespace LP.WSC.Micro.DataContract.Boosters
         [DataMember]
         public string Validity { get; set; }
         [DataMember]
+        public int ValidityInDays { get; set; }
+        [DataMember]
         public int ID { set; get; }
         [DataMember]
         public int SubscriptionID { set; get; }
