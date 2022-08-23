@@ -133,16 +133,16 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
-                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        if (ChangeOwnerHistoryDetails != null)
-                        {
-                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                            {
-                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                            }
-                        }
-                        //------------------------------------------------------------------------------------------------------------------------
+                        ////-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        //if (ChangeOwnerHistoryDetails != null)
+                        //{
+                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                        //    {
+                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                        //    }
+                        //}
+                        ////------------------------------------------------------------------------------------------------------------------------
                     }
                     catch
                     {
@@ -762,7 +762,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             int finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
 
             string AccountNumber = accountDetails.AccountNum;
-
+            string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
             try
             {
                 VerticaConnection DWHConnection = new VerticaConnection();
@@ -772,7 +772,9 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                 VerticaCommand command = DWHConnection.CreateCommand();
 
-                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @fromDateDWH  AND num = @accountNumber";
+               
+
+                command.CommandText = " SELECT num  AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE snapshotdate = @fromDateDWH AND num = @accountNumber";
                 command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                 command.Parameters.Add(new VerticaParameter("fromDateDWH", VerticaType.VarChar));
                 command.Parameters["accountNumber"].Value = AccountNumber;
@@ -814,7 +816,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                     VerticaCommand command = DWHConnection.CreateCommand();
 
-                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
+                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
                     command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
                     command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
                     command.Parameters["accountNumber"].Value = AccountNumber;

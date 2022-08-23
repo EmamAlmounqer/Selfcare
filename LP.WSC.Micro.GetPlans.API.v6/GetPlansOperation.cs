@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-              public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, bool IncludeExpiredPromo, bool isIncludePromotion)
+        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, bool IncludeExpiredPromo, bool isIncludePromotion)
         {
             LocalAndRoamingAndInternationalResponse Response = new LocalAndRoamingAndInternationalResponse();
             string Email = string.Empty;
@@ -591,7 +591,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.NotAllowedSwitchContentReachePromoLeftd].Result;
                         }
-                        
+
                         else
                             oSwitchContentServiceResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     }

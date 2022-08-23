@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
         private static Boolean disableAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["disableAbsher"]);
-        
+
         public string PackageDescription = string.Empty;
         public string PackageName = string.Empty;
         public decimal AmountToCollect = 0;
@@ -388,7 +388,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                         {
                                             Response_Code = responseresultobj.code;
                                             return ConfirmDeliverSIMNowCancellationobj;
-                                            
+
                                         }
                                         else
                                         {
@@ -565,7 +565,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 var POMainProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                                 var POFamiltProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
                                 var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
-                                IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => POiotProdact.Any(n => n.ProductCode == Convert.ToInt32( x.ProductCode))).Count();
+                                IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => POiotProdact.Any(n => n.ProductCode == Convert.ToInt32(x.ProductCode))).Count();
                                 FamilySimNumbetCount = BookedNumbersDetails.Where(x => POMainProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)) || POFamiltProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode))).Count();
                                 if (IOTDeviceNumbetCount != 0 && FamilySimNumbetCount != 0)
                                 {
@@ -674,9 +674,16 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<CartSummary>(ConfirmationResponse.Content);
 
-                            SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
+                            if (AllowedCOD)
+                            {
+                                SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
 
-                            AmountToCollect = Results.Payment.PaymnetAmount;
+                                AmountToCollect = Results.Payment.PaymnetAmount;
+                            }
+                            else
+                            {
+                                ResponseCode = -9;
+                            }
                         }
                         db.SaveChanges();
                     }

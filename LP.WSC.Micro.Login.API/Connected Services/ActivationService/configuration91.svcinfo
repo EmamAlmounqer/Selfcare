@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="xWKf7oVvFYgbEzLoxTP16yS04VA=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="pB726FkAk8T5BPsNy/WruZJpAUo=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IActivationService1">
       <properties>
@@ -127,10 +127,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="WSHttpBinding_IActivationService1" contract="ActivationService.IActivationService" bindingType="wsHttpBinding" address="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc" bindingConfiguration="WSHttpBinding_IActivationService1">
+    <endpoint name="WSHttpBinding_IActivationService1" contract="ActivationService.IActivationService" bindingType="wsHttpBinding" address="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc" bindingConfiguration="WSHttpBinding_IActivationService1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc</serializedValue>
+          <serializedValue>http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

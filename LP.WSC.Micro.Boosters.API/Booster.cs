@@ -62,6 +62,7 @@ namespace LP.WSC.Micro.Boosters.API
                             Type = ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
+                            ValidityInDays = item.DurationInDays,
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
                             PriceVATExc = item.CostVATExc,

@@ -19,15 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://api-gateway-seta.apps.friendisaudi.internal/cas-service/services/ActivationService?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Get.xsd" MetadataType="Schema" ID="c6e10c5d-a61c-487a-81b2-105c1a3868c5" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd1" />
-    <MetadataFile FileName="Get.wsdl" MetadataType="Wsdl" ID="08e461ca-5ada-4cda-babd-99883e41a278" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl" />
-    <MetadataFile FileName="Get1.xsd" MetadataType="Schema" ID="adac6367-080e-4f29-9433-04c505a65240" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd0" />
-    <MetadataFile FileName="Get.disco" MetadataType="Disco" ID="b457e316-bbbc-42c3-b710-2e4cae4cf626" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?disco" />
-    <MetadataFile FileName="Get1.wsdl" MetadataType="Wsdl" ID="b5e494e8-7ded-4615-aadb-2f1625df48bd" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="Get2.xsd" MetadataType="Schema" ID="13da8bb9-6b4c-4967-b5e5-1ca151aa0c2a" SourceId="1" SourceUrl="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd2" />
+    <MetadataFile FileName="IActivationService.wsdl" MetadataType="Wsdl" ID="c5b82313-0430-42b6-ab70-15ae6e08184f" SourceId="1" SourceUrl="http://cas-seta.apps.friendisaudi.internal/services/ActivationService?wsdl=IActivationService.wsdl" />
+    <MetadataFile FileName="CasEndpointService.wsdl" MetadataType="Wsdl" ID="c40986f7-3558-46a3-a035-d5bc959a4301" SourceId="1" SourceUrl="http://api-gateway-seta.apps.friendisaudi.internal/cas-service/services/ActivationService?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -5,6 +5,11 @@
     Renaming the file extension or editing the content of this file may   
     cause the file to be unrecognizable by the program.
 -->
+<<<<<<< HEAD:LP.WSC.Micro.CheckExistingEmailV2/Service References/PlanServices/LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice.datasource
 <GenericObjectDataSource DisplayName="PackagePrice" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
    <TypeInfo>LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice, Service References.PlanServices.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+=======
+<GenericObjectDataSource DisplayName="ResultCode" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+   <TypeInfo>LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode, Service References.PlanServices.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+>>>>>>> 0065468a88b9e7aec4db656e6eaa833872efe365:LP.WSC.Micro.CheckExistingEmailV2/Service References/PlanServices/LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode1.datasource
 </GenericObjectDataSource>

@@ -107,12 +107,13 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\ActivationService.svc\ActivationService.disco" />
+    <None Include="Connected Services\ActivationService.svc\CasEndpointService.wsdl" />
     <None Include="Connected Services\ActivationService.svc\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService.svc\configuration.svcinfo" />
     <Content Include="Connected Services\ActivationService.svc\LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\ActivationService.svc\IActivationService.wsdl" />
     <None Include="Connected Services\ActivationService.svc\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -138,52 +139,6 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Connected Services\ActivationService.svc\ActivationService.wsdl" />
-    <None Include="Connected Services\ActivationService.svc\ActivationService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService14.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService.svc\ActivationService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
     <None Include="Web.Debug.config">

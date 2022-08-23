@@ -96,6 +96,61 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
+    <None Include="Connected Services\ActivationService\ActivationService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ActivationService\ActivationService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
     <None Include="Connected Services\ActivationService\Get.disco" />
@@ -107,33 +162,10 @@
     <None Include="Connected Services\ActivationService\Get1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\Get2.wsdl" />
     <None Include="Connected Services\ActivationService\Get2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\Get1.disco" />
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.API.ActivationService.Activation.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.API.ActivationService.GenderDataContract.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.API.ActivationService.IDType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.MGM.API.ActivationService.SubscriptionType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Connected Services\ActivationService\Get3.wsdl" />
-    <None Include="Connected Services\ActivationService\Get3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\Get4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ActivationService\Get5.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <None Include="Connected Services\ActivationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

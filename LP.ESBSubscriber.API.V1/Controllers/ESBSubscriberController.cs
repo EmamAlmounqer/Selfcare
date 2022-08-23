@@ -18,7 +18,7 @@ namespace LP.ESBSubscriber.API.V1.Controllers
     {
         [Route("NotifyPaymentStatusChange")]
         [HttpPost]
-        public void NotifyPaymentStatusChange(int paymentTransactionID, string orderNumber, /*string callbackData,*/ ePaymentStatus status/*, eServiceTypes serviceType*/)
+        public bool NotifyPaymentStatusChange(int paymentTransactionID, string orderNumber, /*string callbackData,*/ ePaymentStatus status/*, eServiceTypes serviceType*/)
         {
 
             int response;
@@ -48,17 +48,18 @@ namespace LP.ESBSubscriber.API.V1.Controllers
                 //BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
 
                 result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID, /*callbackData,*/ orderNumber, WSCPaymentStatus, /*callbackData,*/ /*DeliveryCount*/ out response);
-
+                return result;
             }
             catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), ex);
                 result = false;
+               
             }
 
 
             LP.WSC.Core.Logs.Logs.PaymentCallBack("NotifyPaymentStatusChange", " paymentTransactionId: " + paymentTransactionID.ToString(), orderNumber + "_" + "Result=" + result);
-
+            return result;
 
 
         }

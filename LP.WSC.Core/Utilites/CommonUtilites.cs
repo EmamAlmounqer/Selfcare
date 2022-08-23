@@ -1484,7 +1484,7 @@ namespace LP.WSC.Core.Utilites
                                         flowStatusFlags.Add(item.FlagsName, false);
                                     break;
                                 }
-                                
+
                                 //flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
@@ -1557,62 +1557,62 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
-                            //case (int)FlowStatusFlags.OCRSubmitted:
-                            //    var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
-                            //    if (identity != null)
-                            //    {
-                            //        if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
-                            //        {
-                            //            flowStatusFlags.Add(item.FlagsName, true);
-                            //        }
-                            //        else
-                            //        {
-                            //            flowStatusFlags.Add(item.FlagsName, false);
-                            //        }
-                            //    }
-                            //    else
-                            //    {
-                            //        if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
-                            //        {
-                            //            flowStatusFlags.Add(item.FlagsName, true);
-                            //        }
-                            //        else
-                            //        {
-                            //            flowStatusFlags.Add(item.FlagsName, false);
-                            //        }
-                            //    }
+                                //case (int)FlowStatusFlags.OCRSubmitted:
+                                //    var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
+                                //    if (identity != null)
+                                //    {
+                                //        if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        }
+                                //        else
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //        }
+                                //    }
+                                //    else
+                                //    {
+                                //        if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        }
+                                //        else
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //        }
+                                //    }
 
-                            //    break;
-                            case (int)FlowStatusFlags.SignatureSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                                //    break;
+                                //case (int)FlowStatusFlags.SignatureSubmitted:
+                                //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                //    {
+                                //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
-                            case (int)FlowStatusFlags.AddressSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                                //        if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        else
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //    }
+                                //    else
+                                //    {
+                                //        flowStatusFlags.Add(item.FlagsName, false);
+                                //    }
+                                //    break;
+                                //case (int)FlowStatusFlags.AddressSubmitted:
+                                //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                                //    {
+                                //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
+                                //        if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        else
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //    }
+                                //    else
+                                //    {
+                                //        flowStatusFlags.Add(item.FlagsName, false);
+                                //    }
+                                //    break;
                         }
                     }
                     catch (Exception ex)
@@ -1868,7 +1868,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.ServicePaymentId != null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2047,36 +2047,36 @@ namespace LP.WSC.Core.Utilites
                             //        }
                             //    }
                             //    break;
-                            case (int)FlowStatusFlags.SignatureSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                            //case (int)FlowStatusFlags.SignatureSubmitted:
+                            //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                            //    {
+                            //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
-                            case (int)FlowStatusFlags.AddressSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                            //        if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    else
+                            //    {
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    break;
+                            //case (int)FlowStatusFlags.AddressSubmitted:
+                            //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                            //    {
+                            //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
+                            //        if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    else
+                            //    {
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    break;
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2333,10 +2333,10 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.AbsherNeeded:
@@ -2396,38 +2396,39 @@ namespace LP.WSC.Core.Utilites
                             //        }
                             //    }
                             //    break;
-                            case (int)FlowStatusFlags.SignatureSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                            //case (int)FlowStatusFlags.SignatureSubmitted:
+                            //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                            //    {
+                            //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
-                            case (int)FlowStatusFlags.AddressSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                            //        if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    else
+                            //    {
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    break;
+                            //case (int)FlowStatusFlags.AddressSubmitted:
+                            //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                            //    {
+                            //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
+                            //        if (db.IdentityAddresses.Any(x => x.UserIdentityID == userIdentity.ID))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    else
+                            //    {
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    break;
 
                             //case (int)FlowStatusFlags.IdentityVerified:
+
                             //    if (db.UserIdentity.Any(x => x.RegId == RegId))
                             //    {
                             //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
@@ -2518,9 +2519,9 @@ namespace LP.WSC.Core.Utilites
                 }
                 //Response = readCustomerResponse;
                 #endregion
-                var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                //var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                //var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                //var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
 
                 List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == RegId).ToList();
                 CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
@@ -2561,16 +2562,16 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment|| p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
+
                                 foreach (ServicePayment payment in payments)
                                 {
                                     if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 /*&& p.ServicePaymentId == payment.ID*/) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 /*&& p.Booked_Numbers.ServicePaymentId == payment.ID*/)))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
-
-                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
-                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
                                                  && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
@@ -2589,6 +2590,9 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     //break;
                                 }
+
+                                //flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2596,7 +2600,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
-                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)));
+                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
                                 ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (IoTnumber != null && IoTpayment != null)
                                 {
@@ -2606,7 +2610,7 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     if (IoTpayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
                                                 && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                             flowStatusFlags.Add(item.FlagsName, true);
                                         else
@@ -2621,8 +2625,8 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
-                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
                                     && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2631,7 +2635,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasCompletedIoTActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
                                     && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2641,14 +2645,14 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now || (p.ReservationStatus == (int)ReservationType.commit && p.BookingExpiryDate > DateTime.Now && p.BookingStatus == 0)) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && p.Booked_Numbers.BookingStatus == 0)))
+                                if (number.Any(p => (p.ReservationStatus == (int)ReservationType.initial || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus==0) )  && p.BookingExpiryDate > DateTime.Now && p.ProductCode != "3") || Accesses.Any(p => (p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0)) && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingIoTReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && POiotProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode == "3"))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2739,14 +2743,14 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherNeeded:
                                 //if (AgeRange != null)
                                 //{
-                                if (Convert.ToBoolean(ConfigurationManager.AppSettings["IsAbsherNeededForKuwait"]))
-                                {
-                                    bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
-                                    flowStatusFlags.Add(item.FlagsName, NeededAbsher);
-                                }
+                                //if (Convert.ToBoolean(ConfigurationManager.AppSettings["IsAbsherNeededForKuwait"]))
+                                //{
+                                bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
+                                flowStatusFlags.Add(item.FlagsName, NeededAbsher);
+                                //}
 
-                                else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                //else
+                                //    flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
                             case (int)FlowStatusFlags.AbsherEligible:
@@ -2792,21 +2796,21 @@ namespace LP.WSC.Core.Utilites
                             //        }
                             //    }
                             //    break;
-                            case (int)FlowStatusFlags.SignatureSubmitted:
-                                if (db.UserIdentity.Any(x => x.RegId == RegId))
-                                {
-                                    UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
+                            //case (int)FlowStatusFlags.SignatureSubmitted:
+                            //    if (db.UserIdentity.Any(x => x.RegId == RegId))
+                            //    {
+                            //        UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId);
 
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                else
-                                {
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                                break;
+                            //        if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    else
+                            //    {
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //    break;
 
                             default:
                                 if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))

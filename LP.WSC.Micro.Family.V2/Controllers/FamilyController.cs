@@ -189,7 +189,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
         public ReservationResponse Reservation(string MSISDN, string Email, string process)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Email", Email } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Email", Email },{ "process" , process } };
             ReservationResponse returnParam = new ReservationResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

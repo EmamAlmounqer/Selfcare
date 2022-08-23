@@ -14,6 +14,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         private int DefaultProduct = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
+        private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
         private bool IsAllowedBonas = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]);
@@ -28,7 +29,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         /// <returns></returns>
         public CurrentBalanceResponse GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
         {
-            LP.WSC.Core.POPlanServices.PromotionBenefit  _evaluatePromotionOneOff = new   LP.WSC.Core.POPlanServices.PromotionBenefit ();
+            LP.WSC.Core.POPlanServices.PromotionBenefit _evaluatePromotionOneOff = new LP.WSC.Core.POPlanServices.PromotionBenefit();
             responseCode = 0;
             CurrentBalanceResponse result = new CurrentBalanceResponse();
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -63,6 +64,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
 
                 try
                 {
+                    int FRiENDiaggCounterID = int.Parse(FRiENDiAggWalletCounter);
                     int aggCounterID = int.Parse(AggWalletCounter);
                     bool checkRegulareWallet = false;
                     //incase the aggCounterID is 0 => feature is off, or if the customer has no such counter=>go the old way
@@ -74,13 +76,18 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         using (PromotionService1.PromotionServiceClient client = new PromotionService1.PromotionServiceClient())
                         {
 
-                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null,null);
+                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
                         };
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
                         if (getAccountCountersResult == 0)
                         {
-                            var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
+                            Counter aggWalletCounter ;
+                            if (BookedNumbersDetails.ProductCode == "5")
+                                aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == FRiENDiaggCounterID.ToString());
+                            else
+                                aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
+
                             var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
                             if (aggWalletCounter != null)
                             {
@@ -97,7 +104,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                     result.BounsWallet = 0;
                                 }
                                 result.Currency = BalanceCurrency;
-                                
+
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
@@ -162,7 +169,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
 
 
 
-                       // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
+                        // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
                         //float.Parse(EligibilityAmount) == float.Parse("0.200") ? float.Parse("0.020")
                         //    : float.Parse(EligibilityAmount) == float.Parse("0.450") ? float.Parse("0.050")
                         //    : float.Parse(EligibilityAmount) == float.Parse("0.900") ? float.Parse("0.100") : 0;

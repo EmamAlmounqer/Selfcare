@@ -14,11 +14,11 @@
     <RootNamespace>LP.WSC.Micro.ExternalApisV2</RootNamespace>
     <AssemblyName>LP.WSC.Micro.ExternalApisV2</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44374</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -134,7 +134,7 @@
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator43.xsd">
       <SubType>Designer</SubType>
     </None>
-    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse1.datasource">
+    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.ExternalApisV2.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
@@ -146,151 +146,151 @@
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\esbAddToQueue1.disco" />
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CalculatePlanRecommendationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CardLimit1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CardLimit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionPlanResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ChangeCustomerSubscriptionResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerPlanSubscriptionPaymentDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.CustomerSubscription.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.DirectSubscribeToServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailablePredefinedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesForExistingCustomerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetAvailableServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersByIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetBoostersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCardLimitResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetCustomerSubscriptionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetEnabledServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetLowBalanceFlagsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewablePlansPriceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDateV2Response.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetNextRenewalDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePriceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPackagePricesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetPromotionEquationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetRecommendedBoosterResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetRenewalsHistoryResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionRecommendedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.GetSubscriptionsPaymentHistoryResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.IsApplicableForSignupDoubleDataResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.IsCustomerSubscribedToPlanResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.LowBalanceService1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.LowBalanceService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.NextRenewalDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PackagePrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PayForEventResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PromotionEquation1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.PromotionEquation.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalHistory1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.RenewalHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.RenewServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.ResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.Service1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeToPredefinedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscribeWithoutRetriesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionPaymentsHistory1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionPaymentsHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans1.datasource">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApisV2.PlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\PlanServices\PlanServices1.wsdl" />
@@ -321,7 +321,7 @@
     </None>
     <None Include="Service References\Register_Service\configuration91.svcinfo" />
     <None Include="Service References\Register_Service\configuration.svcinfo" />
-    <Content Include="Service References\Register_Service\LP.WSC.Micro.ExternalApisV2.Register_Service.booleanResult1.datasource">
+    <Content Include="Service References\Register_Service\LP.WSC.Micro.ExternalApisV2.Register_Service.booleanResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\Register_Service\Reference.svcmap">
@@ -329,40 +329,40 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\Register_Service\Register1.disco" />
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.CustomerSubscriptionInfo1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.CustomerSubscriptionInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.EventCharging1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.EventCharging.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.LowBalanceService1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.LowBalanceService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.NextRenewalDetails1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.NextRenewalDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PaymentHistory1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PaymentHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PlanPrice1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PlanRefund1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PlanRefund.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PredefinedPlan1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PromotionBenefit1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.Service1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.SubscriptionActionHistory1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.SubscriptionActionHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.SubscriptionRecommendedPlans1.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApisV2.SREServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\SREServices\PlanService.disco" />

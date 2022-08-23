@@ -10,13 +10,14 @@
         <xs:element minOccurs="0" name="pluginCode" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
         <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q1:ArrayOfint" />
+        <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="promotionDetails" nillable="true" type="q2:ArrayOfKeyValueOfstringstring" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="EvaluatePromotionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="EvaluatePromotionResult" nillable="true" type="q2:PromotionBenefit" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="EvaluatePromotionResult" nillable="true" type="q3:PromotionBenefit" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -27,14 +28,15 @@
         <xs:element minOccurs="0" name="promotionId" type="xs:int" />
         <xs:element minOccurs="0" name="pluginCode" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q3:ArrayOfint" />
+        <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q4:ArrayOfint" />
+        <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="promotionDetails" nillable="true" type="q5:ArrayOfKeyValueOfstringstring" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="RedeemPromotionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="RedeemPromotionResult" nillable="true" type="q4:PromotionBenefit" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="RedeemPromotionResult" nillable="true" type="q6:PromotionBenefit" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -48,7 +50,7 @@
   <xs:element name="GetScheduledCustomerPromotionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetScheduledCustomerPromotionResult" nillable="true" type="q5:ArrayOfPromotionBenefit" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetScheduledCustomerPromotionResult" nillable="true" type="q7:ArrayOfPromotionBenefit" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -64,7 +66,7 @@
   <xs:element name="GetPromotionDetailsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsResult" nillable="true" type="q6:PromotionDetails" />
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsResult" nillable="true" type="q8:PromotionDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -75,14 +77,15 @@
         <xs:element minOccurs="0" name="promotionId" type="xs:int" />
         <xs:element minOccurs="0" name="pluginCode" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q7:ArrayOfint" />
+        <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIds" nillable="true" type="q9:ArrayOfint" />
+        <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="promotionDetails" nillable="true" type="q10:ArrayOfKeyValueOfstringstring" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="HasPromotionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="HasPromotionResult" nillable="true" type="q8:PromotionBenefit" />
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="HasPromotionResult" nillable="true" type="q11:PromotionBenefit" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -99,7 +102,38 @@
   <xs:element name="GetPromotionDetailsByCustomerResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsByCustomerResult" nillable="true" type="q9:PromotionDetails" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsByCustomerResult" nillable="true" type="q12:PromotionDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPromotionEligibilityDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
+        <xs:element minOccurs="0" name="promotionId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPromotionEligibilityDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionEligibilityDetailsResult" nillable="true" type="q13:ArrayOfPromotionDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPromotionDetailsWithFilters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
+        <xs:element minOccurs="0" name="promotionId" type="xs:int" />
+        <xs:element xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="promotionDetails" nillable="true" type="q14:ArrayOfKeyValueOfstringstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPromotionDetailsWithFiltersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsWithFiltersResult" nillable="true" type="q15:PromotionDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

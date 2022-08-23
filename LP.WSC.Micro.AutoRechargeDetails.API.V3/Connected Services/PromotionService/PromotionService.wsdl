@@ -63,6 +63,24 @@
   <wsdl:message name="IPromotionService_GetPromotionDetailsByCustomer_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q6:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionEligibilityDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionEligibilityDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionEligibilityDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionEligibilityDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionEligibilityDetails_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q7:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionDetailsWithFilters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionDetailsWithFilters" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionDetailsWithFilters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionDetailsWithFiltersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetPromotionDetailsWithFilters_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q8:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPromotionService">
     <wsdl:operation name="EvaluatePromotion">
       <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/EvaluatePromotion" message="tns:IPromotionService_EvaluatePromotion_InputMessage" />
@@ -93,6 +111,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer" message="tns:IPromotionService_GetPromotionDetailsByCustomer_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResponse" message="tns:IPromotionService_GetPromotionDetailsByCustomer_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResultCodeFault" name="ResultCodeFault" message="tns:IPromotionService_GetPromotionDetailsByCustomer_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionEligibilityDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails" message="tns:IPromotionService_GetPromotionEligibilityDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResponse" message="tns:IPromotionService_GetPromotionEligibilityDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPromotionService_GetPromotionEligibilityDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionDetailsWithFilters">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters" message="tns:IPromotionService_GetPromotionDetailsWithFilters_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResponse" message="tns:IPromotionService_GetPromotionDetailsWithFilters_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResultCodeFault" name="ResultCodeFault" message="tns:IPromotionService_GetPromotionDetailsWithFilters_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IPromotionService" type="tns:IPromotionService">
@@ -159,6 +187,30 @@
     </wsdl:operation>
     <wsdl:operation name="GetPromotionDetailsByCustomer">
       <soap:operation soapAction="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionEligibilityDetails">
+      <soap:operation soapAction="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionDetailsWithFilters">
+      <soap:operation soapAction="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

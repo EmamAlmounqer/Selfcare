@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-   
+
 
         public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
@@ -58,16 +58,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
-          
+
             Results.DenominationsTopUp = new List<denominationV2>();
             bool IsInPeriod = true;
             List<PromotionDenominations> Denominations = new List<PromotionDenominations>();
-          
-           
+
+
             denominationV2 OneOffDenomination = new denominationV2();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new PromotionService.PromotionBenefit();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new PromotionService.PromotionBenefit();
-          
+
 
             //OneOffTopUp.Denominations = new DataContract.AutoRechargeDetails.Denominations();
             //OneOffTopUp.DenominationsTopUp = new List<denomination>();
@@ -76,31 +76,41 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-            using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
-            {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-            };
+          
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (NumberDetails == null)
                 {
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.Where(x=>x.Brand == "FRiENDi").ToList();
+
+                using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
+                {
+                    _evaluatePromotionAutoTopup = client.EvaluatePromotion(int.Parse(NumberDetails.ProductCode), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+                    _evaluatePromotionOneOff = client.EvaluatePromotion(int.Parse(NumberDetails.ProductCode), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+                };
+
+                string brand = HttpClientContext.Get("Virgin-Brand");
+                if (brand != null && brand.ToLower() == "friendi")
+                    Denominations = db.PromotionDenominations.Where(x => x.Brand == "FRiENDi").ToList();
+                else
+                {
+                    Denominations = db.PromotionDenominations.Where(x => x.Brand != "FRiENDi").ToList();
+                }
+               
                 foreach (var PromotionDenomination in Denominations)
                 {
                     OneOffDenomination = new denominationV2()
                     {
-                        Value= PromotionDenomination.Value??0,
-                        BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion??0,
-                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion??0))
+                        Value = PromotionDenomination.Value ?? 0,
+                        BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0,
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0))
                     };
                     Results.DenominationsTopUp.Add(OneOffDenomination);
                 }
-                
+
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;
             }

@@ -253,10 +253,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         if (!IsESIM && IMSI != null)
                         {
-                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                            client.ClientCredentials.UserName.UserName = _activationUsername;
-                            client.ClientCredentials.UserName.Password = _activationPassword;
+                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                            {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
+                            }
 
                             Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserBookedNumber.ProductCode });
                             ValidateSimCardResponse = Result.ResponseCode;
@@ -381,10 +384,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         if (!IsESIM && IMSI != null)
                         {
-                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                            client.ClientCredentials.UserName.UserName = _activationUsername;
-                            client.ClientCredentials.UserName.Password = _activationPassword;
+                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                            {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                client.ClientCredentials.UserName.Password = _activationPassword;
+                            }
 
                             Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserBookedNumber.ProductCode });
                             ValidateSimCardResponse = Result.ResponseCode;
@@ -1062,8 +1068,17 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                             if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit)
                             {
+
+
                                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                 {
+                                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                    {
+                                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                                        client.ClientCredentials.UserName.Password = _activationPassword;
+                                    }
                                     ActivationService.EngineLanguage language;
                                     string lang = HttpClientContext.Get("Lang").ToLower();
                                     if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
@@ -1466,6 +1481,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                         string accountNumber = subscribtionDetails.account_number;
 
                         ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient();
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                        {
+                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
+                        }
                         bool Result = client.ValidateCity(MainAccountMSISD.BookedNumber, accountNumber);
                         UserCityResult.ValidateCity = Result;
                         UserCityResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1537,6 +1559,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                         string accountNumber = subscribtionDetails.account_number;
 
                         ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient();
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                        {
+                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                            client.ClientCredentials.UserName.UserName = _activationUsername;
+                            client.ClientCredentials.UserName.Password = _activationPassword;
+                        }
                         bool Result = client.UpdateCity(MainAccountMSISD.BookedNumber, accountNumber, IntCityId);
                         if (Result) UserCityResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         else UserCityResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
@@ -2584,7 +2613,13 @@ namespace LP.WSC.Micro.Activation.V2.API
             {
                 try
                 {
-
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                    {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+                    }
                     _esimQR = client.GetSMDPByMSISDN(MSISDN);
                     WSCEntities db = new WSCEntities();
                     if (regId != 0) UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
@@ -2746,11 +2781,13 @@ namespace LP.WSC.Micro.Activation.V2.API
             RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
-                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                client.ClientCredentials.UserName.UserName = _activationUsername;
-                client.ClientCredentials.UserName.Password = _activationPassword;
-
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+                }
 
                 ActivationService.EngineLanguage language;
                 string lang = HttpClientContext.Get("Lang").ToLower();

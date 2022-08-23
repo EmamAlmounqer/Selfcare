@@ -18,7 +18,7 @@ namespace LP.WSC.DataAccess
         public string UserName { get; set; }
         public string ModuleID { get; set; }
     
-        public virtual WSCAPIUsers WSCAPIUsers { get; set; }
         public virtual SCModules SCModules { get; set; }
+        public virtual WSCAPIUsers WSCAPIUsers { get; set; }
     }
 }
