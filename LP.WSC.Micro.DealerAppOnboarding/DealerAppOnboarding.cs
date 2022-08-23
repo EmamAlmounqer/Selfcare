@@ -1629,7 +1629,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 if (SavedPlan != null)
                                 {
 
-                                    SavedPlan.BookedNumberId = RandomNumbers.ID;                                   
+                                    SavedPlan.BookedNumberId = RandomNumbers.ID;
                                     if (SavedPlan.IsPlanPaid)
                                     {
                                         DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
@@ -1852,7 +1852,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //}
                     bool hasSimReplacement = number.SimReplacement != null && number.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
-
+                    string PAYID = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PAYID : "";
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -1873,7 +1873,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         ProductCode = number.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
                         IsPrimary = number.IsPrimary,
-                        PaymentTransactionID = number.ServicePayment?.PAYID,
+                        PaymentTransactionID = (hasSimReplacement || hasLostSIM) ? PAYID : number.ServicePayment?.PAYID,
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         IsDealerReg = number.IsDealerReg,
@@ -1988,6 +1988,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         _promoId = vanitydetails.PromotionID;
                         _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.VanityID.ToString() } };
                     }
+                    bool hasSimReplacement = access.Booked_Numbers.SimReplacement != null && access.Booked_Numbers.SimReplacement.IsBlocked == true;
+                    bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == access.Booked_Numbers.ID && x.IsReplaced != true);
+                    string PAYID = hasSimReplacement && access.Booked_Numbers.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId).PAYID : "";
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -2006,7 +2009,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
                         ProductCode = access.Booked_Numbers.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
-                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
+                        PaymentTransactionID = (hasSimReplacement || hasLostSIM) ? PAYID : access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
                         TopupAmount = 0,
                         IsPrimary = access.Booked_Numbers.IsPrimary,
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
@@ -2021,7 +2024,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
                         IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
                         IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
-                        PromotedESIM = true
+                        PromotedESIM = true,
+                        HasLostSIM = hasLostSIM || hasSimReplacement
                     };
                     if (bookedNumber.IsEsim)
                     {
@@ -2266,7 +2270,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             if (SavedPlan != null)
             {
 
-                SavedPlan.BookedNumberId = booked_numbers.ID;              
+                SavedPlan.BookedNumberId = booked_numbers.ID;
                 if (SavedPlan.IsPlanPaid)
                 {
                     DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
