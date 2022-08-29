@@ -2046,31 +2046,7 @@ namespace LP.WSC.Core.Utilites
                                     }
                                 }
                                 break;
-                            case (int)FlowStatusFlags.OCRSubmitted:
-                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
-                                if (identity != null)
-                                {
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                    else
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    }
-                                }
-                                else
-                                {
-                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                    else
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    }
-                                }
-                                break;
+
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
                                 {
@@ -2420,31 +2396,7 @@ namespace LP.WSC.Core.Utilites
                                     }
                                 }
                                 break;
-                            case (int)FlowStatusFlags.OCRSubmitted:
-                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.OCR);
-                                if (identity != null)
-                                {
-                                    if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.FrontPageDocument)/* && (identity.Channel.ToLower() != "web" || ClientContext.Instance["ChannelID"].ToLower() == "web")*/)
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                    else
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    }
-                                }
-                                else
-                                {
-                                    if (db.UserIdentity.Any(x => x.RegId == RegId && x.Provider == (int)IdentityProvider.PACI))
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                    else
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    }
-                                }
-                                break;
+
                             case (int)FlowStatusFlags.SignatureSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
                                 {
