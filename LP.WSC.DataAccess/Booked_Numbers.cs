@@ -24,7 +24,8 @@ namespace LP.WSC.DataAccess
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
-            this.PromoCode1 = new HashSet<PromoCode>();
+            this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
+            this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
         }
     
         public int ID { get; set; }
@@ -80,6 +81,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ActivationState { get; set; }
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
+        public Nullable<int> MNPDetailsID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -102,8 +104,11 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual Registration Registration { get; set; }
+        public virtual MNP_Details MNP_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
+        public virtual ICollection<LostSIMsLogs> LostSIMsLogs { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
+        public virtual Registration Registration { get; set; }
     }
 }

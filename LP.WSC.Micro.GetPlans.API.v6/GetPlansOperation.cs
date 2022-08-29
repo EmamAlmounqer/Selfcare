@@ -9,6 +9,8 @@ using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
+using SubscribeRequest = LP.WSC.Core.POPlanServices.SubscribeRequest;
+using Service = LP.WSC.Core.POPlanServices.Service;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -608,54 +610,153 @@ namespace LP.WSC.Micro.GetPlans.API
         {
             AvaliableContentServicesResponse oAvaliableContentServicesResponse = new AvaliableContentServicesResponse();
             Core.POPlanServices.ResultCode resultCode;
+            int PromotionId = 0;
+            string PluginCode = null;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                    if (number == null)
+                    if (!string.IsNullOrEmpty(MSISDN))
                     {
-                        oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                        return oAvaliableContentServicesResponse;
+                        Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                        if (number == null)
+                        {
+                            oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                            return oAvaliableContentServicesResponse;
+                        }
                     }
                     List<int> serviceIds = new List<int>();
                     if (!string.IsNullOrWhiteSpace(selectedSubscriptionTypeIDs))
                     {
                         serviceIds = selectedSubscriptionTypeIDs.ToIntegerList();
                     }
+                    else
+                    {
+                        oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result;
+                        return oAvaliableContentServicesResponse;
+                    }
 
 
                     POPlanServices client = new POPlanServices();
-                    List<LP.WSC.Core.POPlanServices.EligibileContentServices> EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, serviceIds, out resultCode);
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+
+                    if (!string.IsNullOrEmpty(MSISDN))
+                    {
+                        List<LP.WSC.Core.POPlanServices.EligibileContentServices> EligibileContentServices = client.GetEligibileContentServicesForSwitch(MSISDN, serviceIds, out resultCode);
+                        if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                        {
+                            oAvaliableContentServicesResponse.Services = new List<ContentServicesToSwitch>();
+                            if (EligibileContentServices != null && EligibileContentServices.Count > 0)
+                            {
+                                foreach (EligibileContentServices item in EligibileContentServices)
+                                {
+                                    oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                                    {
+                                        AlreadyStarted = item.IsSelected,
+                                        IsSelected = item.IsSelected,//item.Services.,
+                                        AlreadyUsed = false,
+                                        Duration = Convert.ToDecimal(item.PromotionBenefit.FreePlan.Duration),
+                                        GroupName = item.PromotionBenefit.Name,
+                                        Unit = item.PromotionBenefit.FreePlan.Unit.ToString(),
+                                        Type = item.PromotionBenefit.FreePlan.Type.ToString(),
+                                        ID = item.PromotionBenefit.FreePlan.ID,
+                                        Value = 0,
+                                        ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
+                                        Status = item.IsSelected ? "Active" : "NotActive",
+                                        PromotionCode = item.PromotionBenefit.PromotionId.ToString() + '_' + item.PromotionBenefit.PluginCode,
+                                    });
+                                }
+                            }
+                            oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                    }
+                    else
                     {
                         oAvaliableContentServicesResponse.Services = new List<ContentServicesToSwitch>();
-                        if (EligibileContentServices != null && EligibileContentServices.Count > 0)
+                        PlanPrice _OgetPackagePrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = serviceIds, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, true, out resultCode);
+                        if (_OgetPackagePrice.Promotions.Count > 0)
                         {
-                            foreach (EligibileContentServices item in EligibileContentServices)
+                            List<int> serviceId = new List<int>();
+                            serviceId = _OgetPackagePrice.Promotions.Where(x => x.FreePlan?.IsOptional == true).Select(x => x.FreeServiceId).ToList();
+
+                            List<Service> _OGetServices = client.GetServices(new ServiceRequest { ServiceIds = serviceId, ProductCode = client.GetProductCode(regId) }, out resultCode);
+                            if (resultCode != null && resultCode.ErrorCode == "000")
                             {
-                                oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                                if (_OGetServices.Count() > 0)
                                 {
-                                    AlreadyStarted = item.IsSelected,
-                                    IsSelected = item.IsSelected,//item.Services.,
-                                    AlreadyUsed = false,
-                                    Duration = Convert.ToDecimal(item.PromotionBenefit.FreePlan.Duration),
-                                    GroupName = item.PromotionBenefit.Name,
-                                    Unit = item.PromotionBenefit.FreePlan.Unit.ToString(),
-                                    Type = item.PromotionBenefit.FreePlan.Type.ToString(),
-                                    ID = item.PromotionBenefit.FreePlan.ID,
-                                    Value = 0,
-                                    ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
-                                    Status = item.IsSelected ? "Active" : "NotActive",
-                                    PromotionCode = item.PromotionBenefit.PromotionId.ToString() + '_' + item.PromotionBenefit.PluginCode,
-                                });
+                                    List<Service> ContantService = _OGetServices.Where(x => x.ServiceCategory == eServiceCategory.Content).ToList();
+                                    if (ContantService.Count() > 0)
+                                    {
+                                        foreach (Service item in _OGetServices)
+                                        {
+                                            var _PromotionCode = _OgetPackagePrice.Promotions.FirstOrDefault(x => x.FreeServiceId == item.Id);
+                                            oAvaliableContentServicesResponse.Services.Add(new ContentServicesToSwitch()
+                                            {
+                                                AlreadyStarted = false,
+                                                IsSelected = false,//item.Services.,
+                                                AlreadyUsed = false,
+                                                Duration = Convert.ToDecimal(item.DurationInDays),
+                                                GroupName = item.Name,
+                                                Unit = item.Unit.ToString(),
+                                                Type = item.ServiceType.ToString(),
+                                                ID = item.Id,
+                                                Value = 0,
+                                                ChargingType = "Promotion",//item.PromotionBenefit.FreePlan.ChargingType.ToString(),
+                                                Status = "NotActive",
+                                                PromotionCode = _PromotionCode.PromotionId.ToString() + "_" + _PromotionCode.PluginCode
+                                            });
+
+                                        }
+                                    }
+
+                                   
+                                }
+
+
+                                UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                                if (userplan != null && !string.IsNullOrEmpty(userplan.PromotionIDs))
+                                {
+                                    List<string> promolist = userplan.PromotionIDs.ToStringList();
+
+                                    foreach (string promo in promolist)
+                                    {
+                                        if (promo != null)
+                                        {
+                                            string[] strList = promo.Split('_');
+
+                                            List<string> PromoDetailsList = new List<string>();
+
+                                            for (int i = 0; i < strList.Length; i++)
+                                            {
+                                                PromoDetailsList.Add(strList[i].Trim());
+                                            }
+
+                                            PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                            if (PromoDetailsList.Count > 1)
+                                                PluginCode = PromoDetailsList[1];
+
+                                            var selectedService = _OGetServices.FirstOrDefault(x => x.Name == PluginCode);
+                                            if (selectedService != null)
+                                            {
+                                                oAvaliableContentServicesResponse.Services.FirstOrDefault(x => x.ID == selectedService.Id).IsSelected = true;
+                                            }
+
+
+
+                                        }
+                                    }
+
+
+                                }
+
                             }
                         }
                         oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
+
                 }
+
             }
             else
             {

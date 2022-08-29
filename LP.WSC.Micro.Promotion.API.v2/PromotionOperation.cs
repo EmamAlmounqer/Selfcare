@@ -232,7 +232,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             {
                 if (MSISDN != null)
                 {
-                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial ));
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (BookedNumberDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
-                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null,null);
+                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null, null);
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     };
 
@@ -355,16 +355,19 @@ namespace LP.WSC.Micro.Promotion.API.v2
         {
             List<AvailableEventsPromotionResponse> Response = new List<AvailableEventsPromotionResponse>();
             ResponseCode responseCode;
+           
             if (ClientContext.Instance != null)
             {
-                if (EventName == "OpenDashboard")
+                WSCEntities db = new WSCEntities();
+                List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
+
+                if (availableEventsLookUps!=null &&  availableEventsLookUps.Count>0)
                 {
-                    int promoId = 16;
-                    string plugincode = "dashboard";
+                    
 
                     int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     //--------------------------------------Number Detail -------------------------------------------
-                    WSCEntities db = new WSCEntities();
+
                     MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
                     if (numberDetails == null)
@@ -373,24 +376,30 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         return Response;
                     }
                     //-----------------------------------------------------------------------------------------------
-                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+
+                    foreach (AvailableEventsLookUps Event in availableEventsLookUps)
                     {
-                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null,null);
 
-                        if (promo != null && promo.PromotionDTO != null)
+                        using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                         {
-                            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
-                            {
-                                Type = promo.PromotionDTO.Type,
-                                DTO = promo.PromotionDTO.Value,
-                                Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
-                            };
-                            Response.Add(AvEvents);
+                            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, null, null);
 
+                            if (promo != null && promo.PromotionDTO != null)
+                            {
+                                AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+                                {
+                                    Type = Event.Type,
+                                    DTO = promo.PromotionDTO.Value,
+                                    Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
+                                };
+                                Response.Add(AvEvents);
+
+                            }
                         }
-                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Response;
+
                     };
+                    ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
                 }
                 else
                 {
@@ -440,7 +449,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
                 using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
-                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+                                                                                                                                                                                                                                                                                                                                                                  // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
                 // -------------------------------------------Nobill call------------------------------------------------------------ -
                 DateTime toDateNobill = DateTime.Now;

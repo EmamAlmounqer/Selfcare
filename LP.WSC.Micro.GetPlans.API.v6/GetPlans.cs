@@ -2499,10 +2499,12 @@ namespace LP.WSC.Micro.GetPlans.API
                 var ServiceWith0sub = currents.CustomerServices.Where(y => y.SubscriptionServiceId == 0).GroupBy(p => p.CurrentServiceID).ToList();
                 if (ServiceWith0sub != null)
                 {
-                    foreach (var Service in ServiceWith0sub)
-                    {
-                        GroubServeses.Add(Service);
-                    }
+                    //foreach (var Service in ServiceWith0sub)
+                    //{
+                    //    GroubServeses.Add(Service);
+                    //}
+                    GroubServeses.AddRange(ServiceWith0sub);
+
                 }
                 GroubServeses = GroubServeses.ToList();
                 foreach (var group in GroubServeses)
@@ -2518,7 +2520,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (group.Any(x => x.PackCode != null))
                     {
                         List<int> serviceid;
-                        serviceid = group.Select(x => x.CurrentServiceID).ToList();
+                        serviceid = group.Select(x => x.CurrentServiceID ).ToList();
 
                         PredefinedPlanService = client1.GetPredefinedPlans(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ChannelID = 0, ServiceIds = serviceid, PackageTypeID = 7 }, out resultCode);
                     }

@@ -126,22 +126,25 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                     try
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                        Client.ClientCredentials.UserName.UserName = _activationUsername;
-                        Client.ClientCredentials.UserName.Password = _activationPassword;
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                        {
+                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                            Client.ClientCredentials.UserName.UserName = _activationUsername;
+                            Client.ClientCredentials.UserName.Password = _activationPassword;
+                        }
 
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
                         ////-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        //if (ChangeOwnerHistoryDetails != null)
-                        //{
-                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                        //    {
-                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                        //    }
-                        //}
+                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        if (ChangeOwnerHistoryDetails != null)
+                        {
+                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                            {
+                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                            }
+                        }
                         ////------------------------------------------------------------------------------------------------------------------------
                     }
                     catch
@@ -772,7 +775,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                 VerticaCommand command = DWHConnection.CreateCommand();
 
-               
+
 
                 command.CommandText = " SELECT num  AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE snapshotdate = @fromDateDWH AND num = @accountNumber";
                 command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));

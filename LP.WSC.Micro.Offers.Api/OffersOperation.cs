@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                     //Esim ESIM_DOUBLE_DATA Data  check
-                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24))
+                    if (OffersList.Any(x => x.PreRequisite=="ESIM"))
                     {
 
 
