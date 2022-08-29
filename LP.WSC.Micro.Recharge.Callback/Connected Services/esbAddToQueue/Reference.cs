@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.Termination.API.esbAddToQueue {
+namespace LP.WSC.Micro.Recharge.Callback.esbAddToQueue {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -35,12 +35,12 @@ namespace LP.WSC.Micro.Termination.API.esbAddToQueue {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ICSesbAddToQueueChannel : LP.WSC.Micro.Termination.API.esbAddToQueue.ICSesbAddToQueue, System.ServiceModel.IClientChannel {
+    public interface ICSesbAddToQueueChannel : LP.WSC.Micro.Recharge.Callback.esbAddToQueue.ICSesbAddToQueue, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class CSesbAddToQueueClient : System.ServiceModel.ClientBase<LP.WSC.Micro.Termination.API.esbAddToQueue.ICSesbAddToQueue>, LP.WSC.Micro.Termination.API.esbAddToQueue.ICSesbAddToQueue {
+    public partial class CSesbAddToQueueClient : System.ServiceModel.ClientBase<LP.WSC.Micro.Recharge.Callback.esbAddToQueue.ICSesbAddToQueue>, LP.WSC.Micro.Recharge.Callback.esbAddToQueue.ICSesbAddToQueue {
         
         public CSesbAddToQueueClient() {
         }

@@ -56,6 +56,12 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         private bool IsApplicableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsIncludedWithOtherPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -233,6 +239,32 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsAppliedPromotionWithSameServiceType {
+            get {
+                return this.IsAppliedPromotionWithSameServiceTypeField;
+            }
+            set {
+                if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
+                    this.IsAppliedPromotionWithSameServiceTypeField = value;
+                    this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsIncludedWithOtherPromotion {
+            get {
+                return this.IsIncludedWithOtherPromotionField;
+            }
+            set {
+                if ((this.IsIncludedWithOtherPromotionField.Equals(value) != true)) {
+                    this.IsIncludedWithOtherPromotionField = value;
+                    this.RaisePropertyChanged("IsIncludedWithOtherPromotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int LastRenewalFreeServiceId {
             get {
                 return this.LastRenewalFreeServiceIdField;
@@ -383,6 +415,9 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromotionClassField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionDurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -396,6 +431,9 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueV2Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal WorthField;
@@ -528,6 +566,19 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromotionClass {
+            get {
+                return this.PromotionClassField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionClassField, value) != true)) {
+                    this.PromotionClassField = value;
+                    this.RaisePropertyChanged("PromotionClass");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionDuration {
             get {
                 return this.PromotionDurationField;
@@ -588,6 +639,19 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
                 if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
                     this.WalletTopupTriggerValueField = value;
                     this.RaisePropertyChanged("WalletTopupTriggerValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValueV2 {
+            get {
+                return this.WalletTopupTriggerValueV2Field;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueV2Field.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueV2Field = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValueV2");
                 }
             }
         }
@@ -763,6 +827,9 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomCounterConfigField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -781,6 +848,19 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomCounterConfig {
+            get {
+                return this.CustomCounterConfigField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomCounterConfigField, value) != true)) {
+                    this.CustomCounterConfigField = value;
+                    this.RaisePropertyChanged("CustomCounterConfig");
+                }
             }
         }
         
@@ -1368,6 +1448,22 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails> GetPromotionDetailsByCustomerAsync(int productCode, int promotionId, string pluginCode, string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails[] GetPromotionEligibilityDetails(int productCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetails", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionEligibilityDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails[]> GetPromotionEligibilityDetailsAsync(int productCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails GetPromotionDetailsWithFilters(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFilters", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsWithFiltersResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails> GetPromotionDetailsWithFiltersAsync(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1443,6 +1539,22 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails> GetPromotionDetailsByCustomerAsync(int productCode, int promotionId, string pluginCode, string msisdn) {
             return base.Channel.GetPromotionDetailsByCustomerAsync(productCode, promotionId, pluginCode, msisdn);
+        }
+        
+        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails[] GetPromotionEligibilityDetails(int productCode, int promotionId) {
+            return base.Channel.GetPromotionEligibilityDetails(productCode, promotionId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails[]> GetPromotionEligibilityDetailsAsync(int productCode, int promotionId) {
+            return base.Channel.GetPromotionEligibilityDetailsAsync(productCode, promotionId);
+        }
+        
+        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails GetPromotionDetailsWithFilters(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.GetPromotionDetailsWithFilters(productCode, promotionId, promotionDetails);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails> GetPromotionDetailsWithFiltersAsync(int productCode, int promotionId, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.GetPromotionDetailsWithFiltersAsync(productCode, promotionId, promotionDetails);
         }
     }
 }
