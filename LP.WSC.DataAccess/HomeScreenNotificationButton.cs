@@ -28,8 +28,8 @@ namespace LP.WSC.DataAccess
         public string ActionParams { get; set; }
         public string ActionParamsMapID { get; set; }
     
-        public virtual RegistrationHomeScreenNotification RegistrationHomeScreenNotification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ActionParamsMap> ActionParamsMap { get; set; }
+        public virtual RegistrationHomeScreenNotification RegistrationHomeScreenNotification { get; set; }
     }
 }

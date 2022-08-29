@@ -2886,7 +2886,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7284")]
         SubscriptionTypeIsNotVirginDigital,
 
-   
+        [Description("The selected plan not available under the selected product")]
+        [WSCEnumAttribute("-7285")]
+        TheSelectedplannotAvailableUnderTheSelectedProduct,
 
 
     }

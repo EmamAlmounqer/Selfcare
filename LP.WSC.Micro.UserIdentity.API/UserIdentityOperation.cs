@@ -420,6 +420,9 @@ namespace LP.WSC.Micro.UserIdentity.API
                         case (int)IdType.GCCId:
                             IDTypeValue = "G";
                             break;
+                        case (int)IdType.Bedon:
+                            IDTypeValue = "B";
+                            break;
                     }
 
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);

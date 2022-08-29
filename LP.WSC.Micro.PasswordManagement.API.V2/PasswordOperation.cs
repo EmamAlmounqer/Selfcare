@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     {
                         MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
                     }
-                    Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                    Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && ((x.BookingStatus == 1 && x.ReservationStatus == 3) || (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)));
                     if (MSISDNEmail == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -218,8 +218,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 {
                     if (string.IsNullOrWhiteSpace(code))
                     {
-                        if (ClientContext.Instance["Email"] == _MSISDNOrEmail)
-                        {
+                        //if (Convert.ToInt32(ClientContext.Instance["RegId"]) == registration.ID)
+                        //{
                             if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                             {
                                 bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
@@ -256,11 +256,12 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                     return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
                                 }
                             }
-                        }
-                        else
-                        {
-                            return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-                        }
+                        //}
+
+                        //else
+                        //{
+                        //    return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        //}
                     }
                     else
                     {
@@ -286,7 +287,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
                                         if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
                                         {
-                                            Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                            Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit) || (p.ReservationStatus == (int)ReservationType.commitToChangeNumber || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                                             if (bookedNumber != null)
                                             {
                                                 HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
@@ -700,7 +701,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         {
                             MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
                         }
-                        MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                        MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && ((x.BookingStatus == 1 && x.ReservationStatus == 3) || (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)));
                         if (MSISDNEmail == null)
                         {
                             return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -716,7 +717,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     string verficationCode = string.Empty;
                     ResponseResult Response = new ResponseResult();
 
-                    
+
                     var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
                     //// Extra Check 
                     //if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
@@ -729,7 +730,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     //    }
                     //}
                     Booked_Numbers PrimaryNumber = null;
-                    if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && (x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true) || (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     if (PrimaryNumber == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
