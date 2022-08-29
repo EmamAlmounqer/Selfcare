@@ -84,6 +84,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+            if (responseCode == 10)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.TheSelectedplannotAvailableUnderTheSelectedProduct].Result;
+                return Response;
+            }
             else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;

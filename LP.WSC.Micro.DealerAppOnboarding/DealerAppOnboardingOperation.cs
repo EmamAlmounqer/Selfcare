@@ -739,7 +739,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 if (UserRegistration != null)
                 {
 
-                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserRegistration.ID && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 /*&& x.BookingStatus == 0*/)) && x.BookingExpiryDate > DateTime.Now);
+                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserRegistration.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingStatus == 0*/)) && x.BookingExpiryDate > DateTime.Now);
                     if (UserBookedNumber == null)
                     {
                         UserBookedNumber = new Booked_Numbers();

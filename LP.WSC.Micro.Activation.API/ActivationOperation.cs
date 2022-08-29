@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.Activation.API
                     string strListOfPlanIds;
                     UserSelectedPlan UserPlan = new UserSelectedPlan();
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus == 0)) && x.BookingExpiryDate > DateTime.Now);
+                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)) && x.BookingExpiryDate > DateTime.Now);
                     if (UserBookedNumber == null)
                     {
                         UserBookedNumber = new Booked_Numbers();
@@ -348,7 +348,7 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
                         if (userplanIds == null || userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2")
                             GetSIMResult.IsQSA = false;
-                        else GetSIMResult.IsQSA = usereSimDetails.IsQSA ;
+                        else GetSIMResult.IsQSA = usereSimDetails.IsQSA;
 
                         if (usereSimDetails.IsESIM == true)
                         {
@@ -936,11 +936,12 @@ namespace LP.WSC.Micro.Activation.API
                                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                         {
 
-                                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials"))) { 
-                                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                                            client.ClientCredentials.UserName.UserName = _activationUsername;
-                                            client.ClientCredentials.UserName.Password = _activationPassword;
+                                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                            {
+                                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                                client.ClientCredentials.UserName.UserName = _activationUsername;
+                                                client.ClientCredentials.UserName.Password = _activationPassword;
                                             }
 
 
@@ -1534,7 +1535,7 @@ namespace LP.WSC.Micro.Activation.API
                                     }
                                     else
                                     {
-                                        if ((ifUserHadServicePaymentId.PromotionId != null && ifUserHadServicePaymentId.PromotionId != 0 ) || ifUserHadServicePaymentId.IsPlanPaid)
+                                        if ((ifUserHadServicePaymentId.PromotionId != null && ifUserHadServicePaymentId.PromotionId != 0) || ifUserHadServicePaymentId.IsPlanPaid)
                                         {
                                             isPlansPaid = true;
                                         }

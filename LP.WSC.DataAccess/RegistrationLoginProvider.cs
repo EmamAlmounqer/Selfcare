@@ -27,8 +27,8 @@ namespace LP.WSC.DataAccess
         public Nullable<byte> Status { get; set; }
     
         public virtual LoginProvider LoginProvider { get; set; }
+        public virtual Registration Registration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationLoginProviderDetails> RegistrationLoginProviderDetails { get; set; }
-        public virtual Registration Registration { get; set; }
     }
 }
