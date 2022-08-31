@@ -1852,7 +1852,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //}
                     bool hasSimReplacement = number.SimReplacement != null && number.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
-                    string PAYID = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PAYID : "";
+                    string PAYID = "";
+                    int nPaymentId = 0;
+                    if (hasSimReplacement)
+                    {
+                        var ServesPayment = context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId);
+                        PAYID = ServesPayment != null ? ServesPayment.PAYID : "";
+                        nPaymentId = ServesPayment != null ? Convert.ToInt32(ServesPayment.PaymentTransactionId) : 0;
+                    }
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -1888,7 +1895,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         //IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
                         eNETTransactionCode = eNETTransactionCode,
-                        HasLostSIM = hasLostSIM || hasSimReplacement
+                        HasLostSIM = hasLostSIM || hasSimReplacement,
+                        PaymentId = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? Convert.ToInt32(context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PaymentTransactionId) : 0
+
 
                     };
 
@@ -1990,7 +1999,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     }
                     bool hasSimReplacement = access.Booked_Numbers.SimReplacement != null && access.Booked_Numbers.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == access.Booked_Numbers.ID && x.IsReplaced != true);
-                    string PAYID = hasSimReplacement && access.Booked_Numbers.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId).PAYID : "";
+                    string PAYID = "";
+                    int nPaymentId = 0;
+                    if (hasSimReplacement)
+                    {
+                        var ServesPayment = context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId);
+                        PAYID = ServesPayment != null ? ServesPayment.PAYID : "";
+                        nPaymentId = ServesPayment != null ? Convert.ToInt32(ServesPayment.PaymentTransactionId) : 0;
+                    }
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -2025,7 +2041,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
                         IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                         PromotedESIM = true,
-                        HasLostSIM = hasLostSIM || hasSimReplacement
+                        HasLostSIM = hasLostSIM || hasSimReplacement,
+                        PaymentId = nPaymentId
                     };
                     if (bookedNumber.IsEsim)
                     {
