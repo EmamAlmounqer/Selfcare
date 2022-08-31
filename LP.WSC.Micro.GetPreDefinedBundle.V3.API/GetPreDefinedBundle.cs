@@ -458,6 +458,21 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
+                    //POPlanServices POclient = new POPlanServices();
+                    //var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+
+                    //string _simType = "both";
+                    //var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                    //if (eligiblityrules != null)
+                    //{
+                    //    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    //    if (_simType == "ESim,physicalSim")
+                    //        _simType = "both";
+                    //}
+
+
+
+
 
                     foreach (PredefinedPlan service in PredefinedPlanService)
                     {
@@ -495,7 +510,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                         if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
                         {
-                            
+
                             service.PlanPrice.Promotions.ForEach(p =>
                             {
                                 if (p.PromotionDTO != null)
@@ -512,7 +527,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 }
                             });
 
+                            if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
+                                Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = "36_Multi3M50Discount";
+
                         }
+
+
+
 
 
                         getPreDefinedBundlesResponse.PreDefinedBundle.Add(
@@ -526,7 +547,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
                             DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
-                            DiscountValue =  service.PlanPrice.PromotionDiscountAmount,
+                            DiscountValue = service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
@@ -534,9 +555,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             Promotions = Promotion,
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
-                            MonthlyNetCost= service.PlanPrice.MonthlyNetCost,
-
-
+                            MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
+                            //simType = _simType
 
                         });
                     }
@@ -583,9 +603,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 }
 
-                
 
-                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && PredefinedPlanService!=null)
+
+                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && PredefinedPlanService != null)
                 {
 
 

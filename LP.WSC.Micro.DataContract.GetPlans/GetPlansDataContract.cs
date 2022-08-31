@@ -114,6 +114,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool? isEligible { get; set; }
+        [DataMember]
+        public string simType { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -859,6 +861,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
         public decimal MonthlyNetCost { get; set; }
+
+        [DataMember]
+        public string simType { get; set; }
 
     }
 

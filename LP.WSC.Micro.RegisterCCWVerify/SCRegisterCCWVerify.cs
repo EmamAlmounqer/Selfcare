@@ -380,11 +380,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             }
         }
 
-        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
+        public PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "orderID", orderID } };
-            PaymentTransactionByOrderIDResult returnParam = new PaymentTransactionByOrderIDResult();
+            PaymentTransactionByOrderIDResultForCreditCard returnParam = new PaymentTransactionByOrderIDResultForCreditCard();
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try

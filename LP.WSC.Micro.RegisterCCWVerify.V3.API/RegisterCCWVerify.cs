@@ -549,14 +549,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                                 var amount = payment.Amount;
                                                 if (amount > 0)
                                                 {
-                                                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                                                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                                    //string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                    //var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
 
-                                                    Dictionary<string, string> dict = new Dictionary<string, string>();
-                                                    foreach (var item in prefixesList)
-                                                    {
-                                                        dict.Add(item[0], item[1]);
-                                                    }
+                                                    //Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                    //foreach (var item in prefixesList)
+                                                    //{
+                                                    //    dict.Add(item[0], item[1]);
+                                                    //}
 
                                                     string MSISDNWithoutCountry = number.BookedNumber;
 
@@ -566,7 +566,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                                     }
 
                                                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);//.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
 
                                                     eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
                                                     if (accountVerification.MobileType == "PostPaid")

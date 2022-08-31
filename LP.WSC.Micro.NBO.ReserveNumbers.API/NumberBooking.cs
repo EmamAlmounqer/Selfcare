@@ -439,10 +439,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
+            if (productList.Count > 1)
+                booked_numbers.ProductCode = productList?.FirstOrDefault().ProductCode.ToString();//"1";
+            else
+                booked_numbers.ProductCode = "1";
 
             //--------------Check If A canceld Or expired Paied For the Customer ----------------------
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y=>y.ReservationTime).FirstOrDefault();
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
             {
                 //if (paidNumber.IsMNP)
@@ -487,17 +490,17 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 //}
                 //else
                 //{
-                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
-                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+                booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
 
-                    VanityLevels vanitylevels = new VanityLevels();
+                VanityLevels vanitylevels = new VanityLevels();
 
-                    string commitPeriod = "";
-                    commitPeriod = vanityDetails.CommitPeriod;
-                    booked_numbers.CommitReservationTime = DateTime.Now;
-                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                    booked_numbers.BookingExpiryDate = commitexpiryDate;
-                    booked_numbers.ProductCode = paidNumber.ProductCode;
+                string commitPeriod = "";
+                commitPeriod = vanityDetails.CommitPeriod;
+                booked_numbers.CommitReservationTime = DateTime.Now;
+                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                booked_numbers.BookingExpiryDate = commitexpiryDate;
+                booked_numbers.ProductCode = paidNumber.ProductCode;
                 //}
 
             }
@@ -512,7 +515,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
             }
-            else if(UserRegistration.ProductCode != booked_numbers.ProductCode)
+            else if (UserRegistration.ProductCode != booked_numbers.ProductCode)
             {
                 UserRegistration.ProductCode = booked_numbers.ProductCode;
             }
@@ -533,7 +536,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (SavedPlan.ProductCode != null)
                 {
                     UserRegistration.ProductCode = SavedPlan.ProductCode;
-                    booked_numbers.ProductCode= SavedPlan.ProductCode;
+                    booked_numbers.ProductCode = SavedPlan.ProductCode;
                 }
                 if (SavedPlan.IsPlanPaid)
                 {

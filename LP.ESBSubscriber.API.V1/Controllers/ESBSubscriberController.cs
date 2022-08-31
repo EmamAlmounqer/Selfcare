@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Web.Http;
 using System.Text;
 using LP.PaymentManagement.DataContracts;
-using System;
 using System.ServiceModel;
 using LP.WSC.DataAccess;
 using System.Diagnostics;

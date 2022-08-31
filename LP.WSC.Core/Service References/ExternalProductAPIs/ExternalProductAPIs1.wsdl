@@ -148,6 +148,12 @@
   <wsdl:message name="IExternalProductAPIs_GetTransferDenominiations_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetTransferDenominiationsResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetPromotionRulesList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionRulesList" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetPromotionRulesList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionRulesListResponse" />
+  </wsdl:message>
   <wsdl:portType name="IExternalProductAPIs">
     <wsdl:operation name="GetActiveProducts">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetActiveProducts" message="tns:IExternalProductAPIs_GetActiveProducts_InputMessage" />
@@ -236,6 +242,10 @@
     <wsdl:operation name="GetTransferDenominiations">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetTransferDenominiations" message="tns:IExternalProductAPIs_GetTransferDenominiations_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetTransferDenominiationsResponse" message="tns:IExternalProductAPIs_GetTransferDenominiations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionRulesList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesList" message="tns:IExternalProductAPIs_GetPromotionRulesList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesListResponse" message="tns:IExternalProductAPIs_GetPromotionRulesList_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IExternalProductAPIs" type="tns:IExternalProductAPIs">
@@ -432,6 +442,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetTransferDenominiations">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetTransferDenominiations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionRulesList">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesList" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

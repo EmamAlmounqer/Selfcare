@@ -336,9 +336,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         }
 
 
-        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
+        public PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID)
         {
-            PaymentTransactionByOrderIDResult Response = new PaymentTransactionByOrderIDResult();
+            PaymentTransactionByOrderIDResultForCreditCard Response = new PaymentTransactionByOrderIDResultForCreditCard();
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {

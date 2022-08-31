@@ -8688,6 +8688,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.NextCycleShareAction NextCycleShareActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime RemovedDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8744,6 +8747,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.NextCycleShareActionField, value) != true)) {
                     this.NextCycleShareActionField = value;
                     this.RaisePropertyChanged("NextCycleShareAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Reason {
+            get {
+                return this.ReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReasonField, value) != true)) {
+                    this.ReasonField = value;
+                    this.RaisePropertyChanged("Reason");
                 }
             }
         }

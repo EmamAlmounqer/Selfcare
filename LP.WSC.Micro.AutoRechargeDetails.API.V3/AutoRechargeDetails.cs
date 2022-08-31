@@ -777,7 +777,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                                 var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                                 string comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                                int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                                int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                                 if (accountAdjustment == 0)
                                                 {
                                                     obj.IsServiceDelivered = true;

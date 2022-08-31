@@ -1702,6 +1702,7 @@
       <xs:element minOccurs="0" name="Limit" type="xs:decimal" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NextCycleShareAction" nillable="true" type="tns:NextCycleShareAction" />
+      <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RemovedDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Type" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
