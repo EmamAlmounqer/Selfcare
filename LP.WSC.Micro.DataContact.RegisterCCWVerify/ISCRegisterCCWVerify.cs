@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [OperationContract]
         CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse);
         [OperationContract]
-        PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID);
+        PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID);
         [OperationContract]
         booleanResult RemoveCreditCard();
 
@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "CheckPaymentStatusWithConfirmRegisterCC?orderID={orderID}")]
-        PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID);
+        PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

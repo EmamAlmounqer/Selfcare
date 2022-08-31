@@ -1428,6 +1428,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsOnDemandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.ExternalProductAPIs.Plugin PluginField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1483,6 +1486,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.IdField.Equals(value) != true)) {
                     this.IdField = value;
                     this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsOnDemand {
+            get {
+                return this.IsOnDemandField;
+            }
+            set {
+                if ((this.IsOnDemandField.Equals(value) != true)) {
+                    this.IsOnDemandField = value;
+                    this.RaisePropertyChanged("IsOnDemand");
                 }
             }
         }
@@ -2404,6 +2420,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int ServiceCategoryIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool SkipRemoveOnRenewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -2620,6 +2639,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ServiceCategoryIdField.Equals(value) != true)) {
                     this.ServiceCategoryIdField = value;
                     this.RaisePropertyChanged("ServiceCategoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool SkipRemoveOnRenew {
+            get {
+                return this.SkipRemoveOnRenewField;
+            }
+            set {
+                if ((this.SkipRemoveOnRenewField.Equals(value) != true)) {
+                    this.SkipRemoveOnRenewField = value;
+                    this.RaisePropertyChanged("SkipRemoveOnRenew");
                 }
             }
         }
@@ -3454,10 +3486,10 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         Promotion = 2,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Loyalty = 3,
+        AddOnServices = 3,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        AddOnServices = 4,
+        Loyalty = 4,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3938,6 +3970,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private bool AllowMultipleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ConsiderNobillInitialBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4022,7 +4057,13 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private decimal ServiceCostVATExcField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceFrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceINStructureIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> ServiceRulesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceTypeField;
@@ -4117,6 +4158,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.AllowMultipleField.Equals(value) != true)) {
                     this.AllowMultipleField = value;
                     this.RaisePropertyChanged("AllowMultiple");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ConsiderNobillInitialBalance {
+            get {
+                return this.ConsiderNobillInitialBalanceField;
+            }
+            set {
+                if ((this.ConsiderNobillInitialBalanceField.Equals(value) != true)) {
+                    this.ConsiderNobillInitialBalanceField = value;
+                    this.RaisePropertyChanged("ConsiderNobillInitialBalance");
                 }
             }
         }
@@ -4486,6 +4540,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceFrequency {
+            get {
+                return this.ServiceFrequencyField;
+            }
+            set {
+                if ((this.ServiceFrequencyField.Equals(value) != true)) {
+                    this.ServiceFrequencyField = value;
+                    this.RaisePropertyChanged("ServiceFrequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int ServiceINStructureId {
             get {
                 return this.ServiceINStructureIdField;
@@ -4494,6 +4561,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ServiceINStructureIdField.Equals(value) != true)) {
                     this.ServiceINStructureIdField = value;
                     this.RaisePropertyChanged("ServiceINStructureId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> ServiceRules {
+            get {
+                return this.ServiceRulesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceRulesField, value) != true)) {
+                    this.ServiceRulesField = value;
+                    this.RaisePropertyChanged("ServiceRules");
                 }
             }
         }
@@ -5796,6 +5876,30 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMS_INT_OFF_PEAK = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CallBarring = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CarbonFootprint = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OSN = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UFC = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Discovery = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BluTV = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_FLEXI = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_CAPPED = 30,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -6800,6 +6904,244 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionRules", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class PromotionRules : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool EnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LastModificationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.ExternalProductAPIs.PromotionRulesData RulesDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CreationDate {
+            get {
+                return this.CreationDateField;
+            }
+            set {
+                if ((this.CreationDateField.Equals(value) != true)) {
+                    this.CreationDateField = value;
+                    this.RaisePropertyChanged("CreationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Enabled {
+            get {
+                return this.EnabledField;
+            }
+            set {
+                if ((this.EnabledField.Equals(value) != true)) {
+                    this.EnabledField = value;
+                    this.RaisePropertyChanged("Enabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> LastModificationDate {
+            get {
+                return this.LastModificationDateField;
+            }
+            set {
+                if ((this.LastModificationDateField.Equals(value) != true)) {
+                    this.LastModificationDateField = value;
+                    this.RaisePropertyChanged("LastModificationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.ExternalProductAPIs.PromotionRulesData RulesData {
+            get {
+                return this.RulesDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RulesDataField, value) != true)) {
+                    this.RulesDataField = value;
+                    this.RaisePropertyChanged("RulesData");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionRulesData", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class PromotionRulesData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance> PluginInstancesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> PromotionRulesParamsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.ExternalProductAPIs.RuleType RuleTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance> PluginInstances {
+            get {
+                return this.PluginInstancesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginInstancesField, value) != true)) {
+                    this.PluginInstancesField = value;
+                    this.RaisePropertyChanged("PluginInstances");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> PromotionRulesParams {
+            get {
+                return this.PromotionRulesParamsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionRulesParamsField, value) != true)) {
+                    this.PromotionRulesParamsField = value;
+                    this.RaisePropertyChanged("PromotionRulesParams");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.ExternalProductAPIs.RuleType RuleType {
+            get {
+                return this.RuleTypeField;
+            }
+            set {
+                if ((this.RuleTypeField.Equals(value) != true)) {
+                    this.RuleTypeField = value;
+                    this.RaisePropertyChanged("RuleType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RuleType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    public enum RuleType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        None = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MutalExclusive = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SameType = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PrerferOption = 3,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ExternalProductAPIs.IExternalProductAPIs")]
     public interface IExternalProductAPIs {
@@ -6935,6 +7277,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetTransferDenominiations", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetTransferDenominiationsResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.TransferDenominiation>> GetTransferDenominiationsAsync(int productCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesList", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesListResponse")]
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PromotionRules> GetPromotionRulesList(int productCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesList", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetPromotionRulesListResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PromotionRules>> GetPromotionRulesListAsync(int productCode);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -7138,6 +7486,14 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.TransferDenominiation>> GetTransferDenominiationsAsync(int productCode) {
             return base.Channel.GetTransferDenominiationsAsync(productCode);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PromotionRules> GetPromotionRulesList(int productCode) {
+            return base.Channel.GetPromotionRulesList(productCode);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PromotionRules>> GetPromotionRulesListAsync(int productCode) {
+            return base.Channel.GetPromotionRulesListAsync(productCode);
         }
     }
 }

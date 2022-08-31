@@ -9,9 +9,7 @@ using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
-using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RegisterCCWVerify.API;
-using LP.WSC.Micro.PaymentManagement.API;
 
 namespace LP.ESBSubscriber
 {

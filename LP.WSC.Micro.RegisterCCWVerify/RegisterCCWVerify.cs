@@ -1080,7 +1080,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         }
 
 
-        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID, int regId)
+        public PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID, int regId)
         {
             int responseCode = 8;
             using (WSCEntities db = new WSCEntities())
@@ -1101,7 +1101,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderID, ePaymentStatus.COMPLETED, out responseCode);
                         }
                         HttpClientContext.Add("ResponseCode", responseCode.ToString());
-                        return new PaymentTransactionByOrderIDResult
+                        return new PaymentTransactionByOrderIDResultForCreditCard
                         {
                             Response = (new ValidationMsg())[ResponseCode.Success].Result,
                             PaymentStatus = Convert.ToInt32(Core.Utilites.PaymentStatus.PaymentConfirmed),
@@ -1110,7 +1110,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     else
                     {
-                        return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result };
+                        return new PaymentTransactionByOrderIDResultForCreditCard { Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result };
                     }
                 }
                 else
@@ -1119,7 +1119,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     if (paymentTransactionsByOrderID.Count > 0)
                     {
                         var paymentTransaction = paymentTransactionsByOrderID.FirstOrDefault();
-                        return new PaymentTransactionByOrderIDResult
+                        return new PaymentTransactionByOrderIDResultForCreditCard
                         {
                             Response = (new ValidationMsg())[ResponseCode.Success].Result,
                             PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
@@ -1128,7 +1128,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     else
                     {
-                        return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+                        return new PaymentTransactionByOrderIDResultForCreditCard { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
                     }
                 }
             }

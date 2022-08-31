@@ -2106,6 +2106,17 @@ namespace LP.WSC.Micro.GetPlans.API
             ListIDs = ListIDs.Distinct().ToList();
             using (WSCEntities db = new WSCEntities())
             {
+                POPlanServices POclient = new POPlanServices();
+                var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+
+                string _simType = "both";
+                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                if (eligiblityrules != null)
+                {
+                    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    if (_simType == "ESim,physicalSim")
+                        _simType = "both";
+                }
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -2259,6 +2270,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             purchasablePlan.Commitment = 1;
                             purchasablePlan.isEligible = service.IsEnabled;
+                            purchasablePlan.simType = _simType;
 
                             plans.Add(purchasablePlan);
                         }
@@ -2332,7 +2344,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost,simType = _simType };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 

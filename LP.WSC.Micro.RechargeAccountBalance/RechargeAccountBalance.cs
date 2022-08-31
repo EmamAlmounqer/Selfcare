@@ -358,7 +358,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, paymentresponse.OrderId/* Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
                                     if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -494,7 +494,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 {
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
-                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), /*Guid.NewGuid().ToString()*/orderID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
                                     if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))

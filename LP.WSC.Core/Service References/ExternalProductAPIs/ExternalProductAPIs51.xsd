@@ -296,4 +296,18 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetPromotionRulesList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPromotionRulesListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetPromotionRulesListResult" nillable="true" type="q28:ArrayOfPromotionRules" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>
