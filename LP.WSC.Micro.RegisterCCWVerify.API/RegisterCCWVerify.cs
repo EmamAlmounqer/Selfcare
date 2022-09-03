@@ -3314,7 +3314,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ////----------------------------------------------------------------------------------------------------------
                     //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     if (number != null)
                     {
                         initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
@@ -3692,7 +3692,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
 
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     if (number != null)
                     {
                         initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));

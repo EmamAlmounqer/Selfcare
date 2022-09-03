@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
 
-                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
 
@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         if (booked_numbers != null && !paymentProcessed)
                         {
                             #region ----------------- if reservation status is initial ------------------
-                            if (booked_numbers.ReservationStatus == resType)
+                            if (booked_numbers.ReservationStatus == resType || booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                             {
                                 #region ----------------- if number is free committed directly --------------------
                                 Commit(booked_numbers, db, out MSISDN);
@@ -363,7 +363,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             DateTime commitexpiryDate = Intervalfun(commitPeriod);
             booked_numbers.CommitReservationTime = DateTime.Now;
             booked_numbers.BookingStatus = 0;
-            booked_numbers.ReservationStatus = (int)ReservationType.commit;
+            booked_numbers.ReservationStatus = booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? (int)ReservationType.commitToChangeNumber : (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             string Language = HttpClientContext.Get("Lang");
             string data = null;

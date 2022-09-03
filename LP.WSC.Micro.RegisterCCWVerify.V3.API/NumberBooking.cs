@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
 
-                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
 
