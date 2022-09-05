@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.Product.API
                         eSim = db.ESimDetails.FirstOrDefault(x => x.RegID == regId);
                         if(eSim != null && Convert.ToInt32(eSim.IsValid) == 1)
                         {
-                            SimType = (Convert.ToInt32(eSim.IsESIM) == 1) ? "esim " : "sim";
+                            SimType = (Convert.ToInt32(eSim.IsESIM) == 1) ? "esim" : "sim";
                         }
                         else
                         {
@@ -444,13 +444,15 @@ namespace LP.WSC.Micro.Product.API
                 Customer.ExtraData.Add("Process", Process);
                 Customer.ExtraData.Add("SimType", SimType);
                 Customer.ExtraData.Add("Brand", Brand);
-                Customer.ExtraData.Add("DeviceId", DeviceId);
 
                 List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(Customer);
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)
                     {
+                        Dictionary<string, string> EligiblityRulesValues = new Dictionary<string, string>();
+                        string EligiblityRules = "";
+
                         ProductResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
@@ -468,8 +470,37 @@ namespace LP.WSC.Micro.Product.API
                             ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                             CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
                             CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value),
-                            SimType = product.Name??product.Name??"both"
                         };
+
+                        if(product.ProductAttributes.Any(x => x.Key.ToLower() == "eligiblityrules"))
+                        {
+                            EligiblityRules = product.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                        }
+
+                        if(EligiblityRules != "")
+                        {
+                            foreach (var item in EligiblityRules.Split(new[] { '{', '}' })) {
+                                if(item != "")
+                                {
+                                    var values = item.Split(':');
+                                    EligiblityRulesValues.Add(values[0].Trim('\"'), values[1].Trim('\"'));
+                                }
+                            }
+                            if (EligiblityRulesValues.Any(x => x.Key.ToLower() == "simtype"))
+                            {
+                                if (EligiblityRulesValues["SimType"].ToLower() == "physicalsim" || EligiblityRulesValues["SimType"].ToLower() == "esim")
+                                {
+                                    ProductResult.SimType = EligiblityRulesValues["SimType"];
+                                }
+                                else { ProductResult.SimType = "both"; }
+                            }
+                            else { ProductResult.SimType = "both"; }
+                        }
+                        else
+                        {
+                            ProductResult.SimType = "both";
+                        }
+
                         foreach (var item in product.ProductPaymentMethods)
                         {
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });

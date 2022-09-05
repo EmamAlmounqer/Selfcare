@@ -1605,12 +1605,12 @@ namespace LP.WSC.Micro.Login.API
                 else
                     process = "Virgin";
                 POPlanServices client = new POPlanServices();
-                List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
 
                 Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                 dicSelectorConfig["Brand"] = process;
 
-                productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                 if (user == null)
                 {
 
@@ -1622,7 +1622,7 @@ namespace LP.WSC.Micro.Login.API
                         IsActive = true,
                         ChannelID = ChannelID,
                         DeviceId = deviceId,
-                        ProductCode = productList.FirstOrDefault().ProductCode.ToString()
+                        ProductCode = product.ProductCode.ToString()
                     };
                     db.Registration.Add(user);
                     db.SaveChanges();
@@ -1636,7 +1636,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null) user.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                    if (user.ProductCode == null) user.ProductCode = product.ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

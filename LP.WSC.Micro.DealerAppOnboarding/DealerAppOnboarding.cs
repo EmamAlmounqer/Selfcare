@@ -1592,8 +1592,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     if (bookednumber == null)
                     {
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
                         var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumber", null, email);
                         if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                         {
@@ -1616,7 +1616,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 RandomNumbers.UserIP = "10.10.10.10";
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
-                                RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                RandomNumbers.ProductCode = product.ProductCode.ToString();
                                 RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
@@ -2228,8 +2228,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 }
             }
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
             //vanity change 
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
@@ -2248,7 +2248,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
+            booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
             //if (productList.FirstOrDefault().ProductCode.ToString() == "7")
             //    booked_numbers.ServicePaymentId = 7138;
 
@@ -2301,7 +2301,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
                 {
-                    int productCode = productList.FirstOrDefault().ProductCode;
+                    int productCode = product.ProductCode;
                     PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
                     if (promotionDetails.PromotionBenefit.RenewablePackage != null)
                     {
@@ -3487,10 +3487,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         }
 
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                         Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                         dicSelectorConfig["OnBoardingSubflowName"] = process;
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
                         if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
@@ -3528,7 +3528,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                             ReservationStatus = (int)ReservationType.initial,
                                             BookingExpiryDate = InitialexpiryDate,
                                             UserIP = (string)HttpClientContext.Get("UserIP"),
-                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                            ProductCode = product.ProductCode.ToString(),
                                             VanityLevelId = 0,
                                             MNPContactNumber = contactNumber,
                                             ReservationTime = DateTime.Now,
@@ -4558,8 +4558,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     if (bookednumber != null)
                     {
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
 
                         DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
@@ -4576,7 +4576,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         RandomNumbers.UserIP = "10.10.10.10";
                         RandomNumbers.VanityLevelId = bookednumber.VanityLevelId;
                         RandomNumbers.Language = "en";
-                        RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        RandomNumbers.ProductCode = product.ProductCode.ToString();
                         RandomNumbers.IsPrimary = true;
                         db.Booked_Numbers.Add(RandomNumbers);
                         db.SaveChanges();

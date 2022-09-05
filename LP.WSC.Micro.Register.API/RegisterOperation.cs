@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.Register.API
             HttpClientContext.Add("Virgin-Device-Id", DeviceID);
             string VDeviceID = HttpClientContext.Get("Virgin-Device-Id");
             POPlanServices cleint = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
@@ -182,11 +182,11 @@ namespace LP.WSC.Micro.Register.API
                     dicSelectorConfig["Brand"] = process;
                     //---------------------------------------
                     //customerDetails["DeviceID"] = DeviceID;
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                    product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                     processStopwatch.Stop();
                     LP.WSC.Core.Logs.Logs.Information("PO SelectProducts Time Elapsed: " + (int)processStopwatch.ElapsedMilliseconds, "RegisterTimeTracer");
-                    string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
+                    string prodactcode = product.ProductCode.ToString();
 
                     reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     if (reg == null)
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.Register.API
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
-                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                            ProductCode = product.ProductCode.ToString(),
                             IsEmailValidated = true,
 
                         };
