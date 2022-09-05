@@ -5938,7 +5938,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), orderID /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 15)
                                 {
 
                                     /*if (*/

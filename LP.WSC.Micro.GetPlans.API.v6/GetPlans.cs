@@ -2110,10 +2110,10 @@ namespace LP.WSC.Micro.GetPlans.API
                 var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
 
                 string _simType = "both";
-                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
                 if (eligiblityrules != null)
                 {
-                    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
                     if (_simType == "ESim,physicalSim")
                         _simType = "both";
                 }
@@ -2344,7 +2344,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost,simType = _simType };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 

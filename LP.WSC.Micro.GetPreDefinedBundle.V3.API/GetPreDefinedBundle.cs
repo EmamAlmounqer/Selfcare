@@ -458,17 +458,17 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
-                    //POPlanServices POclient = new POPlanServices();
-                    //var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+                    POPlanServices POclient = new POPlanServices();
+                    var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
 
-                    //string _simType = "both";
-                    //var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
-                    //if (eligiblityrules != null)
-                    //{
-                    //    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
-                    //    if (_simType == "ESim,physicalSim")
-                    //        _simType = "both";
-                    //}
+                    string _simType = "both";
+                    var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                    if (eligiblityrules != null)
+                    {
+                        _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                        if (_simType == "ESim,physicalSim")
+                            _simType = "both";
+                    }
 
 
 
@@ -528,7 +528,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             });
 
                             if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
-                                Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = "36_Multi3M50Discount";
+                            {
+                                OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
+                                if (_offersDetail != null)
+                                    Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                            }
+
 
                         }
 
@@ -556,7 +561,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            //simType = _simType
+                            simType = _simType
 
                         });
                     }

@@ -1397,7 +1397,8 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN, string selectedSubscriptionTypeIDs = "")
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } , { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs } };
+          
             AvaliableContentServicesResponse returnParam = new AvaliableContentServicesResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

@@ -152,6 +152,9 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
 
         [DataMember(EmitDefaultValue = false)]
         public List<denominationV2> DenominationsTopUp { set; get; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<denominationV2> DenominationsAutoTopUp { set; get; }
     }
 
     [Serializable]

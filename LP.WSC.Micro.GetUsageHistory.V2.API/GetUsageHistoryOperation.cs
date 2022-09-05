@@ -2338,20 +2338,20 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
 
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt));
-                    }
-                    );
+                    });
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
+                    //},
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
+                    //},
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt));
+                    //}
+                    //);
                     Response.ServicesSummary = new List<ServiceSummary>();
                     foreach (UsageHistorySummaryResponse DailyDetails in UsageDailyDetailsRespons)
                     {
