@@ -4759,7 +4759,6 @@ namespace LP.WSC.Micro.ExternalApis
             Threshold objThreshold = new Threshold();
             Registration reg = new Registration();
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             booleanResult ValidatAndRegistFMobj = new booleanResult();
@@ -4815,7 +4814,7 @@ namespace LP.WSC.Micro.ExternalApis
                         request.AccountType = "iot_onboarding";
                     }
                     dicSelectorConfig["OnBoardingSubflowName"] = request.AccountType;
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                    product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                     int RegId = UserReg.ID;
                     if (request.AccountType == "family_new_email_onboarding")
                     {
@@ -4831,7 +4830,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 DateTime = DateTime.Now,
                                 IsActive = true,
                                 ChannelID = GetCustomerChannel(request.MainAccountEmail),
-                                ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                ProductCode = product.ProductCode.ToString(),
                                 IsDealerReg = true,
 
                             };
@@ -4878,7 +4877,7 @@ namespace LP.WSC.Micro.ExternalApis
                     if (responseCode == 0)
                     {
                         // var setProdactCode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == ReservedNumber.BookedNumber && x.Email == request.SubAccountEmail && x.ReservationStatus == 1);
-                        ReservedNumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        ReservedNumber.ProductCode = product.ProductCode.ToString();
                         if (request.SubAccountEmail != request.MainAccountEmail)
                         {
                             Access acces = new Access();

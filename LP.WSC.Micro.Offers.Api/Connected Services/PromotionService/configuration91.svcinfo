@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="8AY16om/GEn3kiFhANVHuozrWo0=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="IB5z5coT4RcSAeOai9s/u2UbmRo=">
   <bindingConfigurations>
-    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService1">
+    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService2">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_IPromotionService1</serializedValue>
+          <serializedValue>BasicHttpBinding_IPromotionService2</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -221,7 +221,7 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="http://10.4.1.20/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService1">
+    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="http://10.4.1.20/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService2">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>http://10.4.1.20/Virgin.SRE.Services/PromotionService.svc</serializedValue>
@@ -233,7 +233,7 @@
           <serializedValue>basicHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_IPromotionService1</serializedValue>
+          <serializedValue>BasicHttpBinding_IPromotionService2</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>PromotionService.IPromotionService</serializedValue>

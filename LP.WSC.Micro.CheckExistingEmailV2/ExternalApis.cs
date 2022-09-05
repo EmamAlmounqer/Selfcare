@@ -4256,7 +4256,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         request.AccountType = "iot_onboarding";
                     }
                     dicSelectorConfig["OnBoardingSubflowName"] = request.AccountType;
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                    product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                     int RegId = UserReg.ID;
                     if (request.AccountType == "family_new_email_onboarding")
                     {

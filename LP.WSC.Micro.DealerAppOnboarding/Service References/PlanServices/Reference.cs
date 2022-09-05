@@ -536,7 +536,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         private string PredefinedPlanNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> ServiceListField;
+        private LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] ServiceListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ValidityField;
@@ -643,7 +643,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> ServiceList {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] ServiceList {
             get {
                 return this.ServiceListField;
             }
@@ -1557,7 +1557,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<int> PlanIdsField;
+        private int[] PlanIdsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal PriceField;
@@ -1573,7 +1573,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<int> PlanIds {
+        public int[] PlanIds {
             get {
                 return this.PlanIdsField;
             }
@@ -1703,7 +1703,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         private string PaymentOrderIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> ServicesField;
+        private LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] ServicesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1820,7 +1820,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> Services {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] Services {
             get {
                 return this.ServicesField;
             }
@@ -2152,7 +2152,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         private System.Nullable<System.DateTime> AutomaticResumePlanDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService> CustomerServicesField;
+        private LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService[] CustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.PlanServices.FUPDetails FUPDetailsField;
@@ -2193,7 +2193,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService> CustomerServices {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService[] CustomerServices {
             get {
                 return this.CustomerServicesField;
             }
@@ -2357,7 +2357,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         private System.DateTime PlanRecommendationDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDsField;
+        private LP.WSC.Micro.DealerAppOnboarding.PlanServices.PlanRecommendationCalculation[] RecommendedPlansIDsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2396,7 +2396,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PlanRecommendationCalculation> RecommendedPlansIDs {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.PlanRecommendationCalculation[] RecommendedPlansIDs {
             get {
                 return this.RecommendedPlansIDsField;
             }
@@ -2995,10 +2995,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId);
+        LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeByTxdId(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
         LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eServiceTypes eServiceType, int transactionId);
@@ -3055,12 +3055,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
     public partial class GetAvailableServicesRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public System.Collections.Generic.List<int> serviceTypeIdList;
+        public int[] serviceTypeIdList;
         
         public GetAvailableServicesRequest() {
         }
         
-        public GetAvailableServicesRequest(System.Collections.Generic.List<int> serviceTypeIdList) {
+        public GetAvailableServicesRequest(int[] serviceTypeIdList) {
             this.serviceTypeIdList = serviceTypeIdList;
         }
     }
@@ -3074,12 +3074,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices;
         
         public GetAvailableServicesResponse() {
         }
         
-        public GetAvailableServicesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public GetAvailableServicesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             this.GetAvailableServicesResult = GetAvailableServicesResult;
             this.availableServices = availableServices;
         }
@@ -3094,12 +3094,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> serviceTypeIdList;
+        public int[] serviceTypeIdList;
         
         public GetAvailableServicesForExistingCustomerRequest() {
         }
         
-        public GetAvailableServicesForExistingCustomerRequest(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList) {
+        public GetAvailableServicesForExistingCustomerRequest(string msisdn, int[] serviceTypeIdList) {
             this.msisdn = msisdn;
             this.serviceTypeIdList = serviceTypeIdList;
         }
@@ -3114,12 +3114,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices;
         
         public GetAvailableServicesForExistingCustomerResponse() {
         }
         
-        public GetAvailableServicesForExistingCustomerResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public GetAvailableServicesForExistingCustomerResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesForExistingCustomerResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             this.GetAvailableServicesForExistingCustomerResult = GetAvailableServicesForExistingCustomerResult;
             this.availableServices = availableServices;
         }
@@ -3131,12 +3131,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
     public partial class GetEnabledServicesRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public System.Collections.Generic.List<int> serviceTypeIdList;
+        public int[] serviceTypeIdList;
         
         public GetEnabledServicesRequest() {
         }
         
-        public GetEnabledServicesRequest(System.Collections.Generic.List<int> serviceTypeIdList) {
+        public GetEnabledServicesRequest(int[] serviceTypeIdList) {
             this.serviceTypeIdList = serviceTypeIdList;
         }
     }
@@ -3150,12 +3150,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetEnabledServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices;
         
         public GetEnabledServicesResponse() {
         }
         
-        public GetEnabledServicesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetEnabledServicesResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public GetEnabledServicesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetEnabledServicesResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             this.GetEnabledServicesResult = GetEnabledServicesResult;
             this.availableServices = availableServices;
         }
@@ -3190,12 +3190,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList;
         
         public GetAvailablePredefinedPlansResponse() {
         }
         
-        public GetAvailablePredefinedPlansResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList) {
             this.GetAvailablePredefinedPlansResult = GetAvailablePredefinedPlansResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -3226,12 +3226,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList;
         
         public GetAvailablePredefinedPlansForExistingCustomerResponse() {
         }
         
-        public GetAvailablePredefinedPlansForExistingCustomerResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansForExistingCustomerResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList) {
             this.GetAvailablePredefinedPlansForExistingCustomerResult = GetAvailablePredefinedPlansForExistingCustomerResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -3330,12 +3330,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerSubscriptionsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService> customerServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService[] customerServices;
         
         public GetCustomerSubscriptionsResponse() {
         }
         
-        public GetCustomerSubscriptionsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService> customerServices) {
+        public GetCustomerSubscriptionsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerSubscriptionsResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService[] customerServices) {
             this.GetCustomerSubscriptionsResult = GetCustomerSubscriptionsResult;
             this.customerServices = customerServices;
         }
@@ -3350,7 +3350,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> serviceIdList;
+        public int[] serviceIdList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion;
@@ -3373,7 +3373,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public SubscribeRequest() {
         }
         
-        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
+        public SubscribeRequest(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.serviceIdList = serviceIdList;
             this.promotion = promotion;
@@ -3418,7 +3418,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
@@ -3429,7 +3429,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public ChangeCustomerSubscriptionRequest() {
         }
         
-        public ChangeCustomerSubscriptionRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
+        public ChangeCustomerSubscriptionRequest(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.changePlanList = changePlanList;
             this.cardId = cardId;
@@ -3470,12 +3470,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> serviceTypeIds;
+        public int[] serviceTypeIds;
         
         public IsCustomerSubscribedToPlanRequest() {
         }
         
-        public IsCustomerSubscribedToPlanRequest(string msisdn, System.Collections.Generic.List<int> serviceTypeIds) {
+        public IsCustomerSubscribedToPlanRequest(string msisdn, int[] serviceTypeIds) {
             this.msisdn = msisdn;
             this.serviceTypeIds = serviceTypeIds;
         }
@@ -3570,12 +3570,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails;
         
         public GetCustomerPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomerPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomerPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails) {
             this.GetCustomerPlanSubscriptionPaymentDetailsResult = GetCustomerPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -3587,7 +3587,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
     public partial class GetCustomersPlanSubscriptionPaymentDetailsRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public System.Collections.Generic.List<string> msisdns;
+        public string[] msisdns;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.DateTime fromDate;
@@ -3598,7 +3598,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public GetCustomersPlanSubscriptionPaymentDetailsRequest() {
         }
         
-        public GetCustomersPlanSubscriptionPaymentDetailsRequest(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate) {
+        public GetCustomersPlanSubscriptionPaymentDetailsRequest(string[] msisdns, System.DateTime fromDate, System.DateTime toDate) {
             this.msisdns = msisdns;
             this.fromDate = fromDate;
             this.toDate = toDate;
@@ -3614,12 +3614,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails;
         
         public GetCustomersPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomersPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomersPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails) {
             this.GetCustomersPlanSubscriptionPaymentDetailsResult = GetCustomersPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -3734,12 +3734,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePricesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice> PackagePrices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice[] PackagePrices;
         
         public GetPackagePricesResponse() {
         }
         
-        public GetPackagePricesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePricesResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice> PackagePrices) {
+        public GetPackagePricesResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePricesResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice[] PackagePrices) {
             this.GetPackagePricesResult = GetPackagePricesResult;
             this.PackagePrices = PackagePrices;
         }
@@ -3770,12 +3770,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetLowBalanceFlagsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService> lowBalanceServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService[] lowBalanceServices;
         
         public GetLowBalanceFlagsResponse() {
         }
         
-        public GetLowBalanceFlagsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetLowBalanceFlagsResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService> lowBalanceServices) {
+        public GetLowBalanceFlagsResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetLowBalanceFlagsResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService[] lowBalanceServices) {
             this.GetLowBalanceFlagsResult = GetLowBalanceFlagsResult;
             this.lowBalanceServices = lowBalanceServices;
         }
@@ -3850,12 +3850,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices;
         
         public GetBoostersResponse() {
         }
         
-        public GetBoostersResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices) {
+        public GetBoostersResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices) {
             this.GetBoostersResult = GetBoostersResult;
             this.boosterServices = boosterServices;
         }
@@ -3870,12 +3870,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> IDs;
+        public int[] IDs;
         
         public GetBoostersByIdRequest() {
         }
         
-        public GetBoostersByIdRequest(string msisdn, System.Collections.Generic.List<int> IDs) {
+        public GetBoostersByIdRequest(string msisdn, int[] IDs) {
             this.msisdn = msisdn;
             this.IDs = IDs;
         }
@@ -3890,12 +3890,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersByIdResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices;
         
         public GetBoostersByIdResponse() {
         }
         
-        public GetBoostersByIdResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersByIdResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices) {
+        public GetBoostersByIdResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersByIdResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices) {
             this.GetBoostersByIdResult = GetBoostersByIdResult;
             this.boosterServices = boosterServices;
         }
@@ -3990,7 +3990,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
@@ -4001,7 +4001,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public ChangeCustomerSubscriptionPlanRequest() {
         }
         
-        public ChangeCustomerSubscriptionPlanRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
+        public ChangeCustomerSubscriptionPlanRequest(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.changePlanList = changePlanList;
             this.cardId = cardId;
@@ -4039,12 +4039,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
     public partial class GetPackagePriceRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public System.Collections.Generic.List<int> serviceIds;
+        public int[] serviceIds;
         
         public GetPackagePriceRequest() {
         }
         
-        public GetPackagePriceRequest(System.Collections.Generic.List<int> serviceIds) {
+        public GetPackagePriceRequest(int[] serviceIds) {
             this.serviceIds = serviceIds;
         }
     }
@@ -4102,12 +4102,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory> payments;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory[] payments;
         
         public GetSubscriptionsPaymentHistoryResponse() {
         }
         
-        public GetSubscriptionsPaymentHistoryResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory> payments) {
+        public GetSubscriptionsPaymentHistoryResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetSubscriptionsPaymentHistoryResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory[] payments) {
             this.GetSubscriptionsPaymentHistoryResult = GetSubscriptionsPaymentHistoryResult;
             this.payments = payments;
         }
@@ -4122,7 +4122,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> servicesIds;
+        public int[] servicesIds;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
@@ -4133,7 +4133,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public DirectSubscribeToServicesRequest() {
         }
         
-        public DirectSubscribeToServicesRequest(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
+        public DirectSubscribeToServicesRequest(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.servicesIds = servicesIds;
             this.cardId = cardId;
@@ -4258,12 +4258,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetRenewalsHistoryResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory> renewalHistories;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory[] renewalHistories;
         
         public GetRenewalsHistoryResponse() {
         }
         
-        public GetRenewalsHistoryResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetRenewalsHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory> renewalHistories) {
+        public GetRenewalsHistoryResponse(LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetRenewalsHistoryResult, LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory[] renewalHistories) {
             this.GetRenewalsHistoryResult = GetRenewalsHistoryResult;
             this.renewalHistories = renewalHistories;
         }
@@ -4350,7 +4350,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<int> serviceIdList;
+        public int[] serviceIdList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
@@ -4361,7 +4361,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public SubscribeWithoutRetriesRequest() {
         }
         
-        public SubscribeWithoutRetriesRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
+        public SubscribeWithoutRetriesRequest(string msisdn, int[] serviceIdList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language) {
             this.msisdn = msisdn;
             this.serviceIdList = serviceIdList;
             this.cardId = cardId;
@@ -4510,12 +4510,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint> plans;
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint[] plans;
         
         public CalculatePlanRecommendationRequest() {
         }
         
-        public CalculatePlanRecommendationRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint> plans) {
+        public CalculatePlanRecommendationRequest(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint[] plans) {
             this.msisdn = msisdn;
             this.plans = plans;
         }
@@ -4573,7 +4573,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetAvailableServices(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServices(int[] serviceTypeIdList, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailableServicesRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailableServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailableServicesResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetAvailableServices(inValue);
@@ -4590,7 +4590,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetAvailableServicesForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, int[] serviceTypeIdList, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailableServicesForExistingCustomerRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailableServicesForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIdList = serviceTypeIdList;
@@ -4608,7 +4608,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetEnabledServices(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetEnabledServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> availableServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetEnabledServices(int[] serviceTypeIdList, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetEnabledServicesRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetEnabledServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetEnabledServicesResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetEnabledServices(inValue);
@@ -4625,7 +4625,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetAvailablePredefinedPlans(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailablePredefinedPlansRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailablePredefinedPlansRequest();
             inValue.subscriptionType = subscriptionType;
             inValue.discountRangeId = discountRangeId;
@@ -4643,7 +4643,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetAvailablePredefinedPlansForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan> predefinedPlanList) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.PredefinedPlan[] predefinedPlanList) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlansForExistingCustomer(inValue);
@@ -4685,7 +4685,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetCustomerSubscriptions(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerSubscriptions(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService> customerServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerSubscriptions(string msisdn, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerService[] customerServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomerSubscriptionsRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetCustomerSubscriptions(inValue);
@@ -4702,7 +4702,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.Subscribe(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode Subscribe(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscribeRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscribeRequest();
             inValue.msisdn = msisdn;
             inValue.serviceIdList = serviceIdList;
@@ -4727,7 +4727,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.ChangeCustomerSubscription(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode ChangeCustomerSubscription(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode ChangeCustomerSubscription(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangeCustomerSubscriptionRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangeCustomerSubscriptionRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
@@ -4756,7 +4756,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.IsCustomerSubscribedToPlan(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode IsCustomerSubscribedToPlan(string msisdn, System.Collections.Generic.List<int> serviceTypeIds, out bool isPlanCustomer) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode IsCustomerSubscribedToPlan(string msisdn, int[] serviceTypeIds, out bool isPlanCustomer) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.IsCustomerSubscribedToPlanRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.IsCustomerSubscribedToPlanRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIds = serviceTypeIds;
@@ -4815,7 +4815,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetCustomerPlanSubscriptionPaymentDetails(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomerPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdn = msisdn;
             inValue.fromDate = fromDate;
@@ -4834,7 +4834,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetCustomersPlanSubscriptionPaymentDetails(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetails(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetCustomersPlanSubscriptionPaymentDetails(string[] msisdns, System.DateTime fromDate, System.DateTime toDate, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.CustomerPlanSubscriptionPaymentDetails[] CPSsPaymentDetails) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetCustomersPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdns = msisdns;
             inValue.fromDate = fromDate;
@@ -4890,7 +4890,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetPackagePrices(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePrices(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice> PackagePrices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePrices(string msisdn, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice[] PackagePrices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePricesRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePricesRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePricesResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetPackagePrices(inValue);
@@ -4907,7 +4907,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetLowBalanceFlags(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetLowBalanceFlags(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService> lowBalanceServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetLowBalanceFlags(string msisdn, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.LowBalanceService[] lowBalanceServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetLowBalanceFlagsRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetLowBalanceFlagsRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetLowBalanceFlagsResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetLowBalanceFlags(inValue);
@@ -4942,7 +4942,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetBoosters(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eServiceType serviceType, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eServiceType serviceType, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetBoostersRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetBoostersRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
@@ -4960,7 +4960,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetBoostersById(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersById(string msisdn, System.Collections.Generic.List<int> IDs, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service> boosterServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetBoostersById(string msisdn, int[] IDs, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.Service[] boosterServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetBoostersByIdRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetBoostersByIdRequest();
             inValue.msisdn = msisdn;
             inValue.IDs = IDs;
@@ -5022,7 +5022,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.ChangeCustomerSubscriptionPlan(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangePlan[] changePlanList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangeCustomerSubscriptionPlanRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.ChangeCustomerSubscriptionPlanRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
@@ -5043,7 +5043,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetPackagePrice(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePrice(System.Collections.Generic.List<int> serviceIds, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice packagePrice) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetPackagePrice(int[] serviceIds, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.PackagePrice packagePrice) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePriceRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePriceRequest();
             inValue.serviceIds = serviceIds;
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetPackagePriceResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.PlanServices.IPlanServices)(this)).GetPackagePrice(inValue);
@@ -5068,7 +5068,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetSubscriptionsPaymentHistory(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetSubscriptionsPaymentHistory(string msisdn, System.DateTime dateFrom, System.DateTime dateTo, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory> payments) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetSubscriptionsPaymentHistory(string msisdn, System.DateTime dateFrom, System.DateTime dateTo, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionPaymentsHistory[] payments) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetSubscriptionsPaymentHistoryRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetSubscriptionsPaymentHistoryRequest();
             inValue.msisdn = msisdn;
             inValue.dateFrom = dateFrom;
@@ -5087,7 +5087,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.DirectSubscribeToServices(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.DirectSubscribeToServicesRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.DirectSubscribeToServicesRequest();
             inValue.msisdn = msisdn;
             inValue.servicesIds = servicesIds;
@@ -5195,7 +5195,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.GetRenewalsHistory(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetRenewalsHistory(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory> renewalHistories) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode GetRenewalsHistory(string msisdn, System.DateTime fromDate, System.DateTime toDate, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.RenewalHistory[] renewalHistories) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetRenewalsHistoryRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.GetRenewalsHistoryRequest();
             inValue.msisdn = msisdn;
             inValue.fromDate = fromDate;
@@ -5288,7 +5288,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.SubscribeWithoutRetries(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, int[] serviceIdList, int cardId, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscribeWithoutRetriesRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscribeWithoutRetriesRequest();
             inValue.msisdn = msisdn;
             inValue.serviceIdList = serviceIdList;
@@ -5312,11 +5312,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.UpdateCustomerEmailAsync(msisdn, customerEmail);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode SubscribeByTxdId(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId) {
             return base.Channel.SubscribeByTxdId(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, int[] serviceIdList, LP.WSC.Micro.DealerAppOnboarding.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.DealerAppOnboarding.PlanServices.eLanguage language, int transactionId) {
             return base.Channel.SubscribeByTxdIdAsync(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
         }
         
@@ -5400,7 +5400,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.PlanServices {
             return base.Channel.CalculatePlanRecommendation(request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint> plans, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
+        public LP.WSC.Micro.DealerAppOnboarding.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, LP.WSC.Micro.DealerAppOnboarding.PlanServices.KeyValuePairOfstringint[] plans, out LP.WSC.Micro.DealerAppOnboarding.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             LP.WSC.Micro.DealerAppOnboarding.PlanServices.CalculatePlanRecommendationRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.PlanServices.CalculatePlanRecommendationRequest();
             inValue.msisdn = msisdn;
             inValue.plans = plans;

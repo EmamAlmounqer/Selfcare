@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.Offers.Api
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers NumbersDetails = null;
             //CustomersOffers ApplayedOffer = null;
-            List<CustomersOffers> lstApplayedOffer = null;
+            List<CustomersOffers> lstApplayedOffer = new List<CustomersOffers>();
             ESimDetails SimType;
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.Offers.Api
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
 
-                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID);
+                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.RegId == RegID);
                         if (NumbersDetails == null)
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

@@ -267,7 +267,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                                 int ProductCode = 0;
                                                 if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                                 else ProductCode = int.Parse(UserReg.ProductCode);
-                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                             }
                                         }
                                     }
@@ -431,7 +431,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         {
                                             using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                             {
-                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                             }
                                         }
                                     }
@@ -1066,7 +1066,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     int ProductCode = 0;
                                     if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                     else ProductCode = int.Parse(UserReg.ProductCode);
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                 }
                             }
                         }
@@ -1133,7 +1133,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                 }
                             }
                         }
@@ -1592,8 +1592,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     if (bookednumber == null)
                     {
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
                         var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumber", null, email);
                         if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                         {
@@ -1616,7 +1616,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 RandomNumbers.UserIP = "10.10.10.10";
                                 RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
                                 RandomNumbers.Language = "en";
-                                RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                RandomNumbers.ProductCode = product.ProductCode.ToString();
                                 RandomNumbers.IsPrimary = true;
                                 db.Booked_Numbers.Add(RandomNumbers);
                                 db.SaveChanges();
@@ -1784,7 +1784,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     int ProductCode = 0;
                                     if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                     else ProductCode = int.Parse(UserReg.ProductCode);
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                 }
                             }
                         }
@@ -1852,7 +1852,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     //}
                     bool hasSimReplacement = number.SimReplacement != null && number.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
-                    string PAYID = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PAYID : "";
+                    string PAYID = "";
+                    int nPaymentId = 0;
+                    if (hasSimReplacement)
+                    {
+                        var ServesPayment = context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId);
+                        PAYID = ServesPayment != null ? ServesPayment.PAYID : "";
+                        nPaymentId = ServesPayment != null ? Convert.ToInt32(ServesPayment.PaymentTransactionId) : 0;
+                    }
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -1888,7 +1895,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         //IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
                         eNETTransactionCode = eNETTransactionCode,
-                        HasLostSIM = hasLostSIM || hasSimReplacement
+                        HasLostSIM = hasLostSIM || hasSimReplacement,
+                        PaymentId = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? Convert.ToInt32(context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PaymentTransactionId) : 0
+
 
                     };
 
@@ -1950,7 +1959,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                 }
                             }
                         }
@@ -1990,7 +1999,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     }
                     bool hasSimReplacement = access.Booked_Numbers.SimReplacement != null && access.Booked_Numbers.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == access.Booked_Numbers.ID && x.IsReplaced != true);
-                    string PAYID = hasSimReplacement && access.Booked_Numbers.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId).PAYID : "";
+                    string PAYID = "";
+                    int nPaymentId = 0;
+                    if (hasSimReplacement)
+                    {
+                        var ServesPayment = context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId);
+                        PAYID = ServesPayment != null ? ServesPayment.PAYID : "";
+                        nPaymentId = ServesPayment != null ? Convert.ToInt32(ServesPayment.PaymentTransactionId) : 0;
+                    }
                     DataContact.DealerAppOnboarding.BookedNumberV2 bookedNumber = new DataContact.DealerAppOnboarding.BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -2025,7 +2041,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
                         IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                         PromotedESIM = true,
-                        HasLostSIM = hasLostSIM || hasSimReplacement
+                        HasLostSIM = hasLostSIM || hasSimReplacement,
+                        PaymentId = nPaymentId
                     };
                     if (bookedNumber.IsEsim)
                     {
@@ -2232,8 +2249,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 }
             }
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
             //vanity change 
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
@@ -2252,7 +2269,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();//"1";
+            booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
             //if (productList.FirstOrDefault().ProductCode.ToString() == "7")
             //    booked_numbers.ServicePaymentId = 7138;
 
@@ -2305,7 +2322,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
                 {
-                    int productCode = productList.FirstOrDefault().ProductCode;
+                    int productCode = product.ProductCode;
                     PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
                     if (promotionDetails.PromotionBenefit.RenewablePackage != null)
                     {
@@ -3491,10 +3508,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         }
 
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                         Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                         dicSelectorConfig["OnBoardingSubflowName"] = process;
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
                         if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
@@ -3532,7 +3549,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                             ReservationStatus = (int)ReservationType.initial,
                                             BookingExpiryDate = InitialexpiryDate,
                                             UserIP = (string)HttpClientContext.Get("UserIP"),
-                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                            ProductCode = product.ProductCode.ToString(),
                                             VanityLevelId = 0,
                                             MNPContactNumber = contactNumber,
                                             ReservationTime = DateTime.Now,
@@ -4562,8 +4579,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     if (bookednumber != null)
                     {
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
 
                         DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
@@ -4580,7 +4597,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         RandomNumbers.UserIP = "10.10.10.10";
                         RandomNumbers.VanityLevelId = bookednumber.VanityLevelId;
                         RandomNumbers.Language = "en";
-                        RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        RandomNumbers.ProductCode = product.ProductCode.ToString();
                         RandomNumbers.IsPrimary = true;
                         db.Booked_Numbers.Add(RandomNumbers);
                         db.SaveChanges();

@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.Register.API.V2
             var UserAgent = HttpClientContext.Get("User-Agent");
             var Appversion = HttpClientContext.Get("Appversion");
             POPlanServices cleint = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
@@ -98,8 +98,8 @@ namespace LP.WSC.Micro.Register.API.V2
                             return result;
                         }
                     }
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
+                    product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                    string prodactcode = product.ProductCode.ToString();
 
                     reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     if (reg == null)
@@ -113,7 +113,7 @@ namespace LP.WSC.Micro.Register.API.V2
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
-                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                            ProductCode = product.ProductCode.ToString(),
                             IsEmailValidated = true,
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
@@ -138,7 +138,7 @@ namespace LP.WSC.Micro.Register.API.V2
                         reg.ChannelID = ChannelID;
                         reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
                         reg.DeviceId = DeviceID;
-                        reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        reg.ProductCode = product.ProductCode.ToString();
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;

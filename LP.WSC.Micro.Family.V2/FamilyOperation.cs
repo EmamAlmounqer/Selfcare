@@ -138,11 +138,11 @@ namespace LP.WSC.Micro.Family.V2
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
-                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                    Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                     Dictionary<string, string> customerDetails = new Dictionary<string, string>();
                     customerDetails["FamilyMember"] = "true";
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    string familyProduct = productList.FirstOrDefault().ProductCode.ToString();
+                    product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                    string familyProduct = product.ProductCode.ToString();
 
 
                     if (Category == null)
@@ -167,7 +167,7 @@ namespace LP.WSC.Micro.Family.V2
                             if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
                             || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct && p.AccessTypeID == 1))
                             {
-                                checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                checkEmail.ProductCode = product.ProductCode.ToString();
                                 checkEmail.Email = Email;
                                 checkEmail.Registration.CustomerID = FatherRegistration.CustomerID;
                                 db.Registration.Add(reg);
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.Family.V2
                                     DateTime = DateTime.Now,
                                     IsActive = true,
                                     ChannelID = ChannelID,
-                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                    ProductCode = product.ProductCode.ToString(),
                                     IsEmailValidated = true
 
 
@@ -228,7 +228,7 @@ namespace LP.WSC.Micro.Family.V2
                                 reg.DateTime = DateTime.Now;
                                 reg.IsActive = true;
                                 reg.ChannelID = ChannelID;
-                                reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                reg.ProductCode = product.ProductCode.ToString();
                                 reg.IsEmailValidated = true;
 
                                 //if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)

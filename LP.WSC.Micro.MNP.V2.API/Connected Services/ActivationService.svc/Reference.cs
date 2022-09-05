@@ -25,13 +25,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetActivationDetailsReportResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetailsReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationDetailsReportResponse GetActivationDetailsReport(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationDetailsReport request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetailsReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsReportResponse")]
@@ -39,13 +39,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateIDBooking", ReplyAction="http://tempuri.org/IActivationService/ValidateIDBookingResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateIDBookingResponse ValidateIDBooking(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateIDBookingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateIDBooking", ReplyAction="http://tempuri.org/IActivationService/ValidateIDBookingResponse")]
@@ -53,13 +53,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckSematiAuthentication", ReplyAction="http://tempuri.org/IActivationService/CheckSematiAuthenticationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool CheckSematiAuthentication(string fingerprintDeviceSerial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckSematiAuthentication", ReplyAction="http://tempuri.org/IActivationService/CheckSematiAuthenticationResponse")]
@@ -67,13 +67,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareSIMTermination", ReplyAction="http://tempuri.org/IActivationService/SelfCareSIMTerminationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SelfCareSIMTerminationResponse SelfCareSIMTermination(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SelfCareTerminationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareSIMTermination", ReplyAction="http://tempuri.org/IActivationService/SelfCareSIMTerminationResponse")]
@@ -81,13 +81,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginVanityNumberResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyVirginVanityNumberResponse VerifyVirginVanityNumber(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyVirginVanityNumber1 request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -96,13 +96,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateByIAMToken", ReplyAction="http://tempuri.org/IActivationService/ActivateByIAMTokenResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateByIAMTokenRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateByIAMToken", ReplyAction="http://tempuri.org/IActivationService/ActivateByIAMTokenResponse")]
@@ -111,13 +111,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetAllNumbersRealtedByNumberIdResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAllNumbersRealtedByNumberIdResponse GetAllNumbersRealtedByNumberId(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAllNumbersRealtedByNumberId request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
@@ -126,13 +126,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetVanityActivationRatePlanResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVanityActivationRatePlanResponse GetVanityActivationRatePlan(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVanityActivationRatePlan request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
@@ -140,13 +140,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DoSIMSwapProvisioning", ReplyAction="http://tempuri.org/IActivationService/DoSIMSwapProvisioningResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool DoSIMSwapProvisioning(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SIMSwapDTO sIMSwap);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DoSIMSwapProvisioning", ReplyAction="http://tempuri.org/IActivationService/DoSIMSwapProvisioningResponse")]
@@ -154,13 +154,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.TerminationResponse SIMTermination(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.TerminationRequest terminationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
@@ -169,13 +169,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'FailedMethodSteps' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChangeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ReSubmitFailedOwnershipChangeResponse ReSubmitFailedOwnershipChange(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ReSubmitFailedOwnershipChange request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChangeResponse")]
@@ -183,13 +183,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyActivate", ReplyAction="http://tempuri.org/IActivationService/NotifyActivateResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void NotifyActivate(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerInfo customerInfo, LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyActivate", ReplyAction="http://tempuri.org/IActivationService/NotifyActivateResponse")]
@@ -197,13 +197,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetLoggedInUserClass", ReplyAction="http://tempuri.org/IActivationService/GetLoggedInUserClassResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetLoggedInUserClass();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetLoggedInUserClass", ReplyAction="http://tempuri.org/IActivationService/GetLoggedInUserClassResponse")]
@@ -211,13 +211,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationResponse Activate(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationRequest activationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
@@ -226,13 +226,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetGenderListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetGenderListResponse GetGenderList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetGenderList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
@@ -241,13 +241,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetActivationsByDealerListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationsByDealerList", ReplyAction="http://tempuri.org/IActivationService/GetActivationsByDealerListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationsByDealerListResponse GetActivationsByDealerList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationsByDealerList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationsByDealerList", ReplyAction="http://tempuri.org/IActivationService/GetActivationsByDealerListResponse")]
@@ -255,13 +255,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResendEsimQR", ReplyAction="http://tempuri.org/IActivationService/ResendEsimQRResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string ResendEsimQR(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResendEsimQR", ReplyAction="http://tempuri.org/IActivationService/ResendEsimQRResponse")]
@@ -269,13 +269,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchModernTrade", ReplyAction="http://tempuri.org/IActivationService/SearchModernTradeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ModernTradeResponse SearchModernTrade(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ModernTradeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchModernTrade", ReplyAction="http://tempuri.org/IActivationService/SearchModernTradeResponse")]
@@ -283,13 +283,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerActivationCount", ReplyAction="http://tempuri.org/IActivationService/GetCustomerActivationCountResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         int GetCustomerActivationCount(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerActivationCount", ReplyAction="http://tempuri.org/IActivationService/GetCustomerActivationCountResponse")]
@@ -298,13 +298,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetServiceProvidersResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetServiceProviders", ReplyAction="http://tempuri.org/IActivationService/GetServiceProvidersResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetServiceProvidersResponse GetServiceProviders(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetServiceProviders request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetServiceProviders", ReplyAction="http://tempuri.org/IActivationService/GetServiceProvidersResponse")]
@@ -312,13 +312,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.BaseResponse UpdateNotification(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.UpdateSematiServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
@@ -326,13 +326,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyPapersEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyPapersEventResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void NotifyPapersEvent(string action, LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerInfo customerInfo, LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SubscriptionInfo subscriptionInfo, LP.WSC.Micro.MNP.V2.API.ActivationService.svc.QualityMetrics qualityMetrics);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyPapersEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyPapersEventResponse")]
@@ -340,13 +340,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionEX", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionEXResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool TerminateSubscriptionEX(string imsi, string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionEX", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionEXResponse")]
@@ -355,13 +355,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'CustomerActivationsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CustomerActivations", ReplyAction="http://tempuri.org/IActivationService/CustomerActivationsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerActivationsResponse CustomerActivations(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerActivations request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CustomerActivations", ReplyAction="http://tempuri.org/IActivationService/CustomerActivationsResponse")]
@@ -369,13 +369,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelCustomerSIM", ReplyAction="http://tempuri.org/IActivationService/CancelCustomerSIMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string CancelCustomerSIM(string idNumber, string idTypeCode, string MSISDN, string imsi, string iccid, string MSISDNType, string dealerCode, string dealerIdNumber, int dealerIDType, string channel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelCustomerSIM", ReplyAction="http://tempuri.org/IActivationService/CancelCustomerSIMResponse")]
@@ -383,13 +383,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountBalance", ReplyAction="http://tempuri.org/IActivationService/GetAccountBalanceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         float GetAccountBalance(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountBalance", ReplyAction="http://tempuri.org/IActivationService/GetAccountBalanceResponse")]
@@ -398,13 +398,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetCountryListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCountryListResponse GetCountryList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCountryList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
@@ -412,13 +412,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscription", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool TerminateSubscription(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscription", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionResponse")]
@@ -427,13 +427,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonth", ReplyAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonthResponse" +
             "")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         int GetDealerActivationCountForTheMonth(string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonth", ReplyAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonthResponse" +
@@ -442,13 +442,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
@@ -457,13 +457,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetAllowedIDTypesByIMSIResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAllowedIDTypesByIMSIResponse GetAllowedIDTypesByIMSI(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAllowedIDTypesByIMSI request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
@@ -471,13 +471,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateMerchant", ReplyAction="http://tempuri.org/IActivationService/ActivateMerchantResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string ActivateMerchant(string imsi, string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateMerchant", ReplyAction="http://tempuri.org/IActivationService/ActivateMerchantResponse")]
@@ -485,13 +485,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSMDPByMSISDN", ReplyAction="http://tempuri.org/IActivationService/GetSMDPByMSISDNResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetSMDPByMSISDN(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSMDPByMSISDN", ReplyAction="http://tempuri.org/IActivationService/GetSMDPByMSISDNResponse")]
@@ -500,13 +500,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'Signature' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDSTResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeSubscriptionTypeDSTResponse ChangeSubscriptionTypeDST(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeSubscriptionTypeDST request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDSTResponse")]
@@ -515,13 +515,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetTerminationReasonsListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTerminationReasonsListResponse GetTerminationReasonsList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTerminationReasonsList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
@@ -529,13 +529,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.OTPResponse SendOTP(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.OTPRequest OTPRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
@@ -543,13 +543,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRM", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationData GetActivationDataForCRM(string msisdn, bool IsSubscriptionContractRequired);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRM", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMResponse")]
@@ -558,13 +558,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Generating message contract since the wrapper name (CheckEligibilityV2Request) of message CheckEligibilityServiceV2 does not match the default value (CheckEligibilityServiceV2)
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityV2Request", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceV2Response")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckEligibilityServiceV2Response CheckEligibilityServiceV2(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckEligibilityServiceV2 request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityV2Request", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceV2Response")]
@@ -572,13 +572,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
@@ -586,13 +586,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDealerActivationCountForToday", ReplyAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTodayResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         int GetDealerActivationCountForToday(string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDealerActivationCountForToday", ReplyAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTodayResponse")]
@@ -601,13 +601,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetTopupAmountsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTopupAmounts", ReplyAction="http://tempuri.org/IActivationService/GetTopupAmountsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTopupAmountsResponse GetTopupAmounts(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTopupAmounts request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTopupAmounts", ReplyAction="http://tempuri.org/IActivationService/GetTopupAmountsResponse")]
@@ -616,13 +616,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumber", ReplyAction="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumberRespons" +
             "e")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         int GetCustomerActivationCountByIdNumber(string idNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumber", ReplyAction="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumberRespons" +
@@ -632,13 +632,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'lstResubmissionDocuments' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequest", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ResubmitRejectedRequestResponse ResubmitRejectedRequest(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ResubmitRejectedRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequest", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestResponse")]
@@ -646,13 +646,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati", ReplyAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeActivationSubtypeInSematiResponse ChangeActivationSubtypeInSemati(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeActivationSubtypeInSemati request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -661,13 +661,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyFirstChargeableEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyFirstChargeableEventResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool NotifyFirstChargeableEvent(string phoneNumber, System.DateTime notificationTimeStamp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyFirstChargeableEvent", ReplyAction="http://tempuri.org/IActivationService/NotifyFirstChargeableEventResponse")]
@@ -675,13 +675,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackActivationByForm", ReplyAction="http://tempuri.org/IActivationService/RollbackActivationByFormResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.RollbackActivationByFormResponse RollbackActivationByForm(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.RollbackActivationByForm request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -691,13 +691,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetIdTypeListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetIdTypeListResponse GetIdTypeList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetIdTypeList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
@@ -705,13 +705,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/CheckCustomerSubscriptionsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckCustomerSubscriptionsResponse CheckCustomerSubscriptions(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckCustomerSubscriptions request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -720,13 +720,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollBackActivation", ReplyAction="http://tempuri.org/IActivationService/RollBackActivationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void RollBackActivation();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollBackActivation", ReplyAction="http://tempuri.org/IActivationService/RollBackActivationResponse")]
@@ -734,13 +734,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendEmail", ReplyAction="http://tempuri.org/IActivationService/SendEmailResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool SendEmail(string from, string to, string title, string body, string APICallerId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendEmail", ReplyAction="http://tempuri.org/IActivationService/SendEmailResponse")]
@@ -749,13 +749,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetTotalSIMsCashCollectionResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection", ReplyAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollectionResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTotalSIMsCashCollectionResponse GetTotalSIMsCashCollection(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetTotalSIMsCashCollection request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection", ReplyAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollectionResponse")]
@@ -764,13 +764,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetDailyActivationsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetDailyActivationsResponse GetDailyActivations(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetDailyActivations request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
@@ -779,13 +779,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetCityListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCityList", ReplyAction="http://tempuri.org/IActivationService/GetCityListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCityListResponse GetCityList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCityList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCityList", ReplyAction="http://tempuri.org/IActivationService/GetCityListResponse")]
@@ -794,13 +794,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'VerifyCustomerSubscriptionsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyCustomerSubscriptionsResponse VerifyCustomerSubscriptions(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyCustomerSubscriptions request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
@@ -809,13 +809,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'trials' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.LogFingerprintNFIQTrialsResponse LogFingerprintNFIQTrials(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.LogFingerprintNFIQTrials request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
@@ -825,13 +825,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableProductsBySubscriptionTypeResponse GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableProductsBySubscriptionType request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
@@ -840,13 +840,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ValidateReplaceSIMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool ValidateReplaceSIM(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ValidateReplaceSIMResponse")]
@@ -854,13 +854,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.EligibilityServiceResponse CheckEligibilityService(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.EligibilityServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
@@ -869,13 +869,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetActivationCountersResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationCountersResponse GetActivationCounters(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationCounters request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
@@ -884,13 +884,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetAvailableProductsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableProductsResponse GetAvailableProducts(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableProducts request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
@@ -898,13 +898,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyRequestAction", ReplyAction="http://tempuri.org/IActivationService/NotifyRequestActionResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void NotifyRequestAction(string imsi, string action, string grade, string actionPayLoad, int nationalityId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyRequestAction", ReplyAction="http://tempuri.org/IActivationService/NotifyRequestActionResponse")]
@@ -912,13 +912,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool SubmitOwnershipChange(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeResponse")]
@@ -927,13 +927,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetCommissionReportResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCommissionReportResponse GetCommissionReport(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetCommissionReport request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
@@ -941,13 +941,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyChangeSubscriptionTypeResponse VerfityChangeSubscriptionType(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyChangeSubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse")]
@@ -955,13 +955,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, int Brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
@@ -969,13 +969,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsNumberQuarantined", ReplyAction="http://tempuri.org/IActivationService/IsNumberQuarantinedResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool IsNumberQuarantined(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.MNPQuarantineStatusRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsNumberQuarantined", ReplyAction="http://tempuri.org/IActivationService/IsNumberQuarantinedResponse")]
@@ -983,13 +983,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/VerifyOwnershipChangeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool VerifyOwnershipChange(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/VerifyOwnershipChangeResponse")]
@@ -997,13 +997,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DeliveryReport", ReplyAction="http://tempuri.org/IActivationService/DeliveryReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.DeliveryReportResponse DeliveryReport(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.DeliveryReport request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1012,13 +1012,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyCustomerIdResponse VerifyCustomerId(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyCustomerId request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1027,13 +1027,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckActivationStatus", ReplyAction="http://tempuri.org/IActivationService/CheckActivationStatusResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool CheckActivationStatus(string CRMAccountNo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckActivationStatus", ReplyAction="http://tempuri.org/IActivationService/CheckActivationStatusResponse")]
@@ -1041,13 +1041,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationGradeReportSummary GetActivationGradeSummaryReport(string dealerCode, string brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReportResponse")]
@@ -1055,13 +1055,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher", ReplyAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool IsIdTypeEligibleForAbsher(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher", ReplyAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse")]
@@ -1069,13 +1069,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BookNumber", ReplyAction="http://tempuri.org/IActivationService/BookNumberResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool BookNumber(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.BookNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BookNumber", ReplyAction="http://tempuri.org/IActivationService/BookNumberResponse")]
@@ -1083,13 +1083,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateUpateIdentityMaster", ReplyAction="http://tempuri.org/IActivationService/ValidateUpateIdentityMasterResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateUpateIdentityMasterResponse ValidateUpateIdentityMaster(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateUpateIdentityMaster request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1098,13 +1098,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding", ReplyAction="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboardingResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool IsCustomerEligibleForDSTOnboarding(string email);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding", ReplyAction="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboardingResponse")]
@@ -1112,13 +1112,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ChangeSubscriptionTypeResponse ChangeSubscriptionType(string imsi, string subscriptionMigrationProcess, string nationalityCode, string AbshirOTP, int changeSubscriptionTypeDealerHistoryId, string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeSubscriptionType", ReplyAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeResponse")]
@@ -1126,13 +1126,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LoginToSemati", ReplyAction="http://tempuri.org/IActivationService/LoginToSematiResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool LoginToSemati(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SematiLoginRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LoginToSemati", ReplyAction="http://tempuri.org/IActivationService/LoginToSematiResponse")]
@@ -1140,13 +1140,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVASCOCustomer", ReplyAction="http://tempuri.org/IActivationService/ActivateVASCOCustomerResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVASCOCustomerResponse ActivateVASCOCustomer(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVASCOCustomer request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1155,13 +1155,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/MobileTrasnfer", ReplyAction="http://tempuri.org/IActivationService/MobileTrasnferResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void MobileTrasnfer(string idNumber, string idTypeCode, string msisdn, string hijriIdExpiryDate, string hijriVisaIssueDate, string countryCode, string APICallerId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/MobileTrasnfer", ReplyAction="http://tempuri.org/IActivationService/MobileTrasnferResponse")]
@@ -1170,13 +1170,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetAvailableNumbersResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableNumbers", ReplyAction="http://tempuri.org/IActivationService/GetAvailableNumbersResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableNumbersResponse GetAvailableNumbers(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetAvailableNumbers request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableNumbers", ReplyAction="http://tempuri.org/IActivationService/GetAvailableNumbersResponse")]
@@ -1184,13 +1184,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsOwnerChanged", ReplyAction="http://tempuri.org/IActivationService/IsOwnerChangedResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool IsOwnerChanged(string MSISDN, string IDNumberToCompare);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsOwnerChanged", ReplyAction="http://tempuri.org/IActivationService/IsOwnerChangedResponse")]
@@ -1199,13 +1199,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetVanityTypesResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityTypes", ReplyAction="http://tempuri.org/IActivationService/GetVanityTypesResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVanityTypesResponse GetVanityTypes(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVanityTypes request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityTypes", ReplyAction="http://tempuri.org/IActivationService/GetVanityTypesResponse")]
@@ -1214,13 +1214,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
             "sponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
@@ -1229,13 +1229,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationDetailsResponse GetActivationDetails(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
@@ -1243,13 +1243,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SelfCareSIMReplacementResponse SelfCareReplaceSIM(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SelfCareSIMReplacementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse")]
@@ -1257,13 +1257,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollbackOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/RollbackOwnershipChangeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.RollbackOwnershipChangeResponse RollbackOwnershipChange(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.RollbackOwnershipChange request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1272,13 +1272,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UmrahBatchActivation", ReplyAction="http://tempuri.org/IActivationService/UmrahBatchActivationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.UmrahBatchActivationResponse UmrahBatchActivation(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.UmrahBatchActivation request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1287,13 +1287,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateSimCard", ReplyAction="http://tempuri.org/IActivationService/ValidateSimCardResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateSimCardResponse ValidateSimCard(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ValidateSimCardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateSimCard", ReplyAction="http://tempuri.org/IActivationService/ValidateSimCardResponse")]
@@ -1302,13 +1302,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'VerifyIMSIResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyIMSIResponse VerifyIMSI(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyIMSI request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
@@ -1316,13 +1316,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsActiveCustomer", ReplyAction="http://tempuri.org/IActivationService/IsActiveCustomerResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool IsActiveCustomer(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsActiveCustomer", ReplyAction="http://tempuri.org/IActivationService/IsActiveCustomerResponse")]
@@ -1330,13 +1330,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyMFSusers", ReplyAction="http://tempuri.org/IActivationService/VerifyMFSusersResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyMFSusersResponse VerifyMFSusers(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyMFSusersRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyMFSusers", ReplyAction="http://tempuri.org/IActivationService/VerifyMFSusersResponse")]
@@ -1344,13 +1344,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequestResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CancelPortInResponse ValidateCancelPortInRequest(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequestResponse")]
@@ -1358,13 +1358,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginCustomerIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyVirginCustomerIdResponse VerifyVirginCustomerId(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.VerifyVirginCustomerId1 request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1373,13 +1373,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionBrand", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionBrandResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetSubscriptionBrand(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionBrand", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionBrandResponse")]
@@ -1387,13 +1387,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool UpdateCity(string MSISDN, string NobillAccountNumber, int CityId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
@@ -1401,13 +1401,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CheckEligibilityServiceByMSISDNRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
@@ -1415,13 +1415,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetBorderNumber", ReplyAction="http://tempuri.org/IActivationService/GetBorderNumberResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetBorderNumber(string idNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetBorderNumber", ReplyAction="http://tempuri.org/IActivationService/GetBorderNumberResponse")]
@@ -1430,13 +1430,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelationR" +
             "esponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool TerminateSubscriptionUponPortInCancelation(string imsi);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelationR" +
@@ -1446,13 +1446,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetNationalityListByIDTypeResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetNationalityListByIDTypeResponse GetNationalityListByIDType(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetNationalityListByIDType request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
@@ -1460,13 +1460,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string ValidateGeoLocationTest(string dealerCode, object request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
@@ -1474,13 +1474,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountDetails", ReplyAction="http://tempuri.org/IActivationService/GetAccountDetailsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.AccountDetails GetAccountDetails(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAccountDetails", ReplyAction="http://tempuri.org/IActivationService/GetAccountDetailsResponse")]
@@ -1488,13 +1488,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateMSISDNInActivation", ReplyAction="http://tempuri.org/IActivationService/TerminateMSISDNInActivationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.TerminateMSISDNInActivationResponse TerminateMSISDNInActivation(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.TerminateMSISDNInActivation request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1503,13 +1503,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVirginKitStatus", ReplyAction="http://tempuri.org/IActivationService/GetVirginKitStatusResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVirginKitStatusResponse GetVirginKitStatus(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVirginKitStatus request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1518,13 +1518,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVASCOActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetVASCOActivationDetailsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVASCOActivationDetailsResponse GetVASCOActivationDetails(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetVASCOActivationDetails request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1533,13 +1533,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/WriteToLocalFolder", ReplyAction="http://tempuri.org/IActivationService/WriteToLocalFolderResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string WriteToLocalFolder();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/WriteToLocalFolder", ReplyAction="http://tempuri.org/IActivationService/WriteToLocalFolderResponse")]
@@ -1547,13 +1547,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/BatchActivation", ReplyAction="http://tempuri.org/IActivationService/BatchActivationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.BatchActivationResponse BatchActivation(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.BatchActivation request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1562,13 +1562,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
@@ -1577,13 +1577,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetSubscriptionTypesResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetSubscriptionTypesResponse GetSubscriptionTypes(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetSubscriptionTypes request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
@@ -1591,13 +1591,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyChangeOwner", ReplyAction="http://tempuri.org/IActivationService/NotifyChangeOwnerResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void NotifyChangeOwner(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CustomerInfo customerInfo, LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SubscriptionInfo subscriptionInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/NotifyChangeOwner", ReplyAction="http://tempuri.org/IActivationService/NotifyChangeOwnerResponse")]
@@ -1606,13 +1606,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetActivationsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivationsResponse GetActivations(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetActivations request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
@@ -1620,13 +1620,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DoActivationProvisioning", ReplyAction="http://tempuri.org/IActivationService/DoActivationProvisioningResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void DoActivationProvisioning(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ProvisioningDTO provisioning);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DoActivationProvisioning", ReplyAction="http://tempuri.org/IActivationService/DoActivationProvisioningResponse")]
@@ -1634,13 +1634,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelBookingNumber", ReplyAction="http://tempuri.org/IActivationService/CancelBookingNumberResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool CancelBookingNumber(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CancelBookingNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelBookingNumber", ReplyAction="http://tempuri.org/IActivationService/CancelBookingNumberResponse")]
@@ -1648,13 +1648,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsPhysicalFormDelivered", ReplyAction="http://tempuri.org/IActivationService/IsPhysicalFormDeliveredResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.IsPhysicalFormDeliveredResponse IsPhysicalFormDelivered(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.IsPhysicalFormDelivered request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1663,13 +1663,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetActivationDateByAccountNo(string NobillAccountNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNoResponse")]
@@ -1677,13 +1677,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ReplaceSIMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ReplaceSIMResponse ReplaceSIM(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ReplaceSIM request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1692,13 +1692,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAndReserveESIM", ReplyAction="http://tempuri.org/IActivationService/GetAndReserveESIMResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         string GetAndReserveESIM(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.EsimReservationRequest esimReservationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAndReserveESIM", ReplyAction="http://tempuri.org/IActivationService/GetAndReserveESIMResponse")]
@@ -1706,13 +1706,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool ValidateCity(string MSISDN, string NobillAccountNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
@@ -1720,13 +1720,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckProductSellingEligibility", ReplyAction="http://tempuri.org/IActivationService/CheckProductSellingEligibilityResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool CheckProductSellingEligibility(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckProductSellingEligibility", ReplyAction="http://tempuri.org/IActivationService/CheckProductSellingEligibilityResponse")]
@@ -1734,13 +1734,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateEmail", ReplyAction="http://tempuri.org/IActivationService/UpdateEmailResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         void UpdateEmail(string MSISDN, string newEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateEmail", ReplyAction="http://tempuri.org/IActivationService/UpdateEmailResponse")]
@@ -1748,13 +1748,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirginVanityNumber", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginVanityNumberResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVirginVanityNumberResponse ActivateVirginVanityNumber(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVirginVanityNumber request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1763,13 +1763,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/M2MActivation", ReplyAction="http://tempuri.org/IActivationService/M2MActivationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="M2MActivationResponse")]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.M2MActivationResponse M2MActivation(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.M2MRequest M2MActivationRequest);
         
@@ -1779,13 +1779,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivationSummaryReportFPE GetActivationFPESummaryReport(string dealerCode, string brand, System.DateTime from, System.DateTime to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReport", ReplyAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReportResponse")]
@@ -1793,13 +1793,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
@@ -1808,13 +1808,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'SearchLogsResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SearchLogsResponse SearchLogs(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.SearchLogs request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
@@ -1823,13 +1823,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'GetNationalityListResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetNationalityListResponse GetNationalityList(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.GetNationalityList request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
@@ -1837,13 +1837,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         bool AssociateScannedSim(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ShopSimAssociationRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
@@ -1851,13 +1851,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdVerified", ReplyAction="http://tempuri.org/IActivationService/IsIdVerifiedResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.IdVerificationResponse IsIdVerified(string customerID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdVerified", ReplyAction="http://tempuri.org/IActivationService/IsIdVerifiedResponse")]
@@ -1865,13 +1865,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/CancelPortInRequestResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CancelPortInResponse CancelPortInRequest(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CancelPortInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CancelPortInRequest", ReplyAction="http://tempuri.org/IActivationService/CancelPortInRequestResponse")]
@@ -1880,13 +1880,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'uniqueDeviceIds' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CallNotification", ReplyAction="http://tempuri.org/IActivationService/CallNotificationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CallNotificationResponse CallNotification(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.CallNotification request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CallNotification", ReplyAction="http://tempuri.org/IActivationService/CallNotificationResponse")]
@@ -1894,13 +1894,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateVirgin", ReplyAction="http://tempuri.org/IActivationService/ActivateVirginResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVirginResponse ActivateVirgin(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ActivateVirgin request);
         
         // CODEGEN: Generating message contract since the operation has multiple return values.
@@ -1910,13 +1910,13 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
         // CODEGEN: Parameter 'lstResubmissionDocuments' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlArrayItemAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirgin", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirginResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
         LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ResubmitRejectedRequestVirginResponse ResubmitRejectedRequestVirgin(LP.WSC.Micro.MNP.V2.API.ActivationService.svc.ResubmitRejectedRequestVirgin request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirgin", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirginResponse")]
@@ -2012,6 +2012,130 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
             set {
                 this.mSISDNField = value;
                 this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    public partial class NEPostEventData : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private EventParam[] eventParamField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
+        public EventParam[] EventParam {
+            get {
+                return this.eventParamField;
+            }
+            set {
+                this.eventParamField = value;
+                this.RaisePropertyChanged("EventParam");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    public partial class EventParam : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        private string valueField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string Name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("Name");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string Value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("Value");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/System")]
+    public partial class TupleOfdateTimedateTime : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private System.DateTime m_Item1Field;
+        
+        private System.DateTime m_Item2Field;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public System.DateTime m_Item1 {
+            get {
+                return this.m_Item1Field;
+            }
+            set {
+                this.m_Item1Field = value;
+                this.RaisePropertyChanged("m_Item1");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public System.DateTime m_Item2 {
+            get {
+                return this.m_Item2Field;
+            }
+            set {
+                this.m_Item2Field = value;
+                this.RaisePropertyChanged("m_Item2");
             }
         }
         
@@ -2821,52 +2945,6 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
             set {
                 this.isLoadedSIMFieldSpecified = value;
                 this.RaisePropertyChanged("IsLoadedSIMSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/System")]
-    public partial class TupleOfdateTimedateTime : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private System.DateTime m_Item1Field;
-        
-        private System.DateTime m_Item2Field;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime m_Item1 {
-            get {
-                return this.m_Item1Field;
-            }
-            set {
-                this.m_Item1Field = value;
-                this.RaisePropertyChanged("m_Item1");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public System.DateTime m_Item2 {
-            get {
-                return this.m_Item2Field;
-            }
-            set {
-                this.m_Item2Field = value;
-                this.RaisePropertyChanged("m_Item2");
             }
         }
         
@@ -8919,6 +8997,128 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts.ProductSelling")]
+    public partial class PromotionsDTO : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string typeField;
+        
+        private string valueField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string Type {
+            get {
+                return this.typeField;
+            }
+            set {
+                this.typeField = value;
+                this.RaisePropertyChanged("Type");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string Value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("Value");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts.ProductSelling")]
+    public partial class PlanInfo : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string descriptionField;
+        
+        private string typeField;
+        
+        private string unitField;
+        
+        private string valueField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string Description {
+            get {
+                return this.descriptionField;
+            }
+            set {
+                this.descriptionField = value;
+                this.RaisePropertyChanged("Description");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string Type {
+            get {
+                return this.typeField;
+            }
+            set {
+                this.typeField = value;
+                this.RaisePropertyChanged("Type");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string Unit {
+            get {
+                return this.unitField;
+            }
+            set {
+                this.unitField = value;
+                this.RaisePropertyChanged("Unit");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string Value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("Value");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     public partial class ProductDC : object, System.ComponentModel.INotifyPropertyChanged {
         
@@ -9168,128 +9368,6 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts.ProductSelling")]
-    public partial class PlanInfo : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string descriptionField;
-        
-        private string typeField;
-        
-        private string unitField;
-        
-        private string valueField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string Description {
-            get {
-                return this.descriptionField;
-            }
-            set {
-                this.descriptionField = value;
-                this.RaisePropertyChanged("Description");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string Type {
-            get {
-                return this.typeField;
-            }
-            set {
-                this.typeField = value;
-                this.RaisePropertyChanged("Type");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string Unit {
-            get {
-                return this.unitField;
-            }
-            set {
-                this.unitField = value;
-                this.RaisePropertyChanged("Unit");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string Value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("Value");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts.ProductSelling")]
-    public partial class PromotionsDTO : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string typeField;
-        
-        private string valueField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string Type {
-            get {
-                return this.typeField;
-            }
-            set {
-                this.typeField = value;
-                this.RaisePropertyChanged("Type");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string Value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("Value");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     public partial class ProductCategoryDC : object, System.ComponentModel.INotifyPropertyChanged {
         
@@ -9374,130 +9452,6 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
             set {
                 this.productsField = value;
                 this.RaisePropertyChanged("Products");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    public partial class NEPostEventData : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private EventParam[] eventParamField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
-        public EventParam[] EventParam {
-            get {
-                return this.eventParamField;
-            }
-            set {
-                this.eventParamField = value;
-                this.RaisePropertyChanged("EventParam");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    public partial class EventParam : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        private string valueField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string Name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("Name");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string Value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("Value");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices")]
-    public partial class ChangeSubscriptionTypeResponse : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string errorCodeField;
-        
-        private string responseMessageField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string ErrorCode {
-            get {
-                return this.errorCodeField;
-            }
-            set {
-                this.errorCodeField = value;
-                this.RaisePropertyChanged("ErrorCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string ResponseMessage {
-            get {
-                return this.responseMessageField;
-            }
-            set {
-                this.responseMessageField = value;
-                this.RaisePropertyChanged("ResponseMessage");
             }
         }
         
@@ -9709,6 +9663,52 @@ namespace LP.WSC.Micro.MNP.V2.API.ActivationService.svc {
             set {
                 this.mSISDNField = value;
                 this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices")]
+    public partial class ChangeSubscriptionTypeResponse : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string errorCodeField;
+        
+        private string responseMessageField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string ErrorCode {
+            get {
+                return this.errorCodeField;
+            }
+            set {
+                this.errorCodeField = value;
+                this.RaisePropertyChanged("ErrorCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string ResponseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                this.responseMessageField = value;
+                this.RaisePropertyChanged("ResponseMessage");
             }
         }
         

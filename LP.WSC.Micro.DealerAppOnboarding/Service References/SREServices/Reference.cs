@@ -23,10 +23,22 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo CustomerInfoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PayIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionAction[] PostSubscriptionActionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PredefinedPlanIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eProcessAction ProcessActionField;
@@ -35,13 +47,28 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest PromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] PromotionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] ServiceIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> SkipRecurringLogicField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool SkipSpendLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SourceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int TransactionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ZoneIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePaymentMethod paymentMethodField;
@@ -53,6 +80,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
             }
         }
         
@@ -70,6 +110,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackCode {
+            get {
+                return this.PackCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackCodeField, value) != true)) {
+                    this.PackCodeField = value;
+                    this.RaisePropertyChanged("PackCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string PayId {
             get {
                 return this.PayIdField;
@@ -78,6 +131,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.PayIdField, value) != true)) {
                     this.PayIdField = value;
                     this.RaisePropertyChanged("PayId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionAction[] PostSubscriptionActions {
+            get {
+                return this.PostSubscriptionActionsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PostSubscriptionActionsField, value) != true)) {
+                    this.PostSubscriptionActionsField = value;
+                    this.RaisePropertyChanged("PostSubscriptionActions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PredefinedPlanId {
+            get {
+                return this.PredefinedPlanIdField;
+            }
+            set {
+                if ((this.PredefinedPlanIdField.Equals(value) != true)) {
+                    this.PredefinedPlanIdField = value;
+                    this.RaisePropertyChanged("PredefinedPlanId");
                 }
             }
         }
@@ -109,6 +188,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] Promotions {
+            get {
+                return this.PromotionsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
+                    this.PromotionsField = value;
+                    this.RaisePropertyChanged("Promotions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int[] ServiceIds {
             get {
                 return this.ServiceIdsField;
@@ -117,6 +209,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.ServiceIdsField, value) != true)) {
                     this.ServiceIdsField = value;
                     this.RaisePropertyChanged("ServiceIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> SkipRecurringLogic {
+            get {
+                return this.SkipRecurringLogicField;
+            }
+            set {
+                if ((this.SkipRecurringLogicField.Equals(value) != true)) {
+                    this.SkipRecurringLogicField = value;
+                    this.RaisePropertyChanged("SkipRecurringLogic");
                 }
             }
         }
@@ -135,6 +240,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Source {
+            get {
+                return this.SourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SourceField, value) != true)) {
+                    this.SourceField = value;
+                    this.RaisePropertyChanged("Source");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int TransactionId {
             get {
                 return this.TransactionIdField;
@@ -143,6 +274,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.TransactionIdField.Equals(value) != true)) {
                     this.TransactionIdField = value;
                     this.RaisePropertyChanged("TransactionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ZoneID {
+            get {
+                return this.ZoneIDField;
+            }
+            set {
+                if ((this.ZoneIDField.Equals(value) != true)) {
+                    this.ZoneIDField = value;
+                    this.RaisePropertyChanged("ZoneID");
                 }
             }
         }
@@ -385,6 +529,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromoRequestAction PromoRequestActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.Dictionary<string, string> PromotionDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -397,6 +547,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromoRequestAction PromoRequestAction {
+            get {
+                return this.PromoRequestActionField;
+            }
+            set {
+                if ((this.PromoRequestActionField.Equals(value) != true)) {
+                    this.PromoRequestActionField = value;
+                    this.RaisePropertyChanged("PromoRequestAction");
+                }
             }
         }
         
@@ -434,6 +610,38 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eSubscriptionAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eSubscriptionAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CancelScheduled = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pause = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeNextRenewal = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminate = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EarlyRenew = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RetrySubscription = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Suspend = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ResumeSuspendedPlan = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExtendSuspension = 9,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -520,6 +728,84 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AddPromotion = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateChangedPlanWithRefund = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscribeRenewablePromotion = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerMigration = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleLowBalance = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleExhaust = 31,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBeforeRenew = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBeforeExpiry = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ManageSubscription = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RedeemPromotion = 35,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EarlyRenew = 36,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SupportRenew = 37,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ClearPlan = 38,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleActivation = 39,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleExpiry = 40,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DealerRenew = 41,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyPromoExpiry = 42,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AddShadowSubscriptionForExistingContentService = 43,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanTransfer = 44,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanShare = 45,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SuspendPlan = 46,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExtendSuspension = 47,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CancelScheduledExtension = 48,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateSuspenedPlan = 49,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateSuspensionExtension = 50,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SwitchContent = 51,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivateInactiveSubscriptionService = 52,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -558,6 +844,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SponsorWallet = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PrepaidSIM = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Refund = 12,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -572,6 +864,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Arabic = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromoRequestAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum PromoRequestAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AbilityToAdd = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CheckCurrentStatus = 2,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -757,6 +1063,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private decimal ChangePlanDifferenceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CommitmentPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DeliveryCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -766,6 +1075,15 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private decimal DiscountPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPriceDiscount[] DiscountsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal MonthlyNetCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal NetCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -773,6 +1091,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PaymentCommentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PriceDetail[] PriceDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal PromotionDiscountAmountField;
@@ -825,6 +1146,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CommitmentPeriod {
+            get {
+                return this.CommitmentPeriodField;
+            }
+            set {
+                if ((this.CommitmentPeriodField.Equals(value) != true)) {
+                    this.CommitmentPeriodField = value;
+                    this.RaisePropertyChanged("CommitmentPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal DeliveryCost {
             get {
                 return this.DeliveryCostField;
@@ -864,6 +1198,45 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPriceDiscount[] Discounts {
+            get {
+                return this.DiscountsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
+                    this.DiscountsField = value;
+                    this.RaisePropertyChanged("Discounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsEnabled {
+            get {
+                return this.IsEnabledField;
+            }
+            set {
+                if ((this.IsEnabledField.Equals(value) != true)) {
+                    this.IsEnabledField = value;
+                    this.RaisePropertyChanged("IsEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal MonthlyNetCost {
+            get {
+                return this.MonthlyNetCostField;
+            }
+            set {
+                if ((this.MonthlyNetCostField.Equals(value) != true)) {
+                    this.MonthlyNetCostField = value;
+                    this.RaisePropertyChanged("MonthlyNetCost");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal NetCost {
             get {
                 return this.NetCostField;
@@ -898,6 +1271,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.PaymentCommentField, value) != true)) {
                     this.PaymentCommentField = value;
                     this.RaisePropertyChanged("PaymentComment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PriceDetail[] PriceDetails {
+            get {
+                return this.PriceDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PriceDetailsField, value) != true)) {
+                    this.PriceDetailsField = value;
+                    this.RaisePropertyChanged("PriceDetails");
                 }
             }
         }
@@ -1031,6 +1417,191 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanPriceDiscount", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanPriceDiscount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomCounterConfigField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ExcludedFromRefundField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ServiceChargingTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomCounterConfig {
+            get {
+                return this.CustomCounterConfigField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomCounterConfigField, value) != true)) {
+                    this.CustomCounterConfigField = value;
+                    this.RaisePropertyChanged("CustomCounterConfig");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountValue {
+            get {
+                return this.DiscountValueField;
+            }
+            set {
+                if ((this.DiscountValueField.Equals(value) != true)) {
+                    this.DiscountValueField = value;
+                    this.RaisePropertyChanged("DiscountValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ExcludedFromRefund {
+            get {
+                return this.ExcludedFromRefundField;
+            }
+            set {
+                if ((this.ExcludedFromRefundField.Equals(value) != true)) {
+                    this.ExcludedFromRefundField = value;
+                    this.RaisePropertyChanged("ExcludedFromRefund");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ServiceChargingTypeId {
+            get {
+                return this.ServiceChargingTypeIdField;
+            }
+            set {
+                if ((this.ServiceChargingTypeIdField.Equals(value) != true)) {
+                    this.ServiceChargingTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceChargingTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceTypeId {
+            get {
+                return this.ServiceTypeIdField;
+            }
+            set {
+                if ((this.ServiceTypeIdField.Equals(value) != true)) {
+                    this.ServiceTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceTypeId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PriceDetail", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial struct PriceDetail : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AffectTotalPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ValueField;
+        
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AffectTotalPrice {
+            get {
+                return this.AffectTotalPriceField;
+            }
+            set {
+                if ((this.AffectTotalPriceField.Equals(value) != true)) {
+                    this.AffectTotalPriceField = value;
+                    this.RaisePropertyChanged("AffectTotalPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PromotionBenefit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class PromotionBenefit : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1042,13 +1613,25 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private bool AppliedForLastRenewalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPriceDiscount[] DiscountsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanDTO FreePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FreeServiceIdField;
@@ -1057,16 +1640,34 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private bool IsAllowedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsApplicableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsIncludedWithOtherPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDTO PromotionDTOField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.RenewablePackage RenewablePackageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.ScheduledCustomerPromotionType SchedulingTypeField;
@@ -1090,6 +1691,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.AppliedForLastRenewalField.Equals(value) != true)) {
                     this.AppliedForLastRenewalField = value;
                     this.RaisePropertyChanged("AppliedForLastRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusAmount {
+            get {
+                return this.BonusAmountField;
+            }
+            set {
+                if ((this.BonusAmountField.Equals(value) != true)) {
+                    this.BonusAmountField = value;
+                    this.RaisePropertyChanged("BonusAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusPercentage {
+            get {
+                return this.BonusPercentageField;
+            }
+            set {
+                if ((this.BonusPercentageField.Equals(value) != true)) {
+                    this.BonusPercentageField = value;
+                    this.RaisePropertyChanged("BonusPercentage");
                 }
             }
         }
@@ -1121,6 +1748,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPriceDiscount[] Discounts {
+            get {
+                return this.DiscountsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
+                    this.DiscountsField = value;
+                    this.RaisePropertyChanged("Discounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> ExpiryDate {
             get {
                 return this.ExpiryDateField;
@@ -1129,6 +1769,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.ExpiryDateField.Equals(value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanDTO FreePlan {
+            get {
+                return this.FreePlanField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanField, value) != true)) {
+                    this.FreePlanField = value;
+                    this.RaisePropertyChanged("FreePlan");
                 }
             }
         }
@@ -1160,6 +1813,45 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsApplicable {
+            get {
+                return this.IsApplicableField;
+            }
+            set {
+                if ((this.IsApplicableField.Equals(value) != true)) {
+                    this.IsApplicableField = value;
+                    this.RaisePropertyChanged("IsApplicable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsAppliedPromotionWithSameServiceType {
+            get {
+                return this.IsAppliedPromotionWithSameServiceTypeField;
+            }
+            set {
+                if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
+                    this.IsAppliedPromotionWithSameServiceTypeField = value;
+                    this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsIncludedWithOtherPromotion {
+            get {
+                return this.IsIncludedWithOtherPromotionField;
+            }
+            set {
+                if ((this.IsIncludedWithOtherPromotionField.Equals(value) != true)) {
+                    this.IsIncludedWithOtherPromotionField = value;
+                    this.RaisePropertyChanged("IsIncludedWithOtherPromotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int LastRenewalFreeServiceId {
             get {
                 return this.LastRenewalFreeServiceIdField;
@@ -1186,6 +1878,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int Priority {
             get {
                 return this.PriorityField;
@@ -1199,6 +1904,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDTO PromotionDTO {
+            get {
+                return this.PromotionDTOField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
+                    this.PromotionDTOField = value;
+                    this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionId {
             get {
                 return this.PromotionIdField;
@@ -1207,6 +1925,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.PromotionIdField.Equals(value) != true)) {
                     this.PromotionIdField = value;
                     this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.RenewablePackage RenewablePackage {
+            get {
+                return this.RenewablePackageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RenewablePackageField, value) != true)) {
+                    this.RenewablePackageField = value;
+                    this.RaisePropertyChanged("RenewablePackage");
                 }
             }
         }
@@ -1234,6 +1965,445 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanDTO", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AlreadyStartedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AlreadyUsedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CommitmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double DurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string GroupNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDoubleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsOptionalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSelectedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromotionClassField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionDurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueV2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal WorthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AlreadyStarted {
+            get {
+                return this.AlreadyStartedField;
+            }
+            set {
+                if ((this.AlreadyStartedField.Equals(value) != true)) {
+                    this.AlreadyStartedField = value;
+                    this.RaisePropertyChanged("AlreadyStarted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AlreadyUsed {
+            get {
+                return this.AlreadyUsedField;
+            }
+            set {
+                if ((this.AlreadyUsedField.Equals(value) != true)) {
+                    this.AlreadyUsedField = value;
+                    this.RaisePropertyChanged("AlreadyUsed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Commitment {
+            get {
+                return this.CommitmentField;
+            }
+            set {
+                if ((this.CommitmentField.Equals(value) != true)) {
+                    this.CommitmentField = value;
+                    this.RaisePropertyChanged("Commitment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Duration {
+            get {
+                return this.DurationField;
+            }
+            set {
+                if ((this.DurationField.Equals(value) != true)) {
+                    this.DurationField = value;
+                    this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string GroupName {
+            get {
+                return this.GroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GroupNameField, value) != true)) {
+                    this.GroupNameField = value;
+                    this.RaisePropertyChanged("GroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDouble {
+            get {
+                return this.IsDoubleField;
+            }
+            set {
+                if ((this.IsDoubleField.Equals(value) != true)) {
+                    this.IsDoubleField = value;
+                    this.RaisePropertyChanged("IsDouble");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsOptional {
+            get {
+                return this.IsOptionalField;
+            }
+            set {
+                if ((this.IsOptionalField.Equals(value) != true)) {
+                    this.IsOptionalField = value;
+                    this.RaisePropertyChanged("IsOptional");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSelected {
+            get {
+                return this.IsSelectedField;
+            }
+            set {
+                if ((this.IsSelectedField.Equals(value) != true)) {
+                    this.IsSelectedField = value;
+                    this.RaisePropertyChanged("IsSelected");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromotionClass {
+            get {
+                return this.PromotionClassField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionClassField, value) != true)) {
+                    this.PromotionClassField = value;
+                    this.RaisePropertyChanged("PromotionClass");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionDuration {
+            get {
+                return this.PromotionDurationField;
+            }
+            set {
+                if ((this.PromotionDurationField.Equals(value) != true)) {
+                    this.PromotionDurationField = value;
+                    this.RaisePropertyChanged("PromotionDuration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValue {
+            get {
+                return this.WalletTopupTriggerValueField;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueField = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValueV2 {
+            get {
+                return this.WalletTopupTriggerValueV2Field;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueV2Field.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueV2Field = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValueV2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Worth {
+            get {
+                return this.WorthField;
+            }
+            set {
+                if ((this.WorthField.Equals(value) != true)) {
+                    this.WorthField = value;
+                    this.RaisePropertyChanged("Worth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionDTO", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PromotionDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RenewablePackage", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RenewablePackage : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RemaningfRenewalsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ServiceIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalRenewalsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RemaningfRenewals {
+            get {
+                return this.RemaningfRenewalsField;
+            }
+            set {
+                if ((this.RemaningfRenewalsField.Equals(value) != true)) {
+                    this.RemaningfRenewalsField = value;
+                    this.RaisePropertyChanged("RemaningfRenewals");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] ServiceIDs {
+            get {
+                return this.ServiceIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIDsField, value) != true)) {
+                    this.ServiceIDsField = value;
+                    this.RaisePropertyChanged("ServiceIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalRenewals {
+            get {
+                return this.TotalRenewalsField;
+            }
+            set {
+                if ((this.TotalRenewalsField.Equals(value) != true)) {
+                    this.TotalRenewalsField = value;
+                    this.RaisePropertyChanged("TotalRenewals");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotionType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum ScheduledCustomerPromotionType : int {
@@ -1243,6 +2413,348 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LastRenew = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Immediate = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Expired = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InActive = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Action = 5,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddCustomerPromotionRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class AddCustomerPromotionRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AdjustmentReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CounterIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DaysAfterRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PluginIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProcessHistoryIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePromotionStatus PromotionStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eProcessAction[] RedeemProccesesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ReferrerCustomerIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RelatedCustomerPromotionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool SkipPromotionValidationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNumber {
+            get {
+                return this.AccountNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNumberField, value) != true)) {
+                    this.AccountNumberField = value;
+                    this.RaisePropertyChanged("AccountNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AdjustmentReason {
+            get {
+                return this.AdjustmentReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AdjustmentReasonField, value) != true)) {
+                    this.AdjustmentReasonField = value;
+                    this.RaisePropertyChanged("AdjustmentReason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> CounterId {
+            get {
+                return this.CounterIdField;
+            }
+            set {
+                if ((this.CounterIdField.Equals(value) != true)) {
+                    this.CounterIdField = value;
+                    this.RaisePropertyChanged("CounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DaysAfterRenewal {
+            get {
+                return this.DaysAfterRenewalField;
+            }
+            set {
+                if ((this.DaysAfterRenewalField.Equals(value) != true)) {
+                    this.DaysAfterRenewalField = value;
+                    this.RaisePropertyChanged("DaysAfterRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PluginId {
+            get {
+                return this.PluginIdField;
+            }
+            set {
+                if ((this.PluginIdField.Equals(value) != true)) {
+                    this.PluginIdField = value;
+                    this.RaisePropertyChanged("PluginId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProcessHistoryId {
+            get {
+                return this.ProcessHistoryIdField;
+            }
+            set {
+                if ((this.ProcessHistoryIdField.Equals(value) != true)) {
+                    this.ProcessHistoryIdField = value;
+                    this.RaisePropertyChanged("ProcessHistoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit {
+            get {
+                return this.PromotionBenefitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePromotionStatus PromotionStatus {
+            get {
+                return this.PromotionStatusField;
+            }
+            set {
+                if ((this.PromotionStatusField.Equals(value) != true)) {
+                    this.PromotionStatusField = value;
+                    this.RaisePropertyChanged("PromotionStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eProcessAction[] RedeemProcceses {
+            get {
+                return this.RedeemProccesesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RedeemProccesesField, value) != true)) {
+                    this.RedeemProccesesField = value;
+                    this.RaisePropertyChanged("RedeemProcceses");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ReferrerCustomerId {
+            get {
+                return this.ReferrerCustomerIdField;
+            }
+            set {
+                if ((this.ReferrerCustomerIdField.Equals(value) != true)) {
+                    this.ReferrerCustomerIdField = value;
+                    this.RaisePropertyChanged("ReferrerCustomerId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RelatedCustomerPromotionID {
+            get {
+                return this.RelatedCustomerPromotionIDField;
+            }
+            set {
+                if ((this.RelatedCustomerPromotionIDField.Equals(value) != true)) {
+                    this.RelatedCustomerPromotionIDField = value;
+                    this.RaisePropertyChanged("RelatedCustomerPromotionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool SkipPromotionValidation {
+            get {
+                return this.SkipPromotionValidationField;
+            }
+            set {
+                if ((this.SkipPromotionValidationField.Equals(value) != true)) {
+                    this.SkipPromotionValidationField = value;
+                    this.RaisePropertyChanged("SkipPromotionValidation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannel {
+            get {
+                return this.SourceChannelField;
+            }
+            set {
+                if ((this.SourceChannelField.Equals(value) != true)) {
+                    this.SourceChannelField = value;
+                    this.RaisePropertyChanged("SourceChannel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePromotionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePromotionStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pending = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Redeemed = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Canceled = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ReferrerChurns = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerChurns = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Expired = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceIsNotActive = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failed = 8,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1355,64 +2867,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
-    [System.SerializableAttribute()]
-    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        private string keyField;
-        
-        private int valueField;
-        
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public string key {
-            get {
-                return this.keyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.keyField, value) != true)) {
-                    this.keyField = value;
-                    this.RaisePropertyChanged("key");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public int value {
-            get {
-                return this.valueField;
-            }
-            set {
-                if ((this.valueField.Equals(value) != true)) {
-                    this.valueField = value;
-                    this.RaisePropertyChanged("value");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -1676,6 +3130,15 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Hibernated = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Disabled = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Suspended = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InActive = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1710,6 +3173,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.NextRenewalDetails NextRenewalDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails SuspensionDetailsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1825,6 +3291,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails SuspensionDetails {
+            get {
+                return this.SuspensionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SuspensionDetailsField, value) != true)) {
+                    this.SuspensionDetailsField = value;
+                    this.RaisePropertyChanged("SuspensionDetails");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -1898,6 +3377,211 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSuspensionDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSuspensionDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanBeExtendedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double CostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int DurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> EndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionExtension ExtensionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double RemainingActiveDaysAfterResumeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RemainingSuspensionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> StartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string StatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanBeExtended {
+            get {
+                return this.CanBeExtendedField;
+            }
+            set {
+                if ((this.CanBeExtendedField.Equals(value) != true)) {
+                    this.CanBeExtendedField = value;
+                    this.RaisePropertyChanged("CanBeExtended");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Cost {
+            get {
+                return this.CostField;
+            }
+            set {
+                if ((this.CostField.Equals(value) != true)) {
+                    this.CostField = value;
+                    this.RaisePropertyChanged("Cost");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Duration {
+            get {
+                return this.DurationField;
+            }
+            set {
+                if ((this.DurationField.Equals(value) != true)) {
+                    this.DurationField = value;
+                    this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> EndDate {
+            get {
+                return this.EndDateField;
+            }
+            set {
+                if ((this.EndDateField.Equals(value) != true)) {
+                    this.EndDateField = value;
+                    this.RaisePropertyChanged("EndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionExtension Extension {
+            get {
+                return this.ExtensionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtensionField, value) != true)) {
+                    this.ExtensionField = value;
+                    this.RaisePropertyChanged("Extension");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double RemainingActiveDaysAfterResume {
+            get {
+                return this.RemainingActiveDaysAfterResumeField;
+            }
+            set {
+                if ((this.RemainingActiveDaysAfterResumeField.Equals(value) != true)) {
+                    this.RemainingActiveDaysAfterResumeField = value;
+                    this.RaisePropertyChanged("RemainingActiveDaysAfterResume");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RemainingSuspensions {
+            get {
+                return this.RemainingSuspensionsField;
+            }
+            set {
+                if ((this.RemainingSuspensionsField.Equals(value) != true)) {
+                    this.RemainingSuspensionsField = value;
+                    this.RaisePropertyChanged("RemainingSuspensions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> StartDate {
+            get {
+                return this.StartDateField;
+            }
+            set {
+                if ((this.StartDateField.Equals(value) != true)) {
+                    this.StartDateField = value;
+                    this.RaisePropertyChanged("StartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatusField, value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionId {
+            get {
+                return this.SubscriptionIdField;
+            }
+            set {
+                if ((this.SubscriptionIdField.Equals(value) != true)) {
+                    this.SubscriptionIdField = value;
+                    this.RaisePropertyChanged("SubscriptionId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CustomerService", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class CustomerService : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1906,7 +3590,22 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double AccurateDurationInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ActualRemainingBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanBeRefundedBySupportField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanSwitchField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime CreationDateField;
@@ -1918,10 +3617,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private int CurrentServiceIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int DurationInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ExhaustDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ExpiresOnField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanDTO FreePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionSubscription FreePlanSubscriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FutureServiceIDField;
@@ -1942,7 +3650,13 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private bool IsNextRenewalPlanSameCurrentPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsScheduledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsSocialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsUnlimitedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastRenewalDateField;
@@ -1951,13 +3665,34 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrdinalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool PausedRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PlanRefundAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.QuotaInfo QuotaInfoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RemainingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> RenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> RoamingPlanActivationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanStatus RoamingPlanStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceChargingType ServiceChargingTypeField;
@@ -1967,6 +3702,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal ServiceCostVATExcField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceNameArField;
@@ -1981,13 +3719,37 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.SocialChannel[] SocialChannelsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.TimeSegment TimeSegmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UsedBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedPrecentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VoucherTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ZoneIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ZoneIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.Zone[] ZonesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2000,6 +3762,58 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public double AccurateDurationInDays {
+            get {
+                return this.AccurateDurationInDaysField;
+            }
+            set {
+                if ((this.AccurateDurationInDaysField.Equals(value) != true)) {
+                    this.AccurateDurationInDaysField = value;
+                    this.RaisePropertyChanged("AccurateDurationInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ActualRemainingBalance {
+            get {
+                return this.ActualRemainingBalanceField;
+            }
+            set {
+                if ((this.ActualRemainingBalanceField.Equals(value) != true)) {
+                    this.ActualRemainingBalanceField = value;
+                    this.RaisePropertyChanged("ActualRemainingBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanBeRefundedBySupport {
+            get {
+                return this.CanBeRefundedBySupportField;
+            }
+            set {
+                if ((this.CanBeRefundedBySupportField.Equals(value) != true)) {
+                    this.CanBeRefundedBySupportField = value;
+                    this.RaisePropertyChanged("CanBeRefundedBySupport");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanSwitch {
+            get {
+                return this.CanSwitchField;
+            }
+            set {
+                if ((this.CanSwitchField.Equals(value) != true)) {
+                    this.CanSwitchField = value;
+                    this.RaisePropertyChanged("CanSwitch");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int CounterID {
             get {
                 return this.CounterIDField;
@@ -2008,6 +3822,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.CounterIDField.Equals(value) != true)) {
                     this.CounterIDField = value;
                     this.RaisePropertyChanged("CounterID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
                 }
             }
         }
@@ -2052,6 +3879,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int DurationInDays {
+            get {
+                return this.DurationInDaysField;
+            }
+            set {
+                if ((this.DurationInDaysField.Equals(value) != true)) {
+                    this.DurationInDaysField = value;
+                    this.RaisePropertyChanged("DurationInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime ExhaustDate {
             get {
                 return this.ExhaustDateField;
@@ -2073,6 +3913,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.ExpiresOnField.Equals(value) != true)) {
                     this.ExpiresOnField = value;
                     this.RaisePropertyChanged("ExpiresOn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanDTO FreePlan {
+            get {
+                return this.FreePlanField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanField, value) != true)) {
+                    this.FreePlanField = value;
+                    this.RaisePropertyChanged("FreePlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionSubscription FreePlanSubscription {
+            get {
+                return this.FreePlanSubscriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanSubscriptionField, value) != true)) {
+                    this.FreePlanSubscriptionField = value;
+                    this.RaisePropertyChanged("FreePlanSubscription");
                 }
             }
         }
@@ -2156,6 +4022,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsScheduled {
+            get {
+                return this.IsScheduledField;
+            }
+            set {
+                if ((this.IsScheduledField.Equals(value) != true)) {
+                    this.IsScheduledField = value;
+                    this.RaisePropertyChanged("IsScheduled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsSocial {
             get {
                 return this.IsSocialField;
@@ -2164,6 +4043,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.IsSocialField.Equals(value) != true)) {
                     this.IsSocialField = value;
                     this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsUnlimited {
+            get {
+                return this.IsUnlimitedField;
+            }
+            set {
+                if ((this.IsUnlimitedField.Equals(value) != true)) {
+                    this.IsUnlimitedField = value;
+                    this.RaisePropertyChanged("IsUnlimited");
                 }
             }
         }
@@ -2195,6 +4087,58 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Ordinal {
+            get {
+                return this.OrdinalField;
+            }
+            set {
+                if ((this.OrdinalField.Equals(value) != true)) {
+                    this.OrdinalField = value;
+                    this.RaisePropertyChanged("Ordinal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackCode {
+            get {
+                return this.PackCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackCodeField, value) != true)) {
+                    this.PackCodeField = value;
+                    this.RaisePropertyChanged("PackCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool PausedRenewal {
+            get {
+                return this.PausedRenewalField;
+            }
+            set {
+                if ((this.PausedRenewalField.Equals(value) != true)) {
+                    this.PausedRenewalField = value;
+                    this.RaisePropertyChanged("PausedRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PlanRefundAmount {
+            get {
+                return this.PlanRefundAmountField;
+            }
+            set {
+                if ((this.PlanRefundAmountField.Equals(value) != true)) {
+                    this.PlanRefundAmountField = value;
+                    this.RaisePropertyChanged("PlanRefundAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionId {
             get {
                 return this.PromotionIdField;
@@ -2203,6 +4147,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.PromotionIdField.Equals(value) != true)) {
                     this.PromotionIdField = value;
                     this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.QuotaInfo QuotaInfo {
+            get {
+                return this.QuotaInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.QuotaInfoField, value) != true)) {
+                    this.QuotaInfoField = value;
+                    this.RaisePropertyChanged("QuotaInfo");
                 }
             }
         }
@@ -2229,6 +4186,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.RenewalDateField.Equals(value) != true)) {
                     this.RenewalDateField = value;
                     this.RaisePropertyChanged("RenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> RoamingPlanActivationDate {
+            get {
+                return this.RoamingPlanActivationDateField;
+            }
+            set {
+                if ((this.RoamingPlanActivationDateField.Equals(value) != true)) {
+                    this.RoamingPlanActivationDateField = value;
+                    this.RaisePropertyChanged("RoamingPlanActivationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanStatus RoamingPlanStatus {
+            get {
+                return this.RoamingPlanStatusField;
+            }
+            set {
+                if ((this.RoamingPlanStatusField.Equals(value) != true)) {
+                    this.RoamingPlanStatusField = value;
+                    this.RaisePropertyChanged("RoamingPlanStatus");
                 }
             }
         }
@@ -2268,6 +4251,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.ServiceCostVATExcField.Equals(value) != true)) {
                     this.ServiceCostVATExcField = value;
                     this.RaisePropertyChanged("ServiceCostVATExc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceKey {
+            get {
+                return this.ServiceKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceKeyField, value) != true)) {
+                    this.ServiceKeyField = value;
+                    this.RaisePropertyChanged("ServiceKey");
                 }
             }
         }
@@ -2325,6 +4321,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SocialChannel[] SocialChannels {
+            get {
+                return this.SocialChannelsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SocialChannelsField, value) != true)) {
+                    this.SocialChannelsField = value;
+                    this.RaisePropertyChanged("SocialChannels");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int SubscriptionId {
             get {
                 return this.SubscriptionIdField;
@@ -2351,6 +4360,45 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.TimeSegment TimeSegment {
+            get {
+                return this.TimeSegmentField;
+            }
+            set {
+                if ((this.TimeSegmentField.Equals(value) != true)) {
+                    this.TimeSegmentField = value;
+                    this.RaisePropertyChanged("TimeSegment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UsedBalance {
+            get {
+                return this.UsedBalanceField;
+            }
+            set {
+                if ((this.UsedBalanceField.Equals(value) != true)) {
+                    this.UsedBalanceField = value;
+                    this.RaisePropertyChanged("UsedBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal UsedPrecent {
+            get {
+                return this.UsedPrecentField;
+            }
+            set {
+                if ((this.UsedPrecentField.Equals(value) != true)) {
+                    this.UsedPrecentField = value;
+                    this.RaisePropertyChanged("UsedPrecent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal VATPercentage {
             get {
                 return this.VATPercentageField;
@@ -2359,6 +4407,356 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VoucherType {
+            get {
+                return this.VoucherTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VoucherTypeField, value) != true)) {
+                    this.VoucherTypeField = value;
+                    this.RaisePropertyChanged("VoucherType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ZoneID {
+            get {
+                return this.ZoneIDField;
+            }
+            set {
+                if ((this.ZoneIDField.Equals(value) != true)) {
+                    this.ZoneIDField = value;
+                    this.RaisePropertyChanged("ZoneID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] ZoneIds {
+            get {
+                return this.ZoneIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneIdsField, value) != true)) {
+                    this.ZoneIdsField = value;
+                    this.RaisePropertyChanged("ZoneIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.Zone[] Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PromotionSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> EndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int FreeServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDTO PromotionDTOField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RemainingDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RemaningCyclesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> StartDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusAmount {
+            get {
+                return this.BonusAmountField;
+            }
+            set {
+                if ((this.BonusAmountField.Equals(value) != true)) {
+                    this.BonusAmountField = value;
+                    this.RaisePropertyChanged("BonusAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusPercentage {
+            get {
+                return this.BonusPercentageField;
+            }
+            set {
+                if ((this.BonusPercentageField.Equals(value) != true)) {
+                    this.BonusPercentageField = value;
+                    this.RaisePropertyChanged("BonusPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountAmount {
+            get {
+                return this.DiscountAmountField;
+            }
+            set {
+                if ((this.DiscountAmountField.Equals(value) != true)) {
+                    this.DiscountAmountField = value;
+                    this.RaisePropertyChanged("DiscountAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountPercentage {
+            get {
+                return this.DiscountPercentageField;
+            }
+            set {
+                if ((this.DiscountPercentageField.Equals(value) != true)) {
+                    this.DiscountPercentageField = value;
+                    this.RaisePropertyChanged("DiscountPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> EndDate {
+            get {
+                return this.EndDateField;
+            }
+            set {
+                if ((this.EndDateField.Equals(value) != true)) {
+                    this.EndDateField = value;
+                    this.RaisePropertyChanged("EndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int FreeServiceId {
+            get {
+                return this.FreeServiceIdField;
+            }
+            set {
+                if ((this.FreeServiceIdField.Equals(value) != true)) {
+                    this.FreeServiceIdField = value;
+                    this.RaisePropertyChanged("FreeServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDTO PromotionDTO {
+            get {
+                return this.PromotionDTOField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
+                    this.PromotionDTOField = value;
+                    this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionId {
+            get {
+                return this.PromotionIdField;
+            }
+            set {
+                if ((this.PromotionIdField.Equals(value) != true)) {
+                    this.PromotionIdField = value;
+                    this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RemainingDays {
+            get {
+                return this.RemainingDaysField;
+            }
+            set {
+                if ((this.RemainingDaysField.Equals(value) != true)) {
+                    this.RemainingDaysField = value;
+                    this.RaisePropertyChanged("RemainingDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RemaningCycles {
+            get {
+                return this.RemaningCyclesField;
+            }
+            set {
+                if ((this.RemaningCyclesField.Equals(value) != true)) {
+                    this.RemaningCyclesField = value;
+                    this.RaisePropertyChanged("RemaningCycles");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> StartDate {
+            get {
+                return this.StartDateField;
+            }
+            set {
+                if ((this.StartDateField.Equals(value) != true)) {
+                    this.StartDateField = value;
+                    this.RaisePropertyChanged("StartDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="QuotaInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class QuotaInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double FrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long LimitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Frequency {
+            get {
+                return this.FrequencyField;
+            }
+            set {
+                if ((this.FrequencyField.Equals(value) != true)) {
+                    this.FrequencyField = value;
+                    this.RaisePropertyChanged("Frequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
                 }
             }
         }
@@ -2378,6 +4776,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
     public enum eMeasurementUnit : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoUnit = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
         BYTES = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2391,6 +4792,23 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Minutes = 5,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePlanStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePlanStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InActive = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Active = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Expired = 3,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2414,6 +4832,33 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Other = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        StandaloneRenewable = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RoamingPAYG = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InternationalPAYG = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ConsumptionBasedRenewable = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ConsumptionBasedOnetime = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DoublePlanPromotion = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DoublePlanCVMPromotion = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharedData = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PausePlan = 15,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2455,6 +4900,478 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         NetFlix = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_ON_NET = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SERVICE_CHARGE = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_LOCAL = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_HOME = 16,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_INT = 17,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ANGHAMI = 18,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STARZPLAY = 19,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        INSURANCE = 20,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_INT_OFF_PEAK = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_INT_OFF_PEAK = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CallBarring = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CarbonFootprint = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OSN = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UFC = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Discovery = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BluTV = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_FLEXI = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_CAPPED = 30,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SocialChannel", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class SocialChannel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLimitedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLimited {
+            get {
+                return this.IsLimitedField;
+            }
+            set {
+                if ((this.IsLimitedField.Equals(value) != true)) {
+                    this.IsLimitedField = value;
+                    this.RaisePropertyChanged("IsLimited");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TimeSegment", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum TimeSegment : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        All = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DayOnly = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NightOnly = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Zone", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class Zone : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Key {
+            get {
+                return this.KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSuspensionExtension", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSuspensionExtension : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime EndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime StartDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime EndDate {
+            get {
+                return this.EndDateField;
+            }
+            set {
+                if ((this.EndDateField.Equals(value) != true)) {
+                    this.EndDateField = value;
+                    this.RaisePropertyChanged("EndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime StartDate {
+            get {
+                return this.StartDateField;
+            }
+            set {
+                if ((this.StartDateField.Equals(value) != true)) {
+                    this.StartDateField = value;
+                    this.RaisePropertyChanged("StartDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerRoamingSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class CustomerRoamingSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsUnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanStatus RoamingPlanStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ServiceIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ZoneCountriesNamesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ZoneNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Cost {
+            get {
+                return this.CostField;
+            }
+            set {
+                if ((this.CostField.Equals(value) != true)) {
+                    this.CostField = value;
+                    this.RaisePropertyChanged("Cost");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryName {
+            get {
+                return this.CountryNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryNameField, value) != true)) {
+                    this.CountryNameField = value;
+                    this.RaisePropertyChanged("CountryName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsUnlimited {
+            get {
+                return this.IsUnlimitedField;
+            }
+            set {
+                if ((this.IsUnlimitedField.Equals(value) != true)) {
+                    this.IsUnlimitedField = value;
+                    this.RaisePropertyChanged("IsUnlimited");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanStatus RoamingPlanStatus {
+            get {
+                return this.RoamingPlanStatusField;
+            }
+            set {
+                if ((this.RoamingPlanStatusField.Equals(value) != true)) {
+                    this.RoamingPlanStatusField = value;
+                    this.RaisePropertyChanged("RoamingPlanStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] ServiceIDs {
+            get {
+                return this.ServiceIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIDsField, value) != true)) {
+                    this.ServiceIDsField = value;
+                    this.RaisePropertyChanged("ServiceIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ZoneCountriesNames {
+            get {
+                return this.ZoneCountriesNamesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneCountriesNamesField, value) != true)) {
+                    this.ZoneCountriesNamesField = value;
+                    this.RaisePropertyChanged("ZoneCountriesNames");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ZoneName {
+            get {
+                return this.ZoneNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneNameField, value) != true)) {
+                    this.ZoneNameField = value;
+                    this.RaisePropertyChanged("ZoneName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2531,13 +5448,31 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private int ChannelIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> FiltersField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IncludeDisabledServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IncludeOptionalServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackageTypeIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] PackageTypeIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest PromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceChargingType[] ServiceChargingTypeField;
@@ -2572,6 +5507,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> Filters {
+            get {
+                return this.FiltersField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FiltersField, value) != true)) {
+                    this.FiltersField = value;
+                    this.RaisePropertyChanged("Filters");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IncludeDisabledServices {
             get {
                 return this.IncludeDisabledServicesField;
@@ -2580,6 +5528,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.IncludeDisabledServicesField.Equals(value) != true)) {
                     this.IncludeDisabledServicesField = value;
                     this.RaisePropertyChanged("IncludeDisabledServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IncludeOptionalServices {
+            get {
+                return this.IncludeOptionalServicesField;
+            }
+            set {
+                if ((this.IncludeOptionalServicesField.Equals(value) != true)) {
+                    this.IncludeOptionalServicesField = value;
+                    this.RaisePropertyChanged("IncludeOptionalServices");
                 }
             }
         }
@@ -2598,6 +5559,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackageTypeID {
+            get {
+                return this.PackageTypeIDField;
+            }
+            set {
+                if ((this.PackageTypeIDField.Equals(value) != true)) {
+                    this.PackageTypeIDField = value;
+                    this.RaisePropertyChanged("PackageTypeID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] PackageTypeIDs {
+            get {
+                return this.PackageTypeIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeIDsField, value) != true)) {
+                    this.PackageTypeIDsField = value;
+                    this.RaisePropertyChanged("PackageTypeIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int ProductCode {
             get {
                 return this.ProductCodeField;
@@ -2606,6 +5593,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.ProductCodeField.Equals(value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest Promotion {
+            get {
+                return this.PromotionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
+                    this.PromotionField = value;
+                    this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] Promotions {
+            get {
+                return this.PromotionsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
+                    this.PromotionsField = value;
+                    this.RaisePropertyChanged("Promotions");
                 }
             }
         }
@@ -2669,6 +5682,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double AccurateDurationInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ActualInitialValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AdjustmentReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2676,6 +5695,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceChargingType ChargingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ConsiderNobillInitialBalanceFieldField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal CostField;
@@ -2690,10 +5712,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private string CounterTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrencyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerServiceNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DiscoveryPluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DiscoveryPluginIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int DurationInDaysField;
@@ -2717,10 +5748,37 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private bool IsActiveField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHotOfferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsTrialServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NotificationNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePaymentFrequency PaymentFrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PriceDetail[] PriceDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit[] PromotionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProviderCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.QuotaInfo QuotaInfoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoamingRateTypeField;
@@ -2732,19 +5790,40 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.SocialChannel[] SocialChannelsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.TimeSegment TimeSegmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string USSDCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.eMeasurementUnit UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool UnlimitedPresentationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> VisibilityRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VoucherTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ZoneIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ZoneNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.Zone[] ZonesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2753,6 +5832,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double AccurateDurationInDays {
+            get {
+                return this.AccurateDurationInDaysField;
+            }
+            set {
+                if ((this.AccurateDurationInDaysField.Equals(value) != true)) {
+                    this.AccurateDurationInDaysField = value;
+                    this.RaisePropertyChanged("AccurateDurationInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ActualInitialValue {
+            get {
+                return this.ActualInitialValueField;
+            }
+            set {
+                if ((this.ActualInitialValueField.Equals(value) != true)) {
+                    this.ActualInitialValueField = value;
+                    this.RaisePropertyChanged("ActualInitialValue");
+                }
             }
         }
         
@@ -2791,6 +5896,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.ChargingTypeField.Equals(value) != true)) {
                     this.ChargingTypeField = value;
                     this.RaisePropertyChanged("ChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ConsiderNobillInitialBalanceField {
+            get {
+                return this.ConsiderNobillInitialBalanceFieldField;
+            }
+            set {
+                if ((this.ConsiderNobillInitialBalanceFieldField.Equals(value) != true)) {
+                    this.ConsiderNobillInitialBalanceFieldField = value;
+                    this.RaisePropertyChanged("ConsiderNobillInitialBalanceField");
                 }
             }
         }
@@ -2848,6 +5966,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Currency {
             get {
                 return this.CurrencyField;
@@ -2869,6 +6000,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.CustomerServiceNameField, value) != true)) {
                     this.CustomerServiceNameField = value;
                     this.RaisePropertyChanged("CustomerServiceName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DiscoveryPluginCode {
+            get {
+                return this.DiscoveryPluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscoveryPluginCodeField, value) != true)) {
+                    this.DiscoveryPluginCodeField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DiscoveryPluginID {
+            get {
+                return this.DiscoveryPluginIDField;
+            }
+            set {
+                if ((this.DiscoveryPluginIDField.Equals(value) != true)) {
+                    this.DiscoveryPluginIDField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginID");
                 }
             }
         }
@@ -2965,6 +6122,45 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsEnabled {
+            get {
+                return this.IsEnabledField;
+            }
+            set {
+                if ((this.IsEnabledField.Equals(value) != true)) {
+                    this.IsEnabledField = value;
+                    this.RaisePropertyChanged("IsEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsHotOffer {
+            get {
+                return this.IsHotOfferField;
+            }
+            set {
+                if ((this.IsHotOfferField.Equals(value) != true)) {
+                    this.IsHotOfferField = value;
+                    this.RaisePropertyChanged("IsHotOffer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsTrialService {
+            get {
+                return this.IsTrialServiceField;
+            }
+            set {
+                if ((this.IsTrialServiceField.Equals(value) != true)) {
+                    this.IsTrialServiceField = value;
+                    this.RaisePropertyChanged("IsTrialService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Name {
             get {
                 return this.NameField;
@@ -2978,6 +6174,58 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NotificationName {
+            get {
+                return this.NotificationNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NotificationNameField, value) != true)) {
+                    this.NotificationNameField = value;
+                    this.RaisePropertyChanged("NotificationName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackCode {
+            get {
+                return this.PackCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackCodeField, value) != true)) {
+                    this.PackCodeField = value;
+                    this.RaisePropertyChanged("PackCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePaymentFrequency PaymentFrequency {
+            get {
+                return this.PaymentFrequencyField;
+            }
+            set {
+                if ((this.PaymentFrequencyField.Equals(value) != true)) {
+                    this.PaymentFrequencyField = value;
+                    this.RaisePropertyChanged("PaymentFrequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PriceDetail[] PriceDetails {
+            get {
+                return this.PriceDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PriceDetailsField, value) != true)) {
+                    this.PriceDetailsField = value;
+                    this.RaisePropertyChanged("PriceDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit[] Promotions {
             get {
                 return this.PromotionsField;
@@ -2986,6 +6234,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
                     this.PromotionsField = value;
                     this.RaisePropertyChanged("Promotions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProviderCode {
+            get {
+                return this.ProviderCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProviderCodeField, value) != true)) {
+                    this.ProviderCodeField = value;
+                    this.RaisePropertyChanged("ProviderCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.QuotaInfo QuotaInfo {
+            get {
+                return this.QuotaInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.QuotaInfoField, value) != true)) {
+                    this.QuotaInfoField = value;
+                    this.RaisePropertyChanged("QuotaInfo");
                 }
             }
         }
@@ -3030,6 +6304,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SocialChannel[] SocialChannels {
+            get {
+                return this.SocialChannelsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SocialChannelsField, value) != true)) {
+                    this.SocialChannelsField = value;
+                    this.RaisePropertyChanged("SocialChannels");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.TimeSegment TimeSegment {
+            get {
+                return this.TimeSegmentField;
+            }
+            set {
+                if ((this.TimeSegmentField.Equals(value) != true)) {
+                    this.TimeSegmentField = value;
+                    this.RaisePropertyChanged("TimeSegment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string USSDCode {
             get {
                 return this.USSDCodeField;
@@ -3056,6 +6356,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool UnlimitedPresentation {
+            get {
+                return this.UnlimitedPresentationField;
+            }
+            set {
+                if ((this.UnlimitedPresentationField.Equals(value) != true)) {
+                    this.UnlimitedPresentationField = value;
+                    this.RaisePropertyChanged("UnlimitedPresentation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal VATPercentage {
             get {
                 return this.VATPercentageField;
@@ -3064,6 +6377,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> VisibilityRole {
+            get {
+                return this.VisibilityRoleField;
+            }
+            set {
+                if ((this.VisibilityRoleField.Equals(value) != true)) {
+                    this.VisibilityRoleField = value;
+                    this.RaisePropertyChanged("VisibilityRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VoucherType {
+            get {
+                return this.VoucherTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VoucherTypeField, value) != true)) {
+                    this.VoucherTypeField = value;
+                    this.RaisePropertyChanged("VoucherType");
                 }
             }
         }
@@ -3082,6 +6421,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] ZoneIds {
+            get {
+                return this.ZoneIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneIdsField, value) != true)) {
+                    this.ZoneIdsField = value;
+                    this.RaisePropertyChanged("ZoneIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ZoneName {
             get {
                 return this.ZoneNameField;
@@ -3090,6 +6442,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((object.ReferenceEquals(this.ZoneNameField, value) != true)) {
                     this.ZoneNameField = value;
                     this.RaisePropertyChanged("ZoneName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.Zone[] Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
                 }
             }
         }
@@ -3119,6 +6484,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentFrequency", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePaymentFrequency : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Daily = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Weekly = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Monthly = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Yearly = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        QuadAYear = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TwiceAYear = 6,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum eServiceCategory : int {
         
@@ -3136,6 +6527,24 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AddOn = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RenewablePromotion = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceCharge = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Content = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Insurance = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VAS = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VoiceFlexi = 11,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3148,10 +6557,25 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CommitmentPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHotOfferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsPopularField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackageTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice PlanPriceField;
@@ -3179,6 +6603,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CommitmentPeriod {
+            get {
+                return this.CommitmentPeriodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CommitmentPeriodField, value) != true)) {
+                    this.CommitmentPeriodField = value;
+                    this.RaisePropertyChanged("CommitmentPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int Id {
             get {
                 return this.IdField;
@@ -3192,6 +6642,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsHotOffer {
+            get {
+                return this.IsHotOfferField;
+            }
+            set {
+                if ((this.IsHotOfferField.Equals(value) != true)) {
+                    this.IsHotOfferField = value;
+                    this.RaisePropertyChanged("IsHotOffer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsPopular {
             get {
                 return this.IsPopularField;
@@ -3200,6 +6663,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
                 if ((this.IsPopularField.Equals(value) != true)) {
                     this.IsPopularField = value;
                     this.RaisePropertyChanged("IsPopular");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageType {
+            get {
+                return this.PackageTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeField, value) != true)) {
+                    this.PackageTypeField = value;
+                    this.RaisePropertyChanged("PackageType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackageTypeId {
+            get {
+                return this.PackageTypeIdField;
+            }
+            set {
+                if ((this.PackageTypeIdField.Equals(value) != true)) {
+                    this.PackageTypeIdField = value;
+                    this.RaisePropertyChanged("PackageTypeId");
                 }
             }
         }
@@ -3792,6 +7281,2883 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ManageSubscriptionRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ManageSubscriptionRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ServiceIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionAction SubscriptionActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] ServiceIDs {
+            get {
+                return this.ServiceIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIDsField, value) != true)) {
+                    this.ServiceIDsField = value;
+                    this.RaisePropertyChanged("ServiceIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionAction SubscriptionAction {
+            get {
+                return this.SubscriptionActionField;
+            }
+            set {
+                if ((this.SubscriptionActionField.Equals(value) != true)) {
+                    this.SubscriptionActionField = value;
+                    this.RaisePropertyChanged("SubscriptionAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PromotionDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.Attribute[] PromotionAttributesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionSubscription PromotionSubscriptionField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.Attribute[] PromotionAttributes {
+            get {
+                return this.PromotionAttributesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionAttributesField, value) != true)) {
+                    this.PromotionAttributesField = value;
+                    this.RaisePropertyChanged("PromotionAttributes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit {
+            get {
+                return this.PromotionBenefitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionSubscription PromotionSubscription {
+            get {
+                return this.PromotionSubscriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionSubscriptionField, value) != true)) {
+                    this.PromotionSubscriptionField = value;
+                    this.RaisePropertyChanged("PromotionSubscription");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Attribute", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class Attribute : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Key {
+            get {
+                return this.KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ContentSubscriptionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ContentSubscriptionStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanSubscribeToServiceViaVMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CurrentSubscriptionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAvaiableAsPackPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCurrentServiceTrialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleForTrialPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.Service ServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceProviderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eContentSubscriptionStatus StatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> SubscriptionDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanSubscribeToServiceViaVM {
+            get {
+                return this.CanSubscribeToServiceViaVMField;
+            }
+            set {
+                if ((this.CanSubscribeToServiceViaVMField.Equals(value) != true)) {
+                    this.CanSubscribeToServiceViaVMField = value;
+                    this.RaisePropertyChanged("CanSubscribeToServiceViaVM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CurrentSubscriptionId {
+            get {
+                return this.CurrentSubscriptionIdField;
+            }
+            set {
+                if ((this.CurrentSubscriptionIdField.Equals(value) != true)) {
+                    this.CurrentSubscriptionIdField = value;
+                    this.RaisePropertyChanged("CurrentSubscriptionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAvaiableAsPackPromotion {
+            get {
+                return this.IsAvaiableAsPackPromotionField;
+            }
+            set {
+                if ((this.IsAvaiableAsPackPromotionField.Equals(value) != true)) {
+                    this.IsAvaiableAsPackPromotionField = value;
+                    this.RaisePropertyChanged("IsAvaiableAsPackPromotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCurrentServiceTrial {
+            get {
+                return this.IsCurrentServiceTrialField;
+            }
+            set {
+                if ((this.IsCurrentServiceTrialField.Equals(value) != true)) {
+                    this.IsCurrentServiceTrialField = value;
+                    this.RaisePropertyChanged("IsCurrentServiceTrial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligibleForTrialPeriod {
+            get {
+                return this.IsEligibleForTrialPeriodField;
+            }
+            set {
+                if ((this.IsEligibleForTrialPeriodField.Equals(value) != true)) {
+                    this.IsEligibleForTrialPeriodField = value;
+                    this.RaisePropertyChanged("IsEligibleForTrialPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.Service Service {
+            get {
+                return this.ServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceField, value) != true)) {
+                    this.ServiceField = value;
+                    this.RaisePropertyChanged("Service");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceProvider {
+            get {
+                return this.ServiceProviderField;
+            }
+            set {
+                if ((this.ServiceProviderField.Equals(value) != true)) {
+                    this.ServiceProviderField = value;
+                    this.RaisePropertyChanged("ServiceProvider");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eContentSubscriptionStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> SubscriptionDate {
+            get {
+                return this.SubscriptionDateField;
+            }
+            set {
+                if ((this.SubscriptionDateField.Equals(value) != true)) {
+                    this.SubscriptionDateField = value;
+                    this.RaisePropertyChanged("SubscriptionDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eContentSubscriptionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eContentSubscriptionStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoAccount = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FreeSubscription = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TrialPeriod = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaidSubscription = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CurrentSubscription = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UndeterminedSubscription = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Promotion = 7,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TransferDenominiation", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class TransferDenominiation : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.Service DestinationServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsCustomerHasEnoughBalanceToTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long TransferAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferChargingTypePrioritiesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal TransferFeesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferRulesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.Service DestinationService {
+            get {
+                return this.DestinationServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DestinationServiceField, value) != true)) {
+                    this.DestinationServiceField = value;
+                    this.RaisePropertyChanged("DestinationService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsCustomerHasEnoughBalanceToTransfer {
+            get {
+                return this.IsCustomerHasEnoughBalanceToTransferField;
+            }
+            set {
+                if ((this.IsCustomerHasEnoughBalanceToTransferField.Equals(value) != true)) {
+                    this.IsCustomerHasEnoughBalanceToTransferField = value;
+                    this.RaisePropertyChanged("IsCustomerHasEnoughBalanceToTransfer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceTypeId {
+            get {
+                return this.ServiceTypeIdField;
+            }
+            set {
+                if ((this.ServiceTypeIdField.Equals(value) != true)) {
+                    this.ServiceTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long TransferAmount {
+            get {
+                return this.TransferAmountField;
+            }
+            set {
+                if ((this.TransferAmountField.Equals(value) != true)) {
+                    this.TransferAmountField = value;
+                    this.RaisePropertyChanged("TransferAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferChargingTypePriorities {
+            get {
+                return this.TransferChargingTypePrioritiesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferChargingTypePrioritiesField, value) != true)) {
+                    this.TransferChargingTypePrioritiesField = value;
+                    this.RaisePropertyChanged("TransferChargingTypePriorities");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal TransferFees {
+            get {
+                return this.TransferFeesField;
+            }
+            set {
+                if ((this.TransferFeesField.Equals(value) != true)) {
+                    this.TransferFeesField = value;
+                    this.RaisePropertyChanged("TransferFees");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferRules {
+            get {
+                return this.TransferRulesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferRulesField, value) != true)) {
+                    this.TransferRulesField = value;
+                    this.RaisePropertyChanged("TransferRules");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TransferDenominiationHistory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class TransferDenominiationHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation TransferDenominiationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferToMSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CreationDate {
+            get {
+                return this.CreationDateField;
+            }
+            set {
+                if ((this.CreationDateField.Equals(value) != true)) {
+                    this.CreationDateField = value;
+                    this.RaisePropertyChanged("CreationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation TransferDenominiation {
+            get {
+                return this.TransferDenominiationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferDenominiationField, value) != true)) {
+                    this.TransferDenominiationField = value;
+                    this.RaisePropertyChanged("TransferDenominiation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferToMSISDN {
+            get {
+                return this.TransferToMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferToMSISDNField, value) != true)) {
+                    this.TransferToMSISDNField = value;
+                    this.RaisePropertyChanged("TransferToMSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanShareSetting", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanShareSetting : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] AllowedChargingTypesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long MaxLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MaxNumberOfSharesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MinRemainingBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int NobillCounterIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] AllowedChargingTypes {
+            get {
+                return this.AllowedChargingTypesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AllowedChargingTypesField, value) != true)) {
+                    this.AllowedChargingTypesField = value;
+                    this.RaisePropertyChanged("AllowedChargingTypes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long MaxLimit {
+            get {
+                return this.MaxLimitField;
+            }
+            set {
+                if ((this.MaxLimitField.Equals(value) != true)) {
+                    this.MaxLimitField = value;
+                    this.RaisePropertyChanged("MaxLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MaxNumberOfShares {
+            get {
+                return this.MaxNumberOfSharesField;
+            }
+            set {
+                if ((this.MaxNumberOfSharesField.Equals(value) != true)) {
+                    this.MaxNumberOfSharesField = value;
+                    this.RaisePropertyChanged("MaxNumberOfShares");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MinRemainingBalance {
+            get {
+                return this.MinRemainingBalanceField;
+            }
+            set {
+                if ((this.MinRemainingBalanceField.Equals(value) != true)) {
+                    this.MinRemainingBalanceField = value;
+                    this.RaisePropertyChanged("MinRemainingBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int NobillCounterId {
+            get {
+                return this.NobillCounterIdField;
+            }
+            set {
+                if ((this.NobillCounterIdField.Equals(value) != true)) {
+                    this.NobillCounterIdField = value;
+                    this.RaisePropertyChanged("NobillCounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceId {
+            get {
+                return this.ServiceIdField;
+            }
+            set {
+                if ((this.ServiceIdField.Equals(value) != true)) {
+                    this.ServiceIdField = value;
+                    this.RaisePropertyChanged("ServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingEligibilityDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingEligibilityDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] InEligibilityReasonsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] WarningField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] InEligibilityReasons {
+            get {
+                return this.InEligibilityReasonsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.InEligibilityReasonsField, value) != true)) {
+                    this.InEligibilityReasonsField = value;
+                    this.RaisePropertyChanged("InEligibilityReasons");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligible {
+            get {
+                return this.IsEligibleField;
+            }
+            set {
+                if ((this.IsEligibleField.Equals(value) != true)) {
+                    this.IsEligibleField = value;
+                    this.RaisePropertyChanged("IsEligible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Warning {
+            get {
+                return this.WarningField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.WarningField, value) != true)) {
+                    this.WarningField = value;
+                    this.RaisePropertyChanged("Warning");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingSummaryResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingSummaryResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ActiveSharing[] ActiveSharingsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.InactiveSharing[] InactiveSharingsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MaxAllowedConsumersField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal MaxAllowedLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.RemovedSharing[] RemovedSharingsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal TotalPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ActiveSharing[] ActiveSharings {
+            get {
+                return this.ActiveSharingsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActiveSharingsField, value) != true)) {
+                    this.ActiveSharingsField = value;
+                    this.RaisePropertyChanged("ActiveSharings");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.InactiveSharing[] InactiveSharings {
+            get {
+                return this.InactiveSharingsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.InactiveSharingsField, value) != true)) {
+                    this.InactiveSharingsField = value;
+                    this.RaisePropertyChanged("InactiveSharings");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MaxAllowedConsumers {
+            get {
+                return this.MaxAllowedConsumersField;
+            }
+            set {
+                if ((this.MaxAllowedConsumersField.Equals(value) != true)) {
+                    this.MaxAllowedConsumersField = value;
+                    this.RaisePropertyChanged("MaxAllowedConsumers");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal MaxAllowedLimit {
+            get {
+                return this.MaxAllowedLimitField;
+            }
+            set {
+                if ((this.MaxAllowedLimitField.Equals(value) != true)) {
+                    this.MaxAllowedLimitField = value;
+                    this.RaisePropertyChanged("MaxAllowedLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.RemovedSharing[] RemovedSharings {
+            get {
+                return this.RemovedSharingsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RemovedSharingsField, value) != true)) {
+                    this.RemovedSharingsField = value;
+                    this.RaisePropertyChanged("RemovedSharings");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal TotalPlan {
+            get {
+                return this.TotalPlanField;
+            }
+            set {
+                if ((this.TotalPlanField.Equals(value) != true)) {
+                    this.TotalPlanField = value;
+                    this.RaisePropertyChanged("TotalPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActiveSharing", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ActiveSharing : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AvailableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal LimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanSharingIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Available {
+            get {
+                return this.AvailableField;
+            }
+            set {
+                if ((this.AvailableField.Equals(value) != true)) {
+                    this.AvailableField = value;
+                    this.RaisePropertyChanged("Available");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareAction {
+            get {
+                return this.NextCycleShareActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NextCycleShareActionField, value) != true)) {
+                    this.NextCycleShareActionField = value;
+                    this.RaisePropertyChanged("NextCycleShareAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PlanSharingId {
+            get {
+                return this.PlanSharingIdField;
+            }
+            set {
+                if ((this.PlanSharingIdField.Equals(value) != true)) {
+                    this.PlanSharingIdField = value;
+                    this.RaisePropertyChanged("PlanSharingId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="InactiveSharing", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class InactiveSharing : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails EligibilityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType TypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails Eligibility {
+            get {
+                return this.EligibilityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EligibilityField, value) != true)) {
+                    this.EligibilityField = value;
+                    this.RaisePropertyChanged("Eligibility");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareAction {
+            get {
+                return this.NextCycleShareActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NextCycleShareActionField, value) != true)) {
+                    this.NextCycleShareActionField = value;
+                    this.RaisePropertyChanged("NextCycleShareAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RemovedSharing", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RemovedSharing : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal LimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime RemovedDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.NextCycleShareAction NextCycleShareAction {
+            get {
+                return this.NextCycleShareActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NextCycleShareActionField, value) != true)) {
+                    this.NextCycleShareActionField = value;
+                    this.RaisePropertyChanged("NextCycleShareAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Reason {
+            get {
+                return this.ReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReasonField, value) != true)) {
+                    this.ReasonField = value;
+                    this.RaisePropertyChanged("Reason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime RemovedDate {
+            get {
+                return this.RemovedDateField;
+            }
+            set {
+                if ((this.RemovedDateField.Equals(value) != true)) {
+                    this.RemovedDateField = value;
+                    this.RaisePropertyChanged("RemovedDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NextCycleShareAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class NextCycleShareAction : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanShareAction ActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanShareAction Action {
+            get {
+                return this.ActionField;
+            }
+            set {
+                if ((this.ActionField.Equals(value) != true)) {
+                    this.ActionField = value;
+                    this.RaisePropertyChanged("Action");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePlanShareAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePlanShareAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Add = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Update = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Stop = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeLimit = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Suspend = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Downgrade = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Upgrade = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Resume = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Unsuspend = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Hold = 10,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingSummaryDetailsWithEligibility", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingSummaryDetailsWithEligibility : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AvailableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MaxAllowedConsumersField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double MaxAllowedLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse PlanSharingDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingDetailsAndEligibility[] PlanSharingDetailsAndEligibilitiesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double TotalPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double UsedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Available {
+            get {
+                return this.AvailableField;
+            }
+            set {
+                if ((this.AvailableField.Equals(value) != true)) {
+                    this.AvailableField = value;
+                    this.RaisePropertyChanged("Available");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MaxAllowedConsumers {
+            get {
+                return this.MaxAllowedConsumersField;
+            }
+            set {
+                if ((this.MaxAllowedConsumersField.Equals(value) != true)) {
+                    this.MaxAllowedConsumersField = value;
+                    this.RaisePropertyChanged("MaxAllowedConsumers");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double MaxAllowedLimit {
+            get {
+                return this.MaxAllowedLimitField;
+            }
+            set {
+                if ((this.MaxAllowedLimitField.Equals(value) != true)) {
+                    this.MaxAllowedLimitField = value;
+                    this.RaisePropertyChanged("MaxAllowedLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse PlanSharingDetails {
+            get {
+                return this.PlanSharingDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanSharingDetailsField, value) != true)) {
+                    this.PlanSharingDetailsField = value;
+                    this.RaisePropertyChanged("PlanSharingDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingDetailsAndEligibility[] PlanSharingDetailsAndEligibilities {
+            get {
+                return this.PlanSharingDetailsAndEligibilitiesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanSharingDetailsAndEligibilitiesField, value) != true)) {
+                    this.PlanSharingDetailsAndEligibilitiesField = value;
+                    this.RaisePropertyChanged("PlanSharingDetailsAndEligibilities");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double TotalPlan {
+            get {
+                return this.TotalPlanField;
+            }
+            set {
+                if ((this.TotalPlanField.Equals(value) != true)) {
+                    this.TotalPlanField = value;
+                    this.RaisePropertyChanged("TotalPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingDetailsAndEligibility", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingDetailsAndEligibility : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ConsumerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails PlanSharingEligibilityDetailsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Consumer {
+            get {
+                return this.ConsumerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ConsumerField, value) != true)) {
+                    this.ConsumerField = value;
+                    this.RaisePropertyChanged("Consumer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails PlanSharingEligibilityDetails {
+            get {
+                return this.PlanSharingEligibilityDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanSharingEligibilityDetailsField, value) != true)) {
+                    this.PlanSharingEligibilityDetailsField = value;
+                    this.RaisePropertyChanged("PlanSharingEligibilityDetails");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ConsumerMSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long LimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ConsumerMSISDN {
+            get {
+                return this.ConsumerMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ConsumerMSISDNField, value) != true)) {
+                    this.ConsumerMSISDNField = value;
+                    this.RaisePropertyChanged("ConsumerMSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SharedPlanDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class SharedPlanDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AvailableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsActiveField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal LimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal MaxAllowedLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanShareIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SharedFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Available {
+            get {
+                return this.AvailableField;
+            }
+            set {
+                if ((this.AvailableField.Equals(value) != true)) {
+                    this.AvailableField = value;
+                    this.RaisePropertyChanged("Available");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsActive {
+            get {
+                return this.IsActiveField;
+            }
+            set {
+                if ((this.IsActiveField.Equals(value) != true)) {
+                    this.IsActiveField = value;
+                    this.RaisePropertyChanged("IsActive");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal MaxAllowedLimit {
+            get {
+                return this.MaxAllowedLimitField;
+            }
+            set {
+                if ((this.MaxAllowedLimitField.Equals(value) != true)) {
+                    this.MaxAllowedLimitField = value;
+                    this.RaisePropertyChanged("MaxAllowedLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PlanShareId {
+            get {
+                return this.PlanShareIdField;
+            }
+            set {
+                if ((this.PlanShareIdField.Equals(value) != true)) {
+                    this.PlanShareIdField = value;
+                    this.RaisePropertyChanged("PlanShareId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SharedFrom {
+            get {
+                return this.SharedFromField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SharedFromField, value) != true)) {
+                    this.SharedFromField = value;
+                    this.RaisePropertyChanged("SharedFrom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanShareIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanShareStatus PlanShareStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingType PlanSharingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long SharedLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime StartedDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PlanShareId {
+            get {
+                return this.PlanShareIdField;
+            }
+            set {
+                if ((this.PlanShareIdField.Equals(value) != true)) {
+                    this.PlanShareIdField = value;
+                    this.RaisePropertyChanged("PlanShareId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ePlanShareStatus PlanShareStatus {
+            get {
+                return this.PlanShareStatusField;
+            }
+            set {
+                if ((this.PlanShareStatusField.Equals(value) != true)) {
+                    this.PlanShareStatusField = value;
+                    this.RaisePropertyChanged("PlanShareStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingType PlanSharingType {
+            get {
+                return this.PlanSharingTypeField;
+            }
+            set {
+                if ((this.PlanSharingTypeField.Equals(value) != true)) {
+                    this.PlanSharingTypeField = value;
+                    this.RaisePropertyChanged("PlanSharingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long SharedLimit {
+            get {
+                return this.SharedLimitField;
+            }
+            set {
+                if ((this.SharedLimitField.Equals(value) != true)) {
+                    this.SharedLimitField = value;
+                    this.RaisePropertyChanged("SharedLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime StartedDate {
+            get {
+                return this.StartedDateField;
+            }
+            set {
+                if ((this.StartedDateField.Equals(value) != true)) {
+                    this.StartedDateField = value;
+                    this.RaisePropertyChanged("StartedDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePlanShareStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePlanShareStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        New = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Active = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminated = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failed = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Suspended = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OnHold = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Error = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pause = 8,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum PlanSharingType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Sharer = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Consumer = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SharerStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class SharerStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ActiveSharingCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPlanSharedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal TotalSharingAmountsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ActiveSharingCount {
+            get {
+                return this.ActiveSharingCountField;
+            }
+            set {
+                if ((this.ActiveSharingCountField.Equals(value) != true)) {
+                    this.ActiveSharingCountField = value;
+                    this.RaisePropertyChanged("ActiveSharingCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPlanShared {
+            get {
+                return this.IsPlanSharedField;
+            }
+            set {
+                if ((this.IsPlanSharedField.Equals(value) != true)) {
+                    this.IsPlanSharedField = value;
+                    this.RaisePropertyChanged("IsPlanShared");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal TotalSharingAmounts {
+            get {
+                return this.TotalSharingAmountsField;
+            }
+            set {
+                if ((this.TotalSharingAmountsField.Equals(value) != true)) {
+                    this.TotalSharingAmountsField = value;
+                    this.RaisePropertyChanged("TotalSharingAmounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMConfigurations", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMConfigurations : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CurrentCycleEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CurrentCycleStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DurationTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double DurationValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MaxAllowedRefereesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CurrentCycleEndDate {
+            get {
+                return this.CurrentCycleEndDateField;
+            }
+            set {
+                if ((this.CurrentCycleEndDateField.Equals(value) != true)) {
+                    this.CurrentCycleEndDateField = value;
+                    this.RaisePropertyChanged("CurrentCycleEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CurrentCycleStartDate {
+            get {
+                return this.CurrentCycleStartDateField;
+            }
+            set {
+                if ((this.CurrentCycleStartDateField.Equals(value) != true)) {
+                    this.CurrentCycleStartDateField = value;
+                    this.RaisePropertyChanged("CurrentCycleStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DurationType {
+            get {
+                return this.DurationTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DurationTypeField, value) != true)) {
+                    this.DurationTypeField = value;
+                    this.RaisePropertyChanged("DurationType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double DurationValue {
+            get {
+                return this.DurationValueField;
+            }
+            set {
+                if ((this.DurationValueField.Equals(value) != true)) {
+                    this.DurationValueField = value;
+                    this.RaisePropertyChanged("DurationValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MaxAllowedReferees {
+            get {
+                return this.MaxAllowedRefereesField;
+            }
+            set {
+                if ((this.MaxAllowedRefereesField.Equals(value) != true)) {
+                    this.MaxAllowedRefereesField = value;
+                    this.RaisePropertyChanged("MaxAllowedReferees");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations MGMConfigurationsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMRefereeDetails[] RefereeDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RemainingRefereesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations MGMConfigurations {
+            get {
+                return this.MGMConfigurationsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MGMConfigurationsField, value) != true)) {
+                    this.MGMConfigurationsField = value;
+                    this.RaisePropertyChanged("MGMConfigurations");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMRefereeDetails[] RefereeDetails {
+            get {
+                return this.RefereeDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefereeDetailsField, value) != true)) {
+                    this.RefereeDetailsField = value;
+                    this.RaisePropertyChanged("RefereeDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RemainingReferees {
+            get {
+                return this.RemainingRefereesField;
+            }
+            set {
+                if ((this.RemainingRefereesField.Equals(value) != true)) {
+                    this.RemainingRefereesField = value;
+                    this.RaisePropertyChanged("RemainingReferees");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMRefereeDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMRefereeDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails PromotionField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Date {
+            get {
+                return this.DateField;
+            }
+            set {
+                if ((this.DateField.Equals(value) != true)) {
+                    this.DateField = value;
+                    this.RaisePropertyChanged("Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails Promotion {
+            get {
+                return this.PromotionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
+                    this.PromotionField = value;
+                    this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanPricePerProduct", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanPricePerProduct : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] PlanPricesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] PlanPrices {
+            get {
+                return this.PlanPricesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanPricesField, value) != true)) {
+                    this.PlanPricesField = value;
+                    this.RaisePropertyChanged("PlanPrices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RetryRenewSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RetryRenewSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PaidAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionStatus SubscriptionStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageType {
+            get {
+                return this.PackageTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeField, value) != true)) {
+                    this.PackageTypeField = value;
+                    this.RaisePropertyChanged("PackageType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PaidAmount {
+            get {
+                return this.PaidAmountField;
+            }
+            set {
+                if ((this.PaidAmountField.Equals(value) != true)) {
+                    this.PaidAmountField = value;
+                    this.RaisePropertyChanged("PaidAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionId {
+            get {
+                return this.SubscriptionIdField;
+            }
+            set {
+                if ((this.SubscriptionIdField.Equals(value) != true)) {
+                    this.SubscriptionIdField = value;
+                    this.RaisePropertyChanged("SubscriptionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.eSubscriptionStatus SubscriptionStatus {
+            get {
+                return this.SubscriptionStatusField;
+            }
+            set {
+                if ((this.SubscriptionStatusField.Equals(value) != true)) {
+                    this.SubscriptionStatusField = value;
+                    this.RaisePropertyChanged("SubscriptionStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EligibileContentServices", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class EligibileContentServices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSelectedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSelected {
+            get {
+                return this.IsSelectedField;
+            }
+            set {
+                if ((this.IsSelectedField.Equals(value) != true)) {
+                    this.IsSelectedField = value;
+                    this.RaisePropertyChanged("IsSelected");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit {
+            get {
+                return this.PromotionBenefitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SREServices.IPlanService")]
     public interface IPlanService {
@@ -3810,19 +10176,26 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsription", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RetrySubsriptionAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsriptionSync", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionSyncResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RetrySubsriptionSyncResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] RetrySubsriptionSync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsriptionSync", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionSyncResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RetrySubsriptionSyncAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest);
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -3833,17 +10206,17 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/AddCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit);
+        int AddCustomerPromotion(LP.WSC.Micro.DealerAppOnboarding.SREServices.AddCustomerPromotionRequest addCustomerPromotionRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
-        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit);
+        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.AddCustomerPromotionRequest addCustomerPromotionRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ChangeNextPlans(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
+        void ChangeNextPlans(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
-        System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
+        System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -3859,16 +10232,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
-            "se")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResult" +
-            "CodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.KeyValuePairOfstringint[] plans);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
-            "se")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.KeyValuePairOfstringint[] plans);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Micro.DealerAppOnboarding.SREServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId);
@@ -3883,12 +10246,29 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoAsync(string MSISDN);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerRoamingSubscriptions", ReplyAction="http://tempuri.org/IPlanService/GetCustomerRoamingSubscriptionsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerRoamingSubscriptionsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerRoamingSubscription[] GetCustomerRoamingSubscriptions(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerRoamingSubscriptions", ReplyAction="http://tempuri.org/IPlanService/GetCustomerRoamingSubscriptionsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerRoamingSubscription[]> GetCustomerRoamingSubscriptionsAsync(string MSISDN);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPrice(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceWithExpiredPromotionsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanService/GetLowBalanceFlagsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -3913,10 +10293,24 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode);
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceListByCustomer(int ProductCode, string msisdn, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListV2", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListV2Response")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListV2ResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceListV2(LP.WSC.Micro.DealerAppOnboarding.SREServices.ServiceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListV2", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListV2Response")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListV2Async(LP.WSC.Micro.DealerAppOnboarding.SREServices.ServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -3953,10 +10347,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CheckAbilityToPurchaseService(string MSISDN, int PaymentServiceType, int[] ServiceIds);
+        bool CheckAbilityToPurchaseService(string MSISDN, int PaymentServiceType, int[] ServiceIds, bool SkipRecurringLogic);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse")]
-        System.Threading.Tasks.Task<bool> CheckAbilityToPurchaseServiceAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds);
+        System.Threading.Tasks.Task<bool> CheckAbilityToPurchaseServiceAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds, bool SkipRecurringLogic);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -3964,6 +10358,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPlanService/EvaluatePromotionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/EvaluatePromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit EvaluatePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPlanService/EvaluatePromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> EvaluatePromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RedeemPromotion", ReplyAction="http://tempuri.org/IPlanService/RedeemPromotionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RedeemPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit RedeemPromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RedeemPromotion", ReplyAction="http://tempuri.org/IPlanService/RedeemPromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> RedeemPromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanService/TerminateSubscriptionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/TerminateSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -4012,17 +10420,17 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs);
+        bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs, int destinationProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
-        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs);
+        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs, int destinationProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode);
+        void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
-        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode);
+        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -4030,6 +10438,441 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
         System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CanBoostResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanBoost(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
+        System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoostForServiceTypes", ReplyAction="http://tempuri.org/IPlanService/CanBoostForServiceTypesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CanBoostForServiceTypesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.Dictionary<int, bool> CanBoostForServiceTypes(string msisdn, int[] serviceTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoostForServiceTypes", ReplyAction="http://tempuri.org/IPlanService/CanBoostForServiceTypesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int, bool>> CanBoostForServiceTypesAsync(string msisdn, int[] serviceTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ManageSubscription(LP.WSC.Micro.DealerAppOnboarding.SREServices.ManageSubscriptionRequest manageSubscriptionRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
+        System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.ManageSubscriptionRequest manageSubscriptionRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlan", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanSubscribeToBasePlan(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlan", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResponse")]
+        System.Threading.Tasks.Task<bool> CanSubscribeToBasePlanAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribe", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CanSubscribeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanSubscribe(string msisdn, int[] serviceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribe", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeResponse")]
+        System.Threading.Tasks.Task<bool> CanSubscribeAsync(string msisdn, int[] serviceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EarlyRenew", ReplyAction="http://tempuri.org/IPlanService/EarlyRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/EarlyRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EarlyRenew", ReplyAction="http://tempuri.org/IPlanService/EarlyRenewResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> EarlyRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AutoRenew", ReplyAction="http://tempuri.org/IPlanService/AutoRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/AutoRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] AutoRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AutoRenew", ReplyAction="http://tempuri.org/IPlanService/AutoRenewResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> AutoRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPromotionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPromotionDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPromotionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails GetPromotionDetails(int productCode, int promotionId, string pluginCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPromotionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPromotionDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ClearCustomerPlan(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int productCode, int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetPredefinedPlanByCode(int productCode, string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(int productCode, string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyRoamingPackBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyRoamingPackBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyBundleExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyBundleExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse")]
+        System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyBundleBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyBundleBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyRenewalBeforeActualDate(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
+        System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DealerRenew", ReplyAction="http://tempuri.org/IPlanService/DealerRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/DealerRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] DealerRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DealerRenew", ReplyAction="http://tempuri.org/IPlanService/DealerRenewResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> DealerRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, bool SkipRecurringLogic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerInfoResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo), Action="http://tempuri.org/IPlanService/GetCustomerInfoSRECustomerInfoFault", Name="SRECustomerInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo GetCustomerInfo(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerInfoResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo> GetCustomerInfoAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus", ReplyAction="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo), Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusSRECustomerInfoFault", Name="SRECustomerInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.ContentSubscriptionStatus GetContentSubscriptionStatus(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus", ReplyAction="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.ContentSubscriptionStatus> GetContentSubscriptionStatusAsync(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResultCodeFa" +
+            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPriceWithOptions(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceWithOptionsAsync(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiations", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation[] GetPlanTransferDenominiations(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, bool includeEnoughBalanceCheck);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiations", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation[]> GetPlanTransferDenominiationsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, bool includeEnoughBalanceCheck);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiationHistory[] GetPlanTransferDenominiationHistory(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiationHistory[]> GetPlanTransferDenominiationHistoryAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CanTransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
+        System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
+        System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewal(string msisdn, bool isForInsurance);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingLimits", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingLimitsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingLimitsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanShareSetting[] GetPlanSharingLimits(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingLimits", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingLimitsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanShareSetting[]> GetPlanSharingLimitsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumers", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumersResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumersResultCodeFau" +
+            "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails[] CheckAbilityToSharePlanWithConsumers(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumers", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumersResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails[]> CheckAbilityToSharePlanWithConsumersAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummary", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse GetPlanSharingSummary(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummary", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblity", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryDetailsWithEligibility GetPlanSharingSummaryWithEligiblity(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblity", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryDetailsWithEligibility> GetPlanSharingSummaryWithEligiblityAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AssignPlanSharings", ReplyAction="http://tempuri.org/IPlanService/AssignPlanSharingsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/AssignPlanSharingsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool AssignPlanSharings(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingRequest[] requests);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AssignPlanSharings", ReplyAction="http://tempuri.org/IPlanService/AssignPlanSharingsResponse")]
+        System.Threading.Tasks.Task<bool> AssignPlanSharingsAsync(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingRequest[] requests);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RemovePlanSharings", ReplyAction="http://tempuri.org/IPlanService/RemovePlanSharingsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RemovePlanSharingsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool RemovePlanSharings(string msisdn, int[] planSharingsIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RemovePlanSharings", ReplyAction="http://tempuri.org/IPlanService/RemovePlanSharingsResponse")]
+        System.Threading.Tasks.Task<bool> RemovePlanSharingsAsync(string msisdn, int[] planSharingsIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RemoveAllPlanSharings", ReplyAction="http://tempuri.org/IPlanService/RemoveAllPlanSharingsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RemoveAllPlanSharingsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool RemoveAllPlanSharings(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RemoveAllPlanSharings", ReplyAction="http://tempuri.org/IPlanService/RemoveAllPlanSharingsResponse")]
+        System.Threading.Tasks.Task<bool> RemoveAllPlanSharingsAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails CheckAbilityToSharePlan(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails> CheckAbilityToSharePlanAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse GetPlanSharingSummaryForConsumers(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse> GetPlanSharingSummaryForConsumersAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetails", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetConsumerDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetails", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingStatus", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingStatus GetPlanSharingStatus(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingStatus", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingStatus> GetPlanSharingStatusAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSharerStatus", ReplyAction="http://tempuri.org/IPlanService/GetSharerStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSharerStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.SharerStatus GetSharerStatus(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSharerStatus", ReplyAction="http://tempuri.org/IPlanService/GetSharerStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharerStatus> GetSharerStatusAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendPlanSharing", ReplyAction="http://tempuri.org/IPlanService/SuspendPlanSharingResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/SuspendPlanSharingResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool SuspendPlanSharing(string MSISDN, int[] sharedPlanIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendPlanSharing", ReplyAction="http://tempuri.org/IPlanService/SuspendPlanSharingResponse")]
+        System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, int[] sharedPlanIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResultCodeFault" +
+            "", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfoSREOnly(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoSREOnlyAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails GetConsumerDetailsSREOnly(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetMGMConfigurations", ReplyAction="http://tempuri.org/IPlanService/GetMGMConfigurationsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetMGMConfigurationsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations GetMGMConfigurations(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetMGMConfigurations", ReplyAction="http://tempuri.org/IPlanService/GetMGMConfigurationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations> GetMGMConfigurationsAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecentMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetRecentMGMRefereesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecentMGMRefereesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails GetRecentMGMReferees(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecentMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetRecentMGMRefereesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails> GetRecentMGMRefereesAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetActiveMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails GetActiveMGMReferees(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetActiveMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription", ReplyAction="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool HandleMGMExpiredCycleSubscription(string MSISDN, int subscriptionid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription", ReplyAction="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResponse")]
+        System.Threading.Tasks.Task<bool> HandleMGMExpiredCycleSubscriptionAsync(string MSISDN, int subscriptionid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EnableCustomerSurcharge", ReplyAction="http://tempuri.org/IPlanService/EnableCustomerSurchargeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/EnableCustomerSurchargeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool EnableCustomerSurcharge(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EnableCustomerSurcharge", ReplyAction="http://tempuri.org/IPlanService/EnableCustomerSurchargeResponse")]
+        System.Threading.Tasks.Task<bool> EnableCustomerSurchargeAsync(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DisableCustomerSurcharge", ReplyAction="http://tempuri.org/IPlanService/DisableCustomerSurchargeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/DisableCustomerSurchargeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool DisableCustomerSurcharge(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DisableCustomerSurcharge", ReplyAction="http://tempuri.org/IPlanService/DisableCustomerSurchargeResponse")]
+        System.Threading.Tasks.Task<bool> DisableCustomerSurchargeAsync(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        string GetCustomerSurchargeStatus(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse")]
+        System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAbilityToChangePlan(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
+        System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetCurrentPlanPrice(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPricePerProduct[] GetPackagePriceListByProductCodes(int[] productCodes, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPricePerProduct[]> GetPackagePriceListByProductCodesAsync(int[] productCodes, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/SuspendCustomerPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/SuspendCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool SuspendCustomerPlan(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/SuspendCustomerPlanResponse")]
+        System.Threading.Tasks.Task<bool> SuspendCustomerPlanAsync(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ExtendCurrentSuspension", ReplyAction="http://tempuri.org/IPlanService/ExtendCurrentSuspensionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ExtendCurrentSuspensionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool ExtendCurrentSuspension(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ExtendCurrentSuspension", ReplyAction="http://tempuri.org/IPlanService/ExtendCurrentSuspensionResponse")]
+        System.Threading.Tasks.Task<bool> ExtendCurrentSuspensionAsync(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspension", ReplyAction="http://tempuri.org/IPlanService/CancelScheduledPlanSuspensionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspensionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CancelScheduledPlanSuspension(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CancelScheduledPlanSuspension", ReplyAction="http://tempuri.org/IPlanService/CancelScheduledPlanSuspensionResponse")]
+        System.Threading.Tasks.Task<bool> CancelScheduledPlanSuspensionAsync(string MSISDN, int SubscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscription", ReplyAction="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool ResumeSuspendedSubscription(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscription", ReplyAction="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResponse")]
+        System.Threading.Tasks.Task<bool> ResumeSuspendedSubscriptionAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RetryRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.RetryRenewSubscription[] RetryRenew(string MSISDN, int[] SubscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.RetryRenewSubscription[]> RetryRenewAsync(string MSISDN, int[] SubscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
+        System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResultCodeFau" +
+            "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.EligibileContentServices[] GetEligibileContentServicesForSwitch(string MSISDN, int[] subscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch", ReplyAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.EligibileContentServices[]> GetEligibileContentServicesForSwitchAsync(string MSISDN, int[] subscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFa" +
+            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyLowBalanceBundleBeforeRenewable(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable", ReplyAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse")]
+        System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan", ReplyAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetCustomerUpsellPredefinedPlan(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan", ReplyAction="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetCustomerUpsellPredefinedPlanAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool ActivateInactiveSubscriptionService(string MSISDN, int subscriptionId, int serviceId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
+        System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4075,20 +10918,28 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.RetrySubsriptionAsync(subscribeRequest, actionHistoryId);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
-            return base.Channel.Renew(MSISDN, TransactionId, SubscriptionId, PayID);
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] RetrySubsriptionSync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
+            return base.Channel.RetrySubsriptionSync(subscribeRequest, actionHistoryId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
-            return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RetrySubsriptionSyncAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
+            return base.Channel.RetrySubsriptionSyncAsync(subscribeRequest, actionHistoryId);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest) {
-            return base.Channel.GetPackagePrice(subscribeRequest);
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.Renew(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest) {
-            return base.Channel.GetPackagePriceAsync(subscribeRequest);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePrice(subscribeRequest, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceAsync(subscribeRequest, includeOptionalPromotions);
         }
         
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] PayForEvent(LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
@@ -4099,20 +10950,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.PayForEventAsync(CustomerInfo, EventID, PaymentComment, PaymentServiceType);
         }
         
-        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit) {
-            return base.Channel.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+        public int AddCustomerPromotion(LP.WSC.Micro.DealerAppOnboarding.SREServices.AddCustomerPromotionRequest addCustomerPromotionRequest) {
+            return base.Channel.AddCustomerPromotion(addCustomerPromotionRequest);
         }
         
-        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.DealerAppOnboarding.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit PromotionBenefit) {
-            return base.Channel.AddCustomerPromotionAsync(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.AddCustomerPromotionRequest addCustomerPromotionRequest) {
+            return base.Channel.AddCustomerPromotionAsync(addCustomerPromotionRequest);
         }
         
-        public void ChangeNextPlans(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId) {
-            base.Channel.ChangeNextPlans(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId);
+        public void ChangeNextPlans(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions) {
+            base.Channel.ChangeNextPlans(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId, promotions);
         }
         
-        public System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId) {
-            return base.Channel.ChangeNextPlansAsync(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId);
+        public System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions) {
+            return base.Channel.ChangeNextPlansAsync(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId, promotions);
         }
         
         public void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
@@ -4131,14 +10982,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.GetSubscriptionRecommendedPlansAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.KeyValuePairOfstringint[] plans) {
-            return base.Channel.CalculateAndNotifyPlanRecommendationTesting(MSISDN, plans);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.KeyValuePairOfstringint[] plans) {
-            return base.Channel.CalculateAndNotifyPlanRecommendationTestingAsync(MSISDN, plans);
-        }
-        
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId) {
             return base.Channel.GetNextRenewalDetails(MSISDN, SubscriptionId);
         }
@@ -4155,12 +10998,28 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.GetCustomerSubscriptionInfoAsync(MSISDN);
         }
         
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerRoamingSubscription[] GetCustomerRoamingSubscriptions(string MSISDN) {
+            return base.Channel.GetCustomerRoamingSubscriptions(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerRoamingSubscription[]> GetCustomerRoamingSubscriptionsAsync(string MSISDN) {
+            return base.Channel.GetCustomerRoamingSubscriptionsAsync(MSISDN);
+        }
+        
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPrice(string MSISDN) {
             return base.Channel.GetNextRenewablePlansPrice(MSISDN);
         }
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN) {
             return base.Channel.GetNextRenewablePlansPriceAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN) {
+            return base.Channel.GetNextRenewablePlansPriceWithExpiredPromotions(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceWithExpiredPromotionsAsync(string MSISDN) {
+            return base.Channel.GetNextRenewablePlansPriceWithExpiredPromotionsAsync(MSISDN);
         }
         
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.LowBalanceService[] GetLowBalanceFlags(string MSISDN) {
@@ -4187,12 +11046,28 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.GetPredefinedPlansAsync(Request);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode) {
-            return base.Channel.GetPackagePriceList(ProductCode);
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceList(ProductCode, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode) {
-            return base.Channel.GetPackagePriceListAsync(ProductCode);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListAsync(ProductCode, includeOptionalPromotions);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceListByCustomer(int ProductCode, string msisdn, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByCustomer(ProductCode, msisdn, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByCustomerAsync(ProductCode, msisdn, includeOptionalPromotions);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[] GetPackagePriceListV2(LP.WSC.Micro.DealerAppOnboarding.SREServices.ServiceRequest request) {
+            return base.Channel.GetPackagePriceListV2(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice[]> GetPackagePriceListV2Async(LP.WSC.Micro.DealerAppOnboarding.SREServices.ServiceRequest request) {
+            return base.Channel.GetPackagePriceListV2Async(request);
         }
         
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.Service GetRecommendedBooster(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType ServiceType) {
@@ -4235,12 +11110,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.ForceRetrySubsriptionAsync(CustomerInfo);
         }
         
-        public bool CheckAbilityToPurchaseService(string MSISDN, int PaymentServiceType, int[] ServiceIds) {
-            return base.Channel.CheckAbilityToPurchaseService(MSISDN, PaymentServiceType, ServiceIds);
+        public bool CheckAbilityToPurchaseService(string MSISDN, int PaymentServiceType, int[] ServiceIds, bool SkipRecurringLogic) {
+            return base.Channel.CheckAbilityToPurchaseService(MSISDN, PaymentServiceType, ServiceIds, SkipRecurringLogic);
         }
         
-        public System.Threading.Tasks.Task<bool> CheckAbilityToPurchaseServiceAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds) {
-            return base.Channel.CheckAbilityToPurchaseServiceAsync(MSISDN, PaymentServiceType, ServiceIds);
+        public System.Threading.Tasks.Task<bool> CheckAbilityToPurchaseServiceAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds, bool SkipRecurringLogic) {
+            return base.Channel.CheckAbilityToPurchaseServiceAsync(MSISDN, PaymentServiceType, ServiceIds, SkipRecurringLogic);
         }
         
         public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit CheckAbilityForPromotion(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
@@ -4249,6 +11124,22 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
             return base.Channel.CheckAbilityForPromotionAsync(ProductCode, PromotionId, MSISDN, ServiceIds);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit EvaluatePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds) {
+            return base.Channel.EvaluatePromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> EvaluatePromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds) {
+            return base.Channel.EvaluatePromotionAsync(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit RedeemPromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds) {
+            return base.Channel.RedeemPromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit> RedeemPromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, int[] ServiceIds) {
+            return base.Channel.RedeemPromotionAsync(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
         }
         
         public void TerminateSubscription(string MSISDN) {
@@ -4299,20 +11190,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
             return base.Channel.GetPlanRefundAsync(MSISDN);
         }
         
-        public bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs) {
-            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs);
+        public bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs, int destinationProductCode) {
+            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs, destinationProductCode);
         }
         
-        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs) {
-            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs);
+        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs, int destinationProductCode) {
+            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs, destinationProductCode);
         }
         
-        public void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode) {
-            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode);
+        public void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions) {
+            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode, promotions);
         }
         
-        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode) {
-            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode);
+        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions) {
+            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode, promotions);
         }
         
         public System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID) {
@@ -4321,6 +11212,494 @@ namespace LP.WSC.Micro.DealerAppOnboarding.SREServices {
         
         public System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID) {
             return base.Channel.GetNextBoosterValidtyAsync(MSISDN, boosterID);
+        }
+        
+        public bool CanBoost(string msisdn) {
+            return base.Channel.CanBoost(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn) {
+            return base.Channel.CanBoostAsync(msisdn);
+        }
+        
+        public System.Collections.Generic.Dictionary<int, bool> CanBoostForServiceTypes(string msisdn, int[] serviceTypeIDs) {
+            return base.Channel.CanBoostForServiceTypes(msisdn, serviceTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int, bool>> CanBoostForServiceTypesAsync(string msisdn, int[] serviceTypeIDs) {
+            return base.Channel.CanBoostForServiceTypesAsync(msisdn, serviceTypeIDs);
+        }
+        
+        public void ManageSubscription(LP.WSC.Micro.DealerAppOnboarding.SREServices.ManageSubscriptionRequest manageSubscriptionRequest) {
+            base.Channel.ManageSubscription(manageSubscriptionRequest);
+        }
+        
+        public System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Micro.DealerAppOnboarding.SREServices.ManageSubscriptionRequest manageSubscriptionRequest) {
+            return base.Channel.ManageSubscriptionAsync(manageSubscriptionRequest);
+        }
+        
+        public bool CanSubscribeToBasePlan(string msisdn) {
+            return base.Channel.CanSubscribeToBasePlan(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanSubscribeToBasePlanAsync(string msisdn) {
+            return base.Channel.CanSubscribeToBasePlanAsync(msisdn);
+        }
+        
+        public bool CanSubscribe(string msisdn, int[] serviceIds) {
+            return base.Channel.CanSubscribe(msisdn, serviceIds);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanSubscribeAsync(string msisdn, int[] serviceIds) {
+            return base.Channel.CanSubscribeAsync(msisdn, serviceIds);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> EarlyRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.EarlyRenewAsync(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] AutoRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.AutoRenew(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> AutoRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionRequest[] promotions, bool SkipRecurringLogic) {
+            return base.Channel.AutoRenewAsync(MSISDN, TransactionId, SubscriptionId, PayID, promotions, SkipRecurringLogic);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails GetPromotionDetails(int productCode, int promotionId, string pluginCode) {
+            return base.Channel.GetPromotionDetails(productCode, promotionId, pluginCode);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode) {
+            return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
+        }
+        
+        public void ClearCustomerPlan(string msisdn) {
+            base.Channel.ClearCustomerPlan(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
+            return base.Channel.ClearCustomerPlanAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id) {
+            return base.Channel.GetPredefinedPlanById(productCode, id);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int productCode, int id) {
+            return base.Channel.GetPredefinedPlanByIdAsync(productCode, id);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetPredefinedPlanByCode(int productCode, string code) {
+            return base.Channel.GetPredefinedPlanByCode(productCode, code);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(int productCode, string code) {
+            return base.Channel.GetPredefinedPlanByCodeAsync(productCode, code);
+        }
+        
+        public void NotifyRoamingPackBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyRoamingPackBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyRoamingPackBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyRoamingPackBeforeExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public void NotifyBundleExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyBundleExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyBundleExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public void NotifyBundleBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyBundleBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyBundleBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyBundleBeforeExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public void NotifyRenewalBeforeActualDate(string MSISDN) {
+            base.Channel.NotifyRenewalBeforeActualDate(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN) {
+            return base.Channel.NotifyRenewalBeforeActualDateAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[] DealerRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, bool SkipRecurringLogic) {
+            return base.Channel.DealerRenew(MSISDN, TransactionId, SubscriptionId, PayID, SkipRecurringLogic);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PaymentHistory[]> DealerRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID, bool SkipRecurringLogic) {
+            return base.Channel.DealerRenewAsync(MSISDN, TransactionId, SubscriptionId, PayID, SkipRecurringLogic);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo GetCustomerInfo(string msisdn) {
+            return base.Channel.GetCustomerInfo(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo> GetCustomerInfoAsync(string msisdn) {
+            return base.Channel.GetCustomerInfoAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.ContentSubscriptionStatus GetContentSubscriptionStatus(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetContentSubscriptionStatus(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.ContentSubscriptionStatus> GetContentSubscriptionStatusAsync(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetContentSubscriptionStatusAsync(msisdn, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetNextRenewablePlansPriceWithOptions(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions) {
+            return base.Channel.GetNextRenewablePlansPriceWithOptions(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetNextRenewablePlansPriceWithOptionsAsync(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions) {
+            return base.Channel.GetNextRenewablePlansPriceWithOptionsAsync(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation[] GetPlanTransferDenominiations(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, bool includeEnoughBalanceCheck) {
+            return base.Channel.GetPlanTransferDenominiations(MSISDN, serviceType, includeEnoughBalanceCheck);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation[]> GetPlanTransferDenominiationsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, bool includeEnoughBalanceCheck) {
+            return base.Channel.GetPlanTransferDenominiationsAsync(MSISDN, serviceType, includeEnoughBalanceCheck);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiationHistory[] GetPlanTransferDenominiationHistory(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection) {
+            return base.Channel.GetPlanTransferDenominiationHistory(MSISDN, serviceType, historyFrom, historyTo, transferDirection);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiationHistory[]> GetPlanTransferDenominiationHistoryAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection) {
+            return base.Channel.GetPlanTransferDenominiationHistoryAsync(MSISDN, serviceType, historyFrom, historyTo, transferDirection);
+        }
+        
+        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CanTransferPlanBalance(MSISDN, transferDenominationId, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CanTransferPlanBalanceAsync(MSISDN, transferDenominationId, serviceType);
+        }
+        
+        public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId) {
+            return base.Channel.TransferPlanBalance(MSISDN, transferToMSISDN, transferDenominationId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId) {
+            return base.Channel.TransferPlanBalanceAsync(MSISDN, transferToMSISDN, transferDenominationId);
+        }
+        
+        public bool CheckAutoRenewal(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewal(msisdn, isForInsurance);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewalAsync(msisdn, isForInsurance);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanShareSetting[] GetPlanSharingLimits(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingLimits(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanShareSetting[]> GetPlanSharingLimitsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingLimitsAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails[] CheckAbilityToSharePlanWithConsumers(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CheckAbilityToSharePlanWithConsumers(MSISDN, consumers, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails[]> CheckAbilityToSharePlanWithConsumersAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CheckAbilityToSharePlanWithConsumersAsync(MSISDN, consumers, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse GetPlanSharingSummary(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummary(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummaryAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryDetailsWithEligibility GetPlanSharingSummaryWithEligiblity(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummaryWithEligiblity(MSISDN, consumers, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryDetailsWithEligibility> GetPlanSharingSummaryWithEligiblityAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummaryWithEligiblityAsync(MSISDN, consumers, serviceType);
+        }
+        
+        public bool AssignPlanSharings(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingRequest[] requests) {
+            return base.Channel.AssignPlanSharings(msisdn, requests);
+        }
+        
+        public System.Threading.Tasks.Task<bool> AssignPlanSharingsAsync(string msisdn, LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingRequest[] requests) {
+            return base.Channel.AssignPlanSharingsAsync(msisdn, requests);
+        }
+        
+        public bool RemovePlanSharings(string msisdn, int[] planSharingsIDs) {
+            return base.Channel.RemovePlanSharings(msisdn, planSharingsIDs);
+        }
+        
+        public System.Threading.Tasks.Task<bool> RemovePlanSharingsAsync(string msisdn, int[] planSharingsIDs) {
+            return base.Channel.RemovePlanSharingsAsync(msisdn, planSharingsIDs);
+        }
+        
+        public bool RemoveAllPlanSharings(string msisdn) {
+            return base.Channel.RemoveAllPlanSharings(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> RemoveAllPlanSharingsAsync(string msisdn) {
+            return base.Channel.RemoveAllPlanSharingsAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails CheckAbilityToSharePlan(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CheckAbilityToSharePlan(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails> CheckAbilityToSharePlanAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.CheckAbilityToSharePlanAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse GetPlanSharingSummaryForConsumers(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummaryForConsumers(MSISDN, consumers, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse> GetPlanSharingSummaryForConsumersAsync(string MSISDN, string[] consumers, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingSummaryForConsumersAsync(MSISDN, consumers, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetails(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingStatus GetPlanSharingStatus(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingStatus(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingStatus> GetPlanSharingStatusAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingStatusAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SharerStatus GetSharerStatus(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetSharerStatus(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharerStatus> GetSharerStatusAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetSharerStatusAsync(MSISDN, serviceType);
+        }
+        
+        public bool SuspendPlanSharing(string MSISDN, int[] sharedPlanIds) {
+            return base.Channel.SuspendPlanSharing(MSISDN, sharedPlanIds);
+        }
+        
+        public System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, int[] sharedPlanIds) {
+            return base.Channel.SuspendPlanSharingAsync(MSISDN, sharedPlanIds);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfoSREOnly(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfoSREOnly(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoSREOnlyAsync(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfoSREOnlyAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails GetConsumerDetailsSREOnly(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsSREOnly(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Micro.DealerAppOnboarding.SREServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsSREOnlyAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations GetMGMConfigurations(string MSISDN) {
+            return base.Channel.GetMGMConfigurations(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations> GetMGMConfigurationsAsync(string MSISDN) {
+            return base.Channel.GetMGMConfigurationsAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails GetRecentMGMReferees(string MSISDN) {
+            return base.Channel.GetRecentMGMReferees(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails> GetRecentMGMRefereesAsync(string MSISDN) {
+            return base.Channel.GetRecentMGMRefereesAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails GetActiveMGMReferees(string MSISDN) {
+            return base.Channel.GetActiveMGMReferees(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN) {
+            return base.Channel.GetActiveMGMRefereesAsync(MSISDN);
+        }
+        
+        public bool HandleMGMExpiredCycleSubscription(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleMGMExpiredCycleSubscription(MSISDN, subscriptionid);
+        }
+        
+        public System.Threading.Tasks.Task<bool> HandleMGMExpiredCycleSubscriptionAsync(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleMGMExpiredCycleSubscriptionAsync(MSISDN, subscriptionid);
+        }
+        
+        public bool EnableCustomerSurcharge(string MSISDN, int surchargeId) {
+            return base.Channel.EnableCustomerSurcharge(MSISDN, surchargeId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> EnableCustomerSurchargeAsync(string MSISDN, int surchargeId) {
+            return base.Channel.EnableCustomerSurchargeAsync(MSISDN, surchargeId);
+        }
+        
+        public bool DisableCustomerSurcharge(string MSISDN, int surchargeId) {
+            return base.Channel.DisableCustomerSurcharge(MSISDN, surchargeId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DisableCustomerSurchargeAsync(string MSISDN, int surchargeId) {
+            return base.Channel.DisableCustomerSurchargeAsync(MSISDN, surchargeId);
+        }
+        
+        public string GetCustomerSurchargeStatus(string MSISDN, int surchargeId) {
+            return base.Channel.GetCustomerSurchargeStatus(MSISDN, surchargeId);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId) {
+            return base.Channel.GetCustomerSurchargeStatusAsync(MSISDN, surchargeId);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetails(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetailsAsync(MSISDN);
+        }
+        
+        public bool CheckAbilityToChangePlan(string MSISDN) {
+            return base.Channel.CheckAbilityToChangePlan(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN) {
+            return base.Channel.CheckAbilityToChangePlanAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice GetCurrentPlanPrice(string MSISDN) {
+            return base.Channel.GetCurrentPlanPrice(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN) {
+            return base.Channel.GetCurrentPlanPriceAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPricePerProduct[] GetPackagePriceListByProductCodes(int[] productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPricePerProduct[]> GetPackagePriceListByProductCodesAsync(int[] productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
+        }
+        
+        public bool SuspendCustomerPlan(string MSISDN, int SubscriptionId) {
+            return base.Channel.SuspendCustomerPlan(MSISDN, SubscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> SuspendCustomerPlanAsync(string MSISDN, int SubscriptionId) {
+            return base.Channel.SuspendCustomerPlanAsync(MSISDN, SubscriptionId);
+        }
+        
+        public bool ExtendCurrentSuspension(string MSISDN, int SubscriptionId) {
+            return base.Channel.ExtendCurrentSuspension(MSISDN, SubscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ExtendCurrentSuspensionAsync(string MSISDN, int SubscriptionId) {
+            return base.Channel.ExtendCurrentSuspensionAsync(MSISDN, SubscriptionId);
+        }
+        
+        public bool CancelScheduledPlanSuspension(string MSISDN, int SubscriptionId) {
+            return base.Channel.CancelScheduledPlanSuspension(MSISDN, SubscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CancelScheduledPlanSuspensionAsync(string MSISDN, int SubscriptionId) {
+            return base.Channel.CancelScheduledPlanSuspensionAsync(MSISDN, SubscriptionId);
+        }
+        
+        public bool ResumeSuspendedSubscription(string MSISDN, int subscriptionId) {
+            return base.Channel.ResumeSuspendedSubscription(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ResumeSuspendedSubscriptionAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.ResumeSuspendedSubscriptionAsync(MSISDN, subscriptionId);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.RetryRenewSubscription[] RetryRenew(string MSISDN, int[] SubscriptionIds) {
+            return base.Channel.RetryRenew(MSISDN, SubscriptionIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.RetryRenewSubscription[]> RetryRenewAsync(string MSISDN, int[] SubscriptionIds) {
+            return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
+        }
+        
+        public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
+            return base.Channel.SwitchContentService(MSISDN, fromServiceId, toServiceId, pluginCode, promotionId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> SwitchContentServiceAsync(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
+            return base.Channel.SwitchContentServiceAsync(MSISDN, fromServiceId, toServiceId, pluginCode, promotionId);
+        }
+        
+        public void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyPromotionBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyPromotionBeforeExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.EligibileContentServices[] GetEligibileContentServicesForSwitch(string MSISDN, int[] subscriptionIds) {
+            return base.Channel.GetEligibileContentServicesForSwitch(MSISDN, subscriptionIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.EligibileContentServices[]> GetEligibileContentServicesForSwitchAsync(string MSISDN, int[] subscriptionIds) {
+            return base.Channel.GetEligibileContentServicesForSwitchAsync(MSISDN, subscriptionIds);
+        }
+        
+        public void NotifyLowBalanceBundleBeforeRenewable(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyLowBalanceBundleBeforeRenewable(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyLowBalanceBundleBeforeRenewableAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyLowBalanceBundleBeforeRenewableAsync(MSISDN, subscriptionId);
+        }
+        
+        public LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan GetCustomerUpsellPredefinedPlan(string MSISDN) {
+            return base.Channel.GetCustomerUpsellPredefinedPlan(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan> GetCustomerUpsellPredefinedPlanAsync(string MSISDN) {
+            return base.Channel.GetCustomerUpsellPredefinedPlanAsync(MSISDN);
+        }
+        
+        public bool ActivateInactiveSubscriptionService(string MSISDN, int subscriptionId, int serviceId) {
+            return base.Channel.ActivateInactiveSubscriptionService(MSISDN, subscriptionId, serviceId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId) {
+            return base.Channel.ActivateInactiveSubscriptionServiceAsync(MSISDN, subscriptionId, serviceId);
         }
     }
 }

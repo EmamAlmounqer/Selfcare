@@ -144,6 +144,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SaveCustomerSelection> SaveCustomerSelection { get; set; }
         public virtual DbSet<SCChannels> SCChannels { get; set; }
         public virtual DbSet<ScheduleHistory> ScheduleHistory { get; set; }
+        public virtual DbSet<SCModules> SCModules { get; set; }
         public virtual DbSet<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         public virtual DbSet<ServiceDeliveredLog> ServiceDeliveredLog { get; set; }
         public virtual DbSet<ServicePayment> ServicePayment { get; set; }
@@ -234,19 +235,19 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<Registration> Registration { get; set; }
         public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
+        public virtual DbSet<SCMethods> SCMethods { get; set; }
         public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
+        public virtual DbSet<IdentityImages> IdentityImages { get; set; }
+        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
+        public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
+        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
+        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
         public virtual DbSet<Governorates> Governorates { get; set; }
-        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
-        public virtual DbSet<IdentityImages> IdentityImages { get; set; }
-        public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
-        public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
         public virtual DbSet<MNP_Details> MNP_Details { get; set; }
-        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
+        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
         public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
         public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
-        public virtual DbSet<SCMethods> SCMethods { get; set; }
-        public virtual DbSet<SCModules> SCModules { get; set; }
+        public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
     }
 }

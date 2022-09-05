@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding.Register_Service {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.DataContact.Register.booleanResult))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -152,34 +152,27 @@ namespace LP.WSC.Micro.DealerAppOnboarding.Register_Service {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Register")]
-    [System.SerializableAttribute()]
-    public partial class booleanResult : LP.WSC.Micro.DealerAppOnboarding.Register_Service.ReturnResponse {
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Register_Service.ISCRegister")]
     public interface ISCRegister {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/ConfirmRegistrationEmail", ReplyAction="http://tempuri.org/ISCRegister/ConfirmRegistrationEmailResponse")]
-        LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult ConfirmRegistrationEmail(string Email, string Key);
+        LP.WSC.Micro.DataContact.Register.booleanResult ConfirmRegistrationEmail(string Email, string Key);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/ConfirmRegistrationEmail", ReplyAction="http://tempuri.org/ISCRegister/ConfirmRegistrationEmailResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> ConfirmRegistrationEmailAsync(string Email, string Key);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> ConfirmRegistrationEmailAsync(string Email, string Key);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/Register", ReplyAction="http://tempuri.org/ISCRegister/RegisterResponse")]
-        LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial);
+        LP.WSC.Micro.DataContact.Register.booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/Register", ReplyAction="http://tempuri.org/ISCRegister/RegisterResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> RegisterAsync(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> RegisterAsync(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/SendVerifyCodeToEmail", ReplyAction="http://tempuri.org/ISCRegister/SendVerifyCodeToEmailResponse")]
-        LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult SendVerifyCodeToEmail(string Email, System.Nullable<int> RegistarionId);
+        LP.WSC.Micro.DataContact.Register.booleanResult SendVerifyCodeToEmail(string Email, System.Nullable<int> RegistarionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegister/SendVerifyCodeToEmail", ReplyAction="http://tempuri.org/ISCRegister/SendVerifyCodeToEmailResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> SendVerifyCodeToEmailAsync(string Email, System.Nullable<int> RegistarionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> SendVerifyCodeToEmailAsync(string Email, System.Nullable<int> RegistarionId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -209,27 +202,27 @@ namespace LP.WSC.Micro.DealerAppOnboarding.Register_Service {
                 base(binding, remoteAddress) {
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult ConfirmRegistrationEmail(string Email, string Key) {
+        public LP.WSC.Micro.DataContact.Register.booleanResult ConfirmRegistrationEmail(string Email, string Key) {
             return base.Channel.ConfirmRegistrationEmail(Email, Key);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> ConfirmRegistrationEmailAsync(string Email, string Key) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> ConfirmRegistrationEmailAsync(string Email, string Key) {
             return base.Channel.ConfirmRegistrationEmailAsync(Email, Key);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial) {
+        public LP.WSC.Micro.DataContact.Register.booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial) {
             return base.Channel.Register(Email, password, lang, ChannelID, DeviceID, isSocial);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> RegisterAsync(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> RegisterAsync(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial) {
             return base.Channel.RegisterAsync(Email, password, lang, ChannelID, DeviceID, isSocial);
         }
         
-        public LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult SendVerifyCodeToEmail(string Email, System.Nullable<int> RegistarionId) {
+        public LP.WSC.Micro.DataContact.Register.booleanResult SendVerifyCodeToEmail(string Email, System.Nullable<int> RegistarionId) {
             return base.Channel.SendVerifyCodeToEmail(Email, RegistarionId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult> SendVerifyCodeToEmailAsync(string Email, System.Nullable<int> RegistarionId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.DataContact.Register.booleanResult> SendVerifyCodeToEmailAsync(string Email, System.Nullable<int> RegistarionId) {
             return base.Channel.SendVerifyCodeToEmailAsync(Email, RegistarionId);
         }
     }

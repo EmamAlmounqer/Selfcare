@@ -2031,7 +2031,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         oUserIdentity.Gender = UserIdentity.Gender;
                         oUserIdentity.PACINumber = UserIdentity.PACINumber;
                         oUserIdentity.ContactNumber = UserIdentity.ContactNumber;
-                        oUserIdentity.Provider = UserIdentity.Provider;
+                        oUserIdentity.Provider = UserIdentity.Provider??0;
                         oUserIdentity.Channel = UserIdentity.Channel;
 
                         var oIdentityAddresses = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == oUserIdentity.ID);

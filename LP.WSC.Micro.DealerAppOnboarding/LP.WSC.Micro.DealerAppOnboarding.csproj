@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.DealerAppOnboarding</RootNamespace>
     <AssemblyName>LP.WSC.Micro.DealerAppOnboarding</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>44374</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -55,15 +55,15 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -85,7 +85,7 @@
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
@@ -112,6 +112,7 @@
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TimeResponse.datasource" />
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TripInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.DataContact.Register.booleanResult.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Service References\ActivationService\ActivationService.wsdl" />
     <None Include="Service References\ActivationService\ActivationService.xsd">
@@ -412,16 +413,26 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AddToQueue\SCesbAddToQueue1.wsdl" />
-    <None Include="Service References\DeliveryCommunicator\configuration91.svcinfo" />
-    <None Include="Service References\DeliveryCommunicator\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\configuration91.svcinfo" />
     <None Include="Service References\AddToQueue\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\ActivationService\ActivationService.disco" />
+    <None Include="Service References\ActivationService\configuration91.svcinfo" />
+    <None Include="Service References\ActivationService\configuration.svcinfo" />
+    <None Include="Service References\ActivationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
+    <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />
     <None Include="Service References\DeliveryCommunicator\DeliveryCalls1.wsdl" />
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator4.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -434,69 +445,12 @@
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator43.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActivationService\ActivationService.disco" />
-    <None Include="Service References\ActivationService\configuration91.svcinfo" />
-    <None Include="Service References\ActivationService\configuration.svcinfo" />
-    <None Include="Service References\ActivationService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
-    <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.ConfigurationItem.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.Country.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.EventCharging.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.Plugin.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.Product.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.Service.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.ServiceType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.DealerAppOnboarding.ExternalProductAPIs.Zone.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\esbAddToQueue1.disco" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
-    <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
+    <None Include="Service References\DeliveryCommunicator\configuration91.svcinfo" />
+    <None Include="Service References\DeliveryCommunicator\configuration.svcinfo" />
+    <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -704,21 +658,33 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <Content Include="Service References\Register_Service\LP.WSC.Micro.DealerAppOnboarding.Register_Service.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Service References\Register_Service\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\Register_Service\Register1.disco" />
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.ContentSubscriptionStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerRoamingSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.CustomerSubscriptionInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.EligibileContentServices.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.EventCharging.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.MGMDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.NextRenewalDetails.datasource">
@@ -730,7 +696,28 @@
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanPricePerProduct.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanShareSetting.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingEligibilityDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PlanSuspensionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PredefinedPlan.datasource">
@@ -739,13 +726,34 @@
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.RetryRenewSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.SharedPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.SRECustomerInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionActionHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServices\LP.WSC.Micro.DealerAppOnboarding.SREServices.TransferDenominiationHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\SREServices\PlanService.disco" />
@@ -776,11 +784,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\DeliveryCommunicator\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\ExternalProductAPIs\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -836,9 +839,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SREServices\PlanService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SREServices\PlanService5.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Web.Debug.config">
@@ -916,7 +916,6 @@
     <WCFMetadataStorage Include="Service References\ActivationService\" />
     <WCFMetadataStorage Include="Service References\AddToQueue\" />
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
-    <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\PromotionService\" />
     <WCFMetadataStorage Include="Service References\Register_Service\" />
@@ -991,7 +990,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>60286</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.DealerAppOnboarding</IISUrl>
+          <IISUrl>http://localhost:60286/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

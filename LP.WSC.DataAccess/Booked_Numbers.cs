@@ -24,6 +24,7 @@ namespace LP.WSC.DataAccess
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
+            this.PromoCode1 = new HashSet<PromoCode>();
             this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
         }
@@ -105,10 +106,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
         public virtual Registration Registration { get; set; }
-        public virtual MNP_Details MNP_Details { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LostSIMsLogs> LostSIMsLogs { get; set; }
+        public virtual MNP_Details MNP_Details { get; set; }
     }
 }

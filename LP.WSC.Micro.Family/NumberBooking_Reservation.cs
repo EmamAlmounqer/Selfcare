@@ -508,10 +508,10 @@ namespace LP.WSC.Micro.Family
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["FamilyMember"] = true.ToString();
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             //string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -534,7 +534,7 @@ namespace LP.WSC.Micro.Family
             //}
             //else
             //{
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+            booked_numbers.ProductCode = product.ProductCode.ToString();
 
             //}
 
@@ -1024,10 +1024,10 @@ namespace LP.WSC.Micro.Family
 
             BookedNumber bookednumber = new BookedNumber();
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["FamilyMember"] = true.ToString();
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             using (WSCEntities db = new WSCEntities())
             {
                 string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
@@ -1057,7 +1057,7 @@ namespace LP.WSC.Micro.Family
                     //}
                     //else
                     //{
-                    bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                    bookednumber.ProductCode = product.ProductCode.ToString();
                     //}
 
                 }
