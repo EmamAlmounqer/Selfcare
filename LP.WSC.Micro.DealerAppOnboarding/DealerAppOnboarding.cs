@@ -267,7 +267,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                                 int ProductCode = 0;
                                                 if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                                 else ProductCode = int.Parse(UserReg.ProductCode);
-                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                             }
                                         }
                                     }
@@ -431,7 +431,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         {
                                             using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                             {
-                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                             }
                                         }
                                     }
@@ -1066,7 +1066,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     int ProductCode = 0;
                                     if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                     else ProductCode = int.Parse(UserReg.ProductCode);
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                 }
                             }
                         }
@@ -1133,7 +1133,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                 }
                             }
                         }
@@ -1784,7 +1784,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     int ProductCode = 0;
                                     if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
                                     else ProductCode = int.Parse(UserReg.ProductCode);
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } }, true);
                                 }
                             }
                         }
@@ -1950,7 +1950,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } }, true);
                                 }
                             }
                         }
