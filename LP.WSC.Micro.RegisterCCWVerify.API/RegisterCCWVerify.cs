@@ -1878,7 +1878,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             bool DefultforRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
-            Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
+            Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethodCreditCard>();
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1887,7 +1887,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-                        DataContact.RegisterCCWVerify.PaymentMethod _paymentmethode = new DataContact.RegisterCCWVerify.PaymentMethod();
+                        DataContact.RegisterCCWVerify.PaymentMethodCreditCard _paymentmethode = new DataContact.RegisterCCWVerify.PaymentMethodCreditCard();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.CardType != "ApplePay") _method = "CreditCard";
@@ -1913,7 +1913,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 else
                 {
-                    Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethod>();
+                    Results.PaymentMethods = new List<DataContact.RegisterCCWVerify.PaymentMethodCreditCard>();
                 }
 
             }
@@ -3314,7 +3314,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ////----------------------------------------------------------------------------------------------------------
                     //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     if (number != null)
                     {
                         initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
@@ -3692,7 +3692,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
 
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     if (number != null)
                     {
                         initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));

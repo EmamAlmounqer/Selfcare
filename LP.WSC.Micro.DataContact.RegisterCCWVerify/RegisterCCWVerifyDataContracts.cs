@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
 
     [Serializable]
     [DataContract]
-    public class PaymentTransactionByOrderIDResult : ReturnResponse
+    public class PaymentTransactionByOrderIDResultForCreditCard : ReturnResponse
     {
         [DataMember]
         public int PaymentStatus { set; get; }
@@ -141,13 +141,13 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
     public class PaymentMethodsResponse : ReturnResponse
     {
         [DataMember]
-        public List<PaymentMethod> PaymentMethods { set; get; }
+        public List<PaymentMethodCreditCard> PaymentMethods { set; get; }
 
     }
 
     [Serializable]
     [DataContract]
-    public class PaymentMethod
+    public class PaymentMethodCreditCard
     {
         [DataMember]
         public int Id  { set; get; }

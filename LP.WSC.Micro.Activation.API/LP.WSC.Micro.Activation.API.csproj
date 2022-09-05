@@ -426,13 +426,13 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
-    <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
     <None Include="Connected Services\ActivationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.API.DeliveryCommunicator.activateOrderResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>

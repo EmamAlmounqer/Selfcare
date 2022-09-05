@@ -2106,6 +2106,17 @@ namespace LP.WSC.Micro.GetPlans.API
             ListIDs = ListIDs.Distinct().ToList();
             using (WSCEntities db = new WSCEntities())
             {
+                POPlanServices POclient = new POPlanServices();
+                var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+
+                string _simType = "both";
+                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                if (eligiblityrules != null)
+                {
+                    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    if (_simType == "ESim,physicalSim")
+                        _simType = "both";
+                }
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -2259,6 +2270,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             purchasablePlan.Commitment = 1;
                             purchasablePlan.isEligible = service.IsEnabled;
+                            purchasablePlan.simType = _simType;
 
                             plans.Add(purchasablePlan);
                         }
@@ -2332,7 +2344,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost,simType = _simType };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
@@ -2499,10 +2511,12 @@ namespace LP.WSC.Micro.GetPlans.API
                 var ServiceWith0sub = currents.CustomerServices.Where(y => y.SubscriptionServiceId == 0).GroupBy(p => p.CurrentServiceID).ToList();
                 if (ServiceWith0sub != null)
                 {
-                    foreach (var Service in ServiceWith0sub)
-                    {
-                        GroubServeses.Add(Service);
-                    }
+                    //foreach (var Service in ServiceWith0sub)
+                    //{
+                    //    GroubServeses.Add(Service);
+                    //}
+                    GroubServeses.AddRange(ServiceWith0sub);
+
                 }
                 GroubServeses = GroubServeses.ToList();
                 foreach (var group in GroubServeses)
@@ -2518,7 +2532,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (group.Any(x => x.PackCode != null))
                     {
                         List<int> serviceid;
-                        serviceid = group.Select(x => x.CurrentServiceID).ToList();
+                        serviceid = group.Select(x => x.CurrentServiceID ).ToList();
 
                         PredefinedPlanService = client1.GetPredefinedPlans(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ChannelID = 0, ServiceIds = serviceid, PackageTypeID = 7 }, out resultCode);
                     }

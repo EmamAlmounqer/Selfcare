@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.Login.API
                     //{
                     if (user != null)
                     {
-                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commitToChangeNumber || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
 
                     }
 
@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         //owner Email 
 
-                        var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.IsPrimary == true);
+                        var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.IsPrimary == true);
                         if (bookedNumberId != null) Access = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumberId.ID && z.AccessTypeID == 1);
 
                         if (Access == null)

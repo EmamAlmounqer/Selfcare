@@ -29,6 +29,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
+        private Decimal VATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -296,7 +298,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
 
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 //if (bookednumber != null && bookednumber.PromotionID != null)
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
@@ -398,10 +400,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                                 result.DiscountedPrice = (float)planprice.NetCost;
                                 result.DiscountPercentage = (float)planprice.DiscountPercent;
-                                result.DiscountValue = (float)planprice.DiscountAmount;
-                                result.OriginalPrice = (float)planprice.NetCost;
-                                result.OriginalPriceVATExc = planprice.NetCostVATExc;
-                                result.VATPercentage = planprice.VATPercentage;
+                                result.DiscountValue = (float)planprice.PromotionDiscountAmount;
+                                result.OriginalPrice = (float)planprice.NetCost + (float)planprice.PromotionDiscountAmount;
+                                result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
+                                result.VATPercentage = VATPercent;//planprice.VATPercentage??;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                 result.PlanCode = planCode;
@@ -416,7 +418,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
                                     {
 
-                                        if (userSelectedPlan.PromotionIDs != null)
+                                        if (!string.IsNullOrEmpty(userSelectedPlan.PromotionIDs))
                                         {
 
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());

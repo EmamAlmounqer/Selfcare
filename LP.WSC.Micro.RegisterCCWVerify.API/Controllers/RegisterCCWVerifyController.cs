@@ -594,7 +594,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         #endregion
         [Route("CheckPaymentStatusWithConfirmRegisterCC")]
         [HttpGet]
-        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
+        public PaymentTransactionByOrderIDResultForCreditCard CheckPaymentStatusWithConfirmRegisterCC(string orderID)
         {
             throw new NotImplementedException();
         }

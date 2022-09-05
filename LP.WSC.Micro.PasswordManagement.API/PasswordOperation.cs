@@ -259,7 +259,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
                                         if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
                                         {
-                                            Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                            Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber || p.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                                             if (bookedNumber != null)
                                             {
                                                 HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);

@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, string PromotionCodes,string productCode, out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode, out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -83,10 +83,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                         }
                     }
                 }
+
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus != 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
                     if (bookednumber == null)
                     {
                         bookedNumberId = 0;
@@ -94,6 +95,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                     else
                     {
                         bookedNumberId = bookednumber.ID;
+                    }
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        ResultCode oResultCode = new ResultCode();
+                        var serviceIds = selectedSubscriptionTypeIDs.ToIntegerList();
+                        var AvailablePlans = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = serviceIds, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt32(productCode) }, Promotion = null }, true, out oResultCode);
+                        if (oResultCode != null && oResultCode.ErrorCode != "000")
+                        {
+                            responseCode = 10;
+                            return saveSelectedPlanResponse;
+                        }
                     }
                     string StrRegID = RegID.ToString();
                     if (RegID != 0)
@@ -252,7 +264,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                     //    }
                     //}
 
-                    
+
                     if (bookedNumberId != 0)
                     {
                         var booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == bookedNumberId && x.RegId == RegID);

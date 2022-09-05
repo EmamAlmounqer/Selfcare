@@ -332,9 +332,18 @@ namespace LP.WSC.Micro.GetPlans.API
                                 services.Unit = UnitMaping(Service.Unit);
                                 services.CountryCode = Service.CountryCode;
                                 services.IsEligible = Service.IsEnabled;
-                                if (Service.ZoneIds != null)
+                                if (Service.ZoneIds != null && Service.ZoneIds.Count>0)
                                 {
-                                    services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                                    services.Countries = new List<string>();
+                                    foreach (int Zones in Service.ZoneIds)
+                                    {
+                                        
+                                        string _CountryCodeISO3= CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                        services.Countries.Add(_CountryCodeISO3);
+                                    }
+                                    //services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds==x.ZoneIds).Select(x => x.CountryCodeISO3).ToList();
+                                  
+                                     
                                     foreach (string Countrie in services.Countries)
                                     {
                                         PacksCountries.Add(Countrie);
@@ -477,7 +486,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
 
 
-                                        List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId)).ToList();
+                                        List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds==x.ZoneIds).ToList();
 
                                         //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
                                         //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();

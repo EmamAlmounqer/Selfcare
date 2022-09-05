@@ -1215,8 +1215,8 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-                    //UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
-                    //UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+                    UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
                     switch (statusId)
                     {
                         case 2:

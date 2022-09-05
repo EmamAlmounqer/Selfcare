@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.Offers.Api
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers NumbersDetails = null;
             //CustomersOffers ApplayedOffer = null;
-            List<CustomersOffers> lstApplayedOffer = null;
+            List<CustomersOffers> lstApplayedOffer = new List<CustomersOffers>();
             ESimDetails SimType;
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.Offers.Api
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
 
-                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID);
+                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.RegId == RegID);
                         if (NumbersDetails == null)
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                     //Esim ESIM_DOUBLE_DATA Data  check
-                    if (OffersList.Any(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24))
+                    if (OffersList.Any(x => x.PreRequisite == "ESIM"))
                     {
 
 
@@ -365,14 +365,13 @@ namespace LP.WSC.Micro.Offers.Api
 
                             }
 
-                            if (MSISDN != null)
+                            if (MSISDN != null && NumbersDetails.BookingStatus == 1)
                             {
                                 PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
-
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], null);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
                                 }
                             }
                             else
@@ -382,10 +381,13 @@ namespace LP.WSC.Micro.Offers.Api
                                 {
                                     if (string.IsNullOrWhiteSpace(MSISDN))
                                     {
-                                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                                         if (bookednumber != null)
                                             MSISDN = bookednumber.BookedNumber;
                                     }
+                                    else
+                                        MSISDN = null;
+
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                     oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
                                 }
@@ -419,7 +421,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
                                 oNewOffer.OfferType = Offer.OfferType;
-                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.IsOfferRemovable = Offer.IsAdvertising ?? true;
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
@@ -494,7 +496,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsApplied = _IsApplied;
                                 oNewOffer.IsEligible = true;
                                 oNewOffer.OfferType = Offer.OfferType;
-                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.IsOfferRemovable = Offer.IsAdvertising ?? true; ;
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
@@ -916,7 +918,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (oESimDetails.IsESIM == true)
                                     {
                                         oESimDetails.IsValid = false;
-                                        if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                        if (OffersDetails != null )
                                         {
                                             db.CustomersOffers.Remove(OffersDetails);
                                         }
@@ -999,7 +1001,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 if (oESimDetails.IsESIM == true)
                                 {
                                     oESimDetails.IsValid = false;
-                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                    if (OffersDetails != null )
                                     {
                                         db.CustomersOffers.Remove(OffersDetails);
                                     }
