@@ -66,6 +66,8 @@ namespace LP.WSC.Micro.DataContract.Product
         [DataMember]
         public List<AllowedFeature> AllowedFeatures { get; set; }
 
+        [DataMember]
+        public String SimType { get; set; }
 
         public Product() : base()
         {

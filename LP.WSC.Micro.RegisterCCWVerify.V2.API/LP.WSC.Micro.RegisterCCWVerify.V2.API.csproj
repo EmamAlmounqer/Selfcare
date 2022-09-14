@@ -54,17 +54,18 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LP.WSC.Micro.NBO.DeliveryInformation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -78,7 +79,7 @@
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Loyalty.API\bin\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -117,28 +118,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.ResponseResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
-    <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -176,6 +162,18 @@
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

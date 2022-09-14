@@ -2001,14 +2001,14 @@
       <xs:element name="ArrayOfdecimal" type="tns:ArrayOfdecimal" />
       <xs:element name="ArrayOfint" type="tns:ArrayOfint" />
       <xs:element name="ArrayOfstring" type="tns:ArrayOfstring" />
-      <xs:complexType name="ArrayOfstring">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="string" nillable="true" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
       <xs:complexType name="ArrayOfdecimal">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="decimal" nillable="true" type="xs:decimal" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ArrayOfstring">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="string" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfKeyValueOfstringstring">
@@ -2056,21 +2056,21 @@
       <xs:element name="unsignedInt" type="xs:long" />
       <xs:element name="unsignedLong" type="xs:integer" />
       <xs:element name="unsignedShort" type="xs:int" />
-      <xs:attribute name="Id" type="xs:string" />
-      <xs:attribute name="Ref" type="xs:string" />
+      <xs:attribute name="Id" type="xs:ID" />
+      <xs:attribute name="Ref" type="xs:IDREF" />
     </xs:schema>
     <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xs:element name="ArrayOfSIMPack" type="tns:ArrayOfSIMPack" />
       <xs:element name="SIMPack" type="tns:SIMPack" />
+      <xs:complexType name="ArrayOfSIMPack">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="SIMPack" nillable="true" type="tns:SIMPack" />
+        </xs:sequence>
+      </xs:complexType>
       <xs:complexType name="SIMPack">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="Imsi" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="Msisdn" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfSIMPack">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="SIMPack" nillable="true" type="tns:SIMPack" />
         </xs:sequence>
       </xs:complexType>
     </xs:schema>
@@ -2093,17 +2093,11 @@
         <xs:attribute ref="ns1:Ref" />
       </xs:complexType>
     </xs:schema>
-    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" xmlns:ns1="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" xmlns:ns1="http://schemas.microsoft.com/2003/10/Serialization/" targetNamespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xs:element name="ArrayOfEntityKeyMember" type="tns:ArrayOfEntityKeyMember" />
       <xs:element name="EntityKey" type="tns:EntityKey" />
       <xs:element name="EntityKeyMember" type="tns:EntityKeyMember" />
-      <xs:complexType name="EntityKeyMember">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Key" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Value" type="xs:anyType" />
-        </xs:sequence>
-      </xs:complexType>
       <xs:complexType name="EntityKey">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="EntityContainerName" type="xs:string" />
@@ -2116,6 +2110,12 @@
       <xs:complexType name="ArrayOfEntityKeyMember">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="EntityKeyMember" nillable="true" type="tns:EntityKeyMember" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EntityKeyMember">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Key" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Value" type="xs:anyType" />
         </xs:sequence>
       </xs:complexType>
     </xs:schema>
@@ -2199,6 +2199,129 @@
       <xs:element name="UmrahOperationResponse" type="tns:UmrahOperationResponse" />
       <xs:element name="VirginKitStatus" type="tns:VirginKitStatus" />
       <xs:element name="VirginSubscriptionType" type="tns:VirginSubscriptionType" />
+      <xs:simpleType name="ActivationSource">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Undefined" />
+          <xs:enumeration value="Commercial" />
+          <xs:enumeration value="Internal" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="EngineLanguage">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Local" />
+          <xs:enumeration value="Foreign" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="VirginSubscriptionType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotSet" />
+          <xs:enumeration value="PrePaid" />
+          <xs:enumeration value="Premium" />
+          <xs:enumeration value="Standard" />
+          <xs:enumeration value="Basic" />
+          <xs:enumeration value="DigitalPrePaid" />
+          <xs:enumeration value="DigitalPostPaidBasic" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="DocumentType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ActivationForm" />
+          <xs:enumeration value="OwnershipChangeForm" />
+          <xs:enumeration value="IDCopy" />
+          <xs:enumeration value="Visa" />
+          <xs:enumeration value="GulfPassport" />
+          <xs:enumeration value="Iqama" />
+          <xs:enumeration value="GCCIDCopy" />
+          <xs:enumeration value="CancelPortIn" />
+          <xs:enumeration value="CurrentOwnerIDCopy" />
+          <xs:enumeration value="NewOwnerIDCopy" />
+          <xs:enumeration value="CurrentOwnerVisaCopy" />
+          <xs:enumeration value="NewOwnerVisaCopy" />
+          <xs:enumeration value="CurrentOwnerPassportCopy" />
+          <xs:enumeration value="NewOwnerPassportCopy" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="FP_Type">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotSet" />
+          <xs:enumeration value="SecuGen" />
+          <xs:enumeration value="Columbo" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="FingerPosition">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotSet" />
+          <xs:enumeration value="Right_Thumb" />
+          <xs:enumeration value="Right_Index" />
+          <xs:enumeration value="Right_Middle" />
+          <xs:enumeration value="Right_Ring" />
+          <xs:enumeration value="Right_Little" />
+          <xs:enumeration value="Left_Thumb" />
+          <xs:enumeration value="Left_Index" />
+          <xs:enumeration value="Left_Middle" />
+          <xs:enumeration value="Left_Ring" />
+          <xs:enumeration value="Left_Little" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="BrandsEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotFound" />
+          <xs:enumeration value="FRiENDi" />
+          <xs:enumeration value="Virgin" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="IdentityVerificationStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotVerified" />
+          <xs:enumeration value="Verified" />
+          <xs:enumeration value="CustomerDeclined" />
+          <xs:enumeration value="SematiDeclined" />
+          <xs:enumeration value="SematiFailure" />
+          <xs:enumeration value="MobileNumberAuthenticationRejection" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="ActivationSubscriptionType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Prepaid" />
+          <xs:enumeration value="Postpaid" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="PhysicalFormStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotSet" />
+          <xs:enumeration value="Pending" />
+          <xs:enumeration value="DeliveredToSales" />
+          <xs:enumeration value="DeliveredToOffice" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="DeliveryDateFilter">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NotSet" />
+          <xs:enumeration value="ActivationDate" />
+          <xs:enumeration value="SalesDeliveryDate" />
+          <xs:enumeration value="OfficeDeliveryDate" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="SortDeliveryOrder">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Ascending" />
+          <xs:enumeration value="Descending" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="RequesterClass">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Distributer" />
+          <xs:enumeration value="GPOS" />
+          <xs:enumeration value="POS" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="VirginKitStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="KitIDNotValid" />
+          <xs:enumeration value="KitIDIsActive" />
+          <xs:enumeration value="KitIDIsNotActive" />
+        </xs:restriction>
+      </xs:simpleType>
       <xs:simpleType name="ServiceType">
         <xs:restriction base="xs:string">
           <xs:enumeration value="VOICE_LCL" />
@@ -2230,181 +2353,12 @@
           <xs:enumeration value="UFC" />
         </xs:restriction>
       </xs:simpleType>
-      <xs:simpleType name="RequesterClass">
+      <xs:simpleType name="DropFileAction">
         <xs:restriction base="xs:string">
-          <xs:enumeration value="Distributer" />
-          <xs:enumeration value="GPOS" />
-          <xs:enumeration value="POS" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="DocumentType">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="ActivationForm" />
-          <xs:enumeration value="OwnershipChangeForm" />
-          <xs:enumeration value="IDCopy" />
-          <xs:enumeration value="Visa" />
-          <xs:enumeration value="GulfPassport" />
-          <xs:enumeration value="Iqama" />
-          <xs:enumeration value="GCCIDCopy" />
-          <xs:enumeration value="CancelPortIn" />
-          <xs:enumeration value="CurrentOwnerIDCopy" />
-          <xs:enumeration value="NewOwnerIDCopy" />
-          <xs:enumeration value="CurrentOwnerVisaCopy" />
-          <xs:enumeration value="NewOwnerVisaCopy" />
-          <xs:enumeration value="CurrentOwnerPassportCopy" />
-          <xs:enumeration value="NewOwnerPassportCopy" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="BrandsEnum">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotFound" />
-          <xs:enumeration value="FRiENDi" />
-          <xs:enumeration value="Virgin" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="IdentityVerificationStatus">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotVerified" />
-          <xs:enumeration value="Verified" />
-          <xs:enumeration value="CustomerDeclined" />
-          <xs:enumeration value="SematiDeclined" />
-          <xs:enumeration value="SematiFailure" />
-          <xs:enumeration value="MobileNumberAuthenticationRejection" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="ActivationSubscriptionType">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Prepaid" />
-          <xs:enumeration value="Postpaid" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="VirginKitStatus">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="KitIDNotValid" />
-          <xs:enumeration value="KitIDIsActive" />
-          <xs:enumeration value="KitIDIsNotActive" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="ActivationSource">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Undefined" />
-          <xs:enumeration value="Commercial" />
-          <xs:enumeration value="Internal" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="EngineLanguage">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Local" />
-          <xs:enumeration value="Foreign" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="VirginSubscriptionType">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotSet" />
-          <xs:enumeration value="PrePaid" />
-          <xs:enumeration value="Premium" />
-          <xs:enumeration value="Standard" />
-          <xs:enumeration value="Basic" />
-          <xs:enumeration value="DigitalPrePaid" />
-          <xs:enumeration value="DigitalPostPaidBasic" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="PhysicalFormStatus">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotSet" />
-          <xs:enumeration value="Pending" />
-          <xs:enumeration value="DeliveredToSales" />
-          <xs:enumeration value="DeliveredToOffice" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="DeliveryDateFilter">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotSet" />
-          <xs:enumeration value="ActivationDate" />
-          <xs:enumeration value="SalesDeliveryDate" />
-          <xs:enumeration value="OfficeDeliveryDate" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="SortDeliveryOrder">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Ascending" />
-          <xs:enumeration value="Descending" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="CompanyType">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="COMMERCIAL" />
-          <xs:enumeration value="DIPLOMATIC" />
-          <xs:enumeration value="MILITARY" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="ExceptionFlag">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NO_EXCEPTION" />
-          <xs:enumeration value="DIPLOMATIC" />
-          <xs:enumeration value="AMPUTATED" />
-          <xs:enumeration value="CITIZEN_OUTSIDE_KINGDOM" />
-          <xs:enumeration value="WHITELIST" />
-          <xs:enumeration value="VIP" />
-          <xs:enumeration value="OTP" />
-          <xs:enumeration value="IAM_TOKEN" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="FingerIndex">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="RIGHT_THUMB" />
-          <xs:enumeration value="RIGHT_INDEX" />
-          <xs:enumeration value="RIGHT_MIDDLE" />
-          <xs:enumeration value="RIGHT_RING" />
-          <xs:enumeration value="RIGHT_LITTLE" />
-          <xs:enumeration value="LEFT_THUMB" />
-          <xs:enumeration value="LEFT_INDEX" />
-          <xs:enumeration value="LEFT_MIDDLE" />
-          <xs:enumeration value="LEFT_RING" />
-          <xs:enumeration value="LEFT_LITTLE" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="CompanyDocumentType">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="LETTER_OF_AUTHORIZATION" />
-          <xs:enumeration value="CONTRACT" />
-          <xs:enumeration value="ANNEX" />
-          <xs:enumeration value="ID_DOCUMENT" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="FP_Type">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotSet" />
-          <xs:enumeration value="SecuGen" />
-          <xs:enumeration value="Columbo" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="FingerPosition">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="NotSet" />
-          <xs:enumeration value="Right_Thumb" />
-          <xs:enumeration value="Right_Index" />
-          <xs:enumeration value="Right_Middle" />
-          <xs:enumeration value="Right_Ring" />
-          <xs:enumeration value="Right_Little" />
-          <xs:enumeration value="Left_Thumb" />
-          <xs:enumeration value="Left_Index" />
-          <xs:enumeration value="Left_Middle" />
-          <xs:enumeration value="Left_Ring" />
-          <xs:enumeration value="Left_Little" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="SelfActivationProcess">
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Normal" />
-          <xs:enumeration value="Family" />
-          <xs:enumeration value="IOT" />
-        </xs:restriction>
-      </xs:simpleType>
-      <xs:simpleType name="OwnerShipProcess">
-        <xs:restriction base="xs:string">
+          <xs:enumeration value="Activation" />
+          <xs:enumeration value="Resubmission" />
           <xs:enumeration value="ChangeOwnership" />
-          <xs:enumeration value="UpdateID" />
+          <xs:enumeration value="OwnershipResubmission" />
         </xs:restriction>
       </xs:simpleType>
       <xs:simpleType name="RequestAction">
@@ -2421,6 +2375,12 @@
           <xs:enumeration value="B" />
           <xs:enumeration value="C" />
           <xs:enumeration value="D" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="OwnerShipProcess">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ChangeOwnership" />
+          <xs:enumeration value="UpdateID" />
         </xs:restriction>
       </xs:simpleType>
       <xs:simpleType name="UmrahOperationResponse">
@@ -2474,12 +2434,52 @@
           <xs:enumeration value="ByNoneGrade" />
         </xs:restriction>
       </xs:simpleType>
-      <xs:simpleType name="DropFileAction">
+      <xs:simpleType name="SelfActivationProcess">
         <xs:restriction base="xs:string">
-          <xs:enumeration value="Activation" />
-          <xs:enumeration value="Resubmission" />
-          <xs:enumeration value="ChangeOwnership" />
-          <xs:enumeration value="OwnershipResubmission" />
+          <xs:enumeration value="Normal" />
+          <xs:enumeration value="Family" />
+          <xs:enumeration value="IOT" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="CompanyType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="COMMERCIAL" />
+          <xs:enumeration value="DIPLOMATIC" />
+          <xs:enumeration value="MILITARY" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="ExceptionFlag">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NO_EXCEPTION" />
+          <xs:enumeration value="DIPLOMATIC" />
+          <xs:enumeration value="AMPUTATED" />
+          <xs:enumeration value="CITIZEN_OUTSIDE_KINGDOM" />
+          <xs:enumeration value="WHITELIST" />
+          <xs:enumeration value="VIP" />
+          <xs:enumeration value="OTP" />
+          <xs:enumeration value="IAM_TOKEN" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="FingerIndex">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="RIGHT_THUMB" />
+          <xs:enumeration value="RIGHT_INDEX" />
+          <xs:enumeration value="RIGHT_MIDDLE" />
+          <xs:enumeration value="RIGHT_RING" />
+          <xs:enumeration value="RIGHT_LITTLE" />
+          <xs:enumeration value="LEFT_THUMB" />
+          <xs:enumeration value="LEFT_INDEX" />
+          <xs:enumeration value="LEFT_MIDDLE" />
+          <xs:enumeration value="LEFT_RING" />
+          <xs:enumeration value="LEFT_LITTLE" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="CompanyDocumentType">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="LETTER_OF_AUTHORIZATION" />
+          <xs:enumeration value="CONTRACT" />
+          <xs:enumeration value="ANNEX" />
+          <xs:enumeration value="ID_DOCUMENT" />
         </xs:restriction>
       </xs:simpleType>
     </xs:schema>
@@ -2496,7 +2496,7 @@
         </xs:sequence>
       </xs:complexType>
     </xs:schema>
-    <xs:schema xmlns:ns1="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" xmlns:ns2="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema xmlns:ns1="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" xmlns:ns2="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xs:import namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
       <xs:import namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
       <xs:element name="ArrayOfPlanInfo" type="tns:ArrayOfPlanInfo" />
@@ -2582,6 +2582,14 @@
       <xs:element name="Topup" type="tns:Topup" />
       <xs:element name="VanityRatePlan" type="tns:VanityRatePlan" />
       <xs:element name="VoucherAddOn" type="tns:VoucherAddOn" />
+      <xs:complexType name="VanityRatePlan">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="IsPrePaid" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="RatePlanId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="RatePlanNameAR" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="RatePlanNameEN" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
       <xs:complexType name="ArrayOfNumberInfo">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="NumberInfo" nillable="true" type="tns:NumberInfo" />
@@ -2599,81 +2607,6 @@
           <xs:element minOccurs="0" form="qualified" name="CreationDate" type="xs:dateTime" />
           <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
         </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ESIMData">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="SMDP_URL" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfVanityRatePlan">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="VanityRatePlan" nillable="true" type="tns:VanityRatePlan" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="VanityRatePlan">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="IsPrePaid" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="RatePlanId" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="RatePlanNameAR" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="RatePlanNameEN" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="TerminationResponse">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="isValid" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="responseMessage" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ActivationResponse">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ESIMData" type="tns:ESIMData" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfDealerActivationByCreationDate">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="DealerActivationByCreationDate" nillable="true" type="tns:DealerActivationByCreationDate" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfTerminationReasonModel">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="TerminationReasonModel" nillable="true" type="tns:TerminationReasonModel" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="TerminationReasonModel">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ID" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="Reason" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ReasonAr" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="OTPResponse">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ReferenceNo" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="isValid" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="responseMessage" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="EligibilityServiceResponse">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="IsEligible" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="ResponseCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ResponseMessage" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="CheckEligibilityServiceByMSISDNResponse">
-        <xs:complexContent mixed="false">
-          <xs:extension base="tns:EligibilityServiceResponse">
-            <xs:sequence>
-              <xs:element minOccurs="0" form="qualified" name="City" type="xs:string" />
-              <xs:element minOccurs="0" form="qualified" name="CityID" type="xs:string" />
-              <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
-              <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
-              <xs:element minOccurs="0" form="qualified" name="Nationality" type="xs:string" />
-              <xs:element minOccurs="0" form="qualified" name="NationalityCode" type="xs:string" />
-            </xs:sequence>
-          </xs:extension>
-        </xs:complexContent>
       </xs:complexType>
       <xs:complexType name="None">
         <xs:complexContent mixed="false">
@@ -2735,6 +2668,73 @@
           <xs:element minOccurs="0" form="qualified" name="SubscriptionTypeId" type="xs:int" />
         </xs:sequence>
       </xs:complexType>
+      <xs:complexType name="ESIMData">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="SMDP_URL" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ArrayOfVanityRatePlan">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="VanityRatePlan" nillable="true" type="tns:VanityRatePlan" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="TerminationResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="isValid" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="responseMessage" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ActivationResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ESIMData" type="tns:ESIMData" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ArrayOfDealerActivationByCreationDate">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="DealerActivationByCreationDate" nillable="true" type="tns:DealerActivationByCreationDate" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ArrayOfTerminationReasonModel">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="TerminationReasonModel" nillable="true" type="tns:TerminationReasonModel" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="TerminationReasonModel">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ID" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="Reason" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ReasonAr" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OTPResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ReferenceNo" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="isValid" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="responseMessage" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EligibilityServiceResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="IsEligible" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="ResponseCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ResponseMessage" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CheckEligibilityServiceByMSISDNResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:EligibilityServiceResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" form="qualified" name="City" type="xs:string" />
+              <xs:element minOccurs="0" form="qualified" name="CityID" type="xs:string" />
+              <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
+              <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
+              <xs:element minOccurs="0" form="qualified" name="Nationality" type="xs:string" />
+              <xs:element minOccurs="0" form="qualified" name="NationalityCode" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
       <xs:complexType name="ArrayOfSubscription">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="Subscription" nillable="true" type="tns:Subscription" />
@@ -2755,18 +2755,6 @@
           <xs:element minOccurs="0" form="qualified" name="ResponseMessage" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="ProductDetails">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ProductPrice" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ServiceDetails" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="DealerRightsDTO">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
       <xs:complexType name="MNPPortIn">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="ContactNumber" type="xs:string" />
@@ -2775,20 +2763,39 @@
           <xs:element minOccurs="0" form="qualified" name="OperatorID" type="xs:int" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="TerminationRequest">
+      <xs:complexType name="DealerRightsDTO">
         <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Email" type="xs:string" />
-          <xs:element xmlns:ns5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" form="qualified" name="Fingerprint" type="ns5:FingerPrint" />
-          <xs:element minOccurs="0" form="qualified" name="IdNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IdType" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="LocationId" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ProductDetails">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ProductPrice" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ServiceDetails" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EsimReservationRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ProductCode" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EligibilityServiceRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="CityId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="NationalityCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="OTP" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ReferenceNo" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="TerminationReasonId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="SubscriptionType" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Token" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CheckEligibilityServiceByMSISDNRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Language" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="NobillAccountNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="SubscriptionType" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="OTPRequest">
@@ -2811,27 +2818,20 @@
           <xs:element minOccurs="0" form="qualified" name="idNumber" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="CheckEligibilityServiceByMSISDNRequest">
+      <xs:complexType name="TerminationRequest">
         <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Language" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Email" type="xs:string" />
+          <xs:element xmlns:ns5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" form="qualified" name="Fingerprint" type="ns5:FingerPrint" />
+          <xs:element minOccurs="0" form="qualified" name="IdNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IdType" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="LocationId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="NobillAccountNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="SubscriptionType" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="EligibilityServiceRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="CityId" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="NationalityCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="SubscriptionType" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Token" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="EsimReservationRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ProductCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="OTP" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ReferenceNo" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="TerminationReasonId" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfDealerRightsDTO">
@@ -2964,6 +2964,52 @@
       <xs:element name="VerifyMFSusersResponse" type="tns:VerifyMFSusersResponse" />
       <xs:element name="VerifyVirginCustomerId" type="tns:VerifyVirginCustomerId" />
       <xs:element name="VerifyVirginVanityNumber" type="tns:VerifyVirginVanityNumber" />
+      <xs:complexType name="ActivationDetailsReport">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ActivationDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" form="qualified" name="FPEDate" type="xs:anySimpleType" />
+          <xs:element minOccurs="0" form="qualified" name="Grade" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="IdTypeContract">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="AddOns">
+        <xs:sequence>
+          <xs:element xmlns:ns2="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="None" type="ns2:None" />
+          <xs:element xmlns:ns3="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Product" type="ns3:ProductAddOn" />
+          <xs:element xmlns:ns4="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Topup" type="ns4:Topup" />
+          <xs:element xmlns:ns5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Voucher" type="ns5:VoucherAddOn" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="LoadedSIMDetails">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="InitialBalance" type="xs:decimal" />
+          <xs:element minOccurs="0" form="qualified" name="IsLoadedSIM" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PagedResultOfShopAssociatedSIMsCHzowRbZ">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:PagedResultBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" form="qualified" name="Results" type="tns:ArrayOfShopAssociatedSIMs" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="PagedResultBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="CurrentPage" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="PageCount" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="PageSize" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="RowCount" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
       <xs:complexType name="ProductCategoryDC">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="ID" type="xs:int" />
@@ -2980,25 +3026,16 @@
       <xs:complexType name="ProductDC">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="DealerCommission" type="xs:double" />
-          <xs:element xmlns:ns2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" form="qualified" name="Details" type="ns2:ArrayOfstring" />
+          <xs:element xmlns:ns6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" form="qualified" name="Details" type="ns6:ArrayOfstring" />
           <xs:element minOccurs="0" form="qualified" name="ID" type="xs:int" />
           <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
-          <xs:element xmlns:ns3="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="NewPropositionDetails" type="ns3:ArrayOfPlanInfo" />
+          <xs:element xmlns:ns7="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="NewPropositionDetails" type="ns7:ArrayOfPlanInfo" />
           <xs:element minOccurs="0" form="qualified" name="OldPrice" type="xs:double" />
           <xs:element minOccurs="0" form="qualified" name="Price" type="xs:double" />
           <xs:element minOccurs="0" form="qualified" name="PriceWithoutVAT" type="xs:double" />
-          <xs:element xmlns:ns4="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="Promotions" type="ns4:ArrayOfPlanInfo" />
-          <xs:element xmlns:ns5="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="PromotionsDTO" type="ns5:ArrayOfPromotionsDTO" />
+          <xs:element xmlns:ns8="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="Promotions" type="ns8:ArrayOfPlanInfo" />
+          <xs:element xmlns:ns9="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" form="qualified" name="PromotionsDTO" type="ns9:ArrayOfPromotionsDTO" />
           <xs:element minOccurs="0" form="qualified" name="Validity" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ActivationDetailsReport">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ActivationDate" type="xs:dateTime" />
-          <xs:element minOccurs="0" form="qualified" name="FPEDate" type="xs:anySimpleType" />
-          <xs:element minOccurs="0" form="qualified" name="Grade" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfActivationDetailsReport">
@@ -3029,7 +3066,7 @@
       </xs:complexType>
       <xs:complexType name="ActivateByIAMTokenResponse">
         <xs:sequence>
-          <xs:element xmlns:ns6="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="ESIMData" type="ns6:ESIMData" />
+          <xs:element xmlns:ns10="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="ESIMData" type="ns10:ESIMData" />
           <xs:element minOccurs="0" form="qualified" name="IsSuccess" type="xs:boolean" />
           <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="ResponseCode" type="xs:string" />
@@ -3107,15 +3144,27 @@
           </xs:extension>
         </xs:complexContent>
       </xs:complexType>
-      <xs:complexType name="CountryContract">
+      <xs:complexType name="ArrayOfCustomerActivation">
         <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="CustomerActivation" nillable="true" type="tns:CustomerActivation" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CustomerActivation">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ActivationDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IsPortIn" type="xs:boolean" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfCountryContract">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="CountryContract" nillable="true" type="tns:CountryContract" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CountryContract">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ShopAssociatedSIMs">
@@ -3129,29 +3178,6 @@
       <xs:complexType name="ArrayOfShopAssociatedSIMs">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="ShopAssociatedSIMs" nillable="true" type="tns:ShopAssociatedSIMs" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="PagedResultOfShopAssociatedSIMsCHzowRbZ">
-        <xs:complexContent mixed="false">
-          <xs:extension base="tns:PagedResultBase">
-            <xs:sequence>
-              <xs:element minOccurs="0" form="qualified" name="Results" type="tns:ArrayOfShopAssociatedSIMs" />
-            </xs:sequence>
-          </xs:extension>
-        </xs:complexContent>
-      </xs:complexType>
-      <xs:complexType name="PagedResultBase">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="CurrentPage" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="PageCount" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="PageSize" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="RowCount" type="xs:int" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="IdTypeContract">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Code" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfIdTypeContract">
@@ -3261,32 +3287,6 @@
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="lstChangeOfOwner" type="tns:ArrayOfChangeOfOwnerRequest" />
           <xs:element minOccurs="0" form="qualified" name="totalCount" type="xs:int" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="AddOns">
-        <xs:sequence>
-          <xs:element xmlns:ns7="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="None" type="ns7:None" />
-          <xs:element xmlns:ns8="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Product" type="ns8:ProductAddOn" />
-          <xs:element xmlns:ns9="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Topup" type="ns9:Topup" />
-          <xs:element xmlns:ns10="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" form="qualified" name="Voucher" type="ns10:VoucherAddOn" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="LoadedSIMDetails">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="InitialBalance" type="xs:decimal" />
-          <xs:element minOccurs="0" form="qualified" name="IsLoadedSIM" type="xs:boolean" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfCustomerActivation">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="CustomerActivation" nillable="true" type="tns:CustomerActivation" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="CustomerActivation">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ActivationDate" type="xs:dateTime" />
-          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IsPortIn" type="xs:boolean" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfDeliveryContract">
@@ -3604,6 +3604,60 @@
           <xs:element minOccurs="0" form="qualified" name="VISA_TYPE" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
+      <xs:complexType name="SematiLoginRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Fingerprint" type="tns:FingerPrint" />
+          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ArrayOfFingerprintNFIQTrialInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="FingerprintNFIQTrialInfo" nillable="true" type="tns:FingerprintNFIQTrialInfo" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="FingerprintNFIQTrialInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="NFIQValue" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SubscriptionInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="FormSerial" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ICCID" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IsPrimary" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="IsPrimarySubscription" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="IsUnbarred" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="PUK" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="TransactionNo" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="UpdateToInUse" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="QualityMetrics">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="IsCustomerInfoCorrect" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="IsPaperCorrect" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="IsPaperReceived" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SelfCareSIMReplacementRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="CRMAccountId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="CountryCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IAMToken" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IsESIM" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="PaymentTransactionId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="SIMCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="SimPrice" type="xs:decimal" />
+          <xs:element minOccurs="0" form="qualified" name="SourceBrand" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
       <xs:complexType name="MTData.MTReportRequest">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
@@ -3611,6 +3665,13 @@
           <xs:element minOccurs="0" form="qualified" name="Page" type="xs:int" />
           <xs:element minOccurs="0" form="qualified" name="PageSize" type="xs:int" />
           <xs:element minOccurs="0" form="qualified" name="Start" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="VerifyMFSusersRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="DOB" type="xs:dateTime" />
+          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="PhoneNo" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="CustomerActivationRequest">
@@ -3626,6 +3687,30 @@
           <xs:element minOccurs="0" form="qualified" name="IsFRiENDi" type="xs:boolean" />
           <xs:element minOccurs="0" form="qualified" name="PageNumber" type="xs:int" />
           <xs:element minOccurs="0" form="qualified" name="SearchPattern" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ValidateIDBookingRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="Brand" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="BookNumberRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="BookedMSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Email" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IDTypeCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Vanity" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CancelBookingNumberRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="BookedMSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="M2MRequest">
@@ -3682,11 +3767,18 @@
           <xs:element minOccurs="0" form="qualified" name="Token" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="VerifyCustomerSubscription">
+      <xs:complexType name="DealerAppOnboardedDetailsDTO">
         <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ActivationId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="IsDealerAppOnboarded" type="xs:boolean" />
           <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Priority" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="VanityTypeDetails" type="tns:VanityTypeDetails" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PortInRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="ContactNo" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Donor" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="PortInNo" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="UmrahIMSIActivationResponse">
@@ -3697,24 +3789,11 @@
           <xs:element minOccurs="0" form="qualified" name="Sucess" type="xs:boolean" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="FingerprintNFIQTrialInfo">
+      <xs:complexType name="VerifyCustomerSubscription">
         <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="NFIQValue" type="xs:int" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="PortInRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="ContactNo" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Donor" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="PortInNo" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="DealerAppOnboardedDetailsDTO">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="IsDealerAppOnboarded" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="ActivationId" type="xs:int" />
           <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="VanityTypeDetails" type="tns:VanityTypeDetails" />
+          <xs:element minOccurs="0" form="qualified" name="Priority" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ArrayOfCustomerDocument">
@@ -3743,88 +3822,12 @@
           <xs:element minOccurs="0" form="qualified" name="ratePlan" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="CancelBookingNumberRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="BookedMSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="BookNumberRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="BookedMSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Email" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IDTypeCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Vanity" type="xs:int" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ValidateIDBookingRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Brand" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="CustomerID" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="VerifyMFSusersRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="DOB" type="xs:dateTime" />
-          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="PhoneNo" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="SelfCareSIMReplacementRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="CRMAccountId" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="CountryCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IAMToken" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IDNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IDType" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IsESIM" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="PaymentTransactionId" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="SIMCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="SimPrice" type="xs:decimal" />
-          <xs:element minOccurs="0" form="qualified" name="SourceBrand" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ModernTradeRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Language" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="ReportType" type="xs:int" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="VerifyChangeSubscriptionTypeRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="BrandId" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="IdNumber" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IdType" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="LanguageId" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Nationality" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="FingerPrint">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="DeviceId" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="FP_Type" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="FingerPosition" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="FingerPrintText" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IsDiplomatic" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="IsSematiOTPUsed" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="NFIQValue" type="xs:int" />
-          <xs:element minOccurs="0" form="qualified" name="SematiOTP" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ValidateSimCardRequest">
+      <xs:complexType name="ShopSimAssociationRequest">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="Brand" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ProductCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="SIM" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="FromKitId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ToKitId" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="ActivateByIAMTokenRequest">
@@ -3848,12 +3851,42 @@
           <xs:element minOccurs="0" form="qualified" name="RatePlan" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="ShopSimAssociationRequest">
+      <xs:complexType name="ValidateSimCardRequest">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="Brand" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="ProductCode" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="SIM" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="VerifyChangeSubscriptionTypeRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="BrandId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="IdNumber" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IdType" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="LanguageId" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Nationality" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ModernTradeRequest">
+        <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="DealerCode" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="FromKitId" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ToKitId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="Language" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="ReportType" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="FingerPrint">
+        <xs:sequence>
+          <xs:element minOccurs="0" form="qualified" name="DeviceId" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="FP_Type" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="FingerPosition" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="FingerPrintText" type="xs:string" />
+          <xs:element minOccurs="0" form="qualified" name="IsDiplomatic" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="IsSematiOTPUsed" type="xs:boolean" />
+          <xs:element minOccurs="0" form="qualified" name="NFIQValue" type="xs:int" />
+          <xs:element minOccurs="0" form="qualified" name="SematiOTP" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="UpdateSematiServiceRequest">
@@ -3946,27 +3979,6 @@
           <xs:element minOccurs="0" form="qualified" name="SourceBrand" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
-      <xs:complexType name="SubscriptionInfo">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="FormSerial" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="ICCID" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IMSI" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="IsPrimary" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="IsPrimarySubscription" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="IsUnbarred" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="MSISDN" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="PUK" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="TransactionNo" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="UpdateToInUse" type="xs:boolean" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="SematiLoginRequest">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="Fingerprint" type="tns:FingerPrint" />
-          <xs:element minOccurs="0" form="qualified" name="Latitude" type="xs:string" />
-          <xs:element minOccurs="0" form="qualified" name="Longitude" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
       <xs:complexType name="ArrayOfUmrahIMSIActivationResponse">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="UmrahIMSIActivationResponse" nillable="true" type="tns:UmrahIMSIActivationResponse" />
@@ -3975,18 +3987,6 @@
       <xs:complexType name="ArrayOfVerifyCustomerSubscription">
         <xs:sequence>
           <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="VerifyCustomerSubscription" nillable="true" type="tns:VerifyCustomerSubscription" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfFingerprintNFIQTrialInfo">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="FingerprintNFIQTrialInfo" nillable="true" type="tns:FingerprintNFIQTrialInfo" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="QualityMetrics">
-        <xs:sequence>
-          <xs:element minOccurs="0" form="qualified" name="IsCustomerInfoCorrect" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="IsPaperCorrect" type="xs:boolean" />
-          <xs:element minOccurs="0" form="qualified" name="IsPaperReceived" type="xs:boolean" />
         </xs:sequence>
       </xs:complexType>
       <xs:simpleType name="IDBookingStatus">
@@ -4038,15 +4038,15 @@
       <xs:element name="ArrayOfEventParam" type="tns:ArrayOfEventParam" />
       <xs:element name="EventParam" type="tns:EventParam" />
       <xs:element name="NEPostEventData" type="tns:NEPostEventData" />
+      <xs:complexType name="ArrayOfEventParam">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="EventParam" nillable="true" type="tns:EventParam" />
+        </xs:sequence>
+      </xs:complexType>
       <xs:complexType name="EventParam">
         <xs:sequence>
           <xs:element minOccurs="0" form="qualified" name="Name" type="xs:string" />
           <xs:element minOccurs="0" form="qualified" name="Value" type="xs:string" />
-        </xs:sequence>
-      </xs:complexType>
-      <xs:complexType name="ArrayOfEventParam">
-        <xs:sequence>
-          <xs:element minOccurs="0" maxOccurs="unbounded" form="qualified" name="EventParam" nillable="true" type="tns:EventParam" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="NEPostEventData">
@@ -4071,7 +4071,7 @@
         </xs:restriction>
       </xs:simpleType>
     </xs:schema>
-    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/DataAccess.Models" xmlns:ns1="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/DataAccess.Models" xmlns:ns1="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" targetNamespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
       <xs:import namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
       <xs:element name="ArrayOfCity" type="tns:ArrayOfCity" />
       <xs:element name="ArrayOfErrorLog" type="tns:ArrayOfErrorLog" />

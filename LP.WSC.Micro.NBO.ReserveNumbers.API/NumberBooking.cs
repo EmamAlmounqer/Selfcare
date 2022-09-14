@@ -419,8 +419,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
             }
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
             //vanity change 
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
@@ -439,13 +439,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            if (productList.Count > 1)
-                booked_numbers.ProductCode = productList?.FirstOrDefault().ProductCode.ToString();//"1";
-            else
-                booked_numbers.ProductCode = "1";
+            booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
 
             //--------------Check If A canceld Or expired Paied For the Customer ----------------------
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y=>y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
             {
                 //if (paidNumber.IsMNP)
@@ -490,17 +487,17 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 //}
                 //else
                 //{
-                booked_numbers.ReservationStatus = (int)ReservationType.commit;
-                booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
 
-                VanityLevels vanitylevels = new VanityLevels();
+                    VanityLevels vanitylevels = new VanityLevels();
 
-                string commitPeriod = "";
-                commitPeriod = vanityDetails.CommitPeriod;
-                booked_numbers.CommitReservationTime = DateTime.Now;
-                DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                booked_numbers.BookingExpiryDate = commitexpiryDate;
-                booked_numbers.ProductCode = paidNumber.ProductCode;
+                    string commitPeriod = "";
+                    commitPeriod = vanityDetails.CommitPeriod;
+                    booked_numbers.CommitReservationTime = DateTime.Now;
+                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                    booked_numbers.BookingExpiryDate = commitexpiryDate;
+                    booked_numbers.ProductCode = paidNumber.ProductCode;
                 //}
 
             }
@@ -515,7 +512,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
             }
-            else if (UserRegistration.ProductCode != booked_numbers.ProductCode)
+            else if(UserRegistration.ProductCode != booked_numbers.ProductCode)
             {
                 UserRegistration.ProductCode = booked_numbers.ProductCode;
             }
@@ -536,7 +533,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if (SavedPlan.ProductCode != null)
                 {
                     UserRegistration.ProductCode = SavedPlan.ProductCode;
-                    booked_numbers.ProductCode = SavedPlan.ProductCode;
+                    booked_numbers.ProductCode= SavedPlan.ProductCode;
                 }
                 if (SavedPlan.IsPlanPaid)
                 {
@@ -577,7 +574,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
                 using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
                 {
-                    int productCode = productList.FirstOrDefault().ProductCode;
+                    int productCode = product.ProductCode;
                     PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
                     if (promotionDetails.PromotionBenefit.RenewablePackage != null)
                     {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="c5227531-98fc-49a9-be90-d50f2966f642" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="da0753af-5ad3-4a4a-abae-c20b03eff5f0" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,8 +22,8 @@
     <MetadataSource Address="http://api-gateway-seta.apps.friendisaudi.internal/cas-service/services/ActivationService?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="IActivationService.wsdl" MetadataType="Wsdl" ID="3ed21fa3-8d65-4e47-8e5a-8a22b730f8c8" SourceId="1" SourceUrl="http://cas-seta.apps.friendisaudi.internal/services/ActivationService?wsdl=IActivationService.wsdl" />
-    <MetadataFile FileName="CasEndpointService.wsdl" MetadataType="Wsdl" ID="f298f383-2dd3-46b8-8a9b-334606460478" SourceId="1" SourceUrl="http://api-gateway-seta.apps.friendisaudi.internal/cas-service/services/ActivationService?wsdl" />
+    <MetadataFile FileName="IActivationService.wsdl" MetadataType="Wsdl" ID="40917d27-d7d7-485a-a1c4-a7d71174af95" SourceId="1" SourceUrl="http://cas-seta.apps.friendisaudi.internal/services/ActivationService?wsdl=IActivationService.wsdl" />
+    <MetadataFile FileName="CasEndpointService.wsdl" MetadataType="Wsdl" ID="297e5d4a-498a-432e-9f1a-8556302fec68" SourceId="1" SourceUrl="http://api-gateway-seta.apps.friendisaudi.internal/cas-service/services/ActivationService?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

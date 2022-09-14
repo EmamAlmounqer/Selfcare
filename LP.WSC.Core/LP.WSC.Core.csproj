@@ -764,7 +764,7 @@
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Product.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.PromotionRules.datasource">
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.PromotionRules1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Service.datasource">

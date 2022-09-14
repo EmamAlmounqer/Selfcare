@@ -61,10 +61,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

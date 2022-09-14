@@ -68,6 +68,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripEnded", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripEndedResponse")]
         System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripCompletedResponse")]
+        bool IsTripCompleted(string bookingId, int regId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripCompletedResponse")]
+        System.Threading.Tasks.Task<bool> IsTripCompletedAsync(string bookingId, int regId);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -111,10 +117,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=11)]
         public string CustomerID;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=12)]
+        public string PackageDescription;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=13)]
+        public string PackageName;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=14)]
+        public decimal AmountToCollect;
+        
         public BookingsRequest() {
         }
         
-        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID) {
+        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName, decimal AmountToCollect) {
             this.product_id = product_id;
             this.longitude = longitude;
             this.latitude = latitude;
@@ -127,6 +142,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
             this.bookingId = bookingId;
             this.SaveDeliveryRequestId = SaveDeliveryRequestId;
             this.CustomerID = CustomerID;
+            this.PackageDescription = PackageDescription;
+            this.PackageName = PackageName;
+            this.AmountToCollect = AmountToCollect;
         }
     }
     
@@ -190,7 +208,23 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
             return base.Channel.Bookings(request);
         }
         
-        public CallDeliveryAPIs.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, out CallDeliveryAPIs.TripInformationResponse TripInformation) {
+        public CallDeliveryAPIs.BookingsResponse Bookings(
+                    int product_id, 
+                    double longitude, 
+                    double latitude, 
+                    string NavigationInstruction, 
+                    string MobileNumber, 
+                    int RegId, 
+                    string email, 
+                    string customerName, 
+                    int operation, 
+                    int bookingId, 
+                    int SaveDeliveryRequestId, 
+                    string CustomerID, 
+                    string PackageDescription, 
+                    string PackageName, 
+                    decimal AmountToCollect, 
+                    out CallDeliveryAPIs.TripInformationResponse TripInformation) {
             LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.BookingsRequest();
             inValue.product_id = product_id;
             inValue.longitude = longitude;
@@ -204,6 +238,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
             inValue.bookingId = bookingId;
             inValue.SaveDeliveryRequestId = SaveDeliveryRequestId;
             inValue.CustomerID = CustomerID;
+            inValue.PackageDescription = PackageDescription;
+            inValue.PackageName = PackageName;
+            inValue.AmountToCollect = AmountToCollect;
             LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.BookingsResponse retVal = ((LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator.IDeliveryCommunicator)(this)).Bookings(inValue);
             TripInformation = retVal.TripInformation;
             return retVal.BookingsResult;
@@ -259,6 +296,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding.DeliveryCommunicator {
         
         public System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId) {
             return base.Channel.IsTripEndedAsync(bookingId, regId);
+        }
+        
+        public bool IsTripCompleted(string bookingId, int regId) {
+            return base.Channel.IsTripCompleted(bookingId, regId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsTripCompletedAsync(string bookingId, int regId) {
+            return base.Channel.IsTripCompletedAsync(bookingId, regId);
         }
     }
 }

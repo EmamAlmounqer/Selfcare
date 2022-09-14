@@ -534,11 +534,11 @@ namespace LP.WSC.Micro.Family.V2
             }
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
 
             dicSelectorConfig["OnBoardingSubflowName"] = process;
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
             //--------------------------------check if the number is reserve Befor for the Same Account And Had Tag name -----------------------------------------------------
             string TageName = string.Empty;
             Booked_Numbers NumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.cancel));
@@ -563,7 +563,7 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
             booked_numbers.VanityLevelId = vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+            booked_numbers.ProductCode = product.ProductCode.ToString();
 
             db.Booked_Numbers.Add(booked_numbers);
 

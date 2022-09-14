@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31205.134
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.2092
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -336,6 +336,19 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.AvailableNumbers.API", "LP.WSC.Micro.NBO.AvailableNumbers.API\LP.WSC.Micro.NBO.AvailableNumbers.API.csproj", "{F97DB987-83A4-4629-A5A8-636B8366BEDA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Vanity", "Vanity", "{1C123283-BB06-46DB-9E5B-2EDAC5A76F63}"
+	ProjectSection(SolutionItems) = preProject
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.Debug.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.Debug.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Dev.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Dev.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_PreProd.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_PreProd.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Prod.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Prod.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Prod_2.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_Prod_2.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_UAT.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KSA_UAT.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_Prod.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_Prod.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_Prod_2.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_Prod_2.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_UAT.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.KWA_UAT.config
+		LP.WSC.Micro.NBO.GetNumbers.API\Web.Release.config = LP.WSC.Micro.NBO.GetNumbers.API\Web.Release.config
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.VanityDetails.API", "LP.WSC.Micro.NBO.VanityDetails.API\LP.WSC.Micro.NBO.VanityDetails.API.csproj", "{99DF34A4-EB1D-4E2A-B47E-99E87430ED59}"
 EndProject
@@ -19119,7 +19132,7 @@ Global
 		{1C123283-BB06-46DB-9E5B-2EDAC5A76F63} = {E8AD12D2-BF5B-4A07-91F6-7A5D8817C424}
 		{99DF34A4-EB1D-4E2A-B47E-99E87430ED59} = {1C123283-BB06-46DB-9E5B-2EDAC5A76F63}
 		{293D14AA-7CCC-4A98-A651-20F19BFB541A} = {1C123283-BB06-46DB-9E5B-2EDAC5A76F63}
-		{04EDC10A-D451-4C5E-9710-35D04AED193F} = {9F01BA7D-BD1A-44BE-B636-DF01B1429376}
+		{04EDC10A-D451-4C5E-9710-35D04AED193F} = {B2062FEE-4E4E-43F5-A370-14B3C7C61FEF}
 		{15B9AA88-66DB-4251-85E0-F401586B95E3} = {3D5F932F-F29F-457A-9046-9DB72DE14BE6}
 		{AD001CC2-BB17-4DBC-B1C8-224B70685079} = {250468E5-F0FA-4546-96CA-57534C92BEE5}
 		{9998D9FC-492A-4F4C-A4C3-D8F220F0C130} = {2FA66F07-DCBC-422B-BA7B-20CBAF3C9960}

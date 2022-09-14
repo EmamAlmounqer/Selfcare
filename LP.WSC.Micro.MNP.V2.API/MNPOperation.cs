@@ -223,10 +223,10 @@ namespace LP.WSC.Micro.MNP.V2.API
                         }
 
                         POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                         Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                         dicSelectorConfig["OnBoardingSubflowName"] = process;
-                        productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                        product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
                         //if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
@@ -264,7 +264,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             ReservationStatus = (int)ReservationType.initial,
                                             BookingExpiryDate = InitialexpiryDate,
                                             UserIP = (string)HttpClientContext.Get("UserIP"),
-                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                            ProductCode = product.ProductCode.ToString(),
                                             VanityLevelId = 0,
                                             MNPContactNumber = contactNumber,
                                             ReservationTime = DateTime.Now,

@@ -281,7 +281,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                IsUpgradePlanResult = Client.IsPlanUpgrade(MSISDN, DistinationPlanIds.ToIntegerList(), out resultCode);
+                IsUpgradePlanResult = Client.IsPlanUpgrade(MSISDN, DistinationPlanIds.ToIntegerList(),null, out resultCode);
 
             }
             result = resultCode;
