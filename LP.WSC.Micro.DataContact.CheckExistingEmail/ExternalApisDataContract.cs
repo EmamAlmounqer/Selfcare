@@ -220,6 +220,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string email { set; get; }
+        [DataMember]
+        public string UID { set; get; }
     }
 
     [Serializable]

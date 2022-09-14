@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.RechargeAccountBalance</RootNamespace>
     <AssemblyName>LP.WSC.Micro.RechargeAccountBalance</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -639,7 +639,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>63845</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.RechargeAccountBalance</IISUrl>
+          <IISUrl>http://localhost:50071/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

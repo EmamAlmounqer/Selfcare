@@ -827,8 +827,8 @@ C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\LP.WSC.Micro.DataContract.NBO.De
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.pdb
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.dll.config
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WCF.Validation.Engine.pdb
-C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LAP-MAS\Source\Repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache

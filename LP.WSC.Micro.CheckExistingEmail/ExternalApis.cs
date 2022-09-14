@@ -1449,13 +1449,14 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
 
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
-                        if (UserBookedNumber != null)
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
+                        //Booked_Numbers UserIOTBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
+                        if (UserBookedNumber != null && POProdact.Any(y => y.ProductCode == Convert.ToInt16(UserBookedNumber.ProductCode)))
                         {
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(x.ProductCode))))
+                        else if (UserBookedNumber != null && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(UserBookedNumber.ProductCode)))
                         {
                             responseCode = 0;
                             return true;
