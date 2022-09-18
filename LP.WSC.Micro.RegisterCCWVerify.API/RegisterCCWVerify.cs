@@ -4278,7 +4278,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         number.ServicePayment = servicePayment;
                         UserSelectedPlan userPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == userReg.ID && x.BookedNumberId == number.ID);
-                        if (userPlan != null)
+                        if (userPlan != null && userPlan.ServicePaymentId == null)
+                            userPlan.ServicePayment = servicePayment;
+                        else if (userPlan != null && userPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == userPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
                             userPlan.ServicePayment = servicePayment;
 
                         db.SaveChanges();
