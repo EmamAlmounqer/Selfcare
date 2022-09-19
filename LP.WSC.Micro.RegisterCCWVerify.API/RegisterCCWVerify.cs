@@ -3983,6 +3983,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             PaymentClientResponse paymentresponse;
             POPlanServices planServices = new POPlanServices();
             KNETPaymentResults kNETPayment = new KNETPaymentResults();
+            CartSummary cartResponse = new CartSummary();
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -3990,16 +3991,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = null;
 
-                    if (Process.ToUpper() == "FAMILY")
-                    {
-                        number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.initial);
-                    }
-                    else
+                    //if (Process.ToUpper() == "FAMILY")
+                    //{
+                    //    number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.initial);
+                    //}
+                    if (Process.ToUpper() != "FAMILY")
                     {
                         number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                     }
 
-                    if (number == null)
+                    if (number == null && Process.ToUpper() != "FAMILY")
                     {
                         responseCode = ResponseCode.NoReservedNumber;
                         return kNETPayment;
@@ -4147,7 +4148,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 return kNETPayment;
                             }
 
-                            var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
+                            cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
 
                             decimal paymentAmount = 0;
                             var lstpayment = new List<PaymentItem>();
@@ -4212,6 +4213,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = sim.MSISDN });
                                         amount += SIMCost;
                                     }
+                                    var ChildBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.initial);
+                                    if (db.Access.Any(x => x.BookedNumberID == ChildBooked_Numbers.ID))
+                                        paymentRequest.Benefited_UID = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.initial).CRMAccountID;
                                 }
                             }
 
@@ -4231,7 +4235,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             {
                                 MainUaid = number.CRMAccountID;
                             }
-
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                             servicePayment.ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
@@ -4276,13 +4279,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     if (Process.ToUpper() == "FAMILY")
                     {
-                        number.ServicePayment = servicePayment;
-                        UserSelectedPlan userPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == userReg.ID && x.BookedNumberId == number.ID);
-                        if (userPlan != null && userPlan.ServicePaymentId == null)
-                            userPlan.ServicePayment = servicePayment;
-                        else if (userPlan != null && userPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == userPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
-                            userPlan.ServicePayment = servicePayment;
-
+                        foreach (FamilySimCard sim in cartResponse.SimCards)
+                        {
+                            Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
+                            paidNumber.ServicePayment = servicePayment;
+                            paidNumber.ServicePaymentId = servicePayment.ID;
+                            //Add Payment on the user selected plan table 
+                            UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
+                            if (UserPlan != null && UserPlan.ServicePaymentId == null)
+                                UserPlan.ServicePayment = servicePayment;
+                            else if (UserPlan != null && UserPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == UserPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
+                            {
+                                UserPlan.ServicePayment = servicePayment;
+                                UserPlan.ServicePaymentId = servicePayment.ID;
+                            }
+                            //number.ServicePayment = servicePayment;
+                            //UserSelectedPlan userPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == userReg.ID && x.BookedNumberId == number.ID);
+                            //if (userPlan != null && userPlan.ServicePaymentId == null)
+                            //    userPlan.ServicePayment = servicePayment;
+                            //else if (userPlan != null && userPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == userPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
+                            //    userPlan.ServicePayment = servicePayment;
+                        }
                         db.SaveChanges();
                     }
 

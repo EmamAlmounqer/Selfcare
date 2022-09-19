@@ -457,8 +457,6 @@ namespace LP.WSC.Micro.UserIdentity.API
                         {
                             DateTime dtDateOfBirth = Convert.ToDateTime(userIdentity.DateOfBirth);
                             DateTime dtExpiryDate = Convert.ToDateTime(userIdentity.ExpiryDate);
-                            //string sDateOfBirth = dtDateOfBirth.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-                            //string ExpiryDate = dtExpiryDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
                             ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
                             checkEligibility = client.CheckEligibilityServiceV2(new ActivationService.CheckEligibilityV2
                             {
