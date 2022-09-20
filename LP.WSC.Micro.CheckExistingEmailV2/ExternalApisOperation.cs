@@ -541,7 +541,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj.email = ExternalApisObj.GetEmailByMsisdin(MSISDN, out responseCode);
+            booleanResultobj = ExternalApisObj.GetEmailByMsisdin(MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;

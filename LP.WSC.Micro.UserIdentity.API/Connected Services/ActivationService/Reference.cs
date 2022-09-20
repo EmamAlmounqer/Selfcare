@@ -30,6 +30,23 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/DoSIMSwapProvisioning", ReplyAction="http://tempuri.org/IActivationService/DoSIMSwapProvisioningResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.DoSIMSwapProvisioningResponse> DoSIMSwapProvisioningAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.DoSIMSwapProvisioningRequest request);
         
+        // CODEGEN: Parameter 'GetActivationDataForCRMByNobillAccountNoResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoRes" +
+            "ponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(ErrorLog[]))]
+        LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse GetActivationDataForCRMByNobillAccountNo(LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoRes" +
+            "ponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse> GetActivationDataForCRMByNobillAccountNoAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest request);
+        
         // CODEGEN: Parameter 'SelfCareSIMTerminationResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareSIMTermination", ReplyAction="http://tempuri.org/IActivationService/SelfCareSIMTerminationResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
@@ -44,6 +61,21 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SelfCareSIMTermination", ReplyAction="http://tempuri.org/IActivationService/SelfCareSIMTerminationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationResponse1> SelfCareSIMTerminationAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationRequest request);
+        
+        // CODEGEN: Parameter 'GetIdNumberByIMSIResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdNumberByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetIdNumberByIMSIResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(PagedResultBase))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractFields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(AbstractAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(StructuralObject))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(EntityKeyMember[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(ErrorLog[]))]
+        LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse GetIdNumberByIMSI(LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdNumberByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetIdNumberByIMSIResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse> GetIdNumberByIMSIAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest request);
         
         // CODEGEN: Parameter 'ActivateResult' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
@@ -2154,2564 +2186,6 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects")]
-    public partial class ProvisioningDTO : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string channelField;
-        
-        private string dealerCodeField;
-        
-        private string iMSIField;
-        
-        private string mSISDNField;
-        
-        private string mSPIDField;
-        
-        private string modeField;
-        
-        private SIMPack[] packsField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Channel {
-            get {
-                return this.channelField;
-            }
-            set {
-                this.channelField = value;
-                this.RaisePropertyChanged("Channel");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string DealerCode {
-            get {
-                return this.dealerCodeField;
-            }
-            set {
-                this.dealerCodeField = value;
-                this.RaisePropertyChanged("DealerCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string IMSI {
-            get {
-                return this.iMSIField;
-            }
-            set {
-                this.iMSIField = value;
-                this.RaisePropertyChanged("IMSI");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
-        public string MSPID {
-            get {
-                return this.mSPIDField;
-            }
-            set {
-                this.mSPIDField = value;
-                this.RaisePropertyChanged("MSPID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public string Mode {
-            get {
-                return this.modeField;
-            }
-            set {
-                this.modeField = value;
-                this.RaisePropertyChanged("Mode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(IsNullable=true, Order=6)]
-        [System.Xml.Serialization.XmlArrayItemAttribute(Namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" +
-            "")]
-        public SIMPack[] Packs {
-            get {
-                return this.packsField;
-            }
-            set {
-                this.packsField = value;
-                this.RaisePropertyChanged("Packs");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" +
-        "")]
-    public partial class SIMPack : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string imsiField;
-        
-        private string msisdnField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Imsi {
-            get {
-                return this.imsiField;
-            }
-            set {
-                this.imsiField = value;
-                this.RaisePropertyChanged("Imsi");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string Msisdn {
-            get {
-                return this.msisdnField;
-            }
-            set {
-                this.msisdnField = value;
-                this.RaisePropertyChanged("Msisdn");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects")]
-    public partial class MNPQuarantineStatusRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string idNumberField;
-        
-        private string mSISDNField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string IdNumber {
-            get {
-                return this.idNumberField;
-            }
-            set {
-                this.idNumberField = value;
-                this.RaisePropertyChanged("IdNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class TerminationReasonModel : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private bool idFieldSpecified;
-        
-        private string reasonField;
-        
-        private string reasonArField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IDSpecified {
-            get {
-                return this.idFieldSpecified;
-            }
-            set {
-                this.idFieldSpecified = value;
-                this.RaisePropertyChanged("IDSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string Reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("Reason");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string ReasonAr {
-            get {
-                return this.reasonArField;
-            }
-            set {
-                this.reasonArField = value;
-                this.RaisePropertyChanged("ReasonAr");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class TerminationResponse : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool isValidField;
-        
-        private bool isValidFieldSpecified;
-        
-        private string responseMessageField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool isValid {
-            get {
-                return this.isValidField;
-            }
-            set {
-                this.isValidField = value;
-                this.RaisePropertyChanged("isValid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool isValidSpecified {
-            get {
-                return this.isValidFieldSpecified;
-            }
-            set {
-                this.isValidFieldSpecified = value;
-                this.RaisePropertyChanged("isValidSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string responseMessage {
-            get {
-                return this.responseMessageField;
-            }
-            set {
-                this.responseMessageField = value;
-                this.RaisePropertyChanged("responseMessage");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class OTPResponse : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string referenceNoField;
-        
-        private bool isValidField;
-        
-        private bool isValidFieldSpecified;
-        
-        private string responseMessageField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string ReferenceNo {
-            get {
-                return this.referenceNoField;
-            }
-            set {
-                this.referenceNoField = value;
-                this.RaisePropertyChanged("ReferenceNo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public bool isValid {
-            get {
-                return this.isValidField;
-            }
-            set {
-                this.isValidField = value;
-                this.RaisePropertyChanged("isValid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool isValidSpecified {
-            get {
-                return this.isValidFieldSpecified;
-            }
-            set {
-                this.isValidFieldSpecified = value;
-                this.RaisePropertyChanged("isValidSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string responseMessage {
-            get {
-                return this.responseMessageField;
-            }
-            set {
-                this.responseMessageField = value;
-                this.RaisePropertyChanged("responseMessage");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class TerminationRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string emailField;
-        
-        private FingerPrint fingerprintField;
-        
-        private string idNumberField;
-        
-        private string idTypeField;
-        
-        private string latitudeField;
-        
-        private string locationIdField;
-        
-        private string longitudeField;
-        
-        private string mSISDNField;
-        
-        private string nationalityCodeField;
-        
-        private string oTPField;
-        
-        private string referenceNoField;
-        
-        private string terminationReasonIdField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Email {
-            get {
-                return this.emailField;
-            }
-            set {
-                this.emailField = value;
-                this.RaisePropertyChanged("Email");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public FingerPrint Fingerprint {
-            get {
-                return this.fingerprintField;
-            }
-            set {
-                this.fingerprintField = value;
-                this.RaisePropertyChanged("Fingerprint");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string IdNumber {
-            get {
-                return this.idNumberField;
-            }
-            set {
-                this.idNumberField = value;
-                this.RaisePropertyChanged("IdNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string IdType {
-            get {
-                return this.idTypeField;
-            }
-            set {
-                this.idTypeField = value;
-                this.RaisePropertyChanged("IdType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
-        public string Latitude {
-            get {
-                return this.latitudeField;
-            }
-            set {
-                this.latitudeField = value;
-                this.RaisePropertyChanged("Latitude");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public string LocationId {
-            get {
-                return this.locationIdField;
-            }
-            set {
-                this.locationIdField = value;
-                this.RaisePropertyChanged("LocationId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
-        public string Longitude {
-            get {
-                return this.longitudeField;
-            }
-            set {
-                this.longitudeField = value;
-                this.RaisePropertyChanged("Longitude");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=8)]
-        public string NationalityCode {
-            get {
-                return this.nationalityCodeField;
-            }
-            set {
-                this.nationalityCodeField = value;
-                this.RaisePropertyChanged("NationalityCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=9)]
-        public string OTP {
-            get {
-                return this.oTPField;
-            }
-            set {
-                this.oTPField = value;
-                this.RaisePropertyChanged("OTP");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=10)]
-        public string ReferenceNo {
-            get {
-                return this.referenceNoField;
-            }
-            set {
-                this.referenceNoField = value;
-                this.RaisePropertyChanged("ReferenceNo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=11)]
-        public string TerminationReasonId {
-            get {
-                return this.terminationReasonIdField;
-            }
-            set {
-                this.terminationReasonIdField = value;
-                this.RaisePropertyChanged("TerminationReasonId");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    public partial class FingerPrint : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string deviceIdField;
-        
-        private FP_Type fP_TypeField;
-        
-        private bool fP_TypeFieldSpecified;
-        
-        private FingerPosition fingerPositionField;
-        
-        private bool fingerPositionFieldSpecified;
-        
-        private string fingerPrintTextField;
-        
-        private bool isDiplomaticField;
-        
-        private bool isDiplomaticFieldSpecified;
-        
-        private bool isSematiOTPUsedField;
-        
-        private bool isSematiOTPUsedFieldSpecified;
-        
-        private int nFIQValueField;
-        
-        private bool nFIQValueFieldSpecified;
-        
-        private string sematiOTPField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string DeviceId {
-            get {
-                return this.deviceIdField;
-            }
-            set {
-                this.deviceIdField = value;
-                this.RaisePropertyChanged("DeviceId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public FP_Type FP_Type {
-            get {
-                return this.fP_TypeField;
-            }
-            set {
-                this.fP_TypeField = value;
-                this.RaisePropertyChanged("FP_Type");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool FP_TypeSpecified {
-            get {
-                return this.fP_TypeFieldSpecified;
-            }
-            set {
-                this.fP_TypeFieldSpecified = value;
-                this.RaisePropertyChanged("FP_TypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public FingerPosition FingerPosition {
-            get {
-                return this.fingerPositionField;
-            }
-            set {
-                this.fingerPositionField = value;
-                this.RaisePropertyChanged("FingerPosition");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool FingerPositionSpecified {
-            get {
-                return this.fingerPositionFieldSpecified;
-            }
-            set {
-                this.fingerPositionFieldSpecified = value;
-                this.RaisePropertyChanged("FingerPositionSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string FingerPrintText {
-            get {
-                return this.fingerPrintTextField;
-            }
-            set {
-                this.fingerPrintTextField = value;
-                this.RaisePropertyChanged("FingerPrintText");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public bool IsDiplomatic {
-            get {
-                return this.isDiplomaticField;
-            }
-            set {
-                this.isDiplomaticField = value;
-                this.RaisePropertyChanged("IsDiplomatic");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsDiplomaticSpecified {
-            get {
-                return this.isDiplomaticFieldSpecified;
-            }
-            set {
-                this.isDiplomaticFieldSpecified = value;
-                this.RaisePropertyChanged("IsDiplomaticSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public bool IsSematiOTPUsed {
-            get {
-                return this.isSematiOTPUsedField;
-            }
-            set {
-                this.isSematiOTPUsedField = value;
-                this.RaisePropertyChanged("IsSematiOTPUsed");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsSematiOTPUsedSpecified {
-            get {
-                return this.isSematiOTPUsedFieldSpecified;
-            }
-            set {
-                this.isSematiOTPUsedFieldSpecified = value;
-                this.RaisePropertyChanged("IsSematiOTPUsedSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public int NFIQValue {
-            get {
-                return this.nFIQValueField;
-            }
-            set {
-                this.nFIQValueField = value;
-                this.RaisePropertyChanged("NFIQValue");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool NFIQValueSpecified {
-            get {
-                return this.nFIQValueFieldSpecified;
-            }
-            set {
-                this.nFIQValueFieldSpecified = value;
-                this.RaisePropertyChanged("NFIQValueSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
-        public string SematiOTP {
-            get {
-                return this.sematiOTPField;
-            }
-            set {
-                this.sematiOTPField = value;
-                this.RaisePropertyChanged("SematiOTP");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum FP_Type {
-        
-        /// <remarks/>
-        NotSet,
-        
-        /// <remarks/>
-        SecuGen,
-        
-        /// <remarks/>
-        Columbo,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum FingerPosition {
-        
-        /// <remarks/>
-        NotSet,
-        
-        /// <remarks/>
-        Right_Thumb,
-        
-        /// <remarks/>
-        Right_Index,
-        
-        /// <remarks/>
-        Right_Middle,
-        
-        /// <remarks/>
-        Right_Ring,
-        
-        /// <remarks/>
-        Right_Little,
-        
-        /// <remarks/>
-        Left_Thumb,
-        
-        /// <remarks/>
-        Left_Index,
-        
-        /// <remarks/>
-        Left_Middle,
-        
-        /// <remarks/>
-        Left_Ring,
-        
-        /// <remarks/>
-        Left_Little,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class ProductDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string productPriceField;
-        
-        private string serviceDetailsField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string ProductPrice {
-            get {
-                return this.productPriceField;
-            }
-            set {
-                this.productPriceField = value;
-                this.RaisePropertyChanged("ProductPrice");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string ServiceDetails {
-            get {
-                return this.serviceDetailsField;
-            }
-            set {
-                this.serviceDetailsField = value;
-                this.RaisePropertyChanged("ServiceDetails");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class OTPRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string bookingCodeField;
-        
-        private int brandIdField;
-        
-        private bool brandIdFieldSpecified;
-        
-        private string callerNameField;
-        
-        private string dealerCodeField;
-        
-        private bool isPortInActivationField;
-        
-        private bool isPortInActivationFieldSpecified;
-        
-        private string kitCodeField;
-        
-        private string mSISDNField;
-        
-        private string newOwnerIDNumberField;
-        
-        private int oTPTypeField;
-        
-        private bool oTPTypeFieldSpecified;
-        
-        private ProductDetails productDetailsField;
-        
-        private int productIdField;
-        
-        private bool productIdFieldSpecified;
-        
-        private int subscriptionTypeIdField;
-        
-        private bool subscriptionTypeIdFieldSpecified;
-        
-        private TerminationRequest terminationRequestField;
-        
-        private string topupField;
-        
-        private string userEmailField;
-        
-        private string idNumberField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string BookingCode {
-            get {
-                return this.bookingCodeField;
-            }
-            set {
-                this.bookingCodeField = value;
-                this.RaisePropertyChanged("BookingCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public int BrandId {
-            get {
-                return this.brandIdField;
-            }
-            set {
-                this.brandIdField = value;
-                this.RaisePropertyChanged("BrandId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool BrandIdSpecified {
-            get {
-                return this.brandIdFieldSpecified;
-            }
-            set {
-                this.brandIdFieldSpecified = value;
-                this.RaisePropertyChanged("BrandIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string CallerName {
-            get {
-                return this.callerNameField;
-            }
-            set {
-                this.callerNameField = value;
-                this.RaisePropertyChanged("CallerName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string DealerCode {
-            get {
-                return this.dealerCodeField;
-            }
-            set {
-                this.dealerCodeField = value;
-                this.RaisePropertyChanged("DealerCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public bool IsPortInActivation {
-            get {
-                return this.isPortInActivationField;
-            }
-            set {
-                this.isPortInActivationField = value;
-                this.RaisePropertyChanged("IsPortInActivation");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsPortInActivationSpecified {
-            get {
-                return this.isPortInActivationFieldSpecified;
-            }
-            set {
-                this.isPortInActivationFieldSpecified = value;
-                this.RaisePropertyChanged("IsPortInActivationSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public string KitCode {
-            get {
-                return this.kitCodeField;
-            }
-            set {
-                this.kitCodeField = value;
-                this.RaisePropertyChanged("KitCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
-        public string NewOwnerIDNumber {
-            get {
-                return this.newOwnerIDNumberField;
-            }
-            set {
-                this.newOwnerIDNumberField = value;
-                this.RaisePropertyChanged("NewOwnerIDNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public int OTPType {
-            get {
-                return this.oTPTypeField;
-            }
-            set {
-                this.oTPTypeField = value;
-                this.RaisePropertyChanged("OTPType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool OTPTypeSpecified {
-            get {
-                return this.oTPTypeFieldSpecified;
-            }
-            set {
-                this.oTPTypeFieldSpecified = value;
-                this.RaisePropertyChanged("OTPTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=9)]
-        public ProductDetails ProductDetails {
-            get {
-                return this.productDetailsField;
-            }
-            set {
-                this.productDetailsField = value;
-                this.RaisePropertyChanged("ProductDetails");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
-        public int ProductId {
-            get {
-                return this.productIdField;
-            }
-            set {
-                this.productIdField = value;
-                this.RaisePropertyChanged("ProductId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool ProductIdSpecified {
-            get {
-                return this.productIdFieldSpecified;
-            }
-            set {
-                this.productIdFieldSpecified = value;
-                this.RaisePropertyChanged("ProductIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
-        public int SubscriptionTypeId {
-            get {
-                return this.subscriptionTypeIdField;
-            }
-            set {
-                this.subscriptionTypeIdField = value;
-                this.RaisePropertyChanged("SubscriptionTypeId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionTypeIdSpecified {
-            get {
-                return this.subscriptionTypeIdFieldSpecified;
-            }
-            set {
-                this.subscriptionTypeIdFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionTypeIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=12)]
-        public TerminationRequest TerminationRequest {
-            get {
-                return this.terminationRequestField;
-            }
-            set {
-                this.terminationRequestField = value;
-                this.RaisePropertyChanged("TerminationRequest");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=13)]
-        public string Topup {
-            get {
-                return this.topupField;
-            }
-            set {
-                this.topupField = value;
-                this.RaisePropertyChanged("Topup");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=14)]
-        public string UserEmail {
-            get {
-                return this.userEmailField;
-            }
-            set {
-                this.userEmailField = value;
-                this.RaisePropertyChanged("UserEmail");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=15)]
-        public string idNumber {
-            get {
-                return this.idNumberField;
-            }
-            set {
-                this.idNumberField = value;
-                this.RaisePropertyChanged("idNumber");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class NumberInfo : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int brandIdField;
-        
-        private bool brandIdFieldSpecified;
-        
-        private string emailField;
-        
-        private string mSISDNField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int BrandId {
-            get {
-                return this.brandIdField;
-            }
-            set {
-                this.brandIdField = value;
-                this.RaisePropertyChanged("BrandId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool BrandIdSpecified {
-            get {
-                return this.brandIdFieldSpecified;
-            }
-            set {
-                this.brandIdFieldSpecified = value;
-                this.RaisePropertyChanged("BrandIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string Email {
-            get {
-                return this.emailField;
-            }
-            set {
-                this.emailField = value;
-                this.RaisePropertyChanged("Email");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class CheckEligibilityServiceByMSISDNRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private EngineLanguage languageField;
-        
-        private bool languageFieldSpecified;
-        
-        private string mSISDNField;
-        
-        private string nobillAccountNumberField;
-        
-        private ActivationSubscriptionType subscriptionTypeField;
-        
-        private bool subscriptionTypeFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public EngineLanguage Language {
-            get {
-                return this.languageField;
-            }
-            set {
-                this.languageField = value;
-                this.RaisePropertyChanged("Language");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool LanguageSpecified {
-            get {
-                return this.languageFieldSpecified;
-            }
-            set {
-                this.languageFieldSpecified = value;
-                this.RaisePropertyChanged("LanguageSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string MSISDN {
-            get {
-                return this.mSISDNField;
-            }
-            set {
-                this.mSISDNField = value;
-                this.RaisePropertyChanged("MSISDN");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string NobillAccountNumber {
-            get {
-                return this.nobillAccountNumberField;
-            }
-            set {
-                this.nobillAccountNumberField = value;
-                this.RaisePropertyChanged("NobillAccountNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public ActivationSubscriptionType SubscriptionType {
-            get {
-                return this.subscriptionTypeField;
-            }
-            set {
-                this.subscriptionTypeField = value;
-                this.RaisePropertyChanged("SubscriptionType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionTypeSpecified {
-            get {
-                return this.subscriptionTypeFieldSpecified;
-            }
-            set {
-                this.subscriptionTypeFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionTypeSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum EngineLanguage {
-        
-        /// <remarks/>
-        Local,
-        
-        /// <remarks/>
-        Foreign,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum ActivationSubscriptionType {
-        
-        /// <remarks/>
-        Prepaid,
-        
-        /// <remarks/>
-        Postpaid,
-    }
-    
-    /// <remarks/>
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(CheckEligibilityServiceByMSISDNResponse))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class EligibilityServiceResponse : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool isEligibleField;
-        
-        private bool isEligibleFieldSpecified;
-        
-        private string responseCodeField;
-        
-        private string responseMessageField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool IsEligible {
-            get {
-                return this.isEligibleField;
-            }
-            set {
-                this.isEligibleField = value;
-                this.RaisePropertyChanged("IsEligible");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsEligibleSpecified {
-            get {
-                return this.isEligibleFieldSpecified;
-            }
-            set {
-                this.isEligibleFieldSpecified = value;
-                this.RaisePropertyChanged("IsEligibleSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string ResponseCode {
-            get {
-                return this.responseCodeField;
-            }
-            set {
-                this.responseCodeField = value;
-                this.RaisePropertyChanged("ResponseCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string ResponseMessage {
-            get {
-                return this.responseMessageField;
-            }
-            set {
-                this.responseMessageField = value;
-                this.RaisePropertyChanged("ResponseMessage");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class CheckEligibilityServiceByMSISDNResponse : EligibilityServiceResponse {
-        
-        private string cityField;
-        
-        private string cityIDField;
-        
-        private string iDNumberField;
-        
-        private string iDTypeField;
-        
-        private string nationalityField;
-        
-        private string nationalityCodeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string City {
-            get {
-                return this.cityField;
-            }
-            set {
-                this.cityField = value;
-                this.RaisePropertyChanged("City");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string CityID {
-            get {
-                return this.cityIDField;
-            }
-            set {
-                this.cityIDField = value;
-                this.RaisePropertyChanged("CityID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string IDNumber {
-            get {
-                return this.iDNumberField;
-            }
-            set {
-                this.iDNumberField = value;
-                this.RaisePropertyChanged("IDNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string IDType {
-            get {
-                return this.iDTypeField;
-            }
-            set {
-                this.iDTypeField = value;
-                this.RaisePropertyChanged("IDType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
-        public string Nationality {
-            get {
-                return this.nationalityField;
-            }
-            set {
-                this.nationalityField = value;
-                this.RaisePropertyChanged("Nationality");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public string NationalityCode {
-            get {
-                return this.nationalityCodeField;
-            }
-            set {
-                this.nationalityCodeField = value;
-                this.RaisePropertyChanged("NationalityCode");
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class EligibilityServiceRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int cityIdField;
-        
-        private bool cityIdFieldSpecified;
-        
-        private string iDNumberField;
-        
-        private string iDTypeField;
-        
-        private string nationalityCodeField;
-        
-        private ActivationSubscriptionType subscriptionTypeField;
-        
-        private bool subscriptionTypeFieldSpecified;
-        
-        private string tokenField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int CityId {
-            get {
-                return this.cityIdField;
-            }
-            set {
-                this.cityIdField = value;
-                this.RaisePropertyChanged("CityId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool CityIdSpecified {
-            get {
-                return this.cityIdFieldSpecified;
-            }
-            set {
-                this.cityIdFieldSpecified = value;
-                this.RaisePropertyChanged("CityIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string IDNumber {
-            get {
-                return this.iDNumberField;
-            }
-            set {
-                this.iDNumberField = value;
-                this.RaisePropertyChanged("IDNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string IDType {
-            get {
-                return this.iDTypeField;
-            }
-            set {
-                this.iDTypeField = value;
-                this.RaisePropertyChanged("IDType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string NationalityCode {
-            get {
-                return this.nationalityCodeField;
-            }
-            set {
-                this.nationalityCodeField = value;
-                this.RaisePropertyChanged("NationalityCode");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public ActivationSubscriptionType SubscriptionType {
-            get {
-                return this.subscriptionTypeField;
-            }
-            set {
-                this.subscriptionTypeField = value;
-                this.RaisePropertyChanged("SubscriptionType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionTypeSpecified {
-            get {
-                return this.subscriptionTypeFieldSpecified;
-            }
-            set {
-                this.subscriptionTypeFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public string Token {
-            get {
-                return this.tokenField;
-            }
-            set {
-                this.tokenField = value;
-                this.RaisePropertyChanged("Token");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class EsimReservationRequest : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string productCodeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string ProductCode {
-            get {
-                return this.productCodeField;
-            }
-            set {
-                this.productCodeField = value;
-                this.RaisePropertyChanged("ProductCode");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class DealerActivationByCreationDate : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private System.DateTime creationDateField;
-        
-        private bool creationDateFieldSpecified;
-        
-        private string dealerCodeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime CreationDate {
-            get {
-                return this.creationDateField;
-            }
-            set {
-                this.creationDateField = value;
-                this.RaisePropertyChanged("CreationDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool CreationDateSpecified {
-            get {
-                return this.creationDateFieldSpecified;
-            }
-            set {
-                this.creationDateFieldSpecified = value;
-                this.RaisePropertyChanged("CreationDateSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string DealerCode {
-            get {
-                return this.dealerCodeField;
-            }
-            set {
-                this.dealerCodeField = value;
-                this.RaisePropertyChanged("DealerCode");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class VanityRatePlan : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool isPrePaidField;
-        
-        private bool isPrePaidFieldSpecified;
-        
-        private int ratePlanIdField;
-        
-        private bool ratePlanIdFieldSpecified;
-        
-        private string ratePlanNameARField;
-        
-        private string ratePlanNameENField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool IsPrePaid {
-            get {
-                return this.isPrePaidField;
-            }
-            set {
-                this.isPrePaidField = value;
-                this.RaisePropertyChanged("IsPrePaid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsPrePaidSpecified {
-            get {
-                return this.isPrePaidFieldSpecified;
-            }
-            set {
-                this.isPrePaidFieldSpecified = value;
-                this.RaisePropertyChanged("IsPrePaidSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public int RatePlanId {
-            get {
-                return this.ratePlanIdField;
-            }
-            set {
-                this.ratePlanIdField = value;
-                this.RaisePropertyChanged("RatePlanId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool RatePlanIdSpecified {
-            get {
-                return this.ratePlanIdFieldSpecified;
-            }
-            set {
-                this.ratePlanIdFieldSpecified = value;
-                this.RaisePropertyChanged("RatePlanIdSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string RatePlanNameAR {
-            get {
-                return this.ratePlanNameARField;
-            }
-            set {
-                this.ratePlanNameARField = value;
-                this.RaisePropertyChanged("RatePlanNameAR");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public string RatePlanNameEN {
-            get {
-                return this.ratePlanNameENField;
-            }
-            set {
-                this.ratePlanNameENField = value;
-                this.RaisePropertyChanged("RatePlanNameEN");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class Fields : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private Email emailField;
-        
-        private Promotion promotionField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public Email Email {
-            get {
-                return this.emailField;
-            }
-            set {
-                this.emailField = value;
-                this.RaisePropertyChanged("Email");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public Promotion Promotion {
-            get {
-                return this.promotionField;
-            }
-            set {
-                this.promotionField = value;
-                this.RaisePropertyChanged("Promotion");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class Email : AbstractFields {
-    }
-    
-    /// <remarks/>
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Promotion))]
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Email))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
-        "ts")]
-    public partial class AbstractFields : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool isMandatoryField;
-        
-        private bool isMandatoryFieldSpecified;
-        
-        private bool isVisibleField;
-        
-        private bool isVisibleFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool IsMandatory {
-            get {
-                return this.isMandatoryField;
-            }
-            set {
-                this.isMandatoryField = value;
-                this.RaisePropertyChanged("IsMandatory");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsMandatorySpecified {
-            get {
-                return this.isMandatoryFieldSpecified;
-            }
-            set {
-                this.isMandatoryFieldSpecified = value;
-                this.RaisePropertyChanged("IsMandatorySpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public bool IsVisible {
-            get {
-                return this.isVisibleField;
-            }
-            set {
-                this.isVisibleField = value;
-                this.RaisePropertyChanged("IsVisible");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsVisibleSpecified {
-            get {
-                return this.isVisibleFieldSpecified;
-            }
-            set {
-                this.isVisibleFieldSpecified = value;
-                this.RaisePropertyChanged("IsVisibleSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class Promotion : AbstractFields {
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class Subscription : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private AddOns addOnsField;
-        
-        private Fields fieldsField;
-        
-        private bool isDataTypeField;
-        
-        private bool isDataTypeFieldSpecified;
-        
-        private bool isForceRechargeField;
-        
-        private bool isForceRechargeFieldSpecified;
-        
-        private bool isPrepaidField;
-        
-        private bool isPrepaidFieldSpecified;
-        
-        private LoadedSIMDetails loadedSIMDetailsField;
-        
-        private string subscriptionNameField;
-        
-        private int subscriptionTypeIdField;
-        
-        private bool subscriptionTypeIdFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public AddOns AddOns {
-            get {
-                return this.addOnsField;
-            }
-            set {
-                this.addOnsField = value;
-                this.RaisePropertyChanged("AddOns");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public Fields Fields {
-            get {
-                return this.fieldsField;
-            }
-            set {
-                this.fieldsField = value;
-                this.RaisePropertyChanged("Fields");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public bool IsDataType {
-            get {
-                return this.isDataTypeField;
-            }
-            set {
-                this.isDataTypeField = value;
-                this.RaisePropertyChanged("IsDataType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsDataTypeSpecified {
-            get {
-                return this.isDataTypeFieldSpecified;
-            }
-            set {
-                this.isDataTypeFieldSpecified = value;
-                this.RaisePropertyChanged("IsDataTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public bool IsForceRecharge {
-            get {
-                return this.isForceRechargeField;
-            }
-            set {
-                this.isForceRechargeField = value;
-                this.RaisePropertyChanged("IsForceRecharge");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsForceRechargeSpecified {
-            get {
-                return this.isForceRechargeFieldSpecified;
-            }
-            set {
-                this.isForceRechargeFieldSpecified = value;
-                this.RaisePropertyChanged("IsForceRechargeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public bool IsPrepaid {
-            get {
-                return this.isPrepaidField;
-            }
-            set {
-                this.isPrepaidField = value;
-                this.RaisePropertyChanged("IsPrepaid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsPrepaidSpecified {
-            get {
-                return this.isPrepaidFieldSpecified;
-            }
-            set {
-                this.isPrepaidFieldSpecified = value;
-                this.RaisePropertyChanged("IsPrepaidSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
-        public LoadedSIMDetails LoadedSIMDetails {
-            get {
-                return this.loadedSIMDetailsField;
-            }
-            set {
-                this.loadedSIMDetailsField = value;
-                this.RaisePropertyChanged("LoadedSIMDetails");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
-        public string SubscriptionName {
-            get {
-                return this.subscriptionNameField;
-            }
-            set {
-                this.subscriptionNameField = value;
-                this.RaisePropertyChanged("SubscriptionName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public int SubscriptionTypeId {
-            get {
-                return this.subscriptionTypeIdField;
-            }
-            set {
-                this.subscriptionTypeIdField = value;
-                this.RaisePropertyChanged("SubscriptionTypeId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionTypeIdSpecified {
-            get {
-                return this.subscriptionTypeIdFieldSpecified;
-            }
-            set {
-                this.subscriptionTypeIdFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionTypeIdSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    public partial class AddOns : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private None noneField;
-        
-        private ProductAddOn productField;
-        
-        private Topup topupField;
-        
-        private VoucherAddOn voucherField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public None None {
-            get {
-                return this.noneField;
-            }
-            set {
-                this.noneField = value;
-                this.RaisePropertyChanged("None");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public ProductAddOn Product {
-            get {
-                return this.productField;
-            }
-            set {
-                this.productField = value;
-                this.RaisePropertyChanged("Product");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public Topup Topup {
-            get {
-                return this.topupField;
-            }
-            set {
-                this.topupField = value;
-                this.RaisePropertyChanged("Topup");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
-        public VoucherAddOn Voucher {
-            get {
-                return this.voucherField;
-            }
-            set {
-                this.voucherField = value;
-                this.RaisePropertyChanged("Voucher");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class None : AbstractAddOn {
-    }
-    
-    /// <remarks/>
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(VoucherAddOn))]
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Topup))]
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(ProductAddOn))]
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(None))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
-        "ts")]
-    public partial class AbstractAddOn : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string descriptionField;
-        
-        private bool isAllowedField;
-        
-        private bool isAllowedFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Description {
-            get {
-                return this.descriptionField;
-            }
-            set {
-                this.descriptionField = value;
-                this.RaisePropertyChanged("Description");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public bool IsAllowed {
-            get {
-                return this.isAllowedField;
-            }
-            set {
-                this.isAllowedField = value;
-                this.RaisePropertyChanged("IsAllowed");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsAllowedSpecified {
-            get {
-                return this.isAllowedFieldSpecified;
-            }
-            set {
-                this.isAllowedFieldSpecified = value;
-                this.RaisePropertyChanged("IsAllowedSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class VoucherAddOn : AbstractAddOn {
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class Topup : AbstractAddOn {
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class ProductAddOn : AbstractAddOn {
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    public partial class LoadedSIMDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private decimal initialBalanceField;
-        
-        private bool initialBalanceFieldSpecified;
-        
-        private bool isLoadedSIMField;
-        
-        private bool isLoadedSIMFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public decimal InitialBalance {
-            get {
-                return this.initialBalanceField;
-            }
-            set {
-                this.initialBalanceField = value;
-                this.RaisePropertyChanged("InitialBalance");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool InitialBalanceSpecified {
-            get {
-                return this.initialBalanceFieldSpecified;
-            }
-            set {
-                this.initialBalanceFieldSpecified = value;
-                this.RaisePropertyChanged("InitialBalanceSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public bool IsLoadedSIM {
-            get {
-                return this.isLoadedSIMField;
-            }
-            set {
-                this.isLoadedSIMField = value;
-                this.RaisePropertyChanged("IsLoadedSIM");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool IsLoadedSIMSpecified {
-            get {
-                return this.isLoadedSIMFieldSpecified;
-            }
-            set {
-                this.isLoadedSIMFieldSpecified = value;
-                this.RaisePropertyChanged("IsLoadedSIMSpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    public partial class DealerRightsDTO : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string codeField;
-        
-        private string nameField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Code {
-            get {
-                return this.codeField;
-            }
-            set {
-                this.codeField = value;
-                this.RaisePropertyChanged("Code");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string Name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("Name");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     public partial class CheckEligibilityV2 : object, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4724,6 +2198,8 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         private string doBField;
         
         private string iDTypeField;
+        
+        private string iDExpiryDateField;
         
         private string nationalityCodeField;
         
@@ -4795,6 +2271,18 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string IDExpiryDate {
+            get {
+                return this.iDExpiryDateField;
+            }
+            set {
+                this.iDExpiryDateField = value;
+                this.RaisePropertyChanged("IDExpiryDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
         public string NationalityCode {
             get {
                 return this.nationalityCodeField;
@@ -4806,7 +2294,7 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
         public ActivationSubscriptionType SubscriptionType {
             get {
                 return this.subscriptionTypeField;
@@ -4830,7 +2318,7 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
         public string Token {
             get {
                 return this.tokenField;
@@ -4849,6 +2337,19 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum ActivationSubscriptionType {
+        
+        /// <remarks/>
+        Prepaid,
+        
+        /// <remarks/>
+        Postpaid,
     }
     
     /// <remarks/>
@@ -9280,6 +6781,19 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum EngineLanguage {
+        
+        /// <remarks/>
+        Local,
+        
+        /// <remarks/>
+        Foreign,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
@@ -11323,6 +8837,262 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    public partial class FingerPrint : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string deviceIdField;
+        
+        private FP_Type fP_TypeField;
+        
+        private bool fP_TypeFieldSpecified;
+        
+        private FingerPosition fingerPositionField;
+        
+        private bool fingerPositionFieldSpecified;
+        
+        private string fingerPrintTextField;
+        
+        private bool isDiplomaticField;
+        
+        private bool isDiplomaticFieldSpecified;
+        
+        private bool isSematiOTPUsedField;
+        
+        private bool isSematiOTPUsedFieldSpecified;
+        
+        private int nFIQValueField;
+        
+        private bool nFIQValueFieldSpecified;
+        
+        private string sematiOTPField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string DeviceId {
+            get {
+                return this.deviceIdField;
+            }
+            set {
+                this.deviceIdField = value;
+                this.RaisePropertyChanged("DeviceId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public FP_Type FP_Type {
+            get {
+                return this.fP_TypeField;
+            }
+            set {
+                this.fP_TypeField = value;
+                this.RaisePropertyChanged("FP_Type");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool FP_TypeSpecified {
+            get {
+                return this.fP_TypeFieldSpecified;
+            }
+            set {
+                this.fP_TypeFieldSpecified = value;
+                this.RaisePropertyChanged("FP_TypeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public FingerPosition FingerPosition {
+            get {
+                return this.fingerPositionField;
+            }
+            set {
+                this.fingerPositionField = value;
+                this.RaisePropertyChanged("FingerPosition");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool FingerPositionSpecified {
+            get {
+                return this.fingerPositionFieldSpecified;
+            }
+            set {
+                this.fingerPositionFieldSpecified = value;
+                this.RaisePropertyChanged("FingerPositionSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string FingerPrintText {
+            get {
+                return this.fingerPrintTextField;
+            }
+            set {
+                this.fingerPrintTextField = value;
+                this.RaisePropertyChanged("FingerPrintText");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public bool IsDiplomatic {
+            get {
+                return this.isDiplomaticField;
+            }
+            set {
+                this.isDiplomaticField = value;
+                this.RaisePropertyChanged("IsDiplomatic");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsDiplomaticSpecified {
+            get {
+                return this.isDiplomaticFieldSpecified;
+            }
+            set {
+                this.isDiplomaticFieldSpecified = value;
+                this.RaisePropertyChanged("IsDiplomaticSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public bool IsSematiOTPUsed {
+            get {
+                return this.isSematiOTPUsedField;
+            }
+            set {
+                this.isSematiOTPUsedField = value;
+                this.RaisePropertyChanged("IsSematiOTPUsed");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsSematiOTPUsedSpecified {
+            get {
+                return this.isSematiOTPUsedFieldSpecified;
+            }
+            set {
+                this.isSematiOTPUsedFieldSpecified = value;
+                this.RaisePropertyChanged("IsSematiOTPUsedSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public int NFIQValue {
+            get {
+                return this.nFIQValueField;
+            }
+            set {
+                this.nFIQValueField = value;
+                this.RaisePropertyChanged("NFIQValue");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool NFIQValueSpecified {
+            get {
+                return this.nFIQValueFieldSpecified;
+            }
+            set {
+                this.nFIQValueFieldSpecified = value;
+                this.RaisePropertyChanged("NFIQValueSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
+        public string SematiOTP {
+            get {
+                return this.sematiOTPField;
+            }
+            set {
+                this.sematiOTPField = value;
+                this.RaisePropertyChanged("SematiOTP");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum FP_Type {
+        
+        /// <remarks/>
+        NotSet,
+        
+        /// <remarks/>
+        SecuGen,
+        
+        /// <remarks/>
+        Columbo,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum FingerPosition {
+        
+        /// <remarks/>
+        NotSet,
+        
+        /// <remarks/>
+        Right_Thumb,
+        
+        /// <remarks/>
+        Right_Index,
+        
+        /// <remarks/>
+        Right_Middle,
+        
+        /// <remarks/>
+        Right_Ring,
+        
+        /// <remarks/>
+        Right_Little,
+        
+        /// <remarks/>
+        Left_Thumb,
+        
+        /// <remarks/>
+        Left_Index,
+        
+        /// <remarks/>
+        Left_Middle,
+        
+        /// <remarks/>
+        Left_Ring,
+        
+        /// <remarks/>
+        Left_Little,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     public partial class VerifyCustomerSubscription : object, System.ComponentModel.INotifyPropertyChanged {
         
         private int activationIdField;
@@ -12171,147 +9941,277 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMData" +
-        "Contracts")]
-    public partial class ActivationData : object, System.ComponentModel.INotifyPropertyChanged {
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    public partial class EventParam : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private System.DateTime cancelRequestDateField;
+        private string nameField;
         
-        private bool cancelRequestDateFieldSpecified;
-        
-        private string numberStatusField;
-        
-        private string subscriptionContractField;
-        
-        private System.DateTime subscriptionDateField;
-        
-        private bool subscriptionDateFieldSpecified;
-        
-        private System.DateTime subscriptionRequestDateField;
-        
-        private bool subscriptionRequestDateFieldSpecified;
-        
-        private System.DateTime transferNumberDateField;
-        
-        private bool transferNumberDateFieldSpecified;
+        private string valueField;
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime CancelRequestDate {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Name {
             get {
-                return this.cancelRequestDateField;
+                return this.nameField;
             }
             set {
-                this.cancelRequestDateField = value;
-                this.RaisePropertyChanged("CancelRequestDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool CancelRequestDateSpecified {
-            get {
-                return this.cancelRequestDateFieldSpecified;
-            }
-            set {
-                this.cancelRequestDateFieldSpecified = value;
-                this.RaisePropertyChanged("CancelRequestDateSpecified");
+                this.nameField = value;
+                this.RaisePropertyChanged("Name");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string NumberStatus {
+        public string Value {
             get {
-                return this.numberStatusField;
+                return this.valueField;
             }
             set {
-                this.numberStatusField = value;
-                this.RaisePropertyChanged("NumberStatus");
+                this.valueField = value;
+                this.RaisePropertyChanged("Value");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    public partial class NEPostEventData : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private EventParam[] eventParamField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(IsNullable=true, Order=0)]
+        public EventParam[] EventParam {
+            get {
+                return this.eventParamField;
+            }
+            set {
+                this.eventParamField = value;
+                this.RaisePropertyChanged("EventParam");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects")]
+    public partial class ProvisioningDTO : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string channelField;
+        
+        private string dealerCodeField;
+        
+        private string iMSIField;
+        
+        private string mSISDNField;
+        
+        private string mSPIDField;
+        
+        private string modeField;
+        
+        private SIMPack[] packsField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Channel {
+            get {
+                return this.channelField;
+            }
+            set {
+                this.channelField = value;
+                this.RaisePropertyChanged("Channel");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string DealerCode {
+            get {
+                return this.dealerCodeField;
+            }
+            set {
+                this.dealerCodeField = value;
+                this.RaisePropertyChanged("DealerCode");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public string SubscriptionContract {
+        public string IMSI {
             get {
-                return this.subscriptionContractField;
+                return this.iMSIField;
             }
             set {
-                this.subscriptionContractField = value;
-                this.RaisePropertyChanged("SubscriptionContract");
+                this.iMSIField = value;
+                this.RaisePropertyChanged("IMSI");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public System.DateTime SubscriptionDate {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string MSISDN {
             get {
-                return this.subscriptionDateField;
+                return this.mSISDNField;
             }
             set {
-                this.subscriptionDateField = value;
-                this.RaisePropertyChanged("SubscriptionDate");
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionDateSpecified {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
+        public string MSPID {
             get {
-                return this.subscriptionDateFieldSpecified;
+                return this.mSPIDField;
             }
             set {
-                this.subscriptionDateFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionDateSpecified");
+                this.mSPIDField = value;
+                this.RaisePropertyChanged("MSPID");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public System.DateTime SubscriptionRequestDate {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string Mode {
             get {
-                return this.subscriptionRequestDateField;
+                return this.modeField;
             }
             set {
-                this.subscriptionRequestDateField = value;
-                this.RaisePropertyChanged("SubscriptionRequestDate");
+                this.modeField = value;
+                this.RaisePropertyChanged("Mode");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool SubscriptionRequestDateSpecified {
+        [System.Xml.Serialization.XmlArrayAttribute(IsNullable=true, Order=6)]
+        [System.Xml.Serialization.XmlArrayItemAttribute(Namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" +
+            "")]
+        public SIMPack[] Packs {
             get {
-                return this.subscriptionRequestDateFieldSpecified;
+                return this.packsField;
             }
             set {
-                this.subscriptionRequestDateFieldSpecified = value;
-                this.RaisePropertyChanged("SubscriptionRequestDateSpecified");
+                this.packsField = value;
+                this.RaisePropertyChanged("Packs");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" +
+        "")]
+    public partial class SIMPack : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string imsiField;
+        
+        private string msisdnField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Imsi {
+            get {
+                return this.imsiField;
+            }
+            set {
+                this.imsiField = value;
+                this.RaisePropertyChanged("Imsi");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public System.DateTime TransferNumberDate {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string Msisdn {
             get {
-                return this.transferNumberDateField;
+                return this.msisdnField;
             }
             set {
-                this.transferNumberDateField = value;
-                this.RaisePropertyChanged("TransferNumberDate");
+                this.msisdnField = value;
+                this.RaisePropertyChanged("Msisdn");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects")]
+    public partial class MNPQuarantineStatusRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string idNumberField;
+        
+        private string mSISDNField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string IdNumber {
+            get {
+                return this.idNumberField;
+            }
+            set {
+                this.idNumberField = value;
+                this.RaisePropertyChanged("IdNumber");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool TransferNumberDateSpecified {
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string MSISDN {
             get {
-                return this.transferNumberDateFieldSpecified;
+                return this.mSISDNField;
             }
             set {
-                this.transferNumberDateFieldSpecified = value;
-                this.RaisePropertyChanged("TransferNumberDateSpecified");
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
             }
         }
         
@@ -12419,34 +10319,63 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    public partial class EventParam : object, System.ComponentModel.INotifyPropertyChanged {
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class TerminationReasonModel : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private string nameField;
+        private int idField;
         
-        private string valueField;
+        private bool idFieldSpecified;
+        
+        private string reasonField;
+        
+        private string reasonArField;
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public string Name {
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
             get {
-                return this.nameField;
+                return this.idField;
             }
             set {
-                this.nameField = value;
-                this.RaisePropertyChanged("Name");
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IDSpecified {
+            get {
+                return this.idFieldSpecified;
+            }
+            set {
+                this.idFieldSpecified = value;
+                this.RaisePropertyChanged("IDSpecified");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
-        public string Value {
+        public string Reason {
             get {
-                return this.valueField;
+                return this.reasonField;
             }
             set {
-                this.valueField = value;
-                this.RaisePropertyChanged("Value");
+                this.reasonField = value;
+                this.RaisePropertyChanged("Reason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string ReasonAr {
+            get {
+                return this.reasonArField;
+            }
+            set {
+                this.reasonArField = value;
+                this.RaisePropertyChanged("ReasonAr");
             }
         }
         
@@ -12465,20 +10394,1978 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    public partial class NEPostEventData : object, System.ComponentModel.INotifyPropertyChanged {
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class TerminationResponse : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private EventParam[] eventParamField;
+        private bool isValidField;
+        
+        private bool isValidFieldSpecified;
+        
+        private string responseMessageField;
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(IsNullable=true, Order=0)]
-        public EventParam[] EventParam {
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public bool isValid {
             get {
-                return this.eventParamField;
+                return this.isValidField;
             }
             set {
-                this.eventParamField = value;
-                this.RaisePropertyChanged("EventParam");
+                this.isValidField = value;
+                this.RaisePropertyChanged("isValid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool isValidSpecified {
+            get {
+                return this.isValidFieldSpecified;
+            }
+            set {
+                this.isValidFieldSpecified = value;
+                this.RaisePropertyChanged("isValidSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string responseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                this.responseMessageField = value;
+                this.RaisePropertyChanged("responseMessage");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class OTPResponse : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string referenceNoField;
+        
+        private bool isValidField;
+        
+        private bool isValidFieldSpecified;
+        
+        private string responseMessageField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string ReferenceNo {
+            get {
+                return this.referenceNoField;
+            }
+            set {
+                this.referenceNoField = value;
+                this.RaisePropertyChanged("ReferenceNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public bool isValid {
+            get {
+                return this.isValidField;
+            }
+            set {
+                this.isValidField = value;
+                this.RaisePropertyChanged("isValid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool isValidSpecified {
+            get {
+                return this.isValidFieldSpecified;
+            }
+            set {
+                this.isValidFieldSpecified = value;
+                this.RaisePropertyChanged("isValidSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string responseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                this.responseMessageField = value;
+                this.RaisePropertyChanged("responseMessage");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class TerminationRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string emailField;
+        
+        private FingerPrint fingerprintField;
+        
+        private string idNumberField;
+        
+        private string idTypeField;
+        
+        private string latitudeField;
+        
+        private string locationIdField;
+        
+        private string longitudeField;
+        
+        private string mSISDNField;
+        
+        private string nationalityCodeField;
+        
+        private string oTPField;
+        
+        private string referenceNoField;
+        
+        private string terminationReasonIdField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Email {
+            get {
+                return this.emailField;
+            }
+            set {
+                this.emailField = value;
+                this.RaisePropertyChanged("Email");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public FingerPrint Fingerprint {
+            get {
+                return this.fingerprintField;
+            }
+            set {
+                this.fingerprintField = value;
+                this.RaisePropertyChanged("Fingerprint");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string IdNumber {
+            get {
+                return this.idNumberField;
+            }
+            set {
+                this.idNumberField = value;
+                this.RaisePropertyChanged("IdNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string IdType {
+            get {
+                return this.idTypeField;
+            }
+            set {
+                this.idTypeField = value;
+                this.RaisePropertyChanged("IdType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
+        public string Latitude {
+            get {
+                return this.latitudeField;
+            }
+            set {
+                this.latitudeField = value;
+                this.RaisePropertyChanged("Latitude");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string LocationId {
+            get {
+                return this.locationIdField;
+            }
+            set {
+                this.locationIdField = value;
+                this.RaisePropertyChanged("LocationId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
+        public string Longitude {
+            get {
+                return this.longitudeField;
+            }
+            set {
+                this.longitudeField = value;
+                this.RaisePropertyChanged("Longitude");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
+        public string MSISDN {
+            get {
+                return this.mSISDNField;
+            }
+            set {
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=8)]
+        public string NationalityCode {
+            get {
+                return this.nationalityCodeField;
+            }
+            set {
+                this.nationalityCodeField = value;
+                this.RaisePropertyChanged("NationalityCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=9)]
+        public string OTP {
+            get {
+                return this.oTPField;
+            }
+            set {
+                this.oTPField = value;
+                this.RaisePropertyChanged("OTP");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=10)]
+        public string ReferenceNo {
+            get {
+                return this.referenceNoField;
+            }
+            set {
+                this.referenceNoField = value;
+                this.RaisePropertyChanged("ReferenceNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=11)]
+        public string TerminationReasonId {
+            get {
+                return this.terminationReasonIdField;
+            }
+            set {
+                this.terminationReasonIdField = value;
+                this.RaisePropertyChanged("TerminationReasonId");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class ProductDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string productPriceField;
+        
+        private string serviceDetailsField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string ProductPrice {
+            get {
+                return this.productPriceField;
+            }
+            set {
+                this.productPriceField = value;
+                this.RaisePropertyChanged("ProductPrice");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string ServiceDetails {
+            get {
+                return this.serviceDetailsField;
+            }
+            set {
+                this.serviceDetailsField = value;
+                this.RaisePropertyChanged("ServiceDetails");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class OTPRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string bookingCodeField;
+        
+        private int brandIdField;
+        
+        private bool brandIdFieldSpecified;
+        
+        private string callerNameField;
+        
+        private string dealerCodeField;
+        
+        private bool isPortInActivationField;
+        
+        private bool isPortInActivationFieldSpecified;
+        
+        private string kitCodeField;
+        
+        private string mSISDNField;
+        
+        private string newOwnerIDNumberField;
+        
+        private int oTPTypeField;
+        
+        private bool oTPTypeFieldSpecified;
+        
+        private ProductDetails productDetailsField;
+        
+        private int productIdField;
+        
+        private bool productIdFieldSpecified;
+        
+        private int subscriptionTypeIdField;
+        
+        private bool subscriptionTypeIdFieldSpecified;
+        
+        private TerminationRequest terminationRequestField;
+        
+        private string topupField;
+        
+        private string userEmailField;
+        
+        private string idNumberField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string BookingCode {
+            get {
+                return this.bookingCodeField;
+            }
+            set {
+                this.bookingCodeField = value;
+                this.RaisePropertyChanged("BookingCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public int BrandId {
+            get {
+                return this.brandIdField;
+            }
+            set {
+                this.brandIdField = value;
+                this.RaisePropertyChanged("BrandId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool BrandIdSpecified {
+            get {
+                return this.brandIdFieldSpecified;
+            }
+            set {
+                this.brandIdFieldSpecified = value;
+                this.RaisePropertyChanged("BrandIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string CallerName {
+            get {
+                return this.callerNameField;
+            }
+            set {
+                this.callerNameField = value;
+                this.RaisePropertyChanged("CallerName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string DealerCode {
+            get {
+                return this.dealerCodeField;
+            }
+            set {
+                this.dealerCodeField = value;
+                this.RaisePropertyChanged("DealerCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public bool IsPortInActivation {
+            get {
+                return this.isPortInActivationField;
+            }
+            set {
+                this.isPortInActivationField = value;
+                this.RaisePropertyChanged("IsPortInActivation");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsPortInActivationSpecified {
+            get {
+                return this.isPortInActivationFieldSpecified;
+            }
+            set {
+                this.isPortInActivationFieldSpecified = value;
+                this.RaisePropertyChanged("IsPortInActivationSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string KitCode {
+            get {
+                return this.kitCodeField;
+            }
+            set {
+                this.kitCodeField = value;
+                this.RaisePropertyChanged("KitCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
+        public string MSISDN {
+            get {
+                return this.mSISDNField;
+            }
+            set {
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
+        public string NewOwnerIDNumber {
+            get {
+                return this.newOwnerIDNumberField;
+            }
+            set {
+                this.newOwnerIDNumberField = value;
+                this.RaisePropertyChanged("NewOwnerIDNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public int OTPType {
+            get {
+                return this.oTPTypeField;
+            }
+            set {
+                this.oTPTypeField = value;
+                this.RaisePropertyChanged("OTPType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool OTPTypeSpecified {
+            get {
+                return this.oTPTypeFieldSpecified;
+            }
+            set {
+                this.oTPTypeFieldSpecified = value;
+                this.RaisePropertyChanged("OTPTypeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=9)]
+        public ProductDetails ProductDetails {
+            get {
+                return this.productDetailsField;
+            }
+            set {
+                this.productDetailsField = value;
+                this.RaisePropertyChanged("ProductDetails");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public int ProductId {
+            get {
+                return this.productIdField;
+            }
+            set {
+                this.productIdField = value;
+                this.RaisePropertyChanged("ProductId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool ProductIdSpecified {
+            get {
+                return this.productIdFieldSpecified;
+            }
+            set {
+                this.productIdFieldSpecified = value;
+                this.RaisePropertyChanged("ProductIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
+        public int SubscriptionTypeId {
+            get {
+                return this.subscriptionTypeIdField;
+            }
+            set {
+                this.subscriptionTypeIdField = value;
+                this.RaisePropertyChanged("SubscriptionTypeId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionTypeIdSpecified {
+            get {
+                return this.subscriptionTypeIdFieldSpecified;
+            }
+            set {
+                this.subscriptionTypeIdFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionTypeIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=12)]
+        public TerminationRequest TerminationRequest {
+            get {
+                return this.terminationRequestField;
+            }
+            set {
+                this.terminationRequestField = value;
+                this.RaisePropertyChanged("TerminationRequest");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=13)]
+        public string Topup {
+            get {
+                return this.topupField;
+            }
+            set {
+                this.topupField = value;
+                this.RaisePropertyChanged("Topup");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=14)]
+        public string UserEmail {
+            get {
+                return this.userEmailField;
+            }
+            set {
+                this.userEmailField = value;
+                this.RaisePropertyChanged("UserEmail");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=15)]
+        public string idNumber {
+            get {
+                return this.idNumberField;
+            }
+            set {
+                this.idNumberField = value;
+                this.RaisePropertyChanged("idNumber");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class NumberInfo : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int brandIdField;
+        
+        private bool brandIdFieldSpecified;
+        
+        private string emailField;
+        
+        private string mSISDNField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int BrandId {
+            get {
+                return this.brandIdField;
+            }
+            set {
+                this.brandIdField = value;
+                this.RaisePropertyChanged("BrandId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool BrandIdSpecified {
+            get {
+                return this.brandIdFieldSpecified;
+            }
+            set {
+                this.brandIdFieldSpecified = value;
+                this.RaisePropertyChanged("BrandIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string Email {
+            get {
+                return this.emailField;
+            }
+            set {
+                this.emailField = value;
+                this.RaisePropertyChanged("Email");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string MSISDN {
+            get {
+                return this.mSISDNField;
+            }
+            set {
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class CheckEligibilityServiceByMSISDNRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private EngineLanguage languageField;
+        
+        private bool languageFieldSpecified;
+        
+        private string mSISDNField;
+        
+        private string nobillAccountNumberField;
+        
+        private ActivationSubscriptionType subscriptionTypeField;
+        
+        private bool subscriptionTypeFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public EngineLanguage Language {
+            get {
+                return this.languageField;
+            }
+            set {
+                this.languageField = value;
+                this.RaisePropertyChanged("Language");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool LanguageSpecified {
+            get {
+                return this.languageFieldSpecified;
+            }
+            set {
+                this.languageFieldSpecified = value;
+                this.RaisePropertyChanged("LanguageSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string MSISDN {
+            get {
+                return this.mSISDNField;
+            }
+            set {
+                this.mSISDNField = value;
+                this.RaisePropertyChanged("MSISDN");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string NobillAccountNumber {
+            get {
+                return this.nobillAccountNumberField;
+            }
+            set {
+                this.nobillAccountNumberField = value;
+                this.RaisePropertyChanged("NobillAccountNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public ActivationSubscriptionType SubscriptionType {
+            get {
+                return this.subscriptionTypeField;
+            }
+            set {
+                this.subscriptionTypeField = value;
+                this.RaisePropertyChanged("SubscriptionType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionTypeSpecified {
+            get {
+                return this.subscriptionTypeFieldSpecified;
+            }
+            set {
+                this.subscriptionTypeFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionTypeSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(CheckEligibilityServiceByMSISDNResponse))]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class EligibilityServiceResponse : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private bool isEligibleField;
+        
+        private bool isEligibleFieldSpecified;
+        
+        private string responseCodeField;
+        
+        private string responseMessageField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public bool IsEligible {
+            get {
+                return this.isEligibleField;
+            }
+            set {
+                this.isEligibleField = value;
+                this.RaisePropertyChanged("IsEligible");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsEligibleSpecified {
+            get {
+                return this.isEligibleFieldSpecified;
+            }
+            set {
+                this.isEligibleFieldSpecified = value;
+                this.RaisePropertyChanged("IsEligibleSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string ResponseCode {
+            get {
+                return this.responseCodeField;
+            }
+            set {
+                this.responseCodeField = value;
+                this.RaisePropertyChanged("ResponseCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string ResponseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                this.responseMessageField = value;
+                this.RaisePropertyChanged("ResponseMessage");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class CheckEligibilityServiceByMSISDNResponse : EligibilityServiceResponse {
+        
+        private string cityField;
+        
+        private string cityIDField;
+        
+        private string iDNumberField;
+        
+        private string iDTypeField;
+        
+        private string nationalityField;
+        
+        private string nationalityCodeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string City {
+            get {
+                return this.cityField;
+            }
+            set {
+                this.cityField = value;
+                this.RaisePropertyChanged("City");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string CityID {
+            get {
+                return this.cityIDField;
+            }
+            set {
+                this.cityIDField = value;
+                this.RaisePropertyChanged("CityID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string IDNumber {
+            get {
+                return this.iDNumberField;
+            }
+            set {
+                this.iDNumberField = value;
+                this.RaisePropertyChanged("IDNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string IDType {
+            get {
+                return this.iDTypeField;
+            }
+            set {
+                this.iDTypeField = value;
+                this.RaisePropertyChanged("IDType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
+        public string Nationality {
+            get {
+                return this.nationalityField;
+            }
+            set {
+                this.nationalityField = value;
+                this.RaisePropertyChanged("Nationality");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string NationalityCode {
+            get {
+                return this.nationalityCodeField;
+            }
+            set {
+                this.nationalityCodeField = value;
+                this.RaisePropertyChanged("NationalityCode");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class EligibilityServiceRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int cityIdField;
+        
+        private bool cityIdFieldSpecified;
+        
+        private string iDNumberField;
+        
+        private string iDTypeField;
+        
+        private string nationalityCodeField;
+        
+        private ActivationSubscriptionType subscriptionTypeField;
+        
+        private bool subscriptionTypeFieldSpecified;
+        
+        private string tokenField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int CityId {
+            get {
+                return this.cityIdField;
+            }
+            set {
+                this.cityIdField = value;
+                this.RaisePropertyChanged("CityId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool CityIdSpecified {
+            get {
+                return this.cityIdFieldSpecified;
+            }
+            set {
+                this.cityIdFieldSpecified = value;
+                this.RaisePropertyChanged("CityIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string IDNumber {
+            get {
+                return this.iDNumberField;
+            }
+            set {
+                this.iDNumberField = value;
+                this.RaisePropertyChanged("IDNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string IDType {
+            get {
+                return this.iDTypeField;
+            }
+            set {
+                this.iDTypeField = value;
+                this.RaisePropertyChanged("IDType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string NationalityCode {
+            get {
+                return this.nationalityCodeField;
+            }
+            set {
+                this.nationalityCodeField = value;
+                this.RaisePropertyChanged("NationalityCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public ActivationSubscriptionType SubscriptionType {
+            get {
+                return this.subscriptionTypeField;
+            }
+            set {
+                this.subscriptionTypeField = value;
+                this.RaisePropertyChanged("SubscriptionType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionTypeSpecified {
+            get {
+                return this.subscriptionTypeFieldSpecified;
+            }
+            set {
+                this.subscriptionTypeFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionTypeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string Token {
+            get {
+                return this.tokenField;
+            }
+            set {
+                this.tokenField = value;
+                this.RaisePropertyChanged("Token");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class EsimReservationRequest : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string productCodeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string ProductCode {
+            get {
+                return this.productCodeField;
+            }
+            set {
+                this.productCodeField = value;
+                this.RaisePropertyChanged("ProductCode");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class DealerActivationByCreationDate : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private System.DateTime creationDateField;
+        
+        private bool creationDateFieldSpecified;
+        
+        private string dealerCodeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public System.DateTime CreationDate {
+            get {
+                return this.creationDateField;
+            }
+            set {
+                this.creationDateField = value;
+                this.RaisePropertyChanged("CreationDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool CreationDateSpecified {
+            get {
+                return this.creationDateFieldSpecified;
+            }
+            set {
+                this.creationDateFieldSpecified = value;
+                this.RaisePropertyChanged("CreationDateSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string DealerCode {
+            get {
+                return this.dealerCodeField;
+            }
+            set {
+                this.dealerCodeField = value;
+                this.RaisePropertyChanged("DealerCode");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class VanityRatePlan : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private bool isPrePaidField;
+        
+        private bool isPrePaidFieldSpecified;
+        
+        private int ratePlanIdField;
+        
+        private bool ratePlanIdFieldSpecified;
+        
+        private string ratePlanNameARField;
+        
+        private string ratePlanNameENField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public bool IsPrePaid {
+            get {
+                return this.isPrePaidField;
+            }
+            set {
+                this.isPrePaidField = value;
+                this.RaisePropertyChanged("IsPrePaid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsPrePaidSpecified {
+            get {
+                return this.isPrePaidFieldSpecified;
+            }
+            set {
+                this.isPrePaidFieldSpecified = value;
+                this.RaisePropertyChanged("IsPrePaidSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public int RatePlanId {
+            get {
+                return this.ratePlanIdField;
+            }
+            set {
+                this.ratePlanIdField = value;
+                this.RaisePropertyChanged("RatePlanId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool RatePlanIdSpecified {
+            get {
+                return this.ratePlanIdFieldSpecified;
+            }
+            set {
+                this.ratePlanIdFieldSpecified = value;
+                this.RaisePropertyChanged("RatePlanIdSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string RatePlanNameAR {
+            get {
+                return this.ratePlanNameARField;
+            }
+            set {
+                this.ratePlanNameARField = value;
+                this.RaisePropertyChanged("RatePlanNameAR");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public string RatePlanNameEN {
+            get {
+                return this.ratePlanNameENField;
+            }
+            set {
+                this.ratePlanNameENField = value;
+                this.RaisePropertyChanged("RatePlanNameEN");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    public partial class LoadedSIMDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private decimal initialBalanceField;
+        
+        private bool initialBalanceFieldSpecified;
+        
+        private bool isLoadedSIMField;
+        
+        private bool isLoadedSIMFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public decimal InitialBalance {
+            get {
+                return this.initialBalanceField;
+            }
+            set {
+                this.initialBalanceField = value;
+                this.RaisePropertyChanged("InitialBalance");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool InitialBalanceSpecified {
+            get {
+                return this.initialBalanceFieldSpecified;
+            }
+            set {
+                this.initialBalanceFieldSpecified = value;
+                this.RaisePropertyChanged("InitialBalanceSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public bool IsLoadedSIM {
+            get {
+                return this.isLoadedSIMField;
+            }
+            set {
+                this.isLoadedSIMField = value;
+                this.RaisePropertyChanged("IsLoadedSIM");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsLoadedSIMSpecified {
+            get {
+                return this.isLoadedSIMFieldSpecified;
+            }
+            set {
+                this.isLoadedSIMFieldSpecified = value;
+                this.RaisePropertyChanged("IsLoadedSIMSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Promotion))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Email))]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
+        "ts")]
+    public partial class AbstractFields : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private bool isMandatoryField;
+        
+        private bool isMandatoryFieldSpecified;
+        
+        private bool isVisibleField;
+        
+        private bool isVisibleFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public bool IsMandatory {
+            get {
+                return this.isMandatoryField;
+            }
+            set {
+                this.isMandatoryField = value;
+                this.RaisePropertyChanged("IsMandatory");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsMandatorySpecified {
+            get {
+                return this.isMandatoryFieldSpecified;
+            }
+            set {
+                this.isMandatoryFieldSpecified = value;
+                this.RaisePropertyChanged("IsMandatorySpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public bool IsVisible {
+            get {
+                return this.isVisibleField;
+            }
+            set {
+                this.isVisibleField = value;
+                this.RaisePropertyChanged("IsVisible");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsVisibleSpecified {
+            get {
+                return this.isVisibleFieldSpecified;
+            }
+            set {
+                this.isVisibleFieldSpecified = value;
+                this.RaisePropertyChanged("IsVisibleSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class Promotion : AbstractFields {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class Email : AbstractFields {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class Fields : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private Email emailField;
+        
+        private Promotion promotionField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public Email Email {
+            get {
+                return this.emailField;
+            }
+            set {
+                this.emailField = value;
+                this.RaisePropertyChanged("Email");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public Promotion Promotion {
+            get {
+                return this.promotionField;
+            }
+            set {
+                this.promotionField = value;
+                this.RaisePropertyChanged("Promotion");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(VoucherAddOn))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Topup))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(ProductAddOn))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(None))]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
+        "ts")]
+    public partial class AbstractAddOn : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string descriptionField;
+        
+        private bool isAllowedField;
+        
+        private bool isAllowedFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Description {
+            get {
+                return this.descriptionField;
+            }
+            set {
+                this.descriptionField = value;
+                this.RaisePropertyChanged("Description");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public bool IsAllowed {
+            get {
+                return this.isAllowedField;
+            }
+            set {
+                this.isAllowedField = value;
+                this.RaisePropertyChanged("IsAllowed");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsAllowedSpecified {
+            get {
+                return this.isAllowedFieldSpecified;
+            }
+            set {
+                this.isAllowedFieldSpecified = value;
+                this.RaisePropertyChanged("IsAllowedSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class VoucherAddOn : AbstractAddOn {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class Topup : AbstractAddOn {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class ProductAddOn : AbstractAddOn {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class None : AbstractAddOn {
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    public partial class AddOns : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private None noneField;
+        
+        private ProductAddOn productField;
+        
+        private Topup topupField;
+        
+        private VoucherAddOn voucherField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public None None {
+            get {
+                return this.noneField;
+            }
+            set {
+                this.noneField = value;
+                this.RaisePropertyChanged("None");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public ProductAddOn Product {
+            get {
+                return this.productField;
+            }
+            set {
+                this.productField = value;
+                this.RaisePropertyChanged("Product");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public Topup Topup {
+            get {
+                return this.topupField;
+            }
+            set {
+                this.topupField = value;
+                this.RaisePropertyChanged("Topup");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=3)]
+        public VoucherAddOn Voucher {
+            get {
+                return this.voucherField;
+            }
+            set {
+                this.voucherField = value;
+                this.RaisePropertyChanged("Voucher");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class Subscription : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private AddOns addOnsField;
+        
+        private Fields fieldsField;
+        
+        private bool isDataTypeField;
+        
+        private bool isDataTypeFieldSpecified;
+        
+        private bool isForceRechargeField;
+        
+        private bool isForceRechargeFieldSpecified;
+        
+        private bool isPrepaidField;
+        
+        private bool isPrepaidFieldSpecified;
+        
+        private LoadedSIMDetails loadedSIMDetailsField;
+        
+        private string subscriptionNameField;
+        
+        private int subscriptionTypeIdField;
+        
+        private bool subscriptionTypeIdFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public AddOns AddOns {
+            get {
+                return this.addOnsField;
+            }
+            set {
+                this.addOnsField = value;
+                this.RaisePropertyChanged("AddOns");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public Fields Fields {
+            get {
+                return this.fieldsField;
+            }
+            set {
+                this.fieldsField = value;
+                this.RaisePropertyChanged("Fields");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public bool IsDataType {
+            get {
+                return this.isDataTypeField;
+            }
+            set {
+                this.isDataTypeField = value;
+                this.RaisePropertyChanged("IsDataType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsDataTypeSpecified {
+            get {
+                return this.isDataTypeFieldSpecified;
+            }
+            set {
+                this.isDataTypeFieldSpecified = value;
+                this.RaisePropertyChanged("IsDataTypeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public bool IsForceRecharge {
+            get {
+                return this.isForceRechargeField;
+            }
+            set {
+                this.isForceRechargeField = value;
+                this.RaisePropertyChanged("IsForceRecharge");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsForceRechargeSpecified {
+            get {
+                return this.isForceRechargeFieldSpecified;
+            }
+            set {
+                this.isForceRechargeFieldSpecified = value;
+                this.RaisePropertyChanged("IsForceRechargeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public bool IsPrepaid {
+            get {
+                return this.isPrepaidField;
+            }
+            set {
+                this.isPrepaidField = value;
+                this.RaisePropertyChanged("IsPrepaid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool IsPrepaidSpecified {
+            get {
+                return this.isPrepaidFieldSpecified;
+            }
+            set {
+                this.isPrepaidFieldSpecified = value;
+                this.RaisePropertyChanged("IsPrepaidSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public LoadedSIMDetails LoadedSIMDetails {
+            get {
+                return this.loadedSIMDetailsField;
+            }
+            set {
+                this.loadedSIMDetailsField = value;
+                this.RaisePropertyChanged("LoadedSIMDetails");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
+        public string SubscriptionName {
+            get {
+                return this.subscriptionNameField;
+            }
+            set {
+                this.subscriptionNameField = value;
+                this.RaisePropertyChanged("SubscriptionName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public int SubscriptionTypeId {
+            get {
+                return this.subscriptionTypeIdField;
+            }
+            set {
+                this.subscriptionTypeIdField = value;
+                this.RaisePropertyChanged("SubscriptionTypeId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionTypeIdSpecified {
+            get {
+                return this.subscriptionTypeIdFieldSpecified;
+            }
+            set {
+                this.subscriptionTypeIdFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionTypeIdSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    public partial class DealerRightsDTO : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string codeField;
+        
+        private string nameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public string Code {
+            get {
+                return this.codeField;
+            }
+            set {
+                this.codeField = value;
+                this.RaisePropertyChanged("Code");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string Name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("Name");
             }
         }
         
@@ -13918,6 +13805,9 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         
         /// <remarks/>
         UFC,
+        
+        /// <remarks/>
+        BluTV,
     }
     
     /// <remarks/>
@@ -18176,6 +18066,221 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         }
     }
     
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMData" +
+        "Contracts")]
+    public partial class ActivationData : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int brandIDField;
+        
+        private bool brandIDFieldSpecified;
+        
+        private string cRMAccountNoField;
+        
+        private string cRMCustomerIDField;
+        
+        private System.DateTime cancelRequestDateField;
+        
+        private bool cancelRequestDateFieldSpecified;
+        
+        private string numberStatusField;
+        
+        private string subscriptionContractField;
+        
+        private System.DateTime subscriptionDateField;
+        
+        private bool subscriptionDateFieldSpecified;
+        
+        private System.DateTime subscriptionRequestDateField;
+        
+        private bool subscriptionRequestDateFieldSpecified;
+        
+        private System.DateTime transferNumberDateField;
+        
+        private bool transferNumberDateFieldSpecified;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int BrandID {
+            get {
+                return this.brandIDField;
+            }
+            set {
+                this.brandIDField = value;
+                this.RaisePropertyChanged("BrandID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool BrandIDSpecified {
+            get {
+                return this.brandIDFieldSpecified;
+            }
+            set {
+                this.brandIDFieldSpecified = value;
+                this.RaisePropertyChanged("BrandIDSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public string CRMAccountNo {
+            get {
+                return this.cRMAccountNoField;
+            }
+            set {
+                this.cRMAccountNoField = value;
+                this.RaisePropertyChanged("CRMAccountNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public string CRMCustomerID {
+            get {
+                return this.cRMCustomerIDField;
+            }
+            set {
+                this.cRMCustomerIDField = value;
+                this.RaisePropertyChanged("CRMCustomerID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public System.DateTime CancelRequestDate {
+            get {
+                return this.cancelRequestDateField;
+            }
+            set {
+                this.cancelRequestDateField = value;
+                this.RaisePropertyChanged("CancelRequestDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool CancelRequestDateSpecified {
+            get {
+                return this.cancelRequestDateFieldSpecified;
+            }
+            set {
+                this.cancelRequestDateFieldSpecified = value;
+                this.RaisePropertyChanged("CancelRequestDateSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
+        public string NumberStatus {
+            get {
+                return this.numberStatusField;
+            }
+            set {
+                this.numberStatusField = value;
+                this.RaisePropertyChanged("NumberStatus");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=5)]
+        public string SubscriptionContract {
+            get {
+                return this.subscriptionContractField;
+            }
+            set {
+                this.subscriptionContractField = value;
+                this.RaisePropertyChanged("SubscriptionContract");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public System.DateTime SubscriptionDate {
+            get {
+                return this.subscriptionDateField;
+            }
+            set {
+                this.subscriptionDateField = value;
+                this.RaisePropertyChanged("SubscriptionDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionDateSpecified {
+            get {
+                return this.subscriptionDateFieldSpecified;
+            }
+            set {
+                this.subscriptionDateFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionDateSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public System.DateTime SubscriptionRequestDate {
+            get {
+                return this.subscriptionRequestDateField;
+            }
+            set {
+                this.subscriptionRequestDateField = value;
+                this.RaisePropertyChanged("SubscriptionRequestDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool SubscriptionRequestDateSpecified {
+            get {
+                return this.subscriptionRequestDateFieldSpecified;
+            }
+            set {
+                this.subscriptionRequestDateFieldSpecified = value;
+                this.RaisePropertyChanged("SubscriptionRequestDateSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public System.DateTime TransferNumberDate {
+            get {
+                return this.transferNumberDateField;
+            }
+            set {
+                this.transferNumberDateField = value;
+                this.RaisePropertyChanged("TransferNumberDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool TransferNumberDateSpecified {
+            get {
+                return this.transferNumberDateFieldSpecified;
+            }
+            set {
+                this.transferNumberDateFieldSpecified = value;
+                this.RaisePropertyChanged("TransferNumberDateSpecified");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -18214,6 +18319,42 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetActivationDataForCRMByNobillAccountNo", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetActivationDataForCRMByNobillAccountNoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
+        public string NobillAccountNo;
+        
+        public GetActivationDataForCRMByNobillAccountNoRequest() {
+        }
+        
+        public GetActivationDataForCRMByNobillAccountNoRequest(string NobillAccountNo) {
+            this.NobillAccountNo = NobillAccountNo;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetActivationDataForCRMByNobillAccountNoResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetActivationDataForCRMByNobillAccountNoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
+        public LP.WSC.Micro.UserIdentity.API.ActivationService.ActivationData GetActivationDataForCRMByNobillAccountNoResult;
+        
+        public GetActivationDataForCRMByNobillAccountNoResponse() {
+        }
+        
+        public GetActivationDataForCRMByNobillAccountNoResponse(LP.WSC.Micro.UserIdentity.API.ActivationService.ActivationData GetActivationDataForCRMByNobillAccountNoResult) {
+            this.GetActivationDataForCRMByNobillAccountNoResult = GetActivationDataForCRMByNobillAccountNoResult;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="SelfCareSIMTermination", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
     public partial class SelfCareSIMTerminationRequest {
         
@@ -18244,6 +18385,42 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         
         public SelfCareSIMTerminationResponse1(LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationResponse SelfCareSIMTerminationResult) {
             this.SelfCareSIMTerminationResult = SelfCareSIMTerminationResult;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetIdNumberByIMSI", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetIdNumberByIMSIRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
+        public string IMSI;
+        
+        public GetIdNumberByIMSIRequest() {
+        }
+        
+        public GetIdNumberByIMSIRequest(string IMSI) {
+            this.IMSI = IMSI;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetIdNumberByIMSIResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetIdNumberByIMSIResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
+        public string GetIdNumberByIMSIResult;
+        
+        public GetIdNumberByIMSIResponse() {
+        }
+        
+        public GetIdNumberByIMSIResponse(string GetIdNumberByIMSIResult) {
+            this.GetIdNumberByIMSIResult = GetIdNumberByIMSIResult;
         }
     }
     
@@ -23881,6 +24058,29 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService.GetActivationDataForCRMByNobillAccountNo(LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest request) {
+            return base.Channel.GetActivationDataForCRMByNobillAccountNo(request);
+        }
+        
+        public LP.WSC.Micro.UserIdentity.API.ActivationService.ActivationData GetActivationDataForCRMByNobillAccountNo(string NobillAccountNo) {
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest inValue = new LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest();
+            inValue.NobillAccountNo = NobillAccountNo;
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse retVal = ((LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService)(this)).GetActivationDataForCRMByNobillAccountNo(inValue);
+            return retVal.GetActivationDataForCRMByNobillAccountNoResult;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse> LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService.GetActivationDataForCRMByNobillAccountNoAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest request) {
+            return base.Channel.GetActivationDataForCRMByNobillAccountNoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoResponse> GetActivationDataForCRMByNobillAccountNoAsync(string NobillAccountNo) {
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest inValue = new LP.WSC.Micro.UserIdentity.API.ActivationService.GetActivationDataForCRMByNobillAccountNoRequest();
+            inValue.NobillAccountNo = NobillAccountNo;
+            return ((LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService)(this)).GetActivationDataForCRMByNobillAccountNoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationResponse1 LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService.SelfCareSIMTermination(LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationRequest request) {
             return base.Channel.SelfCareSIMTermination(request);
         }
@@ -23901,6 +24101,29 @@ namespace LP.WSC.Micro.UserIdentity.API.ActivationService {
             LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationRequest inValue = new LP.WSC.Micro.UserIdentity.API.ActivationService.SelfCareSIMTerminationRequest();
             inValue.request = request;
             return ((LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService)(this)).SelfCareSIMTerminationAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService.GetIdNumberByIMSI(LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest request) {
+            return base.Channel.GetIdNumberByIMSI(request);
+        }
+        
+        public string GetIdNumberByIMSI(string IMSI) {
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest inValue = new LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest();
+            inValue.IMSI = IMSI;
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse retVal = ((LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService)(this)).GetIdNumberByIMSI(inValue);
+            return retVal.GetIdNumberByIMSIResult;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse> LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService.GetIdNumberByIMSIAsync(LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest request) {
+            return base.Channel.GetIdNumberByIMSIAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIResponse> GetIdNumberByIMSIAsync(string IMSI) {
+            LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest inValue = new LP.WSC.Micro.UserIdentity.API.ActivationService.GetIdNumberByIMSIRequest();
+            inValue.IMSI = IMSI;
+            return ((LP.WSC.Micro.UserIdentity.API.ActivationService.IActivationService)(this)).GetIdNumberByIMSIAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]

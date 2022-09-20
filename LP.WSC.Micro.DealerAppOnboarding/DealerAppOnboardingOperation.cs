@@ -935,6 +935,86 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             //}
 
         }
+        public simResult ScanSimReplacement(bool IsESIM, string IMSI, string MSISDN)
+        {
+            ActivationService.ValidateSimCardResponse Result = new ActivationService.ValidateSimCardResponse();
+            int ValidateSimCardResponse = 0;
+            simResult SIMResult = new simResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                string strListOfPlanIds;
+                UserSelectedPlan UserPlan = new UserSelectedPlan();
+                Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (UserBookedNumber == null)
+                {
+                    SIMResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return SIMResult;
+                }
+                if (!string.IsNullOrEmpty(IMSI))
+                {
+                    bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
+                    if (IMSIUsed)
+                    {
+                        SIMResult.Response = (new ValidationMsg())[ResponseCode.IMSIUsed].Result;
+                        return SIMResult;
+                    }
+                }
+                List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.BookedNumberID == UserBookedNumber.ID).ToList();
+                usereSimDetails.ForEach(x => x.IsValid = false);
+                db.SaveChanges();
+                if (IsESIM == true && string.IsNullOrWhiteSpace(IMSI))
+                {
+                    ESimDetails eSimDetails = (new ESimDetails
+                    {
+                        RegID = Convert.ToInt32(UserBookedNumber.RegId),
+                        IsValid = true,
+                        IsESIM = IsESIM,
+                        BookedNumberID = UserBookedNumber.ID
+                    });
+                    db.ESimDetails.Add(eSimDetails);
+                    db.SaveChanges();
+
+                }
+                else if (IsESIM == false && !string.IsNullOrEmpty(IMSI))
+                {
+                    ESimDetails eSimDetails = (new ESimDetails
+                    {
+                        RegID = Convert.ToInt32(UserBookedNumber.RegId),
+                        IMSI = IMSI,
+                        IsValid = true,
+                        IsESIM = IsESIM,
+                        BookedNumberID = UserBookedNumber.ID
+                    });
+                    if (ValidateSimCardResponse == 0)
+                    {
+                        db.ESimDetails.Add(eSimDetails);
+                        db.SaveChanges();
+                    }
+                }
+                else if (IsESIM == false && string.IsNullOrEmpty(IMSI))
+                {
+
+                    usereSimDetails.ForEach(x => x.IsValid = false);
+                    db.SaveChanges();
+                }
+
+                if (SIMResult.Response.Code == 0)
+                {
+                    try
+                    {
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserBookedNumber.Registration.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = IsESIM ? "eSIM" : "normal SIM" });
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+
+                    SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+
+            }
+            return SIMResult;
+        }
 
         public booleanResult BlockSIM(string MSISDN, bool block)
         {
@@ -1261,7 +1341,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             booleanResult booleanResultobj = new booleanResult();
             DealerAppOnboarding DealerAppOnboardingObj = new DealerAppOnboarding();
             int responseCode = -1;
-          
+
             booleanResultobj = DealerAppOnboardingObj.RegisterWithoutCRMAccountCreation(email, "", "", contactNumber, productCode, out responseCode);
 
             //CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { emailaddress = email, contactid = "1034", mobilephone = contactNumber });

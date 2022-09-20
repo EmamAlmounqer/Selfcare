@@ -1,0 +1,1264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:tns="http://soap.cas.itgma.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://tempuri.org/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" name="CasEndpointService" targetNamespace="http://soap.cas.itgma.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://tempuri.org/" location="http://cas-seta.apps-preprod.virginkuwait.local/services/ActivationService?wsdl=IActivationService.wsdl" />
+  <wsdl:types />
+  <wsdl:binding name="CasEndpointServiceSoapBinding" type="ns1:IActivationService">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="NotifyFirstActivityEvent">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyFirstActivityEvent" style="document" />
+      <wsdl:input name="NotifyFirstActivityEvent">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyFirstActivityEventResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetailsReport">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDetailsReport" style="document" />
+      <wsdl:input name="GetActivationDetailsReport">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationDetailsReportResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateIDBooking">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateIDBooking" style="document" />
+      <wsdl:input name="ValidateIDBooking">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateIDBookingResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSematiAuthentication">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckSematiAuthentication" style="document" />
+      <wsdl:input name="CheckSematiAuthentication">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckSematiAuthenticationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyVirginVanityNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyVirginVanityNumber" style="document" />
+      <wsdl:input name="VerifyVirginVanityNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyVirginVanityNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareSIMTermination">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SelfCareSIMTermination" style="document" />
+      <wsdl:input name="SelfCareSIMTermination">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SelfCareSIMTerminationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateByIAMToken">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateByIAMToken" style="document" />
+      <wsdl:input name="ActivateByIAMToken">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateByIAMTokenResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllNumbersRealtedByNumberId">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId" style="document" />
+      <wsdl:input name="GetAllNumbersRealtedByNumberId">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAllNumbersRealtedByNumberIdResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVanityActivationRatePlan">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlan" style="document" />
+      <wsdl:input name="GetVanityActivationRatePlan">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVanityActivationRatePlanResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoSIMSwapProvisioning">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/DoSIMSwapProvisioning" style="document" />
+      <wsdl:input name="DoSIMSwapProvisioning">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DoSIMSwapProvisioningResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SIMTermination">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SIMTermination" style="document" />
+      <wsdl:input name="SIMTermination">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SIMTerminationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReSubmitFailedOwnershipChange">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChange" style="document" />
+      <wsdl:input name="ReSubmitFailedOwnershipChange">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReSubmitFailedOwnershipChangeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyActivate">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyActivate" style="document" />
+      <wsdl:input name="NotifyActivate">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyActivateResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoggedInUserClass">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetLoggedInUserClass" style="document" />
+      <wsdl:input name="GetLoggedInUserClass">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetLoggedInUserClassResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGenderList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetGenderList" style="document" />
+      <wsdl:input name="GetGenderList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetGenderListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Activate">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/Activate" style="document" />
+      <wsdl:input name="Activate">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationsByDealerList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationsByDealerList" style="document" />
+      <wsdl:input name="GetActivationsByDealerList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationsByDealerListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResendEsimQR">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ResendEsimQR" style="document" />
+      <wsdl:input name="ResendEsimQR">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ResendEsimQRResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchModernTrade">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SearchModernTrade" style="document" />
+      <wsdl:input name="SearchModernTrade">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SearchModernTradeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNotification">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateNotification" style="document" />
+      <wsdl:input name="UpdateNotification">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateNotificationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceProviders">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetServiceProviders" style="document" />
+      <wsdl:input name="GetServiceProviders">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetServiceProvidersResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerActivationCount">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerActivationCount" style="document" />
+      <wsdl:input name="GetCustomerActivationCount">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerActivationCountResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRMByNobillAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNo" style="document" />
+      <wsdl:input name="GetActivationDataForCRMByNobillAccountNo">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationDataForCRMByNobillAccountNoResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscriptionEX">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateSubscriptionEX" style="document" />
+      <wsdl:input name="TerminateSubscriptionEX">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TerminateSubscriptionEXResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyPapersEvent">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyPapersEvent" style="document" />
+      <wsdl:input name="NotifyPapersEvent">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyPapersEventResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerActivations">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CustomerActivations" style="document" />
+      <wsdl:input name="CustomerActivations">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CustomerActivationsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelCustomerSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CancelCustomerSIM" style="document" />
+      <wsdl:input name="CancelCustomerSIM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CancelCustomerSIMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountBalance">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAccountBalance" style="document" />
+      <wsdl:input name="GetAccountBalance">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountBalanceResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateSubscription" style="document" />
+      <wsdl:input name="TerminateSubscription">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TerminateSubscriptionResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCountryList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCountryList" style="document" />
+      <wsdl:input name="GetCountryList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCountryListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDealerActivationCountForTheMonth">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetDealerActivationCountForTheMonth" style="document" />
+      <wsdl:input name="GetDealerActivationCountForTheMonth">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetDealerActivationCountForTheMonthResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateSIMSTCC">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateSIMSTCC" style="document" />
+      <wsdl:input name="ActivateSIMSTCC">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateSIMSTCCResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssociatedShops">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAssociatedShops" style="document" />
+      <wsdl:input name="GetAssociatedShops">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAssociatedShopsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedIDTypesByIMSI">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI" style="document" />
+      <wsdl:input name="GetAllowedIDTypesByIMSI">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAllowedIDTypesByIMSIResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateMerchant">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateMerchant" style="document" />
+      <wsdl:input name="ActivateMerchant">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateMerchantResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMDPByMSISDN">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSMDPByMSISDN" style="document" />
+      <wsdl:input name="GetSMDPByMSISDN">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSMDPByMSISDNResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionTypeDST">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST" style="document" />
+      <wsdl:input name="ChangeSubscriptionTypeDST">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChangeSubscriptionTypeDSTResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTerminationReasonsList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTerminationReasonsList" style="document" />
+      <wsdl:input name="GetTerminationReasonsList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTerminationReasonsListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOTP">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SendOTP" style="document" />
+      <wsdl:input name="SendOTP">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SendOTPResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDataForCRM" style="document" />
+      <wsdl:input name="GetActivationDataForCRM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationDataForCRMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckEligibilityServiceV2">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckEligibilityServiceV2" style="document" />
+      <wsdl:input name="CheckEligibilityServiceV2">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckEligibilityServiceV2Response">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitProductSelling">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SubmitProductSelling" style="document" />
+      <wsdl:input name="SubmitProductSelling">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubmitProductSellingResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDealerActivationCountForToday">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetDealerActivationCountForToday" style="document" />
+      <wsdl:input name="GetDealerActivationCountForToday">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetDealerActivationCountForTodayResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTopupAmounts">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTopupAmounts" style="document" />
+      <wsdl:input name="GetTopupAmounts">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTopupAmountsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerActivationCountByIdNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumber" style="document" />
+      <wsdl:input name="GetCustomerActivationCountByIdNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerActivationCountByIdNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResubmitRejectedRequest">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ResubmitRejectedRequest" style="document" />
+      <wsdl:input name="ResubmitRejectedRequest">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ResubmitRejectedRequestResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeActivationSubtypeInSemati">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati" style="document" />
+      <wsdl:input name="ChangeActivationSubtypeInSemati">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChangeActivationSubtypeInSematiResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyFirstChargeableEvent">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyFirstChargeableEvent" style="document" />
+      <wsdl:input name="NotifyFirstChargeableEvent">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyFirstChargeableEventResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RollbackActivationByForm">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/RollbackActivationByForm" style="document" />
+      <wsdl:input name="RollbackActivationByForm">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RollbackActivationByFormResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdTypeList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIdTypeList" style="document" />
+      <wsdl:input name="GetIdTypeList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetIdTypeListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCustomerSubscriptions">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckCustomerSubscriptions" style="document" />
+      <wsdl:input name="CheckCustomerSubscriptions">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckCustomerSubscriptionsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RollBackActivation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/RollBackActivation" style="document" />
+      <wsdl:input name="RollBackActivation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RollBackActivationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEmail">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SendEmail" style="document" />
+      <wsdl:input name="SendEmail">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SendEmailResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTotalSIMsCashCollection">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTotalSIMsCashCollection" style="document" />
+      <wsdl:input name="GetTotalSIMsCashCollection">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTotalSIMsCashCollectionResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDailyActivations">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetDailyActivations" style="document" />
+      <wsdl:input name="GetDailyActivations">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetDailyActivationsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCityList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCityList" style="document" />
+      <wsdl:input name="GetCityList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCityListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyCustomerSubscriptions">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions" style="document" />
+      <wsdl:input name="VerifyCustomerSubscriptions">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyCustomerSubscriptionsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogFingerprintNFIQTrials">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials" style="document" />
+      <wsdl:input name="LogFingerprintNFIQTrials">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LogFingerprintNFIQTrialsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableProductsBySubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType" style="document" />
+      <wsdl:input name="GetAvailableProductsBySubscriptionType">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAvailableProductsBySubscriptionTypeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateReplaceSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateReplaceSIM" style="document" />
+      <wsdl:input name="ValidateReplaceSIM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateReplaceSIMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckEligibilityService">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckEligibilityService" style="document" />
+      <wsdl:input name="CheckEligibilityService">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckEligibilityServiceResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationCounters">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationCounters" style="document" />
+      <wsdl:input name="GetActivationCounters">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationCountersResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableProducts">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAvailableProducts" style="document" />
+      <wsdl:input name="GetAvailableProducts">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAvailableProductsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRequestAction">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyRequestAction" style="document" />
+      <wsdl:input name="NotifyRequestAction">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyRequestActionResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitOwnershipChange">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SubmitOwnershipChange" style="document" />
+      <wsdl:input name="SubmitOwnershipChange">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SubmitOwnershipChangeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommissionReport">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCommissionReport" style="document" />
+      <wsdl:input name="GetCommissionReport">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCommissionReportResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerfityChangeSubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType" style="document" />
+      <wsdl:input name="VerfityChangeSubscriptionType">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerfityChangeSubscriptionTypeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFailedOwnerChangeRequest">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest" style="document" />
+      <wsdl:input name="GetFailedOwnerChangeRequest">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetFailedOwnerChangeRequestResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsNumberQuarantined">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsNumberQuarantined" style="document" />
+      <wsdl:input name="IsNumberQuarantined">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsNumberQuarantinedResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOwnershipChange">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyOwnershipChange" style="document" />
+      <wsdl:input name="VerifyOwnershipChange">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyOwnershipChangeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeliveryReport">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/DeliveryReport" style="document" />
+      <wsdl:input name="DeliveryReport">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeliveryReportResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyCustomerId">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyCustomerId" style="document" />
+      <wsdl:input name="VerifyCustomerId">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyCustomerIdResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckActivationStatus">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckActivationStatus" style="document" />
+      <wsdl:input name="CheckActivationStatus">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckActivationStatusResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationGradeSummaryReport">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport" style="document" />
+      <wsdl:input name="GetActivationGradeSummaryReport">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationGradeSummaryReportResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsIdTypeEligibleForAbsher">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher" style="document" />
+      <wsdl:input name="IsIdTypeEligibleForAbsher">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsIdTypeEligibleForAbsherResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSubscriptionType" style="document" />
+      <wsdl:input name="GetSubscriptionType">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionTypeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BookNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/BookNumber" style="document" />
+      <wsdl:input name="BookNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BookNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUpateIdentityMaster">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateUpateIdentityMaster" style="document" />
+      <wsdl:input name="ValidateUpateIdentityMaster">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateUpateIdentityMasterResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerEligibleForDSTOnboarding">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding" style="document" />
+      <wsdl:input name="IsCustomerEligibleForDSTOnboarding">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsCustomerEligibleForDSTOnboardingResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeSubscriptionType" style="document" />
+      <wsdl:input name="ChangeSubscriptionType">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChangeSubscriptionTypeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginToSemati">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/LoginToSemati" style="document" />
+      <wsdl:input name="LoginToSemati">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LoginToSematiResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateVASCOCustomer">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateVASCOCustomer" style="document" />
+      <wsdl:input name="ActivateVASCOCustomer">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateVASCOCustomerResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MobileTrasnfer">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/MobileTrasnfer" style="document" />
+      <wsdl:input name="MobileTrasnfer">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="MobileTrasnferResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNumbers">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAvailableNumbers" style="document" />
+      <wsdl:input name="GetAvailableNumbers">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAvailableNumbersResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsOwnerChanged">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsOwnerChanged" style="document" />
+      <wsdl:input name="IsOwnerChanged">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsOwnerChangedResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVanityTypes">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetVanityTypes" style="document" />
+      <wsdl:input name="GetVanityTypes">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVanityTypesResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscriptionWithDetailedResponse">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse" style="document" />
+      <wsdl:input name="TerminateSubscriptionWithDetailedResponse">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TerminateSubscriptionWithDetailedResponseResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDetails" style="document" />
+      <wsdl:input name="GetActivationDetails">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationDetailsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareReplaceSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SelfCareReplaceSIM" style="document" />
+      <wsdl:input name="SelfCareReplaceSIM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SelfCareReplaceSIMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RollbackOwnershipChange">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/RollbackOwnershipChange" style="document" />
+      <wsdl:input name="RollbackOwnershipChange">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RollbackOwnershipChangeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UmrahBatchActivation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/UmrahBatchActivation" style="document" />
+      <wsdl:input name="UmrahBatchActivation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UmrahBatchActivationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateSimCard">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateSimCard" style="document" />
+      <wsdl:input name="ValidateSimCard">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateSimCardResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyIMSI">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyIMSI" style="document" />
+      <wsdl:input name="VerifyIMSI">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyIMSIResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsActiveCustomer">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsActiveCustomer" style="document" />
+      <wsdl:input name="IsActiveCustomer">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsActiveCustomerResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyMFSusers">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyMFSusers" style="document" />
+      <wsdl:input name="VerifyMFSusers">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyMFSusersResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateCancelPortInRequest">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequest" style="document" />
+      <wsdl:input name="ValidateCancelPortInRequest">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateCancelPortInRequestResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyVirginCustomerId">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerifyVirginCustomerId" style="document" />
+      <wsdl:input name="VerifyVirginCustomerId">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyVirginCustomerIdResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionBrand">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSubscriptionBrand" style="document" />
+      <wsdl:input name="GetSubscriptionBrand">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionBrandResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCity">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateCity" style="document" />
+      <wsdl:input name="UpdateCity">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateCityResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckEligibilityServiceByMSISDN">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN" style="document" />
+      <wsdl:input name="CheckEligibilityServiceByMSISDN">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckEligibilityServiceByMSISDNResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBorderNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetBorderNumber" style="document" />
+      <wsdl:input name="GetBorderNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetBorderNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscriptionUponPortInCancelation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation" style="document" />
+      <wsdl:input name="TerminateSubscriptionUponPortInCancelation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TerminateSubscriptionUponPortInCancelationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNationalityListByIDType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetNationalityListByIDType" style="document" />
+      <wsdl:input name="GetNationalityListByIDType">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetNationalityListByIDTypeResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateGeoLocationTest">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateGeoLocationTest" style="document" />
+      <wsdl:input name="ValidateGeoLocationTest">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateGeoLocationTestResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAccountDetails" style="document" />
+      <wsdl:input name="GetAccountDetails">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountDetailsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionTypeLookups">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSubscriptionTypeLookups" style="document" />
+      <wsdl:input name="GetSubscriptionTypeLookups">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionTypeLookupsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateMSISDNInActivation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateMSISDNInActivation" style="document" />
+      <wsdl:input name="TerminateMSISDNInActivation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TerminateMSISDNInActivationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVirginKitStatus">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetVirginKitStatus" style="document" />
+      <wsdl:input name="GetVirginKitStatus">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVirginKitStatusResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVASCOActivationDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetVASCOActivationDetails" style="document" />
+      <wsdl:input name="GetVASCOActivationDetails">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVASCOActivationDetailsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WriteToLocalFolder">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/WriteToLocalFolder" style="document" />
+      <wsdl:input name="WriteToLocalFolder">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="WriteToLocalFolderResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BatchActivation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/BatchActivation" style="document" />
+      <wsdl:input name="BatchActivation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BatchActivationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfo">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo" style="document" />
+      <wsdl:input name="GetCustomerSubscriptionInfo">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerSubscriptionInfoResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionTypes">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSubscriptionTypes" style="document" />
+      <wsdl:input name="GetSubscriptionTypes">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionTypesResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyChangeOwner">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/NotifyChangeOwner" style="document" />
+      <wsdl:input name="NotifyChangeOwner">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyChangeOwnerResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivations">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivations" style="document" />
+      <wsdl:input name="GetActivations">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoActivationProvisioning">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/DoActivationProvisioning" style="document" />
+      <wsdl:input name="DoActivationProvisioning">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DoActivationProvisioningResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="STCCLoginToSemati">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/STCCLoginToSemati" style="document" />
+      <wsdl:input name="STCCLoginToSemati">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="STCCLoginToSematiResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelBookingNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CancelBookingNumber" style="document" />
+      <wsdl:input name="CancelBookingNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CancelBookingNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsPhysicalFormDelivered">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsPhysicalFormDelivered" style="document" />
+      <wsdl:input name="IsPhysicalFormDelivered">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsPhysicalFormDeliveredResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDateByAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNo" style="document" />
+      <wsdl:input name="GetActivationDateByAccountNo">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationDateByAccountNoResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplaceSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ReplaceSIM" style="document" />
+      <wsdl:input name="ReplaceSIM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplaceSIMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveESIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAndReserveESIM" style="document" />
+      <wsdl:input name="GetAndReserveESIM">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAndReserveESIMResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateCity">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateCity" style="document" />
+      <wsdl:input name="ValidateCity">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateCityResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckProductSellingEligibility">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckProductSellingEligibility" style="document" />
+      <wsdl:input name="CheckProductSellingEligibility">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckProductSellingEligibilityResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEmail">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateEmail" style="document" />
+      <wsdl:input name="UpdateEmail">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateEmailResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateVirginVanityNumber">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateVirginVanityNumber" style="document" />
+      <wsdl:input name="ActivateVirginVanityNumber">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateVirginVanityNumberResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="M2MActivation">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/M2MActivation" style="document" />
+      <wsdl:input name="M2MActivation">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="M2MActivationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationFPESummaryReport">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReport" style="document" />
+      <wsdl:input name="GetActivationFPESummaryReport">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetActivationFPESummaryReportResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateOTP">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateOTP" style="document" />
+      <wsdl:input name="ValidateOTP">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ValidateOTPResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdNumberByIMSI">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIdNumberByIMSI" style="document" />
+      <wsdl:input name="GetIdNumberByIMSI">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetIdNumberByIMSIResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchLogs">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SearchLogs" style="document" />
+      <wsdl:input name="SearchLogs">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SearchLogsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNationalityList">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetNationalityList" style="document" />
+      <wsdl:input name="GetNationalityList">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetNationalityListResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateScannedSim">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/AssociateScannedSim" style="document" />
+      <wsdl:input name="AssociateScannedSim">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AssociateScannedSimResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsIdVerified">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsIdVerified" style="document" />
+      <wsdl:input name="IsIdVerified">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsIdVerifiedResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelPortInRequest">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CancelPortInRequest" style="document" />
+      <wsdl:input name="CancelPortInRequest">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CancelPortInRequestResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CallNotification">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CallNotification" style="document" />
+      <wsdl:input name="CallNotification">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CallNotificationResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateVirgin">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ActivateVirgin" style="document" />
+      <wsdl:input name="ActivateVirgin">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateVirginResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResubmitRejectedRequestVirgin">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirgin" style="document" />
+      <wsdl:input name="ResubmitRejectedRequestVirgin">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ResubmitRejectedRequestVirginResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductsCatalogs">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetProductsCatalogs" style="document" />
+      <wsdl:input name="GetProductsCatalogs">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetProductsCatalogsResponse">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CasEndpointService">
+    <wsdl:port name="CasEndpointPort" binding="tns:CasEndpointServiceSoapBinding">
+      <soap12:address location="http://cas-seta.apps-preprod.virginkuwait.local/services/ActivationService" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
-                        HasLostSIM= hasLostSIM
+                        HasLostSIM = hasLostSIM
                         //IsMNP = number.IsMNP,
                         //IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         //OperatorId = number.OperatorId ?? 0
@@ -1373,18 +1373,23 @@ namespace LP.WSC.Micro.ExternalApisV2
             return AvailableNumbersList;
         }
 
-        public string GetEmailByMsisdin(string MSISDN, out int responseCode)
+        public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN, out int responseCode)
         {
-            string email = "";
+            GetEmailByMsisdinResponse oEmailByMsisdinResponse = new GetEmailByMsisdinResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if (usernumber != null)
+                var usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination|| x.ReservationStatus == (int)ReservationType.commit));
+                if (usernumber != null && usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null)
                 {
-                    email = usernumber.Registration.Email;
+                    oEmailByMsisdinResponse.email = usernumber.FirstOrDefault(x => x.ReservationStatus == 3).Email;
+                    oEmailByMsisdinResponse.UID = usernumber.FirstOrDefault(x => x.ReservationStatus == 3).Registration.AccountNumber;
+                }
+                else if (usernumber != null && usernumber.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.Termination) != null)
+                {
+                    oEmailByMsisdinResponse.UID = usernumber.OrderByDescending(x => x.TerminationTime).FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.Termination).Registration.AccountNumber;
                 }
                 responseCode = 0;
-                return email;
+                return oEmailByMsisdinResponse;
             }
         }
 

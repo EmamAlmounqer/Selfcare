@@ -244,7 +244,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         paidNumber.ServicePaymentId = servicePayment.ID;
                         //Add Payment on the user selected plan table 
                         UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
-                        if (UserPlan != null)
+                        if (UserPlan != null && UserPlan.ServicePaymentId == null)
+                            UserPlan.ServicePayment = servicePayment;
+                        else if (UserPlan != null && UserPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == UserPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
                             UserPlan.ServicePayment = servicePayment;
 
                     }
@@ -760,7 +762,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                 //        {
                 //            responseCode = (int)ResponseCode.ThereIsAPendingPaymentforthisUser;
                 //            return new SubmitFamilyTransactionOnlinePaymentResult();
-                        
+
                 //        }
                 //        else if (payment.StatusID == 4)
                 //        {
@@ -1021,12 +1023,13 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         paidNumber.ServicePaymentId = servicePayment.ID;
                         //Add Payment on the user selected plan table 
                         UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
-                        if (UserPlan != null)
+                        if (UserPlan != null && UserPlan.ServicePaymentId == null)
+                            UserPlan.ServicePayment = servicePayment;
+                        else if (UserPlan != null && UserPlan.ServicePaymentId != null && !(db.ServicePayment.Any(x => x.ID == UserPlan.ServicePaymentId && x.ServiceId == 22 && x.IsServiceDelivered == true && x.IsConfirmed == true)))
                         {
                             UserPlan.ServicePayment = servicePayment;
                             UserPlan.ServicePaymentId = servicePayment.ID;
                         }
-
                     }
                     db.SaveChanges();
 

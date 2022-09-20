@@ -107,6 +107,11 @@ namespace LP.WSC.Micro.SimReplacement.API
                     Results.Response = (new ValidationMsg())[ResponseCode.SimIsNotBlocked].Result;
                     return Results;
                 }
+                else if (code == -6)
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.SIMReplacementRequestIsAlreadyInProgress].Result;
+                    return Results;
+                }
                 else
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -250,7 +255,7 @@ namespace LP.WSC.Micro.SimReplacement.API
             SimReplacement objSimReplacement = new SimReplacement();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-               
+
                 int code;
                 if (MSISDN != null) MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                 result = objSimReplacement.Activation(MSISDN, ClientContext.Instance["Email"], Convert.ToInt32(ClientContext.Instance["RegId"]));

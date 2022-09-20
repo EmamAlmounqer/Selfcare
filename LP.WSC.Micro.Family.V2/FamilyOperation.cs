@@ -953,6 +953,7 @@ namespace LP.WSC.Micro.Family.V2
                                         BookedNumberId = ChildNumber?.ID
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
                                     db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -1000,11 +1001,12 @@ namespace LP.WSC.Micro.Family.V2
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         PromotionIDs = PromotionCodes,
                                         RegId = (int)oCustomerAgeRange.SubRegId,
+                                        BookedNumberId = (int)oCustomerAgeRange.BookedNumberId,
                                         IsProductB = false,
                                         ProductCode = productCode,
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
-
+                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
                                     var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
                                     if (registration != null)
                                         registration.ProductCode = productCode;
