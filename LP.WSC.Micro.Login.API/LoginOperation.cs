@@ -398,19 +398,19 @@ namespace LP.WSC.Micro.Login.API
 
                         //-------------------ADD New Changes for to check if it is a app login -----------------------------
 
-                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
-                        {
-                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
-                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
-                            foreach (string channel in AllowedChannellist)
-                            {
-                                if (channel.ToLower() == _channelID)
-                                {
-                                    user.IsLoggedin = true;
-                                    db.SaveChanges();
-                                }
-                            }
-                        }
+                        //if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        //{
+                        //    string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                        //    List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                        //    foreach (string channel in AllowedChannellist)
+                        //    {
+                        //        if (channel.ToLower() == _channelID)
+                        //        {
+                        //            user.IsLoggedin = true;
+                        //            db.SaveChanges();
+                        //        }
+                        //    }
+                        //}
                         //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
@@ -2023,6 +2023,7 @@ namespace LP.WSC.Micro.Login.API
                     request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddHeader("Virgin-Brand", HttpClientContext.Get("Virgin-Brand"));
                     request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
                     request.AddParameter("Email", Email, ParameterType.QueryString);
                     request.AddParameter("password", "", ParameterType.QueryString);

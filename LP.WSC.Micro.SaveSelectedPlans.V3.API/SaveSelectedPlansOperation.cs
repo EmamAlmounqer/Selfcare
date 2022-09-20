@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
     public class SaveSelectedPlansOperation : OperationBase
     {
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
+
         public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
@@ -692,7 +693,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 {
 
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                                    if (promoCode != null && promoCode.PluginCode != null)
+                                    if (promoCode != null && promoCode.PluginCode != null/* && promoForLater.ExpiryTime > DateTime.Now*/)
                                     {
                                         SubscribtionData subscribtionDetails = null;
                                         DateTime UserActivationDateTime;
@@ -784,6 +785,44 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                         Type = AddPromoresult.PromotionDTO.Type,
                                                         Value = AddPromoresult.PromotionDTO.Value
                                                     });
+                                                    //-------------Send Notification if the referrer exceeds the max number of redeemed promotions---------//
+                                                    try
+                                                    {
+
+                                                        if (promoCode.IsMGM == true && promoCode.BookedNumberId != null)
+                                                        {
+                                                            NotificationEngine notification = new NotificationEngine();
+                                                            string referrerNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == promoCode.BookedNumberId).BookedNumber;
+                                                            if (referrerNumber != null)
+                                                            {
+                                                                List<EventParam> parameterList = new List<EventParam>();
+                                                                parameterList = new List<EventParam>();
+                                                                parameterList.Add(new EventParam() { Name = "MGMCode", Value = promoCode.Code });
+                                                                notification.CallNotification("MGM/ReservePromoForLater", MSISDN, new PostEventData() { EventParam = parameterList }, "Canceled").GetAwaiter().GetResult();
+
+                                                                POPlanServices POclient = new POPlanServices();
+                                                                var currents = POclient.GetRecentMGMReferees(referrerNumber, out resultCode);
+                                                                if (resultCode.ErrorCode == "000" && currents != null && currents.RemainingReferees == 0)
+                                                                {
+                                                                   
+                                                                    parameterList = new List<EventParam>();
+                                                                    parameterList = new List<EventParam>();
+                                                                    parameterList.Add(new EventParam() { Name = "MGMCode", Value = promoCode.Code });
+                                                                    parameterList.Add(new EventParam() { Name = "Message", Value = "max number of referrals has been reached" });
+                                                                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = referrerNumber });
+
+                                                                    notification.CallNotification("MGM/ReachedMaxNumber", referrerNumber, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                                                }
+                                                            }
+
+                                                        }
+                                                    }
+                                                    catch (Exception e)
+                                                    {
+                                                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MGM", "MSISDN=" + MSISDN + ",Message=" + e);
+                                                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                        return response;
+                                                    }
 
                                                     response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                                     return response;

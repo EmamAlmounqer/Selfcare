@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
                             parameterList = new List<EventParam>();
-                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); ;
+                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); 
                             parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
 
                             notification.CallNotification("CreditCard/PayForEsim", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();

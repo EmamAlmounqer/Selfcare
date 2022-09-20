@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.Login.API
 
                                     db.MNPStaging.RemoveRange(db.MNPStaging.Where(x => x.RegId == UserRegistr.ID).ToList());
 
-                                    db.LostSIMsLogs.RemoveRange(db.LostSIMsLogs.Where(x => x.Booked_Numbers.RegId == UserRegistr.ID).ToList());
+                                    //db.LostSIMsLogs.RemoveRange(db.LostSIMsLogs.Where(x => x.Booked_Numbers.RegId == UserRegistr.ID).ToList());
 
                                     db.Booked_Numbers.RemoveRange(db.Booked_Numbers.Where(x => x.RegId == UserRegistr.ID).ToList());
 

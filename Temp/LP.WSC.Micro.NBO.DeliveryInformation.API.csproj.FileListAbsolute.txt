@@ -549,15 +549,10 @@ C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Newtonsoft.Json.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\RestSharp.dll
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\VMSA.Common.dll
-C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCPnet.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll
 C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WebActivatorEx.dll
@@ -940,3 +935,4 @@ C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.Deliver
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.xml
