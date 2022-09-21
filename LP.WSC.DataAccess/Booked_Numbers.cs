@@ -24,6 +24,7 @@ namespace LP.WSC.DataAccess
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
+            this.PromoCode1 = new HashSet<PromoCode>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
         }
@@ -89,7 +90,6 @@ namespace LP.WSC.DataAccess
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual MNP_Details MNP_Details { get; set; }
         public virtual PromoCode PromoCode { get; set; }
-        public virtual Province Province1 { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
@@ -106,6 +106,8 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<LostSIMsLogs> LostSIMsLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPStaging> MNPStaging { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

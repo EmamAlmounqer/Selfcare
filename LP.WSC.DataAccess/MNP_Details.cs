@@ -30,5 +30,7 @@ namespace LP.WSC.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual MNP_Details MNP_Details1 { get; set; }
+        public virtual MNP_Details MNP_Details2 { get; set; }
     }
 }
