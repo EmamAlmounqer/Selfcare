@@ -703,7 +703,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
-
+        [DataMember] public int ExtendedValidity { get; set; }
     }
     [Serializable]
     [DataContract]

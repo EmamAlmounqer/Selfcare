@@ -140,6 +140,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
         [DataMember] public bool IsMetrics { get; set; }
+        [DataMember] public int ExtendedValidity { get; set; }
 
     }
 
