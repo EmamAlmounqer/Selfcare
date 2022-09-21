@@ -2184,14 +2184,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        if (ChangeOwnerHistoryDetails != null)
-                        {
-                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                            {
-                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                            }
-                        }
+                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        //if (ChangeOwnerHistoryDetails != null)
+                        //{
+                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                        //    {
+                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                        //    }
+                        //}
                         //------------------------------------------------------------------------------------------------------------------------
                     }
                     catch(Exception e)
@@ -2338,20 +2338,20 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
 
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt));
-                    }
-                    );
+                    });
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
+                    //},
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
+                    //},
+                    //() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt));
+                    //}
+                    //);
                     Response.ServicesSummary = new List<ServiceSummary>();
                     foreach (UsageHistorySummaryResponse DailyDetails in UsageDailyDetailsRespons)
                     {

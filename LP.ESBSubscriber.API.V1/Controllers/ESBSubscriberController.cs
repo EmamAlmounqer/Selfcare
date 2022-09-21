@@ -47,7 +47,7 @@ namespace LP.ESBSubscriber.API.V1.Controllers
                 //BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
 
                 result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID, /*callbackData,*/ orderNumber, WSCPaymentStatus, /*callbackData,*/ /*DeliveryCount*/ out response);
-                return result;
+             
             }
             catch (Exception ex)
             {

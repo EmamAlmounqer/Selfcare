@@ -147,7 +147,12 @@ namespace LP.WSC.Micro.Ads.v2.API
                         Results.ListOfAds.Add(_listOfAds);
                     }
                 }
+                GetAdS oGetAdS = new GetAdS();
 
+                oGetAdS.UID = 9;
+                oGetAdS.Action = "RedeemPromotion";
+                oGetAdS.Extras = new Dictionary<string, string>();
+                Results.ListOfAds.Add(oGetAdS);
 
             }
 

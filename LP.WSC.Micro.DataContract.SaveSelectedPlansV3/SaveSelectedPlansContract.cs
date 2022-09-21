@@ -82,8 +82,6 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string ChargingType { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-
-
     }
 
     [Serializable]
@@ -273,6 +271,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public bool IsPromoCode { set; get; }
 
         [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public int ExtendedValidity { get; set; }
 
 
     }
