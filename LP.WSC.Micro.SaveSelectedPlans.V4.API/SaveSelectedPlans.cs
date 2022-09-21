@@ -251,19 +251,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                         responseCode = 3;
                         return saveSelectedPlanResponse;
                     }
-                    //if (responseCode == 0)
-                    //{
-                    //    string BookedNumber = string.Empty;
-                    //    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                    //    if (number != null)
-                    //    {
-                    //        BookedNumber = number.BookedNumber;
-                    //        HttpClientContext.Add("BookedNumber", BookedNumber);
-                    //        LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                    //        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = number.Registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                    //    }
-                    //}
-
+                 
 
                     if (bookedNumberId != 0)
                     {

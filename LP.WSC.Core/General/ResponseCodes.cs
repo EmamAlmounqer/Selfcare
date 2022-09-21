@@ -2890,6 +2890,14 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7285")]
         TheSelectedplannotAvailableUnderTheSelectedProduct,
 
+        [Description("The MGM Promo Reached The Max")]
+        [WSCEnumAttribute("-7286")]
+        TheMGMPromoReachedTheMax,
+
+        [Description("Must Be Active Less Than Month Ago")]
+        [WSCEnumAttribute("-7287")]
+        MustBeActiveLessThanMonthAgo,
+
 
     }
 

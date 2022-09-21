@@ -627,6 +627,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             return oAvaliableContentServicesResponse;
                         }
                     }
+
+
                     List<int> serviceIds = new List<int>();
                     if (!string.IsNullOrWhiteSpace(selectedSubscriptionTypeIDs))
                     {
@@ -634,8 +636,11 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result;
-                        return oAvaliableContentServicesResponse;
+                        if (string.IsNullOrEmpty(MSISDN))
+                        {
+                            oAvaliableContentServicesResponse.Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result;
+                            return oAvaliableContentServicesResponse;
+                        }
                     }
 
 
@@ -710,7 +715,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         }
                                     }
 
-                                   
+
                                 }
 
 

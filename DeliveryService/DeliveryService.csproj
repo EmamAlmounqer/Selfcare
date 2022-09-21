@@ -365,9 +365,9 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>64331</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:64331/</IISUrl>
+          <IISUrl>http://localhost/DeliveryService/</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost:64331/</IISAppRootUrl>
+          <IISAppRootUrl>http://localhost/DeliveryService/</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

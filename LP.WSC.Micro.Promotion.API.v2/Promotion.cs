@@ -15,6 +15,8 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -29,6 +31,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         private string Validity = ConfigurationManager.AppSettings.Get("Validity") ?? "30";
+        private int MGMExpiryPeriodInMin = Convert.ToInt32(ConfigurationManager.AppSettings.Get("MGMExpiryPeriodInMin"));
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -137,10 +140,47 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     BookedNumberID = bookednumber?.ID ?? 0,
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
-                                    RegID = regId
+                                    RegID = regId,
+                                    ReservationTime = DateTime.Now,
+                                    ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin)
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();
+                                try
+                                {
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "MGMCode", Value = promocode.Code });
+                                    notification.CallNotification("MGM/ReservePromoForLater", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                }
+
+                                catch (Exception e)
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MGM", "MSISDN=" + MSISDN + ",Message=" + e);
+
+                                }
+                            }
+                            else if (promocode.IsMGM == true && (IfHadpromo.ExpiryTime <= DateTime.Now || IfHadpromo.ExpiryTime == null))
+                            {
+                                IfHadpromo.ReservationTime = DateTime.Now;
+                                IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                                db.SaveChanges();
+
+                                try
+                                {
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "MGMCode", Value = promocode.Code });
+                                    notification.CallNotification("MGM/ReservePromoForLater", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                }
+
+                                catch (Exception e)
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MGM", "MSISDN=" + MSISDN + ",Message=" + e);
+
+                                }
                             }
 
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -320,8 +360,24 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
                                 {
-                                    responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
-                                    return promotion;
+                                    if (promoforlater.ExpiryTime != null && promoforlater.ExpiryTime <= DateTime.Now)
+                                    {
+                                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
+                                        {
+                                            responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                            return promotion;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
+                                        {
+                                            responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                            return promotion;
+                                        }
+
+                                    }
+
                                 }
                             }
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
@@ -396,9 +452,29 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
                                         promotion.Value = "";
                                         promotion.PromotionCategory = "MGM";
-                                        promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        responseCode = ResponseCode.Success;
-                                        return promotion;
+
+                                        using (new OperationContextScope(client.InnerChannel))
+                                        {
+                                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                            promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                                        }
+
+
+
+                                        if (!promotionBenefit.IsApplicable)
+                                        {
+                                            responseCode = ResponseCode.TheMGMPromoReachedTheMax;
+                                            //responseCode = ResponseCode.Success;
+                                            return promotion;
+                                        }
+                                        else
+                                        {
+                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            responseCode = ResponseCode.Success;
+                                            return promotion;
+                                        }
+
+
                                     }
                                     else
                                     {
@@ -409,7 +485,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 else
                                 {
 
-                                    responseCode = ResponseCode.MustBeActiveFromMonthAgo;
+                                    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
                                     return promotion;
                                 }
                             }

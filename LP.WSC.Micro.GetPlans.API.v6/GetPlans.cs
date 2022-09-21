@@ -38,6 +38,10 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool AggregateRoamingVoiceServices = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AggregateRoamingVoiceServices"));
         private bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsKSA"));
         private List<int> ContentServicesId = ConfigurationManager.AppSettings.Get("ContentServicesId").ToIntegerList();
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
+        private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
+
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -556,7 +560,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ExtensionExpiryDate = currents.SuspensionDetails.Extension.EndDate.ToWSCFormat() ?? null,
                                     ExtensionStartDate = currents.SuspensionDetails.Extension.StartDate.ToWSCFormat() ?? null,
                                 };
-                                
+
                             }
                             else
                             {
@@ -599,7 +603,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails = new NextPlansRenewalDetails();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Select(x => x.PackCode).FirstOrDefault();
 
                         foreach (var current in currents.CustomerServices)
@@ -895,7 +899,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
+                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
                                                                                                                                                                                             //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     foreach (var item in currentCharging)
                     {
@@ -906,12 +910,21 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // end of IOT Handling Code 
 
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
+
+                    if (EnableNewPoService)
+                    {
+                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
+                    }
+                    else
+                    {
+                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
+                    }
+
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
                         CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.TotalCost;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.NetCost;
 
 
                     }
@@ -923,8 +936,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
                         CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.TotalCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.MonthlyNetCost;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.NetCost;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
@@ -1737,7 +1750,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 if (ListOfRomingCustomerServices.Count != 0)
                 {
-
+                    string _ServiceStatus = null;
                     orignalUnit = string.Empty;
                     CurrentPlansResponseobj.roaming.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedRoamingPlanList)
@@ -1745,6 +1758,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         foreach (var CustomerService in ListOfRomingCustomerServices)
                         {
+                            _ServiceStatus = CustomerService.ServiceStatus.ToString();
                             var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
 
 
@@ -1829,7 +1843,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             Price = PredefinedPlan.PlanPrice.NetCost,
                             ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                             Services = services,
-                            packagestatus = PackageStatus
+                            packagestatus = PackageStatus,
+                            ServiceStatus = _ServiceStatus
 
                         };
                         RoamingPacks.Add(RoamingPack);
@@ -1843,7 +1858,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 if (ListOfInternationalCustomerServices.Count != 0)
                 {
-
+                    string _ServiceStatus = null;
                     orignalUnit = string.Empty;
                     CurrentPlansResponseobj.international.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedInternationalPlanList)
@@ -1851,6 +1866,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         foreach (var CustomerService in ListOfInternationalCustomerServices)
                         {
+                            _ServiceStatus = CustomerService.ServiceStatus.ToString();
                             var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
 
 
@@ -1921,7 +1937,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Price = PredefinedPlan.PlanPrice.NetCost,
                                     ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                                     Services = services,
-                                    packagestatus = PackageStatus
+                                    packagestatus = PackageStatus,
+                                    ServiceStatus= _ServiceStatus
 
                                 };
                                 InternationalPacks.Add(InternationalPack);
@@ -2109,14 +2126,14 @@ namespace LP.WSC.Micro.GetPlans.API
                 POPlanServices POclient = new POPlanServices();
                 var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
 
-                string _simType = "both";
-                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
-                if (eligiblityrules != null)
-                {
-                    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
-                    if (_simType == "ESim,physicalSim")
-                        _simType = "both";
-                }
+                //string _simType = "both";
+                //var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                //if (eligiblityrules != null)
+                //{
+                //    _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                //    if (_simType == "ESim,physicalSim")
+                //        _simType = "both";
+                //}
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -2130,7 +2147,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                            if (IsKuwait)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         }
                         //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }
@@ -2144,7 +2164,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                            if (IsKuwait)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         }
                         //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
@@ -2270,7 +2293,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             purchasablePlan.Commitment = 1;
                             purchasablePlan.isEligible = service.IsEnabled;
-                            purchasablePlan.simType = _simType;
+                            //purchasablePlan.simType = _simType;
 
                             plans.Add(purchasablePlan);
                         }
@@ -2285,7 +2308,68 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<OfferListOb> OffersList = new List<OfferListOb>();
+                        if (EnablePreProdOffers)
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                            //foreach (var Offer in DBOffer)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
+
+                            //foreach (var Offer in DBOffer_preprod)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
+
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+
+
+
+
                         List<PromoCode> BTLList = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
@@ -2295,7 +2379,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             foreach (var offre in ApplayedOffer)
                             {
                                 PromotionRequest PoPromo = new PromotionRequest();
-                                var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
+                                var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
                                 Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
                                 if (Offerdetails != null)
                                 {
@@ -2344,7 +2428,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost,simType = _simType };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost/*, simType = _simType*/ };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
@@ -2532,7 +2616,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (group.Any(x => x.PackCode != null))
                     {
                         List<int> serviceid;
-                        serviceid = group.Select(x => x.CurrentServiceID ).ToList();
+                        serviceid = group.Select(x => x.CurrentServiceID).ToList();
 
                         PredefinedPlanService = client1.GetPredefinedPlans(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ChannelID = 0, ServiceIds = serviceid, PackageTypeID = 7 }, out resultCode);
                     }

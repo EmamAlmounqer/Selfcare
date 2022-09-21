@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.Offers.Api
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string DefaultPromo = System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+
         public OffersListResponse OffersList(string MSISDN)
         {
             bool isApplied = false;
@@ -30,7 +32,7 @@ namespace LP.WSC.Micro.Offers.Api
             Booked_Numbers NumbersDetails = null;
             //CustomersOffers ApplayedOffer = null;
             List<CustomersOffers> lstApplayedOffer = new List<CustomersOffers>();
-            ESimDetails SimType;
+            ESimDetails SimType = new ESimDetails();
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
             string ListOffPAYGPlan = "2,1";
@@ -66,13 +68,70 @@ namespace LP.WSC.Micro.Offers.Api
                         lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
                     }
 
+                    List<OfferListOb> OffersList = new List<OfferListOb>();
+                    if (EnablePreProdOffers)
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
-                    List<OffersDetail> OffersList = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+
+                        //foreach (var Offer in DBOffer_preprod)
+                        //{
+                        //    OfferListOb ObOffer = new OfferListOb()
+                        //    {
+                        //        Id = Offer.Id,
+                        //        PromotionId = Offer.PromotionId,
+                        //        PluginCode = Offer.PluginCode,
+                        //        OfferType = Offer.OfferType,
+                        //        NavigationKey = Offer.NavigationKey,
+                        //        PreRequisite = Offer.PreRequisite,
+                        //        GroupName = Offer.GroupName,
+                        //        IsAdvertising = Offer.IsAdvertising
+                        //    };
+                        //    OffersList.Add(ObOffer);
+                        //}
+
+                    }
+                    else
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+                    }
+
                     Registration AccountDetails = db.Registration.FirstOrDefault(x => x.ID == RegID);
 
 
                     //Esim ESIM_DOUBLE_DATA Data  check
-                    if (OffersList.Any(x => x.PreRequisite == "ESIM"))
+                    if (OffersList.Any(x => x.PreRequisite == "Esim"))
                     {
 
 
@@ -93,14 +152,14 @@ namespace LP.WSC.Micro.Offers.Api
                                 if (resultCode.ErrorCode == "000")
                                 {
                                     if (currents.CustomerServices.Any(y => y.FreePlanSubscription != null))
-                                        PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription?.PluginCode == OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode);
+                                        PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription?.PluginCode == OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode);
                                 }
 
                             }
                         }
                         else
                         {
-                            //lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
+
                             SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true);
 
                             UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
@@ -146,7 +205,7 @@ namespace LP.WSC.Micro.Offers.Api
                             bool _IsApplied = false;
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                int? Promo = OffersList.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA" && x.PromotionId == 24).PromotionId;
+                                int? Promo = OffersList.FirstOrDefault(x => x.PreRequisite == "Esim").PromotionId;
 
                                 if (lstApplayedOffer.Where(x => x.PromotionId == Promo) != null && lstApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {
@@ -159,34 +218,34 @@ namespace LP.WSC.Micro.Offers.Api
                             }
                             if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email))
                             {
+                                if (NumbersDetails != null && NumbersDetails.BookingStatus == 0)
+                                    MSISDN = null;
                                 promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
+                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
                                 }
 
-
-
-                                if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                 {
 
                                     Response.Offers = new List<Offer>()
                                 {
                                 new Offer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
-                                    OfferType=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
+                                    PromotionId=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PluginCode,
+                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan.Unit,
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable=true,
-                                    GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
+                                    GroupName=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").GroupName,
                                     PromoCode=null,
-                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
+                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").IsAdvertising??false,
                                     PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??90,
 
 
@@ -210,31 +269,35 @@ namespace LP.WSC.Micro.Offers.Api
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
+                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
                                 }
-                                if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                if (promotionBenefit != null && (promotionBenefit.IsAllowed == true ))
                                 {
 
                                     Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
-                                    OfferType=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
+                                    PromotionId=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PluginCode,
+                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan.Unit,
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable=true,
-                                    GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
+                                    GroupName=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").GroupName,
                                     PromoCode=null,
-                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
+                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").IsAdvertising??false,
                                     PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
 
                                 }
                             };
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
+                                else if((serviceIds.Count()>1  || (SimType!=null && SimType.IMSI!=null && SimType.IsValid)) && promotionBenefit.IsAllowed == false)
+                                {
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
                                 else
@@ -243,19 +306,19 @@ namespace LP.WSC.Micro.Offers.Api
                                 {
                                     new Offer()
                                     {
-                                        PromotionId = OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() + '_' + OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                        NavigationKey =OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
-                                        OfferType =OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
-                                        Name = "eSim Double Plan",
-                                        Unit = "BYTES",
+                                        PromotionId = OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PromotionId.ToString() + '_' + OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PluginCode,
+                                        NavigationKey =OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").NavigationKey,
+                                        OfferType =OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").OfferType,
+                                        Name = null,
+                                        Unit = "",
                                         Value = 0,
                                         IsApplied = _IsApplied,//SimType?.IsESIM ?? false,
-                                        IsEligible = false,
-                                        IsOfferRemovable=true,
-                                        GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
+                                        IsEligible = true,
+                                        IsOfferRemovable =true,
+                                        GroupName=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").GroupName,
                                         PromoCode=null,
-                                        IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                        PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
+                                        IsAdvertising=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").IsAdvertising??false,
+                                        PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??90,
 
 
                                     }
@@ -271,28 +334,28 @@ namespace LP.WSC.Micro.Offers.Api
                                     using (new OperationContextScope(client.InnerChannel))
                                     {
                                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                        promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
+                                        promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
                                     }
-                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                    if (promotionBenefit != null && (promotionBenefit.IsApplicable == true || promotionBenefit.IsAllowed == true))
                                     {
 
                                         Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
-                                    OfferType=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
+                                    PromotionId=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PluginCode,
+                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit="",//promotionBenefit.FreePlan.Unit,
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
                                      IsOfferRemovable=true,
-                                     GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
+                                     GroupName=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").GroupName,
                                     PromoCode=null,
-                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
+                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").IsAdvertising??false,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??90,
 
                                 }
                             };
@@ -304,19 +367,19 @@ namespace LP.WSC.Micro.Offers.Api
                             {
                                 new Offer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").PluginCode,
-                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").NavigationKey,
-                                    OfferType=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").OfferType,
+                                    PromotionId=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").PluginCode,
+                                    NavigationKey=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").NavigationKey,
+                                    OfferType=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").OfferType,
                                     Name=promotionBenefit.Name,
                                     Unit=null,
                                     Value=0,
                                     IsApplied=SimType?.IsESIM??false,
                                     IsEligible=false,
                                      IsOfferRemovable=true,
-                                       GroupName=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").GroupName,
+                                       GroupName=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").GroupName,
                                     PromoCode=null,
-                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.OfferType == "ESIM_DOUBLE_DATA").IsAdvertising??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??30,
+                                    IsAdvertising=OffersList.FirstOrDefault(y =>  y.PreRequisite == "Esim").IsAdvertising??false,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.PromotionDuration??90,
 
                                 }
                             };
@@ -343,7 +406,7 @@ namespace LP.WSC.Micro.Offers.Api
                     if (OffersList.Any(x => x.OfferType != "ESIM_DOUBLE_DATA"))
                     {
                         bool _IsApplied = false;
-                        OffersList.Remove(OffersList.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA"));
+                        OffersList.Remove(OffersList.FirstOrDefault(x => x.PreRequisite == "Esim"));
                         LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit oPromotionDetails = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
                         foreach (var Offer in OffersList)
                         {
@@ -397,7 +460,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount") /*|| (NumbersDetails != null && NumbersDetails.BookingStatus != 1)*/))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount")))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -418,8 +481,11 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.Value = 0;
                                 oNewOffer.NavigationKey = "";
                                 oNewOffer.IsApplied = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : _IsApplied;
+                                if (Offer.PreRequisite != null && Offer.PreRequisite.ToLower() == "esim" && SimType != null && SimType.IsValid == true && SimType.IMSI != null)
+                                    oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : false;
+                                else
+                                    oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
 
-                                oNewOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
                                 oNewOffer.OfferType = Offer.OfferType;
                                 oNewOffer.IsOfferRemovable = Offer.IsAdvertising ?? true;
                                 oNewOffer.GroupName = Offer.GroupName;
@@ -525,7 +591,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsApplied = _IsApplied;
 
                                 oNewOffer.IsEligible = true;
-                                oNewOffer.OfferType = promoDetails.PromoType.TypeDescription;
+                                oNewOffer.OfferType = null;//promoDetails.PromoType.TypeDescription;
                                 oNewOffer.IsOfferRemovable = false;
                                 oNewOffer.GroupName = null;
                                 if (promoDetails.PromoID == 29)
@@ -630,7 +696,64 @@ namespace LP.WSC.Micro.Offers.Api
 
                         if (oBooked_Numbers != null)
                         {
-                            List<OffersDetail> offersList = db.OffersDetail.ToList();
+                            List<OfferListOb> OffersList = new List<OfferListOb>();
+                            if (EnablePreProdOffers)
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                                //foreach (var Offer in DBOffer_preprod)
+                                //{
+                                //    OfferListOb ObOffer = new OfferListOb()
+                                //    {
+                                //        Id = Offer.Id,
+                                //        PromotionId = Offer.PromotionId,
+                                //        PluginCode = Offer.PluginCode,
+                                //        OfferType = Offer.OfferType,
+                                //        NavigationKey = Offer.NavigationKey,
+                                //        PreRequisite = Offer.PreRequisite,
+                                //        GroupName = Offer.GroupName,
+                                //        IsAdvertising = Offer.IsAdvertising
+                                //    };
+                                //    OffersList.Add(ObOffer);
+                                //}
+
+                            }
+                            else
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+                            }
 
                             foreach (string promo in PromosList)
                             {
@@ -643,7 +766,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 }
                                 int nPromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                 CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID && x.PromotionId == nPromotionId);
-                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == nPromotionId);
+                                OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == nPromotionId);
                                 if (SelectedOffers != null && offer != null)
                                 {
 
@@ -698,7 +821,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                                if (offer != null && offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                                if (offer != null && offer.PreRequisite != null && offer.PreRequisite.ToLower() == "esim")
                                 {
                                     oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
                                     if (oESimDetails != null)
@@ -751,7 +874,64 @@ namespace LP.WSC.Micro.Offers.Api
                     else
                     {
 
-                        List<OffersDetail> offersList = db.OffersDetail.ToList();
+                        List<OfferListOb> OffersList = new List<OfferListOb>();
+                        if (EnablePreProdOffers)
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+
+                            //foreach (var Offer in DBOffer_preprod)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
+
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
                         List<CustomersOffers> SelectedOffers = db.CustomersOffers.Where(x => x.RegId == nRegID).ToList();
                         foreach (string promo in PromosList)
                         {
@@ -765,7 +945,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                            OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                            OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
                             if (SelectedOffers != null && offer != null)
                             {
 
@@ -819,7 +999,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 return Response;
                             }
 
-                            if (offer != null && offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                            if (offer != null && offer.PreRequisite != null && offer.PreRequisite.ToLower() == "esim")
                             {
                                 oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == nRegID && x.IsValid == true);
                                 if (oESimDetails == null)
@@ -888,9 +1068,66 @@ namespace LP.WSC.Micro.Offers.Api
 
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<OffersDetail> offerDetails = db.OffersDetail.ToList();
+                    List<OfferListOb> OffersList = new List<OfferListOb>();
+                    if (EnablePreProdOffers)
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                       // List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+
+                        //foreach (var Offer in DBOffer_preprod)
+                        //{
+                        //    OfferListOb ObOffer = new OfferListOb()
+                        //    {
+                        //        Id = Offer.Id,
+                        //        PromotionId = Offer.PromotionId,
+                        //        PluginCode = Offer.PluginCode,
+                        //        OfferType = Offer.OfferType,
+                        //        NavigationKey = Offer.NavigationKey,
+                        //        PreRequisite = Offer.PreRequisite,
+                        //        GroupName = Offer.GroupName,
+                        //        IsAdvertising = Offer.IsAdvertising
+                        //    };
+                        //    OffersList.Add(ObOffer);
+                        //}
+
+                    }
+                    else
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+                    }
                     List<PromoCode> BTLPromotiones = db.PromoCode.ToList();
-                    OffersDetail SelectedOffer = new OffersDetail();
+                    OfferListOb SelectedOffer = new OfferListOb();
                     if (MSISDN != null)
                     {
                         foreach (string Promo in PromosList)
@@ -912,13 +1149,13 @@ namespace LP.WSC.Micro.Offers.Api
                                 CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID);
                                 ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
                                 if (OffersDetails != null)
-                                    SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
-                                if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                                    SelectedOffer = OffersList.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite.ToLower() == "esim")
                                 {
                                     if (oESimDetails.IsESIM == true)
                                     {
                                         oESimDetails.IsValid = false;
-                                        if (OffersDetails != null )
+                                        if (OffersDetails != null)
                                         {
                                             db.CustomersOffers.Remove(OffersDetails);
                                         }
@@ -994,14 +1231,14 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                             if (OffersDetails != null && OffersDetails.PromotionId != null && OffersDetails.PromotionId != 0)
-                                SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                SelectedOffer = OffersList.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
 
-                            if (oESimDetails != null && OffersDetails != null && SelectedOffer != null && SelectedOffer.PreRequisite == "Esim")
+                            if (oESimDetails != null && OffersDetails != null && SelectedOffer != null && SelectedOffer.PreRequisite.ToLower() == "esim")
                             {
                                 if (oESimDetails.IsESIM == true)
                                 {
                                     oESimDetails.IsValid = false;
-                                    if (OffersDetails != null )
+                                    if (OffersDetails != null)
                                     {
                                         db.CustomersOffers.Remove(OffersDetails);
                                     }

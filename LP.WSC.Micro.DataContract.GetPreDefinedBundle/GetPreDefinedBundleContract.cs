@@ -88,6 +88,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PreDefinedPlan> Plan { set; get; }
+
+      
         //[DataMember]
         //public List<PackagePromotion> Promotions { get; set; }
     }
@@ -128,6 +130,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public decimal MonthlyNetCost { get; set; }
         [DataMember]
         public string simType { get; set; }
+       
 
     }
 
@@ -167,6 +170,30 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     {
         public string Type { set; get; }
         public double Size { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class OfferListOb
+    {
+
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public int PromotionId { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public string OfferType { get; set; }
+        [DataMember]
+        public string NavigationKey { get; set; }
+        [DataMember]
+        public string PreRequisite { get; set; }
+        [DataMember]
+        public string GroupName { get; set; }
+        [DataMember]
+        public Nullable<bool> IsAdvertising { get; set; }
     }
 
 }

@@ -78,4 +78,27 @@ namespace LP.WSC.Micro.DataContract.Offers
     {
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class OfferListOb 
+    {
+
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public int PromotionId { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public string OfferType { get; set; }
+        [DataMember]
+        public string NavigationKey { get; set; }
+        [DataMember]
+        public string PreRequisite { get; set; }
+        [DataMember]
+        public string GroupName { get; set; }
+        [DataMember]
+        public Nullable<bool> IsAdvertising { get; set; }
+    }
 }
