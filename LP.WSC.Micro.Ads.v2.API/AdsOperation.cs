@@ -10,6 +10,10 @@ using LP.WSC.Micro.DataContract.Promotion;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System.Configuration;
+using LP.WSC.Core.POPlanServices;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using LP.WSC.Micro.Ads.v2.API.PromotionService;
 
 namespace LP.WSC.Micro.Ads.v2.API
 {
@@ -74,7 +78,7 @@ namespace LP.WSC.Micro.Ads.v2.API
         {
             int RegId = 0;
             GetListOfAdSResponse Results = new GetListOfAdSResponse();
-            
+
             try { RegId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
             catch
             {
@@ -105,12 +109,29 @@ namespace LP.WSC.Micro.Ads.v2.API
 
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
                 List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
+
+                var productCode = GetProductCodeByRegId(RegId);
+
+                LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit promotion = new LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit();
+                PromotionServiceClient client = new PromotionServiceClient();
+
                 Results.ListOfAds = new List<GetAdS>();
                 Dictionary<string, string> Params;
                 if (ads != null && ads.Count >= 1)
                 {
                     foreach (PromotionalAds ad in ads)
                     {
+                        if (ad.PromotionId != null)
+                        {
+                            using (new OperationContextScope(client.InnerChannel))
+                            {
+                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                            }
+                            if (promotion == null || (promotion != null && !promotion.IsAllowed))
+                                continue;
+                        }
+
                         Params = new Dictionary<string, string>();
                         foreach (ProAdsParams Param in ad.ProAdsParams)
                         {
@@ -134,6 +155,17 @@ namespace LP.WSC.Micro.Ads.v2.API
 
             return Results;
 
+        }
+        public int GetProductCodeByRegId(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (registration != null && registration.ProductCode != null)
+                    return Convert.ToInt32(registration.ProductCode);
+                else
+                    return 1;
+            }
         }
     }
 }
