@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="61">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="54">
         <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="33.75" PointY="27.75" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="34.75" PointY="12.75" />
         <EntityTypeShape EntityType="WSCModel.CVMFeedsJobMoniter" Width="1.5" PointX="16.75" PointY="6.75" />
@@ -387,6 +387,7 @@
         <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" />
         <AssociationConnector Association="WSCModel.FK_Verification_Registration" />
         <AssociationConnector Association="WSCModel.FK_VerifyEmail_Registration" />
+        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.375" PointY="18.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

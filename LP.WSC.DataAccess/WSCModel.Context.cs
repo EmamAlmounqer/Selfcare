@@ -240,5 +240,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
         public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
         public virtual DbSet<Registration> Registration { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
     }
 }

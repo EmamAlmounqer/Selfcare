@@ -26,10 +26,16 @@ namespace LP.Micro.RewardEngine
         public Nullable<int> PromoID { get; set; }
         public string PluginCode { get; set; }
         public Nullable<decimal> RewardChance { get; set; }
+        public string ExternalRewardLink { get; set; }
+        public string ExtraData { get; set; }
+        public Nullable<int> TypeId { get; set; }
+        public string ExternalUserName { get; set; }
+        public string ExternalPassword { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RewardChance> RewardChances { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RewardHistory> RewardHistories { get; set; }
+        public virtual RewardTypeLookup RewardTypeLookup { get; set; }
     }
 }
