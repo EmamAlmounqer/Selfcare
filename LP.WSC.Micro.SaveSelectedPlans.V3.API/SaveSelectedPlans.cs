@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
                             foreach (var Offer in DBOffer)
                             {
@@ -336,21 +336,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 OffersList.Add(ObOffer);
                             }
 
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
+                            //foreach (var Offer in DBOffer_preprod)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
 
                         }
                         else
@@ -525,7 +525,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         }
                                         else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
                                         {
-                                           
+
                                             var PromoDetails = OffersList.FirstOrDefault(x => x.PromotionId == ApplayedOffer.FirstOrDefault().PromotionId);
                                             if (PromoDetails != null)
                                             {
@@ -573,17 +573,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             }
 
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
-                            if (PromoForLater != null )
+                            if (PromoForLater != null)
                             {
                                 List<int> serviceId = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
-                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
-                                if (responseResult.ErrorCode == "000" && !result.PlanPromotions.Any(x=>x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode))
-                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
-                                else
+                                using (PromotionService.PromotionServiceClient proClient = new PromotionService.PromotionServiceClient())
                                 {
-                                    result.PlanPromotions.First(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode).IsPromoCode = true;
+                                    int[] ArServicesList = serviceId.ToArray();
+
+                                    LP.WSC.Micro.SaveSelectedPlans.API.PromotionService.PromotionBenefit benefit = proClient.EvaluatePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, ArServicesList, null);
+                                    if (benefit!=null&& benefit.IsApplicable && !result.PlanPromotions.Any(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode))
+                                    {
+                                        if (benefit.PromotionDTO != null)
+                                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                                        else
+                                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = "FreePlan", Value = null, PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                                    }
+
+                                    //else
+                                    //{
+                                    //    result.PlanPromotions.First(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode).IsPromoCode = true;
+                                    //}
                                 }
 
                             }

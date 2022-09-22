@@ -183,15 +183,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID);
 
-                    if (PromoDetails.IsMGM == true && UserPromoDetails.ReservationTime != null)
-                    {
-                        if (UserPromoDetails.ExpiryTime <= DateTime.Now)
-                        {
-                            Result.PromoCode = string.Empty;
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                    }
+                    //if (PromoDetails.IsMGM == true && UserPromoDetails.ReservationTime != null)
+                    //{
+                    //    if (UserPromoDetails.ExpiryTime <= DateTime.Now)
+                    //    {
+                    //        Result.PromoCode = string.Empty;
+                    //        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //        return Result;
+                    //    }
+                    //}
                 }
 
                 else
@@ -282,8 +282,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         };
                         if (PromoDetails != null && PromoDetails.IsMGM == true)
                         {
-                            UserPromoDetails.ReservationTime = DateTime.Now;
-                            UserPromoDetails.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                            //UserPromoDetails.ReservationTime = DateTime.Now;
+                            //UserPromoDetails.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
 
                             try
                             {
@@ -313,8 +313,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         IfHadpromo.IsReserved = true;
                         if (PromoDetails != null && PromoDetails.IsMGM == true)
                         {
-                            IfHadpromo.ReservationTime = DateTime.Now;
-                            IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                            //IfHadpromo.ReservationTime = DateTime.Now;
+                            //IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
                             try
                             {
                                 NotificationEngine notification = new NotificationEngine();

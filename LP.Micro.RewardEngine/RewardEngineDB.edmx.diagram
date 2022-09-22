@@ -10,6 +10,8 @@
         <EntityTypeShape EntityType="RewardEngineModel.RewardSlice" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
         <AssociationConnector Association="RewardEngineModel.FK_RewardChances_RewardSlices" ManuallyRouted="false" />
         <AssociationConnector Association="RewardEngineModel.FK_RewardHistory_RewardHistory" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="RewardEngineModel.RewardTypeLookup" Width="1.5" PointX="5.375" PointY="0.75" />
+        <AssociationConnector Association="RewardEngineModel.FK_RewardSlices_RewardTypeLookup" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

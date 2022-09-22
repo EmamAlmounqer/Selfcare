@@ -741,9 +741,6 @@
     <Compile Include="RegLogDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="reg_bkp_today.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="ReportCoverage.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -877,9 +874,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevelPromotions.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevels.cs">

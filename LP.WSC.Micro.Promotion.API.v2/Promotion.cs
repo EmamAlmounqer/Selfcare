@@ -141,8 +141,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
                                     RegID = regId,
-                                    ReservationTime = DateTime.Now,
-                                    ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin)
+                                    //ReservationTime = DateTime.Now,
+                                    //ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin)
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();
@@ -161,10 +161,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                 }
                             }
-                            else if (promocode.IsMGM == true && (IfHadpromo.ExpiryTime <= DateTime.Now || IfHadpromo.ExpiryTime == null))
+                            else if (promocode.IsMGM == true /*&& (IfHadpromo.ExpiryTime <= DateTime.Now || IfHadpromo.ExpiryTime == null)*/)
                             {
-                                IfHadpromo.ReservationTime = DateTime.Now;
-                                IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                                //IfHadpromo.ReservationTime = DateTime.Now;
+                                //IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
                                 db.SaveChanges();
 
                                 try
@@ -360,14 +360,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
                                 {
-                                    if (promoforlater.ExpiryTime != null && promoforlater.ExpiryTime <= DateTime.Now)
+                                    //if (promoforlater.ExpiryTime != null && promoforlater.ExpiryTime <= DateTime.Now)
+                                    //{
+                                    if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
                                     {
-                                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
-                                        {
-                                            responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
-                                            return promotion;
-                                        }
+                                        responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                        return promotion;
                                     }
+                                    //}
                                     else
                                     {
                                         if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
@@ -492,7 +492,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             if (string.IsNullOrWhiteSpace(MSISDN))
                             {
                                 bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                MSISDN = bookednumber.BookedNumber;
+                                if (bookednumber != null)
+                                    MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null)
