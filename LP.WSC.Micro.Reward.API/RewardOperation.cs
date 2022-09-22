@@ -9,8 +9,18 @@ namespace LP.WSC.Micro.Reward.API.V1
 {
     public class RewardOperation : OperationBase
     {
-        public ConfirmWinResponse ConfirmWin(string msisdn,int RewardId)
+        // last date : 21/09/2022 8:00
+        /* today : 22/09/2022  4:00
+            DateTime dateTime = DateTime.Now;
+            DateTime newDate = dateTime.AddDays(1);
+            if(dateTime.TimeOfDay > newDate.TimeOfDay)
+            {
+                var a =dateTime.TimeOfDay - newDate.TimeOfDay;
+            }        
+         */
+        public ConfirmWinResponse ConfirmWin(string msisdn, int RewardId)
         {
+           
             return new ConfirmWinResponse
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,

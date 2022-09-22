@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
                     {
                         returnParam = opration.DailyRewardsEligibility(msisdn);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Eligibility");
+                        audit.NotifyOutputParameters(outParam, "", "DailyRewardsEligibility");
                     }
                 }
                 catch (FaultException ex)
