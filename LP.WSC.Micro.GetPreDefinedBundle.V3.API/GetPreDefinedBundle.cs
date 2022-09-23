@@ -585,6 +585,18 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                                     });
                                 }
+                                else if (p.PluginCode!=null && p.PluginCode.ToLower().Contains("merchant"))
+                                {
+                                    Promotion.Add(new PackagePromotion()
+                                    {
+
+                                        Type = null,
+                                        Value = null,
+                                        PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                        IsMetrics = false
+
+                                    });
+                                }
                             });
 
                             if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)

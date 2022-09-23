@@ -39,7 +39,6 @@ namespace LP.WSC.Micro.Family
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
-        private string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -88,9 +87,8 @@ namespace LP.WSC.Micro.Family
                 {
                     regId = RegidByEmail.ID;
                 }
-                POPlanServices Client = new POPlanServices();
-                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1/* && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail*/ && POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
+
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
 
@@ -508,10 +506,10 @@ namespace LP.WSC.Micro.Family
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["FamilyMember"] = true.ToString();
-            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             //string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -534,7 +532,7 @@ namespace LP.WSC.Micro.Family
             //}
             //else
             //{
-            booked_numbers.ProductCode = product.ProductCode.ToString();
+            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
 
             //}
 
@@ -566,31 +564,30 @@ namespace LP.WSC.Micro.Family
             int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (FatherRegidInt != registration.ID)
             {
-                Booked_Numbers NewNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial);
+                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 Access acces = new Access();
                 acces.RegID = /*int.Parse(*/FatherRegidInt/*)*/;
-                acces.BookedNumberID = NewNumber.ID;
+                acces.BookedNumberID = booked_id;
                 acces.AccessTypeID = 1;
                 acces.TagName = "";
                 db.Access.Add(acces);
 
                 //add booked Number Id in user selected plan table 
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == registration.ID);
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
                 if (UserPlan != null)
                 {
-                    UserPlan.BookedNumberId = NewNumber.ID;
-                    NewNumber.ProductCode = UserPlan.ProductCode;
+                    UserPlan.BookedNumberId = booked_id;
                 }
 
                 //add booked Number Id in CustomerAgeRange table 
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
                 if (oCustomerAgeRange != null)
                 {
-                    oCustomerAgeRange.BookedNumberId = NewNumber.ID;
+                    oCustomerAgeRange.BookedNumberId = booked_id;
                     List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
                     if (Customeroffer != null && Customeroffer.Count > 0)
                     {
-                        Customeroffer.ForEach(x => x.BookedNumberId = NewNumber.ID);
+                        Customeroffer.ForEach(x => x.BookedNumberId = booked_id);
                         //db.SaveChanges();
                     }
                 }
@@ -598,7 +595,7 @@ namespace LP.WSC.Micro.Family
                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
                 if (SimDetails != null)
                 {
-                    SimDetails.BookedNumberID = NewNumber.ID;
+                    SimDetails.BookedNumberID = booked_id;
                 }
                 db.SaveChanges();
             }
@@ -607,7 +604,7 @@ namespace LP.WSC.Micro.Family
                 //add booked Number Id in EsimDetails table 
 
                 //add booked Number Id in user selected plan table 
-                Booked_Numbers NewNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial);
+                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
                 List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
@@ -616,49 +613,46 @@ namespace LP.WSC.Micro.Family
                 {
                     ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
                     if (SimDetails != null)
-                        SimDetails.BookedNumberID = NewNumber.ID;
-                    oCustomerAgeRange.BookedNumberId = NewNumber.ID;
+                        SimDetails.BookedNumberID = booked_id;
+                    oCustomerAgeRange.BookedNumberId = booked_id;
                     if (Customeroffers != null)
                     {
                         foreach (var Customeroffer in Customeroffers)
                         {
                             if (Customeroffer.BookedNumberId == null)
                             {
-                                Customeroffer.BookedNumberId = NewNumber.ID;
+                                Customeroffer.BookedNumberId = booked_id;
                             }
 
                         }
                     }
-                    UserPlan.BookedNumberId = NewNumber.ID;
-                    NewNumber.ProductCode = UserPlan.ProductCode;
+                    UserPlan.BookedNumberId = booked_id;
 
                 }
                 else if (UserPlan != null && UserPlan.BookedNumberId != null)
                 {
-
-                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
-                    if (SimDetails != null)
-                        SimDetails.BookedNumberID = NewNumber.ID;
-                    //UserPlan.BookedNumberId = booked_id;
-                    oCustomerAgeRange.BookedNumberId = NewNumber.ID;
                     if (db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.BookingStatus == 0))
                     {
+                        ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
+                        if (SimDetails != null)
+                            SimDetails.BookedNumberID = booked_id;
+                        //UserPlan.BookedNumberId = booked_id;
+                        oCustomerAgeRange.BookedNumberId = booked_id;
                         if (Customeroffers != null)
                         {
                             foreach (var Customeroffer in Customeroffers)
                             {
                                 if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
                                 {
-                                    Customeroffer.BookedNumberId = NewNumber.ID;
+                                    Customeroffer.BookedNumberId = booked_id;
                                 }
                                 else if (db.Booked_Numbers.Any(x => x.ID == Customeroffer.BookedNumberId && x.BookingStatus != 1))
                                 {
-                                    Customeroffer.BookedNumberId = NewNumber.ID;
+                                    Customeroffer.BookedNumberId = booked_id;
                                 }
                             }
                         }
-                        UserPlan.BookedNumberId = NewNumber.ID;
-                        NewNumber.ProductCode = UserPlan.ProductCode;
+                        UserPlan.BookedNumberId = booked_id;
                     }
                 }
 
@@ -706,7 +700,7 @@ namespace LP.WSC.Micro.Family
                 if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
                 {
                     AvailableNumbers AvailableNumber = new AvailableNumbers();
-                    string num = NumPrefix + numberArr[0].Substring(3);
+                    string num = "0" + numberArr[0].Substring(3);
                     AvailableNumber.phoneNumber = num;
                     AvailableNumber.price = MainVanityLevel.Price.ToString();
                     AvailableNumber.DeliveryFees = DeliveryFees;
@@ -790,7 +784,7 @@ namespace LP.WSC.Micro.Family
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
-                string num = NumPrefix + item.Value.Substring(3);
+                string num = "0" + item.Value.Substring(3);
                 AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
             }
             return AvailableNumbersList;
@@ -829,11 +823,8 @@ namespace LP.WSC.Micro.Family
                 {
                     regId = RegidByEmail.ID; //if is different email
                 }
-                POPlanServices Client = new POPlanServices();
-                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute//"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                List<string> STPOFamilyProdact = new List<string>();
-                STPOFamilyProdact = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary && STPOFamilyProdact.Contains(x.ProductCode));
+
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
                     List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)).ToList();
@@ -1024,10 +1015,10 @@ namespace LP.WSC.Micro.Family
 
             BookedNumber bookednumber = new BookedNumber();
             POPlanServices client = new POPlanServices();
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["FamilyMember"] = true.ToString();
-            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             using (WSCEntities db = new WSCEntities())
             {
                 string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
@@ -1057,7 +1048,7 @@ namespace LP.WSC.Micro.Family
                     //}
                     //else
                     //{
-                    bookednumber.ProductCode = product.ProductCode.ToString();
+                    bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     //}
 
                 }

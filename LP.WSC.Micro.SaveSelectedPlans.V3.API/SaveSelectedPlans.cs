@@ -583,11 +583,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     int[] ArServicesList = serviceId.ToArray();
 
                                     LP.WSC.Micro.SaveSelectedPlans.API.PromotionService.PromotionBenefit benefit = proClient.EvaluatePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, ArServicesList, null);
-                                    if (benefit!=null&& benefit.IsApplicable && !result.PlanPromotions.Any(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode))
+                                    if (benefit != null && benefit.IsApplicable && !result.PlanPromotions.Any(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode))
                                     {
                                         if (benefit.PromotionDTO != null)
                                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
-                                        else
+                                        else if (promoCode.PluginCode.ToLower().Contains("merchant"))
                                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = "FreePlan", Value = null, PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
                                     }
 
@@ -613,6 +613,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 }
                 else if (UserSelectedBundle != null)
                 {
+                   
                     result.Plans = new List<SubscriptionType>();
                     var savebundle = GetPreDefinedBundles(null, UserSelectedBundle.IsDiscounted);
                     var selectedBundle = savebundle.FirstOrDefault(x => x.ID == int.Parse(UserSelectedBundle.BundleID));
@@ -652,11 +653,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                     if (PromoForLater != null)
                     {
+                        //List<int> serviceId = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
                         var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                         ResultCode responseResult;
-                        PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);
-                        if (responseResult.ErrorCode == "000")
-                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                        using (PromotionService.PromotionServiceClient proClient = new PromotionService.PromotionServiceClient())
+                        {
+                            //int[] ArServicesList = serviceId.ToArray();
+
+                            LP.WSC.Micro.SaveSelectedPlans.API.PromotionService.PromotionBenefit benefit = proClient.EvaluatePromotion(1, promoCode.PromoID, promoCode.PluginCode, null, null, null);
+                            if (benefit != null && benefit.IsApplicable && !result.PlanPromotions.Any(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode))
+                            {
+                                if (benefit.PromotionDTO != null)
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                                else if (promoCode.PluginCode.ToLower().Contains("merchant"))
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = "FreePlan", Value = null, PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                            }
+
+                            //else
+                            //{
+                            //    result.PlanPromotions.First(x => x.PromotionCode == benefit.PromotionId + "_" + benefit.PluginCode).IsPromoCode = true;
+                            //}
+                        }
+
                     }
 
                     //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = "Selected Plan", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
