@@ -255,14 +255,14 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
-        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
+     //   public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
-        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
-        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
-        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
-        public virtual DbSet<Registration> Registration { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+       // public virtual DbSet<PromoForLater> PromoForLater { get; set; }
+       // public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
+       // public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
+      //  public virtual DbSet<Registration> Registration { get; set; }
+      //  public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+     //   public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
     }
 }

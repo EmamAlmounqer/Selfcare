@@ -3036,18 +3036,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Booked_Numbers_ServicePayment">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+
         <Association Name="FK_Booked_Numbers_SimReplacement">
           <End Role="SimReplacement" Type="Self.SimReplacement" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
@@ -4933,7 +4922,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="Self.FK_Booked_Numbers_MNP_Details">
             <End Role="MNP_Details" EntitySet="MNP_Details" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />

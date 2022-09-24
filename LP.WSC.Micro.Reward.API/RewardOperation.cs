@@ -1,105 +1,103 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Reward;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 
 namespace LP.WSC.Micro.Reward.API.V1
 {
     public class RewardOperation : OperationBase
     {
-        // last date : 21/09/2022 8:00
-        /* today : 22/09/2022  4:00
-            DateTime dateTime = DateTime.Now;
-            DateTime newDate = dateTime.AddDays(1);
-            if(dateTime.TimeOfDay > newDate.TimeOfDay)
-            {
-                var a =dateTime.TimeOfDay - newDate.TimeOfDay;
-            }        
-         */
         public ConfirmWinResponse ConfirmWin(string msisdn, int RewardId)
         {
-           
-            return new ConfirmWinResponse
+            using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
-                Response = (new ValidationMsg())[ResponseCode.Success].Result,
-            };
-        }
-        public EligibilityResponse DailyRewardsEligibility(string msisdn)
-        {
-
-            return new EligibilityResponse
-            {
-                Response = (new ValidationMsg())[ResponseCode.Success].Result,
-                CanSpin = true,
-                Date = DateTime.Now.ToWSCFormat(),
-
-                Rewards = new List<LP.WSC.Micro.DataContract.Reward.Reward>()
+                using (WSCEntities db = new WSCEntities())
                 {
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 1,
-                       Name = "Data",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 2,
-                        Name = "Calls",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 3,
-                        Name = "Credit",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 4,
-                        Name = "Data",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 5,
-                        Name = "Calls",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 6,
-                        Name = "Credit",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 7,
-                        Name = "Data",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 8,
-                        Name = "Calls",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 9,
-                        Name = "Data",
-                       Percentage = 10,
-                   },
-                   new LP.WSC.Micro.DataContract.Reward.Reward()
-                   {
-                       Id = 10,
-                        Name = "Credit",
-                       Percentage = 10,
-                   }
+                    Booked_Numbers booked_Number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    if (booked_Number == null || string.IsNullOrEmpty(booked_Number.ProductCode))
+                        return new ConfirmWinResponse { Response = (new ValidationMsg())[ResponseCode.BookedNumberNotExistOrNotCommited].Result };
+                  
+                    int ProductCode = Convert.ToInt16(booked_Number.ProductCode);
+
+                    var result = client.RedeemReward(msisdn, RewardId, ProductCode);
+                    if (!result.Response.IsSuccess)
+                        return new ConfirmWinResponse
+                        {
+                            Response = new ResponseResult()
+                            {
+                                Code = result.Response.Code,
+                                ErrorMessage = result.Response.ErrorMessage,
+                                IsSuccess = result.Response.IsSuccess,
+                                SuccessMessage = result.Response.SuccessMessage
+                            }
+
+                        };
+                    return new ConfirmWinResponse
+                    {
+                        Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                    };
                 }
-            };
+            }
+        }
+        public EligibilityResponse DailyRewardsEligibility(string MSISDN)
+        {
+            using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
+            {
+                var result = client.GetRewardListWithChances(MSISDN);
+                if (result == null || (result != null && !result.Response.IsSuccess))
+                {
+                    return new EligibilityResponse
+                    {
+                        Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result,
+                    };
+                }
+                Tuple<bool, string> tuple = GetNextSpinDate(result.Date);
+
+                return new EligibilityResponse()
+                {
+                    Response = new ResponseResult()
+                    {
+                        Code = result.Response.Code,
+                        ErrorMessage = result.Response.ErrorMessage,
+                        IsSuccess = result.Response.IsSuccess,
+                        SuccessMessage = result.Response.SuccessMessage
+                    },
+                    RemainingTime = tuple == null ? "" : tuple.Item2,
+                    CanSpin = tuple == null ? default : tuple.Item1,
+                    Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
+                    {
+                        Id = x.RewardID,
+                        Name = x.Name,
+                        Percentage = (double)x.Chance
+                    }).ToList()
+                };
+            }
+        }
+        private Tuple<bool, string> GetNextSpinDate(DateTime lastRedeemDate)
+        {
+            DateTime now = DateTime.Now;
+
+            // if the customer has no RewardHistory, so he can spin the wheel any time
+            if (lastRedeemDate == DateTime.MinValue)
+                return Tuple.Create(true, string.Empty);
+
+            var day = now.Subtract(lastRedeemDate).Days;
+
+            // if the last redeem date before yesterday, the customer can spin the wheel any time
+            if (day > 0 || now.Date.Year > lastRedeemDate.Date.Year || now.Date.Month > lastRedeemDate.Date.Month)
+                return Tuple.Create(true, string.Empty);
+
+            if (day == 0)
+            {
+                TimeSpan timeSpan = new TimeSpan(23, 59, 59);
+                TimeSpan remainingTime = timeSpan - (now.TimeOfDay - lastRedeemDate.TimeOfDay);
+                return Tuple.Create(false, remainingTime.ToString(@"hh\:mm\:ss"));
+            }
+            return null;
         }
     }
-
 }

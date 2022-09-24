@@ -14,6 +14,7 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
     [RoutePrefix("")]
     public class RewardController : ApiControllerMaster
     {
+        [APIResponse(-29, "General error.")]
         [Route("ConfirmWIN")]
         [HttpPost]
         public ConfirmWinResponse ConfirmWin(string msisdn ,int RewardId)
@@ -37,13 +38,14 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = ex.Message };
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = returnParam.Response.ErrorMessage };
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
+
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
                     faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = returnParam.Response.ErrorMessage };
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
@@ -77,12 +79,13 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
             }
         }
 
+        [APIResponse(-29, "General error.")]
         [Route("DailyRewardsEligibility")]
         [HttpGet]
-        public EligibilityResponse DailyRewardsEligibility(string msisdn)
+        public EligibilityResponse DailyRewardsEligibility(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "msisdn", msisdn } };
+            var param = new Dictionary<string, object> { };
             EligibilityResponse returnParam = new EligibilityResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -91,7 +94,7 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
                 {
                     using (RewardOperation opration = new RewardOperation())
                     {
-                        returnParam = opration.DailyRewardsEligibility(msisdn);
+                        returnParam = opration.DailyRewardsEligibility(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DailyRewardsEligibility");
                     }
@@ -100,8 +103,8 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = ex.Message };
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = returnParam.Response.ErrorMessage};
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)

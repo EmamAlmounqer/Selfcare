@@ -19,7 +19,7 @@ namespace LP.Micro.RewardEngine
 
         }
 
-        public GetRewardListWithChancesResponse GetRewardListWithChances(string email)
+        public GetRewardListWithChancesResponse GetRewardListWithChances(string MSISDN)
         {
             GetRewardListWithChancesResponse returnParam = new GetRewardListWithChancesResponse();
             List<RewardItem> RewardList = new List<RewardItem>();
@@ -36,8 +36,11 @@ namespace LP.Micro.RewardEngine
 
                     RewardList.Add(reward);
                 }
-            }
+                var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
+                DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
 
+                returnParam.Date = MSISDN != null ? date : DateTime.MinValue;
+            }
             returnParam.RewardList = RewardList;
             returnParam.Response.Code = 8;
             returnParam.Response.IsSuccess = true;
@@ -46,7 +49,7 @@ namespace LP.Micro.RewardEngine
             return returnParam;
         }
 
-        public booleanResult RedeemReward(string MSISDN, int RewardId)
+        public booleanResult RedeemReward(string MSISDN, int RewardId, int ProductCode)
         {
 
             booleanResult returnParam = new booleanResult();
@@ -60,8 +63,7 @@ namespace LP.Micro.RewardEngine
                     {
                         using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
                         {
-                            var AddPromoresult = client.RedeemPromotion(0, rewardDetaild.PromoID ?? 0, rewardDetaild.PluginCode, MSISDN, null, null);
-
+                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardDetaild.PromoID ?? 0, rewardDetaild.PluginCode, MSISDN, null, null);
                         }
 
                         RewardHistory _rewardHistory = new RewardHistory();
@@ -70,8 +72,6 @@ namespace LP.Micro.RewardEngine
                         _rewardHistory.RewardId = RewardId;
                         db.RewardHistories.Add(_rewardHistory);
                         db.SaveChanges();
-
-
 
                     }
                     else if (rewardDetaild.TypeId == 2)

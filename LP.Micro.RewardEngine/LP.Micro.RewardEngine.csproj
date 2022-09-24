@@ -240,10 +240,6 @@
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\CallDeliveryAPIs\CallDeliveryAPIs.csproj">
-      <Project>{8d8efa87-ae39-48ba-bdf3-7587893f54d9}</Project>
-      <Name>CallDeliveryAPIs</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.Micro.DataContact.RewardEngine\LP.Micro.DataContact.RewardEngine.csproj">
       <Project>{0e1c7563-224a-408e-b7aa-763da8bd2993}</Project>
       <Name>LP.Micro.DataContact.RewardEngine</Name>

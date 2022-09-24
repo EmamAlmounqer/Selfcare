@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.Reward
         [DataMember]
         public bool CanSpin { get; set; }
         [DataMember]
-        public string Date { get; set; }
+        public string RemainingTime { get; set; }
 
     }
 }

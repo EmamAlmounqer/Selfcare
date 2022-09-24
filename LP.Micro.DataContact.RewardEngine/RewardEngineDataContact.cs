@@ -65,8 +65,9 @@ namespace LP.Micro.DataContact.RewardEngine
     {
         [DataMember]
         public List<RewardItem> RewardList { get; set; }
-
-
+        
+        [DataMember]
+        public DateTime Date { get; set; }
     }
 
     [Serializable]
