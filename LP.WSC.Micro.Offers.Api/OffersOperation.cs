@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.Offers.Api
                             };
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
-                                else if((serviceIds.Count()>1  || (SimType!=null && SimType.IMSI!=null && SimType.IsValid)) && promotionBenefit.IsAllowed == false)
+                                else if(((SimType!=null && SimType.IMSI!=null && SimType.IsValid)) && promotionBenefit.IsAllowed == false)
                                 {
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -602,7 +602,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 {
                                     oNewOffer.GroupName = null;
                                 }
-                                oNewOffer.PromoCode = null;
+                                oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;

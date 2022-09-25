@@ -100,12 +100,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\LP.WSC.Micro.Ads.API\bin\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
@@ -172,6 +173,9 @@
     <Compile Include="AuditLogBackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AvailableEventsLookUps.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="BlockingInfo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -200,6 +204,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="BusinessSettings.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CallMeBackHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ChangeNumberLog.cs">
@@ -577,6 +584,9 @@
     <Compile Include="OffersDetail.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OffersDetail_preprod.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="OneTimeRechargeByCardLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -731,9 +741,6 @@
     <Compile Include="RegLogDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="reg_bkp_today.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="ReportCoverage.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -869,9 +876,6 @@
     <Compile Include="VanityLevelPromotions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="VanityLevels.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -937,6 +941,12 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCSessionData.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSessionData_Backup.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSession_Backup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="_DWHStagingData.Context.cs">

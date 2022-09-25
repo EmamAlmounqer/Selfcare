@@ -28,5 +28,6 @@ namespace LP.Micro.RewardEngine
         public virtual DbSet<RewardChance> RewardChances { get; set; }
         public virtual DbSet<RewardHistory> RewardHistories { get; set; }
         public virtual DbSet<RewardSlice> RewardSlices { get; set; }
+        public virtual DbSet<RewardTypeLookup> RewardTypeLookups { get; set; }
     }
 }

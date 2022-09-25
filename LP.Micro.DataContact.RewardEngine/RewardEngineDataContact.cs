@@ -65,9 +65,38 @@ namespace LP.Micro.DataContact.RewardEngine
     {
         [DataMember]
         public List<RewardItem> RewardList { get; set; }
-
         
+        [DataMember]
+        public DateTime Date { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetRewardHistoryResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<RewardHistory> Rewardhitory { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RewardHistory : ReturnResponse
+    {
+
+        [DataMember]
+        public string MSISDN { get; set; }
+        [DataMember]
+        public int RewardId { get; set; }
+        [DataMember]
+        public System.DateTime RedeemDate { get; set; }
+        
+
+
+
+    }
+
 
 
     [Serializable]
@@ -82,6 +111,25 @@ namespace LP.Micro.DataContact.RewardEngine
 
         [DataMember]
         public decimal Chance { get; set; }
+    }
+
+    [DataContract]
+    public class PostEventData
+    {
+        public PostEventData()
+        {
+            EventParam = new List<EventParam>();
+        }
+        [DataMember]
+        public List<EventParam> EventParam { get; set; }
+    }
+
+    public class EventParam
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Value { get; set; }
     }
 
 }

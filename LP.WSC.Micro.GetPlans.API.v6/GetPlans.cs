@@ -2441,6 +2441,11 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode ,ExtendedValidity= 3 /*ExtendedValidity = p.PromotionDTO.ExtendedValidity*/ });
                                     }
+                                    else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                    {
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = null, Value = null, PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                    }
+
                                 });
                                 #endregion
                             }

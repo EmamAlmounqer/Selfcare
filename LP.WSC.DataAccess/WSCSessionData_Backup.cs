@@ -12,18 +12,13 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class VanityLevelPromotions_bkp_11_7
+    public partial class WSCSessionData_Backup
     {
         public int ID { get; set; }
-        public int VanityLevelID { get; set; }
-        public decimal Price { get; set; }
-        public int SubscriptionID { get; set; }
-        public string Validity { get; set; }
-        public bool IsChangeBase { get; set; }
-        public string Name { get; set; }
-        public string Type { get; set; }
-        public string Unit { get; set; }
-        public string Value { get; set; }
-        public string ChargingType { get; set; }
+        public string APIKey { get; set; }
+        public string APIValue { get; set; }
+        public int SessionID { get; set; }
+    
+        public virtual WSCSession_Backup WSCSession_Backup { get; set; }
     }
 }

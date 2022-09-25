@@ -47,6 +47,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
         public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
+        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
@@ -57,6 +58,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<BQUser> BQUser { get; set; }
         public virtual DbSet<BusinessProcess> BusinessProcess { get; set; }
         public virtual DbSet<BusinessSettings> BusinessSettings { get; set; }
+        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
         public virtual DbSet<ChangeNumberLog> ChangeNumberLog { get; set; }
         public virtual DbSet<ChangeOwnerHistory> ChangeOwnerHistory { get; set; }
         public virtual DbSet<ChangeSpendingLimitLog> ChangeSpendingLimitLog { get; set; }
@@ -145,6 +147,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NotificationTypesChannels> NotificationTypesChannels { get; set; }
         public virtual DbSet<NPSLogs> NPSLogs { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
         public virtual DbSet<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual DbSet<OperationType> OperationType { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
@@ -241,7 +244,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCAPISession> WSCAPISession { get; set; }
         public virtual DbSet<WSCAPIUsers> WSCAPIUsers { get; set; }
         public virtual DbSet<WSCSession> WSCSession { get; set; }
+        public virtual DbSet<WSCSession_Backup> WSCSession_Backup { get; set; }
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
+        public virtual DbSet<WSCSessionData_Backup> WSCSessionData_Backup { get; set; }
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
@@ -250,9 +255,14 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
-        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
+     //   public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
+       // public virtual DbSet<PromoForLater> PromoForLater { get; set; }
+       // public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
+       // public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
+      //  public virtual DbSet<Registration> Registration { get; set; }
+      //  public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+     //   public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
     }
 }

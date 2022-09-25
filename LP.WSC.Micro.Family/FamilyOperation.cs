@@ -130,23 +130,23 @@ namespace LP.WSC.Micro.Family
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
                                                                                                           // var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
                     var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
-                    //if (FatherRegistration.ProductCode == null)
-                    //{
-                    //    FatherRegistration.ProductCode = "1";
-                    //}
+                    if (FatherRegistration.ProductCode == null)
+                    {
+                        FatherRegistration.ProductCode = "1";
+                    }
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
-                    Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
                     Dictionary<string, string> customerDetails = new Dictionary<string, string>();
                     string process = "family_new_email_onboarding";
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["OnBoardingSubflowName"] = process;
-                    product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                     //customerDetails["FamilyMember"] = "true";
                     //productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    string familyProduct = product.ProductCode.ToString();    //geting the product code for the family member
+                    string familyProduct = productList.FirstOrDefault().ProductCode.ToString();    //geting the product code for the family member
 
 
                     if (Category == null)
@@ -241,7 +241,7 @@ namespace LP.WSC.Micro.Family
                                     DateTime = DateTime.Now,
                                     IsActive = true,
                                     ChannelID = ChannelID,
-                                    ProductCode = product.ProductCode.ToString(),
+                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
                                     IsEmailValidated = true,
 
                                 };
@@ -267,7 +267,7 @@ namespace LP.WSC.Micro.Family
                                 reg.DateTime = DateTime.Now;
                                 reg.IsActive = true;
                                 reg.ChannelID = ChannelID;
-                                reg.ProductCode = product.ProductCode.ToString();
+                                reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                                 reg.CustomerID = FatherRegistration.CustomerID;
                                 reg.IsEmailValidated = true;
                             }
@@ -950,12 +950,7 @@ namespace LP.WSC.Micro.Family
 
                 if (UIProcess.ToLower() == "family")
                 {
-                    POPlanServices POClient = new POPlanServices();
-                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());// waiting change for sub account
-                    //productcodes = new List<string> { "1", "2" };
-                    //productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
-
+                    productcodes = new List<string> { "1", "2" };
                 }
                 else
                 {
@@ -1261,7 +1256,7 @@ namespace LP.WSC.Micro.Family
             string lang = "en";
             string ChannelID = HttpClientContext.Get("ChannelID");
             POPlanServices client = new POPlanServices();
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
             string process;
             if (MainAccountRegId != 0)
@@ -1291,10 +1286,10 @@ namespace LP.WSC.Micro.Family
                             Registration NewRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail);
                             process = "family_new_email_onboarding";
                             dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                             bookedNumberDetails.RegId = NewRegistrationDetails.ID;
-                            bookedNumberDetails.ProductCode = product.ProductCode.ToString();
+                            bookedNumberDetails.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                             bookedNumberDetails.IsPrimary = true;
                             bookedNumberDetails.Email = NewRegistrationDetails.Email;
 
@@ -1381,8 +1376,8 @@ namespace LP.WSC.Micro.Family
                             //-------------------------Modify booked number Details  for the sub Account --------------------
                             process = "family_same_email_onboarding";
                             dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            product= client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-                            bookedNumberDetails.ProductCode = product.ProductCode.ToString();
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            bookedNumberDetails.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                             //-------------------------modify CRM Account Number -------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {
@@ -2114,7 +2109,6 @@ namespace LP.WSC.Micro.Family
             oUserSelectedPlan.CreationDate = DateTime.Now;
             oUserSelectedPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
             oUserSelectedPlan.PromotionIDs = PromotionCodes;
-            //oUserSelectedPlan.ProductCode = productCode;
         }
 
         internal class APIResponse
