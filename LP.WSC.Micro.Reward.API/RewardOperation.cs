@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result,
                     };
                 }
-                Tuple<bool, string> tuple = GetNextSpinDate(result.Date);
+                Tuple<bool, string> tuple = GetRemainingTime(result.Date);
 
                 return new EligibilityResponse()
                 {
@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                 };
             }
         }
-        private Tuple<bool, string> GetNextSpinDate(DateTime lastRedeemDate)
+        private Tuple<bool, string> GetRemainingTime(DateTime lastRedeemDate)
         {
             DateTime now = DateTime.Now;
 
