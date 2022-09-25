@@ -155,10 +155,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
                         bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
-                    else if (userAddonDetails != null)
+                    else if (userAddonDetails != null || Convert.ToBoolean(ConfigurationManager.AppSettings["IsKWT"]))
                     {
                         bookedNumber.IsMonthlyTopup = false;
-                        bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
+                        bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails?.Value);
                         bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else

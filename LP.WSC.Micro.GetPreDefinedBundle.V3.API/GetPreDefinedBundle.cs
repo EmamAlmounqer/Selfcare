@@ -582,7 +582,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = false,
-                                        ExtendedValidity=3
+                                        //ExtendedValidity=p.PromotionDTO.ExtendedValidity
+                                        ExtendedValidity = 3
                                     });
                                 }
                             });
