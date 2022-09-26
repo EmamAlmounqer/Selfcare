@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.DataContract.Reward
         [DataMember]
         public string Name { get; set; }
         [DataMember]
-        public double Percentage { get; set; }
+        public decimal Percentage { get; set; }
     }
     [DataContract]
     [Serializable]
