@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
-            Results.PaymentMethods = new List<PaymentMethod>();
+            Results.PaymentMethods = new List<PaymentMethodCreditCard>();
             List<UserCreditCard> UserPaymentMethod = new List<UserCreditCard>();
             int ChildUserPaymentMethod = 0;
             //PaymentMethod _paymentmethode = new PaymentMethod();
@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                     else
                     {
-                        Results.PaymentMethods = new List<PaymentMethod>();
+                        Results.PaymentMethods = new List<PaymentMethodCreditCard>();
                     }
                 }
 
@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
                         bool SupportRecurringPayment = false;
-                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        PaymentMethodCreditCard _paymentmethode = new PaymentMethodCreditCard();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 }
                 else
                 {
-                    Results.PaymentMethods = new List<PaymentMethod>();
+                    Results.PaymentMethods = new List<PaymentMethodCreditCard>();
                 }
 
             }

@@ -395,6 +395,7 @@
         <AssociationConnector Association="WSCModel.FK_MNP_Details_MNP_Details" />
         <EntityTypeShape EntityType="WSCModel.CallMeBackHistory" Width="1.5" PointX="12.375" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.IdentityProviders" Width="1.5" PointX="31.375" PointY="28.75" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="19.375" PointY="33.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

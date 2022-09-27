@@ -458,17 +458,17 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
-                    //POPlanServices POclient = new POPlanServices();
-                    //var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+                    POPlanServices POclient = new POPlanServices();
+                    var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
 
-                    //string _simType = "both";
-                    //var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
-                    //if (eligiblityrules != null)
-                    //{
-                    //    _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
-                    //    if (_simType == "ESim,physicalSim")
-                    //        _simType = "both";
-                    //}
+                    string _simType = "both";
+                    var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
+                    if (eligiblityrules != null)
+                    {
+                        _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                        if (_simType == "ESim,physicalSim")
+                            _simType = "both";
+                    }
 
 
 
@@ -556,7 +556,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            //simType = _simType
+                            simType = _simType
 
                         });
                     }

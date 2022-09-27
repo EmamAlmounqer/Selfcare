@@ -149,6 +149,20 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetIMSIByKitID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="kitID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIMSIByKitIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetIMSIByKitIDResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="Activate">
     <xs:complexType>
       <xs:sequence>

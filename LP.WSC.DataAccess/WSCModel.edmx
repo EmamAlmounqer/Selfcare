@@ -216,6 +216,16 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="SourceFilePath" Type="varchar(max)" />
           <Property Name="SourceLineNumber" Type="int" />
         </EntityType>
+        <EntityType Name="AvailableEventsLookUps">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="promoId" Type="int" Nullable="false" />
+          <Property Name="plugincode" Type="varchar" MaxLength="50" />
+          <Property Name="Type" Type="varchar" MaxLength="10" />
+          <Property Name="EventName" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
             <PropertyRef Name="ID" />
@@ -4296,6 +4306,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="AgeRangeLookup" EntityType="Self.AgeRangeLookup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="Self.AllowanceRequestTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AvailableEventsLookUps" EntityType="Self.AvailableEventsLookUps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BookingStatus" EntityType="Self.BookingStatus" Schema="dbo" store:Type="Tables" />
@@ -5904,6 +5915,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="Product" EntityType="WSCModel.Product" />
           <EntitySet Name="IdentityProviders" EntityType="WSCModel.IdentityProviders" />
           <EntitySet Name="ImagesLookup" EntityType="WSCModel.ImagesLookup" />
+          <EntitySet Name="AvailableEventsLookUps" EntityType="WSCModel.AvailableEventsLookUps" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -10377,6 +10389,16 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="AvailableEventsLookUps">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="promoId" Type="Int32" Nullable="false" />
+          <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -13220,6 +13242,17 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <EntityTypeMapping TypeName="WSCModel.ImagesLookup">
               <MappingFragment StoreEntitySet="ImagesLookup">
                 <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AvailableEventsLookUps">
+            <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
+              <MappingFragment StoreEntitySet="AvailableEventsLookUps">
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="plugincode" ColumnName="plugincode" />
+                <ScalarProperty Name="promoId" ColumnName="promoId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

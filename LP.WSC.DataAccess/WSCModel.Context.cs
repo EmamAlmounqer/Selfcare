@@ -249,5 +249,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
         public virtual DbSet<ImagesLookup> ImagesLookup { get; set; }
+        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
     }
 }

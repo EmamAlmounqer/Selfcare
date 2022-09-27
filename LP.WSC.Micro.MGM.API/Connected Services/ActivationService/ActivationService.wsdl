@@ -89,6 +89,12 @@
   <wsdl:message name="IActivationService_GetIdNumberByIMSI_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetIdNumberByIMSIResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_GetIMSIByKitID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIMSIByKitID" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetIMSIByKitID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIMSIByKitIDResponse" />
+  </wsdl:message>
   <wsdl:message name="IActivationService_Activate_InputMessage">
     <wsdl:part name="parameters" element="tns:Activate" />
   </wsdl:message>
@@ -898,6 +904,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetIdNumberByIMSI" message="tns:IActivationService_GetIdNumberByIMSI_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetIdNumberByIMSIResponse" message="tns:IActivationService_GetIdNumberByIMSI_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetIMSIByKitID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetIMSIByKitID" message="tns:IActivationService_GetIMSIByKitID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetIMSIByKitIDResponse" message="tns:IActivationService_GetIMSIByKitID_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ActivateResponse" message="tns:IActivationService_Activate_OutputMessage" />
@@ -1497,6 +1507,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetIdNumberByIMSI">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIdNumberByIMSI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIMSIByKitID">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIMSIByKitID" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

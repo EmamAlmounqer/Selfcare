@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
     public class PlanPause
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private static bool IsOMAN = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOMAN"]);
         /// <summary>
         /// Schedule Pause Plan
         /// </summary>
@@ -29,17 +30,23 @@ namespace LP.WSC.Micro.PlanPause.API.V2
         {
             Registration registration = new Registration();
             string msisdn = null;
+            string Brand = "";
             try
             {
                 string nextrenewaldatetime = string.Empty;
                 bool result = false;
-
+                Booked_Numbers bookednumber = new Booked_Numbers();
                 using (WSCEntities db = new WSCEntities())
                 {
+                    if (HttpClientContext.Get("Virgin-Brand") != null)
+                    {
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+                    }
+
                     if (MSISDN == null)
                     {
                         registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                        var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                        bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                         msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
                     }
                     else
@@ -50,9 +57,10 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                         }
 
                         registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                        var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
+                        bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
                         msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
                     }
+                    
                     if (registration != null)
                     {
                         #region --------- cancel Schedule Termination ----------
@@ -69,9 +77,40 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                         #endregion --------- cancel Schedule Termination ----------
 
                         nextrenewaldatetime = GetNextPlanRenewal(msisdn);
+
+                        if (IsOMAN || Brand == "friendi") {
+                            using (POPlanServices client = new POPlanServices())
+                            {
+                                LP.WSC.Core.POPlanServices.ResultCode resultCode = new LP.WSC.Core.POPlanServices.ResultCode();
+                                client.ManageAllOrSpecificSubscriptions(new ManageSubscriptionsRequest { MSISDN = msisdn, SubscriptionAction = eSubscriptionAction.Pause }, out resultCode);
+                                if (resultCode.ErrorCode == "000")
+                                    result = true;
+                            }
+                            if (result)
+                            {
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
+                                {
+                                    Action = eScheduledActionHistory.RequestHibernation.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = regId
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsPlanPaused = true;
+                                registration.IsTerminationScheduled = false;
+                                registration.TerminationReason = null;
+                                registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                responseCode = -4;
+                                return false;
+                            }
+                        }
+
                         if (!string.IsNullOrEmpty(nextrenewaldatetime))
                         {
-                            if (!string.IsNullOrEmpty(autoResumePlanDate))
+                            if (!string.IsNullOrEmpty(autoResumePlanDate) )
                             {
                                 DateTime resumeplandate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(autoResumePlanDate));
                                 result = ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, resumeplandate);
