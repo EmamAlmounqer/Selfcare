@@ -370,6 +370,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
             List<Service> AvailableService = null;
+            string _simType = "both";
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -382,6 +383,15 @@ namespace LP.WSC.Micro.GetPlans.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
+                    var productDetails = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = Convert.ToString(client.GetProductCodeByMSISDN(regId, MSISDN)) });
+                    
+                    var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                    if (eligiblityrules != null)
+                    {
+                        _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                        if (_simType == "ESim,physicalSim")
+                            _simType = "both";
+                    }
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -397,6 +407,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
+
                     List<Service> lstExcludedPlans = AvailableService.Where(p => ServiceIdToExcluded.Any(c => c == p.Id)).ToList();
                     lstExcludedPlans.ForEach(p => AvailableService.Remove(p));
                     foreach (Service service in AvailableService)
@@ -426,6 +437,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
+                        purchasablePlan.simType = _simType;
                         plans.Add(purchasablePlan);
                     }
                 }
@@ -490,6 +502,7 @@ namespace LP.WSC.Micro.GetPlans.API
             string RemainingUnit = string.Empty;
             string orignalUnit = string.Empty;
             PlanPrice nextRenewalPrice = null;
+            string _simType = "both";
             // Dictionary<int, bool> CanBoostByServes = new Dictionary<int, bool>(); 
 
 
@@ -498,6 +511,16 @@ namespace LP.WSC.Micro.GetPlans.API
             {
                 using (POPlanServices client = new POPlanServices())
                 {
+                    var productDetails = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = Convert.ToString(client.GetProductCodeByMSISDN(regId, MSISDN)) });
+
+                    var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                    if (eligiblityrules != null)
+                    {
+                        _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                        if (_simType == "ESim,physicalSim")
+                            _simType = "both";
+                    }
+
                     if (!string.IsNullOrWhiteSpace(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -688,7 +711,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Used = subscription.UsedBalance,
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
                                     CanSwitch = subscription.CanSwitch,
-                                    IsScheduled = subscription.IsScheduled
+                                    IsScheduled = subscription.IsScheduled,
+                                    simType = _simType
                                 }
 
                                 );
@@ -749,6 +773,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
                                                 NextPlansList.Add(subscription.FutureServiceID);
                                                 ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
+                                                ObjPurchasablePlan.simType = _simType;
                                                 subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
 
@@ -782,6 +807,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.PriceDetails = AvailableServiceByServiceID.PriceDetails == null ? null : AvailableServiceByServiceID.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                                     ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
                                                     NextPlansList.Add(subscription.FutureServiceID);
+                                                    ObjPurchasablePlan.simType = _simType;
 
                                                 }
                                                 else
@@ -800,6 +826,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.ChargingType = AvailablePlans.ChargingType;
                                                     NextPlansList.Add(subscription.FutureServiceID);
                                                     ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
+                                                    ObjPurchasablePlan.simType = AvailablePlans.simType;
+
                                                 }
 
                                                 subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
@@ -819,6 +847,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ObjPurchasablePlan.IsChangeBase = IsChangeBase;
                                             ObjPurchasablePlan.VATPercentage = subscription.VATPercentage;
                                             ObjPurchasablePlan.PriceVATExc = subscription.ServiceCostVATExc;
+                                            ObjPurchasablePlan.simType = _simType;
 
                                             ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)); //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
                                             if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
@@ -1014,8 +1043,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
                                             ID = freePlanService.Id,
                                             ZoneID = freePlanService.ZoneId ?? 0,
-                                            PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
-                                        });
+                                            PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()                                        });
 
 
                                     }
@@ -1072,6 +1100,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                             PriceVATExc = service.CostVATExc,
                                                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
                                                             ZoneID = service.ZoneId ?? 0,
+                                                            simType = _simType,
                                                             PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
                                                             // PromotionCode= service.Promotions.PromotionId + "_" + service.PluginCode
 
@@ -1204,6 +1233,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.IsChangeBase = IsChangeBase;
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
+                                subscribedPlan.simType = _simType;
                                 subscribedPlan.CanSwitch = ContentService.CanSwitch;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
@@ -1244,6 +1274,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.IsChangeBase = IsChangeBase;
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
+                                subscribedPlan.simType = _simType;
                                 subscribedPlan.CanSwitch = ContentService.CanSwitch;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
@@ -1281,6 +1312,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
                                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
                                         purchasablePlan.ID = AvailableService.Id;
+                                        purchasablePlan.simType = _simType;
                                         purchasablePlan.ServiceStatus = "NextRenew";
 
                                         SubscriptionContentService.NextRenew.Add(purchasablePlan);
@@ -1360,7 +1392,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         ZoneID = PlansService.ZoneId ?? 0,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                         PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode,
-
+                                                        simType = _simType
 
 
                                                     });
@@ -1385,6 +1417,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         Commitment = freePlansService.FreePlan.Commitment,
                                                         PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                         ZoneID = PlansService.ZoneId ?? 0,
+                                                        simType = _simType,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                         PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
@@ -1465,6 +1498,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         Commitment = freePlansService.FreePlan.Commitment,
                                                         PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                         ZoneID = PlansService.ZoneId ?? 0,
+                                                        simType = _simType,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                         PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
@@ -1544,6 +1578,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     Commitment = freePlansService.FreePlan.Commitment,
                                                     PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                     ZoneID = PlansService.ZoneId ?? 0,
+                                                    simType = _simType,
                                                     PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                     PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
@@ -1572,6 +1607,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     Commitment = freePlansService.FreePlan.Commitment,
                                                     PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                     ZoneID = PlansService.ZoneId ?? 0,
+                                                    simType = _simType,
                                                     PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                     PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
@@ -1630,6 +1666,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     Commitment = freePlansService.FreePlan.Commitment,
                                                     PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                     ZoneID = PlansService.ZoneId ?? 0,
+                                                    simType = _simType,
                                                     PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                     PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
@@ -1657,6 +1694,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     Commitment = freePlansService.FreePlan.Commitment,
                                                     PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                     ZoneID = PlansService.ZoneId ?? 0,
+                                                    simType = _simType,
                                                     PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                     PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 

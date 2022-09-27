@@ -1693,6 +1693,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PromoTypeID" Type="int" Nullable="false" />
           <Property Name="IsMGM" Type="bit" />
           <Property Name="BookedNumberId" Type="int" />
+          <Property Name="IsRemovable" Type="bit" />
         </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
@@ -1736,6 +1737,8 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="RegID" Type="int" Nullable="false" />
           <Property Name="BookedNumberID" Type="int" />
           <Property Name="IsReserved" Type="bit" />
+          <Property Name="ReservationTime" Type="datetime" />
+          <Property Name="ExpiryTime" Type="datetime" />
         </EntityType>
         <EntityType Name="PromoStatus">
           <Key>
@@ -2468,7 +2471,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="BookedNumberId" Type="int" />
           <Property Name="PromotionId" Type="int" />
           <Property Name="IsPlanPaid" Type="bit" Nullable="false" />
-          <Property Name="PromotionIDs" Type="nvarchar" MaxLength="50" />
+          <Property Name="PromotionIDs" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -8784,6 +8787,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="BookedNumberId" Type="Int32" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="PromoCode" ToRole="Booked_Numbers" />
+          <Property Name="IsRemovable" Type="Boolean" />
         </EntityType>
         <Association Name="FK_CustomerPromoCodes_PromoCode">
           <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="1" />
@@ -9178,7 +9182,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="BookedNumberId" Type="Int32" />
           <Property Name="PromotionId" Type="Int32" />
           <Property Name="IsPlanPaid" Type="Boolean" Nullable="false" />
-          <Property Name="PromotionIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromotionIDs" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
         </EntityType>
         <Association Name="FK_UserSelectedPlan_ServicePayment">
@@ -9395,6 +9399,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="RegID" Type="Int32" Nullable="false" />
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="IsReserved" Type="Boolean" />
+          <Property Name="ReservationTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryTime" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="OffersDetail">
           <Key>
@@ -12559,6 +12565,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="PromoCode">
             <EntityTypeMapping TypeName="WSCModel.PromoCode">
               <MappingFragment StoreEntitySet="PromoCode">
+                <ScalarProperty Name="IsRemovable" ColumnName="IsRemovable" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
                 <ScalarProperty Name="IsMGM" ColumnName="IsMGM" />
                 <ScalarProperty Name="PromoTypeID" ColumnName="PromoTypeID" />
@@ -12943,6 +12950,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySetMapping Name="PromoForLater">
             <EntityTypeMapping TypeName="WSCModel.PromoForLater">
               <MappingFragment StoreEntitySet="PromoForLater">
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="ReservationTime" ColumnName="ReservationTime" />
                 <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />

@@ -19,5 +19,7 @@ namespace LP.WSC.DataAccess
         public int RegID { get; set; }
         public Nullable<int> BookedNumberID { get; set; }
         public Nullable<bool> IsReserved { get; set; }
+        public Nullable<System.DateTime> ReservationTime { get; set; }
+        public Nullable<System.DateTime> ExpiryTime { get; set; }
     }
 }
