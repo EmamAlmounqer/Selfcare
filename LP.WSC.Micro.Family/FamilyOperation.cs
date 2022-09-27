@@ -1381,7 +1381,7 @@ namespace LP.WSC.Micro.Family
                             //-------------------------Modify booked number Details  for the sub Account --------------------
                             process = "family_same_email_onboarding";
                             dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            product= client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                             bookedNumberDetails.ProductCode = product.ProductCode.ToString();
                             //-------------------------modify CRM Account Number -------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)

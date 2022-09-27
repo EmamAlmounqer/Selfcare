@@ -76,6 +76,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                         }
                         #endregion --------- cancel Schedule Termination ----------
 
+                        if()
                         nextrenewaldatetime = GetNextPlanRenewal(msisdn);
 
                         if (IsOMAN || Brand == "friendi") {

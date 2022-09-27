@@ -579,7 +579,7 @@ namespace LP.WSC.Micro.ExternalApis
                     return new List<DataContact.ExternalApis.BookedNumberV2>();
                 }
 
-                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
@@ -1449,13 +1449,14 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
 
-                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
-                        if (UserBookedNumber != null)
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
+                        //Booked_Numbers UserIOTBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
+                        if (UserBookedNumber != null && POProdact.Any(y => y.ProductCode == Convert.ToInt16(UserBookedNumber.ProductCode)))
                         {
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
-                        else if (db.Booked_Numbers.Any(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(x.ProductCode))))
+                        else if (UserBookedNumber != null && POiotProdact.Any(y => y.ProductCode == Convert.ToInt32(UserBookedNumber.ProductCode)))
                         {
                             responseCode = 0;
                             return true;
@@ -5937,7 +5938,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), orderID /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 15)
                                 {
 
                                     /*if (*/

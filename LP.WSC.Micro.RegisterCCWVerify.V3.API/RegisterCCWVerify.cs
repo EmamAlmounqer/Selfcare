@@ -345,7 +345,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 {
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                                     //Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
-                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                     using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                                     {
@@ -530,7 +530,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
                                 //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && x.ServicePaymentId == servicePayment.ID);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 //if (number.IsMNP)
                                 //{
@@ -617,7 +617,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
                         responseCode = 0;
 
-                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.ServicePaymentId == servicePayment.ID);
+                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.ServicePaymentId == servicePayment.ID);
 
                         HttpClientContext.Add("Amount", servicePayment.Amount.ToString());
                         if (bookednumber != null)
@@ -658,7 +658,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                 ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                             }
 
-                            Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.ServicePaymentId == servicePayment.ID);
+                            Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.ServicePaymentId == servicePayment.ID);
 
                             HttpClientContext.Add("Amount", servicePayment.Amount.ToString());
                             if (bookednumber != null)
@@ -964,7 +964,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
 
                             db.SaveChanges();
                         }
-                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         if (bookednumber != null)
                         {
                             if (bookednumber.ServicePaymentId == null)

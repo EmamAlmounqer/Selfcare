@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string adjustmenttypeForAutoTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForAutoTopUp"];
         private string adjustmenttypeForTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForTopUp"];
         private string Currency = System.Configuration.ConfigurationManager.AppSettings["Currency"];
+        private int MGMExpiryPeriodInMin = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MGMExpiryPeriodInMin"]);
 
 
 
@@ -179,7 +180,20 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
 
                 if (UserPromoDetails != null)
+                {
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID);
+
+                    //if (PromoDetails.IsMGM == true && UserPromoDetails.ReservationTime != null)
+                    //{
+                    //    if (UserPromoDetails.ExpiryTime <= DateTime.Now)
+                    //    {
+                    //        Result.PromoCode = string.Empty;
+                    //        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //        return Result;
+                    //    }
+                    //}
+                }
+
                 else
                     Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
 
@@ -266,6 +280,26 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             RegID = regId
 
                         };
+                        if (PromoDetails != null && PromoDetails.IsMGM == true)
+                        {
+                            //UserPromoDetails.ReservationTime = DateTime.Now;
+                            //UserPromoDetails.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+
+                            try
+                            {
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "MGMCode", Value = PromoDetails.Code });
+                                notification.CallNotification("MGM/ReservePromoForLater", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                            }
+
+                            catch (Exception e)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MGM", "MSISDN=" + MSISDN + ",Message=" + e);
+
+                            }
+                        }
                         db.PromoForLater.Add(UserPromoDetails);
 
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -277,6 +311,25 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         IfHadpromo.PromoCodeID = PromoDetails.ID;
                         IfHadpromo.RegID = regId;
                         IfHadpromo.IsReserved = true;
+                        if (PromoDetails != null && PromoDetails.IsMGM == true)
+                        {
+                            //IfHadpromo.ReservationTime = DateTime.Now;
+                            //IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                            try
+                            {
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "MGMCode", Value = PromoDetails.Code });
+                                notification.CallNotification("MGM/ReservePromoForLater", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                            }
+
+                            catch (Exception e)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MGM", "MSISDN=" + MSISDN + ",Message=" + e);
+
+                            }
+                        }
 
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
@@ -355,15 +408,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
         {
             List<AvailableEventsPromotionResponse> Response = new List<AvailableEventsPromotionResponse>();
             ResponseCode responseCode;
-           
+
             if (ClientContext.Instance != null)
             {
                 WSCEntities db = new WSCEntities();
                 List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
 
-                if (availableEventsLookUps!=null &&  availableEventsLookUps.Count>0)
+                if (availableEventsLookUps != null && availableEventsLookUps.Count > 0)
                 {
-                    
+
 
                     int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     //--------------------------------------Number Detail -------------------------------------------

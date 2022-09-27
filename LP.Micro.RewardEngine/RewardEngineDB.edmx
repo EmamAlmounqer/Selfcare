@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="RewardEngineModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="RewardChances">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="RewardID" Type="int" Nullable="false" />
+          <Property Name="RewardConcurrences" Type="decimal" Precision="18" Scale="3" />
+        </EntityType>
+        <EntityType Name="RewardHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RewardId" Type="int" Nullable="false" />
+          <Property Name="RedeemDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RewardSlices">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PromoID" Type="int" />
+          <Property Name="PluginCode" Type="varchar" MaxLength="50" />
+          <Property Name="RewardChance" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="ExternalRewardLink" Type="varchar" MaxLength="200" />
+          <Property Name="ExtraData" Type="varchar" MaxLength="100" />
+          <Property Name="TypeId" Type="int" />
+          <Property Name="ExternalUserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExternalPassword" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="RewardTypeLookup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Type" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_RewardChances_RewardSlices">
+          <End Role="RewardSlices" Type="Self.RewardSlices" Multiplicity="1" />
+          <End Role="RewardChances" Type="Self.RewardChances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardSlices">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardChances">
+              <PropertyRef Name="RewardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RewardHistory_RewardHistory">
+          <End Role="RewardSlices" Type="Self.RewardSlices" Multiplicity="1" />
+          <End Role="RewardHistory" Type="Self.RewardHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardSlices">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardHistory">
+              <PropertyRef Name="RewardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RewardSlices_RewardTypeLookup">
+          <End Role="RewardTypeLookup" Type="Self.RewardTypeLookup" Multiplicity="0..1" />
+          <End Role="RewardSlices" Type="Self.RewardSlices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardTypeLookup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardSlices">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RewardEngineModelStoreContainer">
+          <EntitySet Name="RewardChances" EntityType="Self.RewardChances" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RewardHistory" EntityType="Self.RewardHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RewardSlices" EntityType="Self.RewardSlices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RewardTypeLookup" EntityType="Self.RewardTypeLookup" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_RewardChances_RewardSlices" Association="Self.FK_RewardChances_RewardSlices">
+            <End Role="RewardSlices" EntitySet="RewardSlices" />
+            <End Role="RewardChances" EntitySet="RewardChances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RewardHistory_RewardHistory" Association="Self.FK_RewardHistory_RewardHistory">
+            <End Role="RewardSlices" EntitySet="RewardSlices" />
+            <End Role="RewardHistory" EntitySet="RewardHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RewardSlices_RewardTypeLookup" Association="Self.FK_RewardSlices_RewardTypeLookup">
+            <End Role="RewardTypeLookup" EntitySet="RewardTypeLookup" />
+            <End Role="RewardSlices" EntitySet="RewardSlices" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="RewardEngineModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="RewardChance">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="RewardID" Type="Int32" Nullable="false" />
+          <Property Name="RewardConcurrences" Type="Decimal" Precision="18" Scale="3" />
+          <NavigationProperty Name="RewardSlice" Relationship="Self.FK_RewardChances_RewardSlices" FromRole="RewardChances" ToRole="RewardSlices" />
+        </EntityType>
+        <EntityType Name="RewardHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RewardId" Type="Int32" Nullable="false" />
+          <Property Name="RedeemDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="RewardSlice" Relationship="Self.FK_RewardHistory_RewardHistory" FromRole="RewardHistory" ToRole="RewardSlices" />
+        </EntityType>
+        <EntityType Name="RewardSlice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PromoID" Type="Int32" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RewardChance" Type="Decimal" Precision="18" Scale="3" />
+          <NavigationProperty Name="RewardChances" Relationship="Self.FK_RewardChances_RewardSlices" FromRole="RewardSlices" ToRole="RewardChances" />
+          <NavigationProperty Name="RewardHistories" Relationship="Self.FK_RewardHistory_RewardHistory" FromRole="RewardSlices" ToRole="RewardHistory" />
+          <Property Name="ExternalRewardLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ExtraData" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TypeId" Type="Int32" />
+          <NavigationProperty Name="RewardTypeLookup" Relationship="RewardEngineModel.FK_RewardSlices_RewardTypeLookup" FromRole="RewardSlice" ToRole="RewardTypeLookup" />
+          <Property Name="ExternalUserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ExternalPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_RewardChances_RewardSlices">
+          <End Role="RewardSlices" Type="Self.RewardSlice" Multiplicity="1" />
+          <End Role="RewardChances" Type="Self.RewardChance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardSlices">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardChances">
+              <PropertyRef Name="RewardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RewardHistory_RewardHistory">
+          <End Role="RewardSlices" Type="Self.RewardSlice" Multiplicity="1" />
+          <End Role="RewardHistory" Type="Self.RewardHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardSlices">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardHistory">
+              <PropertyRef Name="RewardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RewardEngineEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="RewardChances" EntityType="Self.RewardChance" />
+          <EntitySet Name="RewardHistories" EntityType="Self.RewardHistory" />
+          <EntitySet Name="RewardSlices" EntityType="Self.RewardSlice" />
+          <AssociationSet Name="FK_RewardChances_RewardSlices" Association="Self.FK_RewardChances_RewardSlices">
+            <End Role="RewardSlices" EntitySet="RewardSlices" />
+            <End Role="RewardChances" EntitySet="RewardChances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RewardHistory_RewardHistory" Association="Self.FK_RewardHistory_RewardHistory">
+            <End Role="RewardSlices" EntitySet="RewardSlices" />
+            <End Role="RewardHistory" EntitySet="RewardHistories" />
+          </AssociationSet>
+          <EntitySet Name="RewardTypeLookups" EntityType="RewardEngineModel.RewardTypeLookup" />
+          <AssociationSet Name="FK_RewardSlices_RewardTypeLookup" Association="RewardEngineModel.FK_RewardSlices_RewardTypeLookup">
+            <End Role="RewardTypeLookup" EntitySet="RewardTypeLookups" />
+            <End Role="RewardSlice" EntitySet="RewardSlices" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="RewardTypeLookup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="RewardSlices" Relationship="RewardEngineModel.FK_RewardSlices_RewardTypeLookup" FromRole="RewardTypeLookup" ToRole="RewardSlice" />
+        </EntityType>
+        <Association Name="FK_RewardSlices_RewardTypeLookup">
+          <End Type="RewardEngineModel.RewardTypeLookup" Role="RewardTypeLookup" Multiplicity="0..1" />
+          <End Type="RewardEngineModel.RewardSlice" Role="RewardSlice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardTypeLookup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardSlice">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="RewardEngineModelStoreContainer" CdmEntityContainer="RewardEngineEntities">
+          <EntitySetMapping Name="RewardChances">
+            <EntityTypeMapping TypeName="RewardEngineModel.RewardChance">
+              <MappingFragment StoreEntitySet="RewardChances">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="RewardID" ColumnName="RewardID" />
+                <ScalarProperty Name="RewardConcurrences" ColumnName="RewardConcurrences" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RewardHistories">
+            <EntityTypeMapping TypeName="RewardEngineModel.RewardHistory">
+              <MappingFragment StoreEntitySet="RewardHistory">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="RewardId" ColumnName="RewardId" />
+                <ScalarProperty Name="RedeemDate" ColumnName="RedeemDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RewardSlices">
+            <EntityTypeMapping TypeName="RewardEngineModel.RewardSlice">
+              <MappingFragment StoreEntitySet="RewardSlices">
+                <ScalarProperty Name="ExternalPassword" ColumnName="ExternalPassword" />
+                <ScalarProperty Name="ExternalUserName" ColumnName="ExternalUserName" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="ExtraData" ColumnName="ExtraData" />
+                <ScalarProperty Name="ExternalRewardLink" ColumnName="ExternalRewardLink" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PromoID" ColumnName="PromoID" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="RewardChance" ColumnName="RewardChance" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RewardTypeLookups">
+            <EntityTypeMapping TypeName="RewardEngineModel.RewardTypeLookup">
+              <MappingFragment StoreEntitySet="RewardTypeLookup">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

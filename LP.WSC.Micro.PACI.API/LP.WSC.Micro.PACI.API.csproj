@@ -15,7 +15,7 @@
     <RootNamespace>LP.WSC.Micro.PACI.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.PACI.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -527,9 +527,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>62923</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.PACI.API</IISUrl>
-          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost/LP.WSC.Micro.PACI.API</IISAppRootUrl>
+          <IISUrl>http://localhost:50098/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

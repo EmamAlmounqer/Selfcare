@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
                 var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
                 var SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
-                isPlanPaid = (SelectedPlan != null && SelectedPlan.ServicePaymentId != null && SelectedPlan.ServicePaymentId > 0);
+                isPlanPaid = (SelectedPlan != null && SelectedPlan.ServicePaymentId != null && SelectedPlan.ServicePaymentId > 0 && Convert.ToBoolean(SelectedPlan.ServicePayment.IsConfirmed));
                 if (numbersForOwner.Count > 0)
                 {
                     numbers.AddRange(numbersForOwner);
@@ -122,6 +122,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     //get selected plan for the number , if no selected plans , get default plans based on productcode
                     bookedNumber.SavedPlans = GetPlans(number, number.ProductCode, out responseCode);
+                    isPlanPaid = bookedNumber.SavedPlans.Any(x => x.IsPlanPaid);
                     //if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
                     bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID) || (x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true));
                     bool IsEsim = context.ESimDetails.Any(x => x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true);
@@ -154,10 +155,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
                         bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
-                    else if (userAddonDetails != null)
+                    else if (userAddonDetails != null || Convert.ToBoolean(ConfigurationManager.AppSettings["IsKWT"]))
                     {
                         bookedNumber.IsMonthlyTopup = false;
-                        bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
+                        bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails?.Value);
                         bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else
@@ -333,7 +334,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
-                    result.IsPlanPaid = userSelectedPlan.ServicePaymentId != null && userSelectedPlan.ServicePaymentId > 0;
+                    result.IsPlanPaid = userSelectedPlan.ServicePaymentId != null && userSelectedPlan.ServicePaymentId > 0 && Convert.ToBoolean(userSelectedPlan.ServicePayment.IsConfirmed);
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
                     string IsSelected = "true";
                     using (POPlanServices Client = new POPlanServices())

@@ -2841,6 +2841,37 @@ namespace LP.WSC.Core.POPlanServices
             return IsSuccess;
         }
 
+        public PlanPrice GetLastSubscriptionPackagePrice(SubscribeRequest subscribeRequest, bool isIncludePromotion, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            PlanPrice planPrice = new PlanPrice();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetLastSubscriptionPackagePrice(subscribeRequest, isIncludePromotion);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                planPrice.NetCost = -1;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetLastSubscriptionPackagePrice", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                planPrice.NetCost = -1;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetLastSubscriptionPackagePrice", "", ex);
+            }
+            return planPrice;
+        }
+
 
         //public bool CheckAbilityToChangePlan(string MSISDN,  out ResultCode resultCode)
         //{

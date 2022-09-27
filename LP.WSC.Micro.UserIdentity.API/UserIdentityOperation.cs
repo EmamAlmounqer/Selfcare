@@ -456,14 +456,15 @@ namespace LP.WSC.Micro.UserIdentity.API
                         try
                         {
                             DateTime dtDateOfBirth = Convert.ToDateTime(userIdentity.DateOfBirth);
-                            string sDateOfBirth = dtDateOfBirth.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                            DateTime dtExpiryDate = Convert.ToDateTime(userIdentity.ExpiryDate);
                             ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
                             checkEligibility = client.CheckEligibilityServiceV2(new ActivationService.CheckEligibilityV2
                             {
                                 IDNumber = userIdentity.IDNumber,
                                 IDType = userIdentity.IDType.ToString(),
                                 NationalityCode = userIdentity.NationalityID,
-                                DoB = sDateOfBirth,
+                                DoB = dtDateOfBirth.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                                IDExpiryDate = dtExpiryDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                                 SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
                             });
                             Result.IsEligible = checkEligibility.IsEligible;

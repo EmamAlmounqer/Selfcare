@@ -306,7 +306,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
                         RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment /*|| servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee*/)
                             rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
 
@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
                             parameterList = new List<EventParam>();
-                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); ;
+                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); 
                             parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
 
                             notification.CallNotification("CreditCard/PayForEsim", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();

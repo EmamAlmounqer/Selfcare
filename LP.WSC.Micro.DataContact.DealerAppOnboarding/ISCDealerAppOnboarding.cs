@@ -68,6 +68,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "SIM")]
         simResult SIM(bool IsESIM, string IMSI, string Email);
 
+        [OperationContract(Name = "ScanSimReplacement")]
+        simResult ScanSimReplacement(bool IsESIM, string IMSI, string MSISDN);
+
         [OperationContract(Name = "BlockSIM")]
         booleanResult BlockSIM(string MSISDN, bool block);
 

@@ -287,7 +287,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         }
 
                                         //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
-                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == regId && x.IsPrimary && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
                                         if (paidNumber != null)
                                         {
                                             //if (paidNumber.IsMNP)
@@ -319,6 +319,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             {
                                                 MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
                                                 MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+                                                MNPBookedNumber.CRMAccountID = paidNumber.CRMAccountID;
 
                                                 VanityLevels vanitylevels = new VanityLevels();
                                                 vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);

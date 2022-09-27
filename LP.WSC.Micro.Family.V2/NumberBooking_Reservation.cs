@@ -708,6 +708,28 @@ namespace LP.WSC.Micro.Family.V2
                 }
             }
             //------------------------------------------------------------------------------------------------------------------------
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+            if (paidNumber != null && !(db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3)))
+            {
+                var plan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
+                if (!(db.Booked_Numbers.Any(x => x.ID == plan.BookedNumberId && x.ReservationStatus == 3 && x.BookingStatus == 1)))
+                {
+                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+                    VanityLevels vanitylevels = new VanityLevels();
+                    string commitPeriod = "";
+                    commitPeriod = vanityDetails.CommitPeriod;
+                    booked_numbers.CommitReservationTime = DateTime.Now;
+                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                    booked_numbers.BookingExpiryDate = commitexpiryDate;
+                    booked_numbers.ProductCode = paidNumber.ProductCode;
+                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                    booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
+                    booked_numbers.CRMAccountID = paidNumber.CRMAccountID;
+
+                    db.SaveChanges();
+                }
+            }
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
@@ -1077,7 +1099,7 @@ namespace LP.WSC.Micro.Family.V2
             {
                 //string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
                 //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
-                var bookednumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
+                var bookednumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2) || (x.ReservationStatus == (int)ReservationType.commit)) && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
                     bookednumber = new BookedNumber();

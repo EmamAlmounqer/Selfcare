@@ -885,7 +885,7 @@ namespace LP.WSC.Micro.Activation.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (((x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0) || (x.ReservationStatus == 1) || (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)) && x.BookingExpiryDate >= DateTime.Now);
                 CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
 
                 if (customerEligibililtyDetails != null)
@@ -1497,7 +1497,7 @@ namespace LP.WSC.Micro.Activation.API
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
                 //Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                 //Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && /*(*//*(*/x.ReservationStatus == 3 && x.BookingStatus == 0/*)*/ /*|| (x.ReservationStatus == 1)*//*)*/ && x.BookingExpiryDate >= DateTime.Now);
-                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
 
                 CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
 

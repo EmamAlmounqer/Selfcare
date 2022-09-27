@@ -60,11 +60,13 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
             }
 
             Results.DenominationsTopUp = new List<denominationV2>();
+            Results.DenominationsAutoTopUp = new List<denominationV2>();
             bool IsInPeriod = true;
             List<PromotionDenominations> Denominations = new List<PromotionDenominations>();
 
 
             denominationV2 OneOffDenomination = new denominationV2();
+            denominationV2 AutoTopUpListDenomination = new denominationV2();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new PromotionService.PromotionBenefit();
             LP.WSC.Micro.AutoRechargeDetails.API.V5.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new PromotionService.PromotionBenefit();
 
@@ -76,10 +78,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-          
+
             using (WSCEntities db = new WSCEntities())
             {
-                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (NumberDetails == null)
                 {
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -99,7 +101,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 {
                     Denominations = db.PromotionDenominations.Where(x => x.Brand != "FRiENDi").ToList();
                 }
-               
+
                 foreach (var PromotionDenomination in Denominations)
                 {
                     OneOffDenomination = new denominationV2()
@@ -109,6 +111,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                         BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0))
                     };
                     Results.DenominationsTopUp.Add(OneOffDenomination);
+
+
+                    AutoTopUpListDenomination = new denominationV2
+                    {
+                        Value = PromotionDenomination.Value ?? 0,
+                        BonusPercentage = PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0,
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0))
+
+                    };
+
+                    Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+
+
                 }
 
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;

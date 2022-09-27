@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
         private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
+        private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         //private string _PlanCode = ConfigurationManager.AppSettings.Get("PlanCode");
         //private bool AllowPlanCodeChange = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowPlanCodeChange"));
 
@@ -122,6 +124,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             DiscountValue = service.PlanPrice.DiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
+
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans
                         });
@@ -248,7 +251,64 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
                     else
                     {
-                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<OfferListOb> OffersList = new List<OfferListOb>();
+                        if (EnablePreProdOffers)
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+
+                            //foreach (var Offer in DBOffer_preprod)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
+
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
                         List<PromoCode> BTLList = db.PromoCode.ToList();
                         //if (list != null)
                         //{
@@ -271,7 +331,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     {
                                         PromotionRequest poPromo = new PromotionRequest();
 
-                                        var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                        var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                         if (Offerdetails != null)
                                         {
                                             poPromo.PromotionId = Offerdetails.PromotionId;
@@ -321,7 +381,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     foreach (var offer in ApplayedOffer)
                                     {
                                         PromotionRequest poPromo = new PromotionRequest();
-                                        var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                        var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                         if (Offerdetails != null)
                                         {
                                             poPromo.PromotionId = Offerdetails.PromotionId;
@@ -408,7 +468,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 foreach (var offer in ApplayedOffer)
                                 {
                                     PromotionRequest poPromo = new PromotionRequest();
-                                    var OfferDetails = list.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                    var OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                     if (OfferDetails != null)
                                     {
                                         poPromo.PromotionId = OfferDetails.PromotionId;
@@ -458,17 +518,17 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
-                    POPlanServices POclient = new POPlanServices();
-                    var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+                    //POPlanServices POclient = new POPlanServices();
+                    //var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
 
-                    string _simType = "both";
-                    var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules").Value;
-                    if (eligiblityrules != null)
-                    {
-                        _simType = eligiblityrules.Replace("{\"SimType\":\"", "").Replace("\"}", "");
-                        if (_simType == "ESim,physicalSim")
-                            _simType = "both";
-                    }
+                    //string _simType = "both";
+                    //var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                    //if (eligiblityrules != null)
+                    //{
+                    //    _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    //    if (_simType == "ESim,physicalSim")
+                    //        _simType = "both";
+                    //}
 
 
 
@@ -521,6 +581,19 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Type = p.PromotionDTO.Type,
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                        IsMetrics = false,
+                                        //ExtendedValidity=p.PromotionDTO.ExtendedValidity
+                                        ExtendedValidity = 3
+                                    });
+                                }
+                                else if (p.PluginCode!=null && p.PluginCode.ToLower().Contains("merchant"))
+                                {
+                                    Promotion.Add(new PackagePromotion()
+                                    {
+
+                                        Type = null,
+                                        Value = null,
+                                        PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = false
 
                                     });
@@ -528,7 +601,19 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             });
 
                             if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
-                                Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = "36_Multi3M50Discount";
+                            {
+                                OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
+                                if (_offersDetail != null)
+                                    Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                //else if(EnablePreProdOffers)
+                                //{
+                                //    OffersDetail_preprod _offersDetail_pred = db.OffersDetail_preprod.FirstOrDefault(x => x.PromotionId == 36);
+                                //    if(_offersDetail_pred!=null)
+                                //        Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail_pred.PromotionId + "_" + _offersDetail_pred.PluginCode;
+                                //}
+                                    
+                            }
+
 
                         }
 
@@ -556,7 +641,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            simType = _simType
+                           // simType = _simType
 
                         });
                     }

@@ -1557,4 +1557,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.PromotionService.svc {
             return base.Channel.GetPromotionDetailsWithFiltersAsync(productCode, promotionId, promotionDetails);
         }
     }
+
+
+
+
+
 }

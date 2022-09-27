@@ -19,7 +19,7 @@ namespace LP.WSC.DataAccess
         public string ano { get; set; }
         public decimal amount { get; set; }
         public string tariff { get; set; }
-        public int CallZone { get; set; }
+        public int? CallZone { get; set; }
         public string countertypename { get; set; }
         public string internalreferenceid { get; set; }
     }

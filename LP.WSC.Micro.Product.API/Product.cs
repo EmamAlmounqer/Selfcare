@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Product.API
                         }
                         else
                         {
-                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
+                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters {ProductId= registration.ProductCode });
                             if (registration.ProductCode == null)
                             {
 
@@ -407,11 +407,13 @@ namespace LP.WSC.Micro.Product.API
                     {
                         regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     }
-                    
-                    if (HttpClientContext.Get("Virgin-Brand") != null)
+
+                    if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
                     {
                         Brand = HttpClientContext.Get("Virgin-Brand");
                     }
+                    else
+                        Brand = "Virgin";
 
                     if (HttpClientContext.Get("Virgin-Device-Id") != null)
                     {
