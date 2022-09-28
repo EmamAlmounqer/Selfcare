@@ -14,18 +14,9 @@ namespace LP.WSC.DataAccess
     
     public partial class Product
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Product()
-        {
-            this.ProductSelling = new HashSet<ProductSelling>();
-        }
-    
         public int ID { get; set; }
         public string Name { get; set; }
         public int CommissionableEventID { get; set; }
         public int RefID { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ProductSelling> ProductSelling { get; set; }
     }
 }

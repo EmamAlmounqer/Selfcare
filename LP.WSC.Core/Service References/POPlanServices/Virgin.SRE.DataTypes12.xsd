@@ -1942,4 +1942,12 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
+  <xs:complexType name="ManageSubscriptionsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionAction" type="tns:eSubscriptionAction" />
+      <xs:element xmlns:q20="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SubscriptionsIDs" nillable="true" type="q20:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ManageSubscriptionsRequest" nillable="true" type="tns:ManageSubscriptionsRequest" />
 </xs:schema>
