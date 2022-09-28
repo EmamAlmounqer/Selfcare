@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.Script.Serialization;
 using LP.Micro.DataContact.RewardEngine;
 using System.Web.Http.Filters;
+using System.Data.Entity;
 
 namespace LP.Micro.RewardEngine
 {
@@ -16,26 +17,79 @@ namespace LP.Micro.RewardEngine
     {
         public void RewardEquations()
         {
-
+            // chances will be in 10000%  D
+            // no duplicate in reward chances  D
+            // random number between 1 and 10000 depend on it will select the reward
+            // the percentage will divide on number of reward in RewardChances
+            // the number of applied offers will exclude from percentage of the day 
+            // then will calculate the new percetage for all existing rewards
+            // adding suggested promoCode 
+            // 10% percetage of 
         }
 
+        private decimal GetRewardChance(int rewardId)
+        {
+            using (RewardEngineEntities db = new RewardEngineEntities())
+            {
+                decimal rewardChance = db.RewardSlices.Where(x => x.Id == rewardId).FirstOrDefault().RewardChance.Value;
+                // 0.200
+
+                // get count of applied offers for this reward
+                int rewardChancesCount = db.RewardHistories.Where(x => x.RewardId == rewardId && DbFunctions.TruncateTime(x.RedeemDate) == DbFunctions.TruncateTime(DateTime.Now)).Count();
+                //5
+                decimal new1 = rewardChance / rewardChancesCount++;
+
+                //     rewardItem.
+            }
+
+            return decimal.MinValue;
+        }
+        class RewardChance
+        {
+            public int RewardID { get; set; }
+
+            public string Name { get; set; }
+
+            public double Chance { get; set; }
+        }
+
+        private RewardChance FindClosestChance(List<RewardChance> chances, int randomNumber)
+        {
+
+            return
+                (from chance in chances
+                 let difference = Math.Abs(chance.Chance - randomNumber)
+                 orderby difference, Math.Abs(chance.Chance), chance.Chance descending
+                 select chance
+                ).FirstOrDefault();
+        }
         public GetRewardListWithChancesResponse GetRewardListWithChances(string MSISDN)
         {
             GetRewardListWithChancesResponse returnParam = new GetRewardListWithChancesResponse();
             List<RewardItem> RewardList = new List<RewardItem>();
+            List<RewardChance> chances = new List<RewardChance>();
+
+            Random random = new Random();
+            int randomNO = random.Next(1, 10000);
 
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                List<RewardSlice> rewardSlice = db.RewardSlices.ToList();
-                foreach (RewardSlice DBReward in rewardSlice)
+                var rewardChancesList = db.RewardChances.Include(x => x.RewardSlice);
+                chances = rewardChancesList.Select(x => new RewardChance()
                 {
-                    RewardItem reward = new RewardItem();
-                    reward.Name = DBReward.Name;
-                    reward.RewardID = DBReward.Id;
-                    reward.Chance = DBReward.RewardChance ?? 0;
+                    RewardID = x.RewardID,
+                    Chance = (double)(x.RewardConcurrences.Value * 10000),
+                    Name = x.RewardSlice.Name
+                }).ToList();
+                var nearest = FindClosestChance(chances, randomNO);
 
-                    RewardList.Add(reward);
-                }
+                RewardList = rewardChancesList.Select(x => new RewardItem()
+                {
+                    RewardID = x.RewardID,
+                    Chance = x.RewardConcurrences.Value,
+                    Name = x.RewardSlice.Name
+                }).ToList();
+               
                 var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
                 DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
 
