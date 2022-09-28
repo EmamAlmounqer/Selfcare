@@ -1140,7 +1140,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
                                                     ZoneID = service.ZoneId ?? 0, } },
                                                     CurrentPlans = new List<SubscribedPlan> { new SubscribedPlan { Name = service.Name, Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString().Replace("_", "-"), Unit = UnitMaping(service.Unit), Validity = service.DurationInDays.ToString(),ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
-                                                    ZoneID = service.ZoneId ?? 0, } }
+                                                    ZoneID = service.ZoneId ?? 0,
+                                                    simType = _simType
+                                                    } }
 
                                                 });
                                             }
@@ -1474,8 +1476,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         PromotionDuration = freePlansService.FreePlan.PromotionDuration,
                                                         ZoneID = PlansService.ZoneId ?? 0,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
-                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
-
+                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode,
+                                                        simType = _simType
 
                                                     });
                                                 }
