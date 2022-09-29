@@ -155,7 +155,7 @@
       <Name>LP.WSC.Micro.InAppChat.API</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CheckDeliveryStatus\LP.WSC.Micro.NBO.CheckDeliveryStatus.csproj">
-      <Project>{1861A4F1-B04A-45ED-8F79-63BDBBC4BEB8}</Project>
+      <Project>{1861a4f1-b04a-45ed-8f79-63bdbbc4beb8}</Project>
       <Name>LP.WSC.Micro.NBO.CheckDeliveryStatus</Name>
     </ProjectReference>
   </ItemGroup>

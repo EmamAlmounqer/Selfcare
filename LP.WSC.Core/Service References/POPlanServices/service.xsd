@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>
@@ -1467,6 +1467,21 @@
   <xs:element name="ManageAllOrSpecificSubscriptionsResponse">
     <xs:complexType>
       <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSubscriptionPackagePrice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="request" nillable="true" type="q113:SubscribeRequest" />
+        <xs:element minOccurs="0" name="includeOptionalPromotions" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSubscriptionPackagePriceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetLastSubscriptionPackagePriceResult" nillable="true" type="q114:PlanPrice" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
 </xs:schema>

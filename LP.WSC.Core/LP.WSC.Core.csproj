@@ -920,10 +920,10 @@
     <None Include="Service References\PlanServices\Virgin.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays1.xsd">
+    <None Include="Service References\POPlanServices\Arrays.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays12.xsd">
+    <None Include="Service References\POPlanServices\Arrays1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
@@ -1038,18 +1038,18 @@
     <None Include="Service References\POPlanServices\PlanService65.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\POPlanServices\service.wsdl" />
+    <None Include="Service References\POPlanServices\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\service12.wsdl" />
-    <None Include="Service References\POPlanServices\service12.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service3.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
@@ -1064,10 +1064,10 @@
     <None Include="Service References\POPlanServices\Virgin.SRE.Common2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes12.xsd">
+    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
