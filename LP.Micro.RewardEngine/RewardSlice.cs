@@ -17,8 +17,8 @@ namespace LP.Micro.RewardEngine
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public RewardSlice()
         {
-            this.RewardChances = new HashSet<RewardChance>();
             this.RewardHistories = new HashSet<RewardHistory>();
+            this.RewardChances = new HashSet<RewardChance>();
         }
     
         public int Id { get; set; }
@@ -33,9 +33,9 @@ namespace LP.Micro.RewardEngine
         public string ExternalPassword { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<RewardChance> RewardChances { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RewardHistory> RewardHistories { get; set; }
         public virtual RewardTypeLookup RewardTypeLookup { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<RewardChance> RewardChances { get; set; }
     }
 }

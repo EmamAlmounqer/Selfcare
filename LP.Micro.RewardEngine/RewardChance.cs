@@ -16,7 +16,7 @@ namespace LP.Micro.RewardEngine
     {
         public int Id { get; set; }
         public int RewardID { get; set; }
-        public Nullable<decimal> RewardConcurrences { get; set; }
+        public Nullable<decimal> RewardAccuracy { get; set; }
     
         public virtual RewardSlice RewardSlice { get; set; }
     }

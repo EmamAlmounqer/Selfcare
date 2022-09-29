@@ -66,6 +66,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
+                    SuggestedRewardId = result.SuggestedRewardId,
                     RemainingTime = tuple == null ? "" : tuple.Item2,
                     CanSpin = tuple == null ? default : tuple.Item1,
                     Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()

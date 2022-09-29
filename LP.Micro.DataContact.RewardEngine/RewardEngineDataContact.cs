@@ -68,6 +68,8 @@ namespace LP.Micro.DataContact.RewardEngine
         
         [DataMember]
         public DateTime Date { get; set; }
+        [DataMember]
+        public int SuggestedRewardId { get; set; }
     }
 
     [Serializable]
@@ -103,6 +105,7 @@ namespace LP.Micro.DataContact.RewardEngine
     [DataContract]
     public class RewardItem
     {
+        public int ChanceID { get; set; }
         [DataMember]
         public int RewardID { get; set; }
 

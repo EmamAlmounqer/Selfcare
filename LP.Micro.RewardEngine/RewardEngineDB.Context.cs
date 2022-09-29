@@ -25,9 +25,9 @@ namespace LP.Micro.RewardEngine
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<RewardChance> RewardChances { get; set; }
         public virtual DbSet<RewardHistory> RewardHistories { get; set; }
         public virtual DbSet<RewardSlice> RewardSlices { get; set; }
         public virtual DbSet<RewardTypeLookup> RewardTypeLookups { get; set; }
+        public virtual DbSet<RewardChance> RewardChances { get; set; }
     }
 }
