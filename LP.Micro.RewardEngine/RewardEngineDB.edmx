@@ -11,7 +11,7 @@
           </Key>
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="RewardID" Type="int" Nullable="false" />
-          <Property Name="RewardConcurrences" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="RewardAccuracy" Type="decimal" Precision="18" Scale="3" />
         </EntityType>
         <EntityType Name="RewardHistory">
           <Key>
@@ -102,15 +102,6 @@
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="RewardEngineModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="RewardChance">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="RewardID" Type="Int32" Nullable="false" />
-          <Property Name="RewardConcurrences" Type="Decimal" Precision="18" Scale="3" />
-          <NavigationProperty Name="RewardSlice" Relationship="Self.FK_RewardChances_RewardSlices" FromRole="RewardChances" ToRole="RewardSlices" />
-        </EntityType>
         <EntityType Name="RewardHistory">
           <Key>
             <PropertyRef Name="ID" />
@@ -130,7 +121,6 @@
           <Property Name="PromoID" Type="Int32" />
           <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="RewardChance" Type="Decimal" Precision="18" Scale="3" />
-          <NavigationProperty Name="RewardChances" Relationship="Self.FK_RewardChances_RewardSlices" FromRole="RewardSlices" ToRole="RewardChances" />
           <NavigationProperty Name="RewardHistories" Relationship="Self.FK_RewardHistory_RewardHistory" FromRole="RewardSlices" ToRole="RewardHistory" />
           <Property Name="ExternalRewardLink" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="ExtraData" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
@@ -138,19 +128,8 @@
           <NavigationProperty Name="RewardTypeLookup" Relationship="RewardEngineModel.FK_RewardSlices_RewardTypeLookup" FromRole="RewardSlice" ToRole="RewardTypeLookup" />
           <Property Name="ExternalUserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ExternalPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="RewardChances" Relationship="RewardEngineModel.FK_RewardChances_RewardSlices" FromRole="RewardSlice" ToRole="RewardChance" />
         </EntityType>
-        <Association Name="FK_RewardChances_RewardSlices">
-          <End Role="RewardSlices" Type="Self.RewardSlice" Multiplicity="1" />
-          <End Role="RewardChances" Type="Self.RewardChance" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="RewardSlices">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="RewardChances">
-              <PropertyRef Name="RewardID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_RewardHistory_RewardHistory">
           <End Role="RewardSlices" Type="Self.RewardSlice" Multiplicity="1" />
           <End Role="RewardHistory" Type="Self.RewardHistory" Multiplicity="*" />
@@ -164,13 +143,8 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="RewardEngineEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="RewardChances" EntityType="Self.RewardChance" />
           <EntitySet Name="RewardHistories" EntityType="Self.RewardHistory" />
           <EntitySet Name="RewardSlices" EntityType="Self.RewardSlice" />
-          <AssociationSet Name="FK_RewardChances_RewardSlices" Association="Self.FK_RewardChances_RewardSlices">
-            <End Role="RewardSlices" EntitySet="RewardSlices" />
-            <End Role="RewardChances" EntitySet="RewardChances" />
-          </AssociationSet>
           <AssociationSet Name="FK_RewardHistory_RewardHistory" Association="Self.FK_RewardHistory_RewardHistory">
             <End Role="RewardSlices" EntitySet="RewardSlices" />
             <End Role="RewardHistory" EntitySet="RewardHistories" />
@@ -179,6 +153,11 @@
           <AssociationSet Name="FK_RewardSlices_RewardTypeLookup" Association="RewardEngineModel.FK_RewardSlices_RewardTypeLookup">
             <End Role="RewardTypeLookup" EntitySet="RewardTypeLookups" />
             <End Role="RewardSlice" EntitySet="RewardSlices" />
+          </AssociationSet>
+          <EntitySet Name="RewardChances" EntityType="RewardEngineModel.RewardChance" />
+          <AssociationSet Name="FK_RewardChances_RewardSlices" Association="RewardEngineModel.FK_RewardChances_RewardSlices">
+            <End Role="RewardSlice" EntitySet="RewardSlices" />
+            <End Role="RewardChance" EntitySet="RewardChances" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="RewardTypeLookup">
@@ -201,21 +180,33 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="RewardChance">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="RewardID" Type="Int32" Nullable="false" />
+          <Property Name="RewardAccuracy" Type="Decimal" Precision="18" Scale="3" />
+          <NavigationProperty Name="RewardSlice" Relationship="RewardEngineModel.FK_RewardChances_RewardSlices" FromRole="RewardChance" ToRole="RewardSlice" />
+        </EntityType>
+        <Association Name="FK_RewardChances_RewardSlices">
+          <End Type="RewardEngineModel.RewardSlice" Role="RewardSlice" Multiplicity="1" />
+          <End Type="RewardEngineModel.RewardChance" Role="RewardChance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RewardSlice">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="RewardChance">
+              <PropertyRef Name="RewardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="RewardEngineModelStoreContainer" CdmEntityContainer="RewardEngineEntities">
-          <EntitySetMapping Name="RewardChances">
-            <EntityTypeMapping TypeName="RewardEngineModel.RewardChance">
-              <MappingFragment StoreEntitySet="RewardChances">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="RewardID" ColumnName="RewardID" />
-                <ScalarProperty Name="RewardConcurrences" ColumnName="RewardConcurrences" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="RewardHistories">
             <EntityTypeMapping TypeName="RewardEngineModel.RewardHistory">
               <MappingFragment StoreEntitySet="RewardHistory">
@@ -246,6 +237,15 @@
             <EntityTypeMapping TypeName="RewardEngineModel.RewardTypeLookup">
               <MappingFragment StoreEntitySet="RewardTypeLookup">
                 <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RewardChances">
+            <EntityTypeMapping TypeName="RewardEngineModel.RewardChance">
+              <MappingFragment StoreEntitySet="RewardChances">
+                <ScalarProperty Name="RewardAccuracy" ColumnName="RewardAccuracy" />
+                <ScalarProperty Name="RewardID" ColumnName="RewardID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

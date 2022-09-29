@@ -34,6 +34,8 @@ namespace LP.WSC.Micro.DataContract.Reward
         public bool CanSpin { get; set; }
         [DataMember]
         public string RemainingTime { get; set; }
+        [DataMember]
+        public int SuggestedRewardId { get; set; }
 
     }
 }

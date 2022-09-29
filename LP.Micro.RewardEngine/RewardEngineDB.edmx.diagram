@@ -5,13 +5,13 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="ad0def9bb9eb4e73a84bd5aeb29d4609" Name="Diagram1">
-        <EntityTypeShape EntityType="RewardEngineModel.RewardChance" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="RewardEngineModel.RewardHistory" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
         <EntityTypeShape EntityType="RewardEngineModel.RewardSlice" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
-        <AssociationConnector Association="RewardEngineModel.FK_RewardChances_RewardSlices" ManuallyRouted="false" />
         <AssociationConnector Association="RewardEngineModel.FK_RewardHistory_RewardHistory" ManuallyRouted="false" />
         <EntityTypeShape EntityType="RewardEngineModel.RewardTypeLookup" Width="1.5" PointX="5.375" PointY="0.75" />
         <AssociationConnector Association="RewardEngineModel.FK_RewardSlices_RewardTypeLookup" />
+        <EntityTypeShape EntityType="RewardEngineModel.RewardChance" Width="1.5" PointX="3" PointY="1" />
+        <AssociationConnector Association="RewardEngineModel.FK_RewardChances_RewardSlices" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
