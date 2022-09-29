@@ -1383,11 +1383,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1530,12 +1525,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="PACIRequests">
           <Key>
             <PropertyRef Name="ID" />
@@ -1761,6 +1750,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PromoTypeID" Type="int" Nullable="false" />
           <Property Name="IsMGM" Type="bit" />
           <Property Name="BookedNumberId" Type="int" />
+          <Property Name="IsRemovable" Type="bit" />
         </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
@@ -2587,7 +2577,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="BookedNumberId" Type="int" />
           <Property Name="PromotionId" Type="int" />
           <Property Name="IsPlanPaid" Type="bit" Nullable="false" />
-          <Property Name="PromotionIDs" Type="nvarchar" MaxLength="50" />
+          <Property Name="PromotionIDs" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -3036,7 +3026,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
-
         <Association Name="FK_Booked_Numbers_SimReplacement">
           <End Role="SimReplacement" Type="Self.SimReplacement" Multiplicity="0..1" />
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
@@ -8007,6 +7996,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="PromoCode" ToRole="Booked_Numbers" />
           <NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
           <NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoCode" FromRole="PromoCode" ToRole="PromoType" />
+          <Property Name="IsRemovable" Type="Boolean" />
         </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
@@ -8845,7 +8835,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="BookedNumberId" Type="Int32" />
           <Property Name="PromotionId" Type="Int32" />
           <Property Name="IsPlanPaid" Type="Boolean" Nullable="false" />
-          <Property Name="PromotionIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromotionIDs" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
         </EntityType>
         <EntityType Name="UserSignature">
@@ -12643,6 +12633,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="PromoCode">
             <EntityTypeMapping TypeName="WSCModel.PromoCode">
               <MappingFragment StoreEntitySet="PromoCode">
+                <ScalarProperty Name="IsRemovable" ColumnName="IsRemovable" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
                 <ScalarProperty Name="IsMGM" ColumnName="IsMGM" />
                 <ScalarProperty Name="PromoTypeID" ColumnName="PromoTypeID" />

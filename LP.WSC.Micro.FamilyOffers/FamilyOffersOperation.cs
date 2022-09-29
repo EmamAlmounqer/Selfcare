@@ -463,7 +463,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.IsApplied = _IsApplied;
                                 oNewOffer.IsEligible = true;
                                 oNewOffer.OfferType = Offer.OfferType;
-                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
@@ -477,8 +477,8 @@ namespace LP.WSC.Micro.FamilyOffers
                             {
                                 FamilyOffer oNewOffer = new FamilyOffer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
-                                
-                                oNewOffer.Name = oPromotionDetails.PromotionBenefit.Name;
+
+                                oNewOffer.Name = promoDetails.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
 
 
                                 oNewOffer.Unit = "";
@@ -487,10 +487,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.IsApplied = _IsApplied;
 
                                 oNewOffer.IsEligible = true;
-                                oNewOffer.OfferType = promoDetails.PromoType.TypeDescription;
-                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.OfferType = null;//promoDetails.PromoType.TypeDescription;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = null;
-                                oNewOffer.PromoCode = null;
+                                oNewOffer.PromoCode = promoDetails.Code ?? null;
                                 oNewOffer.IsAdvertising = false;
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
@@ -646,17 +646,22 @@ namespace LP.WSC.Micro.FamilyOffers
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Response;
                                     }
-                                    else if (OffersDetails != null)
+                                    else
                                     {
+
                                         PromoForLater BTLPromo = null;
-                                        var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
-                                        if (SelectedBtlPromo != null)
-                                            BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
-
-                                        db.CustomersOffers.Remove(OffersDetails);
-                                        if (BTLPromo != null)
-                                            db.PromoForLater.Remove(BTLPromo);
-
+                                        var SelectedBtlPromo = BTLPromotiones.Where(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]).ToList();
+                                        if (SelectedBtlPromo != null && SelectedBtlPromo.Count > 0)
+                                        {
+                                            foreach (PromoCode SelectedPromo in SelectedBtlPromo)
+                                            {
+                                                BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedPromo.ID);
+                                                if (BTLPromo != null)
+                                                    db.PromoForLater.Remove(BTLPromo);
+                                            }
+                                        }
+                                        if (OffersDetails != null)
+                                            db.CustomersOffers.Remove(OffersDetails);
                                         db.SaveChanges();
                                     }
                                 }
@@ -678,7 +683,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
                                     if (OffersDetails != null)
                                         SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
-                                    if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                                    if (oESimDetails != null && OffersDetails != null && SelectedOffer?.PreRequisite?.ToLower() == "esim")
                                     {
                                         oESimDetails.IsValid = false;
                                         if (OffersDetails != null && OffersDetails.PromotionId == 24)
@@ -689,23 +694,23 @@ namespace LP.WSC.Micro.FamilyOffers
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Response;
                                     }
-                                    else if (OffersDetails != null)
-                                    {
-                                        PromoForLater BTLPromo = null;
-                                        var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
-                                        if (SelectedBtlPromo != null)
-                                            BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
-
-                                        db.CustomersOffers.Remove(OffersDetails);
-                                        if (BTLPromo != null)
-                                            db.PromoForLater.Remove(BTLPromo);
-
-                                        db.SaveChanges();
-                                    }
                                     else
                                     {
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
+                                        PromoForLater BTLPromo = null;
+                                        var SelectedBtlPromo = BTLPromotiones.Where(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]).ToList();
+                                        if (SelectedBtlPromo != null && SelectedBtlPromo.Count > 0)
+                                        {
+                                            foreach (PromoCode SelectedPromo in SelectedBtlPromo)
+                                            {
+                                                BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedPromo.ID);
+                                                if (BTLPromo != null)
+                                                    db.PromoForLater.Remove(BTLPromo);
+                                            }
+                                        }
+                                        if (OffersDetails != null)
+                                            db.CustomersOffers.Remove(OffersDetails);
+
+                                        db.SaveChanges();
                                     }
                                 }
                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

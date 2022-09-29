@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 using (POPlanServices client = new POPlanServices())
                 {
-                    string prodCode = (Response.SavedPlans.Any() ? Response.SavedPlans.FirstOrDefault().ProductCode : "1");
+                    string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
                     ResultCode Result;
                     List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), isIncludePromotion, out Result);
 
@@ -804,7 +804,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                                 var currents = POclient.GetRecentMGMReferees(referrerNumber, out resultCode);
                                                                 if (resultCode.ErrorCode == "000" && currents != null && currents.RemainingReferees == 0)
                                                                 {
-                                                                   
+
                                                                     parameterList = new List<EventParam>();
                                                                     parameterList = new List<EventParam>();
                                                                     parameterList.Add(new EventParam() { Name = "MGMCode", Value = promoCode.Code });

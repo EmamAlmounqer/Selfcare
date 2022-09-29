@@ -2697,8 +2697,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                 Registration ParentCrmAccountId = db.Registration.FirstOrDefault(x => x.ID == RegId);
 
                 Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) /*|| (x.ReservationStatus == 1)*/) && x.BookingExpiryDate >= DateTime.Now);
-                if (UserCommitNumber != null )
+                if (UserCommitNumber != null)
                 {
+                    CustomerEligibililty customerEligibililtyDetails = ParentCrmAccountId.CustomerEligibililty;
+
 
                     //string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                     var CheckIdentity = CheckUserIdentity(RegId);
@@ -2719,32 +2721,39 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                             if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
                             else Process = ActivationService.SelfActivationProcess.Family;
-
-                            if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit && UserCommitNumber.ServicePaymentId != null && UserCommitNumber.ServicePayment.IsServiceDelivered == true && UserCommitNumber.ServicePayment.IsConfirmed == true)
+                            if (customerEligibililtyDetails != null && customerEligibililtyDetails.IsEligibile == true)
                             {
-                                UserCommitNumber.ActivationState = 1;
-                                db.SaveChanges();
-                                absherToken = CheckIdentity.AbsherToken;
-                                Task.Run(() => ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, Process, absherToken, isESIM, userIMSI, RegId));
-
-
-                                if (UserCommitNumber.IsMNP)
+                                if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit && UserCommitNumber.ServicePaymentId != null && UserCommitNumber.ServicePayment.IsServiceDelivered == true && UserCommitNumber.ServicePayment.IsConfirmed == true)
                                 {
-                                    UserCommitNumber.MNPStatusID = (int)MNPStatus.Pending;
                                     UserCommitNumber.ActivationState = 1;
+                                    db.SaveChanges();
+                                    absherToken = CheckIdentity.AbsherToken;
+                                    Task.Run(() => ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, customerEligibililtyDetails, Process, absherToken, isESIM, userIMSI, RegId));
+
+
+                                    if (UserCommitNumber.IsMNP)
+                                    {
+                                        UserCommitNumber.MNPStatusID = (int)MNPStatus.Pending;
+                                        UserCommitNumber.ActivationState = 1;
+                                    }
+                                    db.SaveChanges();
+
+                                    requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return requestActivation;
+
+
                                 }
-                                db.SaveChanges();
+                                else
+                                {
+                                    requestActivation.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                                    return requestActivation;
 
-                                requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return requestActivation;
-
-
+                                }
                             }
                             else
                             {
-                                requestActivation.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                                requestActivation.Response = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
                                 return requestActivation;
-
                             }
 
 
@@ -2776,7 +2785,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         }
 
 
-        public void ActivationServiceClient(Registration ParentCrmAccountId, Booked_Numbers UserCommitNumber, ActivationService.SelfActivationProcess Process, string absherToken, bool isESIM, string userIMSI, int regId)
+        public void ActivationServiceClient(Registration ParentCrmAccountId, Booked_Numbers UserCommitNumber, CustomerEligibililty oCustomerEligibililty, ActivationService.SelfActivationProcess Process, string absherToken, bool isESIM, string userIMSI, int regId)
         {
             RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
@@ -2798,6 +2807,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                     Email = UserCommitNumber.Email,
                     ParentCRMAccountId = ParentCrmAccountId.AccountNumber,
                     MSISDN = UserCommitNumber.BookedNumber,
+                    IDNumber = oCustomerEligibililty.IDNumber,
+                    IDTypeCode = oCustomerEligibililty.IDType,
+                    CountryCode = oCustomerEligibililty.NationalityID,
+                    CityID = Convert.ToInt32(oCustomerEligibililty.CityID),
                     Process = Process,
                     IAMToken = absherToken,
                     IsESIMActivation = isESIM,

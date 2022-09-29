@@ -502,7 +502,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
                 using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
-                                                                                                                                                                                                                                                                                                                                                                  // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
                 // -------------------------------------------Nobill call------------------------------------------------------------ -
                 DateTime toDateNobill = DateTime.Now;
@@ -589,5 +589,24 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
 
         }
+
+
+        public booleanResult RedeemAdsPromoCode(string MSISDN, string AdsId)
+        {
+            booleanResult Response = new booleanResult();
+            Promotion promotion = new Promotion();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                return promotion.RedeemAdsPromoCode(AdsId, RegID, MSISDN);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
     }
 }

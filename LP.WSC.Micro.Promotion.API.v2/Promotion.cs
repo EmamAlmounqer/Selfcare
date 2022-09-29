@@ -613,6 +613,112 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         }
 
+        public booleanResult RedeemAdsPromoCode(string AdsId, int regId, string MSISDN)
+        {
+            int nAdsId = Convert.ToInt32(AdsId);
+            double orignalSize = 0;
+            string orignalUnit = string.Empty;
+            List<int> ServiceId = null;
+            PromotionBenefit AddPromoresult = new PromotionBenefit();
+            PromotionalAds promocode = null;
+            Booked_Numbers bookednumber = null;
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            booleanResult Results = new booleanResult();
+            PromotionV5 promotion = new PromotionV5();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (MSISDN != null)
+                {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
+
+                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                }
+                else
+                {
+                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                }
+
+                if (bookednumber != null)
+                {
+                    promocode = db.PromotionalAds.FirstOrDefault(x => x.ID == (int)nAdsId && x.EndDate >= DateTime.Now);
+                    if (promocode != null && promocode.PluginCode != null)
+                    {
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                            AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
+                            //-------------------------------------------Promo Details---------------------------------------------------
+                            PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, out resultCode);
+                            string PromoID = PromoDetails.PromotionBenefit.PromotionDTO?.Value;
+                            string INTPromoSize = "";
+                            string PromoType = "";
+                            if (!string.IsNullOrEmpty(PromoID))
+                            {
+                                string PromoSize = PromoID.Split(':')[4].Split(',')[0];
+                                PromoSize = PromoSize.Replace("}", "");
+                                INTPromoSize = PromoSize;
+                                PromoType = PromoID.Split(':')[2].Split(',')[0];
+                                PromoType = PromoType.Replace("\"", "");
+                            }
+                            //------------------------geting the Expiry Data for the Promo Code ---------------------------------
+                            int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                            CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
+                            var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+
+                            //-----------------------------------------------------------------------------------------------------------
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                //send A notification on case of succses 
+                                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                HttpClientContext.Add("PromoRedeem", param);
+                                HttpClientContext.Add("ResponseCode", "Success");
+
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            }
+                            else
+                            {
+                                Results.Response.ErrorMessage = resultCode.Message;
+                                Results.Response.IsSuccess = false;
+                                Results.Response.SuccessMessage = "";
+                                Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("AdsPromoRedeem", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
+
+                                if (promoSubscribtionDetails != null)
+                                {
+                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                    HttpClientContext.Add("PromoRedeem", param);
+                                    HttpClientContext.Add("ResponseCode", "Failed");
+                                }
+                                return Results;
+                            }
+                        }
+                    }
+                    else
+                    {
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                        return Results;
+                    }
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Results;
+                }
+            }
+        }
 
     }
 }
