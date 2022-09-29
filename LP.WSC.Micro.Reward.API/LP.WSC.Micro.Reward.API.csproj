@@ -97,10 +97,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\RewardEngine\LP.WSC.Micro.Reward.API.RewardEngine.booleanResult.datasource">
+    <Content Include="Connected Services\RewardEngine\LP.WSC.Micro.Reward.API.RewardEngine.GetRewardListWithChancesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\RewardEngine\LP.WSC.Micro.Reward.API.RewardEngine.GetRewardListWithChancesResponse.datasource">
+    <Content Include="Connected Services\RewardEngine\LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\RewardEngine\RewardEngine.disco" />

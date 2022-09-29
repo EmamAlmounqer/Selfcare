@@ -12,6 +12,7 @@ using System.Web.Http.Filters;
 using System.Data.Entity;
 using System.Configuration;
 using System.Threading;
+using Newtonsoft.Json;
 
 namespace LP.Micro.RewardEngine
 {
@@ -33,26 +34,20 @@ namespace LP.Micro.RewardEngine
         #region
 
         #endregion
-        class RewardChance
-        {
-            public int From { get; set; }
-            public int To { get; set; }
-            public int RewardId { get; set; }
-            public int ChanceId { get; set; }
-        }
 
-        private RewardChance GetReward(List<RewardChance> chances, int randomNumber)
+
+        private LP.Micro.DataContact.RewardEngine.RewardChance GetReward(List<LP.Micro.DataContact.RewardEngine.RewardChance> chances, int randomNumber)
         {
             return chances.Where(item => (randomNumber >= item.From) && (randomNumber <= item.To)).FirstOrDefault();
         }
-        private List<RewardChance> GetRewardChanceRange(List<RewardItem> rewardList)
+        private List<LP.Micro.DataContact.RewardEngine.RewardChance> GetRewardChanceRange(List<RewardItem> rewardList)
         {
-            List<RewardChance> chances = new List<RewardChance>();
+            List<LP.Micro.DataContact.RewardEngine.RewardChance> chances = new List<LP.Micro.DataContact.RewardEngine.RewardChance>();
             int count = 1;
             decimal y = upperBoundOfRandomNumber / 100;
             foreach (var item in rewardList)
             {
-                RewardChance chance = new RewardChance();
+                LP.Micro.DataContact.RewardEngine.RewardChance chance = new LP.Micro.DataContact.RewardEngine.RewardChance();
                 if (count == 1)
                 {
                     chance.ChanceId = item.ChanceID;
@@ -70,7 +65,7 @@ namespace LP.Micro.RewardEngine
                 }
                 chances.Add(chance);
             }
-            RewardChance lastChance = chances.LastOrDefault();
+            LP.Micro.DataContact.RewardEngine.RewardChance lastChance = chances.LastOrDefault();
             if (lastChance.To > upperBoundOfRandomNumber) lastChance.To = upperBoundOfRandomNumber;
             return chances;
         }
@@ -93,7 +88,7 @@ namespace LP.Micro.RewardEngine
                 }).ToList();
 
                 var RewardChances = GetRewardChanceRange(RewardList);
-                RewardChance reward = GetReward(RewardChances, randomNO);
+                LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
 
                 returnParam.SuggestedRewardId = reward.RewardId;
 
@@ -110,36 +105,36 @@ namespace LP.Micro.RewardEngine
             return returnParam;
         }
 
-        public booleanResult RedeemReward(string MSISDN, int RewardId, int ProductCode)
+        public RedeeemRewardResponse RedeemReward(string MSISDN, int RewardId, int ProductCode)
         {
 
-            booleanResult returnParam = new booleanResult();
+            RedeeemRewardResponse returnParam = new RedeeemRewardResponse();
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                RewardSlice rewardDetaild = db.RewardSlices.FirstOrDefault(x => x.Id == RewardId);
+                RewardSlice rewardDetail = db.RewardSlices.FirstOrDefault(x => x.Id == RewardId);
+                returnParam.RewardName = rewardDetail.Name;
 
-                if (rewardDetaild != null)
+                if (rewardDetail != null)
                 {
-                    if (rewardDetaild.TypeId == 1)
+                    if (rewardDetail.TypeId == 1)
                     {
                         using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
                         {
-                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardDetaild.PromoID ?? 0, rewardDetaild.PluginCode, MSISDN, null, null);
+                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardDetail.PromoID ?? 0, rewardDetail.PluginCode, MSISDN, null, null);
+                            returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
                         }
-
                         RewardHistory _rewardHistory = new RewardHistory();
                         _rewardHistory.MSISDN = MSISDN;
                         _rewardHistory.RedeemDate = DateTime.Now;
                         _rewardHistory.RewardId = RewardId;
                         db.RewardHistories.Add(_rewardHistory);
                         db.SaveChanges();
-
                     }
-                    else if (rewardDetaild.TypeId == 2)
+                    else if (rewardDetail.TypeId == 2)
                     {
 
                     }
-                    else if (rewardDetaild.TypeId == 3)
+                    else if (rewardDetail.TypeId == 3)
                     {
 
                     }

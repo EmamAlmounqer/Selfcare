@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.Micro.DataContact.RewardEngine")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.Reward.API.RewardEngine.booleanResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.Reward.API.RewardEngine.GetRewardListWithChancesResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -155,9 +155,41 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.Micro.DataContact.RewardEngine")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RedeeemRewardResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.Micro.DataContact.RewardEngine")]
     [System.SerializableAttribute()]
-    public partial class booleanResult : LP.WSC.Micro.Reward.API.RewardEngine.ReturnResponse {
+    public partial class RedeeemRewardResponse : LP.WSC.Micro.Reward.API.RewardEngine.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.Reward.API.RewardEngine.PromotionDTO PromotionDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RewardNameField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.Reward.API.RewardEngine.PromotionDTO PromotionDetails {
+            get {
+                return this.PromotionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDetailsField, value) != true)) {
+                    this.PromotionDetailsField = value;
+                    this.RaisePropertyChanged("PromotionDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RewardName {
+            get {
+                return this.RewardNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RewardNameField, value) != true)) {
+                    this.RewardNameField = value;
+                    this.RaisePropertyChanged("RewardName");
+                }
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -292,6 +324,115 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionDTO", Namespace="http://schemas.datacontract.org/2004/07/LP.Micro.DataContact.RewardEngine")]
+    [System.SerializableAttribute()]
+    public partial class PromotionDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromotionDurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromotionDuration {
+            get {
+                return this.PromotionDurationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDurationField, value) != true)) {
+                    this.PromotionDurationField = value;
+                    this.RaisePropertyChanged("PromotionDuration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="RewardEngine.ISRewardEngine")]
     public interface ISRewardEngine {
@@ -309,10 +450,10 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         System.Threading.Tasks.Task<LP.WSC.Micro.Reward.API.RewardEngine.GetRewardListWithChancesResponse> GetRewardListWithChancesAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISRewardEngine/RedeemReward", ReplyAction="http://tempuri.org/ISRewardEngine/RedeemRewardResponse")]
-        LP.WSC.Micro.Reward.API.RewardEngine.booleanResult RedeemReward(string MSISDN, int RewardId, int ProductCode);
+        LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse RedeemReward(string MSISDN, int RewardId, int ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISRewardEngine/RedeemReward", ReplyAction="http://tempuri.org/ISRewardEngine/RedeemRewardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Reward.API.RewardEngine.booleanResult> RedeemRewardAsync(string MSISDN, int RewardId, int ProductCode);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse> RedeemRewardAsync(string MSISDN, int RewardId, int ProductCode);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -358,11 +499,11 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
             return base.Channel.GetRewardListWithChancesAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.Reward.API.RewardEngine.booleanResult RedeemReward(string MSISDN, int RewardId, int ProductCode) {
+        public LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse RedeemReward(string MSISDN, int RewardId, int ProductCode) {
             return base.Channel.RedeemReward(MSISDN, RewardId, ProductCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Reward.API.RewardEngine.booleanResult> RedeemRewardAsync(string MSISDN, int RewardId, int ProductCode) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Reward.API.RewardEngine.RedeeemRewardResponse> RedeemRewardAsync(string MSISDN, int RewardId, int ProductCode) {
             return base.Channel.RedeemRewardAsync(MSISDN, RewardId, ProductCode);
         }
     }

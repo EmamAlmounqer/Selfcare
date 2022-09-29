@@ -41,12 +41,25 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="RewardItem" nillable="true" type="tns:RewardItem" />
-  <xs:complexType name="booleanResult">
+  <xs:complexType name="RedeeemRewardResponse">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:ReturnResponse">
-        <xs:sequence />
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PromotionDetails" nillable="true" type="tns:PromotionDTO" />
+          <xs:element minOccurs="0" name="RewardName" nillable="true" type="xs:string" />
+        </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  <xs:element name="booleanResult" nillable="true" type="tns:booleanResult" />
+  <xs:element name="RedeeemRewardResponse" nillable="true" type="tns:RedeeemRewardResponse" />
+  <xs:complexType name="PromotionDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionDuration" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
 </xs:schema>

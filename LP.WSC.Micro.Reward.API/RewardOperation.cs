@@ -38,6 +38,15 @@ namespace LP.WSC.Micro.Reward.API.V1
                         };
                     return new ConfirmWinResponse
                     {
+                        RewardName=result.RewardName,
+                        PromotionDetails =new PromotionDTO
+                        {
+                            ID = result.PromotionDetails.ID,
+                            Type = result.PromotionDetails.Type,
+                            Unit = result.PromotionDetails.Unit,
+                            PromotionDuration = result.PromotionDetails.PromotionDuration,
+                            Value = result.PromotionDetails.Value,
+                        },
                         Response = (new ValidationMsg())[ResponseCode.Success].Result,
                     };
                 }
