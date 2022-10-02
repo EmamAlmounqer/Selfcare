@@ -6,6 +6,7 @@
         <xs:sequence>
           <xs:element minOccurs="0" name="Date" type="xs:dateTime" />
           <xs:element minOccurs="0" name="RewardList" nillable="true" type="tns:ArrayOfRewardItem" />
+          <xs:element minOccurs="0" name="SuggestedRewardId" type="xs:int" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>

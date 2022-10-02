@@ -1458,6 +1458,7 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="ManageAllOrSpecificSubscriptions">
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.xsd
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionsRequest" nillable="true" type="q112:ManageSubscriptionsRequest" />
@@ -1470,18 +1471,17 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="GetLastSubscriptionPackagePrice">
+========
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service11.xsd
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="request" nillable="true" type="q113:SubscribeRequest" />
-        <xs:element minOccurs="0" name="includeOptionalPromotions" type="xs:boolean" />
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionsRequest" nillable="true" type="q112:ManageSubscriptionsRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetLastSubscriptionPackagePriceResponse">
+  <xs:element name="ManageAllOrSpecificSubscriptionsResponse">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetLastSubscriptionPackagePriceResult" nillable="true" type="q114:PlanPrice" />
-      </xs:sequence>
+      <xs:sequence />
     </xs:complexType>
   </xs:element>
 </xs:schema>

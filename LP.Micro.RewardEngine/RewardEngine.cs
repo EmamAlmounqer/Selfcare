@@ -9,33 +9,94 @@ using System.Web;
 using System.Web.Script.Serialization;
 using LP.Micro.DataContact.RewardEngine;
 using System.Web.Http.Filters;
+using System.Data.Entity;
+using System.Configuration;
+using System.Threading;
 
 namespace LP.Micro.RewardEngine
 {
     public class RewardEngine : ISRewardEngine
     {
+        private static int upperBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpperBoundOfRandomNumber"));
+        private static int lowerBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LowerBoundOfRandomNumber"));
         public void RewardEquations()
         {
+            // chances will be in 10000%  D
+            // no duplicate in reward chances  D
+            // random number between 1 and 10000 depend on it will select the reward
+            // the percentage will divide on number of reward in RewardChances
+            // the number of applied offers will exclude from percentage of the day 
+            // then will calculate the new percetage for all existing rewards
+            // adding suggested promoCode 
+            // 10% percetage of 
+        }
+        #region
 
+        #endregion
+        class RewardChance
+        {
+            public int From { get; set; }
+            public int To { get; set; }
+            public int RewardId { get; set; }
+            public int ChanceId { get; set; }
         }
 
+        private RewardChance GetReward(List<RewardChance> chances, int randomNumber)
+        {
+            return chances.Where(item => (randomNumber >= item.From) && (randomNumber <= item.To)).FirstOrDefault();
+        }
+        private List<RewardChance> GetRewardChanceRange(List<RewardItem> rewardList)
+        {
+            List<RewardChance> chances = new List<RewardChance>();
+            int count = 1;
+            decimal y = upperBoundOfRandomNumber / 100;
+            foreach (var item in rewardList)
+            {
+                RewardChance chance = new RewardChance();
+                if (count == 1)
+                {
+                    chance.ChanceId = item.ChanceID;
+                    chance.RewardId = item.RewardID;
+                    chance.From = lowerBoundOfRandomNumber;
+                    chance.To = (int)(item.Chance * y);
+                    count++;
+                }
+                else
+                {
+                    chance.ChanceId = item.ChanceID;
+                    chance.RewardId = item.RewardID;
+                    chance.From = chances.LastOrDefault().To + 1;
+                    chance.To = chance.From + (int)(item.Chance * y);
+                }
+                chances.Add(chance);
+            }
+            RewardChance lastChance = chances.LastOrDefault();
+            if (lastChance.To > upperBoundOfRandomNumber) lastChance.To = upperBoundOfRandomNumber;
+            return chances;
+        }
         public GetRewardListWithChancesResponse GetRewardListWithChances(string MSISDN)
         {
             GetRewardListWithChancesResponse returnParam = new GetRewardListWithChancesResponse();
             List<RewardItem> RewardList = new List<RewardItem>();
+            Random random = new Random();
+            int randomNO = random.Next(lowerBoundOfRandomNumber, upperBoundOfRandomNumber + 1);
 
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                List<RewardSlice> rewardSlice = db.RewardSlices.ToList();
-                foreach (RewardSlice DBReward in rewardSlice)
+                var rewardChancesList = db.RewardChances.Include(x => x.RewardSlice);
+                RewardList = rewardChancesList.Select(x => new RewardItem()
                 {
-                    RewardItem reward = new RewardItem();
-                    reward.Name = DBReward.Name;
-                    reward.RewardID = DBReward.Id;
-                    reward.Chance = DBReward.RewardChance ?? 0;
+                    ChanceID = x.Id,
+                    RewardID = x.RewardID,
+                    Chance = x.RewardAccuracy.Value,
+                    Name = x.RewardSlice.Name
+                }).ToList();
 
-                    RewardList.Add(reward);
-                }
+                var RewardChances = GetRewardChanceRange(RewardList);
+                RewardChance reward = GetReward(RewardChances, randomNO);
+
+                returnParam.SuggestedRewardId = reward.RewardId;
+
                 var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
                 DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
 

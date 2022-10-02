@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                     Booked_Numbers booked_Number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
                     if (booked_Number == null || string.IsNullOrEmpty(booked_Number.ProductCode))
                         return new ConfirmWinResponse { Response = (new ValidationMsg())[ResponseCode.BookedNumberNotExistOrNotCommited].Result };
-                  
+
                     int ProductCode = Convert.ToInt16(booked_Number.ProductCode);
 
                     var result = client.RedeemReward(msisdn, RewardId, ProductCode);
@@ -66,13 +66,14 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
+                    SuggestedRewardId = result.SuggestedRewardId,
                     RemainingTime = tuple == null ? "" : tuple.Item2,
                     CanSpin = tuple == null ? default : tuple.Item1,
                     Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
                     {
                         Id = x.RewardID,
                         Name = x.Name,
-                        Percentage = (double)x.Chance
+                        Percentage = Decimal.Round(x.Chance, 2)
                     }).ToList()
                 };
             }

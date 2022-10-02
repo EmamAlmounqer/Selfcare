@@ -172,6 +172,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.Reward.API.RewardEngine.RewardItem[] RewardListField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SuggestedRewardIdField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime Date {
             get {
@@ -194,6 +197,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
                 if ((object.ReferenceEquals(this.RewardListField, value) != true)) {
                     this.RewardListField = value;
                     this.RaisePropertyChanged("RewardList");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SuggestedRewardId {
+            get {
+                return this.SuggestedRewardIdField;
+            }
+            set {
+                if ((this.SuggestedRewardIdField.Equals(value) != true)) {
+                    this.SuggestedRewardIdField = value;
+                    this.RaisePropertyChanged("SuggestedRewardId");
                 }
             }
         }
