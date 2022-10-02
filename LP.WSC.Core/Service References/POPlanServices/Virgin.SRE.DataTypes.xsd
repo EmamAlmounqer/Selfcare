@@ -1,7 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/Virgin.SRE.DataTypes12.xsd
   <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+=======
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+>>>>>>> 63161e211c111567779ce82d7357e26e5dd8ddf0:LP.WSC.Core/Service References/POPlanServices/Virgin.SRE.DataTypes.xsd
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -116,6 +122,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ChangeProduct">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -335,6 +348,7 @@
       <xs:element minOccurs="0" name="AlreadyUsed" type="xs:boolean" />
       <xs:element minOccurs="0" name="Commitment" type="xs:int" />
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
+      <xs:element minOccurs="0" name="ExtensionPeriodInDays" type="xs:int" />
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
@@ -1437,7 +1451,12 @@
   <xs:complexType name="ManageSubscriptionRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/Virgin.SRE.DataTypes12.xsd
       <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q15:ArrayOfint" />
+=======
+      <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
+      <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q16:ArrayOfint" />
+>>>>>>> 63161e211c111567779ce82d7357e26e5dd8ddf0:LP.WSC.Core/Service References/POPlanServices/Virgin.SRE.DataTypes.xsd
       <xs:element minOccurs="0" name="SubscriptionAction" type="tns:eSubscriptionAction" />
       <xs:element minOccurs="0" name="SubscriptionID" type="xs:int" />
     </xs:sequence>

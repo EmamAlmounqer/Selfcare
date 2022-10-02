@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service11.xsd
 <<<<<<< HEAD
   <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
   <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
@@ -7,6 +8,10 @@
   <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
   <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
 >>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90
+=======
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+>>>>>>> 63161e211c111567779ce82d7357e26e5dd8ddf0:LP.WSC.Core/Service References/POPlanServices/service.xsd
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>
@@ -1478,6 +1483,7 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="GetLastSubscriptionPackagePrice">
+<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service11.xsd
 ========
 >>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service11.xsd
     <xs:complexType>
@@ -1492,4 +1498,20 @@
     </xs:complexType>
   </xs:element>
 >>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90
+=======
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="request" nillable="true" type="q113:SubscribeRequest" />
+        <xs:element minOccurs="0" name="includeOptionalPromotions" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSubscriptionPackagePriceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetLastSubscriptionPackagePriceResult" nillable="true" type="q114:PlanPrice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+>>>>>>> 63161e211c111567779ce82d7357e26e5dd8ddf0:LP.WSC.Core/Service References/POPlanServices/service.xsd
 </xs:schema>
