@@ -642,6 +642,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ExtendSuspension = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeProduct = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1637,6 +1640,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ExtensionPeriodInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PlanDTO FreePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1788,6 +1794,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExpiryDateField.Equals(value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ExtensionPeriodInDays {
+            get {
+                return this.ExtensionPeriodInDaysField;
+            }
+            set {
+                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
+                    this.ExtensionPeriodInDaysField = value;
+                    this.RaisePropertyChanged("ExtensionPeriodInDays");
                 }
             }
         }
@@ -2006,6 +2025,9 @@ namespace LP.WSC.Core.POPlanServices {
         private double DurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ExtensionPeriodInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string GroupNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2102,6 +2124,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DurationField.Equals(value) != true)) {
                     this.DurationField = value;
                     this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ExtensionPeriodInDays {
+            get {
+                return this.ExtensionPeriodInDaysField;
+            }
+            set {
+                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
+                    this.ExtensionPeriodInDaysField = value;
+                    this.RaisePropertyChanged("ExtensionPeriodInDays");
                 }
             }
         }
@@ -7807,6 +7842,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<int> ServiceIDsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7834,6 +7872,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
                     this.MSISDNField = value;
                     this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
                 }
             }
         }
@@ -11456,6 +11507,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
         System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetLastSubscriptionPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12275,6 +12333,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
             return base.Channel.ManageAllOrSpecificSubscriptionsAsync(manageSubscriptionsRequest);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions) {
+            return base.Channel.GetLastSubscriptionPackagePrice(request, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetLastSubscriptionPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions) {
+            return base.Channel.GetLastSubscriptionPackagePriceAsync(request, includeOptionalPromotions);
         }
     }
 }

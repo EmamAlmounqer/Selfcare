@@ -930,7 +930,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     // A code to handle IOT will be removed later -- Adham
 
                     var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
-                                                                                                                                                                                            //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                                                                                                                                                                                      //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -2480,7 +2480,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode ,ExtendedValidity= 3 /*ExtendedValidity = p.PromotionDTO.ExtendedValidity*/ });
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode ,ExtendedValidity = p.ExtensionPeriodInDays });;
                                     }
                                     else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                     {

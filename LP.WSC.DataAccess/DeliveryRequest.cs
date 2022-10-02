@@ -63,14 +63,14 @@ namespace LP.WSC.DataAccess
         public string PackageName { get; set; }
         public Nullable<decimal> AmountToCollect { get; set; }
     
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual DeliveryRequest DeliveryRequest1 { get; set; }
         public virtual DeliveryRequest DeliveryRequest2 { get; set; }
+        public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryTrackingStatus> DeliveryTrackingStatus { get; set; }
-        public virtual Booked_Numbers Booked_Numbers { get; set; }
-        public virtual Registration Registration { get; set; }
     }
 }

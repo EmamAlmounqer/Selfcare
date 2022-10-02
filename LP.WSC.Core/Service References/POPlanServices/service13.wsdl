@@ -9,11 +9,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -885,6 +885,7 @@
   </wsdl:message>
   <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q96="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q96:ResultCode" />
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.wsdl
   </wsdl:message>
   <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_InputMessage">
     <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptions" />
@@ -894,6 +895,22 @@
   </wsdl:message>
   <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q97="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q97:ResultCode" />
+========
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service12.wsdl
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_InputMessage">
+    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptions" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptionsResponse" />
+  </wsdl:message>
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.wsdl
+  <wsdl:message name="IPlanService_GetLastSubscriptionPackagePrice_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q98="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q98:ResultCode" />
+========
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q97="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q97:ResultCode" />
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service12.wsdl
   </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
@@ -1386,6 +1403,14 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage" />
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.wsdl
+    </wsdl:operation>
+    <wsdl:operation name="GetLastSubscriptionPackagePrice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice" message="tns:IPlanService_GetLastSubscriptionPackagePrice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse" message="tns:IPlanService_GetLastSubscriptionPackagePrice_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetLastSubscriptionPackagePrice_ResultCodeFault_FaultMessage" />
+========
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service12.wsdl
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2557,6 +2582,21 @@
     </wsdl:operation>
     <wsdl:operation name="ManageAllOrSpecificSubscriptions">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions" style="document" />
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.wsdl
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastSubscriptionPackagePrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice" style="document" />
+========
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service12.wsdl
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

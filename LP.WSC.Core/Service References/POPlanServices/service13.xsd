@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>
@@ -1458,6 +1458,21 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="ManageAllOrSpecificSubscriptions">
+<<<<<<<< HEAD:LP.WSC.Core/Service References/POPlanServices/service13.xsd
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionsRequest" nillable="true" type="q112:ManageSubscriptionsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ManageAllOrSpecificSubscriptionsResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSubscriptionPackagePrice">
+========
+>>>>>>>> cec45db9dc5ef3bd56771ca42e6cc3eec17efe90:LP.WSC.Core/Service References/POPlanServices/service11.xsd
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionsRequest" nillable="true" type="q112:ManageSubscriptionsRequest" />

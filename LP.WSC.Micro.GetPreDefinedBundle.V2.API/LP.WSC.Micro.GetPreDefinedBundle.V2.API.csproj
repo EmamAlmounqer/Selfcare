@@ -15,7 +15,7 @@
     <RootNamespace>LP.WSC.Micro.GetPreDefinedBundle.V2.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.GetPreDefinedBundle.V2.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -288,7 +288,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>58474</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50075/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.GetPreDefinedBundle.V2.API</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

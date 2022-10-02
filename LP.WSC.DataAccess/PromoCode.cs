@@ -17,8 +17,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public PromoCode()
         {
-            this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
         }
     
         public int ID { get; set; }
@@ -34,10 +34,10 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> IsRemovable { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
-        public virtual PromoType PromoType { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
+        public virtual PromoType PromoType { get; set; }
     }
 }

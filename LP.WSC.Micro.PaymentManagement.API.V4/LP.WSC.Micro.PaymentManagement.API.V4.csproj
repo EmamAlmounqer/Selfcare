@@ -16,7 +16,7 @@
     <RootNamespace>LP.WSC.Micro.PaymentManagement.API.V4</RootNamespace>
     <AssemblyName>LP.WSC.Micro.PaymentManagement.API.V4</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -271,7 +271,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54875</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50068/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.PaymentManagement.API.V4</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

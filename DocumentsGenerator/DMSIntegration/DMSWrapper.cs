@@ -15,6 +15,7 @@ namespace DMSIntegration
     public static class DMSWrapper
     {
         private static string _baseAddress = string.Empty;
+        private static string UserNameAndPassword = string.Empty;
 
         static DMSWrapper()
         {
@@ -23,8 +24,13 @@ namespace DMSIntegration
 
         public static DocumentDetails PostDocument(DMSContract oDMSDocument)
         {
-            var client = new RestClient($"{_baseAddress}api/PostDocument64");
+            var client = new RestClient($"{_baseAddress}api/v1/customer-documents");
             var request = new RestRequest(Method.POST);
+            if (Convert.ToBoolean(ConfigurationManager.AppSettings["IncludDMScredentials"]))
+            {
+                string UserNameAndPassword = ConfigurationManager.AppSettings["DMSUserNameAndPassword"];
+                request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(UserNameAndPassword)));
+            }
             request.AddHeader("Content-Type", "application/json");
             request.AddParameter("undefined", JsonConvert.SerializeObject(oDMSDocument.ToModel()), ParameterType.RequestBody);
             IRestResponse response = client.Execute(request);
