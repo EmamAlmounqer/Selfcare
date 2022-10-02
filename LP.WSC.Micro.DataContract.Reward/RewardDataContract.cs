@@ -10,9 +10,28 @@ namespace LP.WSC.Micro.DataContract.Reward
 {
     [DataContract]
     [Serializable]
+    public class PromotionDTO
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public string Value { get; set; }
+        [DataMember]
+        public string PromotionDuration { get; set; }
+
+    }
+    [DataContract]
+    [Serializable]
     public class ConfirmWinResponse : ReturnResponse
     {
-
+        [DataMember]
+        public string RewardName { get; set; }
+        [DataMember]
+        public PromotionDTO PromotionDetails { get; set; }
     }
     public class Reward
     {

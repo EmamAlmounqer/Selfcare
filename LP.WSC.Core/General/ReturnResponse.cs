@@ -59,7 +59,7 @@ namespace LP.WSC.Core.General
     {
 #if BuiltForWCF
 
-        [DataMember]
+       [DataMember]
         public ResponseResult Response { get; set; }
 
         public ReturnResponse()

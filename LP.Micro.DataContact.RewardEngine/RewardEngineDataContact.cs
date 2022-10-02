@@ -7,14 +7,10 @@ using System.Threading.Tasks;
 
 namespace LP.Micro.DataContact.RewardEngine
 {
-
-
     [Serializable]
     [DataContract]
     public abstract class ReturnResponse
     {
-
-
         [DataMember]
         public ResponseResult Response { get; set; }
 
@@ -22,11 +18,7 @@ namespace LP.Micro.DataContact.RewardEngine
         {
             Response = new ResponseResult();
         }
-
-
     }
-
-
     [DataContract]
     public class ResponseResult
     {
@@ -47,18 +39,33 @@ namespace LP.Micro.DataContact.RewardEngine
             Code = 0;
             ErrorMessage = string.Empty;
         }
-
+    }
+    public class RewardChance
+    {
+        public int From { get; set; }
+        public int To { get; set; }
+        public int RewardId { get; set; }
+        public int ChanceId { get; set; }
+    }
+    public class PromotionDTO
+    {
+        public int ID { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public string Value { get; set; }
+        public string PromotionDuration { get; set; }
 
     }
-
-
     [Serializable]
     [DataContract]
-    public class booleanResult : ReturnResponse
+    public class RedeeemRewardResponse : ReturnResponse
     {
+        [DataMember]
+        public string RewardName { get; set; }
+        [DataMember]
+        public PromotionDTO PromotionDetails { get; set; }
+
     }
-
-
     [Serializable]
     [DataContract]
     public class GetRewardListWithChancesResponse : ReturnResponse
@@ -78,8 +85,6 @@ namespace LP.Micro.DataContact.RewardEngine
     {
         [DataMember]
         public List<RewardHistory> Rewardhitory { get; set; }
-
-
     }
 
     [Serializable]
@@ -93,13 +98,8 @@ namespace LP.Micro.DataContact.RewardEngine
         public int RewardId { get; set; }
         [DataMember]
         public System.DateTime RedeemDate { get; set; }
-        
-
-
 
     }
-
-
 
     [Serializable]
     [DataContract]

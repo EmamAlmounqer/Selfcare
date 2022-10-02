@@ -17,6 +17,6 @@ namespace LP.Micro.DataContact.RewardEngine
         GetRewardListWithChancesResponse GetRewardListWithChances(string MSISDN);
 
         [OperationContract]
-        booleanResult RedeemReward( string MSISDN, int RewardId, int ProductCode);
+        RedeeemRewardResponse RedeemReward( string MSISDN, int RewardId, int ProductCode);
     }
 }
