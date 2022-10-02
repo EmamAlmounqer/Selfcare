@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.DataContract.Reward
         [DataMember]
         public string Name { get; set; }
         [DataMember]
-        public double Percentage { get; set; }
+        public decimal Percentage { get; set; }
     }
     [DataContract]
     [Serializable]
@@ -53,6 +53,8 @@ namespace LP.WSC.Micro.DataContract.Reward
         public bool CanSpin { get; set; }
         [DataMember]
         public string RemainingTime { get; set; }
+        [DataMember]
+        public int SuggestedRewardId { get; set; }
 
     }
 }
