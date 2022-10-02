@@ -36,10 +36,11 @@ namespace LP.WSC.Micro.Reward.API.V1
                             }
 
                         };
+
                     return new ConfirmWinResponse
                     {
-                        RewardName=result.RewardName,
-                        PromotionDetails =new PromotionDTO
+                        RewardName = result.RewardName,
+                        PromotionDetails = new PromotionDTO
                         {
                             ID = result.PromotionDetails.ID,
                             Type = result.PromotionDetails.Type,

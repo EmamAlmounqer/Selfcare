@@ -20,6 +20,13 @@ namespace LP.Micro.RewardEngine
     {
         private static int upperBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpperBoundOfRandomNumber"));
         private static int lowerBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LowerBoundOfRandomNumber"));
+       
+        private static readonly Random random = new Random();
+        public static int GetRandomNumber()
+        {
+            return random.Next(lowerBoundOfRandomNumber, upperBoundOfRandomNumber + 1);
+        }
+
         public void RewardEquations()
         {
             // chances will be in 10000%  D
@@ -31,11 +38,6 @@ namespace LP.Micro.RewardEngine
             // adding suggested promoCode 
             // 10% percetage of 
         }
-        #region
-
-        #endregion
-
-
         private LP.Micro.DataContact.RewardEngine.RewardChance GetReward(List<LP.Micro.DataContact.RewardEngine.RewardChance> chances, int randomNumber)
         {
             return chances.Where(item => (randomNumber >= item.From) && (randomNumber <= item.To)).FirstOrDefault();
@@ -73,8 +75,8 @@ namespace LP.Micro.RewardEngine
         {
             GetRewardListWithChancesResponse returnParam = new GetRewardListWithChancesResponse();
             List<RewardItem> RewardList = new List<RewardItem>();
-            Random random = new Random();
-            int randomNO = random.Next(lowerBoundOfRandomNumber, upperBoundOfRandomNumber + 1);
+
+            int randomNO = GetRandomNumber();
 
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
