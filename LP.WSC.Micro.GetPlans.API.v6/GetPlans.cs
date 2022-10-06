@@ -558,7 +558,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local = new CurrentPlansResponseV3();
                         List<CustomerService> CustomerServices = new List<CustomerService>();
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-                        CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
+                        CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.ProductCode);
                         CurrentPlansResponseobj.Local.HasBasePlan = false;
 
                         if (currents.SuspensionDetails != null)
