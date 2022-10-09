@@ -558,7 +558,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local = new CurrentPlansResponseV3();
                         List<CustomerService> CustomerServices = new List<CustomerService>();
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-                        CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
+                        CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.ProductCode);
                         CurrentPlansResponseobj.Local.HasBasePlan = false;
 
                         if (currents.SuspensionDetails != null)
@@ -2672,7 +2672,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
                         if (group.Any(x => x.ServiceChargingType == eServiceChargingType.Promotion))
                             AvailableService = client1.GetServices(new ServiceRequest { /*ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid/*, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Promotion }*//*,MSISDN= MSISDN*/ }, out resultCode);
-                        else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
+                        else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),MSISDN=MSISDN, ServiceIds = serviceid }, out resultCode);
                     }
                     try
                     {
@@ -2724,7 +2724,15 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ResetDate = Service.RenewalDate.ToWSCFormat();
                             Services.PriceVATExc = Service.ServiceCostVATExc;
                             Services.VATPercentage = Service.VATPercentage;
-                            Services.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = Service.ServiceCost } };
+                            //Services.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = Service.ServiceCost } };
+                            if (AvailableService == null || AvailableService.Count == 0)
+                            {
+                                Services.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = Service.ServiceCost } };
+                            }
+                            else
+                            {
+                                Services.PriceDetails = AvailableService.FirstOrDefault().PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            }
                             if (Service.PackCode != null /*&& PredefinedPlanService != null && PredefinedPlanService.Count > 0*/)
                             {
 
@@ -2926,7 +2934,15 @@ namespace LP.WSC.Micro.GetPlans.API
                         else packs.packCode = "Single" + "_" + CurrentServiceIDs.Distinct().FirstOrDefault();
 
                     }
-                    packs.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = packs.Price } };
+                    //packs.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = packs.Price } };
+                    if (AvailableService == null || AvailableService.Count == 0)
+                    {
+                        packs.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = packs.Price } };
+                    }
+                    else
+                    {
+                        packs.PriceDetails = AvailableService.FirstOrDefault().PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                    }
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();

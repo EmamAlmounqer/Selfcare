@@ -109,13 +109,34 @@ namespace LP.WSC.Micro.Ads.v2.API
 
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
                 List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
-
+                Dictionary<string, string> NextRenewalParams = new Dictionary<string, string>();
+                Results.ListOfAds = new List<GetAdS>();
                 var productCode = GetProductCodeByRegId(RegId);
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                CustomerSubscriptionInfo currents = null;
+                bool HasFailedPlan = false;
+                using (POPlanServices POPlanServicesclient = new POPlanServices())
+                {
+                    currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        string PlansIDs = "";
+                        foreach (var current in currents.CustomerServices)
+                        {
+                            if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
+                            {
+                                HasFailedPlan = true;
+                                PlansIDs += current.CurrentServiceID.ToString() + ",";
+                            }
+                        }
+                        if (HasFailedPlan)
+                            NextRenewalParams.Add("PlansIDs", PlansIDs.TrimEnd(','));
+                    }
+                }
 
                 LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit promotion = new LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit();
                 PromotionServiceClient client = new PromotionServiceClient();
 
-                Results.ListOfAds = new List<GetAdS>();
                 Dictionary<string, string> Params;
                 if (ads != null && ads.Count >= 1)
                 {
@@ -142,7 +163,7 @@ namespace LP.WSC.Micro.Ads.v2.API
 
                         _listOfAds.UID = ad.ID;
                         _listOfAds.Action = ad.Action;
-                        _listOfAds.Extras = Params;
+                        _listOfAds.Extras = ad.Action == "ChangePlan" && HasFailedPlan ? NextRenewalParams : Params;
 
                         Results.ListOfAds.Add(_listOfAds);
                     }

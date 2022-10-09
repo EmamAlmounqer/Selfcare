@@ -2101,10 +2101,10 @@ namespace LP.WSC.Micro.Family
                 return Results;
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 booleanResult Results = new booleanResult();
-                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return Results;
             }
         }
