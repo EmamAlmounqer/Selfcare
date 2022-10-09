@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3.Controllers
                         boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds, PromotionCodes,productCode);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "UpgradePlanV3");
-                        boolResult.Response.Code = 8;
+                        //boolResult.Response.Code = 8;
 
                     }
                 }
