@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.Reward.API.V1
 {
     public class RewardOperation : OperationBase
     {
-        public ConfirmWinResponse ConfirmWin(string msisdn, int RewardId)
+        public ConfirmWinResponse ConfirmWin(string msisdn, int SliceId)
         {
             using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
@@ -23,7 +23,7 @@ namespace LP.WSC.Micro.Reward.API.V1
 
                     int ProductCode = Convert.ToInt16(booked_Number.ProductCode);
 
-                    var result = client.RedeemReward(msisdn, RewardId, ProductCode);
+                    var result = client.RedeemReward(msisdn, SliceId, ProductCode);
                     if (!result.Response.IsSuccess)
                         return new ConfirmWinResponse
                         {
@@ -76,12 +76,14 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
-                    SuggestedRewardId = result.SuggestedRewardId,
+                    Date = result.Date == DateTime.MinValue ? string.Empty : result.Date.Date.ToShortDateString(),
+                    SuggestedSliceId = result.SuggestedSliceId,
                     RemainingTime = tuple == null ? "" : tuple.Item2,
                     CanSpin = tuple == null ? default : tuple.Item1,
                     Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
                     {
-                        Id = x.RewardID,
+                        Id = x.SliceId,
+                        RewardId = x.RewardID,
                         Name = x.Name,
                         Percentage = Decimal.Round(x.Chance, 2)
                     }).ToList()

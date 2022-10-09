@@ -205,7 +205,7 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         private LP.WSC.Micro.Reward.API.RewardEngine.RewardItem[] RewardListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int SuggestedRewardIdField;
+        private int SuggestedSliceIdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime Date {
@@ -234,14 +234,14 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int SuggestedRewardId {
+        public int SuggestedSliceId {
             get {
-                return this.SuggestedRewardIdField;
+                return this.SuggestedSliceIdField;
             }
             set {
-                if ((this.SuggestedRewardIdField.Equals(value) != true)) {
-                    this.SuggestedRewardIdField = value;
-                    this.RaisePropertyChanged("SuggestedRewardId");
+                if ((this.SuggestedSliceIdField.Equals(value) != true)) {
+                    this.SuggestedSliceIdField = value;
+                    this.RaisePropertyChanged("SuggestedSliceId");
                 }
             }
         }
@@ -264,6 +264,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RewardIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SliceIdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -310,6 +313,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
                 if ((this.RewardIDField.Equals(value) != true)) {
                     this.RewardIDField = value;
                     this.RaisePropertyChanged("RewardID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SliceId {
+            get {
+                return this.SliceIdField;
+            }
+            set {
+                if ((this.SliceIdField.Equals(value) != true)) {
+                    this.SliceIdField = value;
+                    this.RaisePropertyChanged("SliceId");
                 }
             }
         }

@@ -45,7 +45,7 @@ namespace LP.Micro.DataContact.RewardEngine
         public int From { get; set; }
         public int To { get; set; }
         public int RewardId { get; set; }
-        public int ChanceId { get; set; }
+        public int SliceId { get; set; }
     }
     public class PromotionDTO
     {
@@ -76,7 +76,7 @@ namespace LP.Micro.DataContact.RewardEngine
         [DataMember]
         public DateTime Date { get; set; }
         [DataMember]
-        public int SuggestedRewardId { get; set; }
+        public int SuggestedSliceId { get; set; }
     }
 
     [Serializable]
@@ -105,7 +105,9 @@ namespace LP.Micro.DataContact.RewardEngine
     [DataContract]
     public class RewardItem
     {
-        public int ChanceID { get; set; }
+        [DataMember]
+        public int SliceId { get; set; }
+    //    public int ChanceID { get; set; }
         [DataMember]
         public int RewardID { get; set; }
 

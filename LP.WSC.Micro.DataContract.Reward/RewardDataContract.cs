@@ -38,6 +38,8 @@ namespace LP.WSC.Micro.DataContract.Reward
         [DataMember]
         public int Id { get; set; }
         [DataMember]
+        public int RewardId { get; set; }
+        [DataMember]
         public string Name { get; set; }
         [DataMember]
         public decimal Percentage { get; set; }
@@ -54,7 +56,9 @@ namespace LP.WSC.Micro.DataContract.Reward
         [DataMember]
         public string RemainingTime { get; set; }
         [DataMember]
-        public int SuggestedRewardId { get; set; }
+        public string Date { get; set; }
+        [DataMember]
+        public int SuggestedSliceId { get; set; }
 
     }
 }
