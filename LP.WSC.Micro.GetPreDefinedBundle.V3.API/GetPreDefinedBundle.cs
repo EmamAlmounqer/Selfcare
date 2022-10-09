@@ -582,7 +582,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = false,
-                                        ExtendedValidity = p.ExtensionPeriodInDays
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
                                     });
                                 }
                                 else if (p.PluginCode!=null && p.PluginCode.ToLower().Contains("merchant"))

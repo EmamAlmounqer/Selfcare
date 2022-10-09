@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 Results.Response = (new ValidationMsg())[ResponseCode.Invalidmobilenumber].Result;
                 return Results;
             }
-
+            Dictionary<string, string> Params = new Dictionary<string, string>();
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(b => b.BookedNumber == MSISDN & b.RegId == RegId & b.BookingStatus == 1);
@@ -115,29 +115,9 @@ namespace LP.WSC.Micro.Ads.v2.API
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 CustomerSubscriptionInfo currents = null;
                 bool HasFailedPlan = false;
-                using (POPlanServices POPlanServicesclient = new POPlanServices())
-                {
-                    currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                    {
-                        string PlansIDs = "";
-                        foreach (var current in currents.CustomerServices)
-                        {
-                            if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
-                            {
-                                HasFailedPlan = true;
-                                PlansIDs += current.CurrentServiceID.ToString() + ",";
-                            }
-                        }
-                        if (HasFailedPlan)
-                            NextRenewalParams.Add("PlansIDs", PlansIDs.TrimEnd(','));
-                    }
-                }
-
                 LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit promotion = new LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit();
                 PromotionServiceClient client = new PromotionServiceClient();
 
-                Dictionary<string, string> Params;
                 if (ads != null && ads.Count >= 1)
                 {
                     foreach (PromotionalAds ad in ads)
@@ -152,20 +132,52 @@ namespace LP.WSC.Micro.Ads.v2.API
                             if (promotion == null || (promotion != null && !promotion.IsAllowed))
                                 continue;
                         }
-
-                        Params = new Dictionary<string, string>();
-                        foreach (ProAdsParams Param in ad.ProAdsParams)
+                        string ParamsValue = ConfigurationManager.AppSettings["CVMProAdsParamsValue"];
+                        if (ad.ProAdsParams.Any(x => x.ParamValue == ParamsValue))
                         {
-                            Params.Add(Param.ParamKey, Param.ParamValue);
+                            using (POPlanServices POPlanServicesclient = new POPlanServices())
+                            {
+                                currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                                {
+                                    string PlansIDs = "";
+                                    foreach (var current in currents.CustomerServices)
+                                    {
+                                        if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
+                                        {
+                                            HasFailedPlan = true;
+                                            PlansIDs += current.CurrentServiceID.ToString() + ",";
+                                        }
+                                    }
+                                    if (HasFailedPlan)
+                                    {
+                                        NextRenewalParams.Add(ad.ProAdsParams.FirstOrDefault(x => x.ProAdID == ad.ID).ParamKey, PlansIDs.TrimEnd(','));
+                                        GetAdS oGetAdS = new GetAdS();
+
+                                        oGetAdS.UID = ad.ID;
+                                        oGetAdS.Action = ad.Action;
+                                        oGetAdS.Extras = NextRenewalParams;
+
+                                        Results.ListOfAds.Add(oGetAdS);
+                                    }
+                                }
+                            }
                         }
+                        else
+                        {
+                            Params = new Dictionary<string, string>();
+                            foreach (ProAdsParams Param in ad.ProAdsParams)
+                            {
+                                Params.Add(Param.ParamKey, Param.ParamValue);
+                            }
+                            GetAdS _listOfAds = new GetAdS();
 
-                        GetAdS _listOfAds = new GetAdS();
+                            _listOfAds.UID = ad.ID;
+                            _listOfAds.Action = ad.Action;
+                            _listOfAds.Extras = Params;
 
-                        _listOfAds.UID = ad.ID;
-                        _listOfAds.Action = ad.Action;
-                        _listOfAds.Extras = ad.Action == "ChangePlan" && HasFailedPlan ? NextRenewalParams : Params;
-
-                        Results.ListOfAds.Add(_listOfAds);
+                            Results.ListOfAds.Add(_listOfAds);
+                        }
                     }
                 }
             }
