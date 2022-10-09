@@ -622,6 +622,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             PromotionBenefit AddPromoresult = new PromotionBenefit();
             PromotionalAds promocode = null;
             Booked_Numbers bookednumber = null;
+            Core.POPlanServices.ResultCode RedemResultCode = new Core.POPlanServices.ResultCode();
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             booleanResult Results = new booleanResult();
             PromotionV5 promotion = new PromotionV5();
@@ -645,11 +646,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (bookednumber != null)
                 {
                     promocode = db.PromotionalAds.FirstOrDefault(x => x.ID == (int)nAdsId && x.EndDate >= DateTime.Now);
-                    if (promocode != null && promocode.PluginCode != null)
+                    if (promocode != null)
                     {
                         using (POPlanServices client = new POPlanServices())
                         {
-                            AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
+                            AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out RedemResultCode);
                             //-------------------------------------------Promo Details---------------------------------------------------
                             PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, out resultCode);
                             string PromoID = PromoDetails.PromotionBenefit.PromotionDTO?.Value;
@@ -669,11 +670,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
 
                             //-----------------------------------------------------------------------------------------------------------
-                            if (resultCode.ErrorCode == "000")
+                            if (RedemResultCode.ErrorCode == "000")
                             {
                                 //send A notification on case of succses 
                                 List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode ?? "" });
                                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
                                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
@@ -685,16 +686,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-                                Results.Response.ErrorMessage = resultCode.Message;
+                                Results.Response.ErrorMessage = RedemResultCode.Message;
                                 Results.Response.IsSuccess = false;
                                 Results.Response.SuccessMessage = "";
-                                Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                                LP.WSC.Core.Logs.Logs.IntegrationError("AdsPromoRedeem", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
+                                Results.Response.Code = Convert.ToInt16(RedemResultCode.ErrorCode);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("AdsPromoRedeem", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(RedemResultCode.ErrorCode), null);
 
                                 if (promoSubscribtionDetails != null)
                                 {
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode ?? "" });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
