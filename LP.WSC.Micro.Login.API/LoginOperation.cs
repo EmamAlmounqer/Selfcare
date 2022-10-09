@@ -566,7 +566,15 @@ namespace LP.WSC.Micro.Login.API
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
                     if (OTPValidation || OTP == testOTP)
                     {
-
+                        if(OTPValidation)
+                        {
+                            VerificationOTP _otp = db.VerificationOTP.FirstOrDefault(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
+                            if(_otp!=null)
+                            {
+                                _otp.Status = 0;
+                                db.SaveChanges();
+                            }
+                        }
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
@@ -1636,7 +1644,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null) user.ProductCode = product.ProductCode.ToString();
+                    if (user.ProductCode == null || user.ProductCode == "0") user.ProductCode = product.ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

@@ -54,7 +54,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 planCost = 0;
                                 foreach (var Simplan in details)
                                 {
-                                    Simplan.PlanPrice = planCost;
+                                    Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
+                                    planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                 }
                             }
                             else
@@ -64,13 +65,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                     if (!isPlanPaid)
                                     {
-                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = 1/*Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode)*/, MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
                                         if (priceResultCode.ErrorCode == "000")
                                         {
                                             planCost = (decimal)planprice.NetCostVATExc;
                                             foreach (var Simplan in details)
                                             {
-                                                Simplan.PlanPrice = planCost;
+                                                planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
+                                                Simplan.PlanPrice  = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault(); 
                                             }
 
                                         }
@@ -108,18 +110,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     };
                     Response.SimCards = details;
 
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
-                        ResultCode Result;
-                        List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
+                    //using (POPlanServices client = new POPlanServices())
+                    //{
+                    //    string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
+                    //    ResultCode Result;
+                    //    List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
 
-                        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                        {
-                            if (packagePriceList.Count() > 0)
-                                Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
-                        }
-                    }
+                    //    if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    //    {
+                    //        if (packagePriceList.Count() > 0)
+                    //            Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+                    //    }
+                    //}
                     if (Response.SimCards != null && Response.SimCards.Count() > 0)
                     {
 
