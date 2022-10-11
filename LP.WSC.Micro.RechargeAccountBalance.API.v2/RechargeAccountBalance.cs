@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
         private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
         private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
-        
+
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, int PaymentMethodId, out int responseCode)
         {
-           
+
 
             bool result = false;
             string ChannelID = "Web";
@@ -79,7 +79,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var threshold = db.Threshold.FirstOrDefault(x => x.IsActive == 1 && x.RegId == regId && x.TypeID == 1);
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId== regId);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
@@ -394,7 +394,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
                                             HttpClientContext.Add("TopUPForSubAccount", "8");
 
@@ -2150,7 +2150,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             }
             if (IsOman)
             {
-                
+
                 if (Convert.ToDecimal(PaymentAmount) > MaxRechargeAmount)
                 {
                     responseCode = 34;
@@ -2362,7 +2362,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorizeDeletionWaiting || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorisedAndCancelled || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorDeletionRefused)
                 {
                     responseCode = -4;
-                  
+
                     return false;
                 }
                 else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentDeclined)

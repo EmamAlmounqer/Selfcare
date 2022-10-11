@@ -124,13 +124,21 @@ namespace LP.WSC.Micro.Ads.v2.API
                     {
                         if (ad.PromotionId != null)
                         {
-                            using (new OperationContextScope(client.InnerChannel))
+                            try
                             {
-                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                                using (new OperationContextScope(client.InnerChannel))
+                                {
+                                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                                }
+                                if (promotion == null || (promotion != null && !promotion.IsAllowed))
+                                    continue;
+
                             }
-                            if (promotion == null || (promotion != null && !promotion.IsAllowed))
+                            catch (Exception)
+                            {
                                 continue;
+                            }
                         }
                         string ParamsValue = ConfigurationManager.AppSettings["CVMProAdsParamsValue"];
                         if (ad.ProAdsParams.Any(x => x.ParamValue == ParamsValue))
