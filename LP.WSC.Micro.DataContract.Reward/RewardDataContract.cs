@@ -22,7 +22,8 @@ namespace LP.WSC.Micro.DataContract.Reward
         public string Value { get; set; }
         [DataMember]
         public string PromotionDuration { get; set; }
-
+        [DataMember]
+        public string Validity { get; set; }
     }
     [DataContract]
     [Serializable]

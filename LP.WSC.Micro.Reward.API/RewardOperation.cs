@@ -37,6 +37,10 @@ namespace LP.WSC.Micro.Reward.API.V1
 
                         };
 
+                    DateTime? validity = result.PromotionDetails.Validity;
+                    if (validity == DateTime.MinValue)
+                        validity = null;
+
                     return new ConfirmWinResponse
                     {
                         RewardName = result.RewardName,
@@ -47,6 +51,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                             Unit = result.PromotionDetails.Unit,
                             PromotionDuration = result.PromotionDetails.PromotionDuration,
                             Value = result.PromotionDetails.Value,
+                            Validity = validity.ToWSCFormat()
                         },
                         Response = (new ValidationMsg())[ResponseCode.Success].Result,
                     };
@@ -67,6 +72,10 @@ namespace LP.WSC.Micro.Reward.API.V1
                 }
                 Tuple<bool, string> tuple = GetRemainingTime(result.Date);
 
+                DateTime? RedemtionDate = result.Date;
+                if (result.Date == DateTime.MinValue)
+                    RedemtionDate = null;
+
                 return new EligibilityResponse()
                 {
                     Response = new ResponseResult()
@@ -76,7 +85,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
-                    Date = result.Date == DateTime.MinValue ? string.Empty : result.Date.Date.ToShortDateString(),
+                    Date = RedemtionDate.ToWSCFormat(),
                     SuggestedSliceId = result.SuggestedSliceId,
                     RemainingTime = tuple == null ? "" : tuple.Item2,
                     CanSpin = tuple == null ? default : tuple.Item1,

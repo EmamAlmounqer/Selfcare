@@ -28,14 +28,6 @@ namespace LP.Micro.RewardEngine
         }
         public void RewardEquations()
         {
-            // chances will be in 10000%  D
-            // no duplicate in reward chances  D
-            // random number between 1 and 10000 depend on it will select the reward
-            // the percentage will divide on number of reward in RewardChances
-            // the number of applied offers will exclude from percentage of the day 
-            // then will calculate the new percetage for all existing rewards
-            // adding suggested promoCode 
-            // 10% percetage of 
         }
         private LP.Micro.DataContact.RewardEngine.RewardChance GetReward(List<LP.Micro.DataContact.RewardEngine.RewardChance> chances, int randomNumber)
         {
@@ -82,8 +74,7 @@ namespace LP.Micro.RewardEngine
                 var rewardChancesList = db.RewardChances.Include(x => x.RewardSlice);
                 RewardList = rewardChancesList.Select(x => new RewardItem()
                 {
-                    SliceId=x.Id,
-                  //  ChanceID = x.Id,
+                    SliceId = x.Id,
                     RewardID = x.RewardID,
                     Chance = x.RewardAccuracy.Value,
                     Name = x.RewardSlice.Name
@@ -124,6 +115,8 @@ namespace LP.Micro.RewardEngine
                         {
                             var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                             returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
+                            int duration = Convert.ToInt32(returnParam.PromotionDetails.PromotionDuration);
+                            returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
                         }
                         RewardHistory _rewardHistory = new RewardHistory();
                         _rewardHistory.MSISDN = MSISDN;

@@ -54,6 +54,7 @@ namespace LP.Micro.DataContact.RewardEngine
         public string Unit { get; set; }
         public string Value { get; set; }
         public string PromotionDuration { get; set; }
+        public DateTime Validity { get; set; }
 
     }
     [Serializable]

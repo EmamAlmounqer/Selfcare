@@ -362,6 +362,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         private string UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime ValidityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -422,6 +425,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
                 if ((object.ReferenceEquals(this.UnitField, value) != true)) {
                     this.UnitField = value;
                     this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Validity {
+            get {
+                return this.ValidityField;
+            }
+            set {
+                if ((this.ValidityField.Equals(value) != true)) {
+                    this.ValidityField = value;
+                    this.RaisePropertyChanged("Validity");
                 }
             }
         }
