@@ -388,8 +388,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<Pack> Packs { set; get; }
-
-
     }
 
 

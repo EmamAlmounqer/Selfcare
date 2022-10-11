@@ -952,9 +952,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (priceResultCode.ErrorCode == "000")
                     {
-                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost;
 
 
                     }
@@ -965,10 +965,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
-                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
 
