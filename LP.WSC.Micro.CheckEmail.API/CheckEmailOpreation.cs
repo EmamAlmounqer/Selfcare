@@ -312,6 +312,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         public CheckMSISDNResponse CheckMSISDN(string MSISDN, bool sendOTP)
         {
+            string brand = HttpClientContext.Get("Virgin-Brand");
             string verficationCode = string.Empty;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckMSISDNResponse checkmsisdnresp = new CheckMSISDNResponse()
@@ -352,7 +353,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         {
                             status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                         }
-                        else if (!string.IsNullOrEmpty(user.Password) || IsOmanOperation)
+                        else if (!string.IsNullOrEmpty(user.Password) || IsOmanOperation || (brand != null && brand.ToLower() == "friendi"))
                         {
                             if (sendOTP)
                             {
@@ -388,7 +389,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
-                                    string brand = HttpClientContext.Get("Virgin-Brand");
+                                    brand = HttpClientContext.Get("Virgin-Brand");
                                     if (brand != null && brand.ToLower() == "friendi")
                                     {
                                         //Validate the subscription type before proceed with registrtion
@@ -445,7 +446,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
-                        string brand = HttpClientContext.Get("Virgin-Brand");
+                        brand = HttpClientContext.Get("Virgin-Brand");
                         if (brand != null && brand.ToLower() == "friendi")
                         {
                             //Validate the subscription type before proceed with registrtion

@@ -452,8 +452,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             }
                             else
                             {
-                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.Id).ToList();
-                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.Id);
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.BookedNumberId).ToList();
+                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.BookedNumberId);
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
@@ -582,7 +582,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = false,
-                                        ExtendedValidity = p.ExtensionPeriodInDays
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
                                     });
                                 }
                                 else if (p.PluginCode!=null && p.PluginCode.ToLower().Contains("merchant"))

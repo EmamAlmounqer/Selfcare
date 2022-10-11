@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             POPlanServices POClient = new POPlanServices();
                             var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
                             productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                           // productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                            productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
                             //product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
 
                         }
@@ -68,8 +68,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
                         POPlanServices POClient = new POPlanServices();
                         var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                        productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                        //productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                        //productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                        productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
                     }
                     else
                     {
@@ -84,7 +84,17 @@ namespace LP.WSC.Micro.Family.Cart.V3
             {
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
                 var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
-                var SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
+                CustomerAgeRange _subAccount = context.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
+                UserSelectedPlan SelectedPlan = null;
+                if (_subAccount!=null)
+                {
+                     SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == _subAccount.SubRegId);
+                }
+                else
+                {
+                     SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
+                }
+              
                 isPlanPaid = (SelectedPlan != null && SelectedPlan.ServicePaymentId != null && SelectedPlan.ServicePaymentId > 0 && Convert.ToBoolean(SelectedPlan.ServicePayment.IsConfirmed));
                 if (numbersForOwner.Count > 0)
                 {
@@ -411,9 +421,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
-                            result.DiscountValue = (float)planprice.DiscountAmount+ (float)planprice.PromotionDiscountAmount;
-                            result.OriginalPrice = (float)planprice.TotalCostVATExc;
-                            result.OriginalPriceVATExc = planprice.TotalCostVATExc;
+                            result.DiscountValue = (float)planprice.PromotionDiscountAmount;
+                            result.OriginalPrice = (float)planprice.NetCostVATExc + (float)planprice.PromotionDiscountAmount;
+                            result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
 

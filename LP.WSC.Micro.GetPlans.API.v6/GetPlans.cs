@@ -384,7 +384,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     var productDetails = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = Convert.ToString(client.GetProductCodeByMSISDN(regId, MSISDN)) });
-                    
+
                     var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
                     if (eligiblityrules != null)
                     {
@@ -628,7 +628,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
-                        CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Select(x => x.PackCode).FirstOrDefault();
+                        CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y=>y.ServiceChargingType==eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
 
                         foreach (var current in currents.CustomerServices)
                         {
@@ -929,8 +929,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false);// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
-                                                                                                                                                                                      //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
+                                                                                                                                                                                             //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -952,9 +952,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (priceResultCode.ErrorCode == "000")
                     {
-                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost;
-                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost;
 
 
                     }
@@ -965,10 +965,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
-                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.MonthlyNetCost;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.NetCost;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
 
@@ -1044,7 +1044,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
                                             ID = freePlanService.Id,
                                             ZoneID = freePlanService.ZoneId ?? 0,
-                                            PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()                                        });
+                                            PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
+                                        });
 
 
                                     }
@@ -1979,7 +1980,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                                     Services = services,
                                     packagestatus = PackageStatus,
-                                    ServiceStatus= _ServiceStatus
+                                    ServiceStatus = _ServiceStatus
 
                                 };
                                 InternationalPacks.Add(InternationalPack);
@@ -2480,7 +2481,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode ,ExtendedValidity = p.ExtensionPeriodInDays });;
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 }); ;
                                     }
                                     else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                     {
@@ -2672,7 +2673,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
                         if (group.Any(x => x.ServiceChargingType == eServiceChargingType.Promotion))
                             AvailableService = client1.GetServices(new ServiceRequest { /*ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid/*, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Promotion }*//*,MSISDN= MSISDN*/ }, out resultCode);
-                        else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),MSISDN=MSISDN, ServiceIds = serviceid }, out resultCode);
+                        else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN, ServiceIds = serviceid }, out resultCode);
                     }
                     try
                     {
