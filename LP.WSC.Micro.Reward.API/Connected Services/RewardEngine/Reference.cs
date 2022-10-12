@@ -205,7 +205,7 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         private LP.WSC.Micro.Reward.API.RewardEngine.RewardItem[] RewardListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int SuggestedRewardIdField;
+        private int SuggestedSliceIdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime Date {
@@ -234,14 +234,14 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int SuggestedRewardId {
+        public int SuggestedSliceId {
             get {
-                return this.SuggestedRewardIdField;
+                return this.SuggestedSliceIdField;
             }
             set {
-                if ((this.SuggestedRewardIdField.Equals(value) != true)) {
-                    this.SuggestedRewardIdField = value;
-                    this.RaisePropertyChanged("SuggestedRewardId");
+                if ((this.SuggestedSliceIdField.Equals(value) != true)) {
+                    this.SuggestedSliceIdField = value;
+                    this.RaisePropertyChanged("SuggestedSliceId");
                 }
             }
         }
@@ -264,6 +264,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RewardIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SliceIdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -314,6 +317,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SliceId {
+            get {
+                return this.SliceIdField;
+            }
+            set {
+                if ((this.SliceIdField.Equals(value) != true)) {
+                    this.SliceIdField = value;
+                    this.RaisePropertyChanged("SliceId");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -344,6 +360,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime ValidityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ValueField;
@@ -406,6 +425,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
                 if ((object.ReferenceEquals(this.UnitField, value) != true)) {
                     this.UnitField = value;
                     this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Validity {
+            get {
+                return this.ValidityField;
+            }
+            set {
+                if ((this.ValidityField.Equals(value) != true)) {
+                    this.ValidityField = value;
+                    this.RaisePropertyChanged("Validity");
                 }
             }
         }

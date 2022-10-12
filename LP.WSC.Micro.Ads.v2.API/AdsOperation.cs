@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 Results.Response = (new ValidationMsg())[ResponseCode.Invalidmobilenumber].Result;
                 return Results;
             }
-
+            Dictionary<string, string> Params = new Dictionary<string, string>();
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(b => b.BookedNumber == MSISDN & b.RegId == RegId & b.BookingStatus == 1);
@@ -108,43 +108,84 @@ namespace LP.WSC.Micro.Ads.v2.API
                 }
 
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
-                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand=="Virgin").OrderByDescending(p => p.ID).ToList();
-
+                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
+                Dictionary<string, string> NextRenewalParams = new Dictionary<string, string>();
+                Results.ListOfAds = new List<GetAdS>();
                 var productCode = GetProductCodeByRegId(RegId);
-
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                CustomerSubscriptionInfo currents = null;
+                bool HasFailedPlan = false;
                 LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit promotion = new LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit();
                 PromotionServiceClient client = new PromotionServiceClient();
 
-                Results.ListOfAds = new List<GetAdS>();
-                Dictionary<string, string> Params;
                 if (ads != null && ads.Count >= 1)
                 {
                     foreach (PromotionalAds ad in ads)
                     {
                         if (ad.PromotionId != null)
                         {
-                            using (new OperationContextScope(client.InnerChannel))
+                            try
                             {
-                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                                using (new OperationContextScope(client.InnerChannel))
+                                {
+                                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                                }
+                                if (promotion == null || (promotion != null && !promotion.IsAllowed))
+                                    continue;
+
                             }
-                            if (promotion == null || (promotion != null && !promotion.IsAllowed))
+                            catch (Exception)
+                            {
                                 continue;
+                            }
                         }
-
-                        Params = new Dictionary<string, string>();
-                        foreach (ProAdsParams Param in ad.ProAdsParams)
+                        string ParamsValue = ConfigurationManager.AppSettings["CVMProAdsParamsValue"];
+                        if (ad.ProAdsParams.Any(x => x.ParamValue == ParamsValue))
                         {
-                            Params.Add(Param.ParamKey, Param.ParamValue);
+                            using (POPlanServices POPlanServicesclient = new POPlanServices())
+                            {
+                                currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                                {
+                                    string PlansIDs = "";
+                                    foreach (var current in currents.CustomerServices)
+                                    {
+                                        if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
+                                        {
+                                            HasFailedPlan = true;
+                                            PlansIDs += current.CurrentServiceID.ToString() + ",";
+                                        }
+                                    }
+                                    if (HasFailedPlan)
+                                    {
+                                        NextRenewalParams.Add(ad.ProAdsParams.FirstOrDefault(x => x.ProAdID == ad.ID).ParamKey, PlansIDs.TrimEnd(','));
+                                        GetAdS oGetAdS = new GetAdS();
+
+                                        oGetAdS.UID = ad.ID;
+                                        oGetAdS.Action = ad.Action;
+                                        oGetAdS.Extras = NextRenewalParams;
+
+                                        Results.ListOfAds.Add(oGetAdS);
+                                    }
+                                }
+                            }
                         }
+                        else
+                        {
+                            Params = new Dictionary<string, string>();
+                            foreach (ProAdsParams Param in ad.ProAdsParams)
+                            {
+                                Params.Add(Param.ParamKey, Param.ParamValue);
+                            }
+                            GetAdS _listOfAds = new GetAdS();
 
-                        GetAdS _listOfAds = new GetAdS();
+                            _listOfAds.UID = ad.ID;
+                            _listOfAds.Action = ad.Action;
+                            _listOfAds.Extras = Params;
 
-                        _listOfAds.UID = ad.ID;
-                        _listOfAds.Action = ad.Action;
-                        _listOfAds.Extras = Params;
-
-                        Results.ListOfAds.Add(_listOfAds);
+                            Results.ListOfAds.Add(_listOfAds);
+                        }
                     }
                 }
             }

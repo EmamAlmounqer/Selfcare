@@ -20,23 +20,14 @@ namespace LP.Micro.RewardEngine
     {
         private static int upperBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpperBoundOfRandomNumber"));
         private static int lowerBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LowerBoundOfRandomNumber"));
-       
-        private static readonly Random random = new Random();
+
+        private static readonly Random random = new Random(DateTime.Now.Millisecond);
         public static int GetRandomNumber()
         {
             return random.Next(lowerBoundOfRandomNumber, upperBoundOfRandomNumber + 1);
         }
-
         public void RewardEquations()
         {
-            // chances will be in 10000%  D
-            // no duplicate in reward chances  D
-            // random number between 1 and 10000 depend on it will select the reward
-            // the percentage will divide on number of reward in RewardChances
-            // the number of applied offers will exclude from percentage of the day 
-            // then will calculate the new percetage for all existing rewards
-            // adding suggested promoCode 
-            // 10% percetage of 
         }
         private LP.Micro.DataContact.RewardEngine.RewardChance GetReward(List<LP.Micro.DataContact.RewardEngine.RewardChance> chances, int randomNumber)
         {
@@ -52,7 +43,7 @@ namespace LP.Micro.RewardEngine
                 LP.Micro.DataContact.RewardEngine.RewardChance chance = new LP.Micro.DataContact.RewardEngine.RewardChance();
                 if (count == 1)
                 {
-                    chance.ChanceId = item.ChanceID;
+                    chance.SliceId = item.SliceId;
                     chance.RewardId = item.RewardID;
                     chance.From = lowerBoundOfRandomNumber;
                     chance.To = (int)(item.Chance * y);
@@ -60,7 +51,7 @@ namespace LP.Micro.RewardEngine
                 }
                 else
                 {
-                    chance.ChanceId = item.ChanceID;
+                    chance.SliceId = item.SliceId;
                     chance.RewardId = item.RewardID;
                     chance.From = chances.LastOrDefault().To + 1;
                     chance.To = chance.From + (int)(item.Chance * y);
@@ -83,7 +74,7 @@ namespace LP.Micro.RewardEngine
                 var rewardChancesList = db.RewardChances.Include(x => x.RewardSlice);
                 RewardList = rewardChancesList.Select(x => new RewardItem()
                 {
-                    ChanceID = x.Id,
+                    SliceId = x.Id,
                     RewardID = x.RewardID,
                     Chance = x.RewardAccuracy.Value,
                     Name = x.RewardSlice.Name
@@ -92,7 +83,7 @@ namespace LP.Micro.RewardEngine
                 var RewardChances = GetRewardChanceRange(RewardList);
                 LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
 
-                returnParam.SuggestedRewardId = reward.RewardId;
+                returnParam.SuggestedSliceId = reward.SliceId;
 
                 var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
                 DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
@@ -107,36 +98,38 @@ namespace LP.Micro.RewardEngine
             return returnParam;
         }
 
-        public RedeeemRewardResponse RedeemReward(string MSISDN, int RewardId, int ProductCode)
+        public RedeeemRewardResponse RedeemReward(string MSISDN, int SliceId, int ProductCode)
         {
 
             RedeeemRewardResponse returnParam = new RedeeemRewardResponse();
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                RewardSlice rewardDetail = db.RewardSlices.FirstOrDefault(x => x.Id == RewardId);
-                returnParam.RewardName = rewardDetail.Name;
+                RewardChance rewardChance = db.RewardChances.Include(x => x.RewardSlice).FirstOrDefault(x => x.Id == SliceId);
+                returnParam.RewardName = rewardChance.RewardSlice.Name;
 
-                if (rewardDetail != null)
+                if (rewardChance != null && rewardChance.RewardSlice != null)
                 {
-                    if (rewardDetail.TypeId == 1)
+                    if (rewardChance.RewardSlice.TypeId == 1)
                     {
                         using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
                         {
-                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardDetail.PromoID ?? 0, rewardDetail.PluginCode, MSISDN, null, null);
+                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                             returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
+                            int duration = Convert.ToInt32(returnParam.PromotionDetails.PromotionDuration);
+                            returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
                         }
                         RewardHistory _rewardHistory = new RewardHistory();
                         _rewardHistory.MSISDN = MSISDN;
                         _rewardHistory.RedeemDate = DateTime.Now;
-                        _rewardHistory.RewardId = RewardId;
+                        _rewardHistory.RewardId = rewardChance.RewardSlice.Id;
                         db.RewardHistories.Add(_rewardHistory);
                         db.SaveChanges();
                     }
-                    else if (rewardDetail.TypeId == 2)
+                    else if (rewardChance.RewardSlice.TypeId == 2)
                     {
 
                     }
-                    else if (rewardDetail.TypeId == 3)
+                    else if (rewardChance.RewardSlice.TypeId == 3)
                     {
 
                     }
