@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 }
 
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
-                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
+                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand=="Virgin").OrderByDescending(p => p.ID).ToList();
 
                 var productCode = GetProductCodeByRegId(RegId);
 

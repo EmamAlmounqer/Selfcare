@@ -291,7 +291,7 @@ namespace LP.WSC.Micro.Customer.API
                                 StartDateTime = product?.StartDate.ToWSCFormat(),
                                 StatusDesc = product.StatusId.ToString(),
                                 StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile.VanityLevel,
+                                VanityLevel = product?.INProfile.VanityLevel,
                                 WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
                                 ProcessRestriction = product?.ProcessRestriction,
                                 ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
