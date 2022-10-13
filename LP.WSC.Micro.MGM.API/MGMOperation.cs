@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.MGM.API
                         }
                         else
                         {
-                            Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
+                            Response.CanGenerateAfter =UserActivationDateTime.AddDays(NoOfActiveDays);
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
                         }

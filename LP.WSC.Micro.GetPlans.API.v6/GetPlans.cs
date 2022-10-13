@@ -952,9 +952,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (priceResultCode.ErrorCode == "000")
                     {
-                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost + planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
 
 
                     }
@@ -965,10 +965,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
-                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost+planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost+ - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
 
@@ -2354,39 +2354,39 @@ namespace LP.WSC.Micro.GetPlans.API
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
-                            //foreach (var Offer in DBOffer)
-                            //{
-                            //    OfferListOb ObOffer = new OfferListOb()
-                            //    {
-                            //        Id = Offer.Id,
-                            //        PromotionId = Offer.PromotionId,
-                            //        PluginCode = Offer.PluginCode,
-                            //        OfferType = Offer.OfferType,
-                            //        NavigationKey = Offer.NavigationKey,
-                            //        PreRequisite = Offer.PreRequisite,
-                            //        GroupName = Offer.GroupName,
-                            //        IsAdvertising = Offer.IsAdvertising
-                            //    };
-                            //    OffersList.Add(ObOffer);
-                            //}
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
 
-                            //foreach (var Offer in DBOffer_preprod)
-                            //{
-                            //    OfferListOb ObOffer = new OfferListOb()
-                            //    {
-                            //        Id = Offer.Id,
-                            //        PromotionId = Offer.PromotionId,
-                            //        PluginCode = Offer.PluginCode,
-                            //        OfferType = Offer.OfferType,
-                            //        NavigationKey = Offer.NavigationKey,
-                            //        PreRequisite = Offer.PreRequisite,
-                            //        GroupName = Offer.GroupName,
-                            //        IsAdvertising = Offer.IsAdvertising
-                            //    };
-                            //    OffersList.Add(ObOffer);
-                            //}
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
 
                         }
                         else

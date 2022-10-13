@@ -20,7 +20,11 @@ namespace LP.Micro.RewardEngine
     {
         private static int upperBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpperBoundOfRandomNumber"));
         private static int lowerBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LowerBoundOfRandomNumber"));
-       
+
+        private static int PeriodToCheckRedeemPromoInHours = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PeriodToCheckRedeemPromoInHours"));
+
+
+
         private static readonly Random random = new Random();
         public static int GetRandomNumber()
         {
@@ -80,7 +84,11 @@ namespace LP.Micro.RewardEngine
 
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                var rewardChancesList = db.RewardChances.Include(x => x.RewardSlice);
+                List<RewardChance> rewardChancesList = db.RewardChances.Include(x => x.RewardSlice).ToList();
+                //----------------------------------------------------
+                ModifyRewardChances(rewardChancesList);
+                //----------------------------------------------------
+
                 RewardList = rewardChancesList.Select(x => new RewardItem()
                 {
                     ChanceID = x.Id,
@@ -238,6 +246,151 @@ namespace LP.Micro.RewardEngine
 
 
 
+        }
+
+        public List<RewardItem> ModifyRewardChances(List<RewardChance> List)
+        {
+            int DataCounter = 0;
+            int CallsCounter = 0;
+            int CreditCounter = 0;
+            int RewardCounter = 0;
+            int JackpotCounter = 0;
+            List<RewardItem> RewardList = new List<RewardItem>();
+            RewardList = List.Select(x => new RewardItem()
+            {
+                ChanceID = x.Id,
+                RewardID = x.RewardID,
+                Chance = x.RewardAccuracy.Value,
+                Name = x.RewardSlice.Name
+            }).ToList();
+            //----------------------------------
+
+            using (RewardEngineEntities db = new RewardEngineEntities())
+            {
+                DateTime FromDate = DateTime.Now.AddHours(-1 * (PeriodToCheckRedeemPromoInHours));
+                var history = db.RewardHistories./*Where(x => x.RedeemDate <= DateTime.Now && x.RedeemDate >= FromDate).*/GroupBy(x => x.RewardSlice).ToList();
+                foreach (var _history in history)
+                {
+
+
+                    switch (_history.Select(x => x.RewardId).FirstOrDefault())
+                    {
+                        case 1:
+                            DataCounter = DataCounter + _history.Count();
+                            break;
+                        case 2:
+                            CallsCounter = CallsCounter + _history.Count();
+                            break;
+                        case 3:
+                            CreditCounter = CreditCounter + _history.Count();
+                            break;
+                        case 4:
+                            RewardCounter = RewardCounter + _history.Count();
+                            break;
+                        case 5:
+                            JackpotCounter = JackpotCounter + _history.Count();
+                            break;
+
+                    }
+                }
+            }
+
+            int Total = DataCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
+
+            int DataPercentage = (DataCounter / Total) * 100;
+            int CallsPercentage = (CallsCounter / Total) * 100;
+            int CreditPercentage = (CreditCounter / Total) * 100;
+            int RewardPercentage = (RewardCounter / Total) * 100;
+            int JackpotPercentage = (JackpotCounter / Total) * 100;
+
+            decimal ModifyReward = 0;
+
+            int DataModifyCount = 0;
+            int CallsModifyCount = 0;
+            int CreditModifyCount = 0;
+            int RewardModifyCount = 0;
+            int JackpotModifyCount = 0;
+
+
+            foreach (var Reward in RewardList)
+            {
+                if (Reward.RewardID == 1 && DataModifyCount==0)
+                {
+                    ModifyReward = (Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 1).Count();
+                    RewardList.Where(x => x.RewardID == 1).ToList().ForEach(y => y.Chance = y.Chance - (y.Chance * DataPercentage / 100));
+                    //Reward.Chance = Reward.Chance - (Reward.Chance * DataPercentage / 100);
+
+                    if (ModifyReward != 0)
+                        RewardList.Where(x => x.RewardID != 1).ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * DataPercentage / 100) * y.Chance) / 100)));
+
+                    DataModifyCount = DataModifyCount + 1;
+
+                }
+
+
+                if (Reward.RewardID == 2 && CallsModifyCount==0)
+                {
+                    ModifyReward = (Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 2).Count(); 
+                    RewardList.Where(x => x.RewardID == 2).ToList().ForEach(y => y.Chance = y.Chance - (y.Chance * CallsPercentage / 100));
+                    //Reward.Chance = Reward.Chance - (Reward.Chance * CallsPercentage / 100) * CallsCounter;
+                    
+                    if (ModifyReward != 0)
+                        RewardList.Where(x => x.RewardID != 2).ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * CallsPercentage) / 100 * y.Chance) / 100)));
+
+                    CallsModifyCount = CallsModifyCount + 1;
+                }
+
+
+
+                if (Reward.RewardID == 3 && CreditModifyCount==0)
+                {
+                    ModifyReward = (Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 3).Count();
+                    RewardList.Where(x => x.RewardID == 3).ToList().ForEach(y => y.Chance = y.Chance - (y.Chance * CreditPercentage / 100));
+                    //Reward.Chance = Reward.Chance - (Reward.Chance * CreditPercentage / 100) * CreditCounter;
+
+                    if (ModifyReward != 0)
+                        RewardList.Where(x => x.RewardID != 3).ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * CreditPercentage) / 100 * y.Chance) / 100)));
+
+                    CreditModifyCount = CreditModifyCount + 1;
+                }
+
+
+                if (Reward.RewardID == 4 && RewardModifyCount==0)
+                {
+                    ModifyReward = (Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 4).Count();
+                    RewardList.Where(x => x.RewardID == 3).ToList().ForEach(y => y.Chance = y.Chance - (y.Chance * RewardPercentage / 100));
+                    //Reward.Chance = Reward.Chance - (Reward.Chance * RewardPercentage / 100) * RewardCounter;
+
+                    if (ModifyReward != 0)
+                        RewardList.Where(x => x.RewardID != 4).ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * RewardPercentage) / 100 * y.Chance) / 100)));
+
+                    RewardModifyCount = RewardModifyCount + 1;
+                }
+
+
+                if (Reward.RewardID == 5 && JackpotModifyCount==0)
+                {
+                   
+                    ModifyReward = (Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 5).Count();
+
+                    RewardList.Where(x => x.RewardID == 3).ToList().ForEach(y => y.Chance = y.Chance - (y.Chance * JackpotPercentage / 100));
+                    
+                    if (ModifyReward != 0)
+                        RewardList.Where(x => x.RewardID != 4).ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * JackpotPercentage) / 100 * y.Chance) / 100)));
+
+                    JackpotModifyCount = JackpotModifyCount + 1;
+                }
+
+
+            }
+            
+            if(RewardList.Sum(x=>x.Chance)!=100)
+                RewardList.ToList().ForEach(y => y.Chance = (y.Chance + (((ModifyReward * (RewardList.Sum(x => x.Chance) /100)) / 100 * y.Chance) / 100)));
+
+            decimal e = RewardList.Sum(x => x.Chance);
+
+
+            return RewardList;
         }
     }
 }

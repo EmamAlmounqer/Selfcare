@@ -70,7 +70,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             {
 
                                 if (currents.CustomerServices.Any(y => y.FreePlanSubscription != null))
-                                    PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription?.PluginCode == OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode);
+                                    PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription?.PluginCode == OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode);
                             }
 
                         }

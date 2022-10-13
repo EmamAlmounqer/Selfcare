@@ -977,7 +977,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     });
 
 
-                                    transaction.DestinatonNumber = item.TransferToMSISDN;
+                                    transaction.DestinatonNumber = item.MSISDN;
 
 
 
