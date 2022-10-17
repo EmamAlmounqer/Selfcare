@@ -15,6 +15,8 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.MNPIntegration;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -745,47 +747,51 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             {
                                                 using (PromotionService.PromotionServiceClient promoClient = new PromotionService.PromotionServiceClient())
                                                 {
-                                                    Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
-                                                    promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
-                                                    promotionDetails.Add("PlanID", planId.ToString());
-                                                    PromotionService.PromotionBenefit EvaluatePromotion = new PromotionService.PromotionBenefit();
-                                                    try
+                                                    using (new OperationContextScope(promoClient.InnerChannel))
                                                     {
-                                                        EvaluatePromotion = promoClient.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
-                                                    }
-                                                    catch (Exception ex)
-                                                    {
-                                                        LP.WSC.Core.Logs.Logs.IntegrationError("EvaluatePromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
-                                                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                        return response;
-                                                    }
-                                                    PromotionService.PromotionBenefit AddPromoresult = new PromotionService.PromotionBenefit();
-                                                    try
-                                                    {
-                                                        AddPromoresult = promoClient.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
-                                                    }
-                                                    catch (Exception ex)
-                                                    {
-                                                        LP.WSC.Core.Logs.Logs.IntegrationError("RedeemPromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
-                                                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                        return response;
-                                                    }
-                                                    RedeemedPromotion UserPromoData = new RedeemedPromotion()
-                                                    {
-                                                        BookedNumberID = bookednumber.ID,
-                                                        RedumptionTime = DateTime.Now,
-                                                        RegID = bookednumber?.RegId ?? 0,
-                                                        PromoCodeID = promoCode.ID
-                                                    };
-                                                    db.RedeemedPromotion.Add(UserPromoData);
-                                                    db.SaveChanges();
+                                                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                                        Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                                                        promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
+                                                        promotionDetails.Add("PlanID", planId.ToString());
+                                                        PromotionService.PromotionBenefit EvaluatePromotion = new PromotionService.PromotionBenefit();
+                                                        try
+                                                        {
+                                                            EvaluatePromotion = promoClient.EvaluatePromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
+                                                        }
+                                                        catch (Exception ex)
+                                                        {
+                                                            LP.WSC.Core.Logs.Logs.IntegrationError("EvaluatePromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
+                                                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                            return response;
+                                                        }
+                                                        PromotionService.PromotionBenefit AddPromoresult = new PromotionService.PromotionBenefit();
+                                                        try
+                                                        {
+                                                            AddPromoresult = promoClient.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promoCode.PromoID), null, bookednumber.BookedNumber, null, promotionDetails);
+                                                        }
+                                                        catch (Exception ex)
+                                                        {
+                                                            LP.WSC.Core.Logs.Logs.IntegrationError("RedeemPromotion-MGM", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + ex.Message + ",MessageDetails=" + result.ErrorCode);
+                                                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                            return response;
+                                                        }
+                                                        RedeemedPromotion UserPromoData = new RedeemedPromotion()
+                                                        {
+                                                            BookedNumberID = bookednumber.ID,
+                                                            RedumptionTime = DateTime.Now,
+                                                            RegID = bookednumber?.RegId ?? 0,
+                                                            PromoCodeID = promoCode.ID
+                                                        };
+                                                        db.RedeemedPromotion.Add(UserPromoData);
+                                                        db.SaveChanges();
 
-                                                    response.AddedPromotions.Add(new AddedPromotions()
-                                                    {
-                                                        Type = AddPromoresult.PromotionDTO.Type,
-                                                        Value = AddPromoresult.PromotionDTO.Value
-                                                    });
-                                                    //-------------Send Notification if the referrer exceeds the max number of redeemed promotions---------//
+                                                        response.AddedPromotions.Add(new AddedPromotions()
+                                                        {
+                                                            Type = AddPromoresult.PromotionDTO.Type,
+                                                            Value = AddPromoresult.PromotionDTO.Value
+                                                        });
+                                                        //-------------Send Notification if the referrer exceeds the max number of redeemed promotions---------//
+                                                    }
                                                     try
                                                     {
 

@@ -653,8 +653,13 @@ namespace LP.WSC.Micro.Family
                                     client.UpdateDeviceAsync(new Core.TraccarProxy.Device { uniqueId = bookedNumberId.DeviceIdentifier, name = TagName });
                                 }
                             }
+                            CustomerAgeRange customerAgeRange = new CustomerAgeRange();
+                            var assesRecord = bookedNumberId.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);
+                            if (assesRecord == null)
+                                customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.SubRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);//logged by child account
+                            else
+                                customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
                             //check CustomerAgeRange Table and update 
-                            CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
                             if (customerAgeRange != null)
                             {
                                 customerAgeRange.TagName = TagName;
