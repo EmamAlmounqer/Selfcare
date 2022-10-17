@@ -51,9 +51,7 @@ namespace LP.WSC.Micro.MGM.API
                             try
                             {
                                 var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                UserActivationDateTime = ActivationDetails.ActivationDate;
-
-
+                                UserActivationDateTime = new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
                             }
                             catch
                             {
@@ -72,7 +70,7 @@ namespace LP.WSC.Micro.MGM.API
                         if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
                         {
                             PromoCode oPromoCode = db.PromoCode.FirstOrDefault(e => e.IsMGM == true && e.BookedNumberId == NumbersDetails.ID && e.ExpiryDate > DateTime.Now);
-                            if (oPromoCode != null )
+                            if (oPromoCode != null)
                             {
                                 Response.Code = oPromoCode.Code;
                                 Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
@@ -368,8 +366,8 @@ namespace LP.WSC.Micro.MGM.API
             HttpClientContext.Add("MSISDN", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------
-           // NotificationEngine notification = new NotificationEngine();
-           // notification.CallNotification("MGM/Code", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+            // NotificationEngine notification = new NotificationEngine();
+            // notification.CallNotification("MGM/Code", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
 
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -483,7 +481,7 @@ namespace LP.WSC.Micro.MGM.API
                             services.ValidityInDays = availableService.DurationInDays;
                             services.Value = availableService.InitialValue;
                             services.Unit = UnitMaping(availableService.Unit);
-                            
+
                             //services.SubscriptionID = Service.SubscriptionId;
                             //services.RemainingUnit = Service.MeasurementUnit.ToString();
                             //services.Remaining = Remaining;
