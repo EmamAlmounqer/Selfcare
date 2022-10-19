@@ -1,8 +1,10 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Reward;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -11,8 +13,17 @@ namespace LP.WSC.Micro.Reward.API.V1
 {
     public class RewardOperation : OperationBase
     {
+        private static int nextSpinTime_Hours = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NextSpinTime.Hours"));
+        private static int nextSpinTime_Minutes = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NextSpinTime.Minutes"));
+        private static int nextSpinTime_Seconds = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NextSpinTime.Seconds"));
         public ConfirmWinResponse ConfirmWin(string msisdn, int SliceId)
         {
+            int regId = default;
+            try { regId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
+            catch
+            {
+                return new ConfirmWinResponse() { Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result };
+            }
             using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
                 using (WSCEntities db = new WSCEntities())
@@ -36,7 +47,6 @@ namespace LP.WSC.Micro.Reward.API.V1
                             }
 
                         };
-
                     DateTime? validity = result.PromotionDetails.Validity;
                     if (validity == DateTime.MinValue)
                         validity = null;
@@ -51,7 +61,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                             Unit = result.PromotionDetails.Unit,
                             PromotionDuration = result.PromotionDetails.PromotionDuration,
                             Value = result.PromotionDetails.Value,
-                            Validity = validity.ToWSCFormat()
+                            Validity = validity.ToWSCFormat(true)
                         },
                         Response = (new ValidationMsg())[ResponseCode.Success].Result,
                     };
@@ -62,6 +72,13 @@ namespace LP.WSC.Micro.Reward.API.V1
         {
             using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
+                int regId = default;
+                try { regId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
+                catch
+                {
+                    return new EligibilityResponse() { Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result };
+                }
+
                 var result = client.GetRewardListWithChances(MSISDN);
                 if (result == null || (result != null && !result.Response.IsSuccess))
                 {
@@ -85,7 +102,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
-                    Date = RedemtionDate.ToWSCFormat(),
+                    Date = RedemtionDate.ToWSCFormat(true),
                     SuggestedSliceId = result.SuggestedSliceId,
                     RemainingTime = tuple == null ? "" : tuple.Item2,
                     CanSpin = tuple == null ? default : tuple.Item1,
@@ -103,22 +120,21 @@ namespace LP.WSC.Micro.Reward.API.V1
         {
             DateTime now = DateTime.Now;
 
-            // if the customer has no RewardHistory, so he can spin the wheel any time
+            //if the customer has no RewardHistory, so he can spin the wheel any time
             if (lastRedeemDate == DateTime.MinValue)
                 return Tuple.Create(true, string.Empty);
 
-            var day = now.Subtract(lastRedeemDate).Days;
+            TimeSpan duration = new TimeSpan(nextSpinTime_Hours, nextSpinTime_Minutes, nextSpinTime_Minutes);
+            DateTime nextSpinTime = lastRedeemDate.Add(duration);
 
-            // if the last redeem date before yesterday, the customer can spin the wheel any time
-            if (day > 0 || now.Date.Year > lastRedeemDate.Date.Year || now.Date.Month > lastRedeemDate.Date.Month)
+            if (now >= nextSpinTime)
                 return Tuple.Create(true, string.Empty);
 
-            if (day == 0)
-            {
-                TimeSpan timeSpan = new TimeSpan(23, 59, 59);
-                TimeSpan remainingTime = timeSpan - (now.TimeOfDay - lastRedeemDate.TimeOfDay);
-                return Tuple.Create(false, remainingTime.ToString(@"hh\:mm\:ss"));
-            }
+            TimeSpan remainingTime = nextSpinTime.Subtract(now);
+
+            if (now < nextSpinTime)
+                return Tuple.Create(true, remainingTime.ToString(@"hh\:mm\:ss"));
+          
             return null;
         }
     }
