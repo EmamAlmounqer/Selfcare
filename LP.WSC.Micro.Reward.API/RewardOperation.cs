@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         PromotionDetails = new PromotionDTO
                         {
                             ID = result.PromotionDetails.ID,
-                            Type = result.PromotionDetails.Type,
+                            Type = result.PromotionDetails.Type.Replace('_', '-'),
                             Unit = result.PromotionDetails.Unit,
                             PromotionDuration = result.PromotionDetails.PromotionDuration,
                             Value = result.PromotionDetails.Value,
