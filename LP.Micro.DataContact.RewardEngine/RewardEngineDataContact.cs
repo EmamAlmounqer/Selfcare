@@ -135,4 +135,13 @@ namespace LP.Micro.DataContact.RewardEngine
         public string Value { get; set; }
     }
 
+
+    public class OrginalTotalChancePertype
+    {
+        [DataMember]
+        public int RewardId { get; set; }
+        [DataMember]
+        public decimal Total { get; set; }
+    }
+
 }

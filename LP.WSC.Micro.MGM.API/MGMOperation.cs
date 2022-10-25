@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.MGM.API
                             try
                             {
                                 var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                UserActivationDateTime = ActivationDetails.ActivationDate;
+                                UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
 
 
                             }

@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Boosters.API
             PurchasablePlan purchasablePlanObj = new PurchasablePlan();
             List<Service> Service = new List<Service>();
             Core.POPlanServices.ResultCode resultCode;
-            List<eServiceChargingType> eServiceChargingType = new List<Core.POPlanServices.eServiceChargingType> { Core.POPlanServices.eServiceChargingType.Booster };
+            List<eServiceChargingType> eServiceChargingType = new List<Core.POPlanServices.eServiceChargingType> { Core.POPlanServices.eServiceChargingType.Booster, Core.POPlanServices.eServiceChargingType.NonRenewableBundle };
             if (string.IsNullOrEmpty(MSISDN))
             {
                 MSISDN = string.Empty;
@@ -44,10 +44,12 @@ namespace LP.WSC.Micro.Boosters.API
             }
             using (WSCEntities db = new WSCEntities())
             {
+                Dictionary<string, string> ServiceCategories = new Dictionary<string, string>();
+                ServiceCategories["ServiceCategories"] = "1,2,5";
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN) }, out resultCode);
+                    Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN),Filters = ServiceCategories }, out resultCode);
                 }
                 if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {

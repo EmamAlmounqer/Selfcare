@@ -3460,6 +3460,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.UID = userReg.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                            
                             //if (string.IsNullOrWhiteSpace(plansList))
                             //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber;
                             //else

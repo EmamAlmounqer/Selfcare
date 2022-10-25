@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.Activation.API
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
+
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
             DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
@@ -1602,10 +1603,7 @@ namespace LP.WSC.Micro.Activation.API
                 }
             }
         }
-
-
-
-
+        
         public void ActivationServiceClient(Registration UserRegistrationDetails, CustomerEligibililty customerEligibililtyDetails, Booked_Numbers UserCommitNumber, string absherToken, bool isESIM, string userIMSI, int regId)
         {
             try
@@ -1747,12 +1745,7 @@ namespace LP.WSC.Micro.Activation.API
             return Results;
 
         }
-
-
-
-
-
-
+        
         public DataContract.Activations.UserIdentity CheckUserIdentity(int RegId)
         {
             DataContract.Activations.UserIdentity _userIdentity = new DataContract.Activations.UserIdentity();

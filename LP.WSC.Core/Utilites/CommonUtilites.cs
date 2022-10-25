@@ -2578,22 +2578,22 @@ namespace LP.WSC.Core.Utilites
                                                 flowStatusFlags.Add(item.FlagsName, true);
                                                 break;
                                             }
-                                            //else
-                                            //    flowStatusFlags.Add(item.FlagsName, false);
-                                            //break;
+                                            else
+                                                flowStatusFlags.Add(item.FlagsName, false);
+                                            break;
 
                                         }
-                                        //else
-                                        //    flowStatusFlags.Add(item.FlagsName, false);
-                                        //break;
+                                        else
+                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        break;
                                     }
-                                    //else
-                                    //    flowStatusFlags.Add(item.FlagsName, false);
-                                    //break;
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    break;
                                 }
 
                                 //flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                                //break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);

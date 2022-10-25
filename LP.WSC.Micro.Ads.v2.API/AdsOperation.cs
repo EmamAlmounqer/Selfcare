@@ -76,6 +76,14 @@ namespace LP.WSC.Micro.Ads.v2.API
 
         public GetListOfAdSResponse GetAds(string MSISDN)
         {
+            string brand = HttpClientContext.Get("Virgin-Brand");
+
+            if (brand != null && brand.ToLower() == "friendi")
+                brand = "friendi";
+            else
+                brand = "Virgin";
+
+
             int RegId = 0;
             GetListOfAdSResponse Results = new GetListOfAdSResponse();
 
@@ -108,7 +116,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 }
 
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
-                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
+                List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand).OrderByDescending(p => p.ID).ToList();
                 Dictionary<string, string> NextRenewalParams = new Dictionary<string, string>();
                 Results.ListOfAds = new List<GetAdS>();
                 var productCode = GetProductCodeByRegId(RegId);
