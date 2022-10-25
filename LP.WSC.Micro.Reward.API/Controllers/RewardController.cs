@@ -15,12 +15,13 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
     public class RewardController : ApiControllerMaster
     {
         [APIResponse(-29, "General error.")]
+        [APIResponse(-3, "RewardTypeNotExist.")]
         [Route("ConfirmWIN")]
         [HttpPost]
-        public ConfirmWinResponse ConfirmWin(string msisdn ,int RewardId)
+        public ConfirmWinResponse ConfirmWin(string msisdn ,int sliceId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "msisdn", msisdn },{ "RewardId", RewardId } };
+            var param = new Dictionary<string, object> { { "msisdn", msisdn },{ "SliceId", sliceId } };
             ConfirmWinResponse returnParam = new ConfirmWinResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -29,7 +30,7 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
                 {
                     using (RewardOperation opration = new RewardOperation())
                     {
-                        returnParam = opration.ConfirmWin(msisdn, RewardId);
+                        returnParam = opration.ConfirmWin(msisdn, sliceId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmWIN");
                     }

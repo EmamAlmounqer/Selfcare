@@ -1141,6 +1141,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             else if (responseCode == -4)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            } 
+            else if (responseCode == -5)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.YouReservedNumberToChange].Result;
             }
             else
             {

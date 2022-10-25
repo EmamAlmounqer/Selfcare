@@ -105,10 +105,10 @@ namespace LP.WSC.Micro.Family.Cart.V2
                         if (process.ToLower() == "family")
                         {
                             POPlanServices POClient = new POPlanServices();
-                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                            productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                            productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                            var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                            productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                         }
                         else
                         {
