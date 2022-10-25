@@ -1378,7 +1378,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             GetEmailByMsisdinResponse oEmailByMsisdinResponse = new GetEmailByMsisdinResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination|| x.ReservationStatus == (int)ReservationType.commit));
+                var usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination || x.ReservationStatus == (int)ReservationType.commit));
                 if (usernumber != null && usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null)
                 {
                     oEmailByMsisdinResponse.email = usernumber.FirstOrDefault(x => x.ReservationStatus == 3).Email;
@@ -5465,13 +5465,14 @@ namespace LP.WSC.Micro.ExternalApisV2
                     else
                     {
                         if ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId) == ePaymentTypes.Shop)
+                        {
                             if (UserPaymentDetails.OrderID.StartsWith("CASH_SHOP_"))
                                 _method = "DA Cash";
                             else
                                 _method = "DA " + UserPaymentDetails.OrderID.Split('-')[1];
-
+                        }
+                        else if ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId) == ePaymentTypes.CreditCardPayfort) _method = "CreditCard";
                         else
-
                             _method = ((ePaymentTypes)Convert.ToInt32(UserPaymentDetails.PaymentTypeId)).ToString();
 
 

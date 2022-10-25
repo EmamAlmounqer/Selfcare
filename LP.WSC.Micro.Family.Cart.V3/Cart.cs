@@ -31,70 +31,68 @@ namespace LP.WSC.Micro.Family.Cart.V3
             Threshold threshold = new Threshold();
             List<string> productcodes = new List<string>();
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            using (WSCEntities context = new WSCEntities())
             {
-                if (UIProcess.Contains(','))
+                using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-
-                    List<string> ProcessList = UIProcess.Split(',').ToList();
-
-                    foreach (var Process in ProcessList)
+                    CustomerAgeRange oCustomerAgeRange = context.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
+                    if (UIProcess.Contains(','))
                     {
-                        if (Process.ToLower() == "family")
-                        {
-                            POPlanServices POClient = new POPlanServices();
-                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                            productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                            productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
-                            //product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
 
+                        List<string> ProcessList = UIProcess.Split(',').ToList();
+
+                        foreach (var Process in ProcessList)
+                        {
+                            if (Process.ToLower() == "family")
+                            {
+                                string ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                                POPlanServices POClient = new POPlanServices();
+                                var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                                productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            }
+                            else
+                            {
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
+                                IOTProdactCode = product.ProductCode.ToString();
+                                productcodes.Add(product.ProductCode.ToString());
+                            }
+                        }
+
+
+                    }
+                    else
+                    {
+                        Dictionary<string, string> processDic = new Dictionary<string, string>();
+                        processDic.Add("OnBoardingSubflowName", UIProcess);
+                        if (UIProcess.ToLower() == "family")
+                        {
+                            string ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                            POPlanServices POClient = new POPlanServices();
+                            var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                            productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                         }
                         else
                         {
-                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
+                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
                             IOTProdactCode = product.ProductCode.ToString();
                             productcodes.Add(product.ProductCode.ToString());
                         }
                     }
-
-
                 }
-                else
-                {
-                    Dictionary<string, string> processDic = new Dictionary<string, string>();
-                    processDic.Add("OnBoardingSubflowName", UIProcess);
-                    if (UIProcess.ToLower() == "family")
-                    {
-                        product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                        POPlanServices POClient = new POPlanServices();
-                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                        //productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                        productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
-                    }
-                    else
-                    {
-                        product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                        IOTProdactCode = product.ProductCode.ToString();
-                        productcodes.Add(product.ProductCode.ToString());
-                    }
-                }
-            }
 
-            using (WSCEntities context = new WSCEntities())
-            {
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
                 var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
                 CustomerAgeRange _subAccount = context.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
                 UserSelectedPlan SelectedPlan = null;
-                if (_subAccount!=null)
+                if (_subAccount != null)
                 {
-                     SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == _subAccount.SubRegId);
+                    SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == _subAccount.SubRegId);
                 }
                 else
                 {
-                     SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
+                    SelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == RegId);
                 }
-              
+
                 isPlanPaid = (SelectedPlan != null && SelectedPlan.ServicePaymentId != null && SelectedPlan.ServicePaymentId > 0 && Convert.ToBoolean(SelectedPlan.ServicePayment.IsConfirmed));
                 if (numbersForOwner.Count > 0)
                 {
@@ -363,7 +361,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             productCode = Convert.ToInt16(bookednumber.ProductCode);
 
                         }
-                            
+
 
                         if (ApplayedOffer != null)
                         {
@@ -454,7 +452,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                             }
 
-                                           if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
+                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
 
                                                 if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))

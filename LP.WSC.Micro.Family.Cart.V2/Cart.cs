@@ -23,36 +23,33 @@ namespace LP.WSC.Micro.Family.Cart.V2
             Threshold threshold = new Threshold();
             List<string> productcodes = new List<string>();
 
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
-            {
-                Dictionary<string, string> processDic = new Dictionary<string, string>();
-                processDic.Add("OnBoardingSubflowName", UIProcess);
-
-
-
-
-                if (UIProcess.ToLower() == "family")
-                {
-                    POPlanServices POClient = new POPlanServices();
-                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
-                }
-                else
-                {
-                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                    productcodes.Add(product.ProductCode.ToString());
-                }
-
-                //product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
-                //client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters() { /*ExtraData = processDic */}).Where(p=>p.ProductAttributes.Where(pt=> pt.Key == "UIProductCategory" & )),
-            }
 
             using (WSCEntities context = new WSCEntities())
             {
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    Dictionary<string, string> processDic = new Dictionary<string, string>();
+                    processDic.Add("OnBoardingSubflowName", UIProcess);
+
+                    if (UIProcess.ToLower() == "family")
+                    {
+                        POPlanServices POClient = new POPlanServices();
+                        var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                        productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                        productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                    }
+                    else
+                    {
+                        product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                        productcodes.Add(product.ProductCode.ToString());
+                    }
+
+                    //product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
+                    //client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters() { /*ExtraData = processDic */}).Where(p=>p.ProductAttributes.Where(pt=> pt.Key == "UIProductCategory" & )),
+                }
                 // var numbersCheck = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1 && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
                 //if (numbersCheck.Count > 0)
                 //{
@@ -96,8 +93,8 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     {
                         bookedNumber.Name = number.TagName;
                     }
-                    bool FreeSim = context.ESimDetails.Any(x=>x.RegID == number.RegId && x.BookedNumberID == number.ID && (x.IsValid==true || x.IsESIM==true));
-                    bookedNumber.SimPrice = FreeSim?0:decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
+                    bool FreeSim = context.ESimDetails.Any(x => x.RegID == number.RegId && x.BookedNumberID == number.ID && (x.IsValid == true || x.IsESIM == true));
+                    bookedNumber.SimPrice = FreeSim ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;

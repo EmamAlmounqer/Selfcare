@@ -141,8 +141,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     PromoCodeID = promocode.ID,
                                     IsReserved = true,
                                     RegID = regId,
-                                    //ReservationTime = DateTime.Now,
-                                    //ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin)
+                                    ReservationTime = DateTime.Now,
+                                    ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin)
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
                                 db.SaveChanges();
@@ -161,10 +161,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                 }
                             }
-                            else if (promocode.IsMGM == true /*&& (IfHadpromo.ExpiryTime <= DateTime.Now || IfHadpromo.ExpiryTime == null)*/)
+                            else if (promocode.IsMGM == true && (IfHadpromo.ExpiryTime <= DateTime.Now || IfHadpromo.ExpiryTime == null))
                             {
-                                //IfHadpromo.ReservationTime = DateTime.Now;
-                                //IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
+                                IfHadpromo.ReservationTime = DateTime.Now;
+                                IfHadpromo.ExpiryTime = DateTime.Now.AddMinutes(MGMExpiryPeriodInMin);
                                 db.SaveChanges();
 
                                 try
@@ -360,14 +360,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
                                 {
-                                    //if (promoforlater.ExpiryTime != null && promoforlater.ExpiryTime <= DateTime.Now)
-                                    //{
-                                    if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
+                                    if (promoforlater.ExpiryTime != null && promoforlater.ExpiryTime <= DateTime.Now)
                                     {
-                                        responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
-                                        return promotion;
+                                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
+                                        {
+                                            responseCode = ResponseCode.ThisCustomerAlreadyRedeemedMGMCode;
+                                            return promotion;
+                                        }
                                     }
-                                    //}
                                     else
                                     {
                                         if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promoforlater.PromoCodeID && x.RegID == regId))
@@ -452,11 +452,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
                                         promotion.Value = "";
                                         promotion.PromotionCategory = "MGM";
-
                                         using (new OperationContextScope(client.InnerChannel))
                                         {
+                                            Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                                            var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
+                                            promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
                                             OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                            promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                                            promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
                                         }
 
 

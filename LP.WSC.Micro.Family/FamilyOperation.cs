@@ -653,8 +653,13 @@ namespace LP.WSC.Micro.Family
                                     client.UpdateDeviceAsync(new Core.TraccarProxy.Device { uniqueId = bookedNumberId.DeviceIdentifier, name = TagName });
                                 }
                             }
+                            CustomerAgeRange customerAgeRange = new CustomerAgeRange();
+                            var assesRecord = bookedNumberId.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);
+                            if (assesRecord == null)
+                                customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.SubRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);//logged by child account
+                            else
+                                customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
                             //check CustomerAgeRange Table and update 
-                            CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
                             if (customerAgeRange != null)
                             {
                                 customerAgeRange.TagName = TagName;
@@ -944,17 +949,13 @@ namespace LP.WSC.Micro.Family
             {
                 Dictionary<string, string> processDic = new Dictionary<string, string>();
                 processDic.Add("OnBoardingSubflowName", UIProcess);
-
-
-
-
                 if (UIProcess.ToLower() == "family")
                 {
                     POPlanServices POClient = new POPlanServices();
-                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());// waiting change for sub account
-                    //productcodes = new List<string> { "1", "2" };
-                    //productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                    var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                    productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
 
                 }
                 else
@@ -1289,15 +1290,29 @@ namespace LP.WSC.Micro.Family
 
                             //------------------------Assigne Number for the New Registartion --------------------------
                             Registration NewRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail);
-                            process = "family_new_email_onboarding";
-                            dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            //process = "family_new_email_onboarding";
+                            //dicSelectorConfig["OnBoardingSubflowName"] = process;
+                            //product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            POPlanServices POClient = new POPlanServices();
+                            var POproduct = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                            int CurrentCommitment = Convert.ToInt32(POproduct.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
+                            int productcode = 0;
+                            foreach (Core.ExternalProductAPIs.Product item in POFamilyProdact)
+                            {
+                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower()).Value == CurrentCommitment.ToString())
+                                {
+                                    productcode = item.ProductCode;
+                                    break;
+                                }
+                            }
+
 
                             bookedNumberDetails.RegId = NewRegistrationDetails.ID;
-                            bookedNumberDetails.ProductCode = product.ProductCode.ToString();
+                            bookedNumberDetails.ProductCode = productcode.ToString();
                             bookedNumberDetails.IsPrimary = true;
                             bookedNumberDetails.Email = NewRegistrationDetails.Email;
-
+                            NewRegistrationDetails.ProductCode = productcode.ToString();
 
                             //------------------------Create Access Record--------------------------------------------
                             Access acces = new Access();
@@ -1380,9 +1395,23 @@ namespace LP.WSC.Micro.Family
 
                             //-------------------------Modify booked number Details  for the sub Account --------------------
                             process = "family_same_email_onboarding";
-                            dicSelectorConfig["OnBoardingSubflowName"] = process;
-                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-                            bookedNumberDetails.ProductCode = product.ProductCode.ToString();
+                            //dicSelectorConfig["OnBoardingSubflowName"] = process;
+                            //product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            //bookedNumberDetails.ProductCode = product.ProductCode.ToString();
+                            POPlanServices POClient = new POPlanServices();
+                            var POproduct = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                            int CurrentCommitment = Convert.ToInt32(POFamilyProdact.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
+                            int productcode = 0;
+                            foreach (Core.ExternalProductAPIs.Product item in POproduct)
+                            {
+                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower()).Value == CurrentCommitment.ToString())
+                                {
+                                    productcode = item.ProductCode;
+                                    break;
+                                }
+                            }
+                            bookedNumberDetails.ProductCode = productcode.ToString();
                             //-------------------------modify CRM Account Number -------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {

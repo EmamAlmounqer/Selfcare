@@ -29,15 +29,15 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             CurrentBalance currentBalanceObj = new CurrentBalance();
             int responseCode = -1;
             int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            using (WSCEntities db = new WSCEntities())
-            {
-                var userNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && p.BookedNumber == MSISDN && p.BookingStatus == 1);
-                if (userNumber == null)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
-                    return Response;
-                }
-            }
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    var userNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && p.BookedNumber == MSISDN && p.BookingStatus == 1);
+            //    if (userNumber == null)
+            //    {
+            //        Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            //        return Response;
+            //    }
+            //}
             Response = currentBalanceObj.GetCurrentBalance(MSISDN, RegID, out responseCode);
             if (responseCode == 0)
             {

@@ -579,7 +579,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         }
 
 
-
         public DateTime Intervalfun(string resarvationPeriod)
         {
             string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });

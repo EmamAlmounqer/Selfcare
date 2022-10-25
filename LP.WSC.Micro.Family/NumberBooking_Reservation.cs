@@ -75,6 +75,7 @@ namespace LP.WSC.Micro.Family
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                 var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
+                string ProductsCategory = "";
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;
@@ -83,13 +84,15 @@ namespace LP.WSC.Micro.Family
                 else if (FatherRegidInt == RegidByEmail.ID)
                 {
                     regId = FatherRegidInt;
+                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
                 }
                 else
                 {
                     regId = RegidByEmail.ID;
+                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                 }
                 POPlanServices Client = new POPlanServices();
-                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var POFamilyProdact = Client.GetProductsByCategory(ProductsCategory);
                 bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1/* && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail*/ && POFamilyProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)));
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
@@ -816,6 +819,7 @@ namespace LP.WSC.Micro.Family
                 List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
                 var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt);
                 var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase));
+                string ProductsCategory = "";
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;
@@ -824,13 +828,15 @@ namespace LP.WSC.Micro.Family
                 else if (FatherRegidInt == RegidByEmail.ID) // if is the same email
                 {
                     regId = FatherRegidInt;
+                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
                 }
                 else
                 {
                     regId = RegidByEmail.ID; //if is different email
+                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                 }
                 POPlanServices Client = new POPlanServices();
-                var POFamilyProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute//"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var POFamilyProdact = Client.GetProductsByCategory(ProductsCategory);
                 List<string> STPOFamilyProdact = new List<string>();
                 STPOFamilyProdact = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                 bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary && STPOFamilyProdact.Contains(x.ProductCode));
