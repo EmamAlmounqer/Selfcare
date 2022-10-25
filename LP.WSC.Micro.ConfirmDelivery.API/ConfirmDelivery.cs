@@ -563,7 +563,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
                                 POPlanServices Client = new POPlanServices();
                                 var POMainProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
-                                var POFamiltProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                                var POFamiltProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
                                 var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
                                 IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => POiotProdact.Any(n => n.ProductCode == Convert.ToInt32(x.ProductCode))).Count();
                                 FamilySimNumbetCount = BookedNumbersDetails.Where(x => POMainProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode)) || POFamiltProdact.Any(y => y.ProductCode == Convert.ToInt16(x.ProductCode))).Count();

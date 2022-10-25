@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.AvatarName = number.Avatar;
                         POPlanServices POClient = new POPlanServices();
                         var POMainProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
-                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
 
                         if (number.IsMainPlanShare && POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)) && POMainProdact.Any(x => x.ProductCode == Convert.ToInt32(registration.ProductCode)))
                             numberwithfamilyDetails.IsMainPlanShare = false;

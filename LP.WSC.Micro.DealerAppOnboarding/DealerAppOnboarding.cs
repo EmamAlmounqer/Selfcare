@@ -3733,7 +3733,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             using (WSCEntities db = new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y => (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)));
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.Booked_Numbers.Any(y => (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial || y.ReservationStatus == (int)ReservationType.commitToChangeNumber || y.ReservationStatus == (int)ReservationType.InitialToChangeNumber)));
                 if (userreg == null)
                 {
                     IRestResponse response = null;
@@ -4584,7 +4584,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 if (registrationTbl != null)
                 {
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
-                    if (bookednumber != null)
+                    var ChangeOwnerbookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    if (bookednumber != null && ChangeOwnerbookednumber == null)
                     {
                         POPlanServices client = new POPlanServices();
                         Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -4639,14 +4640,16 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                         return RandomNumbersResponseobj;
                     }
-
-
+                    else if (ChangeOwnerbookednumber != null)
+                    {
+                        responseCode = -5;
+                        return RandomNumbersResponseobj;
+                    }
                     else
                     {
                         responseCode = -1;
                         return RandomNumbersResponseobj;
                     }
-
 
                 }
                 else

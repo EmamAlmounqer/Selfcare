@@ -783,6 +783,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                             PromoCodeID = promoCode.ID
                                                         };
                                                         db.RedeemedPromotion.Add(UserPromoData);
+                                                        promoForLater.IsReserved = false;
                                                         db.SaveChanges();
 
                                                         response.AddedPromotions.Add(new AddedPromotions()

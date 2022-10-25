@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             foreach (var Simplan in details)
                                             {
                                                 planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
-                                                Simplan.PlanPrice  = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault(); 
+                                                Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                             }
 
                                         }
@@ -110,18 +110,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     };
                     Response.SimCards = details;
 
-                    //using (POPlanServices client = new POPlanServices())
-                    //{
-                    //    string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
-                    //    ResultCode Result;
-                    //    List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
+                        ResultCode Result;
+                        List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
 
-                    //    if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                    //    {
-                    //        if (packagePriceList.Count() > 0)
-                    //            Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
-                    //    }
-                    //}
+                        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                        {
+                            if (packagePriceList.Count() > 0)
+                                Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+                        }
+                    }
                     if (Response.SimCards != null && Response.SimCards.Count() > 0)
                     {
 
@@ -210,14 +210,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             if (process.ToLower() == "family")
                             {
-                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
                                 POPlanServices POClient = new POPlanServices();
-                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                                productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                                productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
-
-                                //productcodes = new List<string> { "1", "2" };
-
+                                var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
 
                             }
                             else
@@ -238,12 +235,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 if (Process.ToLower() == "family")
                                 {
-                                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
                                     POPlanServices POClient = new POPlanServices();
-                                    var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
-                                    productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                                    //productcodes = new List<string> { "1", "2" };
-                                    productcodes = new List<string> { "1", "2", "3", "4", "5", "6", "7", "8" };
+                                    var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                                    var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                    productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                    productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
 
 
                                 }
