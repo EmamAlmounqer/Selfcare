@@ -28,10 +28,6 @@ namespace LP.WSC.Micro.Reward.API.V1
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    //Booked_Numbers booked_Number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && (x.ReservationStatus == 3 || x.ReservationStatus == 1) );
-                    //if (booked_Number == null || string.IsNullOrEmpty(booked_Number.ProductCode))
-                    //    return new ConfirmWinResponse { Response = (new ValidationMsg())[ResponseCode.BookedNumberNotExistOrNotCommited].Result };
-
                     var booked_Number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == msisdn && p.BookingStatus == 1);
                     if (booked_Number == null)
                     {

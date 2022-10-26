@@ -5504,7 +5504,7 @@ namespace LP.WSC.Core.POPlanServices {
         DATA_CAPPED = 30,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        CREDIT = 31,
+        AIRTIME = 31,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7098,7 +7098,7 @@ namespace LP.WSC.Core.POPlanServices {
         VoiceFlexi = 11,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        CREDIT = 31,
+        AIRTIME = 12,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
