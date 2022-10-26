@@ -28,9 +28,15 @@ namespace LP.WSC.Micro.Reward.API.V1
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers booked_Number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
-                    if (booked_Number == null || string.IsNullOrEmpty(booked_Number.ProductCode))
-                        return new ConfirmWinResponse { Response = (new ValidationMsg())[ResponseCode.BookedNumberNotExistOrNotCommited].Result };
+                    //Booked_Numbers booked_Number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && (x.ReservationStatus == 3 || x.ReservationStatus == 1) );
+                    //if (booked_Number == null || string.IsNullOrEmpty(booked_Number.ProductCode))
+                    //    return new ConfirmWinResponse { Response = (new ValidationMsg())[ResponseCode.BookedNumberNotExistOrNotCommited].Result };
+
+                    var booked_Number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == msisdn && p.BookingStatus == 1);
+                    if (booked_Number == null)
+                    {
+                        return new ConfirmWinResponse { Response = new ValidationMsg()[ResponseCode.Incorrect_PhoneNumber].Result };
+                    }
 
                     int ProductCode = Convert.ToInt16(booked_Number.ProductCode);
 
@@ -68,7 +74,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                 }
             }
         }
-        public EligibilityResponse DailyRewardsEligibility(string MSISDN)
+        public EligibilityResponse DailyRewardsEligibility(string msisdn)
         {
             using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
@@ -79,7 +85,16 @@ namespace LP.WSC.Micro.Reward.API.V1
                     return new EligibilityResponse() { Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result };
                 }
 
-                var result = client.GetRewardListWithChances(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var booked_Number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == msisdn && p.BookingStatus == 1);
+                    if (booked_Number == null)
+                    {
+                        return new EligibilityResponse { Response = new ValidationMsg()[ResponseCode.Incorrect_PhoneNumber].Result };
+                    }
+                }
+
+                var result = client.GetRewardListWithChances(msisdn);
                 if (result == null || (result != null && !result.Response.IsSuccess))
                 {
                     return new EligibilityResponse
@@ -87,11 +102,11 @@ namespace LP.WSC.Micro.Reward.API.V1
                         Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result,
                     };
                 }
-                Tuple<bool, string> tuple = GetRemainingTime(result.Date);
+                Tuple<bool, string> remainingTime = GetRemainingTime(result.Date);
 
-                DateTime? RedemtionDate = result.Date;
+                DateTime? RedemptionDate = result.Date;
                 if (result.Date == DateTime.MinValue)
-                    RedemtionDate = null;
+                    RedemptionDate = null;
 
                 return new EligibilityResponse()
                 {
@@ -102,10 +117,10 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
-                    Date = RedemtionDate.ToWSCFormat(true),
+                    Date = RedemptionDate.ToWSCFormat(true),
                     SuggestedSliceId = result.SuggestedSliceId,
-                    RemainingTime = tuple == null ? "" : tuple.Item2,
-                    CanSpin = tuple == null ? default : tuple.Item1,
+                    RemainingTime = remainingTime == null ? "" : remainingTime.Item2,
+                    CanSpin = remainingTime == null ? default : remainingTime.Item1,
                     Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
                     {
                         Id = x.SliceId,
@@ -124,7 +139,7 @@ namespace LP.WSC.Micro.Reward.API.V1
             if (lastRedeemDate == DateTime.MinValue)
                 return Tuple.Create(true, string.Empty);
 
-            TimeSpan duration = new TimeSpan(nextSpinTime_Hours, nextSpinTime_Minutes, nextSpinTime_Minutes);
+            TimeSpan duration = new TimeSpan(nextSpinTime_Hours, nextSpinTime_Minutes, nextSpinTime_Seconds);
             DateTime nextSpinTime = lastRedeemDate.Add(duration);
 
             if (now >= nextSpinTime)
