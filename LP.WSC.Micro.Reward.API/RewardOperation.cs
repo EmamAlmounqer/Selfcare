@@ -3,11 +3,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Reward;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Web;
 
 namespace LP.WSC.Micro.Reward.API.V1
 {
@@ -144,7 +141,7 @@ namespace LP.WSC.Micro.Reward.API.V1
             TimeSpan remainingTime = nextSpinTime.Subtract(now);
 
             if (now < nextSpinTime)
-                return Tuple.Create(true, remainingTime.ToString(@"hh\:mm\:ss"));
+                return Tuple.Create(true, remainingTime.ToString());
           
             return null;
         }
