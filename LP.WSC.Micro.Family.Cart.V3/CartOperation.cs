@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                     if (!isPlanPaid)
                                     {
-                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = 1/*Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode)*/, MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
                                         if (priceResultCode.ErrorCode == "000")
                                         {
                                             planCost = (decimal)planprice.NetCostVATExc;

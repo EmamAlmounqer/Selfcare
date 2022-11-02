@@ -31,6 +31,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
             Threshold threshold = new Threshold();
             List<string> productcodes = new List<string>();
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            List<Core.ExternalProductAPIs.Product> lstProductCodes = new List<Core.ExternalProductAPIs.Product>();
             using (WSCEntities context = new WSCEntities())
             {
                 using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
@@ -68,8 +69,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             string ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                             POPlanServices POClient = new POPlanServices();
-                            var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
-                            productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            lstProductCodes = POClient.GetProductsByCategory(ProductsCategory);
+                            productcodes = lstProductCodes.ConvertAll<string>(y => y.ProductCode.ToString());
                         }
                         else
                         {
@@ -148,7 +149,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.DeviceToken = userReg.TrackingToken;
                         bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
                     }
-
+                    product = lstProductCodes.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(number.ProductCode));
                     if (product != null && !(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
                     {
                         bookedNumber.NumberPrice = vanity.PriceWithoutPlan;

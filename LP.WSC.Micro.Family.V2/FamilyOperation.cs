@@ -1028,7 +1028,7 @@ namespace LP.WSC.Micro.Family.V2
                 return Results;
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 booleanResult Results = new booleanResult();
                 Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;

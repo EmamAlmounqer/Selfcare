@@ -606,6 +606,7 @@ namespace LP.WSC.Micro.Family.V2
                 if (UserPlan != null)
                 {
                     UserPlan.BookedNumberId = booked_id;
+                    booked_numbers.ProductCode = UserPlan.ProductCode;
                 }
                 //add booked Number Id in CustomerAgeRange table 
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
@@ -646,6 +647,7 @@ namespace LP.WSC.Micro.Family.V2
                         SimDetails.BookedNumberID = booked_id;
 
                     UserPlan.BookedNumberId = booked_id;
+                    booked_numbers.ProductCode= UserPlan.ProductCode;
                     oCustomerAgeRange.BookedNumberId = booked_id;
                     if (Customeroffers != null)
                     {
@@ -685,6 +687,7 @@ namespace LP.WSC.Micro.Family.V2
                         oCustomerAgeRange.BookedNumberId = booked_id;
                         if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
                         {
+                            booked_numbers.ProductCode = UserPlan.ProductCode;
                             if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
                                 UserPlan.BookedNumberId = booked_id;
                         }
