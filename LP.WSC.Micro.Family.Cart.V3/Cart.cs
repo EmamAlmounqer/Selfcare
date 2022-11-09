@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
                     }
 
-                    if (product != null && !(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
+                    if (product != null && !(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
                     {
                         bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
                     }

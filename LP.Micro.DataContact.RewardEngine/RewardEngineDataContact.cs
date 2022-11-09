@@ -73,7 +73,7 @@ namespace LP.Micro.DataContact.RewardEngine
     {
         [DataMember]
         public List<RewardItem> RewardList { get; set; }
-        
+
         [DataMember]
         public DateTime Date { get; set; }
         [DataMember]
@@ -108,7 +108,10 @@ namespace LP.Micro.DataContact.RewardEngine
     {
         [DataMember]
         public int SliceId { get; set; }
-    //    public int ChanceID { get; set; }
+
+        [DataMember]
+        public int ChanceID { get; set; }
+
         [DataMember]
         public int RewardID { get; set; }
 

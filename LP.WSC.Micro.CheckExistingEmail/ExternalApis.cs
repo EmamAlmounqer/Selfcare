@@ -3260,7 +3260,7 @@ namespace LP.WSC.Micro.ExternalApis
                             TotalAmount += Convert.ToDouble(item.Amount);
                             paymentHistory.ServiceTypeDetails = null;
                         }
-                        if (!string.IsNullOrEmpty(paymentHistory.ServiceType) && !string.IsNullOrEmpty(paymentHistory.PaymentMethod) && paymentHistory.ServiceTypeDetails.FirstOrDefault()?.Value != 0)
+                        if (!string.IsNullOrEmpty(paymentHistory.ServiceType) && !string.IsNullOrEmpty(paymentHistory.PaymentMethod) && paymentHistory.ServiceTypeDetails?.FirstOrDefault()?.Value != 0)
                             response.PaymentHistory.Add(paymentHistory);
                     }
                 }

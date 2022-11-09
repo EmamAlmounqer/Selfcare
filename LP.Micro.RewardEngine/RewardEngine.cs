@@ -263,7 +263,7 @@ namespace LP.Micro.RewardEngine
             {
                
                 DateTime FromDate = DateTime.Now.AddHours(-1 * (PeriodToCheckRedeemPromoInHours));
-                var history = db.RewardHistories./*Where(x => x.RedeemDate <= DateTime.Now && x.RedeemDate >= FromDate).*/GroupBy(x => x.RewardSlice).ToList();
+                var history = db.RewardHistories.Where(x => x.RedeemDate <= DateTime.Now && x.RedeemDate >= FromDate).GroupBy(x => x.RewardSlice).ToList();
                 foreach (var _history in history)
                 {
 
@@ -292,11 +292,11 @@ namespace LP.Micro.RewardEngine
 
             int Total = DataCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
 
-            decimal DataPercentage = 25;//(DataCounter / Total) * 100;
-            decimal CallsPercentage = 25;//(CallsCounter / Total) * 100;
-            decimal CreditPercentage = 30;// (CreditCounter / Total) * 100;
-            decimal RewardPercentage = 10; //(RewardCounter / Total) * 100;
-            decimal JackpotPercentage = 10; //(JackpotCounter / Total) * 100;
+            decimal DataPercentage =(DataCounter / Total) * 100;
+            decimal CallsPercentage = (CallsCounter / Total) * 100;
+            decimal CreditPercentage = (CreditCounter / Total) * 100;
+            decimal RewardPercentage = (RewardCounter / Total) * 100;
+            decimal JackpotPercentage = (JackpotCounter / Total) * 100;
 
             int DataModifyCount = 0;
             int CallsModifyCount = 0;

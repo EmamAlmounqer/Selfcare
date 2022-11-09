@@ -887,15 +887,16 @@ namespace LP.WSC.Micro.Family.V2
                                                     PromotionIDs = PromotionCodes,
                                                     RegId = MainRegId,
                                                     ProductCode = productCode,
-                                                    BookedNumberId = oCustomerAgeRange.BookedNumberId,
+                                                    BookedNumberId = Convert.ToInt32(oCustomerAgeRange.BookedNumberId),
                                                 };
                                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                                 //oBooked_Numbers.ProductCode = productCode;
-                                                oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                if (oCustomerAgeRange.Booked_Numbers != null)
+                                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
                                                 db.SaveChanges();
                                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             }
-                                            else if (oCustomerAgeRange.Booked_Numbers.BookingStatus == 0 && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
+                                            else if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus == 0 && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
                                             {
                                                 Results.Response = (new ValidationMsg())[ResponseCode.PendingPlans].Result;
                                             }
@@ -963,7 +964,7 @@ namespace LP.WSC.Micro.Family.V2
                                 UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
                                 if (oUserSelectedPlan != null)
                                 {
-                                    if (oUserSelectedPlan.BookedNumberId != null)
+                                    if (oUserSelectedPlan.BookedNumberId != null && oUserSelectedPlan.BookedNumberId!=0)
                                     {
                                         if (oUserSelectedPlan.ServicePaymentId == null)
                                         {
@@ -1001,12 +1002,13 @@ namespace LP.WSC.Micro.Family.V2
                                         SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                         PromotionIDs = PromotionCodes,
                                         RegId = (int)oCustomerAgeRange.SubRegId,
-                                        BookedNumberId = (int)oCustomerAgeRange.BookedNumberId,
+                                        BookedNumberId = Convert.ToInt32(oCustomerAgeRange.BookedNumberId),
                                         IsProductB = false,
                                         ProductCode = productCode,
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                    if (oCustomerAgeRange.Booked_Numbers != null)
+                                        oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
                                     var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
                                     if (registration != null)
                                         registration.ProductCode = productCode;
@@ -1028,7 +1030,7 @@ namespace LP.WSC.Micro.Family.V2
                 return Results;
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 booleanResult Results = new booleanResult();
                 Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
