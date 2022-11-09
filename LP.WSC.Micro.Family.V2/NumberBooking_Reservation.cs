@@ -690,6 +690,7 @@ namespace LP.WSC.Micro.Family.V2
                         oCustomerAgeRange.BookedNumberId = booked_id;
                         if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
                         {
+                            booked_numbers.ProductCode = UserPlan.ProductCode;
                             if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
                                 UserPlan.BookedNumberId = booked_id;
                         }

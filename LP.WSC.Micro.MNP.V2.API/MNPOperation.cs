@@ -360,8 +360,8 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             };
                                             MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
                                             db.Access.Add(MNPAccessDetails);
-                                            CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
-                                            if (pendingCustomer != null && pendingCustomer.SubRegId == regId && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                            CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == UserRegistration.ID);
+                                            if (pendingCustomer != null &&  (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                             {
                                                 pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
