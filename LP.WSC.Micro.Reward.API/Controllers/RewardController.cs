@@ -2,10 +2,8 @@
 using LP.WSC.Micro.DataContract.Reward;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.ServiceModel;
-using System.Web;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
@@ -14,6 +12,9 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
     [RoutePrefix("")]
     public class RewardController : ApiControllerMaster
     {
+        /// <summary>
+        /// This API will confirm the wining and provide the details of the wining prize
+        /// </summary>
         [APIResponse(-29, "General error.")]
         [APIResponse(-3, "RewardTypeNotExist.")]
         [Route("ConfirmWIN")]
@@ -80,6 +81,10 @@ namespace LP.WSC.Micro.Reward.API.V1.Controllers
             }
         }
 
+        /// <summary>
+        /// This API will provide the daily rewards eligibility 
+        /// and the Wheel slices information 
+        /// </summary>
         [APIResponse(-29, "General error.")]
         [Route("DailyRewardsEligibility")]
         [HttpGet]

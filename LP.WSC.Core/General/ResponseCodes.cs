@@ -2898,6 +2898,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7287")]
         MustBeActiveLessThanMonthAgo,
 
+        [Description("Not allowed becuase of  threshold validation")]
+        [WSCEnumAttribute("-7288")]
+        Notallowedbecuaseofthresholdvalidation,
 
     }
 

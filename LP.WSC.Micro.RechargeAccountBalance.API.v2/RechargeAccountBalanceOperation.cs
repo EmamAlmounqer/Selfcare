@@ -727,46 +727,46 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             string Email = string.Empty;
             int responceCode = -1;
-            RechargeUsingDebitCardWebResponse Response = new RechargeUsingDebitCardWebResponse();
+            //RechargeUsingDebitCardWebResponse Response = new RechargeUsingDebitCardWebResponse();
             RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
             RechargeUsingDebitCardWebResponse result = RechargeAccountBalanceobj.RechargeUsingDebitCardWeb(MSISDN, PaymentAmount, regId, out responceCode);
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 if (responceCode == 0)
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
                 else if (responceCode == -1)
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                     //return Response;
                 }
                 else if (responceCode == -4)
-                    Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
                 else if (responceCode == -5)
-                    Response.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 else if (responceCode == -6)
-                    Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else if (responceCode == -8)
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                     //return Response;
                 }
                 else if (responceCode == -3)
-                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                 else if (responceCode == -10)
-                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                 else if (responceCode == 34)
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount].Result;
                 else
-                    Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
 
-                return Response;
+                return result;
             }
             else
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
             }
         }
 

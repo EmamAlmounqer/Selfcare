@@ -923,9 +923,6 @@
     <None Include="Service References\POPlanServices\Arrays1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays13.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1039,35 +1036,16 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service13.wsdl" />
-    <None Include="Service References\POPlanServices\service13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\service14.xsd">
+    <None Include="Service References\POPlanServices\service1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.Common.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.Common2.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

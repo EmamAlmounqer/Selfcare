@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
                             foreach (var Offer in DBOffer)
                             {
@@ -336,21 +336,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 OffersList.Add(ObOffer);
                             }
 
-                            //foreach (var Offer in DBOffer_preprod)
-                            //{
-                            //    OfferListOb ObOffer = new OfferListOb()
-                            //    {
-                            //        Id = Offer.Id,
-                            //        PromotionId = Offer.PromotionId,
-                            //        PluginCode = Offer.PluginCode,
-                            //        OfferType = Offer.OfferType,
-                            //        NavigationKey = Offer.NavigationKey,
-                            //        PreRequisite = Offer.PreRequisite,
-                            //        GroupName = Offer.GroupName,
-                            //        IsAdvertising = Offer.IsAdvertising
-                            //    };
-                            //    OffersList.Add(ObOffer);
-                            //}
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
 
                         }
                         else

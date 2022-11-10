@@ -202,7 +202,6 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                             process = "family_same_email_onboarding";
 
-
                         }
                         else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
                         {
@@ -229,7 +228,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                         product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 
-                        //if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
+                        if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
                         if (!IfUserHasBookedNumber || Email == null)
                         {
                             Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
@@ -361,12 +360,13 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             };
                                             MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
                                             db.Access.Add(MNPAccessDetails);
-                                            CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
-                                            if (pendingCustomer != null && pendingCustomer.SubRegId == regId && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                            CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == UserRegistration.ID);
+                                            if (pendingCustomer != null &&  (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                             {
                                                 pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
                                                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
+                                                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == pendingCustomer.SubRegId );
                                                 if (Customeroffer != null && Customeroffer.Count > 0)
                                                 {
                                                     Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
@@ -375,6 +375,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                 if (SimDetails != null)
                                                 {
                                                     SimDetails.BookedNumberID = MNPBookedNumber.ID;
+                                                    db.SaveChanges();
+                                                }
+                                                if(UserPlan!=null)
+                                                {
+                                                    UserPlan.BookedNumberId = MNPBookedNumber.ID;
+                                                    MNPBookedNumber.ProductCode = UserPlan.ProductCode;
                                                     db.SaveChanges();
                                                 }
                                             }

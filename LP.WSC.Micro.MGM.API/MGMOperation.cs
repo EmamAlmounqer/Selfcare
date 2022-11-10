@@ -51,7 +51,9 @@ namespace LP.WSC.Micro.MGM.API
                             try
                             {
                                 var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                UserActivationDateTime = new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+                                UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+
+
                             }
                             catch
                             {
@@ -122,7 +124,7 @@ namespace LP.WSC.Micro.MGM.API
                         }
                         else
                         {
-                            Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
+                            Response.CanGenerateAfter =UserActivationDateTime.AddDays(NoOfActiveDays);
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
                         }

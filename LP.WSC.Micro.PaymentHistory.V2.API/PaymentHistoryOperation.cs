@@ -389,7 +389,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                     ResultCode resultCode = new ResultCode();
                     List<SubscriptionActionHistory> SubscriptionsActionHistory = client.GetSubscriptionActionHistory(MSISDN, FromDate, ToDate, true, true, out resultCode);
-                    List<Service> AvailableServices = client.GetServices(new ServiceRequest(), out resultCode);
+                    List<Service> AvailableServices = client.GetServices(new ServiceRequest
+                    {
+                        ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG,eServiceChargingType.Booster, eServiceChargingType.ConsumptionBasedOnetime,
+                                                                                            eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanCVMPromotion,
+                                                                                              eServiceChargingType.DoublePlanPromotion, eServiceChargingType.InternationalPAYG,
+                                                                                                eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other,
+                                                                                                eServiceChargingType.PausePlan,
+                                                                                                eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle,
+                                                                                                eServiceChargingType.RoamingPAYG, eServiceChargingType.SharedData,
+                                                                                                eServiceChargingType.StandaloneRenewable }
+                    }, out resultCode);
                     var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
                     SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p => p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
@@ -977,7 +987,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     });
 
 
-                                    transaction.DestinatonNumber = item.TransferToMSISDN;
+                                    transaction.DestinatonNumber = item.MSISDN;
 
 
 

@@ -442,7 +442,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
                                 {
                                     Type = Event.Type,
-                                    DTO = promo.PromotionDTO.Value,
+                                     DTO = promo.PromotionDTO.Value,
                                     Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
                                 };
                                 Response.Add(AvEvents);

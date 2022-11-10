@@ -41,6 +41,8 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
         private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
+        private string Reward_ChargingType = ConfigurationManager.AppSettings["Reward.ChargingType"];
+        private string Reward_PromotionClass = ConfigurationManager.AppSettings["Reward.PromotionClass"];
 
         /// <summary>
         /// Get Package Price
@@ -952,9 +954,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (priceResultCode.ErrorCode == "000")
                     {
-                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost + planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
 
 
                     }
@@ -965,10 +967,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
-                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.MonthlyNetCost;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost;
+                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost+planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost+ - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
 
@@ -2354,39 +2356,39 @@ namespace LP.WSC.Micro.GetPlans.API
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
-                            //foreach (var Offer in DBOffer)
-                            //{
-                            //    OfferListOb ObOffer = new OfferListOb()
-                            //    {
-                            //        Id = Offer.Id,
-                            //        PromotionId = Offer.PromotionId,
-                            //        PluginCode = Offer.PluginCode,
-                            //        OfferType = Offer.OfferType,
-                            //        NavigationKey = Offer.NavigationKey,
-                            //        PreRequisite = Offer.PreRequisite,
-                            //        GroupName = Offer.GroupName,
-                            //        IsAdvertising = Offer.IsAdvertising
-                            //    };
-                            //    OffersList.Add(ObOffer);
-                            //}
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
 
-                            //foreach (var Offer in DBOffer_preprod)
-                            //{
-                            //    OfferListOb ObOffer = new OfferListOb()
-                            //    {
-                            //        Id = Offer.Id,
-                            //        PromotionId = Offer.PromotionId,
-                            //        PluginCode = Offer.PluginCode,
-                            //        OfferType = Offer.OfferType,
-                            //        NavigationKey = Offer.NavigationKey,
-                            //        PreRequisite = Offer.PreRequisite,
-                            //        GroupName = Offer.GroupName,
-                            //        IsAdvertising = Offer.IsAdvertising
-                            //    };
-                            //    OffersList.Add(ObOffer);
-                            //}
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
 
                         }
                         else
@@ -2652,6 +2654,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 GroubServeses = GroubServeses.ToList();
                 foreach (var group in GroubServeses)
                 {
+                    string promotionClass = string.Empty;
                     List<int> CurrentServiceIDs = new List<int>();
                     Pack packs = new Pack();
                     List<string> PackCountries = new List<string>();
@@ -2843,6 +2846,11 @@ namespace LP.WSC.Micro.GetPlans.API
                                 Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? null;
                                 Services.WalletTopupTriggerValueV2 = Service.FreePlan.WalletTopupTriggerValueV2 ?? null;
                                 Services.PromotionClass = Service.FreePlan.PromotionClass;
+                                if (Services.PromotionClass == Reward_PromotionClass)
+                                {
+                                    promotionClass = Reward_PromotionClass;
+                                    Services.ChargingType = Reward_ChargingType;
+                                }
                             }
                             if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
                             {
@@ -2893,7 +2901,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             packs.PackageType = "Mix";
                         else
                             packs.PackageType = group.Select(p => p.ServiceType).FirstOrDefault().ToString().Replace("_", "-");
-
 
 
                     }
@@ -2948,7 +2955,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     if (packs.Code == null) packs.Code = packs.packCode;
-                    packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
+                 
+                    packs.ChargingType =  promotionClass == Reward_PromotionClass ? Reward_ChargingType : Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
 
                     if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion) && group.Any(x => x.PackCode != null))
@@ -3013,7 +3021,6 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 }
             }
-
 
 
 

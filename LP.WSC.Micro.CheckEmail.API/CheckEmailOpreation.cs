@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                             status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
                         }
                     }
-                    else if(IfHaveBookedNumber)
+                    else if(IfHaveBookedNumber &&  user.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.IsPrimary))
                     {
                         var UserActiveNumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary);
                         if(UserActiveNumber!=null)
