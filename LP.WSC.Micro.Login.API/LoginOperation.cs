@@ -210,13 +210,13 @@ namespace LP.WSC.Micro.Login.API
                     else { hadbookednumber = true; }
 
                 }
-                //if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
-                //{
-                //    Response.loginStatus = LoginStatus.Terminated;
-                //    Response.Email = null;
-                //    return Response;
-                //}
-                //-------------------------------------------------------
+                if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
+                {
+                    Response.loginStatus = LoginStatus.Terminated;
+                    Response.Email = null;
+                    return Response;
+                }
+                ////-------------------------------------------------------
                 //if (user != null && hadbookednumber)
                 //{
                 //    int blockDurationInMin = 0;

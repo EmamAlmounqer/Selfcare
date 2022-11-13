@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="3b10a34e-eeb9-43ea-b214-7ce9242de985" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="3b10a34e-eeb9-43ea-b214-7ce9242de985" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -24,12 +24,12 @@
     <MetadataSource Address="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="service12.wsdl" MetadataType="Wsdl" ID="f7786c49-d3b7-4ac2-be9b-49b6d3cebef6" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="service11.xsd" MetadataType="Schema" ID="2bdca8a1-eeac-46e1-864e-8adff559c6d3" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="service12.xsd" MetadataType="Schema" ID="1efe1c99-1a19-4733-95bc-365f48edc133" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Virgin.SRE.DataTypes12.xsd" MetadataType="Schema" ID="8916eb54-d70b-4904-b85e-56849f91e95a" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Arrays12.xsd" MetadataType="Schema" ID="85986f5f-8e33-4c5d-af68-a6d8ce444f55" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Virgin.SRE.Common2.xsd" MetadataType="Schema" ID="183eb381-e9fc-44fa-ace9-273e65b224c5" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="eaef0108-795f-4e32-b849-8061b658f576" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="3c2adbb0-77d7-4342-9877-26b3955d36b4" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="3cecb2ba-de8f-4d51-a90d-a99e80c3cc9e" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="Virgin.SRE.DataTypes1.xsd" MetadataType="Schema" ID="91e1de1b-7b2a-455f-9e9e-f06c8a5b50d4" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="00261f27-25f8-42cf-af91-0347bccab5a3" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="Virgin.SRE.Common.xsd" MetadataType="Schema" ID="a2e8807b-898d-4a31-b1e2-41f6cde61b51" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

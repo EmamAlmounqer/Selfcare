@@ -942,6 +942,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                             }
+                            else if (result.ErrorCode == "098")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.Notallowedbecuaseofthresholdvalidation].Result;
+                            }
                             else
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

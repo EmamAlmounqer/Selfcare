@@ -930,3 +930,4 @@ C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInforma
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
+C:\MasterNew\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.xml

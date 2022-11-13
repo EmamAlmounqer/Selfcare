@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                     result = _temp;
                 }
             }
-            else if(FromDate < cacheTimestamp || FromDate == new DateTime())
+            else if (FromDate < cacheTimestamp || FromDate == new DateTime())
             {
                 //send response from cache data
                 result = _cache;
@@ -78,6 +78,20 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return result;
             }
+        }
+
+
+
+        public GetCountriesRatesResponse CountriesRatesWithoutZones(string MSISDN, string process)
+        {
+            GetCountriesRatesResponse result = new GetCountriesRatesResponse();
+            GetCountryRates GetCountryRatesobj = new GetCountryRates();
+
+            GetCountriesRates( null, out Int32 _cacheTimestamp);
+
+
+
+            return result;
         }
 
     }

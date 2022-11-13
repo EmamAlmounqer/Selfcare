@@ -638,7 +638,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 if (bookingNumber == null)
                 {
                     responseCode = 2;
-                    return false;
+                    return true;
                 }
                
                 int regid = (Int32)bookingNumber.RegId;

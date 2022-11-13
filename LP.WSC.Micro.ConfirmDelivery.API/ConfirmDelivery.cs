@@ -167,6 +167,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     int responsecode = 0;
 
                     SaveDeliveryRequestId = SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, customerHasSIM, out responsecode);
+                    if (responsecode == -9)
+                    {
+                        Response_Code = "-9";
+                        return ConfirmDeliveryResponseobj;
+                    }
                     System.Diagnostics.Stopwatch sw_GetAvaiableCars = System.Diagnostics.Stopwatch.StartNew();
                     if (defaultProductID == 0)
                     {
@@ -611,7 +616,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     }
 
                     //--------------------------------------------------------New Change for adding the Amount To Collegt in the Delivery request for COD ----------------------------------
-                    if (!CustomerHasSIM && AllowedCOD)
+                    if (!CustomerHasSIM )
                     {
                         List<string> ListOfMSISDN = new List<string>();
                         ConfirmationResponse Results;
@@ -640,9 +645,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                             }
                             else
                             {
-
-                                SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
-                                AmountToCollect = Results.TotalAmountVatIncluded;
+                                ResponseCode = -9;
+                                //SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
+                                //AmountToCollect = Results.TotalAmountVatIncluded;
                             }
 
                             Booked_Numbers userbookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
@@ -682,7 +687,10 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                             }
                             else
                             {
-                                ResponseCode = -9;
+                                if (Results.isPlanPaid)
+                                    ResponseCode = 0;
+                                else
+                                    ResponseCode = -9;
                             }
                         }
                         db.SaveChanges();

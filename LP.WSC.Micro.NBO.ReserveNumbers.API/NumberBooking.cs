@@ -420,7 +420,22 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
             POPlanServices client = new POPlanServices();
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { });
+
+            //---------------Prodact Type ---------------------
+            string brand = HttpClientContext.Get("Virgin-Brand");
+            string process = "Virgin";
+            if (brand != null && brand.ToLower() == "friendi")
+                process = "Friendi";
+
+            else
+                process = "Virgin";
+
+
+            Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+            dicSelectorConfig["Brand"] = process;
+
+            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
             //vanity change 
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
