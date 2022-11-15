@@ -90,6 +90,13 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "RegisterWithoutCRMAccountCreation")]
         booleanResult RegisterWithoutCRMAccountCreation(string email, string contactNumber, string productCode);
 
+        [OperationContract(Name = "CheckMNPNumber")]
+        CheckMNPNumberResponse CheckMNPNumber(string MSISDN);
 
+        [OperationContract(Name = "CheckMNPStatus")]
+        CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
+
+        [OperationContract(Name = "ReserveMNPNumber")]
+        booleanResult ReserveMNPNumber(string Email, string MNPNumber, string ContactNumber);
     }
 }
