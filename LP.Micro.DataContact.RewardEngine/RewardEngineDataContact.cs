@@ -109,8 +109,8 @@ namespace LP.Micro.DataContact.RewardEngine
         [DataMember]
         public int SliceId { get; set; }
 
-        [DataMember]
-        public int ChanceID { get; set; }
+        //[DataMember]
+        //public int ChanceID { get; set; }
 
         [DataMember]
         public int RewardID { get; set; }

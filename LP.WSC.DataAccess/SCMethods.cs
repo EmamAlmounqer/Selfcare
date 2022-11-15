@@ -17,5 +17,6 @@ namespace LP.WSC.DataAccess
         public int Id { get; set; }
         public string MethodName { get; set; }
         public string POFunctionKey { get; set; }
+        public string POFeatureKey { get; set; }
     }
 }
