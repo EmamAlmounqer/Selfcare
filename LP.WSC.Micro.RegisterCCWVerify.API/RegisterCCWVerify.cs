@@ -865,7 +865,85 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             }
                             paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
 
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
 
+                            if (result && IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+
+                                if (number != null)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            if (number.IsMNP)
+                                            {
+
+                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                                if (payment != null)
+                                                {
+                                                    var amount = payment.Amount;
+                                                    if (amount > 0)
+                                                    {
+                                                        string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                        Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                        foreach (var item in prefixesList)
+                                                        {
+                                                            dict.Add(item[0], item[1]);
+                                                        }
+
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                        {
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                        }
+
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+
+                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                                        if (accountVerification.MobileType == "PostPaid")
+                                                        {
+                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                                accountVerification.CurrentBalance = 0;
+
+                                                            if (accountVerification.CurrentBalance > 0)
+                                                            {
+                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                                if (!string.IsNullOrEmpty(transactionId))
+                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                            }
+                                                        }
+
+                                                    }
+
+                                                }
+                                            }
+
+                                            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                            if (userSelectedPlan != null)
+                                            {
+                                                string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
+                                                if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                                {
+                                                    userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                                    db.SaveChanges();
+                                                }
+                                            }
+
+                                          
+                                        }
+                                    }
+                                }
+                            }
 
 
 

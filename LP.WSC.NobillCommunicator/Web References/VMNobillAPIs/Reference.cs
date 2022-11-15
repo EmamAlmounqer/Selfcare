@@ -95,7 +95,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback GetCountryByCodeOperationCompleted;
         
-        private System.Threading.SendOrPostCallback modifySubscribtionExOperationCompleted;
+        private System.Threading.SendOrPostCallback CallBarringListOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CallBarringOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CallUnBarringOperationCompleted;
         
         private System.Threading.SendOrPostCallback modifyAccountTypeOperationCompleted;
         
@@ -415,8 +419,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback DeleteCustomerOperationCompleted;
         
-        private System.Threading.SendOrPostCallback DeleteCustomerWithForceControlOperationCompleted;
-        
         private System.Threading.SendOrPostCallback DeleteCustomerByCustomerNumberOperationCompleted;
         
         private System.Threading.SendOrPostCallback DeleteCustomerByAccountNumberOperationCompleted;
@@ -473,6 +475,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback AdjustCounterBalanceOperationCompleted;
         
+        private System.Threading.SendOrPostCallback SendTestEmailOperationCompleted;
+        
         private System.Threading.SendOrPostCallback AdjustCounterValueByServiceKeyOperationCompleted;
         
         private System.Threading.SendOrPostCallback AdjustCounterValueOperationCompleted;
@@ -488,8 +492,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback GetAccountDataOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetCustomerDataOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback GetCustomerSummaryOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetSubscribtionDataOperationCompleted;
         
@@ -524,6 +526,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback modifyCounterByMSISDNOperationCompleted;
         
         private System.Threading.SendOrPostCallback modifyCounterByAccountNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback modifySubscribtionExOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -663,7 +667,13 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event GetCountryByCodeCompletedEventHandler GetCountryByCodeCompleted;
         
         /// <remarks/>
-        public event modifySubscribtionExCompletedEventHandler modifySubscribtionExCompleted;
+        public event CallBarringListCompletedEventHandler CallBarringListCompleted;
+        
+        /// <remarks/>
+        public event CallBarringCompletedEventHandler CallBarringCompleted;
+        
+        /// <remarks/>
+        public event CallUnBarringCompletedEventHandler CallUnBarringCompleted;
         
         /// <remarks/>
         public event modifyAccountTypeCompletedEventHandler modifyAccountTypeCompleted;
@@ -1143,9 +1153,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event DeleteCustomerCompletedEventHandler DeleteCustomerCompleted;
         
         /// <remarks/>
-        public event DeleteCustomerWithForceControlCompletedEventHandler DeleteCustomerWithForceControlCompleted;
-        
-        /// <remarks/>
         public event DeleteCustomerByCustomerNumberCompletedEventHandler DeleteCustomerByCustomerNumberCompleted;
         
         /// <remarks/>
@@ -1230,6 +1237,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event AdjustCounterBalanceCompletedEventHandler AdjustCounterBalanceCompleted;
         
         /// <remarks/>
+        public event SendTestEmailCompletedEventHandler SendTestEmailCompleted;
+        
+        /// <remarks/>
         public event AdjustCounterValueByServiceKeyCompletedEventHandler AdjustCounterValueByServiceKeyCompleted;
         
         /// <remarks/>
@@ -1252,9 +1262,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event GetCustomerDataCompletedEventHandler GetCustomerDataCompleted;
-        
-        /// <remarks/>
-        public event GetCustomerSummaryCompletedEventHandler GetCustomerSummaryCompleted;
         
         /// <remarks/>
         public event GetSubscribtionDataCompletedEventHandler GetSubscribtionDataCompleted;
@@ -1306,6 +1313,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event modifyCounterByAccountNoCompletedEventHandler modifyCounterByAccountNoCompleted;
+        
+        /// <remarks/>
+        public event modifySubscribtionExCompletedEventHandler modifySubscribtionExCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDateByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -2408,35 +2418,104 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtionEx", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int modifySubscribtionEx(string msisdn, SubscribtionPropertyName propertyName, string value) {
-            object[] results = this.Invoke("modifySubscribtionEx", new object[] {
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallBarringList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CallBarringList(string msisdn, string csName, out BarringGroupsDTO barringGroups) {
+            object[] results = this.Invoke("CallBarringList", new object[] {
                         msisdn,
-                        propertyName,
-                        value});
+                        csName});
+            barringGroups = ((BarringGroupsDTO)(results[1]));
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value) {
-            this.modifySubscribtionExAsync(msisdn, propertyName, value, null);
+        public void CallBarringListAsync(string msisdn, string csName) {
+            this.CallBarringListAsync(msisdn, csName, null);
         }
         
         /// <remarks/>
-        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value, object userState) {
-            if ((this.modifySubscribtionExOperationCompleted == null)) {
-                this.modifySubscribtionExOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionExOperationCompleted);
+        public void CallBarringListAsync(string msisdn, string csName, object userState) {
+            if ((this.CallBarringListOperationCompleted == null)) {
+                this.CallBarringListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallBarringListOperationCompleted);
             }
-            this.InvokeAsync("modifySubscribtionEx", new object[] {
+            this.InvokeAsync("CallBarringList", new object[] {
                         msisdn,
-                        propertyName,
-                        value}, this.modifySubscribtionExOperationCompleted, userState);
+                        csName}, this.CallBarringListOperationCompleted, userState);
         }
         
-        private void OnmodifySubscribtionExOperationCompleted(object arg) {
-            if ((this.modifySubscribtionExCompleted != null)) {
+        private void OnCallBarringListOperationCompleted(object arg) {
+            if ((this.CallBarringListCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.modifySubscribtionExCompleted(this, new modifySubscribtionExCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.CallBarringListCompleted(this, new CallBarringListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallBarring", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CallBarring(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
+            object[] results = this.Invoke("CallBarring", new object[] {
+                        msisdn,
+                        csName,
+                        barringType,
+                        numberOrGroup});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CallBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
+            this.CallBarringAsync(msisdn, csName, barringType, numberOrGroup, null);
+        }
+        
+        /// <remarks/>
+        public void CallBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup, object userState) {
+            if ((this.CallBarringOperationCompleted == null)) {
+                this.CallBarringOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallBarringOperationCompleted);
+            }
+            this.InvokeAsync("CallBarring", new object[] {
+                        msisdn,
+                        csName,
+                        barringType,
+                        numberOrGroup}, this.CallBarringOperationCompleted, userState);
+        }
+        
+        private void OnCallBarringOperationCompleted(object arg) {
+            if ((this.CallBarringCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CallBarringCompleted(this, new CallBarringCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallUnBarring", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CallUnBarring(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
+            object[] results = this.Invoke("CallUnBarring", new object[] {
+                        msisdn,
+                        csName,
+                        barringType,
+                        numberOrGroup});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CallUnBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
+            this.CallUnBarringAsync(msisdn, csName, barringType, numberOrGroup, null);
+        }
+        
+        /// <remarks/>
+        public void CallUnBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup, object userState) {
+            if ((this.CallUnBarringOperationCompleted == null)) {
+                this.CallUnBarringOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallUnBarringOperationCompleted);
+            }
+            this.InvokeAsync("CallUnBarring", new object[] {
+                        msisdn,
+                        csName,
+                        barringType,
+                        numberOrGroup}, this.CallUnBarringOperationCompleted, userState);
+        }
+        
+        private void OnCallUnBarringOperationCompleted(object arg) {
+            if ((this.CallUnBarringCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CallUnBarringCompleted(this, new CallUnBarringCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -7785,39 +7864,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteCustomerWithForceControl", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int DeleteCustomerWithForceControl(string msisdn, string userName, bool isForcedelete) {
-            object[] results = this.Invoke("DeleteCustomerWithForceControl", new object[] {
-                        msisdn,
-                        userName,
-                        isForcedelete});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void DeleteCustomerWithForceControlAsync(string msisdn, string userName, bool isForcedelete) {
-            this.DeleteCustomerWithForceControlAsync(msisdn, userName, isForcedelete, null);
-        }
-        
-        /// <remarks/>
-        public void DeleteCustomerWithForceControlAsync(string msisdn, string userName, bool isForcedelete, object userState) {
-            if ((this.DeleteCustomerWithForceControlOperationCompleted == null)) {
-                this.DeleteCustomerWithForceControlOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteCustomerWithForceControlOperationCompleted);
-            }
-            this.InvokeAsync("DeleteCustomerWithForceControl", new object[] {
-                        msisdn,
-                        userName,
-                        isForcedelete}, this.DeleteCustomerWithForceControlOperationCompleted, userState);
-        }
-        
-        private void OnDeleteCustomerWithForceControlOperationCompleted(object arg) {
-            if ((this.DeleteCustomerWithForceControlCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.DeleteCustomerWithForceControlCompleted(this, new DeleteCustomerWithForceControlCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteCustomerByCustomerNumber", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int DeleteCustomerByCustomerNumber(string customerNumber) {
             object[] results = this.Invoke("DeleteCustomerByCustomerNumber", new object[] {
@@ -8719,6 +8765,33 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SendTestEmail", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int SendTestEmail() {
+            object[] results = this.Invoke("SendTestEmail", new object[0]);
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void SendTestEmailAsync() {
+            this.SendTestEmailAsync(null);
+        }
+        
+        /// <remarks/>
+        public void SendTestEmailAsync(object userState) {
+            if ((this.SendTestEmailOperationCompleted == null)) {
+                this.SendTestEmailOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSendTestEmailOperationCompleted);
+            }
+            this.InvokeAsync("SendTestEmail", new object[0], this.SendTestEmailOperationCompleted, userState);
+        }
+        
+        private void OnSendTestEmailOperationCompleted(object arg) {
+            if ((this.SendTestEmailCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.SendTestEmailCompleted(this, new SendTestEmailCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AdjustCounterValueByServiceKey", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int AdjustCounterValueByServiceKey(string phoneNumber, string valuediff, string servicename, string adjustmentReason, string counterServiceKey) {
             object[] results = this.Invoke("AdjustCounterValueByServiceKey", new object[] {
@@ -8974,36 +9047,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.GetCustomerDataCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetCustomerDataCompleted(this, new GetCustomerDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetCustomerSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int GetCustomerSummary(string msisdn, out CustomerSummary details) {
-            object[] results = this.Invoke("GetCustomerSummary", new object[] {
-                        msisdn});
-            details = ((CustomerSummary)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetCustomerSummaryAsync(string msisdn) {
-            this.GetCustomerSummaryAsync(msisdn, null);
-        }
-        
-        /// <remarks/>
-        public void GetCustomerSummaryAsync(string msisdn, object userState) {
-            if ((this.GetCustomerSummaryOperationCompleted == null)) {
-                this.GetCustomerSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetCustomerSummaryOperationCompleted);
-            }
-            this.InvokeAsync("GetCustomerSummary", new object[] {
-                        msisdn}, this.GetCustomerSummaryOperationCompleted, userState);
-        }
-        
-        private void OnGetCustomerSummaryOperationCompleted(object arg) {
-            if ((this.GetCustomerSummaryCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetCustomerSummaryCompleted(this, new GetCustomerSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -9601,6 +9644,39 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtionEx", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int modifySubscribtionEx(string msisdn, SubscribtionPropertyName propertyName, string value) {
+            object[] results = this.Invoke("modifySubscribtionEx", new object[] {
+                        msisdn,
+                        propertyName,
+                        value});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value) {
+            this.modifySubscribtionExAsync(msisdn, propertyName, value, null);
+        }
+        
+        /// <remarks/>
+        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value, object userState) {
+            if ((this.modifySubscribtionExOperationCompleted == null)) {
+                this.modifySubscribtionExOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionExOperationCompleted);
+            }
+            this.InvokeAsync("modifySubscribtionEx", new object[] {
+                        msisdn,
+                        propertyName,
+                        value}, this.modifySubscribtionExOperationCompleted, userState);
+        }
+        
+        private void OnmodifySubscribtionExOperationCompleted(object arg) {
+            if ((this.modifySubscribtionExCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.modifySubscribtionExCompleted(this, new modifySubscribtionExCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -10074,103 +10150,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class CustomerSummary {
-        
-        private string firstNameField;
-        
-        private string lastNameField;
-        
-        private System.DateTime dOBField;
-        
-        private Gender customerGenderField;
-        
-        private string civilIDField;
-        
-        private string nationalityField;
-        
-        /// <remarks/>
-        public string FirstName {
-            get {
-                return this.firstNameField;
-            }
-            set {
-                this.firstNameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string LastName {
-            get {
-                return this.lastNameField;
-            }
-            set {
-                this.lastNameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public System.DateTime DOB {
-            get {
-                return this.dOBField;
-            }
-            set {
-                this.dOBField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public Gender CustomerGender {
-            get {
-                return this.customerGenderField;
-            }
-            set {
-                this.customerGenderField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string CivilID {
-            get {
-                return this.civilIDField;
-            }
-            set {
-                this.civilIDField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string Nationality {
-            get {
-                return this.nationalityField;
-            }
-            set {
-                this.nationalityField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum Gender {
-        
-        /// <remarks/>
-        UNKNOWN,
-        
-        /// <remarks/>
-        FEMALE,
-        
-        /// <remarks/>
-        MALE,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class Counter {
         
         private string idField;
@@ -10464,6 +10443,22 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                 this.alternativeContactNumberField = value;
             }
         }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum Gender {
+        
+        /// <remarks/>
+        UNKNOWN,
+        
+        /// <remarks/>
+        FEMALE,
+        
+        /// <remarks/>
+        MALE,
     }
     
     /// <remarks/>
@@ -12470,6 +12465,39 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class BarringGroupsDTO {
+        
+        private CountryDTO[] countriesField;
+        
+        private string[] numbersField;
+        
+        /// <remarks/>
+        public CountryDTO[] Countries {
+            get {
+                return this.countriesField;
+            }
+            set {
+                this.countriesField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string[] Numbers {
+            get {
+                return this.numbersField;
+            }
+            set {
+                this.numbersField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class CountryDTO {
         
         private string codeField;
@@ -13817,6 +13845,22 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         GETFI,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum BarringType {
+        
+        /// <remarks/>
+        NotSet,
+        
+        /// <remarks/>
+        Country,
+        
+        /// <remarks/>
+        Number,
     }
     
     /// <remarks/>
@@ -15198,17 +15242,77 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void modifySubscribtionExCompletedEventHandler(object sender, modifySubscribtionExCompletedEventArgs e);
+    public delegate void CallBarringListCompletedEventHandler(object sender, CallBarringListCompletedEventArgs e);
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class modifySubscribtionExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class CallBarringListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal modifySubscribtionExCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal CallBarringListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public BarringGroupsDTO barringGroups {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((BarringGroupsDTO)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void CallBarringCompletedEventHandler(object sender, CallBarringCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CallBarringCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CallBarringCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void CallUnBarringCompletedEventHandler(object sender, CallUnBarringCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CallUnBarringCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CallUnBarringCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -19942,32 +20046,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void DeleteCustomerWithForceControlCompletedEventHandler(object sender, DeleteCustomerWithForceControlCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class DeleteCustomerWithForceControlCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal DeleteCustomerWithForceControlCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void DeleteCustomerByCustomerNumberCompletedEventHandler(object sender, DeleteCustomerByCustomerNumberCompletedEventArgs e);
     
     /// <remarks/>
@@ -20736,6 +20814,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void SendTestEmailCompletedEventHandler(object sender, SendTestEmailCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class SendTestEmailCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal SendTestEmailCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void AdjustCounterValueByServiceKeyCompletedEventHandler(object sender, AdjustCounterValueByServiceKeyCompletedEventArgs e);
     
     /// <remarks/>
@@ -20978,40 +21082,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((CustomerData)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void GetCustomerSummaryCompletedEventHandler(object sender, GetCustomerSummaryCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetCustomerSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetCustomerSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public CustomerSummary details {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((CustomerSummary)(this.results[1]));
             }
         }
     }
@@ -21541,6 +21611,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal modifyCounterByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void modifySubscribtionExCompletedEventHandler(object sender, modifySubscribtionExCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class modifySubscribtionExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal modifySubscribtionExCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
