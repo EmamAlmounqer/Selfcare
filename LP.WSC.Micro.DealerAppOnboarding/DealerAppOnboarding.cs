@@ -31,6 +31,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using LP.WSC.Core.ITgmaDMSIntegration;
 using LP.WSC.Micro.Register.API;
+using System.Security.Principal;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -64,6 +65,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         private string APIURl = ConfigurationManager.AppSettings["APIURl"];
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
+        private bool UploadImagesToDMS = Convert.ToBoolean(ConfigurationManager.AppSettings["UploadImagesToDMS"]);
 
         APIResponse APIResultResponse = null;
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
@@ -4100,7 +4102,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         identity.Provider = (int)provider;
                         identity.Channel = "DST";
 
-                        if (!string.IsNullOrEmpty(Signature))
+                        if (UploadImagesToDMS  &&!string.IsNullOrEmpty(Signature))
                         {
                             string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
                             {
@@ -4160,7 +4162,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         db.UserIdentity.Add(userIdentityObj);
                         db.SaveChanges();
 
-                        if (!string.IsNullOrEmpty(Signature))
+                        if (UploadImagesToDMS && !string.IsNullOrEmpty(Signature))
                         {
                             string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
                             {
