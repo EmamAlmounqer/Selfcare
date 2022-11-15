@@ -11,6 +11,8 @@ using System.Configuration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using IdType = LP.WSC.Micro.DataContact.DealerAppOnboarding.IdType;
+using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.MNPIntegration;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -1141,7 +1143,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             else if (responseCode == -4)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-            } 
+            }
             else if (responseCode == -5)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.YouReservedNumberToChange].Result;
@@ -1371,6 +1373,134 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
             return booleanResultobj;
         }
+
+
+        #region MNP
+
+        public CheckMNPNumberResponse NumberDetails(string MSISDN)
+        {
+            CheckMNPNumberResponse Result = new CheckMNPNumberResponse();
+            try
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (!string.IsNullOrEmpty(MSISDN))
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Result;
+                    }
+
+
+
+
+                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                    string donorID = string.Empty;
+                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                    foreach (var item in prefixesList)
+                    {
+                        dict.Add(item[0], item[1]);
+                    }
+
+                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                    if (broadcast.recipientId != null)
+                    {
+                        donorID = broadcast.recipientId;
+                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                        foreach (var item in mappingList)
+                        {
+                            mapDict.Add(item[0], item[1]);
+                        }
+                        donorID = mapDict[donorID];
+                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                    }
+                    else
+                    {
+                        donorID = donor.DonorId.ToString();
+                    }
+
+                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
+
+                    if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                        accountVerification.CurrentBalance = 0;
+                    Result.Amount = accountVerification.CurrentBalance;
+                    Result.OperatorName = donor.CompanyName;
+                    Result.OperatorId = donor.CompanyID.ToString();
+
+                    var mnp_details = new MNP_Details()
+                    {
+                        SubmitDate = DateTime.Now,
+                        Operator = donor.CompanyName,
+                        MNPRetryCounter = 0,
+                        MNPNumber = MSISDN
+
+                    };
+                    db.MNP_Details.Add(mnp_details);
+                    db.SaveChanges();
+
+
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                LP.WSC.Core.Logs.Logs.Error(ex, "DealerAppOnboarding-MNP-NumberDetails");
+                return Result;
+            }
+        }
+
+        public CheckMNPStatusResponse CheckStatus(string MSISDN)
+        {
+            CheckMNPStatusResponse Result = new CheckMNPStatusResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true);
+                if (MNPStatus != null)
+                {
+                    Result.MNPStatus = MNPStatus.MNPStatusID;
+                    if (MNPStatus.MNP_Details != null)
+                    {
+                        Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+                        Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                    }
+                    int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["MNPNumberOfRetries"]);
+
+                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
+                        Result.CanRetry = true;
+                    else
+                        Result.CanRetry = false;
+
+                    Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
+                    Result.Operator = MNPStatus?.MNP_Details.Operator;
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Result;
+                }
+
+            }
+        }
+
+
+        public booleanResult ReserveMNPNumber(string Email, string MSISDN, string ContactNumber)
+        {
+            return DealerAppOnboardingObj.ReserveMNPNumber(Email, MSISDN, ContactNumber);
+        }
+        #endregion
     }
 }
 
