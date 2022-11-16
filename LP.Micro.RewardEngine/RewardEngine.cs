@@ -292,15 +292,19 @@ namespace LP.Micro.RewardEngine
 
             decimal Total = DataCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
 
-            decimal DataPercentage = 0, CallsPercentage = 0, CreditPercentage = 0, RewardPercentage = 0, JackpotPercentage = 0;
-            if (Total > 0)
-            {
-                DataPercentage = (DataCounter / Total) * 100;
-                CallsPercentage = (CallsCounter / Total) * 100;
-                CreditPercentage = (CreditCounter / Total) * 100;
-                RewardPercentage = (RewardCounter / Total) * 100;
-                JackpotPercentage = (JackpotCounter / Total) * 100;
-            }
+            decimal DataPercentage = (DataCounter / Total) * 100;
+            decimal CallsPercentage = (CallsCounter / Total) * 100;
+            decimal CreditPercentage = (CreditCounter / Total) * 100;
+            decimal RewardPercentage = (RewardCounter / Total) * 100;
+            decimal JackpotPercentage = (JackpotCounter / Total) * 100;
+
+
+            DataPercentage = Math.Round(DataPercentage, 1, MidpointRounding.ToEven);
+            CallsPercentage = Math.Round(CallsPercentage, 1, MidpointRounding.ToEven);
+            CreditPercentage = Math.Round(CreditPercentage, 1, MidpointRounding.ToEven);
+            RewardPercentage = Math.Round(RewardPercentage, 1, MidpointRounding.ToEven);
+            JackpotPercentage = Math.Round(JackpotPercentage, 1, MidpointRounding.ToEven);
+
             int DataModifyCount = 0;
             int CallsModifyCount = 0;
             int CreditModifyCount = 0;
@@ -368,14 +372,13 @@ namespace LP.Micro.RewardEngine
                     {
                         CallDiscountvalue = ((Reward.Chance * CallsPercentage / 100) * RewardList.Where(x => x.RewardID == 2).Count());
 
-
-                        RewardList.Where(x => x.RewardID != 2).ToList().ForEach(y => y.Chance = (((CallDiscountvalue * OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total) / (100 - (RewardList.FirstOrDefault(x => x.RewardID == 2).Chance * RewardList.Where(x => x.RewardID == 2).Count()))) + OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total ) / RewardList.Where(x => x.RewardID == y.RewardID).Count());
-
+                        RewardList.Where(x => x.RewardID != 2).ToList().ForEach(y => y.Chance = (((CallDiscountvalue * OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total) / (100 - (RewardList.FirstOrDefault(x => x.RewardID == 2).Chance * RewardList.Where(x => x.RewardID == 2).Count()))) + OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total) / RewardList.Where(x => x.RewardID == y.RewardID).Count());
                         RewardList.Where(x => x.RewardID == 2).ToList().ForEach(y => y.Chance = (((100 - CallsPercentage) * RewardList.Where(x => x.RewardID == 2).Sum(x => y.Chance)) / 100) / RewardList.Where(x => x.RewardID == 2).Count());
-
 
                         RewardList.Sum(z => z.Chance);
                         CallsModifyCount = CallsModifyCount + 1;
+
+                        decimal v = RewardList.Sum(x => x.Chance);
 
                     }
                 }
@@ -386,7 +389,7 @@ namespace LP.Micro.RewardEngine
                     if (DataPercentage != 0)
                     {
 
-                                            DataDiscountvalue = ((Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 1).Count());
+                        DataDiscountvalue = ((Reward.Chance * DataPercentage / 100) * RewardList.Where(x => x.RewardID == 1).Count());
 
                         RewardList.Where(x => x.RewardID != 1).ToList().ForEach(y => y.Chance = (((DataDiscountvalue * OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total) / (100 - (RewardList.FirstOrDefault(x => x.RewardID == 1).Chance * RewardList.Where(x => x.RewardID == 1).Count()))) + OTCPT.FirstOrDefault(x => x.RewardId == y.RewardID).Total) / RewardList.Where(x => x.RewardID == y.RewardID).Count());
                         RewardList.Where(x => x.RewardID == 1).ToList().ForEach(y => y.Chance = (((100 - DataPercentage) * RewardList.Where(x => x.RewardID == 1).Sum(x => y.Chance)) / 100) / RewardList.Where(x => x.RewardID == 1).Count());
@@ -394,6 +397,8 @@ namespace LP.Micro.RewardEngine
 
                         RewardList.Sum(z => z.Chance);
                         DataModifyCount = DataModifyCount + 1;
+
+                        decimal a = RewardList.Sum(x => x.Chance);
                     }
 
                 }
@@ -411,6 +416,8 @@ namespace LP.Micro.RewardEngine
 
                         RewardList.Sum(z => z.Chance);
                         CreditModifyCount = CreditModifyCount + 1;
+
+                        decimal c = RewardList.Sum(x => x.Chance);
                     }
 
                 }
@@ -428,6 +435,8 @@ namespace LP.Micro.RewardEngine
 
                         RewardList.Sum(z => z.Chance);
                         RewardModifyCount = RewardModifyCount + 1;
+
+                        decimal n = RewardList.Sum(x => x.Chance);
                     }
                 }
 
@@ -444,6 +453,8 @@ namespace LP.Micro.RewardEngine
 
                         RewardList.Sum(z => z.Chance);
                         JackpotModifyCount = JackpotModifyCount + 1;
+
+                        decimal b = RewardList.Sum(x => x.Chance);
                     }
                 }
 

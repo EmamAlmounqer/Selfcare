@@ -82,8 +82,6 @@ namespace LP.ESBSubscriber
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     break;
 
-
-
             }
             return result;
         }

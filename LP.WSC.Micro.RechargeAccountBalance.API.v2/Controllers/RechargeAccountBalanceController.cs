@@ -748,11 +748,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        //returnParam = opration.SetOneOffPaymentMethod(PaymentMethodId);
+                        returnParam = opration.ConfirmRechargeUsingDebitCardWeb(MSISDN, OrderID, Status);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmRechargeUsingDebitCardWeb");
-                        returnParam.Response.Code = 8;
-                        //return returnParam;
+                       
+                       
                     }
                 }
                 catch (FaultException ex)

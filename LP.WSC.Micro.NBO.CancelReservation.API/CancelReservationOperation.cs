@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                 }
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
                 {
-                    MSISDN = COUNTRY_CODE + MSISDN;
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 }
                 if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p => p.BookedNumber == MSISDN && p.BookingStatus == 2 && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
                 {
