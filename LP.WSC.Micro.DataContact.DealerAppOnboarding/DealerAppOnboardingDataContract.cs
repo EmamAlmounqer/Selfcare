@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public string ContactNumber { get; set; }
         [DataMember]
         public List<UserIdentityImage> UserIdentityImages { get; set; }
-        
+
     }
 
     [Serializable]
@@ -734,25 +734,23 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         Accepted = 5,
         [EnumMember]
         Submitted = 6,
-
         [EnumMember]
         SendSMS = 7,
-
         [EnumMember]
         SMSReceived = 8,
-
         [EnumMember]
         SMSNotReceived = 9,
-
         [EnumMember]
         ActivationFailed = 10,
-
         [EnumMember]
         MNPDonePendingActivation = 11,
+        [EnumMember]
+        ActivationReceived = 12,
+        [EnumMember]
+        MNPSubmissionFailed = 13,
 
 
     }
-
 
     public class APIResponse
     {
@@ -956,7 +954,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
 
 
-    
+
     [Serializable]
     [DataContract]
     public class CheckEligiiblityStatusResponse : ReturnResponse
@@ -977,5 +975,40 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         public string ResponseMessage { set; get; }
     }
 
-    
+    [Serializable]
+    [DataContract]
+    public class CheckMNPNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public double Amount { set; get; }
+
+        [DataMember]
+        public string OperatorName { set; get; }
+
+        [DataMember]
+        public string OperatorId { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CheckMNPStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public int MNPStatus { set; get; }
+
+        [DataMember]
+        public string Operator { set; get; }
+
+        [DataMember]
+        public string SubmitDate { set; get; }
+
+        [DataMember]
+        public bool CanRetry { set; get; }
+
+        [DataMember]
+        public int Code { set; get; }
+
+        [DataMember]
+        public string Message { set; get; }
+    }
 }

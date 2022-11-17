@@ -31,7 +31,6 @@ namespace LP.WSC.DataAccess
         public int PromoTypeID { get; set; }
         public Nullable<bool> IsMGM { get; set; }
         public Nullable<int> BookedNumberId { get; set; }
-        public Nullable<bool> IsRemovable { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }

@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.MNP.API
             MNPStatusResponse Result = new MNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && /*(x.ReservationStatus == 1 || x.ReservationStatus == 3) &&*/ x.IsMNP == true && x.RegId == regId);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && /*(x.ReservationStatus == 1 || x.ReservationStatus == 3) &&*/ x.IsMNP == true);
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;

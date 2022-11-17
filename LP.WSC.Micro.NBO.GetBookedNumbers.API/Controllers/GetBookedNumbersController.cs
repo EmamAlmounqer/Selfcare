@@ -355,7 +355,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         [APIResponse(-27, "Please call login first.")]
         [APIResponse(-207, "Invalid ID Format , please enter the ID separated by comma(,).")]
         #endregion
-        [Route("Reservation")]
+         [Route("Reservation")]
          [HttpGet]
          public GetMyNumbersResponse Reservation(string reservationTypes)
         {
