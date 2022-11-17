@@ -4521,7 +4521,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         SendOTPCodeToMSISDN = 7,
         [EnumMember]
-        ResetPasswordOTP = 8
+        ResetPasswordOTP = 8,
+        [EnumMember]
+        ActivationOTP = 9
     }
 
     [Serializable]

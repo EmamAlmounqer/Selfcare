@@ -47,7 +47,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
         public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
-        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
@@ -259,5 +258,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
     }
 }

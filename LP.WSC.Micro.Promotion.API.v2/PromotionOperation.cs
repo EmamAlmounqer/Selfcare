@@ -446,7 +446,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     {
                                         Type = Event.Type,
                                         DTO = promo.PromotionDTO.Value,
-                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
+                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                        MediaType = Event.MediaType
                                     };
                                     Response.Add(AvEvents);
 
@@ -459,7 +460,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 Type = Event.Type,
                                 DTO = null,
-                                Code = Event.promoId.ToString() + '_' + Event.plugincode
+                                Code = Event.promoId.ToString() + '_' + Event.plugincode,
+                                MediaType = Event.MediaType
                             };
                             Response.Add(AvEvents);
                         }

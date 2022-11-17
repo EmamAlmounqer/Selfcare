@@ -225,6 +225,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="plugincode" Type="varchar" MaxLength="50" />
           <Property Name="Type" Type="varchar" MaxLength="10" />
           <Property Name="EventName" Type="varchar" MaxLength="50" />
+          <Property Name="MediaType" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
@@ -5441,7 +5442,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="AgeRangeLookup" EntityType="WSCModel.AgeRangeLookup" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="WSCModel.AllowanceRequestTypes" />
           <EntitySet Name="AuditLog" EntityType="WSCModel.AuditLog" />
-          <EntitySet Name="AvailableEventsLookUps" EntityType="WSCModel.AvailableEventsLookUps" />
           <EntitySet Name="BlockingInfo" EntityType="WSCModel.BlockingInfo" />
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
           <EntitySet Name="BookingStatus" EntityType="WSCModel.BookingStatus" />
@@ -6189,6 +6189,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <EntitySet Name="AvailableEventsLookUps" EntityType="WSCModel.AvailableEventsLookUps" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -6452,16 +6453,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="MemberName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="SourceFilePath" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="SourceLineNumber" Type="Int32" />
-        </EntityType>
-        <EntityType Name="AvailableEventsLookUps">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="promoId" Type="Int32" Nullable="false" />
-          <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
@@ -10852,6 +10843,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <End Type="WSCModel.AccessOption" Role="AccessOption" Multiplicity="*" />
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="*" />
         </Association>
+        <EntityType Name="AvailableEventsLookUps">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="promoId" Type="Int32" Nullable="false" />
+          <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MediaType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11108,17 +11110,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
                 <ScalarProperty Name="Application" ColumnName="Application" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="AvailableEventsLookUps">
-            <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
-              <MappingFragment StoreEntitySet="AvailableEventsLookUps">
-                <ScalarProperty Name="EventName" ColumnName="EventName" />
-                <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="plugincode" ColumnName="plugincode" />
-                <ScalarProperty Name="promoId" ColumnName="promoId" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -13855,6 +13846,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="AvailableEventsLookUps">
+            <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
+              <MappingFragment StoreEntitySet="AvailableEventsLookUps">
+                <ScalarProperty Name="MediaType" ColumnName="MediaType" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="plugincode" ColumnName="plugincode" />
+                <ScalarProperty Name="promoId" ColumnName="promoId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

@@ -19,6 +19,10 @@ using LP.WSC.Core.POPlanServices;
 using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using System.Threading.Tasks;
+using LP.WSC.Core.CRMIntegration;
+using System.Web.Script.Serialization;
+using System.Net.Http.Headers;
 
 namespace LP.WSC.Micro.Activation.API.v3
 {
@@ -30,6 +34,14 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static bool EligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["EligibleForAbsher"]);
+        private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
+        private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
+        private static string TestOTP = ConfigurationManager.AppSettings["TestOTP"];
+
+        private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
+
+
 
 
         public ModulesResponse Modules(bool IncludeCustomerData)
@@ -341,35 +353,35 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                         if (_activationModuleFulfuilments.Select(x => x.ActivationModuleDependency) != null || _activationModuleFulfuilments.Select(x => x.ActivationModuleDependency).Count() != 0)
                         {
-                           
+
                             List<int> FullfilmentIds = new List<int>();
                             FullfilmentIds = listOfFulfuilments.Select(x => x.Id).ToList();
                             foreach (var _activationModuleFulfuilment in _activationModuleFulfuilments)
                             {
                                 bool IsActivatioModule = (_activationModule.ID == _activationModuleFulfuilment.ActivationModuleID);
                                 List<ActivationModuleDependency> DependencyDetails = new List<ActivationModuleDependency>();
-                               if(IsActivatioModule) DependencyDetails = _activationModuleFulfuilment.ActivationModuleDependency.Where(x => FullfilmentIds.Contains(x.Module ?? 0) && x.ModuleFulfuilmentsID == _activationModuleFulfuilment.Id).ToList();
+                                if (IsActivatioModule) DependencyDetails = _activationModuleFulfuilment.ActivationModuleDependency.Where(x => FullfilmentIds.Contains(x.Module ?? 0) && x.ModuleFulfuilmentsID == _activationModuleFulfuilment.Id).ToList();
                                 if (DependencyDetails != null && DependencyDetails.Count() != 0)
                                 {
                                     foreach (var DependencyDetail in DependencyDetails)
                                     {
                                         Fulfuilments DependencyFulfuilmentsDetails = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.Module);
                                         List<int> states = DependencyDetail.State.ToIntegerList();
-                                        Fulfuilments Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID );
-                                        if (states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails!=null)
+                                        Fulfuilments Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
+                                        if (states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails != null)
                                         {
                                             if (DependencyDetail.IsHidden == true)
                                             {
                                                 _modules.Fulfilments.Remove(DependencyFulfuilmentsDetails);
                                             }
-                                            else if(DependencyDetail.DialogueId!=0 && DependencyFulfuilmentsDetails!=null)
+                                            else if (DependencyDetail.DialogueId != 0 && DependencyFulfuilmentsDetails != null)
                                             {
                                                 DependencyFulfuilmentsDetails.Data.DialogType = DependencyDetail.ModuleDialogues.Type;
                                                 DependencyFulfuilmentsDetails.Data.DialogKey = DependencyDetail.ModuleDialogues.Key;
                                             }
                                             else { DependencyFulfuilmentsDetails.Mandatory = DependencyDetail.Mandatory ?? false; }
 
-                                            
+
 
                                         }
                                     }
@@ -756,5 +768,133 @@ namespace LP.WSC.Micro.Activation.API.v3
             return creditCardInfo;
         }
 
+
+
+        public submitCustomerContact submitCustomerContact(string Name, string ContactNumber, string OTP)
+        {
+            submitCustomerContact Results = new DataContract.Activations.submitCustomerContact();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+            if (regId != 0)
+            {
+
+                // ContactNumber= ContactNumber.
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP && p.Code == OTP);
+                    if (ExistVerification != null || (TestOTP == OTP && AllowedTestOTP))
+                    {
+                        if ((TestOTP == OTP && AllowedTestOTP) || ExistVerification.ExpiryDate > DateTime.Now)
+                        {
+                            CustomerContactInfo info = new CustomerContactInfo
+                            {
+                                RegId = regId,
+                                ContactNumber = ContactNumber,
+                                Name = Name,
+                                SubmitTime = DateTime.Now
+
+                            };
+                            db.CustomerContactInfo.Add(info);
+
+                            if (ExistVerification != null)
+                                ExistVerification.Status = 0;
+                            db.SaveChanges();
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
+                        }
+                        else
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return Results;
+                        }
+                    }
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return Results;
+
+                }
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+
+        }
+
+
+
+
+        public SendActivationOTP SendActivationOTP(string MSISDN)
+        {
+            SendActivationOTP Result = new SendActivationOTP();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+
+            if (regId == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                string verficationCode = string.Empty;
+                ResponseResult Response = new ResponseResult();
+
+                Registration user = db.Registration.FirstOrDefault(y => y.ID == regId);
+
+                //-------------Main Account --------------------------
+
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ActivationOTP,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                HttpClientContext.Add("ResponseCode", "OTP");
+                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                HttpClientContext.Add("VerficationCode", verficationCode);
+
+                HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+
+            }
+        }
+
+
+
     }
 }
+
