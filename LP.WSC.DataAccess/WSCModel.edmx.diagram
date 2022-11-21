@@ -204,7 +204,6 @@
         <EntityTypeShape EntityType="WSCModel.SaveCustomerSelection" Width="1.5" PointX="29.75" PointY="12.75" />
         <EntityTypeShape EntityType="WSCModel.SCChannels" Width="1.5" PointX="0.75" PointY="87.125" />
         <EntityTypeShape EntityType="WSCModel.ScheduleHistory" Width="1.5" PointX="14.75" PointY="29.75" />
-        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="29.75" PointY="15.75" />
         <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="6" PointY="24" />
         <EntityTypeShape EntityType="WSCModel.ScUsersAccessInfo" Width="1.5" PointX="3" PointY="153.75" />
         <EntityTypeShape EntityType="WSCModel.ServiceDeliveredLog" Width="1.5" PointX="7.5" PointY="143.625" />
@@ -391,6 +390,8 @@
         <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="12" PointY="59.75" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
         <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="23.375" PointY="33.75" />
+        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="29.375" PointY="33.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
