@@ -12,6 +12,8 @@ using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using LP.WSC.Core.NotificationContract;
 using RestSharp;
+using LP.WSC.Core.SessionsManagement;
+using System.Runtime.InteropServices;
 
 namespace LP.WSC.Core.NotificationIntegration
 {
@@ -24,11 +26,12 @@ namespace LP.WSC.Core.NotificationIntegration
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
         public string ToParentApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["ToParentApiNameUrl"];
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
-        
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
 
-        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
-        {
+        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest, string brand = "")
+           {
             using (WSCEntities db = new WSCEntities())
             {
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
@@ -39,10 +42,13 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+
                         //client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        client.DefaultRequestHeaders.Add("Tenant", string.IsNullOrEmpty(brand) ? NotificationBrandVirgin : HttpClientContext.Get("Virgin-Brand"));
+                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
 
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
@@ -50,6 +56,7 @@ namespace LP.WSC.Core.NotificationIntegration
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
+
                         log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
@@ -181,7 +188,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
         //}
 
-        public bool ChangeNumber(string Oldmsisdn, string newmsisdn, bool WaitResponse)
+        public bool ChangeNumber(string Oldmsisdn, string newmsisdn, bool WaitResponse, string brand= "")
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -200,9 +207,11 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
-                        client.BaseAddress = new Uri(NotificationURL);
+                                              client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        client.DefaultRequestHeaders.Add("Tenant", string.IsNullOrEmpty("Virgin-Brand")? NotificationBrandVirgin : HttpClientContext.Get("Virgin-Brand"));
+                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
 
 
                         PostEventData __PostEventData = new PostEventData();
@@ -256,7 +265,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
         }
 
-        public bool ChangeEmail(NotificationContract.ChangEmailRequest changEmailRequest)
+        public bool ChangeEmail(NotificationContract.ChangEmailRequest changEmailRequest, string brand = "")
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -276,6 +285,13 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -286,7 +302,11 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
+                      
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", RestSharp.Method.POST);
+                        request1.AddHeader("Tenant ", brand);
+                        request1.AddHeader("System ", NotificationSystem);
+
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
@@ -343,10 +363,9 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false,string brand = "")
         {
-
-        
+            
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -367,6 +386,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -378,6 +403,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", RestSharp.Method.POST);
+                        request1.AddHeader("Tenant ", brand);
+                        request1.AddHeader("System ", NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
@@ -436,10 +463,10 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false, string brand = "")
         {
 
-          
+           
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -460,6 +487,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -471,6 +504,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", RestSharp.Method.POST);
+                        request1.AddHeader("Tenant ", brand);
+                        request1.AddHeader("System ", NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
@@ -529,11 +564,11 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public bool ToParent(string email, string msisdn, bool WaitResponse = false)
+        public bool ToParent(string email, string msisdn, bool WaitResponse = false, string brand = "")
         {
 
-           
 
+         
             using (WSCEntities db = new WSCEntities())
             {
                 NotificationContract.ToParentRequest objToParentRequestRequest = new NotificationContract.ToParentRequest()
@@ -551,6 +586,13 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
+
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -562,6 +604,9 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest(ToParentApiNameUrl, RestSharp.Method.POST);
+                        request1.AddHeader("Tenant ", brand);
+                        request1.AddHeader("System ", NotificationSystem);
+
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("email", email, ParameterType.QueryString);

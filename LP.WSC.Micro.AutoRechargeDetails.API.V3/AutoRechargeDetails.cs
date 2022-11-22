@@ -14,6 +14,7 @@ using System.Configuration;
 using LP.Core.Utilities.Logging;
 using RestSharp;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using System.Runtime.InteropServices;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -40,10 +41,13 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private decimal BonusPercentageAutoTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageAutoTopUp"]);
 
 
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
 
 
-
-
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+       
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         /// <summary>
         /// Get Auto Recharge Details
@@ -254,12 +258,25 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
                                 response = 0;
+
+                                string subscriptionType, brand = string.Empty;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                        brand = NotificationBrandVirgin;
+
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                        brand = NotificationBrandFriendi;
+                                }
+
                                 NotificationEngine notification = new NotificationEngine();
                                 List<EventParam> parameterList = new List<EventParam>();
                                 parameterList = new List<EventParam>();
                                 parameterList.Add(new EventParam() { Name = "ThresholdValue", Value = PromoDetails.MinimumThresholdBalance.ToString() });
                                 parameterList.Add(new EventParam() { Name = "NobillNotificationRechargeAmount", Value = Amount.ToString() });
-                                notification.CallNotification("AutoRechargeDetails/SetAutoRechargeDetails", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                notification.CallNotification("AutoRechargeDetails/SetAutoRechargeDetails", MSISDN, new PostEventData() { EventParam = parameterList }, "8", brand).GetAwaiter().GetResult();
                                 return true;
 
                             }

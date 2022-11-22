@@ -11,7 +11,7 @@ using System.ServiceModel;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.wsPaymentGateWay;
 using System.Collections.Generic;
-using RestSharp;
+
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Micro.DataContract.Cart;

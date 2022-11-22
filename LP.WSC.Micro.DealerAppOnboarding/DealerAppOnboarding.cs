@@ -71,6 +71,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         APIResponse APIResultResponse = null;
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"];
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"];
         public OnboardingDetailsResponse GetOnboardingDetails(string Email, out int responseCode)
         {
             OnboardingDetailsResponse OnboardingDetailsResponseobj = new OnboardingDetailsResponse();
@@ -2948,9 +2953,20 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     paramFamily.Add(new EventParam { Name = "lang", Value = Language });
 
+                    string subscriptionType, brand = string.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(booked_numbers.BookedNumber, out subscriptionType);
+
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            brand = NotificationBrandVirgin;
+
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            brand = NotificationBrandFriendi;
+                    }
 
                     NotificationEngine notification = new NotificationEngine();
-                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child", brand).GetAwaiter().GetResult();
                 };
 
             }
@@ -4151,7 +4167,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         identity.Provider = (int)provider;
                         identity.Channel = "DST";
 
-                        if (UploadImagesToDMS  &&!string.IsNullOrEmpty(Signature))
+                        if (UploadImagesToDMS && !string.IsNullOrEmpty(Signature))
                         {
                             string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
                             {
@@ -4993,7 +5009,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 {
                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
-                                    
+
                                     List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
                                     List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
                                     if (Customeroffer != null && Customeroffer.Count > 0)

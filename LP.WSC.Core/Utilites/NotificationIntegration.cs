@@ -1,4 +1,5 @@
 ﻿
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
@@ -19,22 +20,18 @@ namespace LP.WSC.Core.Utilites
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-
-        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8")
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8", string brand = "")
         {
             postEventData = postEventData == null ? new PostEventData() : postEventData;
-
             // CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
-            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode));
+            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode, 1, brand));
         }
-
         public void Dispose()
         {
         }
-
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "")
         {
-
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -49,7 +46,6 @@ namespace LP.WSC.Core.Utilites
                 neTrigger.IsSuccess = false;
                 neTrigger.UniqueDeviceId = uniqueDeviceId;
                 neTrigger.SystemCallerId = systemCallerId;
-
                 try
                 {
                     using (var client = new HttpClient())
@@ -65,11 +61,20 @@ namespace LP.WSC.Core.Utilites
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                            {
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            }
+                            else brand = "virgin";
+                        }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add("Tenant", brand);
+                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
-
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
                         {
@@ -79,9 +84,6 @@ namespace LP.WSC.Core.Utilites
                             db.SaveChanges();
                             return true;
                         }
-
-
-
                         db.NETrigger.Add(neTrigger);
                         //  db.CustomerPreferencesLogs.Add(log);
                         db.SaveChanges();
@@ -91,7 +93,6 @@ namespace LP.WSC.Core.Utilites
                 catch (HttpRequestException e)
                 {
                     neTrigger.ErrorDetails = e.ToString();
-
                     db.NETrigger.Add(neTrigger);
                     //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
@@ -100,17 +101,13 @@ namespace LP.WSC.Core.Utilites
                 catch (Exception ex)
                 {
                     neTrigger.ErrorDetails = ex.ToString();
-
                     db.NETrigger.Add(neTrigger);
                     //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
                     return false;
                 }
-
             }
-
         }
-
     }
     [DataContract]
     public class PostEventData
@@ -122,7 +119,6 @@ namespace LP.WSC.Core.Utilites
         [DataMember]
         public List<EventParam> EventParam { get; set; }
     }
-
     public class EventParam
     {
         [DataMember]
