@@ -1464,6 +1464,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             CheckMNPStatusResponse Result = new CheckMNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true);
                 if (MNPStatus != null)
                 {

@@ -233,14 +233,51 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             foreach (var number in numbers)
                             {
                                 int eNETTransactionCode = 0;
+                                double eNETOutStanding = 0;
 
                                 if (EnableEnet)
                                 {
-                                    if (number.IsMNP)
+                                    if (number.IsMNP && number.ReservationStatus == 1)
                                     {
                                         string MSISDNEnet = number.BookedNumber.Replace(COUNTRY_CODE, "");
                                         eNETTransactionResponse res = eNetWrapper.TransactionByMSISDN(new eNETTransactionByMSISDNRequest { MSISDN = MSISDNEnet });
                                         eNETTransactionCode = res.TransactionId;
+
+                                        #region OutStanding
+                                        string MSISDN_To_Send = number.BookedNumber.Remove(0, 3);
+                                        string donorID = string.Empty;
+                                        string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                        Dictionary<string, string> dict = new Dictionary<string, string>();
+                                        foreach (var item in prefixesList)
+                                        {
+                                            dict.Add(item[0], item[1]);
+                                        }
+
+                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                        eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                        MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                                        if (broadcast.recipientId != null)
+                                        {
+                                            donorID = broadcast.recipientId;
+                                            string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                            var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                            Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                            foreach (var item in mappingList)
+                                            {
+                                                mapDict.Add(item[0], item[1]);
+                                            }
+                                            donorID = mapDict[donorID];
+                                            donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                        }
+                                        else
+                                        {
+                                            donorID = donor.DonorId.ToString();
+                                        }
+
+                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
+                                        eNETOutStanding = accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]) ? 0 : accountVerification.CurrentBalance;
+                                        #endregion
                                     }
                                 }
 
@@ -373,8 +410,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     //IsPlanPaid = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                                     PromotedESIM = true,
                                     eNETTransactionCode = eNETTransactionCode,
-                                    HasLostSIM = hasLostSIM
-
+                                    HasLostSIM = hasLostSIM,
+                                    MNPOutStanding= eNETOutStanding
                                 };
 
                                 if (number.ServicePaymentId != null)
@@ -1897,6 +1934,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         PromoId = _promoId,/*vanitydetails.PromotionID,*/
                         PromoDetails = _promoDetails,//new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsMNP = number.IsMNP,
+                        MNPContactNumber = number.MNPContactNumber,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         OperatorId = number.OperatorId ?? 0,
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
@@ -1906,8 +1944,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         eNETTransactionCode = eNETTransactionCode,
                         HasLostSIM = hasLostSIM || hasSimReplacement,
                         PaymentId = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? Convert.ToInt32(context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PaymentTransactionId) : 0
-
-
                     };
 
 

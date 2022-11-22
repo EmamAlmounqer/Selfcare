@@ -630,7 +630,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
-                        CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y=>y.ServiceChargingType==eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
+                        CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
 
                         foreach (var current in currents.CustomerServices)
                         {
@@ -929,10 +929,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
 
+                    List<CustomerService> currentCharging = new List<CustomerService>();
                     // A code to handle IOT will be removed later -- Adham
-
-                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
-                                                                                                                                                                                             //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                    //if (IncludeContentServer)
+                    currentCharging = currents.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.RenewableBundle && !IsChangeBaseList.Any(i => i == x.CurrentServiceID)).ToList();//IsBooster == false && x.ServiceChargingType != eServiceChargingType.NonRenewableBundle && x.ServiceChargingType != eServiceChargingType.PAYG && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false).ToList();                                                                                                                                                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                    //else
+                    //    currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
                     foreach (var item in currentCharging)
                     {
                         IsChangeBaseList.Add(item.CurrentServiceID);
@@ -967,10 +969,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
-                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = planPrice.NetCost+planPrice.PromotionDiscountAmount;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = planPrice.NetCost+ - planPrice.PromotionDiscountAmount;
-                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextRenewalPackagePrice = IsKuwait ? planPrice.NetCost : planPrice.NetCost + planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PlanPrice = IsKuwait ? planPrice.MonthlyNetCost : planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = IsKuwait ? planPrice.MonthlyNetCost : planPrice.NetCost + -planPrice.PromotionDiscountAmount;
+                        CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = IsKuwait ? planPrice.NetCost : planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                         //CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.NetCost + planPrice.DiscountAmount;
 
 
@@ -2353,63 +2355,63 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                     {
                         List<OfferListOb> OffersList = new List<OfferListOb>();
-                        if (EnablePreProdOffers)
+                        //if (EnablePreProdOffers)
+                        //{
+                        //    List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        //    List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                        //    foreach (var Offer in DBOffer)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //    foreach (var Offer in DBOffer_preprod)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //}
+                        //else
+                        //{
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
                         {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
-
-                            foreach (var Offer in DBOffer)
+                            OfferListOb ObOffer = new OfferListOb()
                             {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
                         }
-                        else
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            foreach (var Offer in DBOffer)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-                        }
+                        //}
 
 
 
@@ -2955,8 +2957,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     if (packs.Code == null) packs.Code = packs.packCode;
-                 
-                    packs.ChargingType =  promotionClass == Reward_PromotionClass ? Reward_ChargingType : Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
+
+                    packs.ChargingType = promotionClass == Reward_PromotionClass ? Reward_ChargingType : Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
 
                     if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion) && group.Any(x => x.PackCode != null))

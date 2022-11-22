@@ -3460,7 +3460,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             paymentRequest.UID = userReg.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
-                            
+
                             //if (string.IsNullOrWhiteSpace(plansList))
                             //    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber;
                             //else
@@ -3991,6 +3991,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = null;
+                    Booked_Numbers Booked_NumbersForAccessNumber = null;
 
                     //if (Process.ToUpper() == "FAMILY")
                     //{
@@ -3999,12 +4000,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (Process.ToUpper() != "FAMILY")
                     {
                         number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                    }
+                        Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        if (Booked_NumbersForAccessNumber == null)
+                        {
+                            responseCode = ResponseCode.NoReservedNumber;
+                            return kNETPayment;
+                        }
+                        var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
-                    if (number == null && Process.ToUpper() != "FAMILY")
-                    {
-                        responseCode = ResponseCode.NoReservedNumber;
-                        return kNETPayment;
+                        if (number == null && IfHaveAccess == null)
+                        {
+                            responseCode = ResponseCode.NoReservedNumber;
+                            return kNETPayment;
+                        }
                     }
 
                     if (string.IsNullOrEmpty(emailAddresss))
@@ -4012,7 +4020,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
                         return kNETPayment;
                     }
-
 
                     PaymentRequest paymentRequest = new PaymentRequest();
                     paymentRequest.CardAlias = "";
@@ -4266,7 +4273,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     servicePayment.PaymentTransactionId = paymentresponse.PaymentTransactionsId;
                     if (Process.ToUpper() != "FAMILY")
                     {
-                        servicePayment.MSISDN = number.BookedNumber;
+                        servicePayment.MSISDN = number != null ? number.BookedNumber : Booked_NumbersForAccessNumber.BookedNumber;
                     }
                     servicePayment.CreationDate = DateTime.Now;
                     servicePayment.RegId = regId;
