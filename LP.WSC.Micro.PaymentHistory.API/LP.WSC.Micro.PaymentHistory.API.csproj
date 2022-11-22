@@ -16,11 +16,15 @@
     <RootNamespace>LP.WSC.Micro.PaymentHistory.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.PaymentHistory.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44397</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
@@ -530,6 +534,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentHistoryV2\LP.WSC.Micro.DataContract.PaymentHistoryV2.csproj">
       <Project>{8e5f12a3-5083-443b-ad40-76425f12d417}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentHistoryV2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentHistory\LP.WSC.Micro.DataContract.PaymentHistory.csproj">
+      <Project>{f00d35ab-8b2a-4931-b48d-5433e42ff03d}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentHistory</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

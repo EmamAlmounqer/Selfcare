@@ -126,38 +126,34 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                 if (NobillResult == 0)
                 {
-                    //string accountNumber = subscribtionDetails.account_number;
-                    ////ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
-                    //try
-                    //{
-                    //    //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                    //    //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    string accountNumber = subscribtionDetails.account_number;
+                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    try
+                    {
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
 
-                    //    //Client.ClientCredentials.UserName.UserName = _activationUsername;
-                    //    //Client.ClientCredentials.UserName.Password = _activationPassword;
+                        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                        Client.ClientCredentials.UserName.Password = _activationPassword;
 
-                    //    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
-                    //    //UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
-                    //   // --------------------------------------------------Get The Change Owner Date if it exist---------------------- -
-                    //   //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                    //   // if (ChangeOwnerHistoryDetails != null)
-                    //   // {
-                    //   //     if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                    //   //     {
-                    //   //         UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                    //   //     }
-
-
-
-                    //   // }
-                    //   // ------------------------------------------------------------------------------------------------------------------------
-                    //}
-                    //catch
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                    //    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    //    return Response;
-                    //}
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        if (ChangeOwnerHistoryDetails != null)
+                        {
+                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                            {
+                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                            }
+                        }
+                        //------------------------------------------------------------------------------------------------------------------------
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
                 }
                 else
                 {
@@ -165,6 +161,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return Response;
                 }
+
             }
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));

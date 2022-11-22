@@ -2175,7 +2175,7 @@ namespace LP.WSC.Micro.Family
                 Registration user = db.Registration.FirstOrDefault(y => y.ID == regId);
                 if (user != null)
                 {
-                    Booked_Numbers MainAccountNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.IsPrimary && x.BookingStatus == 1 & x.ReservationStatus == (int)ReservationType.commit);
+                    Booked_Numbers MainAccountNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.IsPrimary && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit);
 
                     if (MainAccountNumber != null)
                     {
@@ -2209,7 +2209,7 @@ namespace LP.WSC.Micro.Family
                     }
                     else
                     {
-                        Result.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
                         return Result;
                     }
                 }

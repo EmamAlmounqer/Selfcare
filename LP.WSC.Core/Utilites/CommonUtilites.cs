@@ -2062,6 +2062,12 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.UserContactSubmitted:
+                                if (db.CustomerContactInfo.Any(p => p.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             case (int)FlowStatusFlags.AddressSubmitted:
                                 if (db.UserIdentity.Any(x => x.RegId == RegId))
                                 {
