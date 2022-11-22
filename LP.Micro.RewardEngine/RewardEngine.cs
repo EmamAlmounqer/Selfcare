@@ -252,7 +252,7 @@ namespace LP.Micro.RewardEngine
             List<RewardItem> RewardList = new List<RewardItem>();
             RewardList = List.Select(x => new RewardItem()
             {
-                ChanceID = x.Id,
+                SliceId = x.Id,
                 RewardID = x.RewardID,
                 Chance = x.RewardAccuracy.Value,
                 Name = x.RewardSlice.Name
