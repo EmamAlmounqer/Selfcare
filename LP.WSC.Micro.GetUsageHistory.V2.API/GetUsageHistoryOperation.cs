@@ -2172,42 +2172,42 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
 
 
-                if (result == 0)
-                {
-                    string accountNumber = subscribtionDetails.account_number;
-                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
-                    try
-                    {
-                        Client.ClientCredentials.UserName.UserName = _activationUsername;
-                        Client.ClientCredentials.UserName.Password = _activationPassword;
+                //if (result == 0)
+                //{
+                //    string accountNumber = subscribtionDetails.account_number;
+                //    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                //    try
+                //    {
+                //        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                //        Client.ClientCredentials.UserName.Password = _activationPassword;
 
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                //        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
-                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        //if (ChangeOwnerHistoryDetails != null)
-                        //{
-                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                        //    {
-                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                        //    }
-                        //}
-                        //------------------------------------------------------------------------------------------------------------------------
-                    }
-                    catch(Exception e)
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return Response;
-                    }
+                //        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                //        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                //        //if (ChangeOwnerHistoryDetails != null)
+                //        //{
+                //        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                //        //    {
+                //        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                //        //    }
+                //        //}
+                //        //------------------------------------------------------------------------------------------------------------------------
+                //    }
+                //    catch(Exception e)
+                //    {
+                //        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                //        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                //        return Response;
+                //    }
 
-                }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return Response;
-                }
+                //}
+                //else
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                //    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                //    return Response;
+                //}
                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
@@ -2256,7 +2256,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
-                        FromDate = UserActivationDateTime;
+                        FromDate = number.RedemptionTime??DateTime.Now;
                         ToDate = DateTime.Now;
                     }
 

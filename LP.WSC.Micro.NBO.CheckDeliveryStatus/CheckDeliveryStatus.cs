@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
         {
             bool isActivationPending = false;
             int RegID = String.IsNullOrEmpty(regId) ? 0 : Convert.ToInt32(regId);
-            DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new DeliveryCommunicator.TrackInformationResponse();
+            LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.TrackInformationResponse();
             using (WSCEntities db = new WSCEntities())
             {
                 DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingID);
@@ -95,10 +95,10 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                                 }
                                 else
                                 {
-                                    if (TrackInformationResponseobj.driver_location_details == null)
-                                    {
-                                        TrackInformationResponseobj.driver_location_details = new IDeliveryCommunicator.DriverLocationDetails();
-                                    }
+                                    //if (TrackInformationResponseobj.driver_location_details == null)
+                                    //{
+                                    //    TrackInformationResponseobj.driver_location_details = new IDeliveryCommunicator.DriverLocationDetails();
+                                    //}
                                     status = new DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
                                     UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, TrackInformationResponseobj.eta, false);
                                     db.DeliveryTrackingStatus.Add(status);

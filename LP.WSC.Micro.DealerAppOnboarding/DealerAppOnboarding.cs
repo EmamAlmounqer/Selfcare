@@ -32,7 +32,6 @@ using Newtonsoft.Json;
 using LP.WSC.Core.ITgmaDMSIntegration;
 using LP.WSC.Micro.Register.API;
 using LP.WSC.Core.MNPIntegration;
-using System.Security.Principal;
 
 namespace LP.WSC.Micro.DealerAppOnboarding
 {
@@ -66,7 +65,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         private string APIURl = ConfigurationManager.AppSettings["APIURl"];
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
-        private bool UploadImagesToDMS = Convert.ToBoolean(ConfigurationManager.AppSettings["UploadImagesToDMS"]);
+        private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
+
 
         APIResponse APIResultResponse = null;
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
@@ -2078,6 +2078,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         {
             ReservationResponse CustomerDetailsResponseobj = new ReservationResponse();
 
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 reservationDate = string.Empty;
@@ -2188,7 +2192,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 }
                 else
                 {
-                    responseCode = -3;
+                    responseCode = 2;
                     return false;
                 }
             }
@@ -4167,35 +4171,38 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         identity.Provider = (int)provider;
                         identity.Channel = "DST";
 
-                        if (UploadImagesToDMS && !string.IsNullOrEmpty(Signature))
+                        if (IsKuwait)
                         {
-                            string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                            if (!string.IsNullOrEmpty(Signature))
                             {
-                                Base64 = Signature,
-                                FileName = "image_" + regId,
-                                Extention = "jpg",
-                                Tags = new List<string>() { "UID", "CONTACTID" }
-                            }).DocumentId;
-
-                            if (string.IsNullOrEmpty(SignatureDocumentId))
-                            {
-                                responseCodeOut = -4;
-                                return PaymentResponseobj;
-                            }
-
-                            if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID))
-                            {
-                                IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID);
-                                image.Base64String = SignatureDocumentId;
-                            }
-                            else
-                            {
-                                db.IdentityImages.Add(new IdentityImages()
+                                string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
                                 {
-                                    Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
-                                    Base64String = SignatureDocumentId,
-                                    UserIdentityID = identity.ID
-                                });
+                                    Base64 = Signature,
+                                    FileName = "image_" + regId,
+                                    Extention = "jpg",
+                                    Tags = new List<string>() { "UID", "CONTACTID" }
+                                }).DocumentId;
+
+                                if (string.IsNullOrEmpty(SignatureDocumentId))
+                                {
+                                    responseCodeOut = -4;
+                                    return PaymentResponseobj;
+                                }
+
+                                if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID))
+                                {
+                                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID);
+                                    image.Base64String = SignatureDocumentId;
+                                }
+                                else
+                                {
+                                    db.IdentityImages.Add(new IdentityImages()
+                                    {
+                                        Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
+                                        Base64String = SignatureDocumentId,
+                                        UserIdentityID = identity.ID
+                                    });
+                                }
                             }
                         }
 
@@ -4227,28 +4234,31 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         db.UserIdentity.Add(userIdentityObj);
                         db.SaveChanges();
 
-                        if (UploadImagesToDMS && !string.IsNullOrEmpty(Signature))
+                        if (IsKuwait)
                         {
-                            string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                            if (!string.IsNullOrEmpty(Signature))
                             {
-                                Base64 = Signature,
-                                FileName = "image_" + regId,
-                                Extention = "jpg",
-                                Tags = new List<string>() { "UID", "CONTACTID" }
-                            }).DocumentId;
+                                string SignatureDocumentId = ITgmaDMSWrapper.CustomerDocuments(new ITgmaDMSCustomerDocumentsRequest()
+                                {
+                                    Base64 = Signature,
+                                    FileName = "image_" + regId,
+                                    Extention = "jpg",
+                                    Tags = new List<string>() { "UID", "CONTACTID" }
+                                }).DocumentId;
 
-                            if (string.IsNullOrEmpty(SignatureDocumentId))
-                            {
-                                responseCodeOut = -4;
-                                return PaymentResponseobj;
+                                if (string.IsNullOrEmpty(SignatureDocumentId))
+                                {
+                                    responseCodeOut = -4;
+                                    return PaymentResponseobj;
+                                }
+
+                                db.IdentityImages.Add(new IdentityImages()
+                                {
+                                    Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
+                                    Base64String = SignatureDocumentId,
+                                    UserIdentityID = userIdentityObj.ID
+                                });
                             }
-
-                            db.IdentityImages.Add(new IdentityImages()
-                            {
-                                Type = (int)DataContact.DealerAppOnboarding.IdentityImageType.SignatureOnID,
-                                Base64String = SignatureDocumentId,
-                                UserIdentityID = userIdentityObj.ID
-                            });
                         }
 
                         db.SaveChanges();

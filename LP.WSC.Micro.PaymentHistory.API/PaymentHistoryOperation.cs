@@ -731,7 +731,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             //Get payment data 
 
-            //accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
+            accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
 
             //Get wallet balance for the period start from DWH
 

@@ -288,4 +288,29 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string AbsherToken { get; set; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class SendActivationOTP : ReturnResponse
+    {
+    }
+
+    [DataContract]
+    public class PostEventData
+    {
+        public PostEventData()
+        {
+            EventParam = new List<EventParam>();
+        }
+        [DataMember]
+        public List<EventParam> EventParam { get; set; }
+    }
+
+    public class EventParam
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Value { get; set; }
+    }
 }
