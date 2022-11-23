@@ -18,13 +18,13 @@ namespace DeliveryService
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.225/LP.Virgin.NE.ExSystemAPI/";
         
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
-        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
 
-        public void CallNotification(string operationName,string uniqueDeviceId)
+        public void CallNotification(string operationName,string uniqueDeviceId, string brand = "")
         {
             PostEventData postEventData = new PostEventData();
             Task.Run(async () =>
-             await CallNotification(operationName, postEventData, uniqueDeviceId));
+             await CallNotification(operationName, postEventData, uniqueDeviceId,"8",1, brand));
         }
         public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1,string brand = "")
         {

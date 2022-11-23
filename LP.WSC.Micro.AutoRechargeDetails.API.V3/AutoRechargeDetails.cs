@@ -175,6 +175,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <returns></returns>
         public bool SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, int RegId, bool TopUpPlanAmount, int PaymentMethodId, out int response)
         {
+            string subscriptionType, brand = string.Empty;
             var paymentgateway = new PaymentGateWayAPIs();
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -259,7 +260,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.SaveChanges();
                                 response = 0;
 
-                                string subscriptionType, brand = string.Empty;
+                              
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))

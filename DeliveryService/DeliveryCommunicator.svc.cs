@@ -110,6 +110,7 @@ namespace DeliveryService
             string DummyDriveOrderId = string.Empty;
             string DummyDriveName = string.Empty;
             string cancellationReason = "2";
+            string AccountNumber = "", brand = "", subscriptionType="";
             BookingsResponse objBookingsResponse = null;
             ProductsResponse objGetAvaiableCarsResponse = null;
             TripInformation = new TripInformationResponse();
@@ -205,14 +206,16 @@ namespace DeliveryService
                                             System.Threading.Thread.Sleep(500);
                                         else
                                         {
-                                            string AccountNumber = "", subscriptionType = "", brand = "";
+                                           
                                             SubscribtionData subscribtionDataDetails = null;
+
                                             NobillCustomerDetails.GetSubscribtionData(MobileNumber, out subscribtionDataDetails);
                                             if (subscribtionDataDetails != null)
                                             {
                                                 AccountNumber = subscribtionDataDetails.account_number;
                                                 subscriptionType = subscribtionDataDetails.subscriptiontype;
                                             }
+
                                             if (!string.IsNullOrWhiteSpace(AccountNumber))
                                             {
                                                 if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
@@ -222,8 +225,9 @@ namespace DeliveryService
                                                     brand = NotificationBrandFriendi;
                                             }
 
+
                                             NotificationIntegration notification = new NotificationIntegration();
-                                            notification.CallNotification("DriverAssigned", email);
+                                            notification.CallNotification("DriverAssigned", email, brand);
                                             SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, objBookingsResponse.booking_id, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, objBookingsResponse.Courier, out responsecode, SaveDeliveryRequestId, "", DateTime.Now, (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverAssign);
 
                                             if (IsDummyDrive)

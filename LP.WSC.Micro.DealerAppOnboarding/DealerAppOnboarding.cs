@@ -2764,6 +2764,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
         private void Commit(Booked_Numbers booked_numbers, int RegId, WSCEntities db, out string MSISDN)
         {
+
+            string subscriptionType, brand = string.Empty;
+
             List<LP.WSC.Core.POPlanServices.Service> AvailableService = null;
             VanityLevels vanitylevels = new VanityLevels();
             vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == booked_numbers.VanityLevelId);
@@ -2957,7 +2960,6 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     paramFamily.Add(new EventParam { Name = "lang", Value = Language });
 
-                    string subscriptionType, brand = string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(booked_numbers.BookedNumber, out subscriptionType);
 
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
