@@ -395,10 +395,6 @@
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="12" PointY="59.75" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
-        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
-        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="23.375" PointY="33.75" />
         <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="29.375" PointY="33.75" />
         </Diagram>
     </edmx:Diagrams>

@@ -213,7 +213,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SubscribeBilling> SubscribeBilling { get; set; }
         public virtual DbSet<SubscribeBillingTransaction> SubscribeBillingTransaction { get; set; }
         public virtual DbSet<SubscripthionPlan> SubscripthionPlan { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+       
         public virtual DbSet<Threshold> Threshold { get; set; }
         public virtual DbSet<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
@@ -242,9 +242,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCAPISession> WSCAPISession { get; set; }
         public virtual DbSet<WSCAPIUsers> WSCAPIUsers { get; set; }
         public virtual DbSet<WSCSession> WSCSession { get; set; }
-        public virtual DbSet<WSCSession_Backup> WSCSession_Backup { get; set; }
+      
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
-        public virtual DbSet<WSCSessionData_Backup> WSCSessionData_Backup { get; set; }
+     
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
@@ -257,8 +257,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
-        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
-        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+       
         public virtual DbSet<SCMethods> SCMethods { get; set; }
     }
 }
