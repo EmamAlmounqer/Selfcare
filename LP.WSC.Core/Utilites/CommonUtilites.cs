@@ -73,6 +73,8 @@ namespace LP.WSC.Core.Utilites
         public static string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
         private static string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
+        private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
         #region =============== Members ================
 
@@ -3059,7 +3061,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
-        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null, string lang = null)
+        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null, string lang = null, string brand = "")
         {
             NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
 
@@ -3096,12 +3098,12 @@ namespace LP.WSC.Core.Utilites
                     {
                         UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
                     }
-                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj));
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj , brand));
                     return true;
                 }
                 else
                 {
-                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }));
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }, brand));
                     return true;
                 }
             }
@@ -3269,6 +3271,12 @@ namespace LP.WSC.Core.Utilites
 
         public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
+            string Brand = string.Empty;
+            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+            {
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            }
+            else Brand = NotificationBrandVirgin;
 
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
@@ -3300,6 +3308,8 @@ namespace LP.WSC.Core.Utilites
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add("Tenant", Brand);
+                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

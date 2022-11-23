@@ -1,7 +1,9 @@
 ﻿
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Runtime.Serialization;
@@ -20,19 +22,33 @@ namespace LP.WSC.Core.Utilites
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
 
-        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8")
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
+        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8", string brand = "")
         {
+
+            if (string.IsNullOrEmpty(brand))
+            {
+                if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                {
+                    brand = HttpClientContext.Get("Virgin-Brand");
+                }
+                else brand = NotificationBrandVirgin;
+            }
+
             postEventData = postEventData == null ? new PostEventData() : postEventData;
 
             // CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
-            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode));
+            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode, 1, brand));
         }
 
         public void Dispose()
         {
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "")
         {
 
             var dateTime = DateTime.Now;
@@ -65,7 +81,11 @@ namespace LP.WSC.Core.Utilites
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
+
+
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add("Tenant", brand);
+                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

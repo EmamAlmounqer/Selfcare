@@ -59,6 +59,13 @@ namespace LP.WSC.Micro.ExternalApisV2
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         private string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"] ?? "SAR";
 
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -1317,10 +1324,27 @@ namespace LP.WSC.Micro.ExternalApisV2
                     responseCode = 0;
                     if (InitialToChangeNumber)
                     {
+                        //Get SubscriptionType for notification call
+                        string subscriptionType = String.Empty;
+
+                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(number.BookedNumber, out subscriptionType);
+                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                        {
+                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandFriendi;
+                            }
+                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandVirgin;
+                            }
+
+                        }
+
                         UserDevices userdevices = db.UserDevices.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegID == number.RegId);
                         if (userdevices != null && userdevices.ID != null)
                         {
-                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber"))
+                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber", null , null,null , subscriptionType ))
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-Redeemnumber-UpdateNotification", "MSISDN=" + MSISDN);
                             }
@@ -2130,6 +2154,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                     responseCode = -1;
                     return false;
                 }
+
+                //Get SubscriptionType for notification call
+                string subscriptionType = String.Empty;
+
                 var bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit).ToList();
                 if (bookedNumbers != null && bookedNumbers.Any())
                 {
@@ -2137,6 +2165,19 @@ namespace LP.WSC.Micro.ExternalApisV2
                     {
                         if (bookedNumber.BookingStatus == 1)
                         {
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    subscriptionType = NotificationBrandFriendi;
+                                }
+                                else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    subscriptionType = NotificationBrandVirgin;
+                                }
+
+                            }
                             var casService = new Core.Integration.CAS_ServicesIntegration();
                             var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
                             if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
@@ -2164,7 +2205,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 db.SaveChanges();
                 CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister",null,null,null,subscriptionType);
                 CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;
                 return true;
@@ -2186,6 +2227,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                         Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result });
                         continue;
                     }
+
+                    //Get SubscriptionType for notification call
+                    string subscriptionType = String.Empty;
+
                     var bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit).ToList();
                     if (bookedNumbers != null && bookedNumbers.Any())
                     {
@@ -2193,6 +2238,19 @@ namespace LP.WSC.Micro.ExternalApisV2
                         {
                             if (bookedNumber.BookingStatus == 1)
                             {
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        subscriptionType = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        subscriptionType = NotificationBrandVirgin;
+                                    }
+
+                                }
                                 var casService = new Core.Integration.CAS_ServicesIntegration();
                                 var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
                                 if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
@@ -2223,7 +2281,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     }
                     db.SaveChanges();
                     CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null,null,null,subscriptionType);
                     CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                     Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.Success].Result });
                 }
@@ -4633,6 +4691,25 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (iSEmailUpdatedInCAS)
                 {
+                    //Get SubscriptionType for notification call
+                    string subscriptionType = String.Empty;
+                    if (ActiveNumber != null)
+                    {
+                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(ActiveNumber.BookedNumber, out subscriptionType);
+                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                        {
+                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandFriendi;
+                            }
+                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandVirgin;
+                            }
+
+                        }
+                    }
+
                     string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
                     NotificationEngine notification = new NotificationEngine();
                     List<EventParam> parameterList = new List<EventParam>();
@@ -4640,9 +4717,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                     parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
                     parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
                     parameterList.Add(new EventParam() { Name = "NewEmail", Value = NewEmail });
-                    notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", OldEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
+                    notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", OldEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail", subscriptionType).GetAwaiter().GetResult();
 
-                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail))
+                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail, null,subscriptionType))
                     {
                         LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
                         iSEmailUpdatedInNotificationEngine = false;
@@ -4661,7 +4738,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
                     parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
                     parameterList.Add(new EventParam() { Name = "NewEmail", Value = NewEmail });
-                    notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
+                    notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail", subscriptionType).GetAwaiter().GetResult();
 
 
                     #endregion ---------Send-Notification And Update Email----------
@@ -4726,7 +4803,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             oldEmail = OldEmail,
                             NewEmail = NewEmail,
                             WaitResponse = true
-                        }
+                        }, subscriptionType
                        );
 
                         //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()

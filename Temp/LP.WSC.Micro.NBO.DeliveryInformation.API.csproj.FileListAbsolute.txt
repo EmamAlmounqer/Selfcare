@@ -821,7 +821,6 @@ C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.Deliver
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.pdb
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.dll.config
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WCF.Validation.Engine.pdb
-C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
@@ -928,3 +927,4 @@ C:\MasterNew\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csp
 C:\MasterNew\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\MasterNew\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\MasterNew\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\LP-EsrssTE\source\repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
