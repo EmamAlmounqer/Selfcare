@@ -929,13 +929,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
 
-                    List<CustomerService> currentCharging = new List<CustomerService>();
                     // A code to handle IOT will be removed later -- Adham
 
-                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
-                                                                                                                                                                                            //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
+                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     //if (IncludeContentServer)
-                    currentCharging = currents.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.RenewableBundle && !IsChangeBaseList.Any(i => i == x.CurrentServiceID)).ToList();//IsBooster == false && x.ServiceChargingType != eServiceChargingType.NonRenewableBundle && x.ServiceChargingType != eServiceChargingType.PAYG && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false).ToList();                                                                                                                                                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
+                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.RenewableBundle && !IsChangeBaseList.Any(i => i == x.CurrentServiceID)).ToList();//IsBooster == false && x.ServiceChargingType != eServiceChargingType.NonRenewableBundle && x.ServiceChargingType != eServiceChargingType.PAYG && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus == false).ToList();                                                                                                                                                    //var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); 
                     //else
                     //    currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();// commented out by adham .Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList(); //.Where(x => x.IsBooster == false && x.ServiceChargingType != eServiceChargingType.Promotion && x.IsBonus==false);
                     foreach (var item in currentCharging)
@@ -2360,39 +2359,39 @@ namespace LP.WSC.Micro.GetPlans.API
                         List<OfferListOb> OffersList = new List<OfferListOb>();
                         if (EnablePreProdOffers)
                         {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            List<OffersDetail> dboffer = db.OffersDetail.ToList();
+                            List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
 
-                            foreach (var Offer in DBOffer)
+                            foreach (var offer in dboffer)
                             {
-                                OfferListOb ObOffer = new OfferListOb()
+                                OfferListOb oboffer = new OfferListOb()
                                 {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
                                 };
-                                OffersList.Add(ObOffer);
+                                OffersList.Add(oboffer);
                             }
 
-                            foreach (var Offer in DBOffer_preprod)
+                            foreach (var offer in dboffer_preprod)
                             {
-                                OfferListOb ObOffer = new OfferListOb()
+                                OfferListOb oboffer = new OfferListOb()
                                 {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
                                 };
-                                OffersList.Add(ObOffer);
+                                OffersList.Add(oboffer);
                             }
 
                         }
@@ -2414,12 +2413,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                 };
                                 OffersList.Add(ObOffer);
                             }
-                        }
+                    }
 
 
 
 
-                        List<PromoCode> BTLList = db.PromoCode.ToList();
+                    List<PromoCode> BTLList = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
                         ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
@@ -2942,7 +2941,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         //packs.ValidityInDays = AvailableService.Select(x => x.AccurateDurationInDays).FirstOrDefault();
                         packs.ValidityInDays = group.Select(x => x.AccurateDurationInDays).FirstOrDefault();
                         packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault(); 
-                        if (AvailableService.Where(x=> x.ChargingType!=eServiceChargingType.Promotion).Select(x=>x.Id).FirstOrDefault() != 0 )
+                        if (AvailableService.Where(x => x.ChargingType != eServiceChargingType.Promotion).Select(x => x.Id).FirstOrDefault() != 0)
                             packs.packCode = "Single" + "_" + AvailableService.Where(x => x.ChargingType != eServiceChargingType.Promotion).Select(x => x.Id).FirstOrDefault();
                         else packs.packCode = "Single" + "_" + CurrentServiceIDs.Distinct().FirstOrDefault();
 
