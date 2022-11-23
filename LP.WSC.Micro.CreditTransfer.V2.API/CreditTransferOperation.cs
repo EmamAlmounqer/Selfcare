@@ -362,7 +362,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 }
             }
 
-            decimal AmountRiyal = request.Amount;
+            int AmountRiyal = Convert.ToInt32(request.Amount);
 
             request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
             request.TransferTo = request.TransferTo.Replace("+", string.Empty);

@@ -22,11 +22,30 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCredit", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditResponse> TransferCreditAsync(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditRequest request);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/VirginTransferCredit", ReplyAction="http://tempuri.org/ICreditTransferService/VirginTransferCreditResponse")]
+        LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse VirginTransferCredit(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/VirginTransferCredit", ReplyAction="http://tempuri.org/ICreditTransferService/VirginTransferCreditResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse> VirginTransferCreditAsync(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/GetVirginPendingTransaction", ReplyAction="http://tempuri.org/ICreditTransferService/GetVirginPendingTransactionResponse")]
+        void GetVirginPendingTransaction(string destinationMsisdn, string destinationIdNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/GetVirginPendingTransaction", ReplyAction="http://tempuri.org/ICreditTransferService/GetVirginPendingTransactionResponse")]
+        System.Threading.Tasks.Task GetVirginPendingTransactionAsync(string destinationMsisdn, string destinationIdNumber);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/GetDenomination", ReplyAction="http://tempuri.org/ICreditTransferService/GetDenominationResponse")]
         decimal[] GetDenomination();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/GetDenomination", ReplyAction="http://tempuri.org/ICreditTransferService/GetDenominationResponse")]
         System.Threading.Tasks.Task<decimal[]> GetDenominationAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatus", ReplyAction="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatusResponse")]
+        bool UpdateVirginTransactionStatus(int transactionId, int transactionStatus, string destinationIDNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatus", ReplyAction="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatusResponse")]
+        System.Threading.Tasks.Task<bool> UpdateVirginTransactionStatusAsync(int transactionId, int transactionStatus, string destinationIDNumber);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCreditWithoutPinforSC", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditWithoutPinforSCResponse")]
         LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCResponse TransferCreditWithoutPinforSC(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCRequest request);
@@ -81,7 +100,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         public int amountRiyal;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
-        public int amountBaisa;
+        public int amountHalala;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
         public string pin;
@@ -89,11 +108,11 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         public TransferCreditRequest() {
         }
         
-        public TransferCreditRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountBaisa, string pin) {
+        public TransferCreditRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
-            this.amountBaisa = amountBaisa;
+            this.amountHalala = amountHalala;
             this.pin = pin;
         }
     }
@@ -120,6 +139,58 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="VirginTransferCredit", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class VirginTransferCreditRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string sourceMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string destinationMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int amountRiyal;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public int amountHalala;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string pin;
+        
+        public VirginTransferCreditRequest() {
+        }
+        
+        public VirginTransferCreditRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin) {
+            this.sourceMsisdn = sourceMsisdn;
+            this.destinationMsisdn = destinationMsisdn;
+            this.amountRiyal = amountRiyal;
+            this.amountHalala = amountHalala;
+            this.pin = pin;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="VirginTransferCreditResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class VirginTransferCreditResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public int statusCode;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string statusMessage;
+        
+        public VirginTransferCreditResponse() {
+        }
+        
+        public VirginTransferCreditResponse(int statusCode, string statusMessage) {
+            this.statusCode = statusCode;
+            this.statusMessage = statusMessage;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.MessageContractAttribute(WrapperName="TransferCreditWithoutPinforSC", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
     public partial class TransferCreditWithoutPinforSCRequest {
         
@@ -130,12 +201,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public decimal amountRiyal;
+        public int amountRiyal;
         
         public TransferCreditWithoutPinforSCRequest() {
         }
         
-        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
+        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -174,12 +245,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public decimal amountRiyal;
+        public int amountRiyal;
         
         public ValidateTransferInputsRequest() {
         }
         
-        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
+        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -206,6 +277,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.MessageContractAttribute(WrapperName="CreditTransferForSpecialPurpose", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
     public partial class CreditTransferForSpecialPurposeRequest {
@@ -409,12 +481,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
             return base.Channel.TransferCredit(request);
         }
         
-        public int TransferCredit(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountBaisa, string pin, out string statusMessage) {
+        public int TransferCredit(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
             inValue.amountRiyal = amountRiyal;
-            inValue.amountBaisa = amountBaisa;
+            inValue.amountHalala = amountHalala;
             inValue.pin = pin;
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditResponse retVal = ((LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ICreditTransferService)(this)).TransferCredit(inValue);
             statusMessage = retVal.statusMessage;
@@ -425,6 +497,35 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
             return base.Channel.TransferCreditAsync(request);
         }
         
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ICreditTransferService.VirginTransferCredit(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest request) {
+            return base.Channel.VirginTransferCredit(request);
+        }
+        
+        public int VirginTransferCredit(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, out string statusMessage) {
+            LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest();
+            inValue.sourceMsisdn = sourceMsisdn;
+            inValue.destinationMsisdn = destinationMsisdn;
+            inValue.amountRiyal = amountRiyal;
+            inValue.amountHalala = amountHalala;
+            inValue.pin = pin;
+            LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse retVal = ((LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ICreditTransferService)(this)).VirginTransferCredit(inValue);
+            statusMessage = retVal.statusMessage;
+            return retVal.statusCode;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditResponse> VirginTransferCreditAsync(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.VirginTransferCreditRequest request) {
+            return base.Channel.VirginTransferCreditAsync(request);
+        }
+        
+        public void GetVirginPendingTransaction(string destinationMsisdn, string destinationIdNumber) {
+            base.Channel.GetVirginPendingTransaction(destinationMsisdn, destinationIdNumber);
+        }
+        
+        public System.Threading.Tasks.Task GetVirginPendingTransactionAsync(string destinationMsisdn, string destinationIdNumber) {
+            return base.Channel.GetVirginPendingTransactionAsync(destinationMsisdn, destinationIdNumber);
+        }
+        
         public decimal[] GetDenomination() {
             return base.Channel.GetDenomination();
         }
@@ -433,12 +534,20 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
             return base.Channel.GetDenominationAsync();
         }
         
+        public bool UpdateVirginTransactionStatus(int transactionId, int transactionStatus, string destinationIDNumber) {
+            return base.Channel.UpdateVirginTransactionStatus(transactionId, transactionStatus, destinationIDNumber);
+        }
+        
+        public System.Threading.Tasks.Task<bool> UpdateVirginTransactionStatusAsync(int transactionId, int transactionStatus, string destinationIDNumber) {
+            return base.Channel.UpdateVirginTransactionStatusAsync(transactionId, transactionStatus, destinationIDNumber);
+        }
+        
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCResponse LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ICreditTransferService.TransferCreditWithoutPinforSC(LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCRequest request) {
             return base.Channel.TransferCreditWithoutPinforSC(request);
         }
         
-        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
+        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithoutPinforSCRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
@@ -457,7 +566,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService {
             return base.Channel.ValidateTransferInputs(request);
         }
         
-        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
+        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ValidateTransferInputsRequest inValue = new LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.ValidateTransferInputsRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
