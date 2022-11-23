@@ -2384,6 +2384,16 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Data" Type="nvarchar" MaxLength="50" />
           <Property Name="CounterID" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="Temp_ActiveSIMCAS_BL">
@@ -2800,7 +2810,24 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="WSCSession_Backup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="WSCSessionData">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
+          <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
+          <Property Name="SessionID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WSCSessionData_Backup">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -2945,6 +2972,22 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
           <End Role="Booked_Numbers1" Type="Self.Booked_Numbers" Multiplicity="0..1" />
           <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_MNP_Details">
+          <End Role="MNP_Details" Type="Self.MNP_Details" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="Booked_Numbers1" Type="Self.Booked_Numbers" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MNP_Details">
+              <PropertyRef Name="Id" />
             <Principal Role="Booked_Numbers">
               <PropertyRef Name="ID" />
             </Principal>
@@ -4405,6 +4448,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_WSCSession_WSCSession">
+          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
+          <End Role="WSCSession_Backup1" Type="Self.WSCSession_Backup" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession_Backup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSession_Backup1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_WSCSession_WSCSession2">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSession1" Type="Self.WSCSession" Multiplicity="0..1" />
@@ -4414,6 +4469,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Principal>
             <Dependent Role="WSCSession1">
               <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WSCSessionData_WSCSessionData">
+          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
+          <End Role="WSCSessionData_Backup" Type="Self.WSCSessionData_Backup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession_Backup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSessionData_Backup">
+              <PropertyRef Name="SessionID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4620,6 +4687,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="SubscribeBilling" EntityType="Self.SubscribeBilling" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="Self.SubscribeBillingTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscripthionPlan" EntityType="Self.SubscripthionPlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Threshold" EntityType="Self.Threshold" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
@@ -4649,7 +4717,9 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="WSCAPISession" EntityType="Self.WSCAPISession" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCSession" EntityType="Self.WSCSession" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WSCSession_Backup" EntityType="Self.WSCSession_Backup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCSessionData" EntityType="Self.WSCSessionData" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WSCSessionData_Backup" EntityType="Self.WSCSessionData_Backup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessTypeOptions" EntityType="Self.AccessTypeOptions" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [AccessTypeOptions].[AccessTypeID] AS [AccessTypeID], 
@@ -4853,6 +4923,11 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="AddOnDetails" EntitySet="AddOnDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_MNP_Details" Association="Self.FK_Booked_Numbers_MNP_Details">
+            <End Role="MNP_Details" EntitySet="MNP_Details" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
@@ -5340,9 +5415,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="SCChannels" EntitySet="SCChannels" />
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
           </AssociationSet>
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
+            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
+            <End Role="WSCSession_Backup1" EntitySet="WSCSession_Backup" />
+          </AssociationSet>
           <AssociationSet Name="FK_WSCSession_WSCSession2" Association="Self.FK_WSCSession_WSCSession2">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSession1" EntitySet="WSCSession" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
+            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
+            <End Role="WSCSessionData_Backup" EntitySet="WSCSessionData_Backup" />
           </AssociationSet>
           <AssociationSet Name="FK_WSCSessionData_WSCSessionData2" Association="Self.FK_WSCSessionData_WSCSessionData2">
             <End Role="WSCSession" EntitySet="WSCSession" />
@@ -5380,7 +5463,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="AgeRangeLookup" EntityType="WSCModel.AgeRangeLookup" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="WSCModel.AllowanceRequestTypes" />
           <EntitySet Name="AuditLog" EntityType="WSCModel.AuditLog" />
-          <EntitySet Name="AvailableEventsLookUps" EntityType="WSCModel.AvailableEventsLookUps" />
           <EntitySet Name="BlockingInfo" EntityType="WSCModel.BlockingInfo" />
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
           <EntitySet Name="BookingStatus" EntityType="WSCModel.BookingStatus" />
@@ -5480,6 +5562,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="NotificationTypesChannels" EntityType="WSCModel.NotificationTypesChannels" />
           <EntitySet Name="NPSLogs" EntityType="WSCModel.NPSLogs" />
           <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
+          <EntitySet Name="OffersDetail_preprod" EntityType="WSCModel.OffersDetail_preprod" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="WSCModel.OneTimeRechargeByCardLog" />
           <EntitySet Name="OperationType" EntityType="WSCModel.OperationType" />
           <EntitySet Name="PACIRequests" EntityType="WSCModel.PACIRequests" />
@@ -5504,6 +5587,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="PromoEligibilityType" EntityType="WSCModel.PromoEligibilityType" />
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="PromoStatus" EntityType="WSCModel.PromoStatus" />
+          <EntitySet Name="PromotionalAds" EntityType="WSCModel.PromotionalAds" />
           <EntitySet Name="PromotionDenominations" EntityType="WSCModel.PromotionDenominations" />
           <EntitySet Name="PromotionHistory" EntityType="WSCModel.PromotionHistory" />
           <EntitySet Name="PromotionType" EntityType="WSCModel.PromotionType" />
@@ -5545,6 +5629,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="SubscribeBilling" EntityType="WSCModel.SubscribeBilling" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="WSCModel.SubscribeBillingTransaction" />
           <EntitySet Name="SubscripthionPlan" EntityType="WSCModel.SubscripthionPlan" />
+          <EntitySet Name="sysdiagrams" EntityType="WSCModel.sysdiagrams" />
           <EntitySet Name="Threshold" EntityType="WSCModel.Threshold" />
           <EntitySet Name="ThresholdTransaction" EntityType="WSCModel.ThresholdTransaction" />
           <EntitySet Name="ThresholdType" EntityType="WSCModel.ThresholdType" />
@@ -5573,7 +5658,9 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="WSCAPISession" EntityType="WSCModel.WSCAPISession" />
           <EntitySet Name="WSCAPIUsers" EntityType="WSCModel.WSCAPIUsers" />
           <EntitySet Name="WSCSession" EntityType="WSCModel.WSCSession" />
+          <EntitySet Name="WSCSession_Backup" EntityType="WSCModel.WSCSession_Backup" />
           <EntitySet Name="WSCSessionData" EntityType="WSCModel.WSCSessionData" />
+          <EntitySet Name="WSCSessionData_Backup" EntityType="WSCModel.WSCSessionData_Backup" />
           <EntitySet Name="ActivationNumbers_BK" EntityType="WSCModel.ActivationNumbers_BK" />
           <EntitySet Name="AuditLogBackUp" EntityType="WSCModel.AuditLogBackUp" />
           <EntitySet Name="connected" EntityType="WSCModel.connected" />
@@ -5733,6 +5820,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_SubscribeBillingTransaction_CRM_LogTransaction" Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction">
             <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
             <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds1" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
           </AssociationSet>
           <AssociationSet Name="FK_CustomerAdsConsumption_Registration" Association="WSCModel.FK_CustomerAdsConsumption_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -5938,6 +6029,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
           </AssociationSet>
+          <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="WSCModel.FK_ProAdsParams_PromotionalAds">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
+            <End Role="ProAdsParams" EntitySet="ProAdsParams" />
+          </AssociationSet>
           <AssociationSet Name="FK_ProductSelling_Product" Association="WSCModel.FK_ProductSelling_Product">
             <End Role="Product" EntitySet="Product" />
             <End Role="ProductSelling" EntitySet="ProductSelling" />
@@ -6098,6 +6193,14 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="WSCModel.FK_WSCSession_WSCSession">
+            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
+            <End Role="WSCSession_Backup1" EntitySet="WSCSession_Backup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="WSCModel.FK_WSCSessionData_WSCSessionData">
+            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
+            <End Role="WSCSessionData_Backup" EntitySet="WSCSessionData_Backup" />
+          </AssociationSet>
           <AssociationSet Name="CourierProvince" Association="WSCModel.CourierProvince">
             <End Role="Courier" EntitySet="Courier" />
             <End Role="Province" EntitySet="Province" />
@@ -6106,6 +6209,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <EntitySet Name="AvailableEventsLookUps" EntityType="WSCModel.AvailableEventsLookUps" />
           <AssociationSet Name="FK_Booked_Numbers_Province" Association="WSCModel.FK_Booked_Numbers_Province">
             <End Role="Province" EntitySet="Province" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -6484,7 +6588,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="PromoCode1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <NavigationProperty Name="Province1" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -6739,8 +6842,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
           <Property Name="ConsumptionTime" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="CustomerAdsConsumption" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_CustomerAdsConsumption_Registration" FromRole="CustomerAdsConsumption" ToRole="Registration" />
           <NavigationProperty Name="PromotionalAds" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="CustomerAdsConsumption" ToRole="PromotionalAds" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_CustomerAdsConsumption_Registration" FromRole="CustomerAdsConsumption" ToRole="Registration" />
         </EntityType>
         <EntityType Name="CustomerAgeRange">
           <Key>
@@ -7656,6 +7759,19 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
+        <EntityType Name="OffersDetail_preprod">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromotionId" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsAdvertising" Type="Boolean" />
+        </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -7976,6 +8092,20 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="StatusDescription" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="PromotionalAds">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Action" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PromotionId" Type="Int32" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="PromotionalAds" ToRole="CustomerAdsConsumption" />
+          <NavigationProperty Name="ProAdsParams" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="PromotionalAds" ToRole="ProAdsParams" />
+          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         <EntityType Name="PromotionDenominations">
           <Key>
             <PropertyRef Name="id" />
@@ -8029,7 +8159,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Courier" Relationship="WSCModel.CourierProvince" FromRole="Province" ToRole="Courier" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Province" FromRole="Province" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="RechargServicestatus">
           <Key>
@@ -8332,6 +8461,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Action" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="DateTime" Type="DateTime" Precision="3" />
         </EntityType>
+        </EntityType>
+        </EntityType>
         <EntityType Name="SCModules">
           <Key>
             <PropertyRef Name="ID" />
@@ -8531,6 +8662,16 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="OFFNetSMS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Data" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CounterID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <EntityType Name="Threshold">
           <Key>
@@ -8919,6 +9060,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="WSCSession2" Relationship="WSCModel.FK_WSCSession_WSCSession2" FromRole="WSCSession1" ToRole="WSCSession" />
           <NavigationProperty Name="WSCSessionData" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSession" ToRole="WSCSessionData" />
         </EntityType>
+        <EntityType Name="WSCSession_Backup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="WSCAPISessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="WSCSession_Backup1" Relationship="WSCModel.FK_WSCSession_WSCSession" FromRole="WSCSession_Backup" ToRole="WSCSession_Backup1" />
+          <NavigationProperty Name="WSCSession_Backup2" Relationship="WSCModel.FK_WSCSession_WSCSession" FromRole="WSCSession_Backup1" ToRole="WSCSession_Backup" />
+          <NavigationProperty Name="WSCSessionData_Backup" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData" FromRole="WSCSession_Backup" ToRole="WSCSessionData_Backup" />
+        </EntityType>
         <EntityType Name="WSCSessionData">
           <Key>
             <PropertyRef Name="ID" />
@@ -8928,6 +9080,16 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="SessionID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="WSCSession" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSessionData" ToRole="WSCSession" />
+        </EntityType>
+        <EntityType Name="WSCSessionData_Backup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SessionID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="WSCSession_Backup" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData" FromRole="WSCSessionData_Backup" ToRole="WSCSession_Backup" />
         </EntityType>
         <EntityType Name="ActivationNumbers_BK">
           <Key>
@@ -9573,6 +9735,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds1">
+          <End Type="WSCModel.PromotionalAds" Role="PromotionalAds" Multiplicity="1" />
+          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="ProAdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerAdsConsumption_Registration">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
           <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
@@ -10185,6 +10359,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ProAdsParams_PromotionalAds">
+          <End Type="WSCModel.PromotionalAds" Role="PromotionalAds" Multiplicity="1" />
+          <End Type="WSCModel.ProAdsParams" Role="ProAdsParams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ProAdsParams">
+              <PropertyRef Name="ProAdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ProductSelling_Product">
           <End Type="WSCModel.Product" Role="Product" Multiplicity="1" />
           <End Type="WSCModel.ProductSelling" Role="ProductSelling" Multiplicity="*" />
@@ -10665,6 +10851,30 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_WSCSession_WSCSession">
+          <End Type="WSCModel.WSCSession_Backup" Role="WSCSession_Backup" Multiplicity="1" />
+          <End Type="WSCModel.WSCSession_Backup" Role="WSCSession_Backup1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession_Backup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSession_Backup1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WSCSessionData_WSCSessionData">
+          <End Type="WSCModel.WSCSession_Backup" Role="WSCSession_Backup" Multiplicity="1" />
+          <End Type="WSCModel.WSCSessionData_Backup" Role="WSCSessionData_Backup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession_Backup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSessionData_Backup">
+              <PropertyRef Name="SessionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="CourierProvince">
           <End Type="WSCModel.Courier" Role="Courier" Multiplicity="*" />
           <End Type="WSCModel.Province" Role="Province" Multiplicity="*" />
@@ -10673,32 +10883,15 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <End Type="WSCModel.AccessOption" Role="AccessOption" Multiplicity="*" />
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="*" />
         </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Type="WSCModel.Province" Role="Province" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="PromotionalAds">
+        <EntityType Name="AvailableEventsLookUps">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Action" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromotionId" Type="Int32" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="PromotionalAds" ToRole="CustomerAdsConsumption" />
-          <NavigationProperty Name="ProAdsParams" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="PromotionalAds" ToRole="ProAdsParams" />
-        </EntityType>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="promoId" Type="Int32" Nullable="false" />
+          <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         <Association Name="FK_CustomerAdsConsumption_PromotionalAds1">
           <End Type="WSCModel.PromotionalAds" Role="PromotionalAds" Multiplicity="1" />
           <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
@@ -10744,6 +10937,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
+        </Association>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11001,8 +11196,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="Application" ColumnName="Application" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="AvailableEventsLookUps">
             <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
               <MappingFragment StoreEntitySet="AvailableEventsLookUps">
@@ -11014,6 +11207,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntitySetMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="BlockingInfo">
             <EntityTypeMapping TypeName="WSCModel.BlockingInfo">
@@ -12273,6 +12468,20 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail_preprod">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail_preprod">
+              <MappingFragment StoreEntitySet="OffersDetail_preprod">
+                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="OneTimeRechargeByCardLog">
             <EntityTypeMapping TypeName="WSCModel.OneTimeRechargeByCardLog">
               <MappingFragment StoreEntitySet="OneTimeRechargeByCardLog">
@@ -12581,6 +12790,19 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <EntityTypeMapping TypeName="WSCModel.PromoStatus">
               <MappingFragment StoreEntitySet="PromoStatus">
                 <ScalarProperty Name="StatusDescription" ColumnName="StatusDescription" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromotionalAds">
+            <EntityTypeMapping TypeName="WSCModel.PromotionalAds">
+              <MappingFragment StoreEntitySet="PromotionalAds">
+                <ScalarProperty Name="Brand" ColumnName="Brand" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -12914,6 +13136,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="SCModules">
             <EntityTypeMapping TypeName="WSCModel.SCModules">
               <MappingFragment StoreEntitySet="SCModules">
@@ -13103,6 +13327,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="MonthlyFees" ColumnName="MonthlyFees" />
                 <ScalarProperty Name="SubscriptionType" ColumnName="SubscriptionType" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="WSCModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -13480,9 +13715,28 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="WSCSession_Backup">
+            <EntityTypeMapping TypeName="WSCModel.WSCSession_Backup">
+              <MappingFragment StoreEntitySet="WSCSession_Backup">
+                <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="WSCSessionData">
             <EntityTypeMapping TypeName="WSCModel.WSCSessionData">
               <MappingFragment StoreEntitySet="WSCSessionData">
+                <ScalarProperty Name="SessionID" ColumnName="SessionID" />
+                <ScalarProperty Name="APIValue" ColumnName="APIValue" />
+                <ScalarProperty Name="APIKey" ColumnName="APIKey" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WSCSessionData_Backup">
+            <EntityTypeMapping TypeName="WSCModel.WSCSessionData_Backup">
+              <MappingFragment StoreEntitySet="WSCSessionData_Backup">
                 <ScalarProperty Name="SessionID" ColumnName="SessionID" />
                 <ScalarProperty Name="APIValue" ColumnName="APIValue" />
                 <ScalarProperty Name="APIKey" ColumnName="APIKey" />
@@ -13682,15 +13936,14 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
             </EndProperty>
           </AssociationSetMapping>
-          <EntitySetMapping Name="PromotionalAds">
-            <EntityTypeMapping TypeName="WSCModel.PromotionalAds">
-              <MappingFragment StoreEntitySet="PromotionalAds">
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-                <ScalarProperty Name="Action" ColumnName="Action" />
+          <EntitySetMapping Name="AvailableEventsLookUps">
+            <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
+              <MappingFragment StoreEntitySet="AvailableEventsLookUps">
+                <ScalarProperty Name="MediaType" ColumnName="MediaType" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="plugincode" ColumnName="plugincode" />
+                <ScalarProperty Name="promoId" ColumnName="promoId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

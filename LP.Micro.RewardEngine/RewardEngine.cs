@@ -299,11 +299,11 @@ namespace LP.Micro.RewardEngine
             decimal JackpotPercentage = (JackpotCounter / Total) * 100;
 
 
-            DataPercentage = Math.Round(DataPercentage, 1, MidpointRounding.ToEven);
-            CallsPercentage = Math.Round(CallsPercentage, 1, MidpointRounding.ToEven);
-            CreditPercentage = Math.Round(CreditPercentage, 1, MidpointRounding.ToEven);
-            RewardPercentage = Math.Round(RewardPercentage, 1, MidpointRounding.ToEven);
-            JackpotPercentage = Math.Round(JackpotPercentage, 1, MidpointRounding.ToEven);
+            DataPercentage = Math.Round(DataPercentage, 0, MidpointRounding.ToEven);
+            CallsPercentage = Math.Round(CallsPercentage, 0, MidpointRounding.ToEven);
+            CreditPercentage = Math.Round(CreditPercentage, 0, MidpointRounding.ToEven);
+            RewardPercentage = Math.Round(RewardPercentage, 0, MidpointRounding.ToEven);
+            JackpotPercentage = Math.Round(JackpotPercentage, 0, MidpointRounding.ToEven);
 
             int DataModifyCount = 0;
             int CallsModifyCount = 0;

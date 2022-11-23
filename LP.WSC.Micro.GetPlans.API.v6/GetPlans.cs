@@ -2937,8 +2937,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         //packs.ValidityInDays = AvailableService.Select(x => x.AccurateDurationInDays).FirstOrDefault();
                         packs.ValidityInDays = group.Select(x => x.AccurateDurationInDays).FirstOrDefault();
                         packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault(); 
-                        if (AvailableService.Select(x => x.Id).FirstOrDefault() != 0)
-                            packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
+                        if (AvailableService.Where(x=> x.ChargingType!=eServiceChargingType.Promotion).Select(x=>x.Id).FirstOrDefault() != 0 )
+                            packs.packCode = "Single" + "_" + AvailableService.Where(x => x.ChargingType != eServiceChargingType.Promotion).Select(x => x.Id).FirstOrDefault();
                         else packs.packCode = "Single" + "_" + CurrentServiceIDs.Distinct().FirstOrDefault();
 
                     }

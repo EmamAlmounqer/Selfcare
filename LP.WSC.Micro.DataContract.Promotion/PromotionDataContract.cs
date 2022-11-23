@@ -195,6 +195,10 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string Type { get; set; }
         [DataMember]
         public string DTO { get; set; }
+        [DataMember]
+        public string MediaType { get; set; }
+
+        
     }
 
     [Serializable]
