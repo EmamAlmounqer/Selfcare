@@ -27,6 +27,10 @@ namespace LP.WSC.Core.NotificationIntegration
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
         private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
+        private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
+
         public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest, string brand = "")
         {
             using (WSCEntities db = new WSCEntities())
@@ -49,8 +53,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        client.DefaultRequestHeaders.Add("Tenant", brand);
-                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
@@ -199,8 +203,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        client.DefaultRequestHeaders.Add("Tenant", brand);
-                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         PostEventData __PostEventData = new PostEventData();
                         var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?Oldmsisdn={0}&newmsisdn={1}&WaitResponse={2}", Oldmsisdn, newmsisdn, WaitResponse), __PostEventData);
                         var response2 = response.GetAwaiter().GetResult();
@@ -276,10 +280,9 @@ namespace LP.WSC.Core.NotificationIntegration
                         //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        //client1.AddDefaultHeader("Tenant", brand);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", RestSharp.Method.POST);
-                        request1.AddParameter("Tenant", brand, ParameterType.RequestBody);
-                        request1.AddParameter("System", NotificationSystem, ParameterType.RequestBody);
+                        request1.AddParameter(NotificationBrandKey, brand, ParameterType.RequestBody);
+                        request1.AddParameter(NotificationSystemKey, NotificationSystem, ParameterType.RequestBody);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
                         request1.AddParameter("newEmail", objChangEmailRequest.NewEmail, ParameterType.QueryString);
@@ -367,8 +370,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", RestSharp.Method.POST);
-                        request1.AddHeader("Tenant ", brand);
-                        request1.AddHeader("System ", NotificationSystem);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
                         request1.AddParameter("ParentEmail", ParentEmail, ParameterType.QueryString);
@@ -458,8 +461,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", RestSharp.Method.POST);
-                        request1.AddHeader("Tenant ", brand);
-                        request1.AddHeader("System ", NotificationSystem);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
                         request1.AddParameter("newEmail", newEmail, ParameterType.QueryString);
@@ -548,8 +551,8 @@ namespace LP.WSC.Core.NotificationIntegration
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest(ToParentApiNameUrl, RestSharp.Method.POST);
-                        request1.AddHeader("Tenant ", brand);
-                        request1.AddHeader("System ", NotificationSystem);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request1.AddParameter("email", email, ParameterType.QueryString);
                         request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);

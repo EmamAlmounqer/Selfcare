@@ -762,12 +762,10 @@ C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.Deliver
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
-C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Newtonsoft.Json.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\RestSharp.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Swashbuckle.Core.dll
-C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\VMSA.Common.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCPnet.dll
