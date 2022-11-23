@@ -16,6 +16,7 @@ namespace LP.WSC.Micro.ExternalApis
     {
         ExternalApis ExternalApisObj = new ExternalApis();
         private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
+        private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
         private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
 
         public booleanResult CheckExistingEmail(string email)
@@ -1215,8 +1216,12 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-                    UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
-                    UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
+                    if (IsKuwait)
+                    {
+                        UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+                        UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
+                    }
+
                     switch (statusId)
                     {
                         case 2:
@@ -1246,29 +1251,54 @@ namespace LP.WSC.Micro.ExternalApis
                         case 7:
                             HttpClientContext.Add("ResponseCode", "SendSMS");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            if (IsKuwait)
+                            {
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            }
                             break;
                         case 8:
                             HttpClientContext.Add("ResponseCode", "SMSReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            if (IsKuwait)
+                            {
+                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+                            }
                             break;
                         case 9:
                             HttpClientContext.Add("ResponseCode", "SMSNotReceived");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+
+                            if (IsKuwait)
                             {
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
-                                UpdateBookedNumberStatus.ActivationState = null;
+
+
+                                if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                                {
+                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
+
+                                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+
+                                    UpdateBookedNumberStatus.ActivationState = null;
+                                }
+                                else
+                                {
+                                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                    UpdateBookedNumberStatus.BookingStatus = 0;
+
+
+                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+
+                                }
                             }
                             else
                             {
                                 UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                                 UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                                 UpdateBookedNumberStatus.BookingStatus = 0;
+
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
                             break;
                         case 10:
@@ -1321,11 +1351,22 @@ namespace LP.WSC.Micro.ExternalApis
                         case 13:
                             HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                            if (IsKuwait)
                             {
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
-                                UpdateBookedNumberStatus.ActivationState = null;
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+                                {
+                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
+                                    UpdateBookedNumberStatus.ActivationState = null;
+                                    //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                }
+                                else
+                                {
+                                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+                                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                                    UpdateBookedNumberStatus.BookingStatus = 0;
+                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+                                    //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+                                }
                             }
                             else
                             {
@@ -1333,8 +1374,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                                 UpdateBookedNumberStatus.BookingStatus = 0;
                                 UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
                             }
+
                             break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");
@@ -1925,7 +1966,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public  booleanResult NotifyChangeProductCode(string MSISDN, string ProductCode)
+        public booleanResult NotifyChangeProductCode(string MSISDN, string ProductCode)
         {
             booleanResult Result = new booleanResult();
             using (WSCEntities db = new WSCEntities())

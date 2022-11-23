@@ -8,11 +8,15 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Activations;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Activation.V2.API.Controllers
 {
+
     public class ActivationController : ApiControllerMaster
     {
+        private static bool CanActivat = Convert.ToBoolean(ConfigurationManager.AppSettings["CanActivat"]);
+
         #region Activation Error 
         [APIResponse(-7135, "Not Valid In Nobill.")]
         [APIResponse(-7137, "IMS IN otValidInNobill.")]
@@ -713,11 +717,19 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
             {
                 try
                 {
-                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    if (CanActivat)
                     {
-                        returnParam = activationOperation.RequestActivation(MSISDN);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "RequestActivationV2");
+                        using (ActivationOperation activationOperation = new ActivationOperation())
+                        {
+                            returnParam = activationOperation.RequestActivation(MSISDN);
+                            outParam.Add("returnParam", returnParam);
+                            audit.NotifyOutputParameters(outParam, "", "RequestActivationV2");
+
+                        }
+                    }
+                    else
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.SelfActivationisnotAvailable].Result;
 
                     }
 

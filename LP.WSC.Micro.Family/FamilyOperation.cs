@@ -45,6 +45,8 @@ namespace LP.WSC.Micro.Family
         APIResponse APIResultResponse = null;
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
+        private static string TestOTP = ConfigurationManager.AppSettings["TestOTP"];
+        private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -2145,6 +2147,153 @@ namespace LP.WSC.Micro.Family
             oUserSelectedPlan.PromotionIDs = PromotionCodes;
             //oUserSelectedPlan.ProductCode = productCode;
         }
+
+        public booleanResult SendOTP()
+        {
+            booleanResult Result = new booleanResult();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+
+            if (regId == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                string verficationCode = string.Empty;
+                ResponseResult Response = new ResponseResult();
+
+                Registration user = db.Registration.FirstOrDefault(y => y.ID == regId);
+                if (user != null)
+                {
+                    Booked_Numbers MainAccountNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.IsPrimary && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit);
+
+                    if (MainAccountNumber != null)
+                    {
+                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            Verification verficationTbl = (new Verification
+                            {
+                                RegID = regId,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ActivationOTP,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                Status = 1
+                            });
+                            db.Verification.Add(verficationTbl);
+                            db.SaveChanges();
+                        }
+
+                        HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", MainAccountNumber.BookedNumber);
+                        HttpClientContext.Add("VerficationCode", verficationCode);
+
+                        HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
+                        return Result;
+                    }
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+                
+
+
+
+            }
+
+        }
+        public booleanResult ValidateOTP(string OTP)
+        {
+            booleanResult Result = new booleanResult();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+
+            if (regId == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                string verficationCode = string.Empty;
+                ResponseResult Response = new ResponseResult();
+
+                Registration user = db.Registration.FirstOrDefault(y => y.ID == regId);
+                if (user != null)
+                {
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP && p.Code == OTP);
+                    if (ExistVerification != null || (OTP == TestOTP && AllowedTestOTP))
+                    {
+                        if ((OTP == TestOTP && AllowedTestOTP) || ExistVerification.ExpiryDate > DateTime.Now)
+                        {
+                            if (ExistVerification != null)
+                                ExistVerification.Status = 0;
+
+                            db.SaveChanges();
+
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                        return Result;
+                    }
+
+
+                }
+
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+                //-------------Main Account --------------------------
+
+
+
+            }
+
+        }
+
+
 
         internal class APIResponse
         {

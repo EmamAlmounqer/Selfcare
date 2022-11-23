@@ -8,11 +8,15 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Activations;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Activation.API.Controllers
 {
     public class ActivationController : ApiControllerMaster
     {
+
+
+        private static bool CanActivat = Convert.ToBoolean(ConfigurationManager.AppSettings["CanActivat"]);
 
         [APIResponse(-27, "Please call login first.")]
         [Route("Modules")]
@@ -470,13 +474,20 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             {
                 try
                 {
-                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    if (CanActivat)
                     {
-                        returnParam = activationOperation.Activation();
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Activation");
+                        using (ActivationOperation activationOperation = new ActivationOperation())
+                        {
+                            returnParam = activationOperation.Activation();
+                            outParam.Add("returnParam", returnParam);
+                            audit.NotifyOutputParameters(outParam, "", "Activation");
+                        }
                     }
+                    else
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.SelfActivationisnotAvailable].Result;
 
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -551,9 +562,17 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        returnParam = activationOperation.RequestActivation();
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "RequestActivation");
+                        if (CanActivat)
+                        {
+                            returnParam = activationOperation.RequestActivation();
+                            outParam.Add("returnParam", returnParam);
+                            audit.NotifyOutputParameters(outParam, "", "RequestActivation");
+                        }
+                        else
+                        {
+                            returnParam.Response = (new ValidationMsg())[ResponseCode.SelfActivationisnotAvailable].Result;
+
+                        }
 
                     }
 
@@ -612,6 +631,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
 
         }
+
 
         [APIResponse(-180, "FAILED.")]
         [APIResponse(-27, "Please call login first.")]
@@ -691,6 +711,9 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
 
         }
+
+
+      
 
     }
 }

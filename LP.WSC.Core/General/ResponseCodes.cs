@@ -2902,6 +2902,15 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7288")]
         Notallowedbecuaseofthresholdvalidation,
 
+        [Description("SelfActivation is not Available")]
+        [WSCEnumAttribute("-7289")]
+        SelfActivationisnotAvailable,
+
+
+        [Description("There Is No Contact Number")]
+        [WSCEnumAttribute("-7290")]
+        ThereIsNoContactNumber,
+
     }
 
     public class ValidationMsg

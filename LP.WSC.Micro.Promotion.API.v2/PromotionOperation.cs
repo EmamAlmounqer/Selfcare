@@ -432,22 +432,38 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     foreach (AvailableEventsLookUps Event in availableEventsLookUps)
                     {
-
-                        using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                        if (Event.Type == "FreePlan'")
                         {
-                            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, null, null);
 
-                            if (promo != null && promo.PromotionDTO != null)
+
+                            using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                             {
-                                AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
-                                {
-                                    Type = Event.Type,
-                                     DTO = promo.PromotionDTO.Value,
-                                    Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
-                                };
-                                Response.Add(AvEvents);
+                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, null, null);
 
+                                if (promo != null && promo.PromotionDTO != null)
+                                {
+                                    AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+                                    {
+                                        Type = Event.Type,
+                                        DTO = promo.PromotionDTO.Value,
+                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                        MediaType = Event.MediaType
+                                    };
+                                    Response.Add(AvEvents);
+
+                                }
                             }
+                        }
+                        else
+                        {
+                            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+                            {
+                                Type = Event.Type,
+                                DTO = null,
+                                Code = Event.promoId.ToString() + '_' + Event.plugincode,
+                                MediaType = Event.MediaType
+                            };
+                            Response.Add(AvEvents);
                         }
 
                     };
