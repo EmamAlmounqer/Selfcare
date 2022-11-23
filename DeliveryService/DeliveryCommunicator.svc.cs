@@ -2,12 +2,16 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net.PeerToPeer;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.Text;
 using CallDeliveryAPIs;
 using CallDeliveryAPIs.CarryDataContracts;
 using LP.WSC.DataAccess;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 //using LP.WSC.DataAccess;
 
 namespace DeliveryService
@@ -35,6 +39,12 @@ namespace DeliveryService
         private string REJECTED_DUE_TO_CAPACITY = DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower();
         private string REJECTED_DUE_TO_BLACK_OUT = DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower();
         private string REJECTED_DUE_TO_NO_DRIVERS = DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower();
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi"; 
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+
 
         public ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId)
         {
@@ -100,6 +110,7 @@ namespace DeliveryService
             string DummyDriveOrderId = string.Empty;
             string DummyDriveName = string.Empty;
             string cancellationReason = "2";
+            string AccountNumber = "", brand = "", subscriptionType="";
             BookingsResponse objBookingsResponse = null;
             ProductsResponse objGetAvaiableCarsResponse = null;
             TripInformation = new TripInformationResponse();
@@ -195,9 +206,28 @@ namespace DeliveryService
                                             System.Threading.Thread.Sleep(500);
                                         else
                                         {
+                                           
+                                            SubscribtionData subscribtionDataDetails = null;
+
+                                            NobillCustomerDetails.GetSubscribtionData(MobileNumber, out subscribtionDataDetails);
+                                            if (subscribtionDataDetails != null)
+                                            {
+                                                AccountNumber = subscribtionDataDetails.account_number;
+                                                subscriptionType = subscribtionDataDetails.subscriptiontype;
+                                            }
+
+                                            if (!string.IsNullOrWhiteSpace(AccountNumber))
+                                            {
+                                                if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                                    brand = NotificationBrandVirgin;
+
+                                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                                    brand = NotificationBrandFriendi;
+                                            }
+
 
                                             NotificationIntegration notification = new NotificationIntegration();
-                                            notification.CallNotification("DriverAssigned", email);
+                                            notification.CallNotification("DriverAssigned", email, brand);
                                             SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, objBookingsResponse.booking_id, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, objBookingsResponse.Courier, out responsecode, SaveDeliveryRequestId, "", DateTime.Now, (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverAssign);
 
                                             if (IsDummyDrive)

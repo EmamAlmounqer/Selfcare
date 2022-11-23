@@ -11,12 +11,12 @@ using System.ServiceModel;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.wsPaymentGateWay;
 using System.Collections.Generic;
-using RestSharp;
+
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-
+using RestSharp;
 
 namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 {
@@ -25,11 +25,19 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 
         private int ExpectedTime_TripEndedInMin = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTime_TripEndedInMin"] ?? "10");
         private string[] CarryDummyDrivers = System.Configuration.ConfigurationManager.AppSettings["CarryDummyDrivers"].Split(',');
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
         public bool CheckStatus(string bookingID, string regId)
         {
             bool isActivationPending = false;
             int RegID = String.IsNullOrEmpty(regId) ? 0 : Convert.ToInt32(regId);
+            string subscriptionType, brand = string.Empty;
+
             LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.TrackInformationResponse();
             using (WSCEntities db = new WSCEntities())
             {
@@ -135,7 +143,23 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                                     }
 
                                     UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, -1, true, CancelationReason, CancelationReasonID);
-                                    notificationIntegration.CallNotification("CheckDeliveryStatus", deliveryRequest.Registration.Email ?? "");
+
+                                    int RegId = Convert.ToInt32(regId);
+                                    var MSISDN = db.Booked_Numbers.Where(x => x.RegId.Value == RegId).FirstOrDefault().BookedNumber;
+
+                                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+
+                                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                    {
+                                        if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            brand = NotificationBrandVirgin;
+
+                                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            brand = NotificationBrandFriendi;
+                                    }
+
+
+                                    notificationIntegration.CallNotification("CheckDeliveryStatus", deliveryRequest.Registration.Email ?? "", brand);
 
                                 }
                                 catch { };
@@ -190,6 +214,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
         {
             try
             {
+                string subscriptionType, brand = string.Empty;
+
                 using (WSCEntities db = new WSCEntities())
                 {
                     NotificationEngine notification = new NotificationEngine();
@@ -211,9 +237,23 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                         {
                             delivery.DriverHereDateTime = DateTime.Now;
                             delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
-                            
+
                             Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
-                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+
+                            var MSISDN = db.Booked_Numbers.Where(x => x.RegId == UserDetails.ID).FirstOrDefault().BookedNumber;
+
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    brand = NotificationBrandVirgin;
+
+                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    brand = NotificationBrandFriendi;
+                            }
+
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived", brand).GetAwaiter().GetResult();
                         }
                         if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                         {
@@ -231,7 +271,22 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                             delivery.ClosedDateTime = DateTime.Now;
                             delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
                             Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
-                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+
+
+                            var MSISDN = db.Booked_Numbers.Where(x => x.RegId == UserDetails.ID).FirstOrDefault().BookedNumber;
+
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    brand = NotificationBrandVirgin;
+
+                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    brand = NotificationBrandFriendi;
+                            }
+
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver", brand).GetAwaiter().GetResult();
                             if (!string.IsNullOrEmpty(DriverCancelationReason))
                             {
                                 delivery.DriverCancelationReason = DriverCancelationReason;
@@ -247,8 +302,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             }
             catch (Exception ex)
             {
-                 LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1}", "UpdateDeliveryRequestInCheckStatus", id));
-                 return false;
+                LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1}", "UpdateDeliveryRequestInCheckStatus", id));
+                return false;
             }
         }
 

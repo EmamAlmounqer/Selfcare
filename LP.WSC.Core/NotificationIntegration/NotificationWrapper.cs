@@ -12,7 +12,8 @@ using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using LP.WSC.Core.NotificationContract;
 using RestSharp;
-
+using LP.WSC.Core.SessionsManagement;
+using System.Runtime.InteropServices;
 namespace LP.WSC.Core.NotificationIntegration
 {
     public class NotificationWrapper
@@ -24,10 +25,13 @@ namespace LP.WSC.Core.NotificationIntegration
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
         public string ToParentApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["ToParentApiNameUrl"];
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
-        
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
+        private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
 
-        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
+        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest, string brand = "")
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -39,17 +43,25 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
+
                         log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
@@ -59,7 +71,6 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             var result = response2.Content.ReadAsStringAsync();
                             result.Wait();
-
                             log.Response = new JavaScriptSerializer().Serialize(result?.Result);
                             NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
                             if (Result.Code == "0")
@@ -83,8 +94,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return false;
                         }
-
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -101,12 +110,8 @@ namespace LP.WSC.Core.NotificationIntegration
                     db.SaveChanges();
                     return false;
                 }
-
             }
-
-
         }
-
         //public bool ChangeEmail(string oldEmail, string NewEmail, bool WaitResponse)
         //{
         //    using (WSCEntities db = new WSCEntities())
@@ -117,11 +122,9 @@ namespace LP.WSC.Core.NotificationIntegration
         //            oldEmail = oldEmail,
         //            WaitResponse = WaitResponse
         //        };
-
         //        CustomerPreferencesLogs log = new CustomerPreferencesLogs();
         //        log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
         //        log.datetime = DateTime.Now;
-
         //        try
         //        {
         //            using (var client = new HttpClient())
@@ -129,11 +132,8 @@ namespace LP.WSC.Core.NotificationIntegration
         //                client.BaseAddress = new Uri(NotificationURL);
         //                client.DefaultRequestHeaders.Accept.Clear();
         //                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
         //                PostEventData __PostEventData = new PostEventData();
-
         //                var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldEmail={0}&newEmail={1}&WaitResponse={2}", oldEmail, NewEmail, WaitResponse), __PostEventData);
-
         //                var response2 = response.GetAwaiter().GetResult();
         //                if (response2.IsSuccessStatusCode)
         //                {
@@ -162,7 +162,6 @@ namespace LP.WSC.Core.NotificationIntegration
         //                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
         //                    return false;
         //                }
-
         //            }
         //        }
         //        catch (HttpRequestException e)
@@ -175,13 +174,9 @@ namespace LP.WSC.Core.NotificationIntegration
         //            log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
         //            return false;
         //        }
-
         //    }
-
-
         //}
-
-        public bool ChangeNumber(string Oldmsisdn, string newmsisdn, bool WaitResponse)
+        public bool ChangeNumber(string Oldmsisdn, string newmsisdn, bool WaitResponse, string brand = "")
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -195,20 +190,23 @@ namespace LP.WSC.Core.NotificationIntegration
                 log.Request = new JavaScriptSerializer().Serialize(objChangeNumberRequest);
                 log.datetime = DateTime.Now;
                 log.AIPName = "ChangeNumber";
-
                 try
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         PostEventData __PostEventData = new PostEventData();
                         var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?Oldmsisdn={0}&newmsisdn={1}&WaitResponse={2}", Oldmsisdn, newmsisdn, WaitResponse), __PostEventData);
-
-
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
                         {
@@ -237,7 +235,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangeNumberRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return false;
                         }
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -250,13 +247,9 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-
             }
-
-
         }
-
-        public bool ChangeEmail(NotificationContract.ChangEmailRequest changEmailRequest)
+        public bool ChangeEmail(NotificationContract.ChangEmailRequest changEmailRequest, string brand = "")
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -266,38 +259,35 @@ namespace LP.WSC.Core.NotificationIntegration
                     oldEmail = changEmailRequest.oldEmail,
                     WaitResponse = changEmailRequest.WaitResponse
                 };
-
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
                 log.datetime = DateTime.Now;
                 log.AIPName = "ChangeEmail";
-
                 try
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
                         //PostEventData __PostEventData = new PostEventData();
-
                         //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
-
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", RestSharp.Method.POST);
+                        request1.AddParameter(NotificationBrandKey, brand, ParameterType.RequestBody);
+                        request1.AddParameter(NotificationSystemKey, NotificationSystem, ParameterType.RequestBody);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
                         request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
                         request1.AddParameter("newEmail", objChangEmailRequest.NewEmail, ParameterType.QueryString);
                         request1.AddParameter("WaitResponse", true, ParameterType.QueryString);
-
                         response1 = client1.Execute(request1);
-
-
-
-
                         //var response2 = response1.GetAwaiter().GetResult();
                         if (response1.IsSuccessful)
                         {
@@ -326,7 +316,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
                             return false;
                         }
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -339,15 +328,16 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-
             }
         }
-
-        public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false, string brand = "")
         {
-
-        
-
+            if (string.IsNullOrEmpty(brand))
+            {
+                if (!string.IsNullOrEmpty("Virgin-Brand"))
+                    brand = HttpClientContext.Get("Virgin-Brand");
+                else brand = NotificationBrandVirgin;
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 NotificationContract.MergeAccountRequest objMergeAccountRequest = new NotificationContract.MergeAccountRequest()
@@ -362,35 +352,33 @@ namespace LP.WSC.Core.NotificationIntegration
                 log.Request = new JavaScriptSerializer().Serialize(objMergeAccountRequest);
                 log.datetime = DateTime.Now;
                 log.AIPName = "MergeAccount";
-
                 try
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
                         //PostEventData __PostEventData = new PostEventData();
-
                         //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
-
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", RestSharp.Method.POST);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
                         request1.AddParameter("ParentEmail", ParentEmail, ParameterType.QueryString);
                         request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
                         request1.AddParameter("IsParent", IsParent, ParameterType.QueryString);
                         request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
-
                         response1 = client1.Execute(request1);
-
-
-
-
                         //var response2 = response1.GetAwaiter().GetResult();
                         if (response1.IsSuccessful)
                         {
@@ -419,7 +407,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
                             return false;
                         }
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -432,15 +419,16 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-
             }
         }
-
-        public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false, string brand = "")
         {
-
-          
-
+            if (string.IsNullOrEmpty(brand))
+            {
+                if (!string.IsNullOrEmpty("Virgin-Brand"))
+                    brand = HttpClientContext.Get("Virgin-Brand");
+                else brand = NotificationBrandVirgin;
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 NotificationContract.SplitAccountRequest objSplitAccountRequest = new NotificationContract.SplitAccountRequest()
@@ -455,35 +443,33 @@ namespace LP.WSC.Core.NotificationIntegration
                 log.Request = new JavaScriptSerializer().Serialize(objSplitAccountRequest);
                 log.datetime = DateTime.Now;
                 log.AIPName = "SplitAccount";
-
                 try
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
                         //PostEventData __PostEventData = new PostEventData();
-
                         //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
-
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", RestSharp.Method.POST);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
                         request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
                         request1.AddParameter("newEmail", newEmail, ParameterType.QueryString);
                         request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
                         request1.AddParameter("IsParent", IsParent, ParameterType.QueryString);
                         request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
-
                         response1 = client1.Execute(request1);
-
-
-
-
                         //var response2 = response1.GetAwaiter().GetResult();
                         if (response1.IsSuccessful)
                         {
@@ -512,7 +498,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
                             return false;
                         }
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -525,15 +510,16 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-
             }
         }
-
-        public bool ToParent(string email, string msisdn, bool WaitResponse = false)
+        public bool ToParent(string email, string msisdn, bool WaitResponse = false, string brand = "")
         {
-
-           
-
+            if (string.IsNullOrEmpty(brand))
+            {
+                if (!string.IsNullOrEmpty("Virgin-Brand"))
+                    brand = HttpClientContext.Get("Virgin-Brand");
+                else brand = NotificationBrandVirgin;
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 NotificationContract.ToParentRequest objToParentRequestRequest = new NotificationContract.ToParentRequest()
@@ -546,33 +532,32 @@ namespace LP.WSC.Core.NotificationIntegration
                 log.Request = new JavaScriptSerializer().Serialize(objToParentRequestRequest);
                 log.datetime = DateTime.Now;
                 log.AIPName = "ToParent";
-
                 try
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
+
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
                         //PostEventData __PostEventData = new PostEventData();
-
                         //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
-
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
                         RestRequest request1 = new RestRequest(ToParentApiNameUrl, RestSharp.Method.POST);
+                        request1.AddHeader(NotificationBrandKey, brand);
+                        request1.AddHeader(NotificationSystemKey, NotificationSystem);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
                         request1.AddParameter("email", email, ParameterType.QueryString);
                         request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
                         request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
-
                         response1 = client1.Execute(request1);
-
-
-
-
                         //var response2 = response1.GetAwaiter().GetResult();
                         if (response1.IsSuccessful)
                         {
@@ -601,7 +586,6 @@ namespace LP.WSC.Core.NotificationIntegration
                             LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
                             return false;
                         }
-
                     }
                 }
                 catch (HttpRequestException e)
@@ -614,13 +598,7 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-
             }
         }
-
-
     }
-
-
-
 }

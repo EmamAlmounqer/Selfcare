@@ -16,6 +16,7 @@ using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
 using LP.WSC.Core.NotificationIntegration;
 using System.Text;
+using System.Configuration;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -27,13 +28,16 @@ namespace LP.WSC.Core.SessionsManagement
         public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
         public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb";
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb,SendActivationOTP";
 
-        
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-       
+
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+        private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -600,27 +604,32 @@ namespace LP.WSC.Core.SessionsManagement
                         }
                     }
 
+                    string Brand = "virgin";
+                    if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                    {
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+                    }
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "")
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                         {
-                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
+                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, Brand).GetAwaiter().GetResult();
                             postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand));
                         }
                         else
                         {
-                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand));
                         }
                     }
                 }
             }
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", string Brand = "", int systemCallerId = 1)
         {
-
+            if (string.IsNullOrEmpty(Brand)) { Brand = NotificationBrandVirgin; }
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -663,6 +672,10 @@ namespace LP.WSC.Core.SessionsManagement
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+      
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
+
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         //response.EnsureSuccessStatusCode();

@@ -29,6 +29,7 @@ using System.Linq.Expressions;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Mail;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.Text;
@@ -73,7 +74,11 @@ namespace LP.WSC.Core.Utilites
         public static string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
         private static string NumPrefix = ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
 
+        private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
+        private static string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -90,6 +95,8 @@ namespace LP.WSC.Core.Utilites
         private string SubjectEnglish = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_EN");
         private static int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
         private static int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
+
+
         //private string UPCOMING = DeliveryCommunicator.del CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         #endregion =============== Members ================
 
@@ -3065,7 +3072,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
-        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null, string lang = null)
+        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null, string lang = null, string brand = "")
         {
             NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
 
@@ -3102,12 +3109,12 @@ namespace LP.WSC.Core.Utilites
                     {
                         UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
                     }
-                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj));
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj , brand));
                     return true;
                 }
                 else
                 {
-                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }));
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }, brand));
                     return true;
                 }
             }
@@ -3275,6 +3282,12 @@ namespace LP.WSC.Core.Utilites
 
         public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
+            string Brand = string.Empty;
+            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+            {
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            }
+            else Brand = NotificationBrandVirgin;
 
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
@@ -3306,6 +3319,8 @@ namespace LP.WSC.Core.Utilites
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

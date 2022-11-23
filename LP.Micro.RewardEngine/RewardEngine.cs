@@ -80,15 +80,8 @@ namespace LP.Micro.RewardEngine
                 RewardList = ModifyRewardChances(rewardChancesList);
                 //----------------------------------------------------
 
-                //RewardList = rewardChancesList.Select(x => new RewardItem()
-                //{
-                //    ChanceID = x.Id,
-                //    RewardID = x.RewardID,
-                //    Chance = x.RewardAccuracy.Value,
-                //    Name = x.RewardSlice.Name
-                //}).ToList();
-
-                var RewardChances = GetRewardChanceRange(RewardList);
+                var RewardListWithChancesGreaterThanZero = RewardList.Where(x=>x.Chance > 0).ToList();
+                var RewardChances = GetRewardChanceRange(RewardListWithChancesGreaterThanZero);
                 LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
 
                 returnParam.SuggestedSliceId = reward.SliceId;
@@ -291,13 +284,16 @@ namespace LP.Micro.RewardEngine
             }
 
             decimal Total = DataCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
-
-            decimal DataPercentage = (DataCounter / Total) * 100;
-            decimal CallsPercentage = (CallsCounter / Total) * 100;
-            decimal CreditPercentage = (CreditCounter / Total) * 100;
-            decimal RewardPercentage = (RewardCounter / Total) * 100;
-            decimal JackpotPercentage = (JackpotCounter / Total) * 100;
-
+            decimal DataPercentage = 0, CallsPercentage = 0, CreditPercentage = 0, RewardPercentage = 0, JackpotPercentage = 0;
+           
+            if (Total > 0)
+            {
+                DataPercentage = (DataCounter / Total) * 100;
+                CallsPercentage = (CallsCounter / Total) * 100;
+                CreditPercentage = (CreditCounter / Total) * 100;
+                RewardPercentage = (RewardCounter / Total) * 100;
+                JackpotPercentage = (JackpotCounter / Total) * 100;
+            }
 
             DataPercentage = Math.Round(DataPercentage, 0, MidpointRounding.ToEven);
             CallsPercentage = Math.Round(CallsPercentage, 0, MidpointRounding.ToEven);
