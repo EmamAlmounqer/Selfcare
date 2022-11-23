@@ -14,7 +14,7 @@
     <RootNamespace>DeliveryService</RootNamespace>
     <AssemblyName>DeliveryService</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>44374</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -172,6 +172,10 @@
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -365,7 +369,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>64331</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/DeliveryService/</IISUrl>
+          <IISUrl>http://localhost/DeliveryService</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
           <IISAppRootUrl>http://localhost/DeliveryService/</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

@@ -57,6 +57,7 @@ namespace LP.WSC.Core.NotificationIntegration
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
+
                         log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
@@ -352,6 +353,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -437,6 +444,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -520,6 +533,13 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (string.IsNullOrEmpty(brand))
+                        {
+                            if (!string.IsNullOrEmpty("Virgin-Brand"))
+                                brand = HttpClientContext.Get("Virgin-Brand");
+                            else brand = NotificationBrandVirgin;
+                        }
+
                         //client.BaseAddress = new Uri(NotificationURL);
                         //client.DefaultRequestHeaders.Accept.Clear();
                         //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

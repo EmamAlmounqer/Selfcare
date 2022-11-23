@@ -29,6 +29,7 @@ using System.Linq.Expressions;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Mail;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.Text;
@@ -92,6 +93,8 @@ namespace LP.WSC.Core.Utilites
         private string SubjectEnglish = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_EN");
         private static int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
         private static int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
+
+
         //private string UPCOMING = DeliveryCommunicator.del CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         #endregion =============== Members ================
 

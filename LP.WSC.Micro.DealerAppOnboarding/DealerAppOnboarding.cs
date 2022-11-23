@@ -71,6 +71,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         APIResponse APIResultResponse = null;
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"];
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"];
         public OnboardingDetailsResponse GetOnboardingDetails(string Email, out int responseCode)
         {
             OnboardingDetailsResponse OnboardingDetailsResponseobj = new OnboardingDetailsResponse();
@@ -2759,6 +2764,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
         private void Commit(Booked_Numbers booked_numbers, int RegId, WSCEntities db, out string MSISDN)
         {
+
+            string subscriptionType, brand = string.Empty;
+
             List<LP.WSC.Core.POPlanServices.Service> AvailableService = null;
             VanityLevels vanitylevels = new VanityLevels();
             vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == booked_numbers.VanityLevelId);
@@ -2952,9 +2960,19 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     paramFamily.Add(new EventParam { Name = "lang", Value = Language });
 
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(booked_numbers.BookedNumber, out subscriptionType);
+
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            brand = NotificationBrandVirgin;
+
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            brand = NotificationBrandFriendi;
+                    }
 
                     NotificationEngine notification = new NotificationEngine();
-                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child", brand).GetAwaiter().GetResult();
                 };
 
             }
