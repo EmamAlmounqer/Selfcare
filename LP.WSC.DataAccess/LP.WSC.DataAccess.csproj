@@ -822,6 +822,9 @@
     <Compile Include="SubscripthionPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
     </Compile>
@@ -944,6 +947,12 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCSessionData.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSessionData_Backup.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSession_Backup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="_DWHStagingData.Context.cs">

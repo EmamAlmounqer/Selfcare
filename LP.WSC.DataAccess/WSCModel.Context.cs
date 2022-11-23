@@ -196,7 +196,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SaveCustomerSelection> SaveCustomerSelection { get; set; }
         public virtual DbSet<SCChannels> SCChannels { get; set; }
         public virtual DbSet<ScheduleHistory> ScheduleHistory { get; set; }
-        public virtual DbSet<SCMethods> SCMethods { get; set; }
         public virtual DbSet<SCModules> SCModules { get; set; }
         public virtual DbSet<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         public virtual DbSet<ServiceDeliveredLog> ServiceDeliveredLog { get; set; }
@@ -255,5 +254,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
         public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
         public virtual DbSet<PromoCode> PromoCode { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<WSCSession_Backup> WSCSession_Backup { get; set; }
+        public virtual DbSet<WSCSessionData_Backup> WSCSessionData_Backup { get; set; }
+        public virtual DbSet<SCMethods> SCMethods { get; set; }
     }
 }

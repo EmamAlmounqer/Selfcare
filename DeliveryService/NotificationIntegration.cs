@@ -20,6 +20,9 @@ namespace DeliveryService
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
         private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
 
+        private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
+
         public void CallNotification(string operationName,string uniqueDeviceId, string brand = "")
         {
             PostEventData postEventData = new PostEventData();
@@ -53,8 +56,8 @@ namespace DeliveryService
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
-                        client.DefaultRequestHeaders.Add("Tenant", string.IsNullOrEmpty(brand) ? NotificationBrandVirgin : brand);
-                        client.DefaultRequestHeaders.Add("System", NotificationSystem);
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, string.IsNullOrEmpty(brand) ? NotificationBrandVirgin : brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
 
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
