@@ -287,66 +287,70 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                                         //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
                                         Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
-                                        if (paidNumber != null)
+                                        if (paidNumber != null && !db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3 && x.BookingStatus == 1))
                                         {
-                                            //if (paidNumber.IsMNP)
-                                            //{
-                                            string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                                            var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-
-                                            Dictionary<string, string> dict = new Dictionary<string, string>();
-                                            foreach (var item in prefixesList)
+                                            var paidplan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
+                                            if (paidplan != null && !db.Booked_Numbers.Any(x => x.ID == paidplan.BookedNumberId && x.ReservationStatus == 3))
                                             {
-                                                dict.Add(item[0], item[1]);
+                                                //if (paidNumber.IsMNP)
+                                                //{
+                                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                foreach (var item in prefixesList)
+                                                {
+                                                    dict.Add(item[0], item[1]);
+                                                }
+
+                                                string MSISDNWithoutCountry = MNPBookedNumber.BookedNumber;
+
+                                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                {
+                                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                }
+
+                                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MNPBookedNumber.BookedNumber[3].ToString()]);
+                                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                                if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                    accountVerification.CurrentBalance = 0.0;
+
+                                                if ((decimal)accountVerification.CurrentBalance == 0)
+                                                {
+                                                    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+                                                    MNPBookedNumber.CRMAccountID = paidNumber.CRMAccountID;
+
+                                                    VanityLevels vanitylevels = new VanityLevels();
+                                                    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                    string commitPeriod = "";
+                                                    commitPeriod = vanitylevels.CommitPeriod;
+                                                    MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                                    if (UserRegistration.ProductCode != null && UserRegistration.ProductCode != paidNumber.ProductCode)
+                                                        UserRegistration.ProductCode = paidNumber.ProductCode;
+
+                                                }
+                                                //}
+                                                //else
+                                                //{
+                                                //    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                                //    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                                                //    VanityLevels vanitylevels = new VanityLevels();
+                                                //    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
+                                                //    string commitPeriod = "";
+                                                //    commitPeriod = vanitylevels.CommitPeriod;
+                                                //    MNPBookedNumber.CommitReservationTime = DateTime.Now;
+                                                //    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                                //    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                                //    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
+                                                //}
                                             }
-
-                                            string MSISDNWithoutCountry = MNPBookedNumber.BookedNumber;
-
-                                            if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
-                                            {
-                                                MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                            }
-
-                                            List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                            var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MNPBookedNumber.BookedNumber[3].ToString()]);
-                                            eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-
-                                            if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                accountVerification.CurrentBalance = 0.0;
-
-                                            if ((decimal)accountVerification.CurrentBalance == 0)
-                                            {
-                                                MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
-                                                MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
-                                                MNPBookedNumber.CRMAccountID = paidNumber.CRMAccountID;
-
-                                                VanityLevels vanitylevels = new VanityLevels();
-                                                vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
-                                                string commitPeriod = "";
-                                                commitPeriod = vanitylevels.CommitPeriod;
-                                                MNPBookedNumber.CommitReservationTime = DateTime.Now;
-                                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                                                MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
-                                                MNPBookedNumber.ProductCode = paidNumber.ProductCode;
-                                                if (UserRegistration.ProductCode != null && UserRegistration.ProductCode != paidNumber.ProductCode)
-                                                    UserRegistration.ProductCode = paidNumber.ProductCode;
-
-                                            }
-                                            //}
-                                            //else
-                                            //{
-                                            //    MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
-                                            //    MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
-
-                                            //    VanityLevels vanitylevels = new VanityLevels();
-                                            //    vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == MNPBookedNumber.VanityLevelId);
-                                            //    string commitPeriod = "";
-                                            //    commitPeriod = vanitylevels.CommitPeriod;
-                                            //    MNPBookedNumber.CommitReservationTime = DateTime.Now;
-                                            //    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                                            //    MNPBookedNumber.BookingExpiryDate = commitexpiryDate;
-                                            //    MNPBookedNumber.ProductCode = paidNumber.ProductCode;
-                                            //}
                                         }
                                         //-------------------------------------------------------------------------------------------------------------------
                                         db.Booked_Numbers.Add(MNPBookedNumber);
@@ -361,12 +365,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
                                             db.Access.Add(MNPAccessDetails);
                                             CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == UserRegistration.ID);
-                                            if (pendingCustomer != null &&  (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                            if (pendingCustomer != null && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                             {
                                                 pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
                                                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
-                                                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == pendingCustomer.SubRegId );
+                                                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == pendingCustomer.SubRegId);
                                                 if (Customeroffer != null && Customeroffer.Count > 0)
                                                 {
                                                     Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
@@ -377,7 +381,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     SimDetails.BookedNumberID = MNPBookedNumber.ID;
                                                     db.SaveChanges();
                                                 }
-                                                if(UserPlan!=null)
+                                                if (UserPlan != null)
                                                 {
                                                     UserPlan.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserPlan.ProductCode;

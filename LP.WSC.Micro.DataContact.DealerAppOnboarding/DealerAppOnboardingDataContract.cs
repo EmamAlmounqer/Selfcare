@@ -565,7 +565,13 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [DataMember]
         public bool HasLostSIM { get; set; }
         [DataMember]
-        public int PaymentId { get; set; }
+        public int PaymentId { get; set; } 
+        
+        [DataMember]
+        public double MNPOutStanding { get; set; }    
+        
+        [DataMember]
+        public string MNPContactNumber { get; set; }
     }
 
 
