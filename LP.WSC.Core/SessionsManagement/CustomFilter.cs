@@ -604,7 +604,7 @@ namespace LP.WSC.Core.SessionsManagement
                         }
                     }
 
-                    string Brand = "virgin";
+                    string Brand = NotificationBrandVirgin;
                     if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
                     {
                         Brand = HttpClientContext.Get("Virgin-Brand");
