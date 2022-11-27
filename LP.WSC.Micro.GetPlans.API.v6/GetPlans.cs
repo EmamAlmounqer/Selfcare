@@ -2739,7 +2739,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             else
                             {
-                                Services.PriceDetails = AvailableService.FirstOrDefault().PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                Services.PriceDetails = AvailableService.FirstOrDefault(x => x.ChargingType != eServiceChargingType.Promotion).PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             }
                             if (Service.PackCode != null /*&& PredefinedPlanService != null && PredefinedPlanService.Count > 0*/)
                             {

@@ -432,7 +432,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     foreach (AvailableEventsLookUps Event in availableEventsLookUps)
                     {
-                        if (Event.Type == "FreePlan'")
+                        if (Event.Type == "FreePlan")
                         {
 
 

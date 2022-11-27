@@ -225,6 +225,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="plugincode" Type="varchar" MaxLength="50" />
           <Property Name="Type" Type="varchar" MaxLength="10" />
           <Property Name="EventName" Type="varchar" MaxLength="50" />
+          <Property Name="MediaType" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
@@ -6462,6 +6463,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MediaType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
@@ -11114,6 +11116,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="AvailableEventsLookUps">
             <EntityTypeMapping TypeName="WSCModel.AvailableEventsLookUps">
               <MappingFragment StoreEntitySet="AvailableEventsLookUps">
+                <ScalarProperty Name="MediaType" ColumnName="MediaType" />
                 <ScalarProperty Name="EventName" ColumnName="EventName" />
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="plugincode" ColumnName="plugincode" />

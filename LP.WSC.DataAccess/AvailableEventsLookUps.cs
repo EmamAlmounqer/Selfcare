@@ -19,5 +19,6 @@ namespace LP.WSC.DataAccess
         public string plugincode { get; set; }
         public string Type { get; set; }
         public string EventName { get; set; }
+        public string MediaType { get; set; }
     }
 }
