@@ -167,16 +167,16 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             ToDate = ToDate.AddDays(1);
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
-            //if (ToDate < UserActivationDateTime)
-            //{
+            if (ToDate < UserActivationDateTime)
+            {
 
-            //    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            //    return Response;
-            //}
-            //if (FromDate < UserActivationDateTime)
-            //{
-            //    FromDate = UserActivationDateTime;
-            //}
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            if (FromDate < UserActivationDateTime)
+            {
+                FromDate = UserActivationDateTime;
+            }
 
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
@@ -607,13 +607,16 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             }
                             serviceDetails = new Service();
                             serviceDetails = AvailableServices.FirstOrDefault(x => x.Id == plan.Id);
-                            transaction.StandalonePack.ID = serviceDetails.Id.ToString();
-                            transaction.StandalonePack.PackageType = serviceDetails.ServiceType.ToString().Replace("_", "-"); ;
-                            transaction.StandalonePack.Price = serviceDetails.CostVATExc;
-                            transaction.StandalonePack.ValidityInDays = serviceDetails.DurationInDays;
+                            if (serviceDetails != null)
+                            {
+                                transaction.StandalonePack.ID = serviceDetails.Id.ToString();
+                                transaction.StandalonePack.PackageType = serviceDetails.ServiceType.ToString().Replace("_", "-"); ;
+                                transaction.StandalonePack.Price = serviceDetails.CostVATExc;
+                                transaction.StandalonePack.ValidityInDays = serviceDetails.DurationInDays;
 
-                            transaction.StandalonePack.ChargingType = serviceDetails.ChargingType.ToString();
-                            transaction.StandalonePack.packCode = "Single" + "_" + serviceDetails.Id;
+                                transaction.StandalonePack.ChargingType = serviceDetails.ChargingType.ToString();
+                                transaction.StandalonePack.packCode = "Single" + "_" + serviceDetails.Id;
+                            }
                         }
                         else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
                         {

@@ -112,14 +112,17 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                     using (POPlanServices client = new POPlanServices())
                     {
-                        string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
-                        ResultCode Result;
-                        List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
-
-                        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                        if (Response.SimCards.Count > 0)
                         {
-                            if (packagePriceList.Count() > 0)
-                                Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+                            string prodCode = (Response.SimCards.FirstOrDefault().SavedPlans.Any() ? Response.SimCards.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode : "1");
+                            ResultCode Result;
+                            List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), true, out Result);
+
+                            if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                            {
+                                if (packagePriceList.Count() > 0)
+                                    Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+                            }
                         }
                     }
                     if (Response.SimCards != null && Response.SimCards.Count() > 0)
