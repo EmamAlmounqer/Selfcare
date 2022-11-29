@@ -112,11 +112,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                                 verificationResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
                                 return verificationResult;
 
-                               
+
                         }
 
 
-                       
+
 
                         //dynamic messages
                         verificationResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 #region --------- Save Credit-Transfer and Generate verficationCode ----------
                 using (WSCEntities db = new WSCEntities())
                 {
-                   
+
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
                     if (ExistVerification != null)
                         verficationCode = ExistVerification.Code;
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             }
 
             verificationResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            
+
             return verificationResult;
         }
 
@@ -280,14 +280,15 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                    if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && verficationTbl.Code == TestEnviromentRegisterationOTP))
+                    if (verficationTbl == null && !(AllowTestEnviromentRegisterationOTP && request.VerificationCode == TestEnviromentRegisterationOTP))
                     {
                         transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return transferResult;
                     }
                     else
                     {
-                        verficationTbl.Status = 0;
+                        if (verficationTbl != null)
+                            verficationTbl.Status = 0;
                         db.SaveChanges();
                     }
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
@@ -307,7 +308,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
                 }
             }
-            
+
             int AmountRiyal = Convert.ToInt32(request.Amount);
 
             //format the number of the transfer to
@@ -359,7 +360,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 }
             }
 
-           
+
             int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
             transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
             transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -368,7 +369,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
             parameterList = new List<EventParam>();
             parameterList.Add(new EventParam() { Name = "TransferAmount", Value = request.Amount.ToString() });
-            parameterList.Add(new EventParam() { Name = "MSISDN", Value = currentCustomerMSISDN }); 
+            parameterList.Add(new EventParam() { Name = "MSISDN", Value = currentCustomerMSISDN });
 
 
 
