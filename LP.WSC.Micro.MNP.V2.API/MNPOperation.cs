@@ -354,6 +354,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         }
                                         //-------------------------------------------------------------------------------------------------------------------
                                         db.Booked_Numbers.Add(MNPBookedNumber);
+                                        db.SaveChanges();
                                         if (process == "family_new_email_onboarding")
                                         {
                                             Access MNPAccessDetails = new Access

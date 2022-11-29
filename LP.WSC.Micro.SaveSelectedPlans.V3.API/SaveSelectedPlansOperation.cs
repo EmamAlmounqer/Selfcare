@@ -180,8 +180,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = 0;
-                //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
-                planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
+                    planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                 // we need to add flge to return the price in ksa and not kwat Afer the payment 
 
                 Response.TotalAmountVatExcluded = 0;
