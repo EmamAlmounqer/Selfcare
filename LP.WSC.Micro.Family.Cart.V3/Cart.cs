@@ -49,6 +49,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 POPlanServices POClient = new POPlanServices();
                                 var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                                 productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == ProductsCategory.ToLower());
                             }
                             else
                             {
@@ -72,6 +73,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             POPlanServices POClient = new POPlanServices();
                             var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                             productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == ProductsCategory.ToLower());
                         }
                         else
                         {

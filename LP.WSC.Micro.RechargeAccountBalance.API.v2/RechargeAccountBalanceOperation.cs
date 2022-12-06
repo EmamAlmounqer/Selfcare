@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
         public booleanResult RechargeBalance(string MSISDN, decimal amount, int PaymentMethodId)
         {
+
+            var paymentgateway = new PaymentGateWayAPIs();
+            var stat = paymentgateway.CheckPaymentStatus(83138);
             booleanResult result = new booleanResult();
             int responseCode;
             RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
@@ -768,6 +771,78 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return result;
             }
+        }
+
+        public PaymentOneTimeResults KnetOnlineOneOff(decimal amount, string MSISDN)
+        {
+            PaymentOneTimeResults result = new PaymentOneTimeResults();
+            int responseCode;
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
+
+            string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
+
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            List<string> strList = WhiteListNumber.Split(',').ToList();
+            if (strList != null)
+            {
+                string items = strList.Find(item => item == MSISDN);
+                if (items == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                    {
+                        MSISDN = TestPhoneNumber;
+                    }
+                }
+            }
+
+         
+
+            result = RechargeAccountBalanceobj.KnetOnlineOneOff(amount, MSISDN, out responseCode);
+
+            if (responseCode == 0)
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (responseCode == 1)
+                result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == 6)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -7)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == 16)
+                result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            else if (responseCode == 17)
+                result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+            else if (responseCode == 25)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+            }
+            else if (responseCode == 26)
+                result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+            else if (responseCode == 27)
+                result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+            else if (responseCode == 28)
+                result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+            else if (responseCode == 29)
+                result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+            else if (responseCode == 30)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == 31)
+                result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+            else if (responseCode == 32)
+                result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+            else
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            //}
+            //else
+            //{
+            //    result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return result;
+            //}
+            return result;
+
         }
 
     }

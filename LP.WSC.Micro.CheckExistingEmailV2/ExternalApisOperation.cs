@@ -230,8 +230,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                                          NumberOfUses = a.MaxNumberOfUses,
                                          PluginCode = a.PluginCode,
                                          PluginID = a.PromoID,
-                                         StatusID = a.Status,
-                                         ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0
+                                         StatusID = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == 0 ? 1 : usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == a.MaxNumberOfUses ? 3 : 2,
+                                         ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0,
                                      }).ToList();
                 result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
             }
@@ -2031,7 +2031,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         oUserIdentity.Gender = UserIdentity.Gender;
                         oUserIdentity.PACINumber = UserIdentity.PACINumber;
                         oUserIdentity.ContactNumber = UserIdentity.ContactNumber;
-                        oUserIdentity.Provider = UserIdentity.Provider??0;
+                        oUserIdentity.Provider = UserIdentity.Provider ?? 0;
                         oUserIdentity.Channel = UserIdentity.Channel;
 
                         var oIdentityAddresses = db.IdentityAddresses.FirstOrDefault(x => x.UserIdentityID == oUserIdentity.ID);

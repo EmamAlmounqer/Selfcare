@@ -6655,7 +6655,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
+                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         if (usercard != null)
                         {
                             var paymentgateway = new PaymentGateWayAPIs();

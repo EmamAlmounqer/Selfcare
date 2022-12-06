@@ -726,6 +726,28 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             }
         }
 
+        public PaymentTransaction CheckPaymentStatus(int paymentTransactionID)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.CheckPaymentStatus(paymentTransactionID);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UpdatePaymentStatus, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentTransaction();
+            }
+        }
+
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
             try

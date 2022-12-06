@@ -3724,6 +3724,8 @@ namespace LP.WSC.Core.Utilites
         InitialMNP = 10,
         [EnumMember]
         LostSIM = 11,
+        [EnumMember]
+        CommitNChange = 12
     }
 
     public enum SubscriptionStatus

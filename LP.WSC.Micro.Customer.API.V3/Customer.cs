@@ -261,6 +261,14 @@ namespace LP.WSC.Micro.Customer.API
             {
                 StatusResult = (int)NumberBookingStatus.InitialNChange;
             }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+            {
+                StatusResult = (int)NumberBookingStatus.InitialNChange;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.commitToChangeNumber)
+            {
+                StatusResult = (int)NumberBookingStatus.CommitNChange;
+            }
             if (booked_numbers.BookingStatus == 1)
             {
                 StatusResult = (int)NumberBookingStatus.Activated;
