@@ -20,21 +20,26 @@ namespace VMKSAWSCWindowsHost
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
 
+        private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private static string NotificationBrandVirgin = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
-        public void CallNotification(string operationName, string uniqueDeviceId)
+        private static string NotificationBrandKey = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private static string NotificationSystemKey = System.Configuration.ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
+
+        public void CallNotification(string operationName, string uniqueDeviceId, string Brand = "")
         {
             PostEventData postEventData = new PostEventData();
             Task.Run(async () =>
-             await CallNotification(operationName, postEventData, uniqueDeviceId));
+             await CallNotification(operationName, postEventData, uniqueDeviceId, "8",1, Brand));
         }
 
         public void Dispose()
         {
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "")
         {
-
+            if (string.IsNullOrEmpty(Brand)) Brand = NotificationBrandVirgin;
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -65,6 +70,8 @@ namespace VMKSAWSCWindowsHost
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

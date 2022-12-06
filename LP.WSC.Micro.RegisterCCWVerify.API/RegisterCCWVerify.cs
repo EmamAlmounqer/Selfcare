@@ -91,7 +91,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             bool SupportRecurringPayment = false;
             int regId = Convert.ToInt32(regid);
             string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
-            string ChannelID = /*System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/(string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string ChannelID = /*System.ServiceModel.1.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/(string)HttpClientContext.Get("ChannelID") ?? "Web";
             customerName = HttpUtility.UrlDecode(customerName);
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())

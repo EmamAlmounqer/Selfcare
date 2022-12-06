@@ -28,7 +28,19 @@ namespace LP.WSC.Core.SessionsManagement
         public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
         public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger,MNPStatus";        
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger,MNPStatus";
+
+        private Dictionary<string, string> inputParameter;
+
+        private static string NotificationBrandFriendi = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+        private static string NotificationBrandVirgin = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+        private static List<string> _VirginlstDigitalSubsriptionTypes = System.Configuration.ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = System.Configuration.ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+        private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+        private string NotificationBrandKey = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
+        private string NotificationSystemKey = System.Configuration.ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
+
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;
@@ -40,6 +52,9 @@ namespace LP.WSC.Core.SessionsManagement
             PostEventData postEventData = new PostEventData();
             string ResponseCode = string.Empty;
             string uniqueDeviceId = string.Empty;
+            string Brand = string.Empty;
+            string MSISDN = string.Empty;
+
             try
             {
                 if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
@@ -173,15 +188,67 @@ namespace LP.WSC.Core.SessionsManagement
                              uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                          }
                      }
+
+                    if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                    {
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+                    }
+
+                    if (string.IsNullOrEmpty(Brand))
+                    {
+                        if (inputParameter != null)
+                        {
+                            if (inputParameter.Any(x => x.Key.ToLower() == "msisdn"))
+                            {
+                                MSISDN = inputParameter.FirstOrDefault(x => x.Key.ToLower() == "msisdn").Value;
+                            }
+                            if ((string.IsNullOrEmpty(MSISDN) && inputParameter.Any(x => x.Key.ToLower() == "email") && !string.IsNullOrEmpty(inputParameter.FirstOrDefault(x => x.Key.ToLower() == "email").Value)))
+                            {
+                                string email = inputParameter.FirstOrDefault(x => x.Key.ToLower() == "email").Value;
+                                using (WSCEntities db = new WSCEntities())
+                                {
+                                    Registration user = null;
+                                    if (!string.IsNullOrWhiteSpace(email))  user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == email);
+                                    if (user != null)
+                                    {
+                                        MSISDN = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.BookingStatus == 1 && x.ReservationStatus == (int)Utilites.ReservationType.commit).BookedNumber;
+                                    }
+                                }
+                            }
+
+                            if (!string.IsNullOrEmpty(MSISDN))
+                            {
+                                MSISDN = Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                                string NobillAccountNo = Utilites.CommonUtilites.GetNobillAccountNumber(MSISDN, out Brand);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        Brand = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        Brand = NotificationBrandVirgin;
+                                    }
+                                }
+                            }
+                            if (string.IsNullOrEmpty(Brand)) Brand = NotificationBrandVirgin;
+                        }
+                        else
+                        {
+                            Brand = NotificationBrandVirgin;
+                        }
+                    }
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                     {
-                        CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
+                        CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand).GetAwaiter().GetResult();
                         postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand));
                     }
                     else
                     {
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, 1, Brand));
                     }
                 }
             }
@@ -189,8 +256,11 @@ namespace LP.WSC.Core.SessionsManagement
 
         public object BeforeCall(string operationName, object[] inputs)
         {
+            inputParameter = new Dictionary<string, string>();
+
             for (int i = 0; i < inputParameterNames.Length; i++)
             {
+                inputParameter.Add(inputParameterNames[i], inputs[i] as string);
                 if (inputParameterNames[i].ToUpper() == "MSISDN" || inputParameterNames[i].ToUpper() == "LOGINID")
                 {
                     if (string.IsNullOrWhiteSpace((inputs[i] as string)))
@@ -202,6 +272,7 @@ namespace LP.WSC.Core.SessionsManagement
                     }
                 }
             }
+
 
             //if (WebOperationContext.Current.IncomingRequest.UriTemplateMatch != null)
             //{
@@ -373,7 +444,7 @@ namespace LP.WSC.Core.SessionsManagement
             return "127.0.0.1";
         }
 
-        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "")
         {
 
             var dateTime = DateTime.Now;
@@ -404,6 +475,8 @@ namespace LP.WSC.Core.SessionsManagement
                         var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl+"?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
 

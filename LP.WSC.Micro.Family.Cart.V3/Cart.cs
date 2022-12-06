@@ -66,7 +66,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         processDic.Add("OnBoardingSubflowName", UIProcess);
                         if (UIProcess.ToLower() == "family")
                         {
-                            string ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                            string ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
+                            if (oCustomerAgeRange != null)
+                               ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                             POPlanServices POClient = new POPlanServices();
                             var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                             productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());

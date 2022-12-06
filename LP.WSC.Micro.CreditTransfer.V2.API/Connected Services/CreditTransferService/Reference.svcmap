@@ -19,14 +19,14 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.49/credittransfer.digital/credittransferservice.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="CreditTransferService.disco" MetadataType="Disco" ID="230391b1-a22d-45a8-8bfa-d6a40f7336c8" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?disco" />
-    <MetadataFile FileName="CreditTransferService.xsd" MetadataType="Schema" ID="08e96e0e-43ad-4bd9-a281-06686a4811e6" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd2" />
-    <MetadataFile FileName="CreditTransferService.wsdl" MetadataType="Wsdl" ID="dd9ac0e6-90d4-4a55-9fdb-35e388cc3091" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?wsdl" />
-    <MetadataFile FileName="CreditTransferService1.xsd" MetadataType="Schema" ID="5a911a99-a89f-43ec-8b48-05c115425100" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd1" />
-    <MetadataFile FileName="CreditTransferService2.xsd" MetadataType="Schema" ID="e9065a1d-af32-4dea-a87e-ddac3e48cfb6" SourceId="1" SourceUrl="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CreditTransferService3.xsd" MetadataType="Schema" ID="f4a72c5e-5e29-46c7-983a-78067b34dacb" SourceId="1" SourceUrl="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CreditTransferService31.xsd" MetadataType="Schema" ID="a22b9517-2485-4308-8e62-a0a13426cbdf" SourceId="1" SourceUrl="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CreditTransferService1.wsdl" MetadataType="Wsdl" ID="0151c36c-79cb-4f5a-b4f8-b141c6f339da" SourceId="1" SourceUrl="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?wsdl" />
+    <MetadataFile FileName="CreditTransferService32.xsd" MetadataType="Schema" ID="7f3cb8e2-4356-4ef5-9e04-b463fce48655" SourceId="1" SourceUrl="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CreditTransferService1.disco" MetadataType="Disco" ID="8a20eaa9-b496-45d1-8e43-eb91c9b7364a" SourceId="1" SourceUrl="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
