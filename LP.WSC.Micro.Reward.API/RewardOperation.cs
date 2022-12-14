@@ -141,7 +141,7 @@ namespace LP.WSC.Micro.Reward.API.V1
             TimeSpan remainingTime = nextSpinTime.Subtract(now);
 
             if (now < nextSpinTime)
-                return Tuple.Create(true, remainingTime.ToString());
+                return Tuple.Create(false, remainingTime.ToString());
           
             return null;
         }
