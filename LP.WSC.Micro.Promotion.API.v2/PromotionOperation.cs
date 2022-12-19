@@ -435,7 +435,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     using (POPlanServices client = new POPlanServices())
                     {
                         currents = client.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
-                        serviceId = currents.CustomerServices.Select(x => x.CurrentServiceID).ToList();
+                        serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
                     }
                     foreach (AvailableEventsLookUps Event in availableEventsLookUps)
                     {

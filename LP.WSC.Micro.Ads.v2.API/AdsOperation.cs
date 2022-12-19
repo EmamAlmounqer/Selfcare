@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 using (POPlanServices POclient = new POPlanServices())
                 {
                     CurrentsServices = POclient.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
-                    serviceId = CurrentsServices.CustomerServices.Select(x => x.CurrentServiceID).ToList();
+                    serviceId = CurrentsServices.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
                 }
                 if (ads != null && ads.Count >= 1)
                 {
