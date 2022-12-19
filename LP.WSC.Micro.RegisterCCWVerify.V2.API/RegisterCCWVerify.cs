@@ -69,24 +69,30 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     }
 
                     Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingStatus == 1*/);
-                    Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regId && x.AccessTypeID == 1);
-                    if (BookedNumberDetails.RegId == regId || AccessDetails != null)
+                    if (BookedNumberDetails != null)
                     {
-                        Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1 && x.TypeID == 3);
-                        if (ThresholdDetails != null)
+                        Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regId && x.AccessTypeID == 1);
+                        if (BookedNumberDetails.RegId == regId || AccessDetails != null)
                         {
-                            PaymentMethodId = ThresholdDetails.CardId ?? 0;
-                            if (PaymentMethodId != 0) ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId)?.CreditID ?? 0;
-                            else ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1 && x.TypeID == 3);
+                            if (ThresholdDetails != null)
+                            {
+                                PaymentMethodId = ThresholdDetails.CardId ?? 0;
+                                if (PaymentMethodId != 0) ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId)?.CreditID ?? 0;
+                                else ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+
+                            }
+                            else
+                            {
+                                ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            }
 
                         }
                         else
                         {
-                            ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
+                            Results.PaymentMethods = new List<PaymentMethodCreditCard>();
                         }
-
                     }
-
                     else
                     {
                         Results.PaymentMethods = new List<PaymentMethodCreditCard>();
@@ -142,6 +148,38 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     Results.PaymentMethods = new List<PaymentMethodCreditCard>();
                 }
 
+                bool IsKWT = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKWT"] ?? "false");
+                bool AddKnetCardPayment = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AddKnetCardPayment"] ?? "false");
+
+                if (IsKWT && AddKnetCardPayment)
+                {
+                    var KnetCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.CreditID == 0);
+
+                    if (KnetCreditCard == null)
+                    {
+                        PaymentMethodCreditCard knetPayment = new PaymentMethodCreditCard();
+                        knetPayment.Id = 0;
+                        knetPayment.method = "KNET";
+                        knetPayment.info = "";
+                        knetPayment.CARDNO = "KNET";
+                        knetPayment.HolderName = "KNET";
+                        knetPayment.CardType = "KNET";
+                        knetPayment.IsDefaultForNonRecurring = false;
+                        knetPayment.IsDefultforRecurringPayment = false;
+                        knetPayment.SupportRecurringPayment = false;
+                        Results.PaymentMethods.Add(knetPayment);
+                    }
+                    else
+                    {
+                        var KnetCard = Results.PaymentMethods.FirstOrDefault(x => x.Id == 0);
+                        if (KnetCard != null)
+                        {
+                            KnetCard.CARDNO = "KNET";
+                            KnetCard.HolderName = "KNET";
+                            KnetCard.CardType = "KNET";
+                        }
+                    }
+                }
             }
 
             return Results;

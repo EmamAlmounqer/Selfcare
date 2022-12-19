@@ -3071,7 +3071,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
-
+            string brand = HttpClientContext.Get("Virgin-Brand");
             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
             if (NumberDetails == 0)
             {
@@ -3088,10 +3088,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 return paymentonetimeresults;
             }
 
-           
+
             using (var db = new WSCEntities())
             {
-                
+
                 var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
                 if (bookednumber == null || bookednumber.RegId == 0)
@@ -3105,7 +3105,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 }
 
                 var oRegistration = db.Registration.FirstOrDefault(x => x.Email == emailAddresss);
-                
+
                 if (amount >= 0.1m)
                 {
                     int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
@@ -3151,7 +3151,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     paymentRequest.EmailAddresss = emailAddresss;
                     paymentRequest.UserIp = userIp;
                     paymentRequest.UID = uid;
-                    paymentRequest.Channel = ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID;
+                    paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "virgin" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = uid;

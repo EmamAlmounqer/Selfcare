@@ -58,6 +58,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         private static int DefultExtensionPeriodinDays = Convert.ToInt32(ConfigurationManager.AppSettings["DefultExtensionPeriodinDays"]);
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         private string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"] ?? "SAR";
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
@@ -1344,7 +1345,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         UserDevices userdevices = db.UserDevices.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegID == number.RegId);
                         if (userdevices != null && userdevices.ID != null)
                         {
-                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber", null , null,null , subscriptionType ))
+                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber", null, null, null, subscriptionType))
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-Redeemnumber-UpdateNotification", "MSISDN=" + MSISDN);
                             }
@@ -1508,45 +1509,106 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         public bool VerifiEmailAddress(string email)
         {
-
             bool issuccess = false;
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-            WebResponse webResponse = null;
-            APIResultResponse = new APIResponse();
-            try
+            using (WSCEntities db = new WSCEntities())
             {
-                webResponse = myRequest.GetResponse();
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
-                }
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                APIResultResponse = new APIResponse();
+                if (VerifiedEmail == null)
                 {
-                    issuccess = true;
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                        WebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
+
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+                        {
+
+
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
+                            {
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                    issuccess = true;
+                                }
+
+                            }
+                            catch (Exception exception)
+                            {
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                            }
+
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            APIResultResponse.result = "success";
+                            issuccess = true;
+                        }
+                    }
                 }
                 else
                 {
-                    issuccess = false;
-                }
-            }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, null);
-            }
-            finally
-            {
-                if (webResponse != null)
-                {
-                    webResponse.Dispose();
+                    APIResultResponse.result = "success";
+                    issuccess = true;
                 }
             }
             return issuccess;
-
         }
 
         public NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request, out int responseCode)
@@ -2205,7 +2267,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 db.SaveChanges();
                 CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister",null,null,null,subscriptionType);
+                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null, null, null, subscriptionType);
                 CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;
                 return true;
@@ -2281,7 +2343,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     }
                     db.SaveChanges();
                     CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null,null,null,subscriptionType);
+                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null, null, null, subscriptionType);
                     CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                     Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.Success].Result });
                 }
@@ -4719,7 +4781,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     parameterList.Add(new EventParam() { Name = "NewEmail", Value = NewEmail });
                     notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", OldEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail", subscriptionType).GetAwaiter().GetResult();
 
-                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail, null,subscriptionType))
+                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail, null, subscriptionType))
                     {
                         LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
                         iSEmailUpdatedInNotificationEngine = false;
@@ -4790,11 +4852,11 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         if (!productcategory.Contains("Family"))
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1,oldemail= OldEmail, accountno = AccountNumber });
                         }
                         else
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2, oldemail = OldEmail });
                         }
 
                         // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();

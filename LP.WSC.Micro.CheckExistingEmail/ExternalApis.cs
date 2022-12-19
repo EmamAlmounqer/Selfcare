@@ -70,6 +70,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
@@ -2004,45 +2005,106 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool VerifiEmailAddress(string email)
         {
-
             bool issuccess = false;
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-            WebResponse webResponse = null;
-            APIResultResponse = new APIResponse();
-            try
+            using (WSCEntities db = new WSCEntities())
             {
-                webResponse = myRequest.GetResponse();
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
-                }
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                APIResultResponse = new APIResponse();
+                if (VerifiedEmail == null)
                 {
-                    issuccess = true;
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                        WebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
+
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+                        {
+
+
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
+                            {
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                    issuccess = true;
+                                }
+
+                            }
+                            catch (Exception exception)
+                            {
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                            }
+
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            APIResultResponse.result = "success";
+                            issuccess = true;
+                        }
+                    }
                 }
                 else
                 {
-                    issuccess = false;
-                }
-            }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, null);
-            }
-            finally
-            {
-                if (webResponse != null)
-                {
-                    webResponse.Dispose();
+                    APIResultResponse.result = "success";
+                    issuccess = true;
                 }
             }
             return issuccess;
-
         }
 
         public NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request, out int responseCode)
@@ -5386,11 +5448,11 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (!productcategory.Contains("Family"))
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1, oldemail = OldEmail });
                         }
                         else
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2, oldemail = OldEmail });
                         }
 
                         // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
@@ -6413,7 +6475,10 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var bookednumbers = new Booked_Numbers();
+                    bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
+                    if (bookednumbers == null)
+                        bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
 
                     if (bookednumbers != null)
                     {
@@ -6437,16 +6502,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 // SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
-                            if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
-                            {
-                                POPlanServices client = new POPlanServices();
-                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
-                            }
-                            else
-                            {
-                                SavedPlanResponseObj.ProductCode = DefaultProduct;
 
-                            }
+                            SavedPlanResponseObj.ProductCode = !string.IsNullOrEmpty(saveplan.ProductCode) ? saveplan.ProductCode : !string.IsNullOrEmpty(bookednumbers.ProductCode) ? bookednumbers.ProductCode : DefaultProduct;
+
                             //else
                             //{
                             //    bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);

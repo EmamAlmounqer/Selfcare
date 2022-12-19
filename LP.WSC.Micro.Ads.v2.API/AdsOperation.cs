@@ -125,7 +125,15 @@ namespace LP.WSC.Micro.Ads.v2.API
                 bool HasFailedPlan = false;
                 LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit promotion = new LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit();
                 PromotionServiceClient client = new PromotionServiceClient();
-
+                CustomerSubscriptionInfo CurrentsServices = null;
+                Core.POPlanServices.ResultCode SREresultCode = new Core.POPlanServices.ResultCode();
+                List<int> serviceId = new List<int>();
+                //-----------------------------------------------------------------------------------------------
+                using (POPlanServices POclient = new POPlanServices())
+                {
+                    CurrentsServices = POclient.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
+                    serviceId = CurrentsServices.CustomerServices.Select(x => x.CurrentServiceID).ToList();
+                }
                 if (ads != null && ads.Count >= 1)
                 {
                     foreach (PromotionalAds ad in ads)
@@ -137,7 +145,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, new int[0], null);
+                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, serviceId.ToArray(), null);
                                 }
                                 if (promotion == null || (promotion != null && !promotion.IsAllowed))
                                     continue;

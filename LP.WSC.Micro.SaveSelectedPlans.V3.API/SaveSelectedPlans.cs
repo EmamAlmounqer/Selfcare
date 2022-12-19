@@ -1202,7 +1202,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
-                        IsEsim = IsEsim
+                        IsEsim = IsEsim,
+                        IsNumberPaid = number.ServicePaymentId != null && number.ServicePaymentId != 0,
                     };
 
                     if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial)

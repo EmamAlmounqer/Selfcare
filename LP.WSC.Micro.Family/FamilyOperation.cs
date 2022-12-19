@@ -1302,7 +1302,7 @@ namespace LP.WSC.Micro.Family
                             int productcode = 0;
                             foreach (Core.ExternalProductAPIs.Product item in POFamilyProdact)
                             {
-                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower()).Value == CurrentCommitment.ToString())
+                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value == CurrentCommitment.ToString())
                                 {
                                     productcode = item.ProductCode;
                                     break;

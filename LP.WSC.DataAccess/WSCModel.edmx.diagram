@@ -56,7 +56,6 @@
         <EntityTypeShape EntityType="WSCModel.AgeRangeLookup" Width="1.5" PointX="9" PointY="61.5" />
         <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="14.75" PointY="5.375" />
         <EntityTypeShape EntityType="WSCModel.AuditLog" Width="1.5" PointX="15.75" PointY="14.75" />
-        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="9.75" PointY="16.75" />
         <EntityTypeShape EntityType="WSCModel.BlockingInfo" Width="1.5" PointX="11.75" PointY="16.75" />
         <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="9" PointY="65.125" />
         <EntityTypeShape EntityType="WSCModel.BookingStatus" Width="1.5" PointX="17.75" PointY="0.75" />
@@ -408,6 +407,7 @@
 =======
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="5.3348770147817568" PointY="2.2559323768391892" />
         
         
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677

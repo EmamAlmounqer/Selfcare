@@ -428,8 +428,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                         return Response;
                     }
+                    CustomerSubscriptionInfo currents = null;
+                    Core.POPlanServices.ResultCode SREresultCode = new Core.POPlanServices.ResultCode();
+                    List<int> serviceId = new List<int>();
                     //-----------------------------------------------------------------------------------------------
-
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        currents = client.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
+                        serviceId = currents.CustomerServices.Select(x => x.CurrentServiceID).ToList();
+                    }
                     foreach (AvailableEventsLookUps Event in availableEventsLookUps)
                     {
                         if (Event.Type == "FreePlan")
@@ -438,16 +445,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                             using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                             {
-                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, null, null);
+                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
 
-                                if (promo != null && promo.PromotionDTO != null)
+                                if (promo != null && promo.IsAllowed & promo.IsApplicable)
                                 {
                                     AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
                                     {
                                         Type = Event.Type,
-                                        DTO = promo.PromotionDTO.Value,
+                                        DTO = promo.PromotionDTO?.Value,
                                         Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
-                                        MediaType = Event.MediaType
                                     };
                                     Response.Add(AvEvents);
 
