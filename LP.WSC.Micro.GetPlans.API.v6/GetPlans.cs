@@ -43,6 +43,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
         private string Reward_ChargingType = ConfigurationManager.AppSettings["Reward.ChargingType"];
         private string Reward_PromotionClass = ConfigurationManager.AppSettings["Reward.PromotionClass"];
+       
 
         /// <summary>
         /// Get Package Price

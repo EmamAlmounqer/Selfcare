@@ -18,6 +18,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 using System.IO;
 using System.Configuration;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API
 {
@@ -429,7 +430,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             if (planTypes == ((int)Core.Utilites.PlanType.SMS_LCL).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
-                Dictionary<string, decimal> GroupedLocalSMS = (GetDWHData.InitSMSs.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
+                GetDWHData.LocalSMSs = GetDWHData.LocalSMSs.Where(p => p.localtimestamp.Value.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+                int SMSCount = 0;
+                Dictionary<string, decimal> GroupedLocalSMS = (GetDWHData.LocalSMSs.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.amount).Value);
@@ -438,18 +441,19 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     foreach (var item in GroupedLocalSMS)
                     {
                         TimeSpan Internationalcall_Sum_Duration = TimeSpan.Parse("00:00:00");
-                        if (GetDWHData.InitCalls.Count > 0)
+                        if (GetDWHData.LocalSMSs.Count > 0)
                         {
                             //Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(GetDWHData.InitCalls.Sum(p => p.duration).Value);
                             Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(Convert.ToDouble(item.Value));
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
                             Unit = "milliseconds",
                             Value = Internationalcall_Sum_Duration.TotalMilliseconds,
-                            Source = item.Key
+                            Source = item.Key,
+                            Count = GetDWHData.LocalSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.LocalSMSs.Count() : GetDWHData.LocalSMSs.Sum(x => x.SMS)
                         });
                     }
                 }
@@ -552,7 +556,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                         Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                        Unit = "MB",
+                        Unit = "GB",
                         Value = 0,
                         Source = ""
                     });
@@ -1603,6 +1607,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             }
 
             List<Calls_Details> Calls_UsagePlan = new List<Calls_Details>();
+            List<Calls_INT_Details> INTCalls_UsagePlan = new List<Calls_INT_Details>();
             List<Data_Details> Data_UsagePlan = new List<Data_Details>();
             List<SMS_Details> SMS_UsagePlan = new List<SMS_Details>();
             List<LP.WSC.DataAccess.PlanType> planType = null;
@@ -1615,7 +1620,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
             {
-                if (call.duration > 0)
+                if (call.duration > 0 && call.CallZone == 1)
                 {
                     Calls_UsagePlan.Add(new Calls_Details()
                     {
@@ -1631,6 +1636,37 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
                         SourceChannel = "OTHER"
 
+
+
+                    });
+                    Id = Id + 1;
+                }
+            }
+
+            #endregion ---------Calls History----------
+
+            #region ---------Calls History----------
+
+            foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
+            {
+                if (call.duration > 0 && call.CallZone == 2)
+                {
+                    INTCalls_UsagePlan.Add(new Calls_INT_Details()
+                    {
+                        //Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        Id = Id + 1,
+                        Unit = "milliseconds",
+                        Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
+                        Timestamp = call.localtimestamp.ToWSCFormat(),
+                        TrafficRecordType = call.calltype == 0 ? "OutBound" : "InBound",
+                        Destination = call.ano,
+                        Cost = call.amount,
+                        Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
+                        SourceChannel = "OTHER"
+
+
+
                     });
                     Id = Id + 1;
                 }
@@ -1640,17 +1676,17 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             #region ---------SMS----------
 
-            foreach (GetSMSHistory_Result call in GetDWHData.SMSHistory)
+            foreach (GetSMSHistory_Result SMS in GetDWHData.SMSHistory)
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
                     Id = Id + 1,
-                    Timestamp = call.localtimestamp.ToWSCFormat(),
-                    TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
-                    Destination = call.ano,
-                    Cost = call.amount,
+                    Timestamp = SMS.localtimestamp.ToWSCFormat(),
+                    TrafficRecordType = SMS.calltype == 0 ? "InBound" : "OutBound",
+                    Destination = SMS.ano,
+                    Cost = SMS.amount,
                     Unit = "SMS",
                     Value = 1,
-                    Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
+                    Source = Enum.GetName(typeof(eServiceChargingType), SMS.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
                     SourceChannel = "OTHER"
 
                 });
@@ -1737,6 +1773,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             result.Calls = Calls_UsagePlan;
             result.Data = Data_UsagePlan;
             result.SMS = SMS_UsagePlan;
+            result.InternationalCalls = INTCalls_UsagePlan;
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
@@ -2256,7 +2293,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
-                        FromDate = number.RedemptionTime??DateTime.Now;
+                        FromDate = number.RedemptionTime ?? DateTime.Now;
                         ToDate = DateTime.Now;
                     }
 
@@ -2334,14 +2371,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                 if (number.RegId == FatherRegidInt || access != null)
                 {
-                    Parallel.Invoke(() =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
+                    //Parallel.Invoke(() =>
+                    //{
+                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
 
-                    });
+                    //},
                     //() =>
                     //{
-                    //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
                     //},
                     //() =>
                     //{
@@ -2362,8 +2399,20 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                 ServiceSummary Summary = new ServiceSummary();
                                 //foreach (var details in item)
                                 //{
-                                Summary.Value = Convert.ToInt64(item.Value);
-                                Summary.Unit = item.Unit;
+                                if (item.Name == "SMS-LCL")
+                                {
+                                    Summary.Value = item.Count;
+                                    Summary.Unit = "sms";
+                                }
+
+                                else
+                                {
+                                    Summary.Unit = item.Unit;
+                                    Summary.Value = Convert.ToInt64(item.Value);
+                                }
+
+
+                                
                                 Summary.ServiceType = item.Name;
 
                                 //}
@@ -2371,10 +2420,21 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                 //Summary.PeriodInDays = Day_Sum_Duration.TotalDays;
                                 Summary.PeriodInDays = 30;
                                 Response.ServicesSummary.Add(Summary);
+
+                               
                             }
+
+                            //Response.ServicesSummary.OrderByDescending(x => x.i);
+
+
+                           
                         }
+                        
 
                     }
+
+
+                    Response.ServicesSummary= Response.ServicesSummary.OrderByDescending(x => x.ServiceType).ToList();
 
                 }
             }
@@ -2426,11 +2486,16 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     () =>
                     {
                         UsageDailyDetailsRespons.Add(GetUsageHistoryDetailsForOmanwithRegId("3", MSISDN, 2, FatherRegidInt));
+                    },
+                    () =>
+                    {
+                        UsageDailyDetailsRespons.Add(GetUsageHistoryDetailsForOmanwithRegId("4", MSISDN, 2, FatherRegidInt));
                     }
                     );
                     Response.Calls = new List<Calls_Details>();
                     Response.SMS = new List<SMS_Details>();
                     Response.Data = new List<Data_Details>();
+                    Response.InternationalCalls = new List<Calls_INT_Details>();
                     foreach (UsageHistoryDetailsResponse UsageDailyDetailsRespon in UsageDailyDetailsRespons)
                     {
                         if (UsageDailyDetailsRespon.Calls.Count != 0)
@@ -2439,6 +2504,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                             {
                                 Calls_Details calldetails = new Calls_Details();
                                 calldetails.Cost = Calls.Cost;
+                                calldetails.Id = Calls.Id;
+
                                 calldetails.Destination = Calls.Destination;
                                 calldetails.Duration = Calls.Duration;
                                 calldetails.Source = Calls.Source;
@@ -2457,6 +2524,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                             {
                                 SMS_Details smsdetails = new SMS_Details();
                                 smsdetails.Cost = SMS.Cost;
+                                smsdetails.Id = SMS.Id;
                                 smsdetails.Destination = SMS.Destination;
                                 smsdetails.Duration = SMS.Duration;
                                 smsdetails.Source = SMS.Source;
@@ -2472,13 +2540,36 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                             foreach (var Data in UsageDailyDetailsRespon.Data)
                             {
                                 Data_Details datadetails = new Data_Details();
-                                datadetails.Cost = Data.Cost;
+                                datadetails.Cost = Data.Cost ?? 0;
+                                datadetails.Id = Data.Id;
+                                datadetails.Name = Data.Name;
+                                datadetails.Value = Data.Value;
                                 datadetails.Duration = Data.Duration;
                                 datadetails.Source = Data.Source;
                                 datadetails.SourceChannel = Data.SourceChannel;
                                 datadetails.Timestamp = Data.Timestamp;
                                 datadetails.Unit = Data.Unit;
                                 Response.Data.Add(datadetails);
+                            }
+
+                        }
+
+                        if (UsageDailyDetailsRespon.InternationalCalls.Count != 0)
+                        {
+                            foreach (var IntCall in UsageDailyDetailsRespon.InternationalCalls)
+                            {
+                                Calls_INT_Details intcalldetails = new Calls_INT_Details();
+                                intcalldetails.Cost = IntCall.Cost;
+                                intcalldetails.Id = IntCall.Id;
+
+                                intcalldetails.Destination = IntCall.Destination;
+                                intcalldetails.Duration = IntCall.Duration;
+                                intcalldetails.Source = IntCall.Source;
+                                intcalldetails.SourceChannel = IntCall.SourceChannel;
+                                intcalldetails.Timestamp = IntCall.Timestamp;
+                                intcalldetails.TrafficRecordType = IntCall.TrafficRecordType;
+                                intcalldetails.Unit = IntCall.Unit;
+                                Response.InternationalCalls.Add(intcalldetails);
                             }
 
                         }
@@ -2731,7 +2822,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             }
         }
 
-      
+
 
         public UsageHistoryDetailsResponse GetUsageHistoryDetailsForOmanwithRegId(string planTypes, string MSISDN, int filterId, int regId)
         {
@@ -2791,7 +2882,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
-                        FromDate = UserActivationDateTime;
+                        FromDate = DateTime.Now.AddMonths(-3);
                         ToDate = DateTime.Now;
                     }
                     else
@@ -2803,7 +2894,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         }
                         else
                         {
-                            FromDate = UserActivationDateTime;
+                            FromDate = DateTime.Now.AddDays(-3);
                             ToDate = DateTime.Now;
                         }
                     }
@@ -2896,14 +2987,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                             else if (filterId == (int)FilterIdType.AllTime)
                             {
-                                FromDate = user.DateTime ?? DateTime.Now;
+                                FromDate = DateTime.Now.AddMonths(-3);
                                 ToDate = DateTime.Now;
                             }
                             else
                             {
                                 if (filterId == (int)FilterIdType.LastMonth)
                                 {
-                                    FromDate = DateTime.Now.AddDays(-1);
+                                    FromDate = DateTime.Now.AddMonths(-3);
                                     ToDate = DateTime.Now.AddDays(-1);
                                 }
                                 else

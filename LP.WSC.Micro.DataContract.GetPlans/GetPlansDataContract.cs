@@ -889,6 +889,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [EnumMember]
         DiscountAmount = 5,
     }
+
     [Serializable]
     [DataContract]
     public class SubscripedPacks : ReturnResponse
@@ -1054,8 +1055,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool CanSubscribeToServiceViaVM { get; set; }
         [DataMember]
         public bool IsAvaiableAsPackPromotion { get; set; }
+        [DataMember]
+        public int PromoOriginalValidity { get; set; }
+        [DataMember]
+        public int PromoExtendValidity { get; set; }
 
-
+        
 
     }
 

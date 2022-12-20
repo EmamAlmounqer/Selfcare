@@ -14,6 +14,8 @@ using LP.WSC.Core.POPlanServices;
 using System.Collections.ObjectModel;
 using System.Configuration;
 using LP.WSC.Core.CRMIntegration;
+using ResultCode = LP.WSC.Core.POPlanServices.ResultCode;
+using LP.WSC.Micro.GetUserProfile.API.V4.PromotionService;
 
 namespace LP.WSC.Micro.GetUserProfile.API.V4
 
@@ -25,6 +27,9 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+
+        private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
+        private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -502,6 +507,289 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 {
                     return new booleanResult { Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result };
                 }
+            }
+        }
+
+
+        public IsDigitalOfferResponse IsDigitalOffer(string MSISDN)
+        {
+            List<PromotionIDs> UserSelectedPromo = new List<PromotionIDs>();
+            bool isCustomerHasAttribute = false;
+            string Attribute = System.Configuration.ConfigurationManager.AppSettings["Attribute"];
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
+            ResultCode resultCode = new ResultCode();
+            CustomerSubscriptionInfo currents = null;
+            IsDigitalOfferResponse Response = new IsDigitalOfferResponse();
+
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                if (MSISDN != null && !string.IsNullOrEmpty(MSISDN))
+                {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
+
+                    using (WSCEntities db = new WSCEntities())
+                    {
+
+                        Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (NumberDetails != null)
+                        {
+                            bool IsFmailyNumber = db.Access.Any(x => x.AccessTypeID == 1 && x.RegID == regid && x.BookedNumberID == NumberDetails.ID);
+                            if (NumberDetails.RegId == regid || IsFmailyNumber)
+                            {
+                                if (NumberDetails.BookingStatus == 1)
+                                {
+                                    using (POPlanServices client = new POPlanServices())
+                                    {
+                                        isCustomerHasAttribute = client.CustomerHasAttribute(MSISDN, Attribute, out resultCode);
+
+                                        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "000")
+                                        {
+                                            Response.IsDigitalOffer = isCustomerHasAttribute;
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
+                                        }
+                                        else
+                                        {
+                                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                            return Response;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    UserSelectedPlan UserplanDetails = new UserSelectedPlan();
+                                    if (IsFmailyNumber)
+                                    {
+                                        UserplanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+                                    }
+                                    else
+                                    {
+                                        UserplanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID && x.RegId == regid);
+                                    }
+
+                                    if (UserplanDetails != null && UserplanDetails.PromotionIDs != null)
+                                    {
+                                        if (!string.IsNullOrWhiteSpace(UserplanDetails.PromotionIDs))
+                                        {
+
+                                            UserplanDetails.PromotionIDs.Trim();
+                                            List<string> promolist = UserplanDetails.PromotionIDs.ToStringList();
+                                            foreach (string promo in promolist)
+                                            {
+                                                PromotionIDs Promotion = new PromotionIDs();
+                                                string[] strList = promo.Split('_');
+
+                                                List<string> PromoDetailsList = new List<string>();
+                                                for (int i = 0; i < strList.Length; i++)
+                                                {
+                                                    PromoDetailsList.Add(strList[i].Trim());
+                                                }
+                                                PromotionRequest promoRequest = new PromotionRequest();
+                                                Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                                if (PromoDetailsList.Count > 1)
+                                                    Promotion.PluginCode = PromoDetailsList[1];
+
+                                                UserSelectedPromo.Add(Promotion);
+                                            }
+                                        }
+                                        if (UserSelectedPromo != null && UserSelectedPromo.Count > 0)
+                                        {
+                                            int UserProductCode = 0;
+
+                                            if (UserplanDetails.ProductCode != null)
+                                            {
+                                                UserProductCode = int.Parse(UserplanDetails.ProductCode);
+                                            }
+                                            else
+                                            {
+                                                UserProductCode = int.Parse(NumberDetails.ProductCode);
+                                            }
+
+                                            foreach (var promo in UserSelectedPromo)
+                                            {
+                                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                                {
+                                                    using (PromotionServiceClient client = new PromotionServiceClient())
+                                                    {
+
+                                                        int[] services = Array.ConvertAll(UserplanDetails.SubscriptionTypeIDs.Split(',').ToArray(), s => int.Parse(s));
+
+                                                        PromotionBenefit promotion = client.EvaluatePromotion(UserProductCode, promo.PromotionId, promo.PluginCode, MSISDN, services, null);
+
+                                                        if (promotion?.PromotionDTO != null)
+                                                        {
+                                                            _isDigitalPromo = true;
+                                                            break;
+                                                        }
+                                                        else
+                                                        {
+                                                            _isDigitalPromo = false;
+                                                        }
+
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+
+                                    if (NumberDetails != null && NumberDetails.ProductCode != null && _listOfDigitalProduct.Contains(NumberDetails.ProductCode))
+                                        _isDigitalPromo = true;
+
+
+                                    Response.IsDigitalOffer = _isDigitalPromo;
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+
+                                }
+                            }
+                            else
+                            {
+                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                return Response;
+                            }
+
+
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+                    }
+
+
+                }
+                else
+                {
+                    using (WSCEntities db = new WSCEntities())
+                    {
+
+                        Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regid && x.IsPrimary == true && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (NumberDetails != null)
+                        {
+
+                            if (NumberDetails.BookingStatus == 1)
+                            {
+                                using (POPlanServices client = new POPlanServices())
+                                {
+                                    isCustomerHasAttribute = client.CustomerHasAttribute(NumberDetails.BookedNumber, Attribute, out resultCode);
+
+                                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "000")
+                                    {
+                                        Response.IsDigitalOffer = isCustomerHasAttribute;
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Response;
+                                    }
+                                    else
+                                    {
+                                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                        return Response;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                UserSelectedPlan UserplanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regid && x.BookedNumberId == NumberDetails.ID);
+                                if (UserplanDetails != null && UserplanDetails.PromotionIDs != null)
+                                {
+                                    if (!string.IsNullOrWhiteSpace(UserplanDetails.PromotionIDs))
+                                    {
+
+                                        UserplanDetails.PromotionIDs.Trim();
+                                        List<string> promolist = UserplanDetails.PromotionIDs.ToStringList();
+                                        foreach (string promo in promolist)
+                                        {
+                                            PromotionIDs Promotion = new PromotionIDs();
+                                            string[] strList = promo.Split('_');
+
+                                            List<string> PromoDetailsList = new List<string>();
+                                            for (int i = 0; i < strList.Length; i++)
+                                            {
+                                                PromoDetailsList.Add(strList[i].Trim());
+                                            }
+                                            PromotionRequest promoRequest = new PromotionRequest();
+                                            Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                            if (PromoDetailsList.Count > 1)
+                                                Promotion.PluginCode = PromoDetailsList[1];
+
+                                            UserSelectedPromo.Add(Promotion);
+                                        }
+                                    }
+                                    if (UserSelectedPromo != null && UserSelectedPromo.Count > 0)
+                                    {
+                                        int UserProductCode = 0;
+
+                                        if (UserplanDetails.ProductCode != null)
+                                        {
+                                            UserProductCode = int.Parse(UserplanDetails.ProductCode);
+                                        }
+                                        else
+                                        {
+                                            UserProductCode = int.Parse(NumberDetails.ProductCode);
+                                        }
+                                        foreach (var promo in UserSelectedPromo)
+                                        {
+                                            if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                            {
+                                                using (PromotionServiceClient client = new PromotionServiceClient())
+                                                {
+
+                                                    int[] services = Array.ConvertAll(UserplanDetails.SubscriptionTypeIDs.Split(',').ToArray(), s => int.Parse(s));
+
+                                                    PromotionBenefit promotion = client.EvaluatePromotion(UserProductCode, promo.PromotionId, promo.PluginCode, MSISDN, services, null);
+
+                                                    if (promotion?.PromotionDTO != null)
+                                                    {
+                                                        _isDigitalPromo = true;
+                                                        break;
+                                                    }
+                                                    else
+                                                    {
+                                                        _isDigitalPromo = false;
+                                                    }
+
+                                                }
+
+                                            }
+
+                                        }
+                                    }
+                                }
+
+                                if (NumberDetails != null && NumberDetails.ProductCode != null && _listOfDigitalProduct.Contains(NumberDetails.ProductCode))
+                                    _isDigitalPromo = true;
+
+
+                                Response.IsDigitalOffer = _isDigitalPromo;
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Response;
+
+                            }
+                        }
+
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+
+                    }
+
+                }
+
+            }
+
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
             }
         }
 

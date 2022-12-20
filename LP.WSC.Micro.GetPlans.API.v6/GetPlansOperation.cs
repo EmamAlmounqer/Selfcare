@@ -425,6 +425,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         Response.CanSubscribeToServiceViaVM = contentSubscriptionStatus.CanSubscribeToServiceViaVM;
                         Response.IsAvaiableAsPackPromotion = contentSubscriptionStatus.IsAvaiableAsPackPromotion;
 
+                        Response.PromoExtendValidity = 60;
+                        Response.PromoExtendValidity = 30;
+
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
                         {

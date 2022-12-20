@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { {"MSISDN", MSISDN } };
 
             SendActivationOTP returnParam = new SendActivationOTP();
             WebAPIResponse faildresponse;

@@ -27,6 +27,7 @@ using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
+using LP.WSC.Micro.ExternalApis.PromotionService;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -73,6 +74,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
+        private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
+        private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
+
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -222,6 +227,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -243,7 +251,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
-                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && (((p.ProcessID == 1 || p.ProcessID == 3)&& p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
+                        List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && (((p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -364,11 +372,13 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
+
+
                         }
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -472,19 +482,19 @@ namespace LP.WSC.Micro.ExternalApis
 
                             foreach (var extra in extras)
                             {
-                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price,Ispaid=extra.ServicePaymentId!=null?true: p.AddOn.Price==0?true:false }));
-                                
+                                extra.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price, Ispaid = extra.ServicePaymentId != null ? true : p.AddOn.Price == 0 ? true : false }));
+
                                 priceBaseAddOnsPrice = 0;
 
-                               if(extra.ProcessID==3)
+                                if (extra.ProcessID == 3)
                                 {
-                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p =>p.AddOn.Price);
+                                    valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => p.AddOn.Price);
                                 }
-                               else
+                                else
                                 {
                                     valueBaseAddOnsPrice += extra.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
                                 }
-                               
+
                             }
 
 
@@ -543,6 +553,49 @@ namespace LP.WSC.Micro.ExternalApis
                                 //}
                             }
                         }
+
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                {
+
+                                    using (PromotionServiceClient client = new PromotionServiceClient())
+                                    {
+
+                                        int[] services = Array.ConvertAll(SavedPlanResponseObj.Plan.Ids.Split(',').ToArray(), s => int.Parse(s));
+
+                                        PromotionService.PromotionBenefit promotion = client.EvaluatePromotion(int.Parse(SavedPlanResponseObj.ProductCode), promo.PromotionId, promo.PluginCode, MSISDN, services, null);
+
+                                        if (promotion?.PromotionDTO != null)
+                                        {
+                                            _isDigitalPromo = true;
+                                        }
+                                        else
+                                        {
+                                            _isDigitalPromo = false;
+                                        }
+
+                                    }
+                                }
+                                else
+                                {
+                                    _isDigitalPromo = false;
+                                }
+
+
+                            }
+
+                        }
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1432,19 +1485,19 @@ namespace LP.WSC.Micro.ExternalApis
                     //Get SubscriptionType for notification call
                     string subscriptionType = String.Empty;
 
-                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(number.BookedNumber, out subscriptionType);
-                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(number.BookedNumber, out subscriptionType);
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
-                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                            {
-                                subscriptionType = NotificationBrandFriendi;
-                            }
-                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                            {
-                                subscriptionType = NotificationBrandVirgin;
-                            }
-
+                            subscriptionType = NotificationBrandFriendi;
                         }
+                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandVirgin;
+                        }
+
+                    }
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
                     //----------------Check for change oner Number -----------
@@ -1549,12 +1602,12 @@ namespace LP.WSC.Micro.ExternalApis
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
             CustomerService promoSubscribtionDetails = new CustomerService();
-            PromotionDetails PromoDetails = new PromotionDetails();
+            Core.POPlanServices.PromotionDetails PromoDetails = new Core.POPlanServices.PromotionDetails();
             string PromoType = "";
             string INTPromoSize = "";
             List<int> ServiceId = null;
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-            PromotionBenefit AddPromoresult = new PromotionBenefit();
+            Core.POPlanServices.PromotionBenefit AddPromoresult = new Core.POPlanServices.PromotionBenefit();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1711,7 +1764,7 @@ namespace LP.WSC.Micro.ExternalApis
                         UserDevices userdevices = db.UserDevices.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegID == number.RegId);
                         if (userdevices != null && userdevices.ID != null)
                         {
-                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber", null, null,null,subscriptionType))
+                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber", null, null, null, subscriptionType))
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-Redeemnumber-UpdateNotification", "MSISDN=" + MSISDN);
                             }
@@ -1809,10 +1862,10 @@ namespace LP.WSC.Micro.ExternalApis
                     //------------------------Redeem Extras---------------------------------------------------------------------------------
 
                     var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == number.RegId && p.ProcessID == 3 && p.StatusId == 1).ToList();
-                    if (lstCustomerAddOns != null && lstCustomerAddOns.Count!=0)
+                    if (lstCustomerAddOns != null && lstCustomerAddOns.Count != 0)
                     {
-                        
-                        foreach (var  lstCustomerAddOn in lstCustomerAddOns)
+
+                        foreach (var lstCustomerAddOn in lstCustomerAddOns)
                         {
 
 
@@ -1830,7 +1883,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 catch (Exception ex)
                                 {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex );
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex);
                                     //LP.WSC.Core.Logs.Logs.Error(ex, "Exception while calling Subscribe Api for Extras in Redeemnumber Api");
                                     //return true;
                                 };
@@ -2676,17 +2729,17 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (bookedNumber.BookingStatus == 1)
                         {
-                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
-                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                                 {
-                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                                    {
-                                        subscriptionType = NotificationBrandFriendi;
-                                    }
-                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                                    {
-                                        subscriptionType = NotificationBrandVirgin;
-                                    }
+                                    subscriptionType = NotificationBrandFriendi;
+                                }
+                                else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    subscriptionType = NotificationBrandVirgin;
+                                }
                             }
                             try
                             {
@@ -2722,7 +2775,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 db.SaveChanges();
                 //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null,null ,null , subscriptionType);
+                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null, null, null, subscriptionType);
                 CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;
                 return true;
@@ -2755,20 +2808,20 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             if (bookedNumber.BookingStatus == 1)
                             {
-                                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
-                                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookedNumber.BookedNumber, out subscriptionType);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                                     {
-                                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                                        {
-                                            subscriptionType = NotificationBrandFriendi;
-                                        }
-                                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                                        {
-                                            subscriptionType = NotificationBrandVirgin;
-                                        }
-
+                                        subscriptionType = NotificationBrandFriendi;
                                     }
-                                
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        subscriptionType = NotificationBrandVirgin;
+                                    }
+
+                                }
+
                                 var casService = new Core.Integration.CAS_ServicesIntegration();
                                 var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
                                 if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
@@ -2799,7 +2852,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     db.SaveChanges();
                     CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null,null,null,subscriptionType);
+                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister", null, null, null, subscriptionType);
                     CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                     Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.Success].Result });
                 }
@@ -4038,7 +4091,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                             //Get SubscriptionType for notification call
                             string subscriptionType = String.Empty;
-                           
+
                             decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
                             var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
                             if (bookednumber == null)
@@ -4089,7 +4142,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(bookednumber.BookedNumber, out subscriptionType);
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
-                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType)) {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
                                         subscriptionType = NotificationBrandFriendi;
                                     }
                                     else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
@@ -5332,7 +5386,7 @@ namespace LP.WSC.Micro.ExternalApis
                     parameterList.Add(new EventParam() { Name = "NewEmail", Value = NewEmail });
                     notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", OldEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail", subscriptionType).GetAwaiter().GetResult();
 
-                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail, null , subscriptionType))
+                    if (!CommonUtilites.UpdateNotification(user.ID, OldEmail, "UpdateEmail", null, NewEmail, null, subscriptionType))
                     {
                         LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
                         iSEmailUpdatedInNotificationEngine = false;
@@ -5398,7 +5452,7 @@ namespace LP.WSC.Micro.ExternalApis
                             oldEmail = OldEmail,
                             NewEmail = NewEmail,
                             WaitResponse = true
-                        },subscriptionType
+                        }, subscriptionType
                        );
 
                         //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
@@ -6074,7 +6128,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
-                                    //{
+                                                                                                                        //{
                                     if (responseCode == 0)
                                     {
                                         onetimerechargebycardlog.Status = 1;
@@ -6232,19 +6286,19 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     //Get SubscriptionType for notification call
                     string subscriptionType = String.Empty;
-                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(number.BookedNumber, out subscriptionType);
-                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(number.BookedNumber, out subscriptionType);
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
-                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                            {
-                                subscriptionType = NotificationBrandFriendi;
-                            }
-                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                            {
-                                subscriptionType = NotificationBrandVirgin;
-                            }
-
+                            subscriptionType = NotificationBrandFriendi;
                         }
+                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandVirgin;
+                        }
+
+                    }
 
                     string cRMAccountId = number.CRMAccountID;
                     number.ReservationStatus = (int)ReservationType.Termination;
@@ -6397,6 +6451,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanV2Response GetSavedPlanV2(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanV2Response SavedPlanResponseObj = new SavedPlanV2Response();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -6546,7 +6603,7 @@ namespace LP.WSC.Micro.ExternalApis
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -6705,6 +6762,23 @@ namespace LP.WSC.Micro.ExternalApis
                         if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
                             SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x => x.Value).ToList();
 
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                    _isDigitalPromo = true;
+                            }
+                        }
+                        else if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+                        else
+                            _isDigitalPromo = false;
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
+
                         responseCode = 0;
                         return SavedPlanResponseObj;
                     }
@@ -6756,6 +6830,10 @@ namespace LP.WSC.Micro.ExternalApis
                 return reservedNumberDetails;
             }
         }
+
+
+
+
     }
 }
 

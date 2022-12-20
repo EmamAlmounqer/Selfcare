@@ -262,7 +262,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     //------------------------------------------ Process with Comma Separated for delivery request ---------------------------------------------------------
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
 
-                    if (listOfNumberDetailsFilteredbasedonTheProcess != null)
+                    if (listOfNumberDetailsFilteredbasedonTheProcess != null&& listOfNumberDetailsFilteredbasedonTheProcess.Count>0)
                     {
                         List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
                         List<int> DeliveryRequestId = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.DeliveryRequestId ?? 0).ToList();

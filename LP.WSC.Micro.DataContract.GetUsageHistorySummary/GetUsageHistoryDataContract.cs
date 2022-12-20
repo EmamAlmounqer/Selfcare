@@ -25,6 +25,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public List<Data_Details> Data { set; get; }
         [DataMember]
         public List<SMS_Details> SMS { set; get; }
+        [DataMember]
+        public List<Calls_INT_Details> InternationalCalls { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -66,8 +68,36 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Source { get; set; }
         [DataMember]
         public string SourceChannel { get; set; }
-       
-        
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Calls_INT_Details
+    {
+        //[DataMember]
+        //public string Name { get; set; }
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public double Duration { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public string Timestamp { get; set; }
+        [DataMember]
+        public string TrafficRecordType { get; set; }
+        [DataMember]
+        public string Destination { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public string SourceChannel { get; set; }
+
+
     }
 
     [Serializable]
@@ -142,6 +172,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Unit { get; set; }
         [DataMember]
         public string Source { get; set; }
+        [DataMember]
+        public int Count { get; set; }
+
 
     }
     [Serializable]
@@ -245,17 +278,17 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     }
 
     [DataContract]
-    public class ServiceSummary 
+    public class ServiceSummary
     {
         [DataMember]
-        public string  ServiceType { get; set; }
+        public string ServiceType { get; set; }
         [DataMember]
         public long Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
         public int PeriodInDays { get; set; }
-        
+
 
     }
 
@@ -263,11 +296,11 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     public class DownloadUsageSummary : ReturnResponse
     {
         [DataMember]
-        public string  DownloadPDFLink { get; set; }
+        public string DownloadPDFLink { get; set; }
 
     }
 
-    
+
 
     [Serializable]
     [DataContract]

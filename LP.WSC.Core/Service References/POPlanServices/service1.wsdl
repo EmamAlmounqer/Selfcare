@@ -9,11 +9,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -643,6 +643,15 @@
   <wsdl:message name="IPlanService_CheckAbilityToSharePlan_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetCurrentPlanPrice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentPlanPrice" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCurrentPlanPrice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentPlanPriceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCurrentPlanPrice_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q70="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q70:ResultCode" />
+  </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumers" />
   </wsdl:message>
@@ -650,7 +659,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumersResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q70="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q70:ResultCode" />
+    <wsdl:part xmlns:q71="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q71:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetails_InputMessage">
     <wsdl:part name="parameters" element="tns:GetConsumerDetails" />
@@ -659,7 +668,7 @@
     <wsdl:part name="parameters" element="tns:GetConsumerDetailsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q71="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q71:ResultCode" />
+    <wsdl:part xmlns:q72="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q72:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingStatus" />
@@ -668,7 +677,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q72="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q72:ResultCode" />
+    <wsdl:part xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q73:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSharerStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetSharerStatus" />
@@ -677,7 +686,7 @@
     <wsdl:part name="parameters" element="tns:GetSharerStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSharerStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q73:ResultCode" />
+    <wsdl:part xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q74:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_SuspendPlanSharing_InputMessage">
     <wsdl:part name="parameters" element="tns:SuspendPlanSharing" />
@@ -686,7 +695,7 @@
     <wsdl:part name="parameters" element="tns:SuspendPlanSharingResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_SuspendPlanSharing_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q74:ResultCode" />
+    <wsdl:part xmlns:q75="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q75:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSubscriptionInfoSREOnly_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoSREOnly" />
@@ -695,7 +704,7 @@
     <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoSREOnlyResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSubscriptionInfoSREOnly_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q75="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q75:ResultCode" />
+    <wsdl:part xmlns:q76="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q76:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_InputMessage">
     <wsdl:part name="parameters" element="tns:GetConsumerDetailsSREOnly" />
@@ -704,7 +713,7 @@
     <wsdl:part name="parameters" element="tns:GetConsumerDetailsSREOnlyResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q76="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q76:ResultCode" />
+    <wsdl:part xmlns:q77="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q77:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetMGMConfigurations_InputMessage">
     <wsdl:part name="parameters" element="tns:GetMGMConfigurations" />
@@ -713,7 +722,7 @@
     <wsdl:part name="parameters" element="tns:GetMGMConfigurationsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetMGMConfigurations_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q77="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q77:ResultCode" />
+    <wsdl:part xmlns:q78="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q78:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetRecentMGMReferees_InputMessage">
     <wsdl:part name="parameters" element="tns:GetRecentMGMReferees" />
@@ -722,7 +731,7 @@
     <wsdl:part name="parameters" element="tns:GetRecentMGMRefereesResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetRecentMGMReferees_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q78="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q78:ResultCode" />
+    <wsdl:part xmlns:q79="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q79:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetActiveMGMReferees_InputMessage">
     <wsdl:part name="parameters" element="tns:GetActiveMGMReferees" />
@@ -731,7 +740,7 @@
     <wsdl:part name="parameters" element="tns:GetActiveMGMRefereesResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q79="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q79:ResultCode" />
+    <wsdl:part xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q80:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_HandleMGMExpiredCycleSubscription_InputMessage">
     <wsdl:part name="parameters" element="tns:HandleMGMExpiredCycleSubscription" />
@@ -740,7 +749,7 @@
     <wsdl:part name="parameters" element="tns:HandleMGMExpiredCycleSubscriptionResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_HandleMGMExpiredCycleSubscription_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q80:ResultCode" />
+    <wsdl:part xmlns:q81="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q81:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_EnableCustomerSurcharge_InputMessage">
     <wsdl:part name="parameters" element="tns:EnableCustomerSurcharge" />
@@ -749,7 +758,7 @@
     <wsdl:part name="parameters" element="tns:EnableCustomerSurchargeResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_EnableCustomerSurcharge_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q81="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q81:ResultCode" />
+    <wsdl:part xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q82:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_DisableCustomerSurcharge_InputMessage">
     <wsdl:part name="parameters" element="tns:DisableCustomerSurcharge" />
@@ -758,7 +767,7 @@
     <wsdl:part name="parameters" element="tns:DisableCustomerSurchargeResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_DisableCustomerSurcharge_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q82:ResultCode" />
+    <wsdl:part xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q83:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatus" />
@@ -767,7 +776,7 @@
     <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q83:ResultCode" />
+    <wsdl:part xmlns:q84="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q84:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSuspensionDetails_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSuspensionDetails" />
@@ -776,7 +785,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSuspensionDetailsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSuspensionDetails_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q84="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q84:ResultCode" />
+    <wsdl:part xmlns:q85="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q85:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToChangePlan_InputMessage">
     <wsdl:part name="parameters" element="tns:CheckAbilityToChangePlan" />
@@ -785,15 +794,6 @@
     <wsdl:part name="parameters" element="tns:CheckAbilityToChangePlanResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToChangePlan_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q85="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q85:ResultCode" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_GetCurrentPlanPrice_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetCurrentPlanPrice" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_GetCurrentPlanPrice_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetCurrentPlanPriceResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_GetCurrentPlanPrice_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q86="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q86:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPackagePriceListByProductCodes_InputMessage">
@@ -859,15 +859,6 @@
   <wsdl:message name="IPlanService_SwitchContentService_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q93="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q93:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyPromotionBeforeExpiry_InputMessage">
-    <wsdl:part name="parameters" element="tns:NotifyPromotionBeforeExpiry" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyPromotionBeforeExpiry_OutputMessage">
-    <wsdl:part name="parameters" element="tns:NotifyPromotionBeforeExpiryResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_NotifyPromotionBeforeExpiry_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q94="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q94:ResultCode" />
-  </wsdl:message>
   <wsdl:message name="IPlanService_GetEligibileContentServicesForSwitch_InputMessage">
     <wsdl:part name="parameters" element="tns:GetEligibileContentServicesForSwitch" />
   </wsdl:message>
@@ -875,6 +866,15 @@
     <wsdl:part name="parameters" element="tns:GetEligibileContentServicesForSwitchResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetEligibileContentServicesForSwitch_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q94="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q94:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q95="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q95:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage">
@@ -886,15 +886,6 @@
   <wsdl:message name="IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q96="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q96:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlan" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerUpsellPredefinedPlanResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q97="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q97:ResultCode" />
-  </wsdl:message>
   <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_InputMessage">
     <wsdl:part name="parameters" element="tns:ActivateInactiveSubscriptionService" />
   </wsdl:message>
@@ -902,6 +893,15 @@
     <wsdl:part name="parameters" element="tns:ActivateInactiveSubscriptionServiceResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_ActivateInactiveSubscriptionService_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q97="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q97:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_InputMessage">
+    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptions" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q98="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q98:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetLastSubscriptionPackagePrice_InputMessage">
@@ -913,13 +913,13 @@
   <wsdl:message name="IPlanService_GetLastSubscriptionPackagePrice_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q99="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q99:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_InputMessage">
-    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptions" />
+  <wsdl:message name="IPlanService_CustomerHasAttribute_InputMessage">
+    <wsdl:part name="parameters" element="tns:CustomerHasAttribute" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ManageAllOrSpecificSubscriptionsResponse" />
+  <wsdl:message name="IPlanService_CustomerHasAttribute_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CustomerHasAttributeResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_CustomerHasAttribute_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q100="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q100:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
@@ -1274,6 +1274,11 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResponse" message="tns:IPlanService_CheckAbilityToSharePlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToSharePlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetCurrentPlanPrice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice" message="tns:IPlanService_GetCurrentPlanPrice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse" message="tns:IPlanService_GetCurrentPlanPrice_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCurrentPlanPrice_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetPlanSharingSummaryForConsumers">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_OutputMessage" />
@@ -1354,11 +1359,6 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse" message="tns:IPlanService_CheckAbilityToChangePlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToChangePlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="GetCurrentPlanPrice">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice" message="tns:IPlanService_GetCurrentPlanPrice_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse" message="tns:IPlanService_GetCurrentPlanPrice_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCurrentPlanPrice_ResultCodeFault_FaultMessage" />
-    </wsdl:operation>
     <wsdl:operation name="GetPackagePriceListByProductCodes">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes" message="tns:IPlanService_GetPackagePriceListByProductCodes_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse" message="tns:IPlanService_GetPackagePriceListByProductCodes_OutputMessage" />
@@ -1394,40 +1394,40 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SwitchContentServiceResponse" message="tns:IPlanService_SwitchContentService_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SwitchContentService_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="NotifyPromotionBeforeExpiry">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry" message="tns:IPlanService_NotifyPromotionBeforeExpiry_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse" message="tns:IPlanService_NotifyPromotionBeforeExpiry_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyPromotionBeforeExpiry_ResultCodeFault_FaultMessage" />
-    </wsdl:operation>
     <wsdl:operation name="GetEligibileContentServicesForSwitch">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch" message="tns:IPlanService_GetEligibileContentServicesForSwitch_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResponse" message="tns:IPlanService_GetEligibileContentServicesForSwitch_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitchResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetEligibileContentServicesForSwitch_ResultCodeFault_FaultMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetCustomerUpsellPredefinedPlan">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlan" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResponse" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerUpsellPredefinedPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerUpsellPredefinedPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
+    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResponse" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewableResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyLowBalanceBundleBeforeRenewable_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
     <wsdl:operation name="ActivateInactiveSubscriptionService">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService" message="tns:IPlanService_ActivateInactiveSubscriptionService_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse" message="tns:IPlanService_ActivateInactiveSubscriptionService_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ActivateInactiveSubscriptionService_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ManageAllOrSpecificSubscriptions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetLastSubscriptionPackagePrice">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice" message="tns:IPlanService_GetLastSubscriptionPackagePrice_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse" message="tns:IPlanService_GetLastSubscriptionPackagePrice_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetLastSubscriptionPackagePrice_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="ManageAllOrSpecificSubscriptions">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ManageAllOrSpecificSubscriptions_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="CustomerHasAttribute">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttribute" message="tns:IPlanService_CustomerHasAttribute_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttributeResponse" message="tns:IPlanService_CustomerHasAttribute_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttributeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CustomerHasAttribute_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2273,6 +2273,18 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="GetCurrentPlanPrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCurrentPlanPrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
     <wsdl:operation name="GetPlanSharingSummaryForConsumers">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" style="document" />
       <wsdl:input>
@@ -2465,18 +2477,6 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="GetCurrentPlanPrice">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCurrentPlanPrice" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-      <wsdl:fault name="ResultCodeFault">
-        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
-      </wsdl:fault>
-    </wsdl:operation>
     <wsdl:operation name="GetPackagePriceListByProductCodes">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes" style="document" />
       <wsdl:input>
@@ -2561,32 +2561,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="NotifyPromotionBeforeExpiry">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-      <wsdl:fault name="ResultCodeFault">
-        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
-      </wsdl:fault>
-    </wsdl:operation>
     <wsdl:operation name="GetEligibileContentServicesForSwitch">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetEligibileContentServicesForSwitch" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-      <wsdl:fault name="ResultCodeFault">
-        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2609,8 +2585,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="ActivateInactiveSubscriptionService">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService" style="document" />
+    <wsdl:operation name="NotifyLowBalanceBundleBeforeRenewable">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyLowBalanceBundleBeforeRenewable" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2621,8 +2597,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="GetLastSubscriptionPackagePrice">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice" style="document" />
+    <wsdl:operation name="ActivateInactiveSubscriptionService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2645,12 +2621,36 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="GetLastSubscriptionPackagePrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerHasAttribute">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CustomerHasAttribute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="PlanService">
     <wsdl:port name="WSHttpBinding_IPlanService" binding="tns:WSHttpBinding_IPlanService">
-      <soap12:address location="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc" />
+      <soap12:address location="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.1.132.98/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
+        <wsa10:Address>http://10.4.1.38/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

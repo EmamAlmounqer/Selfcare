@@ -2379,7 +2379,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && x.ServicePaymentId != null)/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.ServicePaymentId != null || x.IsPlanPaid ))/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2605,11 +2605,11 @@ namespace LP.WSC.Core.Utilites
                                     }
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
-                                    break;
+                                  
                                 }
 
-                                //flowStatusFlags.Add(item.FlagsName, false);
-                                //break;
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);

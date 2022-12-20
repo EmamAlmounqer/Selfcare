@@ -401,7 +401,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            if (usereSimDetails.BookedNumberID != null && usereSimDetails.BookedNumberID != 0 && usereSimDetails.BookedNumberID != UserbookedNumber.ID)
+                            if (usereSimDetails.BookedNumberID != null && usereSimDetails.BookedNumberID != 0 && (UserbookedNumber!=null && usereSimDetails.BookedNumberID != UserbookedNumber.ID))
                             {
                                 usereSimDetails.BookedNumberID = UserbookedNumber.ID;
                                 db.SaveChanges();
@@ -1721,8 +1721,7 @@ namespace LP.WSC.Micro.Activation.API
 
             if (regId != 0)
             {
-                ContactNumber = ContactNumber.Replace(" ", "").Replace("+", "");
-                // ContactNumber= ContactNumber.
+               
                 using (WSCEntities db = new WSCEntities())
                 {
                     //Registration UserDetail = db.Registration.FirstOrDefault(x => x.ID == regId);

@@ -223,10 +223,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                 }
             }
         }
-
-
-
-
+        
         [APIResponse(-8002, "Invalid MSISDN.")]
         [Route("SIM")]
         [HttpGet]

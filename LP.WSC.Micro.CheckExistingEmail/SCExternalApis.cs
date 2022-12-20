@@ -1900,7 +1900,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)
         {
             var outParam = new Dictionary<string, object>();
@@ -1948,7 +1947,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public CustomerAge GetCustomerAge(string email)
         {
@@ -2196,7 +2194,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
         {
@@ -2512,7 +2509,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public booleanResult VVIPSignUp(string msisdn, string email)
         {
             var outParam = new Dictionary<string, object>();
@@ -2560,7 +2556,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public booleanResult UpdateProduct(string productCode, string email)
         {
             var outParam = new Dictionary<string, object>();
@@ -2607,7 +2602,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public booleanResult SendVerificationCode(string email)
         {
@@ -2796,7 +2790,6 @@ namespace LP.WSC.Micro.ExternalApis
                 return returnParam;
             }
         }
-
 
         public booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, Dictionary<string, string> Parameters)
         {
@@ -3014,8 +3007,6 @@ namespace LP.WSC.Micro.ExternalApis
             return responseCode;
         }
 
-
-
         public void OnbordingRefund(string email)
         {
             var outParam = new Dictionary<string, object>();
@@ -3209,7 +3200,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public booleanResult ChangeEmail(string OldEmail, string NewEmail)
         {
             var outParam = new Dictionary<string, object>();
@@ -3259,8 +3249,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
-
 
         public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber)
         {
@@ -3361,7 +3349,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool? IsEsim = false)
         {
@@ -3662,7 +3649,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email)
         {
@@ -4331,7 +4317,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-
         public booleanResult ChangeOwner(string UId, string MSISDN, string OldCustomerId, string NewCustomerId)
         {
             var outParam = new Dictionary<string, object>();
@@ -4380,7 +4365,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         /// <summary>
         /// to get selected plan for specific phone number

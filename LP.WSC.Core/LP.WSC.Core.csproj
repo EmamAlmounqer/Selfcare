@@ -1042,7 +1042,7 @@
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.Common.xsd">
+    <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">

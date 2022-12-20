@@ -27,6 +27,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
+        private Decimal VATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -275,6 +276,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             SavedPlan result = new SavedPlan();
             result.Promotion = null;
             PlanPrice planprice = null;
+            string planCode = "";
             string Channelid = (string)HttpClientContext.Get("ChannelID");
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -310,13 +312,49 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            result.DiscountedPrice = (float)planprice.NetCost;
-                            result.DiscountPercentage = (float)planprice.DiscountPercent;
-                            result.DiscountValue = (float)planprice.DiscountAmount;
-                            result.OriginalPrice = (float)planprice.NetCost;
-                            result.OriginalPriceVATExc = planprice.NetCostVATExc;
-                            result.VATPercentage = planprice.VATPercentage;
-                            result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            try
+                            {
+                                List<int> ServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+                                ResultCode resultCode;
+                                var PredefinedPlanService = Client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = null, ServiceIds = ServiceIds }, out resultCode);
+                                if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                                {
+                                    planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                                }
+                            }
+                            catch
+                            {
+
+                            };
+                            if (userSelectedPlan.IsPlanPaid || (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0 && userSelectedPlan.PromotionId == bookednumber.VanityLevels.PromotionID))
+                            {
+                                result.DiscountedPrice = 0;
+                                result.DiscountPercentage = 0;
+                                result.DiscountValue = 0;
+                                result.OriginalPrice = 0;
+                                result.OriginalPriceVATExc = 0;
+                                result.VATPercentage = 0;
+                                result.DiscountedPriceVATExc = 0;
+                                result.PriceDetails = null;
+                                result.PlanCode = null;
+
+                                result.PlanCode = planCode;
+
+                            }
+                            else
+                            {
+
+
+                                result.DiscountedPrice = (float)planprice.NetCost;
+                                result.DiscountPercentage = (float)planprice.DiscountPercent;
+                                result.DiscountValue = (float)planprice.PromotionDiscountAmount;
+                                result.OriginalPrice = (float)planprice.NetCost + (float)planprice.PromotionDiscountAmount;
+                                result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
+                                result.VATPercentage = VATPercent;//planprice.VATPercentage??;
+                                result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                                result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                result.PlanCode = planCode;
+                            }
 
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)

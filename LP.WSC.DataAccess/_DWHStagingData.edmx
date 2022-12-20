@@ -54,6 +54,16 @@
           <Parameter Name="fromDate" Type="datetime" Mode="In" />
           <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
+        <Function Name="GetNationalSMS_Backup" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetNationalSMS_Backup_1" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
         <Function Name="GetNumberChangeHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
           <ReturnType>
@@ -183,6 +193,16 @@
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="GetAdjustmentDetails" ReturnType="Collection(DWHStagingDataModel.GetAdjustmentDetails_Result)">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetNationalSMS_Backup">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetNationalSMS_Backup_1">
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
@@ -351,6 +371,7 @@
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
           <Property Type="String" Name="countertypename" Nullable="false" />
+          <Property Type="Int32" Name="SMS" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamInCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -942,6 +963,8 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetNationalSMS_Backup" FunctionName="DWHStagingDataModel.Store.GetNationalSMS_Backup" />
+          <FunctionImportMapping FunctionImportName="GetNationalSMS_Backup_1" FunctionName="DWHStagingDataModel.Store.GetNationalSMS_Backup_1" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

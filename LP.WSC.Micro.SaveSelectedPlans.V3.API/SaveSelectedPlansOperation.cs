@@ -182,6 +182,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 decimal planCost = 0;
                 //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
                 planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+
                 // we need to add flge to return the price in ksa and not kwat Afer the payment 
 
                 Response.TotalAmountVatExcluded = 0;
@@ -200,6 +201,24 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
 
+                // fix to return the full Amount After Success Payment for display purposes
+                if (planCost == 0)
+                {
+                    using (WSCEntities context = new WSCEntities())
+                    {
+                        UserSelectedPlan userSelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
+                        ServicePayment PaymentDetails = context.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegID && x.IsServiceDelivered == true && x.IsConfirmed == true && (x.ServiceId == 20 || x.ServiceId == 26));
+
+                        if (PaymentDetails != null && userSelectedPlan != null && userSelectedPlan.ServicePayment != null && userSelectedPlan.ServicePaymentId == PaymentDetails.ID )
+                        {
+                            Response.VATAmount = Math.Ceiling(((PaymentDetails.Amount ?? 0 * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            Response.TotalAmountVatIncluded = Math.Ceiling((PaymentDetails.Amount ?? 0 + Response.VATAmount) * multiplier) / multiplier;
+                            Response.TotalAmountVatExcluded = Math.Ceiling((PaymentDetails.Amount ?? 0 - Response.VATAmount) * multiplier) / multiplier;
+
+                        }
+
+                    }
+                }
 
                 if (Response.NumberDetails.MSISDN == null)
                 {

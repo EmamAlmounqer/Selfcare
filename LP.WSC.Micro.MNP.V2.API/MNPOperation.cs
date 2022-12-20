@@ -401,9 +401,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                             if (UserplansDetails != null)
                                             {
-
-
-
+                                               
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
                                                 if (IsNumberExpired)
                                                 {
@@ -414,12 +412,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                                     {
                                                         pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
-                                                        //List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
-                                                        //if (Customeroffer != null && Customeroffer.Count > 0)
-                                                        //{
-                                                        //    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
-                                                        //    db.SaveChanges();
-                                                        //}
+
                                                     }
 
                                                     List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
@@ -471,6 +464,16 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                         db.SaveChanges();
                                                     }
                                                 }
+
+
+                                                if (!IsNumberExpired && UserplansDetails.BookedNumberId==null)
+                                                {
+                                                    MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
+                                                    UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+                                                    db.SaveChanges();
+                                                }
+
+
                                             }
                                         }
 

@@ -81,8 +81,15 @@ namespace LP.WSC.Micro.SimReplacement.API.V2
                     IsValidOTP = true;
                 else
                 {
-                    code = -6;
-                    return false;
+                    if (!block)
+                    {
+                        IsValidOTP = true;
+                    }
+                    else
+                    {
+                        code = -6;
+                        return false;
+                    }
                 }
 
                 if (BookedNumberDetails != null && IsValidOTP)
