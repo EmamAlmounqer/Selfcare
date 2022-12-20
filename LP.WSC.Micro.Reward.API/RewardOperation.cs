@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                         IsSuccess = result.Response.IsSuccess,
                         SuccessMessage = result.Response.SuccessMessage
                     },
-                    Date = RedemptionDate.ToWSCFormat(true),
+                    Date = RedemptionDate.ToWSCFormat(),
                     SuggestedSliceId = result.SuggestedSliceId,
                     RemainingTime = remainingTime == null ? "" : remainingTime.Item2,
                     CanSpin = remainingTime == null ? default : remainingTime.Item1,
@@ -141,7 +141,7 @@ namespace LP.WSC.Micro.Reward.API.V1
             TimeSpan remainingTime = nextSpinTime.Subtract(now);
 
             if (now < nextSpinTime)
-                return Tuple.Create(true, remainingTime.ToString());
+                return Tuple.Create(false, remainingTime.ToString());
           
             return null;
         }
