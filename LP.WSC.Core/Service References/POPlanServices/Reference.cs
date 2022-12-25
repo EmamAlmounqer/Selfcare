@@ -642,6 +642,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ExtendSuspension = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeProduct = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5502,6 +5505,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DATA_CAPPED = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AIRTIME = 31,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7093,6 +7099,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VoiceFlexi = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AIRTIME = 12,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7842,6 +7851,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<int> ServiceIDsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7869,6 +7881,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
                     this.MSISDNField = value;
                     this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
                 }
             }
         }
@@ -8079,6 +8104,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ExtensionPeriodInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsAvaiableAsPackPromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8086,6 +8114,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsEligibleForTrialPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long OriginalPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.Service ServiceField;
@@ -8149,6 +8180,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ExtensionPeriodInDays {
+            get {
+                return this.ExtensionPeriodInDaysField;
+            }
+            set {
+                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
+                    this.ExtensionPeriodInDaysField = value;
+                    this.RaisePropertyChanged("ExtensionPeriodInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsAvaiableAsPackPromotion {
             get {
                 return this.IsAvaiableAsPackPromotionField;
@@ -8183,6 +8227,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsEligibleForTrialPeriodField.Equals(value) != true)) {
                     this.IsEligibleForTrialPeriodField = value;
                     this.RaisePropertyChanged("IsEligibleForTrialPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long OriginalPeriodInDays {
+            get {
+                return this.OriginalPeriodInDaysField;
+            }
+            set {
+                if ((this.OriginalPeriodInDaysField.Equals(value) != true)) {
+                    this.OriginalPeriodInDaysField = value;
+                    this.RaisePropertyChanged("OriginalPeriodInDays");
                 }
             }
         }

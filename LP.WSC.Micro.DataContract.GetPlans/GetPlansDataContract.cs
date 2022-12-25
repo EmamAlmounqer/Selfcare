@@ -1056,9 +1056,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool IsAvaiableAsPackPromotion { get; set; }
         [DataMember]
-        public int PromoOriginalValidity { get; set; }
+        public long PromoOriginalValidity { get; set; }
         [DataMember]
-        public int PromoExtendValidity { get; set; }
+        public long PromoExtendValidity { get; set; }
 
         
 

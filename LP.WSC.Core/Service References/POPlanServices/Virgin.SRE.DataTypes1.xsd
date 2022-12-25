@@ -120,6 +120,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="ChangeProduct">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
@@ -1056,6 +1063,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="AIRTIME">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">31</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -1341,6 +1355,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="AIRTIME">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceCategory" nillable="true" type="tns:eServiceCategory" />
@@ -1442,6 +1463,7 @@
   <xs:complexType name="ManageSubscriptionRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
       <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q16:ArrayOfint" />
       <xs:element minOccurs="0" name="SubscriptionAction" type="tns:eSubscriptionAction" />
       <xs:element minOccurs="0" name="SubscriptionID" type="xs:int" />
@@ -1474,9 +1496,11 @@
       <xs:element minOccurs="0" name="CanSubscribeToServiceViaVM" type="xs:boolean" />
       <xs:element minOccurs="0" name="CurrentSubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExtensionPeriodInDays" type="xs:long" />
       <xs:element minOccurs="0" name="IsAvaiableAsPackPromotion" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsCurrentServiceTrial" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsEligibleForTrialPeriod" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OriginalPeriodInDays" type="xs:long" />
       <xs:element minOccurs="0" name="Service" nillable="true" type="tns:Service" />
       <xs:element minOccurs="0" name="ServiceProvider" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="Status" type="tns:eContentSubscriptionStatus" />

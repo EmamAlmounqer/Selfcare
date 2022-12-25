@@ -489,6 +489,184 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
         }
 
+
+        public List<AvailableEventsResponse> AvailableEvents(string EventName, string MSISDN, out ResponseResult ListResult)
+        {
+            List<AvailableEventsResponse> Response = new List<AvailableEventsResponse>();
+            ResponseCode responseCode;
+
+            if (ClientContext.Instance != null)
+            {
+                WSCEntities db = new WSCEntities();
+                List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
+
+                if (availableEventsLookUps != null && availableEventsLookUps.Count > 0)
+                {
+
+
+                    int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    //--------------------------------------Number Detail -------------------------------------------
+
+                    MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                    if (numberDetails == null)
+                    {
+                        ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                    CustomerSubscriptionInfo currents = null;
+                    Core.POPlanServices.ResultCode SREresultCode = new Core.POPlanServices.ResultCode();
+                    List<int> serviceId = new List<int>();
+                    //-----------------------------------------------------------------------------------------------
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        currents = client.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode); // use the ser one 
+                        serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                    }
+
+                    if (EventName == "cvmpromotion_content2xvalidity")
+                    {
+                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = new PromotionService.svc.PromotionBenefit();
+                        List<LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit> ListOfEvaluatePromo = new List<PromotionService.svc.PromotionBenefit>();
+                        foreach (AvailableEventsLookUps Event in availableEventsLookUps)
+                        {
+                            using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                            {
+                                promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+                                ListOfEvaluatePromo.Add(promo);
+                            }
+                        }
+
+
+                        if (ListOfEvaluatePromo != null && ListOfEvaluatePromo.Count > 0)
+                        {
+                            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit Eligablipromo = ListOfEvaluatePromo.FirstOrDefault(x => x.IsAllowed == true && x.IsApplicable == true);
+                            if (Eligablipromo != null)
+                            {
+                                //Activa Case 
+
+                                var CurrentSubscription = currents.CustomerServices.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion /*&&*/ /*x.service == eServiceCategory.Content*/);
+                                if (CurrentSubscription != null)
+                                {
+                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                                    {
+                                        Type = availableEventsLookUps.FirstOrDefault().Type,
+                                        DTO = new Dictionary<string, dynamic> { { "ContantType", CurrentSubscription.ServiceType }, { "Status", "Active" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", 180 }, { "ExtensionValidityInDays", 180 } },
+                                        Code = null,
+                                        MediaType = null
+                                    };
+                                    Response.Add(AvEvents);
+                                }
+                                else
+                                {
+
+                                    using (POPlanServices client = new POPlanServices())
+                                    {
+                                        var PackagePriceListByCustomer = client.GetPackagePriceListByCustomer(Convert.ToInt16(numberDetails.ProductCode), numberDetails.BookedNumber, out SREresultCode);
+
+                                    }
+                                    //Expired  Case 
+                                    //freePlansServicesWithExpiredPromo = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
+
+                                    //InActive  Case 
+
+                                    //freePlansServicesWithExpiredPromo = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
+                                }
+
+
+                            }
+                            else
+                            {
+                                AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                                {
+                                    Type = availableEventsLookUps.FirstOrDefault().Type,
+                                    DTO =null ,//new DTOValue() {{ "ContantType", null },  { "Status",  SubscribtionStatus.NotEligible },  { "PromoExpiryDate",  null },  { "CurrentValidityInDays",  0 },  {  "ExtensionValidityInDays",  0 } },
+                                    Code = null,
+                                    MediaType = null
+                                };
+                                Response.Add(AvEvents);
+                            }
+
+
+                        }
+                        else
+                        {
+                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                            {
+                                Type = availableEventsLookUps.FirstOrDefault().Type,
+                                DTO = null,//new List<DTOValue>() { new DTOValue { Key = "ContantType", value = null }, new DTOValue { Key = "Status", value = SubscribtionStatus.NotEligible }, new DTOValue { Key = "PromoExpiryDate", value = null }, new DTOValue { Key = "CurrentValidityInDays", value = 0 }, new DTOValue { Key = "ExtensionValidityInDays", value = 0 } },
+                                Code = null,
+                                MediaType = null
+                            };
+                            Response.Add(AvEvents);
+                        }
+
+                    }
+                    else if (EventName == "cvmpromotion_50off380plan")
+                    {
+                        foreach (AvailableEventsLookUps Event in availableEventsLookUps)
+                        {
+                            using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                            {
+                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+
+                                if (promo != null && promo.IsAllowed & promo.IsApplicable)
+                                {
+                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                                    {
+                                        Type = Event.Type,
+                                        DTO = null,//new List<DTOValue>() { new DTOValue { Key = "freeplan", value = promo.PromotionDTO?.Value } },
+                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                    };
+                                    Response.Add(AvEvents);
+
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        foreach (AvailableEventsLookUps Event in availableEventsLookUps)
+                        {
+                            using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                            {
+                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+
+                                if (promo != null && promo.IsAllowed & promo.IsApplicable)
+                                {
+                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                                    {
+                                        Type = Event.Type,
+                                        DTO = null,//new List<DTOValue>() { new DTOValue { Key = "freeplan", value = promo.PromotionDTO?.Value } },
+                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                    };
+                                    Response.Add(AvEvents);
+
+                                }
+                            }
+                        }
+                    }
+
+
+
+
+
+                    ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
         public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
         {
             int RegID = 0;
