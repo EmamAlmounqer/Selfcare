@@ -1150,6 +1150,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     {
                         Results.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                     }
+                    else if (resultCode.ErrorCode == "177")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerhasreachedhislimitfortheinternationalPlan].Result;
+                    }
                     else
                     {
                         Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
