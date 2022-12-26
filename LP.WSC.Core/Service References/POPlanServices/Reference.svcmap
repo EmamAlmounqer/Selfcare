@@ -21,15 +21,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="eaef0108-795f-4e32-b849-8061b658f576" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="3c2adbb0-77d7-4342-9877-26b3955d36b4" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="3cecb2ba-de8f-4d51-a90d-a99e80c3cc9e" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Virgin.SRE.DataTypes1.xsd" MetadataType="Schema" ID="91e1de1b-7b2a-455f-9e9e-f06c8a5b50d4" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="00261f27-25f8-42cf-af91-0347bccab5a3" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
-    <MetadataFile FileName="Virgin.SRE.Common.xsd" MetadataType="Schema" ID="a2e8807b-898d-4a31-b1e2-41f6cde61b51" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="48eaad6a-0923-474b-8690-e3c54cc33c92" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="72e7e6ee-65c1-4a25-8959-8e9d66e07d60" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="376f557e-d76b-487e-8790-e21aed05f1a7" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="Virgin.SRE.DataTypes1.xsd" MetadataType="Schema" ID="2492970b-93ad-4d72-a726-ff8406c10c72" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="1a947f39-8710-46c8-a3b2-d40124935b33" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="Virgin.SRE.Common.xsd" MetadataType="Schema" ID="230deda5-7e58-4789-b04b-e7d5ec826209" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc/mex/mex/mex/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

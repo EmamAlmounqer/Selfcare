@@ -102,6 +102,25 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [EnumMember]
         FreePlan = 3,
     }
+
+
+    [Serializable]
+    [DataContract]
+    public enum SubscribtionStatus
+    {
+        [EnumMember]
+        Active = 1,
+        [EnumMember]
+        NotEligible = 2,
+        [EnumMember]
+        Expired = 3,
+        [EnumMember]
+        Inactive = 4,
+
+    }
+
+
+
     [Serializable]
     [DataContract]
     public enum PlanPromotionType
@@ -200,6 +219,38 @@ namespace LP.WSC.Micro.DataContract.Promotion
 
         
     }
+
+    
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailableEventsResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public Dictionary<string,dynamic> DTO { get; set; }
+        [DataMember]
+        public string MediaType { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DTOValue 
+    {
+        [DataMember]
+        public string Key { get; set; }
+        [DataMember]
+        public dynamic value { get; set; }
+      
+    }
+
+
 
     [Serializable]
     [DataContract]

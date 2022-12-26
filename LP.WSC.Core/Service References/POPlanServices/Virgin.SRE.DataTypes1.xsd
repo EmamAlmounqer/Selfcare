@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -1496,9 +1496,11 @@
       <xs:element minOccurs="0" name="CanSubscribeToServiceViaVM" type="xs:boolean" />
       <xs:element minOccurs="0" name="CurrentSubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExtensionPeriodInDays" type="xs:long" />
       <xs:element minOccurs="0" name="IsAvaiableAsPackPromotion" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsCurrentServiceTrial" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsEligibleForTrialPeriod" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OriginalPeriodInDays" type="xs:long" />
       <xs:element minOccurs="0" name="Service" nillable="true" type="tns:Service" />
       <xs:element minOccurs="0" name="ServiceProvider" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="Status" type="tns:eContentSubscriptionStatus" />

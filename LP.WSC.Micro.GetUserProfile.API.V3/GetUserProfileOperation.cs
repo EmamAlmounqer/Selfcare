@@ -422,7 +422,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             Registration user = db.Registration.Include("Booked_Numbers").FirstOrDefault(r => r.ID == regId && r.IsActive);
                             // Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1);
                             string CRMPickUpAtStore = ConfigurationManager.AppSettings["CRMPickUpAtStore"];
-                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
+                            if (user.CustomerID != null)
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
 
 
                         }

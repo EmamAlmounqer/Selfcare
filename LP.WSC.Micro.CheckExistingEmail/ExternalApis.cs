@@ -27,6 +27,7 @@ using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
+using LP.WSC.Micro.ExternalApis.PromotionService;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -73,6 +74,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
+        private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
+        private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
+
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -222,6 +227,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -364,11 +372,13 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
+
+
                         }
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -543,6 +553,49 @@ namespace LP.WSC.Micro.ExternalApis
                                 //}
                             }
                         }
+
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                {
+
+                                    using (PromotionServiceClient client = new PromotionServiceClient())
+                                    {
+
+                                        int[] services = Array.ConvertAll(SavedPlanResponseObj.Plan.Ids.Split(',').ToArray(), s => int.Parse(s));
+
+                                        PromotionService.PromotionBenefit promotion = client.EvaluatePromotion(int.Parse(SavedPlanResponseObj.ProductCode), promo.PromotionId, promo.PluginCode, MSISDN, services, null);
+
+                                        if (promotion?.PromotionDTO != null)
+                                        {
+                                            _isDigitalPromo = true;
+                                        }
+                                        else
+                                        {
+                                            _isDigitalPromo = false;
+                                        }
+
+                                    }
+                                }
+                                else
+                                {
+                                    _isDigitalPromo = false;
+                                }
+
+
+                            }
+
+                        }
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1549,12 +1602,12 @@ namespace LP.WSC.Micro.ExternalApis
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
             CustomerService promoSubscribtionDetails = new CustomerService();
-            PromotionDetails PromoDetails = new PromotionDetails();
+            Core.POPlanServices.PromotionDetails PromoDetails = new Core.POPlanServices.PromotionDetails();
             string PromoType = "";
             string INTPromoSize = "";
             List<int> ServiceId = null;
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-            PromotionBenefit AddPromoresult = new PromotionBenefit();
+            Core.POPlanServices.PromotionBenefit AddPromoresult = new Core.POPlanServices.PromotionBenefit();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1633,7 +1686,7 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         POPlanServices Clinet = new POPlanServices();
-                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
 
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
@@ -6075,7 +6128,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
-                                    //{
+                                                                                                                        //{
                                     if (responseCode == 0)
                                     {
                                         onetimerechargebycardlog.Status = 1;
@@ -6398,6 +6451,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanV2Response GetSavedPlanV2(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanV2Response SavedPlanResponseObj = new SavedPlanV2Response();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -6547,7 +6603,7 @@ namespace LP.WSC.Micro.ExternalApis
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -6655,7 +6711,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
+                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
                         if (usercard != null)
                         {
                             var paymentgateway = new PaymentGateWayAPIs();
@@ -6705,6 +6761,23 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
                             SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x => x.Value).ToList();
+
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                    _isDigitalPromo = true;
+                            }
+                        }
+                        else if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+                        else
+                            _isDigitalPromo = false;
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -6757,6 +6830,10 @@ namespace LP.WSC.Micro.ExternalApis
                 return reservedNumberDetails;
             }
         }
+
+
+
+
     }
 }
 

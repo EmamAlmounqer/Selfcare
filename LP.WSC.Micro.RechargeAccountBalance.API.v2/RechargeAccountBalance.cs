@@ -2090,7 +2090,36 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     {
                         balance = Convert.ToDecimal(accountDetails.Balance);
                     }
+                    //string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
+                    //string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
+                    //int aggCounterID = int.Parse(AggWalletCounter);
 
+                    //Counter[] counterStrike = null;
+                    //int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(servicepayment.MSISDN, out counterStrike);
+                    //if (getAccountCountersResult == 0)
+                    //{
+                    //    decimal RemainingBalance;
+                    //    decimal BounsWallet;
+                    //    decimal RemainingBalanceValue;
+                    //    var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
+                    //    var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+
+                    //    if (aggWalletCounter != null)
+                    //    {
+                    //        if (BonusWalletCounter != null && Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]))
+                    //        {
+                    //            RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                    //            BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                    //            RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                    //        }
+                    //        else
+                    //        {
+                    //            RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                    //            RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                    //            BounsWallet = 0;
+                    //        }
+                    //    }
+                    //}
                     rechargeAmountWithVAT = servicepayment.Amount;
                 }
 
@@ -3071,7 +3100,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
-
+            string brand = HttpClientContext.Get("Virgin-Brand");
             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
             if (NumberDetails == 0)
             {
@@ -3088,10 +3117,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 return paymentonetimeresults;
             }
 
-           
+
             using (var db = new WSCEntities())
             {
-                
+
                 var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
                 if (bookednumber == null || bookednumber.RegId == 0)
@@ -3105,7 +3134,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 }
 
                 var oRegistration = db.Registration.FirstOrDefault(x => x.Email == emailAddresss);
-                
+
                 if (amount >= 0.1m)
                 {
                     int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
@@ -3144,14 +3173,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         uid = crmresponse.AccountNo;
                     else
                         uid = accountDetails.AccountNum;
-
                     PaymentRequest paymentRequest = new PaymentRequest();
                     paymentRequest.CardAlias = "";
                     paymentRequest.CVV = "";
                     paymentRequest.EmailAddresss = emailAddresss;
                     paymentRequest.UserIp = userIp;
                     paymentRequest.UID = uid;
-                    paymentRequest.Channel = ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID;
+                    paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "friendi" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
                     paymentRequest.PaymentMethodID = eMethodID.KNet;
                     paymentRequest.IsOnlinePayment = true;
                     paymentRequest.Benefited_UID = uid;

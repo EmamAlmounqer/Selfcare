@@ -14,8 +14,8 @@
     <RootNamespace>LP.WSC.Micro.ExternalApis</RootNamespace>
     <AssemblyName>LP.WSC.Micro.ExternalApis</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
-    <IISExpressSSLPort>44374</IISExpressSSLPort>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort>44371</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
@@ -53,6 +53,18 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Desktop\New folder (3)\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Desktop\New folder (3)\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -94,10 +106,20 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Service References\ActivationService\ActivationService.wsdl" />
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.AccountDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateByIAMTokenResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateByIAMTokenResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateMerchantResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateVASCOCustomerResponse.datasource">
@@ -133,6 +155,12 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivationSummaryReportFPE.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ArrayOfKeyValueOfstringstringKeyValueOfstringstring.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.AssociateScannedSimResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.AvailableNumber.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -140,6 +168,24 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.BatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.BookNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CallNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CancelBookingNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CancelCustomerSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CancelPortInRequestResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CancelPortInResponse.datasource">
@@ -151,13 +197,37 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ChangeOfOwnerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ChangeSubscriptionTypeDSTResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ChangeSubscriptionTypeResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckActivationStatusResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckCustomerSubscriptionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckEligibilityServiceByMSISDNResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckEligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckEligibilityServiceV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckProductSellingEligibilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckSematiAuthenticationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.City.datasource">
@@ -170,6 +240,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CustomerActivationsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CustomerActivePlanDetailsResponse.datasource">
@@ -190,6 +263,12 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.DeliveryReportResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.DoActivationProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.DoSIMSwapProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.EligibilityServiceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -199,147 +278,31 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GenderContract.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetVASCOActivationDetailsResponse.datasource">
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAccountBalanceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetVirginKitStatusResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IdTypeContract.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IdVerificationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IMSIStatus.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ModernTradeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.MTDataCustomeMTReportResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyCustomerActionResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NumberInfo.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.OTPResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductCategoryDC.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductSellingResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ReplaceSIMResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ReservationInfo.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.RollbackActivationByFormResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.RollbackOwnershipChangeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMReplacementResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.Subscription.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TelecomProvider.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateMSISDNInActivationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminationReasonModel.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UmrahBatchActivationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UmrahIMSIActivationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateIDBookingResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateSimCardResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateUpateIdentityMasterResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VanityRatePlan.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VanityTypeDetails.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VASCOActivationDetail.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyCustomerIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyMFSusersResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyVirginCustomerIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyVirginVanityNumberResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ActivateSIMSTCCActivateSIMSTCCResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductCatalog.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMTerminationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Service References\ActivationService\CasEndpointService.wsdl" />
-    <None Include="Service References\ActivationService\IActivationService.wsdl" />
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ArrayOfKeyValueOfstringstringKeyValueOfstringstring.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CallNotificationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ChangeSubscriptionTypeDSTResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CheckEligibilityServiceV2Response.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.CustomerActivationsResponse.datasource">
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAccountDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationCountersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationDataForCRMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationDateByAccountNoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationDetailsReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationFPESummaryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationGradeSummaryReportResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetActivationsByDealerListResponse.datasource">
@@ -354,6 +317,12 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAllowedIDTypesByIMSIResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAndReserveESIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAssociatedShopsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAvailableNumbersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -361,6 +330,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetAvailableProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetBorderNumberResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetCityListResponse.datasource">
@@ -372,7 +344,25 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetCountryListResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetCustomerActivationCountByIdNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetCustomerActivationCountResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetCustomerSubscriptionInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetDailyActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetDealerActivationCountForTheMonthResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetDealerActivationCountForTodayResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetFailedOwnerChangeRequestResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetGenderListResponse.datasource">
@@ -388,6 +378,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetServiceProvidersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetSMDPByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetSubscriptionBrandResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetSubscriptionTypesResponse.datasource">
@@ -408,10 +404,109 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetVanityTypesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetVASCOActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.GetVirginKitStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IdTypeContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IdVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IMSIStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsActiveCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsCustomerEligibleForDSTOnboardingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsIdTypeEligibleForAbsherResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsIdVerifiedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsNumberQuarantinedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsOwnerChangedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.LogFingerprintNFIQTrialsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.LoginToSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.M2MActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.M2MActivationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.MobileTrasnferResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.MTDataCustomeMTReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyActivateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyChangeOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyFirstActivityEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyFirstChargeableEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyPapersEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NotifyRequestActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.NumberInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.OTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.RequesterClass.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ResendEsimQRResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ReservationInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ReSubmitFailedOwnershipChangeResponse.datasource">
@@ -423,13 +518,163 @@
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ResubmitRejectedRequestVirginResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.RollbackActivationByFormResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.RollbackOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SearchLogsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SearchModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SelfCareSIMTerminationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SendEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SendOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SubmitOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.SubmitProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TelecomProvider.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateSubscriptionEXResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateSubscriptionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateSubscriptionUponPortInCancelationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminateSubscriptionWithDetailedResponseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminationReasonModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.TerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UmrahBatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UmrahIMSIActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UmrahOperationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UpdateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UpdateEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.UpdateNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateCancelPortInRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateGeoLocationTestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateIDBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateIDBookingResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateSimCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateSimCardResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.ValidateUpateIdentityMasterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VanityRatePlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VanityTypeDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VASCOActivationDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerfityChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyCustomerIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyCustomerSubscriptionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyMFSusersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyMFSusersResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyVirginCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VerifyVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.VirginKitStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ActivationService\LP.WSC.Micro.ExternalApis.ActivationService.WriteToLocalFolderResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\AddToQueue\esbAddToQueue2.xsd">
@@ -672,9 +917,38 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <Content Include="Service References\PromotionService\LP.WSC.Micro.ExternalApis.PromotionService.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PromotionService\LP.WSC.Micro.ExternalApis.PromotionService.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PromotionService\PromotionService.disco" />
+    <None Include="Service References\PromotionService\configuration91.svcinfo" />
+    <None Include="Service References\PromotionService\configuration.svcinfo" />
+    <None Include="Service References\PromotionService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\Register_Service\LP.WSC.Micro.ExternalApis.Register_Service.booleanResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\PromotionService\PromotionService.wsdl" />
+    <None Include="Service References\PromotionService\PromotionService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PromotionService\PromotionService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PromotionService\PromotionService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PromotionService\PromotionService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PromotionService\PromotionService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\Register_Service\configuration91.svcinfo" />
     <None Include="Service References\Register_Service\configuration.svcinfo" />
     <None Include="Service References\Register_Service\Reference.svcmap">
@@ -756,6 +1030,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\PlanServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\PromotionService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -884,6 +1163,7 @@
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
+    <WCFMetadataStorage Include="Service References\PromotionService\" />
     <WCFMetadataStorage Include="Service References\Register_Service\" />
     <WCFMetadataStorage Include="Service References\SREServices\" />
   </ItemGroup>
@@ -1080,16 +1360,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
-          <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>60286</DevelopmentServerPort>
-          <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.ExternalApis</IISUrl>
-          <NTLMAuthentication>False</NTLMAuthentication>
-          <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
-          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

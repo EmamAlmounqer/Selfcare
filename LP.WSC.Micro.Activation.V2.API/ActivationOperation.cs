@@ -1901,13 +1901,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                         if (tripInfo.status == "DRIVER_HERE")
                         {
                             NotificationEngine notification = new NotificationEngine();
-                            notification.CallNotification("CheckStatus", user.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+                            notification.CallNotification("CheckStatus", user.Email, new LP.WSC.Core.Utilites.PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
                         }
                         if (tripInfo.status == "CANCELED" && delivery.DriverCancellationID != null)
                         {
                             Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
                             NotificationEngine notification = new NotificationEngine();
-                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new LP.WSC.Core.Utilites.PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
                         }
                     }
 
@@ -2606,7 +2606,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             Registration UserRegistration = new Registration();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             NotificationEngine notification = new NotificationEngine();
-            List<EventParam> parameterList = new List<EventParam>();
+            List<LP.WSC.Core.Utilites.EventParam> parameterList = new List<LP.WSC.Core.Utilites.EventParam>();
             string _esimQR = string.Empty;
             DataContract.Activations.booleanResult Results = new DataContract.Activations.booleanResult();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
@@ -2623,11 +2623,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                     _esimQR = client.GetSMDPByMSISDN(MSISDN);
                     WSCEntities db = new WSCEntities();
                     if (regId != 0) UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    parameterList = new List<EventParam>();
-                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
-                    parameterList.Add(new EventParam() { Name = "EsimQR", Value = _esimQR });
+                    parameterList = new List<LP.WSC.Core.Utilites.EventParam>();
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "MSISDN", Value = MSISDN });
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "EsimQR", Value = _esimQR });
 
-                    notification.CallNotification("Activation/SendeSIMQR", UserRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                    notification.CallNotification("Activation/SendeSIMQR", UserRegistration.Email, new LP.WSC.Core.Utilites.PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -2651,7 +2651,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                 return Results;
             }
             NotificationEngine notification = new NotificationEngine();
-            List<EventParam> parameterList = new List<EventParam>();
+            List<LP.WSC.Core.Utilites.EventParam> parameterList = new List<LP.WSC.Core.Utilites.EventParam>();
 
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
@@ -2661,13 +2661,13 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                     WSCEntities db = new WSCEntities();
                     if (regId != 0) UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    parameterList = new List<EventParam>();
-                    parameterList.Add(new EventParam() { Name = "CustomerName", Value = fullName });
-                    parameterList.Add(new EventParam() { Name = "Email", Value = email });
-                    parameterList.Add(new EventParam() { Name = "CustomerAddress", Value = address });
-                    parameterList.Add(new EventParam() { Name = "ContactNumber", Value = number });
+                    parameterList = new List<LP.WSC.Core.Utilites.EventParam>();
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "CustomerName", Value = fullName });
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "Email", Value = email });
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "CustomerAddress", Value = address });
+                    parameterList.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "ContactNumber", Value = number });
 
-                    notification.CallNotification("Activation/SubmitSimRequest", email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                    notification.CallNotification("Activation/SubmitSimRequest", email, new LP.WSC.Core.Utilites.PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -2766,7 +2766,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     }
                     else
                     {
-                        //requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                         requestActivation.Response = CheckIdentity.Response;
                         return requestActivation;
                     }
@@ -2886,6 +2886,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                 {
                     _userIdentity.AbsherToken = AbsherToken.Token;
                     _userIdentity.IsValid = true;
+                    //_userIdentity.AbsherToken = null;
+                    _userIdentity.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
                 }
                 else if (db.UserIdentity.Any(x => x.RegId == RegId))
                 {

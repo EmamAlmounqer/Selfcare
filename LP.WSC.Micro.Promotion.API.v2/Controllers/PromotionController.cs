@@ -745,5 +745,94 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 }
             }
         }
+
+
+
+        [APIResponse(-7129, "No Promo Code Set For User.")]
+        [APIResponse(-27, "Please call login first.")]
+
+        [HttpGet]
+        [Route("AvailableEvents")]
+        public List<AvailableEventsResponse> AvailableEvents(string EventName, string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "EventName", EventName }, { "MSISDN", MSISDN } };
+
+            List<AvailableEventsResponse> returnParam = new List<AvailableEventsResponse>();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                ResponseResult ListResult = new ResponseResult();
+                try
+                {
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+
+                        returnParam = opration.AvailableEvents(EventName, MSISDN, out ListResult);
+                        if (EventName == "cvmpromotion_content2xvalidity")
+                            returnParam.Add(new AvailableEventsResponse() { Code = "40_6MonthsValidity", DTO =  new Dictionary<string, dynamic> { { "ContantType", "ANGHAMI" }, { "Status", "Active" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", 180 }, { "ExtensionValidityInDays", 180 } } , MediaType = null, Type = "Content" });
+
+                        if (EventName == "cvmpromotion_50off380plan")
+                            returnParam.Add(new AvailableEventsResponse() { Code = "31_", DTO =  new Dictionary<string, dynamic> {  {   "PlanPrice",   380 },  {  "DiscountPercentage", 50 },  { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, {"PlanPriceWithDiscount",  190 } }, MediaType = null, Type = "Discount" });
+
+                        ListResult.Code = 8;
+                        // outParam.Add("returnParam", returnParam);
+                        //audit.NotifyOutputParameters(outParam, "", "AvailableEvents");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    ListResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    ListResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    ListResult = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (ListResult.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
     }
 }

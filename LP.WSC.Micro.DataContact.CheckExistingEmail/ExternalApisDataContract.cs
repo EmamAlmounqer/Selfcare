@@ -805,6 +805,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public List<PromotionIDs> PromotionIDs { get; set; }
 
+        [DataMember]
+        public bool IsDigitalOffer { get; set; }
+
+        
+
     }
 
     [Serializable]
@@ -2501,6 +2506,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<PromotionIDs> PromotionIDs { get; set; }
+
+        [DataMember]
+        public bool IsDigitalOffer { get; set; }
 
     }
 

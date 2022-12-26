@@ -660,7 +660,7 @@ namespace LP.WSC.Micro.CallBarring.API
                     PackageTypeIDs = null,
                     ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN),
                     Promotion = null,
-                    ServiceChargingType = null,// new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable },
+                    ServiceChargingType = /*null,//*/ new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable },
                     ServiceIds = null,
                     ServiceTypes = new List<int>() { (int)eServiceType.CallBarring }
                 }, out resultCode);

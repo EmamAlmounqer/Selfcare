@@ -1030,3 +1030,4 @@ C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInforma
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LP-EsrssTE\Source\Repos\selfcare2\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\LAP-MAS\source\repos\selfcare\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
