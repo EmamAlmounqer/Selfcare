@@ -9,6 +9,9 @@ using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.POPlanServices;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContract.GetUserProfile;
 
 namespace LP.WSC.Micro.RechargeByVoucher.api.v2
 {
@@ -58,6 +61,32 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
                     responseCode = 7;
                     return rechargeResponse;
                 }
+
+                //--------------Check Digital Offer----------------------------------------------
+                IRestResponse response = null;
+                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseGetUserProfileURL"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["IsDigitalOfferApiURL"], Method.GET);
+                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+
+                response = client1.Execute(request);
+
+                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                var DigitalOffersummaryResponse = JsonConvert.DeserializeObject<IsDigitalOfferResponse>(response.Content);
+                if(DigitalOffersummaryResponse?.IsDigitalOffer??false)
+                {
+                    responseCode = 11;
+                    return rechargeResponse;
+                }
+              
+
+                //-------------------------------------------------------------------------------
                 responseCode = CreditManagementAPIs.GetVoucherDetails(voucherCode, out voucherDetails);
                 responseCode = CreditManagementAPIs.voucherRefill(MSISDN, voucherCode, out voucherRefillDetails);
                 if (responseCode == 0)

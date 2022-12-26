@@ -2911,6 +2911,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7290")]
         ThereIsNoContactNumber,
 
+        [Description("Recharge By Voucher Is Not Allowed For Digital Offer")]
+        [WSCEnumAttribute("-7291")]
+        RechargeByVoucherIsNotAllowedForDigitalOffers,
+
     }
 
     public class ValidationMsg

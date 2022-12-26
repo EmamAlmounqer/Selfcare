@@ -49,7 +49,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 POPlanServices POClient = new POPlanServices();
                                 var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                                 productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == ProductsCategory.ToLower());
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
                             }
                             else
                             {
@@ -69,11 +69,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             string ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
                             if (oCustomerAgeRange != null)
-                               ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                                ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                             POPlanServices POClient = new POPlanServices();
                             var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                             productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == ProductsCategory.ToLower());
                         }
                         else
                         {
@@ -153,14 +152,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
                     }
 
-                    if (product != null && !(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
-                    {
-                        bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
-                    }
-                    else
-                    {
+                    //if (number != null && number.RegId == RegId && product != null && !(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree") != null ? bool.Parse(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree").Value) : false) && vanity.Price == 0)
+                    //{
+                    //    bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
+                    //}
+                    //else if (number != null && number.RegId != RegId && product != null && !(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product?.ProductAttributes?.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
+                    //{
+                    //    bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
+                    //}
+                    //else
+                    //{
                         bookedNumber.NumberPrice = vanity.Price;
-                    }
+                    //}
                     if (userAddonDetails != null && threshold != null)
                     {
                         bookedNumber.IsMonthlyTopup = true;
@@ -515,7 +518,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
-                                if (responseResult.ErrorCode == "000")
+                                if (responseResult.ErrorCode == "000" && benefit != null && benefit.PromotionDTO != null)
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
 

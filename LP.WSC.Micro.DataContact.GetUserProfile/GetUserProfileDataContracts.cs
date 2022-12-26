@@ -1005,6 +1005,16 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
     }
 
 
+    [Serializable]
+    [DataContract]
+    public class IsDigitalOfferResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsDigitalOffer { set; get; }
+
+    }
+
+
     public class VATDetails
     {
         [DataMember]
@@ -1027,4 +1037,16 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public bool Value { get; set; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class PromotionIDs
+    {
+        [DataMember]
+        public int PromotionId { get; set; }
+
+        [DataMember]
+        public string PluginCode { set; get; }
+
+    }
 }

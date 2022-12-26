@@ -220,42 +220,45 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     {
                         //if (Convert.ToInt32(ClientContext.Instance["RegId"]) == registration.ID)
                         //{
-                            if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
+                        if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
+                        {
+                            bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
+                            if (CommonUtilites.ValidPassword(newPassword))
                             {
-                                bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
-                                if (CommonUtilites.ValidPassword(newPassword))
+                                registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                                //registration.IsEmailVerified = true;
+                                db.SaveChanges();
+                                if (string.IsNullOrEmpty(registration.Password))
                                 {
-                                    registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                                    //registration.IsEmailVerified = true;
-                                    db.SaveChanges();
-                                    if (string.IsNullOrEmpty(registration.Password))
+                                    Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                    if (bookedNumber != null)
                                     {
-                                        Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                                        if (bookedNumber != null)
-                                        {
-                                            HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                                            HttpClientContext.Add("ResponseCode", "9");
-                                        }
-                                        else
-                                            HttpClientContext.Add("BookedNumber", string.Empty);
+                                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                        HttpClientContext.Add("ResponseCode", "9");
                                     }
-                                    else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
-                                    {
-                                        HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
-                                    }
-                                    if (ChannelID.ToLower() != "web")
-                                    {
-                                        string APISessionId = ClientContext.APISessionId();
-                                        /*System.Threading.Tasks.Task.Run(() =>*/
-                                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId/*)*/);
-                                    }
-                                    return (new ValidationMsg())[ResponseCode.Success].Result;
+                                    else
+                                        HttpClientContext.Add("BookedNumber", string.Empty);
                                 }
-                                else
+                                else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
                                 {
-                                    return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                    HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
                                 }
+                                if (ChannelID.ToLower() != "web")
+                                {
+                                    string APISessionId = ClientContext.APISessionId();
+                                    System.Threading.Tasks.Task.Run(() =>
+                                    CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId));
+
+                                    //System.Threading.Tasks.Task.Run(() => 
+                                    //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                }
+                                return (new ValidationMsg())[ResponseCode.Success].Result;
                             }
+                            else
+                            {
+                                return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                            }
+                        }
                         //}
 
                         //else

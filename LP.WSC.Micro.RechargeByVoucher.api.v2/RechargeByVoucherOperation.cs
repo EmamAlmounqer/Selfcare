@@ -67,6 +67,10 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
             }
+            else if (responseCode == 11)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.RechargeByVoucherIsNotAllowedForDigitalOffers].Result;
+            }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

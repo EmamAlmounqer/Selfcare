@@ -309,5 +309,39 @@ namespace LP.WSC.DataAccess
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetAdjustmentDetails_Result>("GetAdjustmentDetails", msisdnParameter, fromDateParameter, toDateParameter);
         }
+    
+        public virtual int GetNationalSMS_Backup(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetNationalSMS_Backup", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetNationalSMS_Backup_1(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetNationalSMS_Backup_1", msisdnParameter, fromDateParameter, toDateParameter);
+        }
     }
 }

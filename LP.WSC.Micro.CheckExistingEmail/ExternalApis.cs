@@ -27,6 +27,7 @@ using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
+using LP.WSC.Micro.ExternalApis.PromotionService;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -70,10 +71,13 @@ namespace LP.WSC.Micro.ExternalApis
 
         private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
-        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
+        private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
+        private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
+
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -223,6 +227,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -365,11 +372,13 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
+
+
                         }
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -544,6 +553,49 @@ namespace LP.WSC.Micro.ExternalApis
                                 //}
                             }
                         }
+
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                {
+
+                                    using (PromotionServiceClient client = new PromotionServiceClient())
+                                    {
+
+                                        int[] services = Array.ConvertAll(SavedPlanResponseObj.Plan.Ids.Split(',').ToArray(), s => int.Parse(s));
+
+                                        PromotionService.PromotionBenefit promotion = client.EvaluatePromotion(int.Parse(SavedPlanResponseObj.ProductCode), promo.PromotionId, promo.PluginCode, MSISDN, services, null);
+
+                                        if (promotion?.PromotionDTO != null)
+                                        {
+                                            _isDigitalPromo = true;
+                                        }
+                                        else
+                                        {
+                                            _isDigitalPromo = false;
+                                        }
+
+                                    }
+                                }
+                                else
+                                {
+                                    _isDigitalPromo = false;
+                                }
+
+
+                            }
+
+                        }
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1550,12 +1602,12 @@ namespace LP.WSC.Micro.ExternalApis
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
             CustomerService promoSubscribtionDetails = new CustomerService();
-            PromotionDetails PromoDetails = new PromotionDetails();
+            Core.POPlanServices.PromotionDetails PromoDetails = new Core.POPlanServices.PromotionDetails();
             string PromoType = "";
             string INTPromoSize = "";
             List<int> ServiceId = null;
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-            PromotionBenefit AddPromoresult = new PromotionBenefit();
+            Core.POPlanServices.PromotionBenefit AddPromoresult = new Core.POPlanServices.PromotionBenefit();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1634,7 +1686,7 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         POPlanServices Clinet = new POPlanServices();
-                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
 
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
@@ -2005,106 +2057,45 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool VerifiEmailAddress(string email)
         {
+
             bool issuccess = false;
-            using (WSCEntities db = new WSCEntities())
+            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+
+            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+            WebResponse webResponse = null;
+            APIResultResponse = new APIResponse();
+            try
             {
-                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
-                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
-
-                APIResultResponse = new APIResponse();
-                if (VerifiedEmail == null)
+                webResponse = myRequest.GetResponse();
+                using (var reader = new StreamReader(webResponse.GetResponseStream()))
                 {
-                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
-                    {
-                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                    APIResultResponse.result = result["result"];
+                }
 
-                        WebResponse webResponse = null;
-
-                        try
-                        {
-                            webResponse = myRequest.GetResponse();
-
-                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                            {
-                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                                APIResultResponse.result = result["result"];
-                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                                {
-                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
-                                    db.SaveChanges();
-                                }
-                            }
-                        }
-                        catch (Exception exception)
-                        {
-                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
-                        }
-                        finally
-                        {
-                            if (webResponse != null)
-                            {
-                                webResponse.Dispose();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
-                        {
-
-
-                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
-                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
-                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
-                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
-                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
-
-                            HttpWebResponse webResponse = null;
-
-                            try
-                            {
-                                webResponse = (HttpWebResponse)myRequest.GetResponse();
-
-                                if (webResponse.StatusCode == HttpStatusCode.OK)
-                                {
-                                    APIResultResponse.result = "success";
-                                    issuccess = true;
-                                }
-
-                            }
-                            catch (Exception exception)
-                            {
-                                APIResultResponse.result = "failed";
-                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
-                            }
-
-                            finally
-                            {
-                                if (webResponse != null)
-                                {
-                                    webResponse.Dispose();
-                                }
-                            }
-                        }
-                        else
-                        {
-                            APIResultResponse.result = "success";
-                            issuccess = true;
-                        }
-                    }
+                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                {
+                    issuccess = true;
                 }
                 else
                 {
-                    APIResultResponse.result = "success";
-                    issuccess = true;
+                    issuccess = false;
+                }
+            }
+            catch (Exception exception)
+            {
+                LP.WSC.Core.Logs.Logs.Error(exception, null);
+            }
+            finally
+            {
+                if (webResponse != null)
+                {
+                    webResponse.Dispose();
                 }
             }
             return issuccess;
+
         }
 
         public NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request, out int responseCode)
@@ -5448,11 +5439,11 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (!productcategory.Contains("Family"))
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1, oldemail = OldEmail });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
                         }
                         else
                         {
-                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2, oldemail = OldEmail });
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
                         }
 
                         // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
@@ -6137,7 +6128,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
-                                    //{
+                                                                                                                        //{
                                     if (responseCode == 0)
                                     {
                                         onetimerechargebycardlog.Status = 1;
@@ -6460,6 +6451,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanV2Response GetSavedPlanV2(string MSISDN, out int responseCode)
         {
+            List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
+            List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanV2Response SavedPlanResponseObj = new SavedPlanV2Response();
             //Booked_Numbers bookednumberwithpromo = null;
@@ -6475,10 +6469,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    var bookednumbers = new Booked_Numbers();
-                    bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
-                    if (bookednumbers == null)
-                        bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
                     {
@@ -6502,9 +6493,16 @@ namespace LP.WSC.Micro.ExternalApis
                                 // SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
+                            if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
+                            {
+                                POPlanServices client = new POPlanServices();
+                                SavedPlanResponseObj.ProductCode = client.GetProductCodeByMSISDN((int)bookednumbers.RegId, bookednumbers.BookedNumber).ToString();
+                            }
+                            else
+                            {
+                                SavedPlanResponseObj.ProductCode = DefaultProduct;
 
-                            SavedPlanResponseObj.ProductCode = !string.IsNullOrEmpty(saveplan.ProductCode) ? saveplan.ProductCode : !string.IsNullOrEmpty(bookednumbers.ProductCode) ? bookednumbers.ProductCode : DefaultProduct;
-
+                            }
                             //else
                             //{
                             //    bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
@@ -6605,7 +6603,7 @@ namespace LP.WSC.Micro.ExternalApis
                         else
                         {
                             int RenewalPolicyServiceTypesCounter = 0;
-                            ResultCode resultCode = null;
+                            Core.POPlanServices.ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
                             Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
@@ -6713,7 +6711,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
+                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
                         if (usercard != null)
                         {
                             var paymentgateway = new PaymentGateWayAPIs();
@@ -6763,6 +6761,23 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (SavedPlanResponseObj.PaymentTransactionId != null && SavedPlanResponseObj.PaymentTransactionId.Count > 0)
                             SavedPlanResponseObj.PaymentTransactionId = SavedPlanResponseObj.PaymentTransactionId.DistinctBy(x => x.Value).ToList();
+
+
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.PromotionIDs != null)
+                        {
+                            foreach (var promo in SavedPlanResponseObj.PromotionIDs)
+                            {
+                                if (_listOfDigitalPromotionId.Contains(promo.PromotionId))
+                                    _isDigitalPromo = true;
+                            }
+                        }
+                        else if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                            _isDigitalPromo = true;
+                        else
+                            _isDigitalPromo = false;
+
+
+                        SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -6815,6 +6830,10 @@ namespace LP.WSC.Micro.ExternalApis
                 return reservedNumberDetails;
             }
         }
+
+
+
+
     }
 }
 

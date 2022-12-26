@@ -217,7 +217,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(regid/*, out customerData*/);
                 //using (WSCEntities db = new WSCEntities())
                 //{
-                    
+
                 //    Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
                 //    if (reg != null)
                 //    {
@@ -368,7 +368,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChannelID", Value = ChannelID });
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Web_QR_Email", Value = Web_QR_Email });
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "QR_String", Value = user.Email });
-                            
+
                             HttpClientContext.Add("WebQREmail", param);
 
                             HttpClientContext.Add("ResponseCode", "Web_QR_Email");
@@ -379,7 +379,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         if (flagCode.ToLower() == "PayInStore" && value)
                         {
                             Registration user = db.Registration.Include("Booked_Numbers").FirstOrDefault(r => r.ID == regId && r.IsActive);
-                            Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1 );
+                            Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1);
                             List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = user.Email });
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = UserBookedNumber.BookedNumber });
@@ -393,13 +393,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         if (flagCode.ToLower() == "isstorepickup" || flagCode.ToLower() == "isstorepickup_family" || flagCode.ToLower() == "isstorepickup_iot" || flagCode.ToLower() == "pick_up_in_store")
                         {
                             Registration user = db.Registration.Include("Booked_Numbers").FirstOrDefault(r => r.ID == regId && r.IsActive);
-                           // Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1);
+                            // Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1);
                             string CRMPickUpAtStore = ConfigurationManager.AppSettings["CRMPickUpAtStore"];
-                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
+                            if (user.CustomerID != null)
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
 
-                           
+
                         }
-                        
+
                         return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                     }
                     else

@@ -15,7 +15,7 @@
     <RootNamespace>LP.WSC.Micro.RechargeByVoucher.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.RechargeByVoucher.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>44397</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -73,6 +73,10 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\CallDeliveryAPIs\bin\Debug\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
@@ -178,6 +182,10 @@
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.GetUserProfile\LP.WSC.Micro.DataContract.GetUserProfile.csproj">
+      <Project>{4FAF5AC7-E664-417C-946C-BD017DB1DF72}</Project>
+      <Name>LP.WSC.Micro.DataContract.GetUserProfile</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.AutoRechargeDetails\LP.WSC.Micro.DataContract.AutoRechargeDetails.csproj">
       <Project>{ee579e0f-fbbb-40e4-9ce8-9f0a3614cfd5}</Project>
