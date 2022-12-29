@@ -62,7 +62,7 @@ namespace LP.WSC.Core
             using (WSCEntities db = new WSCEntities())
             {
                 UserSelectedPlan userOldPlan = db.UserSelectedPlan.OrderByDescending(x=> x.CreationDate).FirstOrDefault(p => p.RegId == regId && p.PromotionId != null);
-                int? promoID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial).VanityLevels.PromotionID;
+                int? promoID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).VanityLevels.PromotionID;
                 if (userOldPlan != null && userOldPlan.ServicePaymentId == null && (userOldPlan.PromotionId != null && userOldPlan?.PromotionId == promoID))
                 {
                     db.UserSelectedPlan.Remove(userOldPlan);

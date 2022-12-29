@@ -418,7 +418,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     PromotedESIM = true,
                                     eNETTransactionCode = eNETTransactionCode,
                                     HasLostSIM = hasLostSIM,
-                                    MNPOutStanding= eNETOutStanding
+                                    MNPOutStanding = eNETOutStanding
                                 };
 
                                 if (number.ServicePaymentId != null)
@@ -3088,7 +3088,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             if (!number.IsMNP)
                             {
                                 responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                                if (responseCode == 0)
+                                if (responseCode == 0 || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                                 {
                                     try
                                     {
@@ -4700,6 +4700,16 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                 {
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
                     var ChangeOwnerbookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    if (db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber)))
+                    {
+                        responseCode = 0;
+                        return RandomNumbersResponseobj;
+                    }
+                    if (db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber)))
+                    {
+                        responseCode = -6;
+                        return RandomNumbersResponseobj;
+                    }
                     if (bookednumber != null && ChangeOwnerbookednumber == null)
                     {
                         POPlanServices client = new POPlanServices();

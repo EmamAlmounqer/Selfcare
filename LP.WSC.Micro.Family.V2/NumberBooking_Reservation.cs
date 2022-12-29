@@ -1042,6 +1042,17 @@ namespace LP.WSC.Micro.Family.V2
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null /*&& regId != -1*/)
                 {
+                    if (regId != FatherRegidInt)
+                    {
+                        var Access = db.Access.Where(x => x.RegID == FatherRegidInt && x.AccessTypeID == 1).ToList<Access>().Select(x => x.Booked_Numbers).ToList();
+                        var AccessCount = Access.Where(x => x.ReservationStatus == 3 && x.BookingStatus == 1).Count();
+                        int SIMcount = FatherRegistration.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit);
+                        if ((SIMcount + AccessCount) >= MaximumCountOfCommitReservedNumbers)
+                        {
+                            responseCode = 9;
+                            return false;
+                        }
+                    }
                     if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
                     {
                         responseCode = 9;
@@ -1069,7 +1080,8 @@ namespace LP.WSC.Micro.Family.V2
                         db.Registration.Add(registrationTbl);
                         db.SaveChanges();
                     }
-                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
+                    int AccessCount = AllMainAccountSubNumbers != null ? AllMainAccountSubNumbers.Count() : 0;
+                    if ((registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) + AccessCount) >= MaximumCountOfCommitReservedNumbers)
                     {
                         responseCode = 9;
                         return false;

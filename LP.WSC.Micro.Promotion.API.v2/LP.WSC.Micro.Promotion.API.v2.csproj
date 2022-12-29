@@ -172,12 +172,6 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Connected Services\ActivationService\Get.disco" />
-    <Content Include="Connected Services\PromotionService.svc\LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\PromotionService.svc\LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionDetails.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
     <None Include="Connected Services\ActivationService\ActivationService.xsd">
       <SubType>Designer</SubType>
@@ -227,6 +221,12 @@
     <None Include="Connected Services\ActivationService\ActivationService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Connected Services\PromotionService.svc\LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PromotionService.svc\LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionDetails1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\PromotionService.svc\PromotionService.disco" />
     <None Include="Connected Services\PromotionService.svc\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService.svc\configuration.svcinfo" />
@@ -298,6 +298,8 @@
     <None Include="Connected Services\PromotionService.svc\PromotionService4.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.PromotionBenefit.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.PromotionDetails.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

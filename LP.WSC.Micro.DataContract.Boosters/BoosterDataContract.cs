@@ -127,6 +127,8 @@ namespace LP.WSC.Micro.DataContract.Boosters
     {
         [DataMember]
         public string BoosterValidity { set; get; }
+        [DataMember]
+        public string BoosterDataValidity { set; get; }
     }
 
     [Serializable]

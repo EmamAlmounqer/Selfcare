@@ -922,6 +922,15 @@
   <wsdl:message name="IPlanService_CustomerHasAttribute_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q100="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q100:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_HandleSubscriptionsToMovePAYG_InputMessage">
+    <wsdl:part name="parameters" element="tns:HandleSubscriptionsToMovePAYG" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_HandleSubscriptionsToMovePAYG_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HandleSubscriptionsToMovePAYGResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_HandleSubscriptionsToMovePAYG_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q101="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q101:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1428,6 +1437,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttribute" message="tns:IPlanService_CustomerHasAttribute_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttributeResponse" message="tns:IPlanService_CustomerHasAttribute_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CustomerHasAttributeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CustomerHasAttribute_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HandleSubscriptionsToMovePAYG">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG" message="tns:IPlanService_HandleSubscriptionsToMovePAYG_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse" message="tns:IPlanService_HandleSubscriptionsToMovePAYG_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_HandleSubscriptionsToMovePAYG_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2635,6 +2649,18 @@
     </wsdl:operation>
     <wsdl:operation name="CustomerHasAttribute">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/CustomerHasAttribute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="HandleSubscriptionsToMovePAYG">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

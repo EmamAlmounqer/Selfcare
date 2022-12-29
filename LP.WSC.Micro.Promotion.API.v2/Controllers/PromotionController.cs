@@ -769,13 +769,13 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                     {
 
                         returnParam = opration.AvailableEvents(EventName, MSISDN, out ListResult);
-                        if (EventName == "cvmpromotion_content2xvalidity")
-                            returnParam.Add(new AvailableEventsResponse() { Code = "40_6MonthsValidity", DTO =  new Dictionary<string, dynamic> { { "ContantType", "ANGHAMI" }, { "Status", "Active" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", 180 }, { "ExtensionValidityInDays", 180 } } , MediaType = null, Type = "Content" });
+                        //if (EventName == "cvmpromotion_content2xvalidity")
+                        //    returnParam.Add(new AvailableEventsResponse() { Code = "40_6MonthsValidity", DTO =  new Dictionary<string, dynamic> { { "ContantType", "ANGHAMI" }, { "Status", "Active" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", 180 }, { "ExtensionValidityInDays", 180 } } , MediaType = null, Type = "Content" });
 
-                        if (EventName == "cvmpromotion_50off380plan")
-                            returnParam.Add(new AvailableEventsResponse() { Code = "31_", DTO =  new Dictionary<string, dynamic> {  {   "PlanPrice",   380 },  {  "DiscountPercentage", 50 },  { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, {"PlanPriceWithDiscount",  190 } }, MediaType = null, Type = "Discount" });
+                        //if (EventName == "cvmpromotion_50off380plan")
+                        //    returnParam.Add(new AvailableEventsResponse() { Code = "31_", DTO =  new Dictionary<string, dynamic> {  {   "PlanPrice",   380 },  {  "DiscountPercentage", 50 },  { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, {"PlanPriceWithDiscount",  190 } }, MediaType = null, Type = "Discount" });
 
-                        ListResult.Code = 8;
+                        //ListResult.Code = 8;
                         // outParam.Add("returnParam", returnParam);
                         //audit.NotifyOutputParameters(outParam, "", "AvailableEvents");
 

@@ -71,24 +71,24 @@ namespace LP.WSC.Micro.Offers.Api
                     List<OfferListOb> OffersList = new List<OfferListOb>();
                     if (EnablePreProdOffers)
                     {
-                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        //List<OffersDetail> DBOffer = db.OffersDetail.ToList();
                         List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
-                        foreach (var Offer in DBOffer)
-                        {
-                            OfferListOb ObOffer = new OfferListOb()
-                            {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
-                        }
+                        //foreach (var Offer in DBOffer)
+                        //{
+                        //    OfferListOb ObOffer = new OfferListOb()
+                        //    {
+                        //        Id = Offer.Id,
+                        //        PromotionId = Offer.PromotionId,
+                        //        PluginCode = Offer.PluginCode,
+                        //        OfferType = Offer.OfferType,
+                        //        NavigationKey = Offer.NavigationKey,
+                        //        PreRequisite = Offer.PreRequisite,
+                        //        GroupName = Offer.GroupName,
+                        //        IsAdvertising = Offer.IsAdvertising
+                        //    };
+                        //    OffersList.Add(ObOffer);
+                        //}
 
                         foreach (var Offer in DBOffer_preprod)
                         {

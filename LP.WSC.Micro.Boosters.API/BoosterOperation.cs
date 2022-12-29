@@ -352,6 +352,7 @@ namespace LP.WSC.Micro.Boosters.API
                     {
                        
                         Result.BoosterValidity = Response.ToWSCFormat();
+                        Result.BoosterDataValidity = DateTime.Now.AddDays(7).ToWSCFormat();
                         result = resultCode;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

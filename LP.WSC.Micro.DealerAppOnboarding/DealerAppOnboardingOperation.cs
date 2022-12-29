@@ -1148,6 +1148,10 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.YouReservedNumberToChange].Result;
             }
+            else if (responseCode == -6)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+            }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

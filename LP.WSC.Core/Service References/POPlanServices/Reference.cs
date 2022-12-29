@@ -812,6 +812,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SwitchBuyThroughContent = 53,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MoveToPAYG = 54,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1643,6 +1646,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int ExtensionPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionDTO> ExtraPromotionDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PlanDTO FreePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1807,6 +1813,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
                     this.ExtensionPeriodInDaysField = value;
                     this.RaisePropertyChanged("ExtensionPeriodInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionDTO> ExtraPromotionDetails {
+            get {
+                return this.ExtraPromotionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtraPromotionDetailsField, value) != true)) {
+                    this.ExtraPromotionDetailsField = value;
+                    this.RaisePropertyChanged("ExtraPromotionDetails");
                 }
             }
         }
@@ -4246,6 +4265,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.ePlanStatus RoamingPlanStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eServiceCategory ServiceCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceChargingType ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4763,6 +4785,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.RoamingPlanStatusField.Equals(value) != true)) {
                     this.RoamingPlanStatusField = value;
                     this.RaisePropertyChanged("RoamingPlanStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eServiceCategory ServiceCategory {
+            get {
+                return this.ServiceCategoryField;
+            }
+            set {
+                if ((this.ServiceCategoryField.Equals(value) != true)) {
+                    this.ServiceCategoryField = value;
+                    this.RaisePropertyChanged("ServiceCategory");
                 }
             }
         }
@@ -5360,6 +5395,47 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Expired = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eServiceCategory : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VoiceLocal = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Data = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VoiceInternational = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Roaming = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AddOn = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RenewablePromotion = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceCharge = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Content = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Insurance = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VAS = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VoiceFlexi = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AIRTIME = 12,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -6029,6 +6105,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategoriesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceChargingType> ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6173,6 +6252,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
                     this.PromotionsField = value;
                     this.RaisePropertyChanged("Promotions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategories {
+            get {
+                return this.ServiceCategoriesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceCategoriesField, value) != true)) {
+                    this.ServiceCategoriesField = value;
+                    this.RaisePropertyChanged("ServiceCategories");
                 }
             }
         }
@@ -7061,47 +7153,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         TwiceAYear = 6,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
-    public enum eServiceCategory : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoiceLocal = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Data = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoiceInternational = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Roaming = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AddOn = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RenewablePromotion = 6,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ServiceCharge = 7,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Content = 8,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Insurance = 9,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VAS = 10,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoiceFlexi = 11,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AIRTIME = 12,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -8104,9 +8155,6 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ExtensionPeriodInDaysField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsAvaiableAsPackPromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8114,9 +8162,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsEligibleForTrialPeriodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long OriginalPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.Service ServiceField;
@@ -8180,19 +8225,6 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long ExtensionPeriodInDays {
-            get {
-                return this.ExtensionPeriodInDaysField;
-            }
-            set {
-                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
-                    this.ExtensionPeriodInDaysField = value;
-                    this.RaisePropertyChanged("ExtensionPeriodInDays");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsAvaiableAsPackPromotion {
             get {
                 return this.IsAvaiableAsPackPromotionField;
@@ -8227,19 +8259,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsEligibleForTrialPeriodField.Equals(value) != true)) {
                     this.IsEligibleForTrialPeriodField = value;
                     this.RaisePropertyChanged("IsEligibleForTrialPeriod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long OriginalPeriodInDays {
-            get {
-                return this.OriginalPeriodInDaysField;
-            }
-            set {
-                if ((this.OriginalPeriodInDaysField.Equals(value) != true)) {
-                    this.OriginalPeriodInDaysField = value;
-                    this.RaisePropertyChanged("OriginalPeriodInDays");
                 }
             }
         }
@@ -11569,6 +11588,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CustomerHasAttribute", ReplyAction="http://tempuri.org/IPlanService/CustomerHasAttributeResponse")]
         System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
+        System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12412,6 +12438,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute) {
             return base.Channel.CustomerHasAttributeAsync(MSISDN, Attribute);
+        }
+        
+        public bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleSubscriptionsToMovePAYG(MSISDN, subscriptionid);
+        }
+        
+        public System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleSubscriptionsToMovePAYGAsync(MSISDN, subscriptionid);
         }
     }
 }
