@@ -134,8 +134,6 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-
-
         public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
         {
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
@@ -202,7 +200,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (IsKSA)
                         {
-                            packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes,true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
                             if (productCodes == 5)
                             {
@@ -219,8 +217,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             //if (MSISDN != null)
                             //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
                             //else
-                           
-                            packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
@@ -258,7 +256,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (IsKSA)
                         {
-                            packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel }, out resultCode);
 
                             if (productCodes == 5)
@@ -276,7 +274,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             //if (MSISDN != null)
                             //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
                             //else
-                            packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
 
@@ -597,9 +595,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 return AvailablePacks;
             }
         }
-
-
-
 
     }
 
