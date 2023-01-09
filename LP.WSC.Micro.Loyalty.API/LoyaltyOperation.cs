@@ -943,14 +943,14 @@ namespace LP.WSC.Micro.Loyalty.API
             }
         }
 
-        public async Task<dynamic> getSavedVoucher(string apiKey, int userID)
+        public async Task<dynamic> getSavedVoucher(string apiKey, string MSISDN)
         {
            
             var param = new Dictionary<string, object>();
             param.Add("xAction", "getSavedVoucher");
             param.Add("apiKey", apiKey);
-            param.Add("userID", userID);
-       
+            //param.Add("userID", userID);
+            param.Add("MSISDN", MSISDN);
             string response = await PostURL(param);
             dynamic responseData = JsonConvert.DeserializeObject(response);
             return responseData;

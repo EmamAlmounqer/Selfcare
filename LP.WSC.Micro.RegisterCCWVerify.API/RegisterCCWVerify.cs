@@ -3402,11 +3402,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.NoReservedNumber;
                         return CreditCard;
                     }
-                    if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
-                    {
-                        responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
-                        return CreditCard;
-                    }
+                    // KWT DK-26891
+                    //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive)) 
+                    //{
+                    //    responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                    //    return CreditCard;
+                    //}
                     if (number != null)
                     {
                         if (initialToChangeNumber == null)

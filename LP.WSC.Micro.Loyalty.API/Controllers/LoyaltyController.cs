@@ -1225,11 +1225,11 @@ namespace LP.WSC.Micro.Loyalty.Controllers
 
         [Route("getSavedVoucher")]
         [HttpPost]
-        public async Task<dynamic> getSavedVoucher(string apiKey, int userID)
+        public async Task<dynamic> getSavedVoucher(string apiKey, string MSISDN)
         {
             var param = new Dictionary<string, object>();
             param.Add("apiKey", apiKey);
-            param.Add("userID", userID);
+            param.Add("MSISDN", MSISDN);
           
 
             var outParam = new Dictionary<string, object>();
@@ -1241,7 +1241,7 @@ namespace LP.WSC.Micro.Loyalty.Controllers
                 //{
                 using (LoyaltyOperation loyaltyOperation = new LoyaltyOperation())
                 {
-                    return await loyaltyOperation.getSavedVoucher(apiKey,userID);
+                    return await loyaltyOperation.getSavedVoucher(apiKey, MSISDN);
 
                     //outParam.Add("returnParam", returnParam);
                     //audit.NotifyOutputParameters(outParam, "", "getAppVoucher");

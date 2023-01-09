@@ -522,7 +522,21 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     using (POPlanServices client = new POPlanServices())
                     {
                         currents = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out SREresultCode); // use the ser one 
-                        serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                        if (currents.CustomerServices != null)
+                            serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                        else
+                        {
+                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                            {
+                                Type = availableEventsLookUps.FirstOrDefault().Type,
+                                DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
+                                Code = null,
+                                MediaType = null
+                            };
+                            Response.Add(AvEvents);
+                            ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Response;
+                        }
 
 
                         if (EventName == "cvmpromotion_content2xvalidity")
@@ -572,7 +586,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                     AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                     {
                                                         Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", "InActive" }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
+                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", "InActive" }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
                                                         Code = freePlansService.PluginCode,
                                                         MediaType = null
                                                     };
@@ -583,7 +597,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                     AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                     {
                                                         Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", "Expired" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
+                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", "Expired" }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
                                                         Code = freePlansService.PluginCode,
                                                         MediaType = null
                                                     };

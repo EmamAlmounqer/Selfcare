@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     }
                 }
 
-                UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).OrderByDescending(y => y.CreationDate).ToList();
 
                 if (UserPaymentMethod.Count != 0)
                 {
@@ -112,14 +112,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
-                        DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
+                        if (!string.IsNullOrEmpty(creditCard?.ExpiryDate))
+                        {
+                            DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
+                            _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+                        }
+                        else
+                            _paymentmethode.ExpiryDate = "";
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
                         _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
-                        _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
                         _paymentmethode.SupportRecurringPayment = SupportRecurringPayment;
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
