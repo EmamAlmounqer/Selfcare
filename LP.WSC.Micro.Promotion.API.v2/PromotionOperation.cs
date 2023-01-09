@@ -603,12 +603,30 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                     AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                     {
                                                         Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", DateTime.Now.ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
                                                         Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
                                                         MediaType = null
                                                     };
                                                     Response.Add(AvEvents);
                                                 }
+                                            }
+                                            else
+                                            {
+                                                // Expired Case
+                                                int ExtensionValidityInDays = 0;
+                                                if (Eligablipromo.PluginCode == "3MonthsValidity")
+                                                    ExtensionValidityInDays = 90;
+                                                else
+                                                    ExtensionValidityInDays = 180;
+                                                AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                                                {
+                                                    Type = availableEventsLookUps.FirstOrDefault().Type,
+                                                    DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                                                    Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
+                                                    MediaType = null
+                                                };
+                                                Response.Add(AvEvents);
+                                                break;
                                             }
                                         }
                                     }
