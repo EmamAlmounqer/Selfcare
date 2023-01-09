@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     }
                 }
 
-                UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).OrderByDescending(y => y.CreationDate).ToList();
+                UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
 
                 if (UserPaymentMethod.Count != 0)
                 {
@@ -112,13 +112,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
-                        if (!string.IsNullOrEmpty(creditCard?.ExpiryDate))
+                        if (!string.IsNullOrEmpty(creditCard.ExpiryDate))
                         {
-                            DateTime ExpiryDate = DateTime.Parse(creditCard?.ExpiryDate);
-                            _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+                            DateTime dateTime = DateTime.Parse((creditCard != null) ? creditCard.ExpiryDate : null);
+                            _paymentmethode.ExpiryDate = WSCExtensions.ToWSCFormat(dateTime, false);
                         }
                         else
-                            _paymentmethode.ExpiryDate = "";
+                            _paymentmethode.ExpiryDate = string.Empty;
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
