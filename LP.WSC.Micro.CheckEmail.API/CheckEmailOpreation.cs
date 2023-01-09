@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 if (user != null)
                 {
                     POPlanServices Client = new POPlanServices();
-                   // var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null).Select(x => x.ProductCode.ToString()).ToList();
+                    // var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null).Select(x => x.ProductCode.ToString()).ToList();
                     if (DeviceId != null)
                     {
                         new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) )))
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial))))
                     {
                         List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                         if (!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.AccessTypeID == 1 /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
@@ -93,10 +93,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                             status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
                         }
                     }
-                    else if(IfHaveBookedNumber &&  user.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.IsPrimary))
+                    else if (IfHaveBookedNumber && user.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.IsPrimary))
                     {
                         var UserActiveNumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary);
-                        if(UserActiveNumber!=null)
+                        if (UserActiveNumber != null && !string.IsNullOrEmpty(user.Password))
                         {
                             string subscriptionType = string.Empty;
                             string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(UserActiveNumber.BookedNumber, out subscriptionType);
@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                     if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                                     {
                                         status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotFRiENDiDigital].Result;
-                                       
+
                                     }
                                     else
                                     {
@@ -121,16 +121,18 @@ namespace LP.WSC.Micro.CheckEmail.API
                                     if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                                     {
                                         status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
-                                       
+
                                     }
                                     else
                                     {
                                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                                     }
-                                    
+
                                 }
                             }
                         }
+                        else if (string.IsNullOrEmpty(user.Password))
+                            status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
                     }
                     else if (!string.IsNullOrEmpty(user.Password))
                     {
