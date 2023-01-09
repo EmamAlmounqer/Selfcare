@@ -1620,7 +1620,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
             {
-                if (call.duration > 0 && call.CallZone == 1)
+                if (call.duration > 0 && (call.CallZone == 1|| call.CallZone == 0))
                 {
                     Calls_UsagePlan.Add(new Calls_Details()
                     {
@@ -2860,7 +2860,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         {
                             var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
-                            FromDate = firstDayOfMonth;
+                            //FromDate = firstDayOfMonth;
+
+                            FromDate = DateTime.Now.AddDays(-30);
 
                             ToDate = DateTime.Now;
                         }
@@ -2964,9 +2966,11 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
                         if (IsOMAN)
                         {
-                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            //var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
-                            FromDate = firstDayOfMonth;
+                            //FromDate = firstDayOfMonth;
+                            FromDate = DateTime.Now.AddDays(-30);
+
 
                             ToDate = DateTime.Now;
                         }

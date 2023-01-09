@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web;
-
+using Services = LP.WSC.Micro.DataContract.MGM.Services;
 
 namespace LP.WSC.Micro.MGM.API
 {
@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.MGM.API
                         }
                         else
                         {
-                            Response.CanGenerateAfter =UserActivationDateTime.AddDays(NoOfActiveDays);
+                            Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
                         }
@@ -425,6 +425,7 @@ namespace LP.WSC.Micro.MGM.API
             ResultCode resultCode;
 
             List<Service> Services = null;
+            List<PredefinedPlan> PredefinedServices = null;
 
 
 
@@ -432,6 +433,10 @@ namespace LP.WSC.Micro.MGM.API
             {
                 List<string> countryList = new List<string>();
                 PromotionService.PromotionDetails[] promotionEligibilityDetails = client.GetPromotionEligibilityDetails(productCode, PromoID);
+               
+                  
+                
+                    
 
                 foreach (var item in promotionEligibilityDetails)
                 {
@@ -444,24 +449,15 @@ namespace LP.WSC.Micro.MGM.API
                     PromotionService.Attribute attribute = item.PromotionAttributes.FirstOrDefault(x => x.Key == "EligiblePlansIds");
                     ListIDs = attribute.Value.Split(',').Select(int.Parse).ToList();
 
+                    PromotionService.Attribute PredefinedPlansattribute = item.PromotionAttributes.FirstOrDefault(x => x.Key == "EligiblePredefinedPlans");
+                    List<string> strList = PredefinedPlansattribute.Value.Split(',').ToList();
 
-                    //foreach (var attr in attributes)
-                    //{
-                    //    if (attr.Contains(','))
-                    //    {
-                    //        var lst = attr.Split(',').Select(int.Parse).ToList();
-                    //        ListIDs.AddRange(lst);
-                    //    }
-                    //    else
-                    //    {
-                    //        ListIDs.Add(int.Parse(attr));
-                    //    }
-                    //}
 
                     using (POPlanServices POclient = new POPlanServices())
                     {
+                        PredefinedServices = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = POclient.GetProductCode(regId),PackageTypeID=7 }, out resultCode);
                         Services = POclient.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
-
+                        
                         ResultCode ResultCode;
                         var CountriesWithOperators = POclient.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
                         foreach (var availableService in Services)
@@ -470,28 +466,21 @@ namespace LP.WSC.Micro.MGM.API
                             pack.Services = new List<DataContract.MGM.Services>();
                             LP.WSC.Micro.DataContract.MGM.Services services = new LP.WSC.Micro.DataContract.MGM.Services();
                             services.ID = availableService.Id;
-                            //services.IsChangeBase = ;
+
                             services.Name = availableService.Name;
-                            //services.PausedRenewal = Service.;
+
                             services.Price = availableService.Cost;
                             services.Type = availableService.ServiceType.ToString().Replace('_', '-');
-                            //services.Used = Service.;
-                            //services.Validity = Service.DurationInDays.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
-                            //services.ResetDate = Service..ToWSCFormat();
+
                             services.PriceVATExc = availableService.CostVATExc;
                             services.VATPercentage = availableService.VATPercentage;
                             services.ValidityInDays = availableService.DurationInDays;
                             services.Value = availableService.InitialValue;
                             services.Unit = UnitMaping(availableService.Unit);
 
-                            //services.SubscriptionID = Service.SubscriptionId;
-                            //services.RemainingUnit = Service.MeasurementUnit.ToString();
-                            //services.Remaining = Remaining;
-                            //services.Ordinal = Service.;
-                            //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                            //Services.Countries=Service.ZoneID
+
                             services.CountryCode = availableService.CountryCode;
-                            //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
+
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
                             if (availableService.ZoneIds != null)
@@ -503,13 +492,7 @@ namespace LP.WSC.Micro.MGM.API
 
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
-                                    //if (availableService.Zones != null)
-                                    //{
-                                    //    ISO3 = availableService.Zones.Select(x => x.Name).FirstOrDefault();
-                                    //    services.Countries.Add(ISO3);
-                                    //}
-                                    //else
-                                    //{
+
                                     var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
                                     ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
                                     services.Countries.AddRange(ISO3);
@@ -518,7 +501,7 @@ namespace LP.WSC.Micro.MGM.API
 
 
 
-                                    //}
+
                                 }
 
 
@@ -530,7 +513,7 @@ namespace LP.WSC.Micro.MGM.API
                             pack.Price = availableService.CostVATExc;
                             pack.ValidityInDays = availableService.DurationInDays;
                             pack.Countries = countryList;
-                            //pack.ExpiryDate = availableService.va.ToWSCFormat();
+
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
 
@@ -538,6 +521,82 @@ namespace LP.WSC.Micro.MGM.API
 
 
                         }
+
+                        if(strList!=null )
+                        {
+                            PredefinedServices = PredefinedServices.Where(x => strList.Contains(x.Code)).ToList();
+                            foreach (var Predefinedplan in PredefinedServices)
+                            {
+
+                                availablePacks pack = new availablePacks();
+                                pack.Services = new List<DataContract.MGM.Services>();
+                                foreach (var Service in Predefinedplan.ServiceList)
+                                {
+                                    List<string> PacksCountries = new List<string>();
+                                    Services services = new Services();
+
+                                    services.ID = Service.Id;
+                                    services.Name = Service.Name;
+                                    services.Price = Service.Cost;
+                                    services.Type = Service.ServiceType.ToString().Replace('_', '-');
+                                    services.PriceVATExc = Service.CostVATExc;
+                                    services.VATPercentage = Service.VATPercentage;
+                                    services.ValidityInDays = Service.DurationInDays;
+                                    services.Value = Service.InitialValue;
+                                    services.Unit = UnitMaping(Service.Unit);
+                                    services.CountryCode = Service.CountryCode;
+
+                                    if (Service.ZoneIds != null && Service.ZoneIds.Count > 0)
+                                    {
+                                        services.Countries = new List<string>();
+                                        foreach (int Zones in Service.ZoneIds)
+                                        {
+
+                                            string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                            services.Countries.Add(_CountryCodeISO3);
+                                        }
+                                        //services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds==x.ZoneIds).Select(x => x.CountryCodeISO3).ToList();
+
+
+                                        foreach (string Countrie in services.Countries)
+                                        {
+                                            PacksCountries.Add(Countrie);
+                                        }
+
+
+                                    }
+
+
+                                    services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
+                                    services.TimeSegment = Service.TimeSegment.ToString();
+                                    pack.Services.Add(services);
+
+
+                                }
+
+                                if (Predefinedplan.PlanPrice?.PriceDetails == null)
+                                {
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = Predefinedplan.PlanPrice.NetCost } };
+                                }
+                                else
+                                {
+                                    pack.PriceDetails = Predefinedplan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                }
+                                pack.ID = Predefinedplan.Id.ToString();
+                                pack.PackageType = Predefinedplan.PackageType;
+                                pack.Price = Predefinedplan.PlanPrice.NetCost;
+                                pack.ValidityInDays = Predefinedplan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault(); ;
+                                pack.Countries = countryList;
+                                pack.ChargingType = Predefinedplan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
+                                pack.packCode = "Mix" + "_" + Predefinedplan.PredefinedPlanNameEn;
+
+                                obj.EligibleServices.Add(pack);
+
+
+                            }
+                        }
+                       
+
 
                     }
                     Result.Add(obj);

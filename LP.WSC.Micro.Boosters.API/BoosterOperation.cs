@@ -344,15 +344,19 @@ namespace LP.WSC.Micro.Boosters.API
                     Core.POPlanServices.ResultCode result = new Core.POPlanServices.ResultCode();
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                     Core.POPlanServices.ResultCode resultCode;
-                    var Response = Client.GetNextBoosterValidty(MSISDN, boosterId, out  resultCode);
+
+                    //-----call GetNextBoosterValidty twice with boosterId to get BoosterDataValidity , one without to get BoosterValidity as agree with OsamaR
+
+                    var BoosterValidityResponse = Client.GetNextBoosterValidty(MSISDN, 0, out  resultCode);
+                    var BoosterDataValidityResponse = Client.GetNextBoosterValidty(MSISDN, boosterId, out resultCode);
 
                     result = resultCode;
                     code = 0;
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                        
-                        Result.BoosterValidity = Response.ToWSCFormat();
-                        Result.BoosterDataValidity = DateTime.Now.AddDays(7).ToWSCFormat();
+                        Result.BoosterValidity = BoosterValidityResponse.ToWSCFormat();
+                        Result.BoosterDataValidity = BoosterDataValidityResponse.ToWSCFormat();
                         result = resultCode;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    ActivationService.GetClient Client = new ActivationService.GetClient();
                     try
                     {
                         string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
@@ -136,16 +136,17 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         Client.ClientCredentials.UserName.UserName = _activationUsername;
                         Client.ClientCredentials.UserName.Password = _activationPassword;
 
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        var ActivationData =Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                        UserActivationDateTime = ActivationData.ActivationDate;
                         //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        if (ChangeOwnerHistoryDetails != null)
-                        {
-                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                            {
-                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                            }
-                        }
+                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        //if (ChangeOwnerHistoryDetails != null)
+                        //{
+                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                        //    {
+                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                        //    }
+                        //}
                         //------------------------------------------------------------------------------------------------------------------------
                     }
                     catch

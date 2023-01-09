@@ -521,7 +521,7 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
         public BoosterExpieryDateResponse ExpieryDate(int boosterId, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "boosterId", boosterId } };
 
             BoosterExpieryDateResponse returnParam = new BoosterExpieryDateResponse();
             WebAPIResponse faildresponse;

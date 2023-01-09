@@ -454,6 +454,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         Type = Event.Type,
                                         DTO = promo.PromotionDTO?.Value,
                                         Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                        MediaType = Event.MediaType
                                     };
                                     Response.Add(AvEvents);
 
