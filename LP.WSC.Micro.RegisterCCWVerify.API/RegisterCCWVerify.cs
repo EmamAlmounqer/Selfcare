@@ -2063,45 +2063,42 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    //ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
-                    //if (oldPayment != null)
-                    //{
-                    //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true &&  oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
-                    //    {
-                    //        orderID = null;
-                    //        statusID = null;
-                    //        responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //        return result;
+                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        {
+                            orderID = null;
+                            statusID = null;
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return result;
 
+                        }
 
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
+                            if (payment.StatusID == 3)
+                            {
+                                orderID = null;
+                                statusID = null;
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return result;
 
-                    //    }
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                orderID = null;
+                                statusID = null;
+                                return result;
+                            }
 
-                    //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                    //    {
-                    //        var pay = new PaymentGateWayAPIs();
-                    //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
-
-                    //        if (payment.StatusID == 3)
-                    //        {
-                    //            orderID = null;
-                    //            statusID = null;
-                    //            responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
-                    //            return result;
-
-                    //        }
-                    //        else if (payment.StatusID == 4)
-                    //        {
-                    //            ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                    //            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //            orderID = null;
-                    //            statusID = null;
-                    //            return result;
-                    //        }
-
-                    //    }
-                    //}
+                        }
+                    }
 
                     //----------------------------------------------------------------------------------------------------------
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
