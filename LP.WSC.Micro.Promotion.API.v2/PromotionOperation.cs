@@ -668,11 +668,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                     if (promo != null && promo.IsAllowed & promo.IsApplicable)
                                     {
+                                        decimal Price = ((Convert.ToDecimal(promo.PromotionDTO?.Value) / 100) * promo.DiscountAmount);
                                         AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                         {
-                                            Type = Event.Type,
-                                            DTO = new Dictionary<string, dynamic> { { "Key", "freeplan" }, { "value", promo.PromotionDTO?.Value } },
-                                            Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                                            Type = availableEventsLookUps.FirstOrDefault().Type,
+                                            DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.DiscountAmount * 2 }, { "DiscountPercentage", promo.PromotionDTO?.Value + "%" }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", promo.ExpiryDate }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
+                                            Code = promo.PromotionId + "_" + promo.PluginCode,
+                                            MediaType = null
                                         };
                                         Response.Add(AvEvents);
 
