@@ -766,7 +766,6 @@ C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformat
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\RestSharp.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Swashbuckle.Core.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
-C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\VMSA.Common.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCPnet.dll
@@ -779,9 +778,7 @@ C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformat
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WCF.Validation.Engine.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.ServiceModel.Web.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\BasicAuthenticationUsingWCF.dll
-C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.ServiceLocation.dll
-C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Web.Infrastructure.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Facebook.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll

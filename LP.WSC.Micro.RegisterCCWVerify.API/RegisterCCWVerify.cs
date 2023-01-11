@@ -4303,6 +4303,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     if (db.Access.Any(x => x.BookedNumberID == ChildBooked_Numbers.ID))
                                         paymentRequest.Benefited_UID = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.initial).CRMAccountID;
                                 }
+
+
+                                if (cartResponse.OutstandingAmount != 0)
+                                {
+                                    decimal OutstandingPrice = (decimal)cartResponse.OutstandingAmount;
+                                    decimal OutstandingFinalCost = Math.Ceiling((OutstandingPrice * multiplier)) / multiplier;
+                                    decimal OutstandingVATAmount = Math.Ceiling(((OutstandingFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                    decimal OutstandingVatIncluded = Math.Ceiling((OutstandingFinalCost + OutstandingVATAmount) * multiplier) / multiplier;
+
+                                    lstpayment.Add(new PaymentItem() { Amount = OutstandingVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = cartResponse.SimCards.FirstOrDefault().MSISDN });
+                                    amount += OutstandingVatIncluded;
+                                }
                             }
 
                             if (string.IsNullOrEmpty(emailAddresss))
