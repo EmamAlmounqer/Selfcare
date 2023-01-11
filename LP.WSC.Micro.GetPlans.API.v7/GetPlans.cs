@@ -13,6 +13,8 @@ using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.wsPaymentGateWay;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -132,8 +134,6 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-
-
         public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
         {
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (IsKSA)
                         {
-                            packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes,true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
                             if (productCodes == 5)
                             {
@@ -217,7 +217,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             //if (MSISDN != null)
                             //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
                             //else
-                            packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
+
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
@@ -255,7 +256,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (IsKSA)
                         {
-                            packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel }, out resultCode);
 
                             if (productCodes == 5)
@@ -273,7 +274,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             //if (MSISDN != null)
                             //    packagePriceTables = client.GetPackagePriceListByCustomer(productCodes, MSISDN, out resultCode);
                             //else
-                            packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
+                            packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
 
@@ -359,22 +360,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Limit = Service.QuotaInfo.Limit,
                                     };
                                 }
-                                //else
-                                //{
-                                //    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                //    {
-                                //        Frequency = Service.QuotaInfo.Frequency,
-                                //        Limit = Service.QuotaInfo.Limit,
-                                //    };
-                                //}
-                                //else
-                                //{
-                                //    services.QuotaInfo = new DataContract.GetPlans.QuotaInfo()
-                                //    {
-                                //        Frequency = 1.0,
-                                //        Limit = 3758096384,
-                                //    };
-                                //}
+                                
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
@@ -609,9 +595,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 return AvailablePacks;
             }
         }
-
-
-
 
     }
 

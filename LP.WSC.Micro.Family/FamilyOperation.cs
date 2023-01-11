@@ -582,8 +582,14 @@ namespace LP.WSC.Micro.Family
                                 bookednumber.IsPrimary = true;
                                 db.SaveChanges();
                                 //----------------------Update Notification engine with new Primary Number ---------------------------------------------
+                                try{
                                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                                 bool callNotification = UpdateCustomerPreferences.ToParent(bookednumber.Email, MSISDN, false);
+                                }
+                                catch (Exception e )
+                                {
+
+                                }
                                 //---------------------Update Prodact Offering with new Primary Number--------------------------------------------------
                                 POPlanServices POPlanClient = new POPlanServices();
                                 POPlanClient.UpdateCustomerInfo(new SRECustomerInfo() { Email = bookednumber.Email, SponsorCustomerMSISDN = MSISDN }, out resultCode);

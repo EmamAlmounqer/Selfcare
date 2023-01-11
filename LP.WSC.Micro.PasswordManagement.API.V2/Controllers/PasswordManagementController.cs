@@ -121,8 +121,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2.Controllers
                 {
                     using (PasswordOperation wscOperation = new PasswordOperation())
                     {
-                        returnParam.Response = wscOperation.ResetPasswordOTP
-                            (MSISDNOrEmail);
+                        returnParam.Response = wscOperation.ResetPasswordOTP(MSISDNOrEmail);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ResetPasswordOTP");
                         //return returnParam;

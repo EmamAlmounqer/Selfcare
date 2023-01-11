@@ -921,7 +921,7 @@ namespace LP.WSC.Micro.Family.V2
                                                 ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                            if (!(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
+                                            if (oBooked_Numbers != null  && !(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
                                                 oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

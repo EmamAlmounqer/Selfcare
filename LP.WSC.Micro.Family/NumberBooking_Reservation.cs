@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.Family
 
             db.SaveChanges();
 
-            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1)   );
             if (chickIfHavePrimaryNumber == false)
             {
                 IRestResponse response = null;
