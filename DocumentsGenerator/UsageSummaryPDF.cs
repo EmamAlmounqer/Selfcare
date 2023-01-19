@@ -1071,6 +1071,9 @@ namespace DocumentsGenerator
                 EmptyTable.AddCell(EmptyLabel);
                 EmptyTable.SpacingAfter = 0;
                 document.Add(EmptyTable);
+               
+                
+                
                 #region ---------Data----------
 
                 PdfPTable DataHeadtable = new PdfPTable(2);
@@ -1113,12 +1116,9 @@ namespace DocumentsGenerator
                     AddDetailsCell(Datatable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(Datatable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 
-                    document.Add(Datatable);
-
-
                 }
 
-
+                document.Add(Datatable);
 
 
                 #endregion ---------Data----------
@@ -1176,7 +1176,7 @@ namespace DocumentsGenerator
                 foreach (var record in UsageSummaryPDFData.Calls)
                 {
                     AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Callstable, record.Source.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Callstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(Callstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(Callstable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(Callstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
@@ -1239,7 +1239,7 @@ namespace DocumentsGenerator
                 {
 
                     AddEmtyDetailsCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(SMSstable, record.Source.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(SMSstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
                     AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 

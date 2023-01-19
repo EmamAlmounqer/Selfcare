@@ -4,6 +4,9 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Cart;
+using LP.WSC.Micro.FamilyExtras.DataContract;
+using Newtonsoft.Json;
+using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -133,6 +136,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     //get selected plan for the number , if no selected plans , get default plans based on productcode
                     bookedNumber.SavedPlans = GetPlans(number, number.ProductCode, out responseCode);
+                    bookedNumber.Extras = GetExtras(number, number.ProductCode, out responseCode);
                     isPlanPaid = bookedNumber.SavedPlans.Any(x => x.IsPlanPaid);
                     //if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
                     bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID) || (x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true));
@@ -162,7 +166,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     //}
                     //else
                     //{
-                        bookedNumber.NumberPrice = vanity.Price;
+                    bookedNumber.NumberPrice = vanity.Price;
                     //}
                     if (userAddonDetails != null && threshold != null)
                     {
@@ -587,7 +591,56 @@ namespace LP.WSC.Micro.Family.Cart.V3
             }
 
         }
+        public List<Extra> GetExtras(Booked_Numbers Number, string ProductCode, out int responseCode)
+        {
+            List<Extra> CartExtras = new List<Extra>();
+            string DeviceID = string.Empty;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+            {
+                DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+            }
+            IRestResponse response = null;
+            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseFamilyExtras"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SummaryURL"], Method.GET);
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddHeader("Channelid", (string)HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddHeader("Virgin-Device-Id", DeviceID);
+            request.AddParameter("MSISDN", Number.BookedNumber, ParameterType.QueryString);
 
+            response = client.Execute(request);
+            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+            {
+                responseCode = 0;
+                CartExtras = null;
+                return CartExtras;
+            }
+
+            var cartResponse = JsonConvert.DeserializeObject<FamilySummaryResult>(response.Content);
+            List<FamilyExtra> ExtrasList = cartResponse.Extras;
+            Extra _extras;
+            if (ExtrasList != null && ExtrasList.Count > 0)
+            {
+                foreach (var Extra in ExtrasList)
+                {
+                    _extras = new Extra()
+                    {
+                        Type = Extra.Type,
+                        Value = Extra.Value,
+                        DaysOfTrailLeft = Extra.DaysOfTrailLeft,
+                        Ispaid = Extra.Ispaid,
+                        Price = Extra.Price,
+                    };
+                    CartExtras.Add(_extras);
+                }
+            }
+
+            responseCode = 0;
+            return CartExtras;
+        }
         public List<SubscriptionType> GetAvailable(string ServiceIds, out List<int> planID)
         {
             string responseCode = null;

@@ -823,7 +823,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RetrySubscriptionRenewal");
                         //returnParam.Response.Code = 8;
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

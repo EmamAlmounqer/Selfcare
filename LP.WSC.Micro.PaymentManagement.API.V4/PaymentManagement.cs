@@ -127,6 +127,18 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += DevicePriceCostVatIncluded;
                             }
 
+
+                            if (sim.Extras!=null && sim.Extras.Count > 0 )
+                            {
+                                decimal Extras = (decimal)sim.Extras.Sum(n=>n.Price);
+                                decimal ExtrasFinalCost = Math.Ceiling((Extras * multiplier)) / multiplier;
+                                decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal ExtrasPriceCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = ExtrasPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = sim.MSISDN });
+                                amount += ExtrasPriceCostVatIncluded;
+                            }
+
                             decimal NumberCost = sim.NumberPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
@@ -561,6 +573,17 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += DevicePriceCostVatIncluded;
                             }
 
+                            if (sim.Extras != null && sim.Extras.Count>0)
+                            {
+                                decimal ExtrasPrice = (decimal)sim.Extras.Sum(n=>n.Price);
+                                decimal ExtrasPriceFinalCost = Math.Ceiling((ExtrasPrice * multiplier)) / multiplier;
+                                decimal ExtrasPriceVATAmount = Math.Ceiling(((ExtrasPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal ExtrasPriceCostVatIncluded = Math.Ceiling((ExtrasPriceFinalCost + ExtrasPriceVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = ExtrasPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = sim.MSISDN });
+                                amount += ExtrasPriceCostVatIncluded;
+                            }
+
                             decimal NumberCost = sim.NumberPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
@@ -857,6 +880,17 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 
                                 lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.DEVICE_PRICE, ExtraDetails = sim.MSISDN });
                                 amount += DevicePriceCostVatIncluded;
+                            }
+
+                            if (sim.Extras != null && sim.Extras.Count > 0)
+                            {
+                                decimal Extras = (decimal)sim.Extras.Sum(n => n.Price);
+                                decimal ExtrasFinalCost = Math.Ceiling((Extras * multiplier)) / multiplier;
+                                decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal ExtrasPriceCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = ExtrasPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = sim.MSISDN });
+                                amount += ExtrasPriceCostVatIncluded;
                             }
 
                             decimal NumberCost = sim.NumberPrice;

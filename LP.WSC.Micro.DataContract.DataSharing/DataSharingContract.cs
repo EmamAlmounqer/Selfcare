@@ -134,6 +134,18 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         [DataMember]
         public string RemoveDate { set; get; }
 
+        [DataMember]
+        public string Relation { set; get; }
+
+        [DataMember]
+        public string AvatarName { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
+        public EligilbityObj Eligilbity { set; get; }
+
     }
 
 
