@@ -567,7 +567,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                         {
                                             Type = availableEventsLookUps.FirstOrDefault().Type,
-                                            DTO = new Dictionary<string, dynamic> { { "ContantType", CurrentSubscription.ServiceType }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", CurrentSubscription.DurationInDays }, { "ExtensionValidityInDays", Eligablipromo.ExtensionPeriodInDays } },
+                                            DTO = new Dictionary<string, dynamic> { { "ContantType", CurrentSubscription.ServiceType }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", CurrentSubscription.DurationInDays }, { "ExtensionValidityInDays", Eligablipromo.ExtensionPeriodInDays } },
                                             Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
                                             MediaType = null
                                         };
@@ -587,7 +587,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                     AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                     {
                                                         Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", SubscribtionStatus.Inactive.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
+                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", SubscribtionStatus.Inactive.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
                                                         Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
                                                         MediaType = null
                                                     };
@@ -603,7 +603,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                     AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                     {
                                                         Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
                                                         Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
                                                         MediaType = null
                                                     };
@@ -621,7 +621,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                 AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                 {
                                                     Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                    DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.Name }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Eligablipromo.ExpiryDate }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                                                    DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type== "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
                                                     Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
                                                     MediaType = null
                                                 };
@@ -668,11 +668,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                     if (promo != null && promo.IsAllowed & promo.IsApplicable)
                                     {
-                                        decimal Price = ((Convert.ToDecimal(promo.PromotionDTO?.Value) / 100) * promo.DiscountAmount);
                                         AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                         {
                                             Type = availableEventsLookUps.FirstOrDefault().Type,
-                                            DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.DiscountAmount * 2 }, { "DiscountPercentage", promo.PromotionDTO?.Value + "%" }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", promo.ExpiryDate }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
+                                            DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type== "PlanPrice")?.Value }, { "DiscountPercentage", promo.PromotionDTO?.Value}, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "EndDate")?.Value).ToWSCFormat() }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
                                             Code = promo.PromotionId + "_" + promo.PluginCode,
                                             MediaType = null
                                         };

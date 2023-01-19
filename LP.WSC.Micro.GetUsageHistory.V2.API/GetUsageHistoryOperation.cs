@@ -1620,7 +1620,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
             {
-                if (call.duration > 0 && (call.CallZone == 1 || call.CallZone == 0))
+                if (call.duration > 0 && (call.CallZone == 1) || (call.CallZone == 0 && call.ano.StartsWith(COUNTRY_CODE)))
                 {
                     Calls_UsagePlan.Add(new Calls_Details()
                     {
@@ -1649,7 +1649,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
             {
-                if (call.duration > 0 && call.CallZone == 2)
+                if (call.duration > 0 && (call.CallZone == 2) || (call.CallZone == 0 && !call.ano.StartsWith(COUNTRY_CODE)))
                 {
                     INTCalls_UsagePlan.Add(new Calls_INT_Details()
                     {
@@ -1677,20 +1677,25 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             #region ---------SMS----------
 
             foreach (GetSMSHistory_Result SMS in GetDWHData.SMSHistory)
-                SMS_UsagePlan.Add(new SMS_Details()
+            {
+                if (SMS.ano.StartsWith(COUNTRY_CODE))
                 {
-                    Id = Id + 1,
-                    Timestamp = SMS.localtimestamp.ToWSCFormat(),
-                    TrafficRecordType = SMS.calltype == 0 ? "InBound" : "OutBound",
-                    Destination = SMS.ano,
-                    Cost = SMS.amount,
-                    Unit = "SMS",
-                    Value = 1,
-                    Source = Enum.GetName(typeof(eServiceChargingType), SMS.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                    SourceChannel = "OTHER"
+                    SMS_UsagePlan.Add(new SMS_Details()
+                    {
+                        Id = Id + 1,
+                        Timestamp = SMS.localtimestamp.ToWSCFormat(),
+                        TrafficRecordType = SMS.calltype == 0 ? "OutBound" : "InBound",
+                        Destination = SMS.ano,
+                        Cost = SMS.amount,
+                        Unit = "SMS",
+                        Value = 1,
+                        Source = Enum.GetName(typeof(eServiceChargingType), SMS.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == SMS.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
+                        SourceChannel = "OTHER"
 
-                });
-            Id = Id + 1;
+                    });
+                    Id = Id + 1;
+                }
+            }
             #endregion ---------SMS----------
 
             #region ---------DataUsage & SocialDataUsage----------

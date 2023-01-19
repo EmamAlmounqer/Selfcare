@@ -160,6 +160,17 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         }
                     }
 
+                    if (cartResponse.OutstandingAmount != 0)
+                    {
+                        decimal OutstandingPrice = (decimal)cartResponse.OutstandingAmount;
+                        decimal OutstandingFinalCost = Math.Ceiling((OutstandingPrice * multiplier)) / multiplier;
+                        decimal OutstandingVATAmount = Math.Ceiling(((OutstandingFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                        decimal OutstandingVatIncluded = Math.Ceiling((OutstandingFinalCost + OutstandingVATAmount) * multiplier) / multiplier;
+
+                        lstpayment.Add(new PaymentItem() { Amount = OutstandingVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = cartResponse.SimCards.FirstOrDefault().MSISDN });
+                        amount += OutstandingVatIncluded;
+                    }
+
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = (int)ResponseCode.EmailIsNullOrEmpty;
@@ -901,7 +912,22 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += SIMCost;
                             }
                         }
-                    }
+
+
+
+                        if (cartResponse.OutstandingAmount != 0)
+                        {
+                            decimal OutstandingPrice = (decimal)cartResponse.OutstandingAmount;
+                            decimal OutstandingFinalCost = Math.Ceiling((OutstandingPrice * multiplier)) / multiplier;
+                            decimal OutstandingVATAmount = Math.Ceiling(((OutstandingFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal OutstandingVatIncluded = Math.Ceiling((OutstandingFinalCost + OutstandingVATAmount) * multiplier) / multiplier;
+
+                            lstpayment.Add(new PaymentItem() { Amount = OutstandingVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = cartResponse.SimCards.FirstOrDefault().MSISDN });
+                            amount += OutstandingVatIncluded;
+                        }
+                    
+
+                }
 
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
