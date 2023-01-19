@@ -388,9 +388,18 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     MNPBookedNumber.ProductCode = UserPlan.ProductCode;
                                                     db.SaveChanges();
                                                 }
+
+
+                                                //-------------------ReAssigne Extras ----//
+                                                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == MNPBookedNumber.RegId && x.BookedNumberId != null).ToList();
+                                                userAddOns.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                //-------------------ReAssigne Extras ----//
                                             }
 
                                         }
+
+
+
                                         db.SaveChanges();
 
 
@@ -402,7 +411,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                             if (UserplansDetails != null)
                                             {
-                                               
+
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
                                                 if (IsNumberExpired)
                                                 {
@@ -467,12 +476,26 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                 }
 
 
-                                                if (!IsNumberExpired && UserplansDetails.BookedNumberId==null)
+                                                if (!IsNumberExpired && UserplansDetails.BookedNumberId == null)
                                                 {
                                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     db.SaveChanges();
                                                 }
+
+
+                                                //-------------------------ReAssigned Extras ---------------------//
+                                                Booked_Numbers OldNumberdetails = null;
+                                                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == MNPBookedNumber.RegId && x.BookedNumberId != null).ToList();
+                                                int OldBookednumberId = userAddOns.OrderByDescending(x => x.CreationDate).Select(x => x.BookedNumberId).FirstOrDefault() ?? 0;
+
+                                                if (OldBookednumberId != 0)
+                                                    OldNumberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OldBookednumberId && !(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+
+                                                if (OldNumberdetails != null)
+                                                    userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                db.SaveChanges();
+                                                //---------------------------------------------------------------//
 
 
                                             }

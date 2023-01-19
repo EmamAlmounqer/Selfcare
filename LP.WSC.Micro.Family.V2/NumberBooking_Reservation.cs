@@ -628,6 +628,12 @@ namespace LP.WSC.Micro.Family.V2
                     SimDetails.BookedNumberID = booked_id;
                 }
 
+
+                //-------------------ReAssigne Extras ----//
+                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                userAddOns.ForEach(x => x.BookedNumberId = booked_id);
+                //-------------------ReAssigne Extras ----//
+
                 db.SaveChanges();
 
 
@@ -700,6 +706,20 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     oCustomerAgeRange.BookedNumberId = booked_id;
                 }
+
+                //-------------------------ReAssigned Extras ---------------------//
+                Booked_Numbers OldNumberdetails = null;
+                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                int OldBookednumberId = userAddOns.OrderByDescending(x => x.CreationDate).Select(x => x.BookedNumberId).FirstOrDefault() ?? 0;
+
+                if (OldBookednumberId != 0)
+                    OldNumberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OldBookednumberId && !(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+
+                if (OldNumberdetails != null)
+                    userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = booked_id);
+
+                //---------------------------------------------------------------//
+
                 db.SaveChanges();
             }
             //----------------------------------------ReAssigned Allowance for the sub Account------------------------------------
@@ -713,6 +733,7 @@ namespace LP.WSC.Micro.Family.V2
                     db.SaveChanges();
                 }
             }
+
             //------------------------------------------------------------------------------------------------------------------------
             Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && !(db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3)))

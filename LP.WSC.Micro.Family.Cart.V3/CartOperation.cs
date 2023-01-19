@@ -92,13 +92,21 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return Response;
                     }
+                    decimal TotalExtrasPrice = 0;
                     decimal TotalnumberPrice = 0;
                     CartTotal payment = new CartTotal();
+                    if (details.Any(x => x.Extras!=null) && details.Any(x => x.Extras.Count > 0))
+                    {
+                        List<Extra> LExtra = details.Select(x => x.Extras).FirstOrDefault();
+                        if (LExtra.Count > 0)
+                            TotalExtrasPrice = LExtra.Sum(x => x.Price);
+                    }
+
                     foreach (FamilySimCard numberPrice in details)
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
                     }
-                    decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost) * multiplier) / multiplier;
+                    decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost + TotalExtrasPrice) * multiplier) / multiplier;
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
 
@@ -262,7 +270,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     //------------------------------------------ Process with Comma Separated for delivery request ---------------------------------------------------------
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
 
-                    if (listOfNumberDetailsFilteredbasedonTheProcess != null&& listOfNumberDetailsFilteredbasedonTheProcess.Count>0)
+                    if (listOfNumberDetailsFilteredbasedonTheProcess != null && listOfNumberDetailsFilteredbasedonTheProcess.Count > 0)
                     {
                         List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
                         List<int> DeliveryRequestId = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.DeliveryRequestId ?? 0).ToList();

@@ -232,7 +232,16 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         private double AmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DatetimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DestinatonNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PaymentMethodField;
@@ -242,6 +251,9 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ServiceTypeDetails[] ServiceTypeDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.availablePacks StandalonePackField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TransactionGroupingKeyField;
@@ -273,6 +285,32 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardNumber {
+            get {
+                return this.CardNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardNumberField, value) != true)) {
+                    this.CardNumberField = value;
+                    this.RaisePropertyChanged("CardNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardType {
+            get {
+                return this.CardTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardTypeField, value) != true)) {
+                    this.CardTypeField = value;
+                    this.RaisePropertyChanged("CardType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Datetime {
             get {
                 return this.DatetimeField;
@@ -281,6 +319,19 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
                 if ((object.ReferenceEquals(this.DatetimeField, value) != true)) {
                     this.DatetimeField = value;
                     this.RaisePropertyChanged("Datetime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DestinatonNumber {
+            get {
+                return this.DestinatonNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DestinatonNumberField, value) != true)) {
+                    this.DestinatonNumberField = value;
+                    this.RaisePropertyChanged("DestinatonNumber");
                 }
             }
         }
@@ -325,6 +376,19 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.availablePacks StandalonePack {
+            get {
+                return this.StandalonePackField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StandalonePackField, value) != true)) {
+                    this.StandalonePackField = value;
+                    this.RaisePropertyChanged("StandalonePack");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string TransactionGroupingKey {
             get {
                 return this.TransactionGroupingKeyField;
@@ -346,6 +410,276 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
                 if ((this.VATField.Equals(value) != true)) {
                     this.VATField = value;
                     this.RaisePropertyChanged("VAT");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="availablePacks", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV" +
+        "2")]
+    [System.SerializableAttribute()]
+    public partial class availablePacks : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChargingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] CountriesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool PausedRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.Services[] ServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValidityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double ValidityInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] ZonesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string packCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int packagestatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChargingType {
+            get {
+                return this.ChargingTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChargingTypeField, value) != true)) {
+                    this.ChargingTypeField = value;
+                    this.RaisePropertyChanged("ChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Countries {
+            get {
+                return this.CountriesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountriesField, value) != true)) {
+                    this.CountriesField = value;
+                    this.RaisePropertyChanged("Countries");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDField, value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageType {
+            get {
+                return this.PackageTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeField, value) != true)) {
+                    this.PackageTypeField = value;
+                    this.RaisePropertyChanged("PackageType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool PausedRenewal {
+            get {
+                return this.PausedRenewalField;
+            }
+            set {
+                if ((this.PausedRenewalField.Equals(value) != true)) {
+                    this.PausedRenewalField = value;
+                    this.RaisePropertyChanged("PausedRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Price {
+            get {
+                return this.PriceField;
+            }
+            set {
+                if ((this.PriceField.Equals(value) != true)) {
+                    this.PriceField = value;
+                    this.RaisePropertyChanged("Price");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.Services[] Services {
+            get {
+                return this.ServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServicesField, value) != true)) {
+                    this.ServicesField = value;
+                    this.RaisePropertyChanged("Services");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionId {
+            get {
+                return this.SubscriptionIdField;
+            }
+            set {
+                if ((this.SubscriptionIdField.Equals(value) != true)) {
+                    this.SubscriptionIdField = value;
+                    this.RaisePropertyChanged("SubscriptionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Validity {
+            get {
+                return this.ValidityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValidityField, value) != true)) {
+                    this.ValidityField = value;
+                    this.RaisePropertyChanged("Validity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double ValidityInDays {
+            get {
+                return this.ValidityInDaysField;
+            }
+            set {
+                if ((this.ValidityInDaysField.Equals(value) != true)) {
+                    this.ValidityInDaysField = value;
+                    this.RaisePropertyChanged("ValidityInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string packCode {
+            get {
+                return this.packCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.packCodeField, value) != true)) {
+                    this.packCodeField = value;
+                    this.RaisePropertyChanged("packCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int packagestatus {
+            get {
+                return this.packagestatusField;
+            }
+            set {
+                if ((this.packagestatusField.Equals(value) != true)) {
+                    this.packagestatusField = value;
+                    this.RaisePropertyChanged("packagestatus");
                 }
             }
         }
@@ -456,11 +790,575 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Services", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV" +
+        "2")]
+    [System.SerializableAttribute()]
+    public partial class Services : LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChargingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] CountriesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsChangeBaseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsVocherPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NextRenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrdinalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool PausedRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PriceVATExcField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double RemainingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RemainingUnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResetDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.SocialChannels[] SocialChannelsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TimeSegmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double UsedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal VATPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValidityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double ValidityInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] ZonesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool isBoosterField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChargingType {
+            get {
+                return this.ChargingTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChargingTypeField, value) != true)) {
+                    this.ChargingTypeField = value;
+                    this.RaisePropertyChanged("ChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Countries {
+            get {
+                return this.CountriesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountriesField, value) != true)) {
+                    this.CountriesField = value;
+                    this.RaisePropertyChanged("Countries");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsChangeBase {
+            get {
+                return this.IsChangeBaseField;
+            }
+            set {
+                if ((this.IsChangeBaseField.Equals(value) != true)) {
+                    this.IsChangeBaseField = value;
+                    this.RaisePropertyChanged("IsChangeBase");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsVocherPlan {
+            get {
+                return this.IsVocherPlanField;
+            }
+            set {
+                if ((this.IsVocherPlanField.Equals(value) != true)) {
+                    this.IsVocherPlanField = value;
+                    this.RaisePropertyChanged("IsVocherPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NextRenewalDate {
+            get {
+                return this.NextRenewalDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NextRenewalDateField, value) != true)) {
+                    this.NextRenewalDateField = value;
+                    this.RaisePropertyChanged("NextRenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Ordinal {
+            get {
+                return this.OrdinalField;
+            }
+            set {
+                if ((this.OrdinalField.Equals(value) != true)) {
+                    this.OrdinalField = value;
+                    this.RaisePropertyChanged("Ordinal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool PausedRenewal {
+            get {
+                return this.PausedRenewalField;
+            }
+            set {
+                if ((this.PausedRenewalField.Equals(value) != true)) {
+                    this.PausedRenewalField = value;
+                    this.RaisePropertyChanged("PausedRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Price {
+            get {
+                return this.PriceField;
+            }
+            set {
+                if ((this.PriceField.Equals(value) != true)) {
+                    this.PriceField = value;
+                    this.RaisePropertyChanged("Price");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PriceVATExc {
+            get {
+                return this.PriceVATExcField;
+            }
+            set {
+                if ((this.PriceVATExcField.Equals(value) != true)) {
+                    this.PriceVATExcField = value;
+                    this.RaisePropertyChanged("PriceVATExc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Remaining {
+            get {
+                return this.RemainingField;
+            }
+            set {
+                if ((this.RemainingField.Equals(value) != true)) {
+                    this.RemainingField = value;
+                    this.RaisePropertyChanged("Remaining");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RemainingUnit {
+            get {
+                return this.RemainingUnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RemainingUnitField, value) != true)) {
+                    this.RemainingUnitField = value;
+                    this.RaisePropertyChanged("RemainingUnit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ResetDate {
+            get {
+                return this.ResetDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResetDateField, value) != true)) {
+                    this.ResetDateField = value;
+                    this.RaisePropertyChanged("ResetDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.SocialChannels[] SocialChannels {
+            get {
+                return this.SocialChannelsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SocialChannelsField, value) != true)) {
+                    this.SocialChannelsField = value;
+                    this.RaisePropertyChanged("SocialChannels");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TimeSegment {
+            get {
+                return this.TimeSegmentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TimeSegmentField, value) != true)) {
+                    this.TimeSegmentField = value;
+                    this.RaisePropertyChanged("TimeSegment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Used {
+            get {
+                return this.UsedField;
+            }
+            set {
+                if ((this.UsedField.Equals(value) != true)) {
+                    this.UsedField = value;
+                    this.RaisePropertyChanged("Used");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal VATPercentage {
+            get {
+                return this.VATPercentageField;
+            }
+            set {
+                if ((this.VATPercentageField.Equals(value) != true)) {
+                    this.VATPercentageField = value;
+                    this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Validity {
+            get {
+                return this.ValidityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValidityField, value) != true)) {
+                    this.ValidityField = value;
+                    this.RaisePropertyChanged("Validity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double ValidityInDays {
+            get {
+                return this.ValidityInDaysField;
+            }
+            set {
+                if ((this.ValidityInDaysField.Equals(value) != true)) {
+                    this.ValidityInDaysField = value;
+                    this.RaisePropertyChanged("ValidityInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValue {
+            get {
+                return this.WalletTopupTriggerValueField;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueField = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool isBooster {
+            get {
+                return this.isBoosterField;
+            }
+            set {
+                if ((this.isBoosterField.Equals(value) != true)) {
+                    this.isBoosterField = value;
+                    this.RaisePropertyChanged("isBooster");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.Services))]
+    public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SocialChannels", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV" +
+        "2")]
+    [System.SerializableAttribute()]
+    public partial class SocialChannels : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLimitedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLimited {
+            get {
+                return this.IsLimitedField;
+            }
+            set {
+                if ((this.IsLimitedField.Equals(value) != true)) {
+                    this.IsLimitedField = value;
+                    this.RaisePropertyChanged("IsLimited");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.TaxInvoiceResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.AccountStatementResponse))]
-    public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ReturnResponse1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -582,7 +1480,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="TaxInvoiceResponse", Namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator")]
     [System.SerializableAttribute()]
-    public partial class TaxInvoiceResponse : LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ReturnResponse {
+    public partial class TaxInvoiceResponse : LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ReturnResponse1 {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DocumentIdField;
@@ -605,7 +1503,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AccountStatementResponse", Namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator")]
     [System.SerializableAttribute()]
-    public partial class AccountStatementResponse : LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ReturnResponse {
+    public partial class AccountStatementResponse : LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ReturnResponse1 {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DocumentIdField;

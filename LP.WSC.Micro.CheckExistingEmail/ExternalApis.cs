@@ -369,11 +369,6 @@ namespace LP.WSC.Micro.ExternalApis
 
                             }
 
-
-
-
-
-
                         }
                         else
                         {
@@ -497,10 +492,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                             }
 
-
-
-
-
+                            
                             SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                             SavedPlanResponseObj.ExtrasSummary.VATAmount = SavedPlanResponseObj.ExtrasSummary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
 

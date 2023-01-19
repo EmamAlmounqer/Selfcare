@@ -370,35 +370,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    //ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
-                    //if (oldPayment != null)
-                    //{
-                    //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
-                    //    {
-                    //        responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //        return CreditCard;
-                    //    }
+                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        {
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return CreditCard;
+                        }
 
-                    //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                    //    {
-                    //        var pay = new PaymentGateWayAPIs();
-                    //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
-                    //        if (payment.StatusID == 3)
-                    //        {
-                    //            responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
-                    //            return CreditCard;
+                            if (payment.StatusID == 3)
+                            {
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return CreditCard;
 
-                    //        }
-                    //        else if (payment.StatusID == 4)
-                    //        {
-                    //            ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                    //            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //            return CreditCard;
-                    //        }
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                return CreditCard;
+                            }
 
-                    //    }
-                    //}
+                        }
+                    }
 
                     //----------------------------------------------------------------------------------------------------------
                     CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
@@ -2062,7 +2062,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
-                    //----------------------Check for Anouther Payment For done For The Same Type ------------------------------
+                    //----------------------Check for Another Payment done or process ------------------------------
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
@@ -3356,35 +3356,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
 
                     ////----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    //ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding));
-                    //if (oldPayment != null)
-                    //{
-                    //    if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
-                    //    {
-                    //        responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //        return CreditCard;
-                    //    }
+                    ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding));
+                    if (oldPayment != null)
+                    {
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        {
+                            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                            return CreditCard;
+                        }
 
-                    //    if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
-                    //    {
-                    //        var pay = new PaymentGateWayAPIs();
-                    //        var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
+                        if (oldPayment.IsServiceDelivered != true && oldPayment.IsConfirmed != true && (oldPayment.PaymentTransactionId != 0 && oldPayment.PaymentTransactionId != null))
+                        {
+                            var pay = new PaymentGateWayAPIs();
+                            var payment = pay.GetPaymentTransactionById(oldPayment.PaymentTransactionId ?? 0);
 
-                    //        if (payment.StatusID == 3)
-                    //        {
-                    //            responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
-                    //            return CreditCard;
+                            if (payment.StatusID == 3)
+                            {
+                                responseCode = ResponseCode.ThereIsAPendingPaymentforthisUser;
+                                return CreditCard;
 
-                    //        }
-                    //        else if (payment.StatusID == 4)
-                    //        {
-                    //            ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
-                    //            responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
-                    //            return CreditCard;
-                    //        }
+                            }
+                            else if (payment.StatusID == 4)
+                            {
+                                ConfiermPaymentAndCommitNumber(oldPayment.PaymentTransactionId ?? 0, oldPayment.OrderID, ePaymentStatus.COMPLETED);
+                                responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
+                                return CreditCard;
+                            }
 
-                    //    }
-                    //}
+                        }
+                    }
 
                     ////----------------------------------------------------------------------------------------------------------
                     //CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);

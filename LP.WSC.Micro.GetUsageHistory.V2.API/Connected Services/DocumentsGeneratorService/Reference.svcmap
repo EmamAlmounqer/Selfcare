@@ -19,16 +19,18 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.1.132.99/SCAPI/DocumentsGeneratorService/DocumentsGeneratorService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DocumentsGeneratorService2.xsd" MetadataType="Schema" ID="a676359e-7d46-4da4-a73e-7e879d290f35" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" />
-    <MetadataFile FileName="DocumentsGeneratorService3.xsd" MetadataType="Schema" ID="8e1bc69b-3da7-454b-a208-9a0406030697" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" />
-    <MetadataFile FileName="DocumentsGeneratorService.wsdl" MetadataType="Wsdl" ID="027818e5-fc41-428d-b1e1-b012f5c41ff0" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?wsdl" />
-    <MetadataFile FileName="DocumentsGeneratorService4.xsd" MetadataType="Schema" ID="f5695e98-18c8-4845-8302-91ae722686a0" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" />
-    <MetadataFile FileName="DocumentsGeneratorService5.xsd" MetadataType="Schema" ID="5be132ef-9f4e-486e-ac05-96da9e0285c7" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd0" />
-    <MetadataFile FileName="DocumentsGeneratorService6.xsd" MetadataType="Schema" ID="343c1a88-0df0-4047-8044-8ab3c96f89ac" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd1" />
-    <MetadataFile FileName="DocumentsGeneratorService.disco" MetadataType="Disco" ID="b3b38ef7-298a-4af1-94fa-a805c0fab456" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?disco" />
+    <MetadataFile FileName="DocumentsGeneratorService5.xsd" MetadataType="Schema" ID="9de1fdfd-b707-4e32-999b-9fe147fe8b77" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" />
+    <MetadataFile FileName="DocumentsGeneratorService51.xsd" MetadataType="Schema" ID="17dc84df-36c2-4865-b7f3-a79c5b1f0448" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" />
+    <MetadataFile FileName="DocumentsGeneratorService52.xsd" MetadataType="Schema" ID="54b3b59f-b818-4131-95da-89462377368d" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" />
+    <MetadataFile FileName="DocumentsGeneratorService53.xsd" MetadataType="Schema" ID="d191610f-75a0-4460-8dfe-920ec477889c" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" />
+    <MetadataFile FileName="DocumentsGeneratorService.wsdl" MetadataType="Wsdl" ID="6cb52732-dc66-464e-b563-4f9236cd31c3" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?wsdl" />
+    <MetadataFile FileName="DocumentsGeneratorService54.xsd" MetadataType="Schema" ID="1457c7d9-3179-4755-9806-1c33422af2b6" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" />
+    <MetadataFile FileName="DocumentsGeneratorService55.xsd" MetadataType="Schema" ID="7a405676-9ed3-429d-9945-80d90b5f6e71" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd0" />
+    <MetadataFile FileName="DocumentsGeneratorService56.xsd" MetadataType="Schema" ID="4fa7349a-b03d-4c46-8550-f2326a7a8ddb" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd1" />
+    <MetadataFile FileName="DocumentsGeneratorService.disco" MetadataType="Disco" ID="0d146a3a-8ebf-4ecd-9f75-d18e47e8f3c1" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

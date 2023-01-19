@@ -603,6 +603,12 @@ namespace LP.WSC.Micro.Family
                 {
                     SimDetails.BookedNumberID = NewNumber.ID;
                 }
+
+                //-------------------ReAssigne Extras ----//
+                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                userAddOns.ForEach(x => x.BookedNumberId = NewNumber.ID);
+                //-------------------ReAssigne Extras ----//
+
                 db.SaveChanges();
             }
             else
@@ -664,6 +670,20 @@ namespace LP.WSC.Micro.Family
                         NewNumber.ProductCode = UserPlan.ProductCode;
                     }
                 }
+
+
+                //-------------------------ReAssigned Extras ---------------------//
+                Booked_Numbers OldNumberdetails = null;
+                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                int OldBookednumberId = userAddOns.OrderByDescending(x => x.CreationDate).Select(x => x.BookedNumberId).FirstOrDefault() ?? 0;
+
+                if (OldBookednumberId != 0)
+                    OldNumberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OldBookednumberId && !(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+
+                if (OldNumberdetails != null)
+                    userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = NewNumber.ID);
+
+                //---------------------------------------------------------------//
 
                 db.SaveChanges();
 

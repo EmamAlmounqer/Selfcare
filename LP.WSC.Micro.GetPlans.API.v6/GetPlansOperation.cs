@@ -229,7 +229,6 @@ namespace LP.WSC.Micro.GetPlans.API
             return Response;
         }
 
-
         public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool isIncludePromotion)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
@@ -258,7 +257,6 @@ namespace LP.WSC.Micro.GetPlans.API
             return Response;
 
         }
-
 
         public RecommendedPlansResponse GetRecommendedPlans(string MSISDN)
         {
@@ -471,8 +469,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
         }
-
-
 
         public CurrentPacksResponse CurrentPacks(string MSISDN, bool isIncludePromotion)
         {

@@ -17,10 +17,14 @@
     <AssemblyName>LP.WSC.Micro.GetUsageHistory.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <UseIISExpress>false</UseIISExpress>
-    <IISExpressSSLPort>44374</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
@@ -459,7 +463,6 @@
     <Content Include="Connected Services\ActivationServices\LP.WSC.Micro.GetUsageHistory.API.ActivationServices.VerifyVirginVanityNumberResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.disco" />
     <None Include="Connected Services\DocumentsGeneratorService\configuration91.svcinfo" />
     <None Include="Connected Services\DocumentsGeneratorService\configuration.svcinfo" />
     <None Include="Connected Services\ActivationServices\configuration91.svcinfo" />
@@ -468,6 +471,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.disco" />
     <Content Include="Connected Services\DocumentsGeneratorService\LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.AccountStatementResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -477,6 +481,28 @@
     <Content Include="Connected Services\DocumentsGeneratorService\LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService55.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService56.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DocumentsGeneratorService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -512,22 +538,6 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

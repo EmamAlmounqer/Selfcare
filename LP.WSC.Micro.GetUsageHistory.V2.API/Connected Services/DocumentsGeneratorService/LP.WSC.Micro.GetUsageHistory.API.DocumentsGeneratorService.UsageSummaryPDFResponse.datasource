@@ -6,5 +6,5 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="UsageSummaryPDFResponse" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-   <TypeInfo>LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFResponse, LP.WSC.Micro.GetUsageHistory.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+   <TypeInfo>LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFResponse, Connected Services.DocumentsGeneratorService.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
 </GenericObjectDataSource>
