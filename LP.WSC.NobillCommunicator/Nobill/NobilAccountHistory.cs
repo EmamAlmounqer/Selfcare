@@ -385,11 +385,11 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_SMS_DETAILS_INDEX = 0;
             public static int TX_RECORD_SMS_TIMESTAMP_INDEX = 1;
             public static int TX_RECORD_SMS_BNO_INDEX = 5;
-            public static int TX_RECORD_SMS_AMOUNT_INDEX = 7;
-            public static int TX_RECORD_SMS_CURRENCY_INDEX = 8;
+            public static int TX_RECORD_SMS_AMOUNT_INDEX = 6;//Changed for oman from 7 to 6;
+            public static int TX_RECORD_SMS_CURRENCY_INDEX = 7; //Changed for oman from 8 to 7;
             public static int TX_RECORD_SMS_TYPE = 9;
-            public static int TX_RECORD_SMSROAM_TYPE = 10;
-            public static int TX_RECORD_SMS_CONTERTYPENAME = 20;
+            public static int TX_RECORD_SMSROAM_TYPE = 8;  //Changed for oman from 10 to 8;
+            public static int TX_RECORD_SMS_CONTERTYPENAME = 17; //Changed for oman from 20 to 17;
 
             public static int TX_RECORD_GPRS_DETAILS_INDEX = 0;
             public static int TX_RECORD_GPRS_TIMESTAMP_INDEX = 1;

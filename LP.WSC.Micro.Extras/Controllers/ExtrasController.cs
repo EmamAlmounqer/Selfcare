@@ -330,15 +330,11 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation Summary = new ExtrasOperation())
                     {
-
-
                         {
                             boolResult = ExtrasOperation.Summary();
                             outParam.Add("boolResult", boolResult);
                             audit.NotifyOutputParameters(outParam, "", "Summary");
                         }
-
-
 
                     }
 

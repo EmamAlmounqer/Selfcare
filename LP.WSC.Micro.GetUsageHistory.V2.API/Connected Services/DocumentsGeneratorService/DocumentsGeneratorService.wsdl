@@ -6,7 +6,9 @@
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator" />
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
-      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_InputMessage">

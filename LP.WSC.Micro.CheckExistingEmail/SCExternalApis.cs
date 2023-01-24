@@ -19,6 +19,8 @@ namespace LP.WSC.Micro.ExternalApis
     public class SCExternalApis : ISCExternalApis
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
+
+
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -2802,8 +2804,9 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     var externalApisOperation = new ExternalApisOperation();
+                    string NobillTriggerNotificationId = ConfigurationManager.AppSettings["NobillTriggerNotificationId"];
                     // wallet update trigger
-                    if (NotificationId.ToLower() == "Wallet_Usage".ToLower())
+                    if (NotificationId.ToLower() == NobillTriggerNotificationId.ToLower())
                     {
                         // get the trigger balance
                         int triggerBalance = 0;
@@ -2832,7 +2835,7 @@ namespace LP.WSC.Micro.ExternalApis
                             DataAccess.Threshold itemThreshold = null;
                             LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse userCreditCardDetails = null;
 
-                            if (triggerBalance == 10 || triggerBalance == 20)
+                            if (triggerBalance == Convert.ToInt32(ConfigurationManager.AppSettings["triggerBalanceOne"]) || triggerBalance == Convert.ToInt32(ConfigurationManager.AppSettings["triggerBalanceTwo"]))
                             {
                                 //Get credit card of the customer
                                 userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == bookedNumber.RegId && ccr.IsActive);
@@ -2845,58 +2848,93 @@ namespace LP.WSC.Micro.ExternalApis
                                 //check if the customer set auto recharge setting
                                 itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
                             }
-                            switch (triggerBalance)
+                            string CURRENCY = ConfigurationManager.AppSettings["CURRENCY"];
+                            int Case1 = int.Parse(ConfigurationManager.AppSettings["triggerBalanceOne"]);
+                            int Case2 = Convert.ToInt32(ConfigurationManager.AppSettings["triggerBalanceTwo"]);
+                            if (triggerBalance == Case1)
                             {
-                                case 10:
+                                if (itemThreshold == null)
+                                {
+                                    // auto-recharge is not there, send notification (DKN-63)
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", Case1.ToString() + CURRENCY + ".AutoRechargeNotSet");
+                                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.AutoRechargeNotSet");
+                                    return returnParam;
+                                }
+                                bool isSuccessPayment = false;
 
-                                    if (itemThreshold == null)
-                                    {
-                                        // auto-recharge is not there, send notification (DKN-63)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.AutoRechargeNotSet");
-                                        return returnParam;
-                                    }
+                                var paymentResponseCode = TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
 
-                                    // auto-recharge is there, check if the customer card support offline payment
+                                //success :) do nothing
 
-                                    //if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                    //{
-                                    //    // send doesn't support offline notification (DKN-70)
-                                    //    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
-                                    //    return returnParam;
-                                    //}
-
-                                    //do auto recharge
-                                    bool isSuccessPayment = false;
-
-                                    var paymentResponseCode = TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
-
-                                    //success :) do nothing
-
-                                    if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
-                                    {
-                                        //failed due to offline payment related reason, send notification (DKN-70) 
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
-                                    }
-                                    break;
-
-                                case 20:
-
-                                    //if (itemThreshold != null && userCreditCardDetails != null)
-                                    //{
-                                    //    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                    //    {
-                                    //        // send doesn't support offline notification (DKN-69)
-                                    //        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
-                                    //    }
-                                    //}
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "20SAR");
-
-                                    break;
-                                default:
-                                    // bs send  notification 
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
-                                    break;
+                                if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
+                                {
+                                    //failed due to offline payment related reason, send notification (DKN-70) 
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", Case1.ToString() + CURRENCY + ".OfflinePaymentNotSupported");
+                                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
+                                }
                             }
+                            else if (triggerBalance == Case2)
+                            {
+                                LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", Case2.ToString() + CURRENCY);
+                            }
+                            else
+                            {
+                                // bs send  notification 
+                                LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}" + CURRENCY);
+                            }
+                            //switch (triggerBalance)
+                            //{
+
+                            //    case Case1:
+
+                            //        if (itemThreshold == null)
+                            //        {
+                            //            // auto-recharge is not there, send notification (DKN-63)
+                            //            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.AutoRechargeNotSet");
+                            //            return returnParam;
+                            //        }
+
+                            //        // auto-recharge is there, check if the customer card support offline payment
+
+                            //        //if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
+                            //        //{
+                            //        //    // send doesn't support offline notification (DKN-70)
+                            //        //    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
+                            //        //    return returnParam;
+                            //        //}
+
+                            //        //do auto recharge
+                            //        bool isSuccessPayment = false;
+
+                            //        var paymentResponseCode = TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
+
+                            //        //success :) do nothing
+
+                            //        if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
+                            //        {
+                            //            //failed due to offline payment related reason, send notification (DKN-70) 
+                            //            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
+                            //        }
+                            //        break;
+
+                            //    case Case3:
+
+                            //        //if (itemThreshold != null && userCreditCardDetails != null)
+                            //        //{
+                            //        //    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
+                            //        //    {
+                            //        //        // send doesn't support offline notification (DKN-69)
+                            //        //        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
+                            //        //    }
+                            //        //}
+                            //        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "20SAR");
+
+                            //        break;
+                            //    default:
+                            //        // bs send  notification 
+                            //        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
+                            //        break;
+                            //}
                         }
                     }
 

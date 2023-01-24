@@ -106,105 +106,110 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     results.Unit = POSummary.Unit;
                     results.Used = POSummary.Used;
 
-
-                    foreach (var plan in POSummary.PlanSharingDetailsAndEligibilities)
+                    //------InactiveSharings------------------------
+                    if (POSummary?.PlanSharingDetails?.InactiveSharings.Count > 0)
                     {
-                        PlanSharingEligibilityDetails _planSharingEligibilityDetails = new PlanSharingEligibilityDetails();
-                        _planSharingEligibilityDetails = plan.PlanSharingEligibilityDetails;
-                        if (_planSharingEligibilityDetails != null)
+                        foreach (var plan in POSummary.PlanSharingDetailsAndEligibilities)
                         {
-                            string relation = "Family";
-                            InactiveSharingsObj inActive = new InactiveSharingsObj();
-                            Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == _planSharingEligibilityDetails.MSISDN);
-                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
-                            if (AccessDetails == null)
+                            PlanSharingEligibilityDetails _planSharingEligibilityDetails = new PlanSharingEligibilityDetails();
+                            _planSharingEligibilityDetails = plan.PlanSharingEligibilityDetails;
+                            if (_planSharingEligibilityDetails != null && POSummary.PlanSharingDetails.InactiveSharings.Select(x => x.MSISDN).Contains(_planSharingEligibilityDetails.MSISDN))
                             {
-                                relation = "Customer";
-                            }
-                            else
-                            {
-                                if (AccessDetails.AccessTypeID == 1)
+                                string relation = "Family";
+                                InactiveSharingsObj inActive = new InactiveSharingsObj();
+                                Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == _planSharingEligibilityDetails.MSISDN);
+                                Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
+                                if (AccessDetails == null)
                                 {
-                                    relation = "Family";
+                                    relation = "Customer";
                                 }
                                 else
                                 {
-                                    relation = "Friends";
+                                    if (AccessDetails.AccessTypeID == 1)
+                                    {
+                                        relation = "Family";
+                                    }
+                                    else
+                                    {
+                                        relation = "Friends";
+                                    }
                                 }
-                            }
-                            inActive.MSISDN = NumberDetails.BookedNumber;
-                            inActive.Relation = relation;
-                            inActive.Type = eServiceType.DATA.ToString();
-                            inActive.AvatarName = NumberDetails.Avatar;
-                            if (customerAgeRange.Count > 0)
-                            {
-                                var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
-                                if (_customerAgeRange != null)
-                                    inActive.Name = _customerAgeRange.TagName;
+                                inActive.MSISDN = NumberDetails.BookedNumber;
+                                inActive.Relation = relation;
+                                inActive.Type = eServiceType.DATA.ToString();
+                                inActive.AvatarName = NumberDetails.Avatar;
+                                if (customerAgeRange.Count > 0)
+                                {
+                                    var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+                                    if (_customerAgeRange != null)
+                                        inActive.Name = _customerAgeRange.TagName;
+                                    else if (AccessDetails != null)
+                                        inActive.Name = AccessDetails.TagName;
+                                    else
+                                        inActive.Name = NumberDetails.TagName;
+                                }
                                 else if (AccessDetails != null)
                                     inActive.Name = AccessDetails.TagName;
                                 else
                                     inActive.Name = NumberDetails.TagName;
-                            }
-                            else if (AccessDetails != null)
-                                inActive.Name = AccessDetails.TagName;
-                            else
-                                inActive.Name = NumberDetails.TagName;
-                            inActive.Eligilbity = new EligilbityObj();
-                            inActive.Eligilbity.IsEligible = _planSharingEligibilityDetails.IsEligible;
-                            inActive.Eligilbity.IneligibilityReasons = new List<IneligibilityReasonsObj>();
-                            if (_planSharingEligibilityDetails != null && _planSharingEligibilityDetails.InEligibilityReasons.Count > 0)
-                            {
-                                foreach (string InEligibilityReason in _planSharingEligibilityDetails.InEligibilityReasons)
+                                inActive.Eligilbity = new EligilbityObj();
+                                inActive.Eligilbity.IsEligible = _planSharingEligibilityDetails.IsEligible;
+                                inActive.Eligilbity.IneligibilityReasons = new List<IneligibilityReasonsObj>();
+                                if (_planSharingEligibilityDetails != null && _planSharingEligibilityDetails.InEligibilityReasons.Count > 0)
                                 {
-                                    IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
+                                    foreach (string InEligibilityReason in _planSharingEligibilityDetails.InEligibilityReasons)
+                                    {
+                                        IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
 
-                                    Ineligibility.Key = EligibilityMap(InEligibilityReason);
-                                    if (InEligibilityReason == "NoActivePlan")
-                                    {
-                                        Ineligibility.Action = "ManagePlan";
+                                        Ineligibility.Key = EligibilityMap(InEligibilityReason);
+                                        if (InEligibilityReason == "NoActivePlan")
+                                        {
+                                            Ineligibility.Action = "ManagePlan";
+                                        }
+                                        else if (InEligibilityReason == "AlreadyWithSharedData")
+                                        {
+                                            Ineligibility.Action = "Notificaiton";
+                                        }
+                                        else
+                                        {
+                                            Ineligibility.Action = "";
+                                        }
+                                        inActive.Eligilbity.IneligibilityReasons.Add(Ineligibility);
                                     }
-                                    else if (InEligibilityReason == "AlreadyWithSharedData")
-                                    {
-                                        Ineligibility.Action = "Notificaiton";
-                                    }
-                                    else
-                                    {
-                                        Ineligibility.Action = "";
-                                    }
-                                    inActive.Eligilbity.IneligibilityReasons.Add(Ineligibility);
                                 }
-                            }
-                            else
-                            {
-                                inActive.Eligilbity.IneligibilityReasons = null;
-                            }
-
-                            inActive.Eligilbity.Warnings = new List<WarningsObj>();
-                            if (_planSharingEligibilityDetails.Warning.Count > 0)
-                            {
-                                foreach (var Warning in _planSharingEligibilityDetails.Warning)
+                                else
                                 {
-                                    WarningsObj warning = new WarningsObj()
-                                    {
-                                        Key = Warning,
-                                        Action = ""
-                                    };
-                                    inActive.Eligilbity.Warnings.Add(warning);
+                                    inActive.Eligilbity.IneligibilityReasons = null;
                                 }
 
+                                inActive.Eligilbity.Warnings = new List<WarningsObj>();
+                                if (_planSharingEligibilityDetails.Warning.Count > 0)
+                                {
+                                    foreach (var Warning in _planSharingEligibilityDetails.Warning)
+                                    {
+                                        WarningsObj warning = new WarningsObj()
+                                        {
+                                            Key = Warning,
+                                            Action = ""
+                                        };
+                                        inActive.Eligilbity.Warnings.Add(warning);
+                                    }
+
+
+                                }
+                                else
+                                {
+                                    inActive.Eligilbity.Warnings = null;
+                                }
+
+                                results.InactiveSharings.Add(inActive);
 
                             }
-                            else
-                            {
-                                inActive.Eligilbity.Warnings = null;
-                            }
-
-                            results.InactiveSharings.Add(inActive);
 
                         }
-
                     }
+                    //------InactiveSharings------------------------
+
                     PlanSharingSummaryResponse _planSharingSummary = new PlanSharingSummaryResponse();
                     _planSharingSummary = POSummary.PlanSharingDetails;
 
@@ -301,8 +306,28 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
                     if (_planSharingSummary != null && _planSharingSummary.RemovedSharings.Count > 0)
                     {
+                       
                         foreach (var RemovedSharing in _planSharingSummary.RemovedSharings)
                         {
+                           
+                           Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == RemovedSharing.MSISDN);
+                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
+                            string relation = "Family";
+                            if (AccessDetails == null)
+                            {
+                                relation = "Customer";
+                            }
+                            else
+                            {
+                                if (AccessDetails.AccessTypeID == 1)
+                                {
+                                    relation = "Family";
+                                }
+                                else
+                                {
+                                    relation = "Friends";
+                                }
+                            }
                             RemovedSharingsObj removed = new RemovedSharingsObj();
                             removed.MSISDN = RemovedSharing.MSISDN;
                             removed.Type = RemovedSharing.Type.ToString();
@@ -310,6 +335,80 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             removed.Used = RemovedSharing.Used;
                             removed.Type = eServiceType.DATA.ToString();
                             removed.RemoveDate = RemovedSharing.RemovedDate.ToWSCFormat();
+
+                            if (customerAgeRange.Count > 0)
+                            {
+                                var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+                                if (_customerAgeRange != null)
+                                    removed.Name = _customerAgeRange.TagName;
+                                else if (AccessDetails != null)
+                                    removed.Name = AccessDetails.TagName;
+                                else
+                                    removed.Name = NumberDetails.TagName;
+                            }
+                            else if (AccessDetails != null)
+                                removed.Name = AccessDetails.TagName;
+                            else
+                                removed.Name = NumberDetails.TagName;
+                            removed.Relation = relation;
+
+
+                            //----------------Return the eligiability ------------------------
+                            removed.Eligilbity = new EligilbityObj();
+                            PlanSharingEligibilityDetails _planSharingEligibilityDetailsForremovedNumbers = new PlanSharingEligibilityDetails();
+                            var EligibilityDetailsForremovedNumbers = POSummary.PlanSharingDetailsAndEligibilities.Select(x => x.PlanSharingEligibilityDetails).ToList();
+
+                            var _eligibilityDetailsForremovedNumbers = EligibilityDetailsForremovedNumbers.FirstOrDefault(x => x.MSISDN == RemovedSharing.MSISDN);
+
+                            removed.Eligilbity.IsEligible = _eligibilityDetailsForremovedNumbers.IsEligible;
+                            if (_eligibilityDetailsForremovedNumbers != null && _eligibilityDetailsForremovedNumbers.InEligibilityReasons.Count > 0)
+                            {
+                                foreach (string InEligibilityReason in _eligibilityDetailsForremovedNumbers.InEligibilityReasons)
+                                {
+                                    IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
+
+                                    Ineligibility.Key = EligibilityMap(InEligibilityReason);
+                                    if (InEligibilityReason == "NoActivePlan")
+                                    {
+                                        Ineligibility.Action = "ManagePlan";
+                                    }
+                                    else if (InEligibilityReason == "AlreadyWithSharedData")
+                                    {
+                                        Ineligibility.Action = "Notificaiton";
+                                    }
+                                    else
+                                    {
+                                        Ineligibility.Action = "";
+                                    }
+                                    removed.Eligilbity.IneligibilityReasons.Add(Ineligibility);
+                                }
+                            }
+                            else
+                            {
+                                removed.Eligilbity.IneligibilityReasons = null;
+                            }
+
+                            removed.Eligilbity.Warnings = new List<WarningsObj>();
+                            if (_eligibilityDetailsForremovedNumbers.Warning.Count > 0)
+                            {
+                                foreach (var Warning in _eligibilityDetailsForremovedNumbers.Warning)
+                                {
+                                    WarningsObj warning = new WarningsObj()
+                                    {
+                                        Key = Warning,
+                                        Action = ""
+                                    };
+                                    removed.Eligilbity.Warnings.Add(warning);
+                                }
+
+
+                            }
+                            else
+                            {
+                                removed.Eligilbity.Warnings = null;
+                            }
+
+
 
                             results.RemovedSharings.Add(removed);
 
@@ -342,7 +441,6 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
             }
         }
-
 
         public RequestMoreDataResponse RequestMoreData(string MSISDN, string CustomerMSISDN)
         {
@@ -562,12 +660,18 @@ namespace Lp.WSC.Micro.DataSharing.Api
             List<int> BookedNumberIds = new List<int>();
             foreach (var planShareDetail in planShareDetails)
             {
-                LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
-                request.ConsumerMSISDN = planShareDetail.MSISDN;
-                request.Limit = Convert.ToInt64(planShareDetail.Limit);
-                planShareDetail.Type = planShareDetail.Type.ToUpper();
-                request.ServiceType = (eServiceType)Enum.Parse(typeof(eServiceType), planShareDetail.Type);
-                requests.Add(request);
+                if (planShareDetail.Limit != 0)
+                {
+                    LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
+                    request.ConsumerMSISDN = planShareDetail.MSISDN;
+                    request.Limit = Convert.ToInt64(planShareDetail.Limit);
+                    planShareDetail.Type = planShareDetail.Type.ToUpper();
+                    request.ServiceType = (eServiceType)Enum.Parse(typeof(eServiceType), planShareDetail.Type);
+                    requests.Add(request);
+                }
+
+
+
 
                 var GetBookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == planShareDetail.MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (GetBookedNumberDetails != null)
@@ -577,7 +681,12 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
             }
 
-            bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
+            bool results;
+            if (requests.Count > 0)
+                results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
+            else
+                results = client.RemoveAllPlanSharings(MSISDN, out resultCode);
+
             if (results)
             {
 
@@ -764,6 +873,8 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 return "ProductNotAllowed";
             else if (EligibilityReasone == "Customer has an active plan share")
                 return "AlreadyWithSharedData";
+            else if (EligibilityReasone == "Consumer has an active plan share")
+                return "AlreadyWithSharedData";
             else
                 return EligibilityReasone;
         }
@@ -797,8 +908,9 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 List<string> numbers = new List<string>();
                 List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
                 POPlanServices Client = new POPlanServices();
-                var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
-                List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && !(POiotProdact.Any(x => x.ProductCode == Convert.ToInt16(y.ProductCode)))).ToList<Booked_Numbers>();
+                //var POiotProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                //List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && !(POiotProdact.Any(x => x.ProductCode == Convert.ToInt16(y.ProductCode)))).ToList<Booked_Numbers>();
+                List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.ProductCode != "3").ToList<Booked_Numbers>();
                 if (NumbersDetails.Count > 0 && NumbersDetails.Any(x => x.BookedNumber == MSISDN))
                 {
                     LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails PoCheckAbilityREsponse = new PlanSharingEligibilityDetails();

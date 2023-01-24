@@ -50,6 +50,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.PromotionService.svc {
         private int ExtensionPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionDTO[] ExtraPromotionDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PlanDTO FreePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -214,6 +217,19 @@ namespace LP.WSC.Micro.Promotion.API.v2.PromotionService.svc {
                 if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
                     this.ExtensionPeriodInDaysField = value;
                     this.RaisePropertyChanged("ExtensionPeriodInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionDTO[] ExtraPromotionDetails {
+            get {
+                return this.ExtraPromotionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtraPromotionDetailsField, value) != true)) {
+                    this.ExtraPromotionDetailsField = value;
+                    this.RaisePropertyChanged("ExtraPromotionDetails");
                 }
             }
         }

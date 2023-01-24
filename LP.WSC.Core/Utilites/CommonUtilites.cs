@@ -2379,7 +2379,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.ServicePaymentId != null || x.IsPlanPaid ))/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.ServicePaymentId != null || x.IsPlanPaid))/*db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive)*/ || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2605,7 +2605,7 @@ namespace LP.WSC.Core.Utilites
                                     }
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
-                                  
+
                                 }
 
                                 flowStatusFlags.Add(item.FlagsName, false);
@@ -3109,7 +3109,7 @@ namespace LP.WSC.Core.Utilites
                     {
                         UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
                     }
-                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj , brand));
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj, brand));
                     return true;
                 }
                 else
@@ -4825,14 +4825,16 @@ namespace LP.WSC.Core.Utilites
     {
         public static List<int> ToIntegerList(this String str)
         {
-            string[] strList = str.Split(',');
             List<int> intList = new List<int>();
-
-            for (int i = 0; i < strList.Length; i++)
+            if (!string.IsNullOrEmpty(str))
             {
-                intList.Add(Int32.Parse(strList[i].Trim()));
-            }
+                string[] strList = str.Split(',');
 
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    intList.Add(Int32.Parse(strList[i].Trim()));
+                }
+            }
             return intList;
         }
 
