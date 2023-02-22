@@ -163,13 +163,13 @@ namespace LP.WSC.Micro.Login.API.V2
 
 
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                if (string.IsNullOrWhiteSpace(Password) && !isSocial)
+                if (string.IsNullOrWhiteSpace(Password))
                 {
                     //if (!isSocial)
                     //{
                     if (user != null)
                     {
-                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commitToChangeNumber || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
 
                     }
 

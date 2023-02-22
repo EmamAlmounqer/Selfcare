@@ -2976,7 +2976,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        packs.PriceDetails = AvailableService.FirstOrDefault().PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                        packs.PriceDetails = AvailableService.FirstOrDefault(y => y.ChargingType != eServiceChargingType.Promotion)?.PriceDetails?.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                     }
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();

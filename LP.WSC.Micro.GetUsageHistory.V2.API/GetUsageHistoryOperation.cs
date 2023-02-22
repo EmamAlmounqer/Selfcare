@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 Dictionary<string, int> GroupedLocalCalls = (GetDWHData.LocalCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle })  /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
                                                             .GroupBy(l => l.ServiceType.ChargingType)
-                                                            .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
+                                                            .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => (int)Math.Ceiling((decimal)(v.Calls.duration / 1000.0 / 60))));
 
                 if (GroupedLocalCalls.Count > 0)
                 {
@@ -254,14 +254,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         if (GetDWHData.LocalCalls.Count > 0)
                         {
                             //call_Sum_Duration = TimeSpan.FromMilliseconds((GetDWHData.LocalCalls).Sum(p => p.duration).Value);
-                            call_Sum_Duration = TimeSpan.FromMilliseconds(item.Value);
+                            call_Sum_Duration = TimeSpan.FromMinutes(item.Value);
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
                             Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                             Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                            Unit = "milliseconds",
-                            Value = call_Sum_Duration.TotalMilliseconds,
+                            Unit = "minutes",
+                            Value = call_Sum_Duration.TotalMinutes,
                             Source = item.Key
                         });
                     }
@@ -272,7 +272,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                        Unit = "milliseconds",
+                        Unit = "minutes",
                         Value = 0,
                         Source = ""
                     });
@@ -288,7 +288,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 Dictionary<string, int> GroupedInternationalCalls = (GetDWHData.InitCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
-                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
+                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => (int)Math.Ceiling((decimal)(v.Calls.duration / 1000.0 / 60))));
                 if (GroupedInternationalCalls.Count > 0)
                 {
                     foreach (var item in GroupedInternationalCalls)
@@ -297,14 +297,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         if (GetDWHData.InitCalls.Count > 0)
                         {
                             //Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(GetDWHData.InitCalls.Sum(p => p.duration).Value);
-                            Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(item.Value);
+                            Internationalcall_Sum_Duration = TimeSpan.FromMinutes(item.Value);
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
                             Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
                             Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                            Unit = "milliseconds",
-                            Value = Internationalcall_Sum_Duration.TotalMilliseconds,
+                            Unit = "minutes",
+                            Value = Internationalcall_Sum_Duration.TotalMinutes,
                             Source = item.Key
                         });
                     }
@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
                         Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                        Unit = "milliseconds",
+                        Unit = "minutes",
                         Value = 0,
                         Source = ""
                     });
@@ -334,7 +334,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
                                                         }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
-                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
+                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => (int)Math.Ceiling((decimal)(v.Calls.duration / 1000.0 / 60))));
                 if (GroupedRoamOutCalls.Count > 0)
                 {
                     foreach (var item in GroupedRoamOutCalls)
@@ -344,17 +344,16 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         {
                             //foreach (GetRoamOutCalls_Result item in GetDWHData.RoamOutCalls)
                             //{
-                            decimal duration = item.Value;
-                            duration = (Math.Ceiling(duration / 60000)) * 60000;
-                            Internationalcall_RoamOut_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
+                            var duration = (decimal)Math.Ceiling((decimal)(item.Value / 1000.0 / 60));
+                            Internationalcall_RoamOut_Sum_Duration += TimeSpan.FromMinutes(Convert.ToDouble(duration));
                             //}
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
                             Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
                             Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                            Unit = "milliseconds",
-                            Value = Internationalcall_RoamOut_Sum_Duration.TotalMilliseconds,
+                            Unit = "minutes",
+                            Value = Internationalcall_RoamOut_Sum_Duration.TotalMinutes,
                             Source = item.Key
                         });
                     }
@@ -365,7 +364,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
                         Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                        Unit = "milliseconds",
+                        Unit = "minutes",
                         Value = 0,
                         Source = ""
                     });
@@ -384,7 +383,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
                                                         }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
-                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
+                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => (int)Math.Ceiling((decimal)(v.Calls.duration / 1000.0 / 60))));
 
                 if (GroupedRoamInCalls.Count > 0)
                 {
@@ -395,17 +394,16 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         {
                             //foreach (GetRoamInCalls_Result item in GetDWHData.RoamInCalls)
                             //{
-                            decimal duration = item.Value /*?? 0*/;
-                            duration = (Math.Ceiling(duration / 60000)) * 60000;
-                            Internationalcall_RoamIn_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
+                            var duration = (decimal)Math.Ceiling((decimal)(item.Value / 1000.0 / 60));
+                            Internationalcall_RoamIn_Sum_Duration += TimeSpan.FromMinutes(Convert.ToDouble(duration));
                             //}
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
                             Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
                             Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                            Unit = "milliseconds",
-                            Value = Internationalcall_RoamIn_Sum_Duration.TotalMilliseconds,
+                            Unit = "minutes",
+                            Value = Internationalcall_RoamIn_Sum_Duration.TotalMinutes,
                             Source = item.Key
                         });
                     }
@@ -416,7 +414,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
                         Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                        Unit = "milliseconds",
+                        Unit = "minutes",
                         Value = 0,
                         Source = ""
                     });
