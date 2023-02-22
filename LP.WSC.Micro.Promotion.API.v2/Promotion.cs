@@ -355,7 +355,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         else
                         {
 
-                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.IsReserved == true);
+                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.PromoCodeID == promocode.ID);
+                            
                             if (promoforlater != null)
                             {
                                 if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))

@@ -28,17 +28,11 @@ namespace LP.WSC.Micro.MNP.V2.API
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
-
         private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
-
         private static string MNPBaseAddress = ConfigurationManager.AppSettings["MNPBaseAddress"].ToString();
-
-
-
 
         //public MNPResponse GetMNPOTP(string MSISDN)
         //{
@@ -413,7 +407,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             {
 
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
-                                                if (IsNumberExpired)
+                                                if (IsNumberExpired || UserplansDetails.BookedNumberId==0 || UserplansDetails.BookedNumberId == null)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;

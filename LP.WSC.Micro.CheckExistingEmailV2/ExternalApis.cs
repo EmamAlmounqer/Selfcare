@@ -4859,7 +4859,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2, oldemail = OldEmail });
                         }
 
-                        // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        // NotificationWrapper  UpdateCustomerPreferences = new NotificationWrapper();
                         UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
                         {
                             oldEmail = OldEmail,

@@ -334,7 +334,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     else
                     {
-                        ListResult = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;
                     }
                 }

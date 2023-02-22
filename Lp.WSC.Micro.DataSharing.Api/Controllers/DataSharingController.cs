@@ -35,11 +35,8 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
-
-                  
                     using (DataShareOperation dataShareOperation = new DataShareOperation())
                     {
-
                         returnParam = dataShareOperation.Summary(MSISDN, ServiceType);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PlanShareSummary");

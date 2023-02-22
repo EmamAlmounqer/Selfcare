@@ -61,6 +61,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
         private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
         private static string _eSBSubscriberURL = ConfigurationManager.AppSettings["ESBSubscriberURL"];
+        private static int CheckOldPaymentperiod = Convert.ToInt16(ConfigurationManager.AppSettings["CheckOldPaymentperiod"]);
+        
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -373,7 +375,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
                             return CreditCard;
@@ -807,7 +809,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
-
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Amount paid" + servicePayment.Amount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
 
 
@@ -2062,11 +2063,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
-                    //----------------------Check for Another Payment done or process ------------------------------
+                    //----------------------Check for Another Payment done or in process ------------------------------
+
+                   
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             orderID = null;
                             statusID = null;
@@ -3359,7 +3362,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding));
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
                             return CreditCard;

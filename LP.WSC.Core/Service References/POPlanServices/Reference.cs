@@ -2056,6 +2056,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsDoubleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsMetricsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2195,6 +2198,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsDoubleField.Equals(value) != true)) {
                     this.IsDoubleField = value;
                     this.RaisePropertyChanged("IsDouble");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsMetrics {
+            get {
+                return this.IsMetricsField;
+            }
+            set {
+                if ((this.IsMetricsField.Equals(value) != true)) {
+                    this.IsMetricsField = value;
+                    this.RaisePropertyChanged("IsMetrics");
                 }
             }
         }
@@ -6343,7 +6359,7 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.eServiceChargingType ChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool ConsiderNobillInitialBalanceFieldField;
+        private bool ConsiderNobillInitialBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal CostField;
@@ -6547,14 +6563,14 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool ConsiderNobillInitialBalanceField {
+        public bool ConsiderNobillInitialBalance {
             get {
-                return this.ConsiderNobillInitialBalanceFieldField;
+                return this.ConsiderNobillInitialBalanceField;
             }
             set {
-                if ((this.ConsiderNobillInitialBalanceFieldField.Equals(value) != true)) {
-                    this.ConsiderNobillInitialBalanceFieldField = value;
-                    this.RaisePropertyChanged("ConsiderNobillInitialBalanceField");
+                if ((this.ConsiderNobillInitialBalanceField.Equals(value) != true)) {
+                    this.ConsiderNobillInitialBalanceField = value;
+                    this.RaisePropertyChanged("ConsiderNobillInitialBalance");
                 }
             }
         }

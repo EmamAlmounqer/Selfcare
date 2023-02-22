@@ -215,10 +215,10 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                     {
                         //returnParam = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
 
-                        returnParam = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
+                        //returnParam = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
-                        //return returnParam;
+                        return returnParam;
                     }
                 }
 
