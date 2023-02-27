@@ -521,7 +521,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 Freeservices.Value = _freePlanService.Value;
                                                 Freeservices.Unit = _freePlanService.Unit;
                                                 Freeservices.CountryCode = null;//_freePlanService.CountryCode;
+                                                // add new change 
                                                 Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
+
                                                 Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID)?.TimeSegment.ToString() ?? null; //_freePlanService.TimeSegment.ToString();
                                                 pack.Services.Add(Freeservices);
                                             }

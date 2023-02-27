@@ -6,6 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Core.General
 {
@@ -241,6 +244,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                Brand = HttpClientContext.Get("Brand");
+            else
+                Brand = "Virgin";
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -251,11 +259,13 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, false);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, false);
+                        return response;
+                    }
 
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
                 }
             }
             catch (Exception ex)
