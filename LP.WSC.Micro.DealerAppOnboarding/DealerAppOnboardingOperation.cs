@@ -1505,6 +1505,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         {
             return DealerAppOnboardingObj.ReserveMNPNumber(Email, MSISDN, ContactNumber);
         }
+
+
+        public booleanResult ReserveMNPNumbeV2(string Email, string MSISDN, string ContactNumber, int OperatorId)
+        {
+            return DealerAppOnboardingObj.ReserveMNPNumberV2(Email, MSISDN, ContactNumber, OperatorId);
+        }
         #endregion
     }
 }

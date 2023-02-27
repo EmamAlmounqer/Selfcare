@@ -9,6 +9,7 @@ using LP.WSC.Core.SessionsManagement;
 using System.ServiceModel.Web;
 using System.Configuration;
 using LP.WSC.Core.PlanServices;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.NBO.CommitReservation
 {
@@ -49,7 +50,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 var bookednumbersisactive = registrationTbl.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
+                var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.PromotionID != null);
                 //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
                 //{
                 //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
@@ -118,14 +119,16 @@ namespace LP.WSC.Micro.NBO.CommitReservation
 
                     #region ---------------- members ------------------
                     const int resType = (int)ReservationType.initial;
+                    const int InitialToChangeNumberType = (int)ReservationType.InitialToChangeNumber;
                     const int commitResType = (int)ReservationType.commit;
+                    const int commitToChangeNumberType = (int)ReservationType.commitToChangeNumber;
                     bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
                     #endregion
 
                     if (booked_numbers != null && !paymentProcessed)
                     {
                         #region ----------------- if reservation status is initial ------------------
-                        if (booked_numbers.ReservationStatus == resType)
+                        if (booked_numbers.ReservationStatus == resType || booked_numbers.ReservationStatus == InitialToChangeNumberType)
                         {
                             #region ----------------- if number is free committed directly --------------------
                             Commit(booked_numbers, db, out MSISDN);
@@ -139,7 +142,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                         #endregion
 
                         #region ------------------ if reservation status is committed --------------
-                        else if (booked_numbers.ReservationStatus == commitResType)
+                        else if (booked_numbers.ReservationStatus == commitResType || booked_numbers.ReservationStatus == commitToChangeNumberType)
                         {
                             if (booked_numbers.BookingStatus == 1)
                             {
@@ -218,7 +221,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             {
                 if (!externalNumber.StartsWith(COUNTRY_CODE))
                     externalNumber = COUNTRY_CODE + externalNumber;
-                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
+                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit || n.ReservationStatus == (int)ReservationType.InitialToChangeNumber || n.ReservationStatus == (int)ReservationType.commitToChangeNumber) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 //if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
@@ -250,7 +253,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                     if (booked_numbers != null && !paymentProcessed)
                     {
                         #region ----------------- if reservation status is initial ------------------
-                        if (booked_numbers.ReservationStatus == (int)ReservationType.initial || booked_numbers.ReservationStatus == (int)ReservationType.commit)
+                        if (booked_numbers.ReservationStatus == (int)ReservationType.initial || booked_numbers.ReservationStatus == (int)ReservationType.commit || booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber || booked_numbers.ReservationStatus == (int)ReservationType.commitToChangeNumber)
                         {
                             currentMSISDN = booked_numbers.CurrentMSISDN;
                             #region ----------------- if number is free committed directly --------------------
@@ -258,7 +261,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             DateTime commitexpiryDate = Intervalfun(TransferPeriod);
                             booked_numbers.CommitReservationTime = DateTime.Now;
 
-                            booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                            booked_numbers.ReservationStatus = booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? (int)ReservationType.commitToChangeNumber : (int)ReservationType.commit;
                             booked_numbers.BookingExpiryDate = commitexpiryDate;
                             ExternalNumber.CommitReservationTime = DateTime.Now;
                             ExternalNumber.BookingStatus = 0;
@@ -361,7 +364,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             DateTime commitexpiryDate = Intervalfun(commitPeriod);
             booked_numbers.CommitReservationTime = DateTime.Now;
             booked_numbers.BookingStatus = 0;
-            booked_numbers.ReservationStatus = (int)ReservationType.commit;
+            booked_numbers.ReservationStatus = booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? (int)ReservationType.commitToChangeNumber : (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             db.SaveChanges();
             //HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
@@ -433,11 +436,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                                     paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name", user.AccountNumber);
                                 }
                                 period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
-                                int resType = (int)ReservationType.initial;
+                                int InitialResType = (int)ReservationType.initial;
+                                int ChangeNumberResType = (int)ReservationType.InitialToChangeNumber;
                                 int CommitResType = (int)ReservationType.commit;
+                                int CommitoChangeNumberResType = (int)ReservationType.commitToChangeNumber;
                                 if (booked_numbers != null)
                                 {
-                                    if (booked_numbers.ReservationStatus == resType)
+                                    if (booked_numbers.ReservationStatus == InitialResType || booked_numbers.ReservationStatus == ChangeNumberResType)
                                     {
                                         try
                                         {
@@ -460,7 +465,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                                         }
                                         db.SaveChanges();
                                     }
-                                    else if (booked_numbers.ReservationStatus == CommitResType)
+                                    else if (booked_numbers.ReservationStatus == CommitResType || booked_numbers.ReservationStatus == CommitoChangeNumberResType)
                                     {
                                         if (booked_numbers.BookingStatus == 1)
                                         {
@@ -503,7 +508,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 {
                     ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
                     bookingCode = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID).NumberBookingCode;
-                    Booked_Numbers bookedNumberLatest = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.BookingStatus == 0 && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.extend || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.CommitedWaitingPayment));
+                    Booked_Numbers bookedNumberLatest = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.BookingStatus == 0 && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.extend || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.CommitedWaitingPayment || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                     if (bookedNumberLatest != null)
                     {
                         DateTime ReservePeriodDate = Intervalfun(ExtendReservePeriod_paymentfalid);
@@ -624,43 +629,65 @@ namespace LP.WSC.Micro.NBO.CommitReservation
 
             using (WSCEntities db = new WSCEntities())
             {
-                
+
                 ServicePayment Paymentdetails = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId && x.IsConfirmed == true && x.IsServiceDelivered == true && x.PaymentTransactionId == PaymentTransactionId);
                 if (Paymentdetails == null)
                 {
                     responseCode = 2;
                     return false;
                 }
-                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.ServicePaymentId == Paymentdetails.ID && x.ReservationStatus == (int)ReservationType.initial);
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.ServicePaymentId == Paymentdetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
 
-               
+
 
                 if (bookingNumber == null)
                 {
                     responseCode = 2;
                     return true;
                 }
-               
+
                 int regid = (Int32)bookingNumber.RegId;
-               
+
                 booked_numbers = db.Booked_Numbers.Where(n => n.ServicePaymentId == Paymentdetails.ID && n.RegId == regid && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 if (booked_numbers != null)
                 {
 
                     #region ---------------- members ------------------
-                    const int resType = (int)ReservationType.initial;
-                    const int commitResType = (int)ReservationType.commit;
+                    const int initialResType = (int)ReservationType.initial;
+                    const int ChangeNumberResType = (int)ReservationType.InitialToChangeNumber;
                     bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
                     #endregion
-
                     if (booked_numbers != null && !paymentProcessed)
                     {
 
-                        if (booked_numbers.ReservationStatus == resType)
+                        if (booked_numbers.ReservationStatus == initialResType || booked_numbers.ReservationStatus == ChangeNumberResType)
                         {
 
                             Commit(booked_numbers, db, out MSISDN);
+                            if (db.CustomerAgeRange.Any(x => x.BookedNumberId == booked_numbers.ID && x.MainRegId == Paymentdetails.RegId))
+                            {
+                                var oCustomerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.BookedNumberId == booked_numbers.ID);
+                                Registration FatherRegistrtationdetails = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.MainRegId);
+                                try
+                                {
+                                    AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Email, ContactID = Convert.ToInt32(FatherRegistrtationdetails.CustomerID) });
 
+                                    if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Family PaymentCallBack API , Email=" + booked_numbers.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                        throw new ApplicationException();
+                                    }
+                                    booked_numbers.CRMAccountID = AddAccounts.Data.AccountNo;
+                                    db.SaveChanges();
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Family PaymentCallBack API , Email=" + booked_numbers.Registration.Email, null);
+                                    throw new ApplicationException();
+                                }
+                                LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                                LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistrtationdetails.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                            }
                             responseCode = 0;
 
                         }
