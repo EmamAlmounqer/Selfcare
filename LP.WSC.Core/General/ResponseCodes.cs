@@ -2716,19 +2716,19 @@ namespace LP.WSC.Core.General
         [Description("Illegal status update request")]
         [WSCEnumAttribute("-7251")]
         Illegalstatusupdaterequest,
-                
+
         [Description("You are not allowed to change the data for identity")]
         [WSCEnumAttribute("-7254")]
         NotAllowedToChangeIdentityData,
-        
+
         [Description("No identity data")]
         [WSCEnumAttribute("-7255")]
         NoIdentityData,
-        
+
         [Description("Identity is not added")]
         [WSCEnumAttribute("-7256")]
         IdentityIsNotAdded,
-        
+
         [Description("Invalid Base64, please make sure to send image")]
         [WSCEnumAttribute("-7257")]
         InvalidBase64,
@@ -2783,16 +2783,16 @@ namespace LP.WSC.Core.General
 
         [Description("Customer Does Not Allowed To Do Extend Suspension.")]
         [WSCEnumAttribute("-7270")]
-        CustomerDoeasNotAllowedToDoExtendSuspension,  
-        
+        CustomerDoeasNotAllowedToDoExtendSuspension,
+
         [Description("Invalid Reason Id.")]
         [WSCEnumAttribute("-7271")]
         InvalidReasonId,
 
         [Description("Port In Process Not Completed.")]
         [WSCEnumAttribute("-7272")]
-        PortInProcessNotCompleted,    
-        
+        PortInProcessNotCompleted,
+
         [Description("Not Valid Subscription Type For Termination.")]
         [WSCEnumAttribute("-7273")]
         NotValidSubscriptionTypeForTermination,
@@ -2839,7 +2839,7 @@ namespace LP.WSC.Core.General
         [Description("There Is A Pending Payment for This User.")]
         [WSCEnumAttribute("-7230")]
         ThereIsAPendingPaymentforthisUser,
-        
+
         [Description("Customer is not subscribed to the Service.")]
         [WSCEnumAttribute("-7231")]
         CustomerIsNotSubscribedToTheService,
@@ -2915,6 +2915,13 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7291")]
         RechargeByVoucherIsNotAllowedForDigitalOffers,
 
+        [Description("The refers activation must be less than referrer account")]
+        [WSCEnumAttribute("-7292")]
+        TheRefersActivationMustBeLessThanReferrerAccount,
+
+        [Description("The User Activation Date Before The Allowed Period")]
+        [WSCEnumAttribute("-7293")]
+        TheUserActivationDateBeforeTheAllowedPeriod,
     }
 
     public class ValidationMsg

@@ -355,7 +355,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         else
                         {
 
-                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.IsReserved == true);
+                            var promoforlater = db.PromoForLater.FirstOrDefault(e => e.RegID == regId && e.PromoCodeID == promocode.ID);
                             if (promoforlater != null)
                             {
                                 if (db.PromoCode.Any(x => x.ID == promoforlater.PromoCodeID && x.IsMGM == true))
@@ -447,40 +447,48 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
                                 if (!((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime))
                                 {
-                                    if (promocode.ExpiryDate > DateTime.Now)
+                                    if (UserActivationDateTime > DateTime.ParseExact(ConfigurationManager.AppSettings.Get("MGMDateOfUserActivation"), "yyyy-MM-dd HH:mm:ss,fff", System.Globalization.CultureInfo.InvariantCulture))
                                     {
-                                        promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
-                                        promotion.Value = "";
-                                        promotion.PromotionCategory = "MGM";
-                                        using (new OperationContextScope(client.InnerChannel))
+                                        if (promocode.ExpiryDate > DateTime.Now)
                                         {
-                                            Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
-                                            var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
-                                            promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
-                                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                            promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
-                                        }
+                                            promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                            promotion.Value = "";
+                                            promotion.PromotionCategory = "MGM";
+                                            using (new OperationContextScope(client.InnerChannel))
+                                            {
+                                                Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                                                var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
+                                                promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
+                                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
+                                            }
 
 
 
-                                        if (!promotionBenefit.IsApplicable)
-                                        {
-                                            responseCode = ResponseCode.TheMGMPromoReachedTheMax;
-                                            //responseCode = ResponseCode.Success;
-                                            return promotion;
+                                            if (!promotionBenefit.IsApplicable)
+                                            {
+                                                responseCode = ResponseCode.TheMGMPromoReachedTheMax;
+                                                //responseCode = ResponseCode.Success;
+                                                return promotion;
+                                            }
+                                            else
+                                            {
+                                                promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                responseCode = ResponseCode.Success;
+                                                return promotion;
+                                            }
+
+
                                         }
                                         else
                                         {
-                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            responseCode = ResponseCode.Success;
+                                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                                             return promotion;
                                         }
-
-
                                     }
                                     else
                                     {
-                                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                                        responseCode = ResponseCode.TheUserActivationDateBeforeTheAllowedPeriod;
                                         return promotion;
                                     }
                                 }

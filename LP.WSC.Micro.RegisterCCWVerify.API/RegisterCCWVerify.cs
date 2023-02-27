@@ -683,7 +683,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 {
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                                     //Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
-                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 10 || x.ReservationStatus == 15));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                     using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                                     {
@@ -784,13 +784,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             }
                                             IsSavedCardId = true;
                                             CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
-                                            if (user.ChannelID.ToUpper() == "DST")
-                                            {
-                                                if (bookednumber.PromotionID != null)
-                                                    responseCode = 12;
-                                                else
-                                                    responseCode = 11;
-                                            }
+                                           
                                         }
                                     }
 
@@ -870,7 +864,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (result && IseNET)
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 if (number != null)
                                 {
@@ -1473,7 +1467,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             db.SaveChanges();
 
                         }
-                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         if (bookednumber != null)
                         {
                             if (bookednumber.ServicePaymentId == null)
