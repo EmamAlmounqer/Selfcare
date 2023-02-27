@@ -47,7 +47,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
             {
 
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                List<Access> access = db.Access.Where(z => z.RegID == registration.ID).ToList();
+                List<Access> access = registration.Access.Where(z => z.RegID == registration.ID).ToList();
                 List<int> accessId = access.Select(x => x.BookedNumberID).ToList();
                 if (access != null)
                 {
@@ -306,111 +306,120 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
                     if (_planSharingSummary != null && _planSharingSummary.RemovedSharings.Count > 0)
                     {
-                       
+
                         foreach (var RemovedSharing in _planSharingSummary.RemovedSharings)
                         {
-                           
-                           Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == RemovedSharing.MSISDN);
-                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
-                            string relation = "Family";
-                            if (AccessDetails == null)
+                            Access AccessDetails = null;
+                            Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == RemovedSharing.MSISDN);
+                            if (NumberDetails != null && access.Count > 0)
                             {
-                                relation = "Customer";
-                            }
-                            else
-                            {
-                                if (AccessDetails.AccessTypeID == 1)
+                                AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
+                                string relation = "Family";
+                                if (AccessDetails == null)
                                 {
-                                    relation = "Family";
+                                    relation = "Customer";
                                 }
                                 else
                                 {
-                                    relation = "Friends";
+                                    if (AccessDetails.AccessTypeID == 1)
+                                    {
+                                        relation = "Family";
+                                    }
+                                    else
+                                    {
+                                        relation = "Friends";
+                                    }
                                 }
-                            }
-                            RemovedSharingsObj removed = new RemovedSharingsObj();
-                            removed.MSISDN = RemovedSharing.MSISDN;
-                            removed.Type = RemovedSharing.Type.ToString();
-                            removed.Limit = RemovedSharing.Limit;
-                            removed.Used = RemovedSharing.Used;
-                            removed.Type = eServiceType.DATA.ToString();
-                            removed.RemoveDate = RemovedSharing.RemovedDate.ToWSCFormat();
+                                RemovedSharingsObj removed = new RemovedSharingsObj();
+                                removed.MSISDN = RemovedSharing.MSISDN;
+                                removed.Type = RemovedSharing.Type.ToString();
+                                removed.Limit = RemovedSharing.Limit;
+                                removed.Used = RemovedSharing.Used;
+                                removed.Type = eServiceType.DATA.ToString();
+                                removed.RemoveDate = RemovedSharing.RemovedDate.ToWSCFormat();
 
-                            if (customerAgeRange.Count > 0)
-                            {
-                                var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
-                                if (_customerAgeRange != null)
-                                    removed.Name = _customerAgeRange.TagName;
+                                if (customerAgeRange.Count > 0)
+                                {
+                                    CustomerAgeRange _customerAgeRange = null;
+
+                                    if (NumberDetails != null)
+                                        _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+
+
+                                    if (_customerAgeRange != null)
+                                        removed.Name = _customerAgeRange.TagName;
+                                    else if (AccessDetails != null)
+                                        removed.Name = AccessDetails.TagName;
+                                    else
+                                        removed.Name = NumberDetails.TagName;
+                                }
                                 else if (AccessDetails != null)
                                     removed.Name = AccessDetails.TagName;
                                 else
                                     removed.Name = NumberDetails.TagName;
-                            }
-                            else if (AccessDetails != null)
-                                removed.Name = AccessDetails.TagName;
-                            else
-                                removed.Name = NumberDetails.TagName;
-                            removed.Relation = relation;
+                                removed.Relation = relation;
 
 
-                            //----------------Return the eligiability ------------------------
-                            removed.Eligilbity = new EligilbityObj();
-                            PlanSharingEligibilityDetails _planSharingEligibilityDetailsForremovedNumbers = new PlanSharingEligibilityDetails();
-                            var EligibilityDetailsForremovedNumbers = POSummary.PlanSharingDetailsAndEligibilities.Select(x => x.PlanSharingEligibilityDetails).ToList();
+                                //----------------Return the eligiability ------------------------
+                                removed.Eligilbity = new EligilbityObj();
+                                removed.Eligilbity.IneligibilityReasons = new List<IneligibilityReasonsObj>();
+                                PlanSharingEligibilityDetails _planSharingEligibilityDetailsForremovedNumbers = new PlanSharingEligibilityDetails();
+                                var EligibilityDetailsForremovedNumbers = POSummary.PlanSharingDetailsAndEligibilities.Select(x => x.PlanSharingEligibilityDetails).ToList();
 
-                            var _eligibilityDetailsForremovedNumbers = EligibilityDetailsForremovedNumbers.FirstOrDefault(x => x.MSISDN == RemovedSharing.MSISDN);
+                                var _eligibilityDetailsForremovedNumbers = EligibilityDetailsForremovedNumbers.FirstOrDefault(x => x.MSISDN == RemovedSharing.MSISDN);
 
-                            removed.Eligilbity.IsEligible = _eligibilityDetailsForremovedNumbers.IsEligible;
-                            if (_eligibilityDetailsForremovedNumbers != null && _eligibilityDetailsForremovedNumbers.InEligibilityReasons.Count > 0)
-                            {
-                                foreach (string InEligibilityReason in _eligibilityDetailsForremovedNumbers.InEligibilityReasons)
+                                removed.Eligilbity.IsEligible = _eligibilityDetailsForremovedNumbers.IsEligible;
+                                if (_eligibilityDetailsForremovedNumbers != null && _eligibilityDetailsForremovedNumbers.InEligibilityReasons.Count > 0)
                                 {
-                                    IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
+                                    foreach (string InEligibilityReason in _eligibilityDetailsForremovedNumbers.InEligibilityReasons)
+                                    {
+                                        IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
 
-                                    Ineligibility.Key = EligibilityMap(InEligibilityReason);
-                                    if (InEligibilityReason == "NoActivePlan")
-                                    {
-                                        Ineligibility.Action = "ManagePlan";
+                                        Ineligibility.Key = EligibilityMap(InEligibilityReason);
+                                        if (InEligibilityReason == "NoActivePlan")
+                                        {
+                                            Ineligibility.Action = "ManagePlan";
+                                        }
+                                        else if (InEligibilityReason == "AlreadyWithSharedData")
+                                        {
+                                            Ineligibility.Action = "Notificaiton";
+                                        }
+                                        else
+                                        {
+                                            Ineligibility.Action = "";
+                                        }
+                                        removed.Eligilbity.IneligibilityReasons.Add(Ineligibility);
                                     }
-                                    else if (InEligibilityReason == "AlreadyWithSharedData")
-                                    {
-                                        Ineligibility.Action = "Notificaiton";
-                                    }
-                                    else
-                                    {
-                                        Ineligibility.Action = "";
-                                    }
-                                    removed.Eligilbity.IneligibilityReasons.Add(Ineligibility);
                                 }
-                            }
-                            else
-                            {
-                                removed.Eligilbity.IneligibilityReasons = null;
-                            }
-
-                            removed.Eligilbity.Warnings = new List<WarningsObj>();
-                            if (_eligibilityDetailsForremovedNumbers.Warning.Count > 0)
-                            {
-                                foreach (var Warning in _eligibilityDetailsForremovedNumbers.Warning)
+                                else
                                 {
-                                    WarningsObj warning = new WarningsObj()
-                                    {
-                                        Key = Warning,
-                                        Action = ""
-                                    };
-                                    removed.Eligilbity.Warnings.Add(warning);
+                                    removed.Eligilbity.IneligibilityReasons = null;
                                 }
 
+                                removed.Eligilbity.Warnings = new List<WarningsObj>();
+                                if (_eligibilityDetailsForremovedNumbers.Warning.Count > 0)
+                                {
+                                    foreach (var Warning in _eligibilityDetailsForremovedNumbers.Warning)
+                                    {
+                                        WarningsObj warning = new WarningsObj()
+                                        {
+                                            Key = Warning,
+                                            Action = ""
+                                        };
+                                        removed.Eligilbity.Warnings.Add(warning);
+                                    }
 
+
+                                }
+                                else
+                                {
+                                    removed.Eligilbity.Warnings = null;
+                                }
+
+                                results.RemovedSharings.Add(removed);
                             }
-                            else
-                            {
-                                removed.Eligilbity.Warnings = null;
-                            }
 
-
-
-                            results.RemovedSharings.Add(removed);
+                            
 
                         }
                     }

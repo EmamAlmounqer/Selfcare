@@ -968,6 +968,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                                 return Response;
                                             }
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
                                         }
                                         else
                                         {

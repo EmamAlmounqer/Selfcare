@@ -577,8 +577,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 Cost = Convert.ToDecimal(currents.SuspensionDetails.Cost),
                                 Duration = currents.SuspensionDetails.Duration,
 
-
-
                             };
 
                             if (currents.SuspensionDetails.Extension != null)
@@ -951,7 +949,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (EnableNewPoService)
                     {
-                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
+                        //planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
+                        planPrice = client.GetLastSubscriptionPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
                     }
                     else
                     {
@@ -1771,7 +1770,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 #region International and Roming
                 //--------------------------Add International and Roming Object ------------------------------------------------
 
-
                 float AggregateRoamingUsed = 0;
                 List<DataAccess.PlanType> RomingandInternationalplantypes = null;
                 //List<PredefinedPlan> PredefinedRoamingPlanList = new List<PredefinedPlan>();
@@ -2169,8 +2167,6 @@ namespace LP.WSC.Micro.GetPlans.API
 
         public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, out string responseCode)
         {
-
-
             responseCode = "0";
             AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
@@ -2389,66 +2385,63 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                     {
                         List<OfferListOb> OffersList = new List<OfferListOb>();
-                        //if (EnablePreProdOffers)
-                        //{
-                        //    List<OffersDetail> dboffer = db.OffersDetail.ToList();
-                        //    List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
-
-                        //    foreach (var offer in dboffer)
-                        //    {
-                        //        OfferListOb oboffer = new OfferListOb()
-                        //        {
-                        //            Id = offer.Id,
-                        //            PromotionId = offer.PromotionId,
-                        //            PluginCode = offer.PluginCode,
-                        //            OfferType = offer.OfferType,
-                        //            NavigationKey = offer.NavigationKey,
-                        //            PreRequisite = offer.PreRequisite,
-                        //            GroupName = offer.GroupName,
-                        //            IsAdvertising = offer.IsAdvertising
-                        //        };
-                        //        OffersList.Add(oboffer);
-                        //    }
-
-                        //    foreach (var offer in dboffer_preprod)
-                        //    {
-                        //        OfferListOb oboffer = new OfferListOb()
-                        //        {
-                        //            Id = offer.Id,
-                        //            PromotionId = offer.PromotionId,
-                        //            PluginCode = offer.PluginCode,
-                        //            OfferType = offer.OfferType,
-                        //            NavigationKey = offer.NavigationKey,
-                        //            PreRequisite = offer.PreRequisite,
-                        //            GroupName = offer.GroupName,
-                        //            IsAdvertising = offer.IsAdvertising
-                        //        };
-                        //        OffersList.Add(oboffer);
-                        //    }
-
-                        //}
-                        //else
-                        //{
-                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        foreach (var Offer in DBOffer)
+                        if (EnablePreProdOffers)
                         {
-                            OfferListOb ObOffer = new OfferListOb()
+                            List<OffersDetail> dboffer = db.OffersDetail.ToList();
+                            List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
+
+                            foreach (var offer in dboffer)
                             {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
+                                OfferListOb oboffer = new OfferListOb()
+                                {
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
+                                };
+                                OffersList.Add(oboffer);
+                            }
+
+                            foreach (var offer in dboffer_preprod)
+                            {
+                                OfferListOb oboffer = new OfferListOb()
+                                {
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
+                                };
+                                OffersList.Add(oboffer);
+                            }
+
                         }
-                        //}
-
-
-
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
 
                         List<PromoCode> BTLList = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
@@ -2498,12 +2491,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
+
+                        List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
                         foreach (PlanPrice item in packagePriceTables)
                         {
-
                             // code to fix IOT to be removed later -- Adham 
 
-                            List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
                             foreach (Service service in services)
                             {
                                 item.ServiceIds.Remove(service.Id);
@@ -2537,11 +2530,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 return result;
             }
-
-
-
-
-
 
         }
         public List<PurchasablePlan> GetRecommendedPlans(string MSISDN, int regId, out ResponseCode responseCode)
@@ -2772,7 +2760,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             else
                             {
-                                Services.PriceDetails = AvailableService.FirstOrDefault(x => x.ChargingType != eServiceChargingType.Promotion)?.PriceDetails?.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                if (AvailableService.Count > 1)
+                                    Services.PriceDetails = AvailableService.FirstOrDefault(x => x.ChargingType != eServiceChargingType.Promotion).PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                else
+                                    Services.PriceDetails = AvailableService.FirstOrDefault().PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             }
                             if (Service.PackCode != null /*&& PredefinedPlanService != null && PredefinedPlanService.Count > 0*/)
                             {

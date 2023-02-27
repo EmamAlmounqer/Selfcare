@@ -780,7 +780,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         //            using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
         //            {
 
-        //                //returnParam = opration.RegisterCardWithRecharge(ALIAS, CVV, customerName);
+        //                //returnParam = opration.l(ALIAS, CVV, customerName);
         //                outParam.Add("returnParam", returnParam);
         //                audit.NotifyOutputParameters(outParam, "", "SetDefaultPaymentMethod");
         //                returnParam.Response.Code = 8;

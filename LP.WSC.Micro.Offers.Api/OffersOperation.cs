@@ -413,7 +413,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId).Count() > 0)
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId ) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -428,7 +428,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             }
 
-                            if (MSISDN != null && NumbersDetails.BookingStatus == 1)
+                            if (MSISDN != null && NumbersDetails !=null && NumbersDetails.BookingStatus == 1)
                             {
                                 PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                                 using (new OperationContextScope(client.InnerChannel))
