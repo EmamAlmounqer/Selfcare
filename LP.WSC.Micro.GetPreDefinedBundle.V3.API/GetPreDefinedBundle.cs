@@ -581,7 +581,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Type = p.PromotionDTO.Type,
                                         Value = p.PromotionDTO.Value.Replace("_", "-"),
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                        IsMetrics = false,
+                                        IsMetrics = p.FreePlan.IsMetrics,
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
                                     });
                                 }
@@ -593,7 +593,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         Type = null,
                                         Value = null,
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                        IsMetrics = false
+                                        IsMetrics = false,
 
                                     });
                                 }

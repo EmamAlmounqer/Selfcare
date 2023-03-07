@@ -28,17 +28,11 @@ namespace LP.WSC.Micro.MNP.V2.API
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
-
         private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
-
         private static string MNPBaseAddress = ConfigurationManager.AppSettings["MNPBaseAddress"].ToString();
-
-
-
 
         //public MNPResponse GetMNPOTP(string MSISDN)
         //{
@@ -286,7 +280,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         }
 
                                         //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
-                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null &&  x.ServicePayment.IsConfirmed == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
                                         if (paidNumber != null && !db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3 && x.BookingStatus == 1))
                                         {
                                             var paidplan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
@@ -413,7 +407,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             {
 
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
-                                                if (IsNumberExpired)
+                                                if (IsNumberExpired || UserplansDetails.BookedNumberId==0 || UserplansDetails.BookedNumberId == null)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;

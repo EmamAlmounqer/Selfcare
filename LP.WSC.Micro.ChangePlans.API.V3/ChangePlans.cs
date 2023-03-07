@@ -240,11 +240,16 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
 
 
 
-                    List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
-                    foreach (Service service in services)
-                    {
-                        servicesList.Add(service.Id);
-                    }
+                    //----------- commeted in 2/21/2023 by po team request  
+
+                    //List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                    //foreach (Service service in services)
+                    //{
+                    //    servicesList.Add(service.Id);
+                    //}
+                    //----------- --------------------------------------
+
+
 
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                     customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);

@@ -428,7 +428,6 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
-
         #region API Validation MSG
         [APIResponse(-7129, "No Promo Code Set For User.")]
         [APIResponse(-27, "Please call login first.")]
@@ -745,8 +744,6 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 }
             }
         }
-
-
 
         [APIResponse(-7129, "No Promo Code Set For User.")]
         [APIResponse(-27, "Please call login first.")]

@@ -1071,9 +1071,9 @@ namespace DocumentsGenerator
                 EmptyTable.AddCell(EmptyLabel);
                 EmptyTable.SpacingAfter = 0;
                 document.Add(EmptyTable);
-               
-                
-                
+
+
+
                 #region ---------Data----------
 
                 PdfPTable DataHeadtable = new PdfPTable(2);
@@ -1106,16 +1106,20 @@ namespace DocumentsGenerator
 
 
 
-
-                foreach (var record in UsageSummaryPDFData.Data)
+                if (UsageSummaryPDFData.Data != null)
                 {
 
-                    AddEmtyDetailsCell(Datatable, "", false, false, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Datatable, record.Value.ToString(), true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Datatable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Datatable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Datatable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 
+                    foreach (var record in UsageSummaryPDFData.Data)
+                    {
+
+                        AddEmtyDetailsCell(Datatable, "", false, false, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Datatable, record.Value.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Datatable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Datatable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Datatable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+
+                    }
                 }
 
                 document.Add(Datatable);
@@ -1172,17 +1176,20 @@ namespace DocumentsGenerator
 
 
 
-
-                foreach (var record in UsageSummaryPDFData.Calls)
+                if (UsageSummaryPDFData.Calls != null)
                 {
-                    AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Callstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Callstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Callstable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(Callstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 
+
+                    foreach (var record in UsageSummaryPDFData.Calls)
+                    {
+                        AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+
+                    }
                 }
-
                 document.Add(Callstable);
                 #endregion ---------CALLS (LOCAL & INTERNATIONAL)----------
 
@@ -1224,7 +1231,7 @@ namespace DocumentsGenerator
                 SMSstable.HorizontalAlignment = 50;
                 SMSstable.TotalWidth = 535f;
                 SMSstable.LockedWidth = true;
-                float[] SMSwidths = new float[] { 22.6f, 60f, 60f, 60f};
+                float[] SMSwidths = new float[] { 22.6f, 60f, 60f, 60f };
                 SMSstable.SetWidths(SMSwidths);
                 AddEmptyHeaderCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
                 AddHeaderCell(SMSstable, "Phone Number", true, false, PdfPCell.ALIGN_CENTER);
@@ -1234,17 +1241,19 @@ namespace DocumentsGenerator
 
 
 
-
-                foreach (var record in UsageSummaryPDFData.SMS)
+                if (UsageSummaryPDFData.SMS != null)
                 {
+                    foreach (var record in UsageSummaryPDFData.SMS)
+                    {
 
-                    AddEmtyDetailsCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(SMSstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
-                    AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddEmtyDetailsCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 
 
 
+                    }
                 }
                 document.Add(SMSstable);
                 #endregion ---------CALLS (LOCAL & INTERNATIONAL)----------

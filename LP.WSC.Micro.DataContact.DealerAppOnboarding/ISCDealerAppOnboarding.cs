@@ -98,5 +98,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
 
         [OperationContract(Name = "ReserveMNPNumber")]
         booleanResult ReserveMNPNumber(string Email, string MNPNumber, string ContactNumber);
+        
+        [OperationContract(Name = "ReserveMNPNumberV2")]
+        booleanResult ReserveMNPNumberV2(string Email, string MNPNumber, string ContactNumber, int OperatorId);
     }
 }

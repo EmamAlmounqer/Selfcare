@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                    ActivationService.GetClient Client = new ActivationService.GetClient();
                     try
                     {
                         if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
@@ -134,20 +134,21 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             Client.ClientCredentials.UserName.Password = _activationPassword;
                         }
 
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                        var ActivationDate = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                        UserActivationDateTime = ActivationDate.ActivationDate;
 
                         ////-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        if (ChangeOwnerHistoryDetails != null)
-                        {
-                            if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                            {
-                                UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                            }
-                        }
+                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                        //if (ChangeOwnerHistoryDetails != null)
+                        //{
+                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                        //    {
+                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                        //    }
+                        //}
                         ////------------------------------------------------------------------------------------------------------------------------
                     }
-                    catch
+                    catch (Exception ex)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
                         Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
@@ -544,6 +545,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             #region Event charges & Voucher Refills
 
+
             using (DWHStagingDataEntities db = new DWHStagingDataEntities())
             {
                 #region Voucher Refills
@@ -572,33 +574,6 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                 #endregion
 
-                //#region Event Charges
-
-                //List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-                ////events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-
-                //foreach (GetEventCharges_Result item in events)
-                //{
-                //    if (item.amount != 0)
-                //    {
-                //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-
-                //        transaction.ServiceTypeDetails = null;
-                //        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-                //        transaction.Amount = Convert.ToDouble(item.amount);
-                //        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
-                //        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
-                //        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                //        transaction.ServiceTypeDetails = null;
-
-                //        TotalAmount += Convert.ToDouble(item.amount);
-
-                //        Response.PaymentTransaction.Add(transaction);
-                //    }
-                //}
-
-                //#endregion
-
                 #region Event Charges
 
                 List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
@@ -609,285 +584,396 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     if (item.amount != 0)
                     {
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+
                         transaction.ServiceTypeDetails = null;
                         transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.Amount = Convert.ToDouble(item.amount);
+                        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
+                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                         transaction.ServiceTypeDetails = null;
 
-                        TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                        TotalAmount += Convert.ToDouble(item.amount);
+
                         Response.PaymentTransaction.Add(transaction);
                     }
                 }
 
+                #endregion
+
+                //    #region Event Charges
+
+                //    List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                //    //events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+
+                //    foreach (GetEventCharges_Result item in events)
+                //    {
+                //        if (item.amount != 0)
+                //        {
+                //            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                //            transaction.ServiceTypeDetails = null;
+                //            transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+
+                //            transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //            transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
+                //            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+                //            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                //            transaction.ServiceTypeDetails = null;
+                //            transaction.CardType = "VISA";
+                //            transaction.CardNumber = "4111111111111111";
+
+                //            TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //            Response.PaymentTransaction.Add(transaction);
+                //        }
+                //    }
+
+
+                //    #endregion
+
+                //}
+
+
+                //#endregion
 
                 #endregion
 
-            }
+                #region PAYG DATA
+                IRestResponse response = null;
+                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], Method.GET);
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
+                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                request.AddParameter("planTypes", "all", ParameterType.QueryString);
+                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+                request.AddParameter("fromDate", FromDate, ParameterType.QueryString);
+                request.AddParameter("toDate", ToDate, ParameterType.QueryString);
 
-            #endregion
-
-            #region PAYG DATA
-            IRestResponse response = null;
-            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], RestSharp.Method.GET);
-            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
-            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-            request.AddParameter("planTypes", "all", ParameterType.QueryString);
-            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-            request.AddParameter("fromDate", FromDate, ParameterType.QueryString);
-            request.AddParameter("toDate", ToDate, ParameterType.QueryString);
-
-            response = client1.Execute(request);
-            if (response.StatusCode == System.Net.HttpStatusCode.OK)
-            {
-
-
-
-                UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
-
-                foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
+                response = client1.Execute(request);
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    foreach (var item1 in item.Data)
+
+
+
+                    UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
+
+                    foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
                     {
-                        if (item.Data != null && item1.Cost != 0)
+                        foreach (var item1 in item.Data)
                         {
-                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                            transaction.ServiceTypeDetails = null;
-                            // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                            if (item.Data != null && item1.Cost != 0)
+                            {
+                                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                                transaction.ServiceTypeDetails = null;
+                                // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                            transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
-                            transaction.ServiceType = item1.Type;
-                            transaction.PaymentMethod = item.Source;
-                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                            transaction.ServiceTypeDetails = null;
-                            transaction.Datetime = item1.Timestamp.ToString();
+                                transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
+                                transaction.ServiceType = item1.Type;
+                                transaction.PaymentMethod = item.Source;
+                                transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                                transaction.ServiceTypeDetails = null;
+                                transaction.Datetime = item1.Timestamp.ToString();
+                                transaction.CardType = "VISA";
+                                transaction.CardNumber = "4111111111111111";
 
 
-                            //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                            Response.PaymentTransaction.Add(transaction);
+                                //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                                Response.PaymentTransaction.Add(transaction);
+                            }
                         }
                     }
                 }
-            }
-            #endregion
+                #endregion
+
+
+                #region Data Transfer Data
+
+                using (POPlanServices client = new POPlanServices())
+                {
+                    ResultCode resultCode = new ResultCode();
+                    List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> OTransferDenominiationHistory = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, FromDate, ToDate, "all", out resultCode);
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        foreach (TransferDenominiationHistory item in OTransferDenominiationHistory)
+                        {
+                            if (item.IsSuccess)
+                            {
+                                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                                transaction.ServiceTypeDetails = null;
+                                transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
+                                //transaction.Amount = Convert.ToDouble(item.Amount);
+
+                                if (item.TransferToMSISDN == MSISDN)
+                                {
+
+                                    //transaction.Amount = Convert.ToDouble(item.Amount);
+                                    transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                    transaction.PaymentMethod = "DataTransfer";
+                                    transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount);
+                                    transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                                    transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                                    transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                    {
+
+                                        Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                        Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                        Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
+                                        Unit =/* item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                    });
+
+
+                                    transaction.DestinatonNumber = item.MSISDN;
 
 
 
 
 
+                                }
+                                else
+                                {
 
-            List<int> CountOfMonths = new List<int>();//count of months had Transaction
-            Response.PaymentTransaction.ForEach(p =>
-            {
+                                    transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount) * -1;
+                                    transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                    transaction.PaymentMethod = "DataTransfer";
+                                    transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                                    transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                                    transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                    {
 
-                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
-            });
-            Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
-            CountOfMonths = CountOfMonths.Distinct().ToList();
-            if (CountOfMonths.Count == 0)
-            {
-                Response.SpendingAverage = 0;
-            }
-            else
-            {
-                if (CountOfMonths.Count > 0)
-                    Response.SpendingAverage = Math.Round((double)TotalAmount / CountOfMonths.Count, 2);
-                else
+                                        Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                        Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                        Value = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size :*/ item.TransferDenominiation.DestinationService.InitialValue,
+                                        Unit = /*item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type :*/ item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                    });
+
+
+                                    transaction.DestinatonNumber = item.TransferToMSISDN;
+
+                                }
+
+                                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+                                    Response.PaymentTransaction.Add(transaction);
+                            }
+                        }
+
+                    }
+                }
+
+                #endregion
+
+
+
+                List<int> CountOfMonths = new List<int>();//count of months had Transaction
+                Response.PaymentTransaction.ForEach(p =>
+                {
+
+                    CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
+                });
+                Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
+                CountOfMonths = CountOfMonths.Distinct().ToList();
+                if (CountOfMonths.Count == 0)
+                {
                     Response.SpendingAverage = 0;
-            }
-            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Response;
-        }
-
-        public PDFResponse GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
-        {
-            AccountData accountDetails = null;
-            PDFResponse generatedSuccessfully = new PDFResponse();
-            Registration registration = null;
-            int regID = 0;
-            int.TryParse(ClientContext.Instance["RegId"], out regID);
-            string Lang = HttpClientContext.Get("Lang");
-            var accountStatementData = new DocumentsGeneratorService.AccountStatementData();
-            //Get reg
-            if (regID > 0)
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
-                }
-            }
-            //Collect the statement data---------------------->
-
-            //Get payment data 
-
-            accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
-
-            //Get wallet balance for the period start from DWH
-
-
-            //Get wallet balance for the period ending from DWH
-
-
-            //Get the customer name from CRM
-
-            if (registration != null)
-            {
-                var crmCustomer = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
-                if (crmCustomer.Data != null)
-                {
-                    accountStatementData.CustomerName = $"{crmCustomer.Data.firstname} {crmCustomer.Data.lastname}";
-                }
-
-            }
-            //Get the customer email
-            DateTime FromDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
-            DateTime ToDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
-            accountStatementData.Email = ClientContext.Instance["Email"];
-            accountStatementData.MSISDN = MSISDN;
-            accountStatementData.StartDate = FromDate1;
-            accountStatementData.EndDate = ToDate1;
-            accountStatementData.Lang = Lang;
-
-            string FromDateDWH = FromDate1.ToString("yyy-MM-dd");
-            string ToDateDWH = ToDate1.ToString("yyy-MM-dd");
-
-            int finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
-
-            string AccountNumber = accountDetails.AccountNum;
-            string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
-            try
-            {
-                VerticaConnection DWHConnection = new VerticaConnection();
-                DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
-
-                DWHConnection.Open();
-
-                VerticaCommand command = DWHConnection.CreateCommand();
-
-
-
-                command.CommandText = " SELECT num  AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE snapshotdate = @fromDateDWH AND num = @accountNumber";
-                command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
-                command.Parameters.Add(new VerticaParameter("fromDateDWH", VerticaType.VarChar));
-                command.Parameters["accountNumber"].Value = AccountNumber;
-                command.Parameters["fromDateDWH"].Value = FromDateDWH;
-                VerticaDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
-                    {
-                        accountStatementData.StartingBalance = decimal.Parse(reader[2].ToString());
-                    }
-                }
-
-                reader.Close();
-
-                DWHConnection.Close();
-            }
-
-            catch (Exception ex)
-            {
-                Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
-                throw ex;
-            };
-
-            if (ToDate1.Date >= DateTime.Now.Date)
-            {
-                accountStatementData.EndingBalance = Convert.ToDecimal(accountDetails.Balance);
-            }
-
-            else
-            {
-
-                try
-                {
-                    VerticaConnection DWHConnection = new VerticaConnection();
-                    DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
-
-                    DWHConnection.Open();
-
-                    VerticaCommand command = DWHConnection.CreateCommand();
-
-                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
-                    command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
-                    command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
-                    command.Parameters["accountNumber"].Value = AccountNumber;
-                    command.Parameters["toDateDWH"].Value = ToDateDWH;
-                    VerticaDataReader reader = command.ExecuteReader();
-                    if (reader.HasRows)
-                    {
-                        while (reader.Read())
-                        {
-                            accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
-                        }
-                    }
-
-                    reader.Close();
-
-                    DWHConnection.Close();
-                }
-
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
-                    throw ex;
-                };
-            }
-            //accountStatementData.Balance = 
-            //Call PDF generation service
-            using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
-            {
-                if (Lang.ToLower() == "ar")
-                {
-                    var docGenerationResponse = client.AccountStatementPDF_AR(accountStatementData);
-                    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
-                    {
-                        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        //Set docID to be sent in notification
-                        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
-
-
-                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("PDF", param);
-
-                    }
-
                 }
                 else
                 {
-                    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
-                    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
-                    {
-                        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        //Set docID to be sent in notification
-                        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
-
-
-                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("PDF", param);
-
-                    }
+                    if (CountOfMonths.Count > 0)
+                        Response.SpendingAverage = Math.Round((double)TotalAmount / CountOfMonths.Count, 2);
+                    else
+                        Response.SpendingAverage = 0;
                 }
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+
             }
-            return generatedSuccessfully;
         }
+   
+
+        //public PDFResponse GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
+        //{
+        //    AccountData accountDetails = null;
+        //    PDFResponse generatedSuccessfully = new PDFResponse();
+        //    Registration registration = null;
+        //    int regID = 0;
+        //    int.TryParse(ClientContext.Instance["RegId"], out regID);
+        //    string Lang = HttpClientContext.Get("Lang");
+        //    var accountStatementData = new DocumentsGeneratorService.AccountStatementData();
+        //    //Get reg
+        //    if (regID > 0)
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+        //            registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+        //        }
+        //    }
+        //    //Collect the statement data---------------------->
+
+        //    //Get payment data 
+
+        //    accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
+
+        //    //Get wallet balance for the period start from DWH
+
+
+        //    //Get wallet balance for the period ending from DWH
+
+
+        //    //Get the customer name from CRM
+
+        //    if (registration != null)
+        //    {
+        //        var crmCustomer = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
+        //        if (crmCustomer.Data != null)
+        //        {
+        //            accountStatementData.CustomerName = $"{crmCustomer.Data.firstname} {crmCustomer.Data.lastname}";
+        //        }
+
+        //    }
+        //    //Get the customer email
+        //    DateTime FromDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
+        //    DateTime ToDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
+        //    accountStatementData.Email = ClientContext.Instance["Email"];
+        //    accountStatementData.MSISDN = MSISDN;
+        //    accountStatementData.StartDate = FromDate1;
+        //    accountStatementData.EndDate = ToDate1;
+        //    accountStatementData.Lang = Lang;
+
+        //    string FromDateDWH = FromDate1.ToString("yyy-MM-dd");
+        //    string ToDateDWH = ToDate1.ToString("yyy-MM-dd");
+
+        //    int finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
+
+        //    string AccountNumber = accountDetails.AccountNum;
+        //    string TableName = ConfigurationManager.AppSettings["NobillSnapshotAccount"];
+        //    try
+        //    {
+        //        VerticaConnection DWHConnection = new VerticaConnection();
+        //        DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
+
+        //        DWHConnection.Open();
+
+        //        VerticaCommand command = DWHConnection.CreateCommand();
+
+
+
+        //        command.CommandText = " SELECT num  AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE snapshotdate = @fromDateDWH AND num = @accountNumber";
+        //        command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
+        //        command.Parameters.Add(new VerticaParameter("fromDateDWH", VerticaType.VarChar));
+        //        command.Parameters["accountNumber"].Value = AccountNumber;
+        //        command.Parameters["fromDateDWH"].Value = FromDateDWH;
+        //        VerticaDataReader reader = command.ExecuteReader();
+        //        if (reader.HasRows)
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                accountStatementData.StartingBalance = decimal.Parse(reader[2].ToString());
+        //            }
+        //        }
+
+        //        reader.Close();
+
+        //        DWHConnection.Close();
+        //    }
+
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
+        //        throw ex;
+        //    };
+
+        //    if (ToDate1.Date >= DateTime.Now.Date)
+        //    {
+        //        accountStatementData.EndingBalance = Convert.ToDecimal(accountDetails.Balance);
+        //    }
+
+        //    else
+        //    {
+
+        //        try
+        //        {
+        //            VerticaConnection DWHConnection = new VerticaConnection();
+        //            DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
+
+        //            DWHConnection.Open();
+
+        //            VerticaCommand command = DWHConnection.CreateCommand();
+
+        //            command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM" + TableName + "WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
+        //            command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
+        //            command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
+        //            command.Parameters["accountNumber"].Value = AccountNumber;
+        //            command.Parameters["toDateDWH"].Value = ToDateDWH;
+        //            VerticaDataReader reader = command.ExecuteReader();
+        //            if (reader.HasRows)
+        //            {
+        //                while (reader.Read())
+        //                {
+        //                    accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
+        //                }
+        //            }
+
+        //            reader.Close();
+
+        //            DWHConnection.Close();
+        //        }
+
+        //        catch (Exception ex)
+        //        {
+        //            Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
+        //            throw ex;
+        //        };
+        //    }
+        //    //accountStatementData.Balance = 
+        //    //Call PDF generation service
+        //    using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
+        //    {
+        //        if (Lang.ToLower() == "ar")
+        //        {
+        //            var docGenerationResponse = client.AccountStatementPDF_AR(accountStatementData);
+        //            if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+        //            {
+        //                generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //                //Set docID to be sent in notification
+        //                //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+
+        //                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+        //                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+        //                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+        //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+        //                HttpClientContext.Add("PDF", param);
+
+        //            }
+
+        //        }
+        //        else
+        //        {
+        //            var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+        //            if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+        //            {
+        //                generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //                //Set docID to be sent in notification
+        //                //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+
+        //                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+        //                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+        //                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+        //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+        //                HttpClientContext.Add("PDF", param);
+
+        //            }
+        //        }
+        //    }
+        //    return generatedSuccessfully;
+        //}
         private SizeType GetSizeType(double byteCount)
         {
             SizeType data = new SizeType() { Type = "GB", Size = 0 };

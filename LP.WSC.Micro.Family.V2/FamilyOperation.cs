@@ -921,7 +921,7 @@ namespace LP.WSC.Micro.Family.V2
                                                 ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                            if (oBooked_Numbers != null  && !(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
+                                            if (oBooked_Numbers != null && !(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
                                                 oBooked_Numbers.ProductCode = productCode;
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -964,9 +964,9 @@ namespace LP.WSC.Micro.Family.V2
                                 UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
                                 if (oUserSelectedPlan != null)
                                 {
-                                    if (oUserSelectedPlan.BookedNumberId != null && oUserSelectedPlan.BookedNumberId!=0)
+                                    if (oUserSelectedPlan.BookedNumberId != null && oUserSelectedPlan.BookedNumberId != 0)
                                     {
-                                        if (oUserSelectedPlan.ServicePaymentId == null)
+                                        if (oUserSelectedPlan.ServicePaymentId == null || oUserSelectedPlan.ServicePayment.IsConfirmed == true)
                                         {
                                             vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
                                             var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);

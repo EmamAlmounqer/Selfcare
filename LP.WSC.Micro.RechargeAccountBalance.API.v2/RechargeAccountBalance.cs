@@ -2121,11 +2121,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     //    }
                     //}
                     rechargeAmountWithVAT = servicepayment.Amount;
+                    HttpClientContext.Add("ResponseCode", "Qucik_Topup");
+                    HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
+                    HttpClientContext.Add("Balance", balance.ToString());
                 }
 
                 responseCode = 0;
-
-
                 return true;
             }
             else

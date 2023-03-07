@@ -61,6 +61,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
         private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
         private static string _eSBSubscriberURL = ConfigurationManager.AppSettings["ESBSubscriberURL"];
+        private static int CheckOldPaymentperiod = Convert.ToInt16(ConfigurationManager.AppSettings["CheckOldPaymentperiod"]);
+        
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -373,7 +375,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
                             return CreditCard;
@@ -683,7 +685,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 {
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                                     //Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
-                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 10 || x.ReservationStatus == 15));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                     using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                                     {
@@ -784,13 +786,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             }
                                             IsSavedCardId = true;
                                             CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
-                                            if (user.ChannelID.ToUpper() == "DST")
-                                            {
-                                                if (bookednumber.PromotionID != null)
-                                                    responseCode = 12;
-                                                else
-                                                    responseCode = 11;
-                                            }
+                                           
                                         }
                                     }
 
@@ -807,7 +803,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
-
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Amount paid" + servicePayment.Amount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
 
 
@@ -870,7 +865,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (result && IseNET)
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicePayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus == 0 /*&& x.ServicePaymentId == servicePayment.ID*/);
 
                                 if (number != null)
                                 {
@@ -1473,7 +1468,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             db.SaveChanges();
 
                         }
-                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         if (bookednumber != null)
                         {
                             if (bookednumber.ServicePaymentId == null)
@@ -2062,11 +2057,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
-                    //----------------------Check for Another Payment done or process ------------------------------
+                    //----------------------Check for Another Payment done or in process ------------------------------
+
+                   
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             orderID = null;
                             statusID = null;
@@ -3359,7 +3356,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding));
                     if (oldPayment != null)
                     {
-                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(5) > DateTime.Now)
+                        if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
                         {
                             responseCode = ResponseCode.ThereIsASuccessPaymentForthisUser;
                             return CreditCard;
