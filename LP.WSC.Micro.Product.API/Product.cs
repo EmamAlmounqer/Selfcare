@@ -447,7 +447,7 @@ namespace LP.WSC.Micro.Product.API
                 Customer.ExtraData.Add("SimType", SimType);
                 Customer.ExtraData.Add("Brand", Brand);
 
-                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(Customer);
+                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(Customer).OrderByDescending(x => x.ProductId).ToList();
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)

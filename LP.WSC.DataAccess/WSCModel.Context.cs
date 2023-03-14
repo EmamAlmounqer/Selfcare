@@ -259,5 +259,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
         public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
+        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
     }
 }

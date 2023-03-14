@@ -492,7 +492,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                             }
 
-                            
+
                             SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                             SavedPlanResponseObj.ExtrasSummary.VATAmount = SavedPlanResponseObj.ExtrasSummary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
 
@@ -6120,7 +6120,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
-                                                                                                                        //{
+                                    //{
                                     if (responseCode == 0)
                                     {
                                         onetimerechargebycardlog.Status = 1;

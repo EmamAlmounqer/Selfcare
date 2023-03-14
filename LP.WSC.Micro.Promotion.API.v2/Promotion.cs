@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         private string Validity = ConfigurationManager.AppSettings.Get("Validity") ?? "30";
         private int MGMExpiryPeriodInMin = Convert.ToInt32(ConfigurationManager.AppSettings.Get("MGMExpiryPeriodInMin"));
+        private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -99,17 +100,46 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             if (NobillResult == 0)
                             {
                                 string accountNumber = subscribtionDetails.account_number;
-                                ActivationService.GetClient Client = new ActivationService.GetClient();
-                                try
+                                if (IsITGMAConnection)
                                 {
-                                    var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                    UserActivationDateTime = ActivationDetails.ActivationDate;
+                                    using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
+                                    {
+
+                                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                        {
+                                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                            Client.ClientCredentials.UserName.UserName = _activationUsername;
+                                            Client.ClientCredentials.UserName.Password = _activationPassword;
+                                        }
+
+                                        try
+                                        {
+                                            UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                            Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                            return Results;
+                                        }
+                                    }
                                 }
-                                catch
+                                else
                                 {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                    Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                                    return Results;
+
+                                    ActivationService.GetClient Client = new ActivationService.GetClient();
+                                    try
+                                    {
+                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                        UserActivationDateTime = ActivationDetails.ActivationDate;
+                                    }
+                                    catch
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                        Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                        return Results;
+                                    }
                                 }
                             }
                             else
@@ -425,17 +455,47 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 if (NobillResult == 0)
                                 {
                                     string accountNumber = subscribtionDetails.account_number;
-                                    ActivationService.GetClient Client = new ActivationService.GetClient();
-                                    try
+                                    if (IsITGMAConnection)
                                     {
-                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                        UserActivationDateTime = ActivationDetails.ActivationDate;
+                                        using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
+                                        {
+
+                                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                            {
+                                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                                Client.ClientCredentials.UserName.UserName = _activationUsername;
+                                                Client.ClientCredentials.UserName.Password = _activationPassword;
+                                            }
+
+                                            try
+                                            {
+                                                UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                                responseCode = ResponseCode.LpGeneralerror;
+                                                return promotion;
+                                            }
+                                        }
                                     }
-                                    catch
+                                    else
                                     {
-                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                        responseCode = ResponseCode.UnknownErrorFromNobil;
-                                        return promotion;
+
+
+                                        ActivationService.GetClient Client = new ActivationService.GetClient();
+                                        try
+                                        {
+                                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                            UserActivationDateTime = ActivationDetails.ActivationDate;
+                                        }
+                                        catch
+                                        {
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                            responseCode = ResponseCode.UnknownErrorFromNobil;
+                                            return promotion;
+                                        }
                                     }
                                 }
                                 else
@@ -463,12 +523,28 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                 promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
                                             }
 
+                                            //if (promotionBenefit.ErrorCode == PromotionService.svc.BizErrorCodes.NotEligibleRedumptionForThisDuration)
+                                            //{
+                                            //    responseCode = ResponseCode.Noteligibleredemptionforthisduration;
+                                            //    return promotion;
+                                            //}
 
+                                            //if (promotionBenefit.ErrorCode == PromotionService.svc.BizErrorCodes.MaximumRefereeActivationDaysExceeded)
+                                            //{
+                                            //    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
+                                            //    return promotion;
+                                            //}
+
+                                            //if (promotionBenefit.ErrorCode == PromotionService.svc.BizErrorCodes.RefereeOlderThanReferrer)
+                                            //{
+                                            //    responseCode = ResponseCode.RefereeOlderThanReferrer;
+                                            //    return promotion;
+                                            //}
+                                           
 
                                             if (!promotionBenefit.IsApplicable)
                                             {
                                                 responseCode = ResponseCode.TheMGMPromoReachedTheMax;
-                                                //responseCode = ResponseCode.Success;
                                                 return promotion;
                                             }
                                             else
@@ -499,237 +575,237 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     return promotion;
                                 }
                             }
-                            if (string.IsNullOrWhiteSpace(MSISDN))
-                            {
-                                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                if (bookednumber != null)
-                                    MSISDN = bookednumber.BookedNumber;
-                            }
-                            UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null)
-                            {
-                                List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
-                                int[] ArServicesList = servicesList.ToArray();
-                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ArServicesList, null);
-                            }
-                            else
-                            {
-                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
-                            }
-
-                        }
-
-
-                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
-                        {
-                            bool _IsPromotion = true;
-                            OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
-                            if (Offers != null)
-                            {
-                                _IsPromotion = false;
-                            }
-                            if (bookednumber != null && bookednumber.BookingStatus == 1)
-                            {
-                                promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
-                                string PromoID = promotionBenefit.PromotionDTO.Value;
-                                string Promo = PromoID.Split(':')[1].Split(',')[0];
-                                int IntPromo = Convert.ToInt16(Promo);
-                                promotion.Value = IntPromo;
-                            }
-                            else
-                            {
-                                if (promotionBenefit.PromotionDTO != null)
+                                if (string.IsNullOrWhiteSpace(MSISDN))
                                 {
-                                    promotion.Type = promotionBenefit?.PromotionDTO.Type;
-                                    promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                    bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                    if (bookednumber != null)
+                                        MSISDN = bookednumber.BookedNumber;
+                                }
+                                UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                                if (planDetails != null)
+                                {
+                                    List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
+                                    int[] ArServicesList = servicesList.ToArray();
+                                    promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ArServicesList, null);
                                 }
                                 else
                                 {
-                                    promotion.Type = "FreePlan";
-                                    promotion.Value = null;
+                                    promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
                                 }
 
                             }
 
-                            //CustomersOffers offer = new CustomersOffers
-                            //{
-                            //    BookedNumberId = bookednumber?.ID,
-                            //    RegId = regId,
-                            //    GroupName = null,
-                            //    PromotionId = promocode.PromoID
-                            //};
-                            //db.CustomersOffers.Add(offer);
-                            //db.SaveChanges();
 
-                            responseCode = ResponseCode.Success;
-
-                            return promotion;
-                        }
-                        else
-                        {
-                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                            return promotion;
-                        }
-                    }
-
-
-
-                }
-                else
-                {
-                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                    return promotion;
-                }
-
-            }
-
-        }
-
-
-        private SizeType GetSizeType(double byteCount)
-        {
-            SizeType data = new SizeType() { Type = "GB", Size = 0 };
-            data.Size = byteCount;
-            data.Type = "bytes";
-            return data;
-        }
-
-        public int GetProductCodeByRegid(int regId)
-        {
-            int DefaultProduct = 1;
-            using (WSCEntities db = new WSCEntities())
-            {
-                Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
-                if (rege != null && rege.ProductCode != null)
-                    return Convert.ToInt32(rege.ProductCode);
-                else
-                    return DefaultProduct;
-            }
-
-        }
-
-
-        public int GetProductCodeByMSISDN(int regId, string MSISDN)
-        {
-            int DefaultProduct = 1;
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
-                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
-                else
-                    return DefaultProduct;
-            }
-
-        }
-
-        public booleanResult RedeemAdsPromoCode(string AdsId, int regId, string MSISDN)
-        {
-            int nAdsId = Convert.ToInt32(AdsId);
-            double orignalSize = 0;
-            string orignalUnit = string.Empty;
-            List<int> ServiceId = null;
-            PromotionBenefit AddPromoresult = new PromotionBenefit();
-            PromotionalAds promocode = null;
-            Booked_Numbers bookednumber = null;
-            Core.POPlanServices.ResultCode RedemResultCode = new Core.POPlanServices.ResultCode();
-            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-            booleanResult Results = new booleanResult();
-            PromotionV5 promotion = new PromotionV5();
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                if (MSISDN != null)
-                {
-                    if (!MSISDN.StartsWith(COUNTRY_CODE))
-                    {
-                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                    }
-
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
-                }
-                else
-                {
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
-                }
-
-                if (bookednumber != null)
-                {
-                    promocode = db.PromotionalAds.FirstOrDefault(x => x.ID == (int)nAdsId && x.EndDate >= DateTime.Now);
-                    if (promocode != null)
-                    {
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out RedemResultCode);
-                            //-------------------------------------------Promo Details---------------------------------------------------
-                            PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, out resultCode);
-                            string PromoID = PromoDetails.PromotionBenefit.PromotionDTO?.Value;
-                            string INTPromoSize = "";
-                            string PromoType = "";
-                            if (!string.IsNullOrEmpty(PromoID))
+                            if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                             {
-                                string PromoSize = PromoID.Split(':')[4].Split(',')[0];
-                                PromoSize = PromoSize.Replace("}", "");
-                                INTPromoSize = PromoSize;
-                                PromoType = PromoID.Split(':')[2].Split(',')[0];
-                                PromoType = PromoType.Replace("\"", "");
-                            }
-                            //------------------------geting the Expiry Data for the Promo Code ---------------------------------
-                            int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
-                            CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
-                            var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                bool _IsPromotion = true;
+                                OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
+                                if (Offers != null)
+                                {
+                                    _IsPromotion = false;
+                                }
+                                if (bookednumber != null && bookednumber.BookingStatus == 1)
+                                {
+                                    promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
+                                    string PromoID = promotionBenefit.PromotionDTO.Value;
+                                    string Promo = PromoID.Split(':')[1].Split(',')[0];
+                                    int IntPromo = Convert.ToInt16(Promo);
+                                    promotion.Value = IntPromo;
+                                }
+                                else
+                                {
+                                    if (promotionBenefit.PromotionDTO != null)
+                                    {
+                                        promotion.Type = promotionBenefit?.PromotionDTO.Type;
+                                        promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                    }
+                                    else
+                                    {
+                                        promotion.Type = "FreePlan";
+                                        promotion.Value = null;
+                                    }
 
-                            //-----------------------------------------------------------------------------------------------------------
-                            if (RedemResultCode.ErrorCode == "000")
-                            {
-                                //send A notification on case of succses 
-                                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode ?? "" });
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                HttpClientContext.Add("PromoRedeem", param);
-                                HttpClientContext.Add("ResponseCode", "Success");
+                                }
 
-                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Results;
+                                //CustomersOffers offer = new CustomersOffers
+                                //{
+                                //    BookedNumberId = bookednumber?.ID,
+                                //    RegId = regId,
+                                //    GroupName = null,
+                                //    PromotionId = promocode.PromoID
+                                //};
+                                //db.CustomersOffers.Add(offer);
+                                //db.SaveChanges();
+
+                                responseCode = ResponseCode.Success;
+
+                                return promotion;
                             }
                             else
                             {
-                                Results.Response.ErrorMessage = RedemResultCode.Message;
-                                Results.Response.IsSuccess = false;
-                                Results.Response.SuccessMessage = "";
-                                Results.Response.Code = Convert.ToInt16(RedemResultCode.ErrorCode);
-                                LP.WSC.Core.Logs.Logs.IntegrationError("AdsPromoRedeem", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(RedemResultCode.ErrorCode), null);
+                                responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                                return promotion;
+                            }
+                        }
 
-                                if (promoSubscribtionDetails != null)
+
+
+                    }
+                else
+                    {
+                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                        return promotion;
+                    }
+
+                }
+
+            }
+
+
+            private SizeType GetSizeType(double byteCount)
+            {
+                SizeType data = new SizeType() { Type = "GB", Size = 0 };
+                data.Size = byteCount;
+                data.Type = "bytes";
+                return data;
+            }
+
+            public int GetProductCodeByRegid(int regId)
+            {
+                int DefaultProduct = 1;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (rege != null && rege.ProductCode != null)
+                        return Convert.ToInt32(rege.ProductCode);
+                    else
+                        return DefaultProduct;
+                }
+
+            }
+
+
+            public int GetProductCodeByMSISDN(int regId, string MSISDN)
+            {
+                int DefaultProduct = 1;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                    if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                        return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                    else
+                        return DefaultProduct;
+                }
+
+            }
+
+            public booleanResult RedeemAdsPromoCode(string AdsId, int regId, string MSISDN)
+            {
+                int nAdsId = Convert.ToInt32(AdsId);
+                double orignalSize = 0;
+                string orignalUnit = string.Empty;
+                List<int> ServiceId = null;
+                PromotionBenefit AddPromoresult = new PromotionBenefit();
+                PromotionalAds promocode = null;
+                Booked_Numbers bookednumber = null;
+                Core.POPlanServices.ResultCode RedemResultCode = new Core.POPlanServices.ResultCode();
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                booleanResult Results = new booleanResult();
+                PromotionV5 promotion = new PromotionV5();
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (MSISDN != null)
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                    }
+                    else
+                    {
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                    }
+
+                    if (bookednumber != null)
+                    {
+                        promocode = db.PromotionalAds.FirstOrDefault(x => x.ID == (int)nAdsId && x.EndDate >= DateTime.Now);
+                        if (promocode != null)
+                        {
+                            using (POPlanServices client = new POPlanServices())
+                            {
+                                AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out RedemResultCode);
+                                //-------------------------------------------Promo Details---------------------------------------------------
+                                PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromotionId), promocode.PluginCode, out resultCode);
+                                string PromoID = PromoDetails.PromotionBenefit.PromotionDTO?.Value;
+                                string INTPromoSize = "";
+                                string PromoType = "";
+                                if (!string.IsNullOrEmpty(PromoID))
                                 {
+                                    string PromoSize = PromoID.Split(':')[4].Split(',')[0];
+                                    PromoSize = PromoSize.Replace("}", "");
+                                    INTPromoSize = PromoSize;
+                                    PromoType = PromoID.Split(':')[2].Split(',')[0];
+                                    PromoType = PromoType.Replace("\"", "");
+                                }
+                                //------------------------geting the Expiry Data for the Promo Code ---------------------------------
+                                int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
+                                var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+
+                                //-----------------------------------------------------------------------------------------------------------
+                                if (RedemResultCode.ErrorCode == "000")
+                                {
+                                    //send A notification on case of succses 
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode ?? "" });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                     HttpClientContext.Add("PromoRedeem", param);
-                                    HttpClientContext.Add("ResponseCode", "Failed");
+                                    HttpClientContext.Add("ResponseCode", "Success");
+
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Results;
                                 }
-                                return Results;
+                                else
+                                {
+                                    Results.Response.ErrorMessage = RedemResultCode.Message;
+                                    Results.Response.IsSuccess = false;
+                                    Results.Response.SuccessMessage = "";
+                                    Results.Response.Code = Convert.ToInt16(RedemResultCode.ErrorCode);
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("AdsPromoRedeem", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(RedemResultCode.ErrorCode), null);
+
+                                    if (promoSubscribtionDetails != null)
+                                    {
+                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode ?? "" });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                        HttpClientContext.Add("PromoRedeem", param);
+                                        HttpClientContext.Add("ResponseCode", "Failed");
+                                    }
+                                    return Results;
+                                }
                             }
+                        }
+                        else
+                        {
+
+                            Results.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                            return Results;
                         }
                     }
                     else
                     {
-
-                        Results.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                        Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return Results;
                     }
                 }
-                else
-                {
-                    Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                    return Results;
-                }
             }
-        }
 
+        }
     }
-}

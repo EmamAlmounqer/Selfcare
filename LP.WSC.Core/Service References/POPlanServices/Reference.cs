@@ -5112,6 +5112,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.PromotionDTO PromotionDTOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PromotionExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5246,6 +5249,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
                     this.PromotionDTOField = value;
                     this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PromotionExpiryDate {
+            get {
+                return this.PromotionExpiryDateField;
+            }
+            set {
+                if ((this.PromotionExpiryDateField.Equals(value) != true)) {
+                    this.PromotionExpiryDateField = value;
+                    this.RaisePropertyChanged("PromotionExpiryDate");
                 }
             }
         }
@@ -6476,6 +6492,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string VoucherTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string WeightField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7065,6 +7084,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.VoucherTypeField, value) != true)) {
                     this.VoucherTypeField = value;
                     this.RaisePropertyChanged("VoucherType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Weight {
+            get {
+                return this.WeightField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.WeightField, value) != true)) {
+                    this.WeightField = value;
+                    this.RaisePropertyChanged("Weight");
                 }
             }
         }

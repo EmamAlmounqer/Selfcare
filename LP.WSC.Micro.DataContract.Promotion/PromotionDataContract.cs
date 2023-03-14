@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string PromotionCategory { set; get; }
         [DataMember]
         public bool IsPromotion { set; get; }
-        
+
 
     }
 
@@ -216,11 +216,22 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string DTO { get; set; }
         [DataMember]
         public string MediaType { get; set; }
+        [DataMember]
+        public string PositiveAction { set; get; }
+        [DataMember]
+        public string NegativeAction { set; get; }
+        [DataMember]
+        public int? OrderID { set; get; }
 
+        [DataMember]
+        public Dictionary<string, string> PositiveExtras { set; get; } 
         
+        [DataMember]
+        public Dictionary<string, string> NegativeExtras { set; get; }
+
     }
 
-    
+
 
 
     [Serializable]
@@ -232,7 +243,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public Dictionary<string,dynamic> DTO { get; set; }
+        public Dictionary<string, dynamic> DTO { get; set; }
         [DataMember]
         public string MediaType { get; set; }
 
@@ -241,13 +252,13 @@ namespace LP.WSC.Micro.DataContract.Promotion
 
     [Serializable]
     [DataContract]
-    public class DTOValue 
+    public class DTOValue
     {
         [DataMember]
         public string Key { get; set; }
         [DataMember]
         public dynamic value { get; set; }
-      
+
     }
 
 

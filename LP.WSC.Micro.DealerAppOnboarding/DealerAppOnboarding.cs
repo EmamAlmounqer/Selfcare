@@ -424,14 +424,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 if (number.ServicePaymentId != null)
                                 {
                                     var numberPayment = db.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
-                                    if (numberPayment.IsConfirmed == true)
+                                    if (numberPayment.IsConfirmed == true || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                                         bookedNumber.IsNumberPaid = true;
                                     else
                                         bookedNumber.IsNumberPaid = false;
                                 }
                                 else
                                 {
-                                    bookedNumber.IsNumberPaid = false;
+                                    bookedNumber.IsNumberPaid =  number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
                                 }
 
                                 var planSelected = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);
@@ -1957,14 +1957,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     if (number.ServicePaymentId != null)
                     {
                         var numberPayment = context.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
-                        if (numberPayment.IsConfirmed == true)
+                        if (numberPayment.IsConfirmed == true || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
                             bookedNumber.IsNumberPaid = true;
                         else
                             bookedNumber.IsNumberPaid = false;
                     }
                     else
                     {
-                        bookedNumber.IsNumberPaid = false;
+                        bookedNumber.IsNumberPaid = number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
                     }
 
                     var planSelected = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId);

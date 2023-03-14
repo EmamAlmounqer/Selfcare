@@ -2922,6 +2922,11 @@ namespace LP.WSC.Core.General
         [Description("The User Activation Date Before The Allowed Period")]
         [WSCEnumAttribute("-7293")]
         TheUserActivationDateBeforeTheAllowedPeriod,
+
+
+        [Description("Referee Older Than Referrer")]
+        [WSCEnumAttribute("-7294")]
+        RefereeOlderThanReferrer,
     }
 
     public class ValidationMsg

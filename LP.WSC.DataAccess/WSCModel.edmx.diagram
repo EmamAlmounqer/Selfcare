@@ -408,6 +408,8 @@
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
         <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="5.3348770147817568" PointY="2.2559323768391892" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventParams" Width="1.5" PointX="11.370113873560966" PointY="23.326774667634989" />
+        <AssociationConnector Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" />
         
         
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
