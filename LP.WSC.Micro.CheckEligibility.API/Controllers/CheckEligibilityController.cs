@@ -8,7 +8,6 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CheckEligibility;
-using System.Web.Mvc;
 
 namespace LP.WSC.Micro.CheckEligibility.API.Controllers
 {

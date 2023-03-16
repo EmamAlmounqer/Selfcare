@@ -391,7 +391,9 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
-                                    brand = HttpClientContext.Get("Virgin-Brand");
+                                    Core.CRMIntegration.ActivationDetailsResponse crmresponse = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
+                                    if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
+                                        brand = HttpClientContext.Get("Virgin-Brand");
                                     if (brand != null && brand.ToLower() == "friendi")
                                     {
                                         //Validate the subscription type before proceed with registrtion
