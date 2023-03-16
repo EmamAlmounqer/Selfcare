@@ -165,7 +165,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductSelling> ProductSelling { get; set; }
         public virtual DbSet<ProductSellingException> ProductSellingException { get; set; }
-        public virtual DbSet<PromoCode> PromoCode { get; set; }
         public virtual DbSet<PromoDiscount> PromoDiscount { get; set; }
         public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
         public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
@@ -259,5 +258,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
         public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
+        public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
+        public virtual DbSet<PromoCode> PromoCode { get; set; }
     }
 }

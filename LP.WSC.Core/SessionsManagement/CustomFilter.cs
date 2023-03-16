@@ -28,7 +28,7 @@ namespace LP.WSC.Core.SessionsManagement
         public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
         public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb,SendOTP,SendActivationOTP";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "OnlineOneOffConfirmation,ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge,RechargeUsingDebitCardWeb,ConfirmRechargeUsingDebitCardWeb,SendOTP,SendActivationOTP";
         private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
 
 
@@ -115,9 +115,9 @@ namespace LP.WSC.Core.SessionsManagement
                 //    }
                 //    else
                 //    {
-                
-                        ClientContext.ContantType(ContantType.Json);
-                    //}
+
+                ClientContext.ContantType(ContantType.Json);
+                //}
 
                 //WebOperationContext context = WebOperationContext.Current;
                 //if (context != null)
@@ -358,7 +358,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
             }
-            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation"|| MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires" || MethodName.ToLower()== "deactivationrequestotpforweb")
+            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation" || MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires" || MethodName.ToLower() == "deactivationrequestotpforweb")
             {
                 if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
@@ -449,6 +449,9 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SensitiveActionName")))
                         postEventData.EventParam.Add(new EventParam() { Name = "SensitiveActionName", Value = HttpClientContext.Get("SensitiveActionName") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Balance")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Balance", Value = HttpClientContext.Get("Balance") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RT7_Data")))
                         postEventData.EventParam.Add(new EventParam() { Name = "RT7_Data", Value = HttpClientContext.Get("RT7_Data") });
@@ -556,6 +559,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "TransferAmount", Value = HttpClientContext.Get("TransferAmount") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Amount")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Amount", Value = HttpClientContext.Get("Amount") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Balance")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Balance", Value = HttpClientContext.Get("Balance") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSimData")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("LostSimData"));
 
@@ -575,13 +580,13 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
 
 
-                   
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityLevelId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VanityLevelId", Value = HttpClientContext.Get("VanityLevelId") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityName")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VanityName", Value = HttpClientContext.Get("VanityName") });
-                
+
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
@@ -672,7 +677,7 @@ namespace LP.WSC.Core.SessionsManagement
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-      
+
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
 

@@ -35,8 +35,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API.Controllers
                     returnParam = opration.GetVanityDetails();
                     outParam.Add("returnParam", returnParam);
                      audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
-                    //var statusCode = returnParam.VanityDetailsDataContracts == null || !returnParam.VanityDetailsDataContracts.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                    //return SendResponse(returnParam, statusCode);
+                    
                 }
 
             }

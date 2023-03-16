@@ -140,12 +140,18 @@ namespace LP.WSC.Micro.Ads.v2.API
                     {
                         if (ad.PromotionId != null)
                         {
+                            ESimDetails SimTypeDetail = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsValid == true);
+                            System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                            if (SimTypeDetail != null)
+                            {
+                                promotionDetails = new Dictionary<string, string> { { "SimType", SimTypeDetail.IsESIM == true ? "eSim" : "Normal" } };
+                            }
                             try
                             {
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, serviceId.ToArray(), null);
+                                    promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, serviceId.ToArray(), promotionDetails);
                                 }
                                 if (promotion == null || (promotion != null && !promotion.IsAllowed))
                                     continue;

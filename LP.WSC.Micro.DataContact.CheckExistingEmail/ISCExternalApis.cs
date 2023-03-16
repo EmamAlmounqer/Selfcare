@@ -110,6 +110,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult BlockSIM(string MSISDN, bool block);
 
 
+
         /// <summary>
         /// Get registration info
         /// If registration is not exist - register

@@ -14,11 +14,23 @@ namespace LP.WSC.DataAccess
     
     public partial class AvailableEventsLookUps
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public AvailableEventsLookUps()
+        {
+            this.AvailableEventParams = new HashSet<AvailableEventParams>();
+        }
+    
         public int ID { get; set; }
         public int promoId { get; set; }
         public string plugincode { get; set; }
         public string Type { get; set; }
         public string EventName { get; set; }
         public string MediaType { get; set; }
+        public Nullable<int> OrderId { get; set; }
+        public string PositiveAction { get; set; }
+        public string NegativeAction { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AvailableEventParams> AvailableEventParams { get; set; }
     }
 }

@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
     public class SaveSelectedPlansOperation : OperationBase
     {
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
+        private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
 
         public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
@@ -209,7 +210,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         UserSelectedPlan userSelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                         ServicePayment PaymentDetails = context.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegID && x.IsServiceDelivered == true && x.IsConfirmed == true && (x.ServiceId == 20 || x.ServiceId == 26));
 
-                        if (PaymentDetails != null && userSelectedPlan != null && userSelectedPlan.ServicePayment != null && userSelectedPlan.ServicePaymentId == PaymentDetails.ID )
+                        if (PaymentDetails != null && userSelectedPlan != null && userSelectedPlan.ServicePayment != null && userSelectedPlan.ServicePaymentId == PaymentDetails.ID)
                         {
                             Response.VATAmount = Math.Ceiling(((PaymentDetails.Amount ?? 0 * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             Response.TotalAmountVatIncluded = Math.Ceiling((PaymentDetails.Amount ?? 0 + Response.VATAmount) * multiplier) / multiplier;
@@ -729,18 +730,46 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             //    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
 
                                             #endregion
-                                            ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
-                                            try
+                                            if (IsITGMAConnection)
                                             {
-                                                // Only for Oman
-                                                var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                                UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
+                                                using (ITGMAActivationService.ActivationServiceClient ActivatioClient = new ITGMAActivationService.ActivationServiceClient())
+                                                {
+
+                                                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                                    {
+                                                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                                        ActivatioClient.ClientCredentials.UserName.UserName = _activationUsername;
+                                                        ActivatioClient.ClientCredentials.UserName.Password = _activationPassword;
+                                                    }
+
+                                                    try
+                                                    {
+                                                        UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+                                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                                        response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                                        return response;
+                                                    }
+                                                }
                                             }
-                                            catch
+                                            else
                                             {
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                return response;
+                                                ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
+                                                try
+                                                {
+                                                    // Only for Oman
+                                                    var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                                    UserActivationDateTime = Convert.ToDateTime(ActivationDetails.ActivationDate);
+                                                }
+                                                catch
+                                                {
+                                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                    return response;
+                                                }
                                             }
                                         }
                                         else

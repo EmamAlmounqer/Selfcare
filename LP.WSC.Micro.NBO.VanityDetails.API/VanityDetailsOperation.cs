@@ -12,19 +12,21 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
     public class VanityDetailsOperation : OperationBase
     {
         #region Internal Methods
-
+        int regId = 0;
         internal VanityDetailsResponse GetVanityDetails()
         {
             VanityDetailsResponse response = new VanityDetailsResponse();
 
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null /*&& ClientContext.Instance["Email"] != null*/)
             {
                 HttpClientContext.Add("ResponseCode", "9");
+
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
 
             VanityManager vanityManager = new VanityManager();
 
-            foreach (var vanity in vanityManager.GetVanityDetails())
+            foreach (var vanity in vanityManager.GetVanityDetails(regId))
             {
                 response.VanityDetailsDataContracts.Add(new VanityDetailsData
                 {
@@ -33,7 +35,10 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     Commitment = vanity.Commitment,
                     VanityID = vanity.VanityID,
                     Plans = vanity.Plans,
-                    Vanity_Name = vanity.Vanity_Name
+                    Vanity_Name = vanity.Vanity_Name,
+                    Discountprice = vanity.Discountprice,
+                    Promotions = vanity.Promotions
+
                 });
             }
             if (response.VanityDetailsDataContracts == null || response.VanityDetailsDataContracts.Count == 0)

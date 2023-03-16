@@ -366,19 +366,19 @@ namespace LP.WSC.Micro.DataContract.Cart
 
     //}
 
-    [Serializable]
-    [DataContract]
-    public class FamilyPendingReservationRsponse : ReturnResponse
-    {
-        [DataMember]
-        public List<FamilyBookedNumber> ListResult { set; get; }
+    //[Serializable]
+    //[DataContract]
+    //public class FamilyPendingReservationRsponse : ReturnResponse
+    //{
+    //    [DataMember]
+    //    public List<FamilyBookedNumber> ListResult { set; get; }
 
-        public FamilyPendingReservationRsponse()
-           : base()
-        {
-            ListResult = new List<FamilyBookedNumber>();
-        }
-    }
+    //    public FamilyPendingReservationRsponse()
+    //       : base()
+    //    {
+    //        ListResult = new List<FamilyBookedNumber>();
+    //    }
+    //}
 
     [Serializable]
     [DataContract]

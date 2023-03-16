@@ -527,6 +527,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             {
                                                 result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 });
                                             }
+
+
+                                            if (result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                                            {
+                                                OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                                if (_offersDetail != null)
+                                                    result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId +"_"+ _offersDetail.PluginCode;
+                                            }
                                         }
                                         else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
                                         {
@@ -552,10 +560,18 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                         userSelectedPlan.PromotionIDs = PromoDetails.PromotionId + "_" + PromoDetails.PluginCode;
                                                     db.SaveChanges();
                                                 }
-                                                else if (p.FreePlan != null && !p.FreePlan.IsOptional)
+                                                else if (p.FreePlan != null && !p.FreePlan.IsOptional )
                                                 {
                                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 });
                                                 }
+
+                                                if (result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                                                {
+                                                    OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                                    if (_offersDetail != null)
+                                                        result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                                }
+
                                             }
                                         }
                                         else
@@ -1208,7 +1224,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim,
-                        IsNumberPaid = number.ServicePaymentId != null && number.ServicePaymentId != 0,
+                        IsNumberPaid = ((number.ServicePaymentId != null && number.ServicePaymentId != 0 && number.ServicePayment.IsConfirmed == true) || number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber),
                     };
 
                     if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial)
