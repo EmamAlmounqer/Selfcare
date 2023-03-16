@@ -87,6 +87,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                   
                     if (promocode != null && promocode.PluginCode != null)
                     {
                         bool isMGM = promocode.IsMGM ?? false;
@@ -551,15 +552,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                             }
 
-                            //CustomersOffers offer = new CustomersOffers
-                            //{
-                            //    BookedNumberId = bookednumber?.ID,
-                            //    RegId = regId,
-                            //    GroupName = null,
-                            //    PromotionId = promocode.PromoID
-                            //};
-                            //db.CustomersOffers.Add(offer);
-                            //db.SaveChanges();
+                       
 
                             responseCode = ResponseCode.Success;
 

@@ -20,5 +20,8 @@ namespace LP.WSC.DataAccess
         public string Type { get; set; }
         public string EventName { get; set; }
         public string MediaType { get; set; }
+        public Nullable<int> OrderId { get; set; }
+        public string PositiveAction { get; set; }
+        public string NegativeAction { get; set; }
     }
 }

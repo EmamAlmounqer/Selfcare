@@ -160,9 +160,6 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             ListIDs = ListIDs.Distinct().ToList();
 
-
-
-
             using (WSCEntities db = new WSCEntities())
             {
                 if (MSISDN != null)
@@ -293,7 +290,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             else
                             {
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
                                     //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
                                     if (productCodes == 5)
                                     {

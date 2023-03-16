@@ -17,7 +17,7 @@
     <AssemblyName>LP.WSC.Micro.NBO.VanityDetails.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44397</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
@@ -56,6 +56,10 @@
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.GetUsageHistory.V2.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -160,8 +164,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Connected Services\PromotionService\Reference.cs" />
-    <Compile Include="Connected Services\PromotionService\Reference1.cs">
+    <Compile Include="Connected Services\PromotionService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -175,12 +178,18 @@
     <Compile Include="VanityManager.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
-    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\PromotionService\PromotionService.disco" />
+    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
+    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
     <None Include="Connected Services\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference1.cs</LastGenOutput>
+      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Global.asax" />
     <Content Include="ApplicationInsights.config">
@@ -199,8 +208,6 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionBenefit.datasource" />
-    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.NBO.VanityDetails.API.PromotionService.PromotionDetails.datasource" />
     <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
     <None Include="Connected Services\PromotionService\PromotionService.xsd">
       <SubType>Designer</SubType>
@@ -269,6 +276,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\PromotionService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

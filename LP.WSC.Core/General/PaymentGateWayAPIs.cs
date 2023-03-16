@@ -19,6 +19,14 @@ namespace LP.WSC.Core.General
         public PaymentClientResponse PaymentOnline(int cardId, string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
           string ownertown, string userip, PaymentItem[] listpaymenttypeItems, string uId)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -28,12 +36,17 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId, false);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId, false);
+
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -52,6 +65,14 @@ namespace LP.WSC.Core.General
         public PaymentClientResponse PaymentOffline(int cardid, string com, string email, int paymenttransactionid, string name, string device, string msisdn, string town,
         string userip, PaymentItem[] listpaymenttypeItems, string uId)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -61,12 +82,16 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId, false);
-                    if (!response.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PaymentOffline", "email=" + email + ",Status=" + response.Status);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId, false);
+                        if (!response.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PaymentOffline", "email=" + email + ",Status=" + response.Status);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -84,6 +109,14 @@ namespace LP.WSC.Core.General
         public PaymentClientResponse Payment(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
        town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -94,8 +127,12 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.PayByCreditCard(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByCreditCard(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -108,6 +145,14 @@ namespace LP.WSC.Core.General
         public PaymentClientResponse PaymentV2(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
 town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel, string benefited_UID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -118,8 +163,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel, benefited_UID);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel, benefited_UID);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -136,6 +185,15 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public RegisterCreditCardResult RegisterCreditCard(string alias, string cardno, string CardType, string HolderName, string ExpiryDate, string uid)
         {
+
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
 
@@ -147,11 +205,15 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.RegisterCreditCard(alias, cardno, CardType, HolderName, ExpiryDate, uid);
-                    if (response.Status != "9" && response.Status != "2")
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.Status);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RegisterCreditCard(alias, cardno, CardType, HolderName, ExpiryDate, uid);
+                        if (response.Status != "9" && response.Status != "2")
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.Status);
 
-                    return response;
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -168,6 +230,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public CreditCardRegistrationResponse GetSavedCard(string key, eCardBy keytype)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -177,29 +247,34 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = new CreditCardRegistrationResponse();
-                    //if (!response.response.IsSuccess)
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetSavedCard", "key=" + key + ",Code="+ response.response.Code+"Messge="+response.response.ErrorMessage);
 
-                    switch (keytype)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        case eCardBy.Id:
-                            int cardid = Convert.ToInt32(key);
-                            response = client.GetSavedCardById(cardid);
-                            break;
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = new CreditCardRegistrationResponse();
+                        //if (!response.response.IsSuccess)
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetSavedCard", "key=" + key + ",Code="+ response.response.Code+"Messge="+response.response.ErrorMessage);
 
-                        case eCardBy.PaymentTransactionId:
-                            int PaymentTransactionId = Convert.ToInt32(key);
-                            response = client.GetSavedCardByPaymentTransactionId(PaymentTransactionId);
-                            break;
+                        switch (keytype)
+                        {
+                            case eCardBy.Id:
+                                int cardid = Convert.ToInt32(key);
+                                response = client.GetSavedCardById(cardid);
+                                break;
 
-                        case eCardBy.Alias:
-                            response = client.GetSavedCardByAlias(key);
-                            break;
+                            case eCardBy.PaymentTransactionId:
+                                int PaymentTransactionId = Convert.ToInt32(key);
+                                response = client.GetSavedCardByPaymentTransactionId(PaymentTransactionId);
+                                break;
 
+                            case eCardBy.Alias:
+                                response = client.GetSavedCardByAlias(key);
+                                break;
+
+                        }
+
+                        return response;
                     }
-
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -216,6 +291,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -226,10 +309,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
-                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, "false");
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, "false");
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -245,10 +332,13 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel)
         {
             string Brand = null;
-            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
-                Brand = HttpClientContext.Get("Brand");
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
             else
-                Brand = "Virgin";
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -280,6 +370,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool UnRegisterOldCreditCard(int invalidCreditCardID, int newCreditCardID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -289,11 +387,15 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.UnRegisterOldCreditCard(invalidCreditCardID, newCreditCardID);
 
-                    var response = client.UnRegisterOldCreditCard(invalidCreditCardID, newCreditCardID);
-                    //if (!response)
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UnRegisterOldCreditCard", "invalidCreditCardID=" + invalidCreditCardID + ",newCreditCardID=" + newCreditCardID);
-                    return response;
+                        //if (!response)
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UnRegisterOldCreditCard", "invalidCreditCardID=" + invalidCreditCardID + ",newCreditCardID=" + newCreditCardID);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -313,6 +415,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool ConfirmPaymentByOrderId(string orderId)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -322,11 +432,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-
-                    var response = client.ConfirmPaymentByOrderID(orderId);
-                    //if (!response)
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ConfirmPaymentByOrderId", "orderId=" + orderId);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.ConfirmPaymentByOrderID(orderId);
+                        //if (!response)
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ConfirmPaymentByOrderId", "orderId=" + orderId);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -343,6 +456,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public int CheckAndDeleteExpiredCreditCard(int cardid)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -352,11 +473,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-
-                    var response = client.CheckAndDeleteExpiredCreditCard(cardid);
-                    if (response != 3)
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckAndDeleteExpiredCreditCard", "cardid=" + cardid);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.CheckAndDeleteExpiredCreditCard(cardid);
+                        if (response != 3)
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckAndDeleteExpiredCreditCard", "cardid=" + cardid);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -373,6 +497,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool ProcessPaymentResponseFromExternalParty(string orderid, string payid, string status)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
 
@@ -383,13 +515,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-
-                    var response = client.ProcessPaymentResponseFromExternalParty(orderid, payid, status);
-                    //if (!response)
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalParty", "orderid=" + orderid + ",payid=" + payid + ",status=" + status);
-                    //}
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.ProcessPaymentResponseFromExternalParty(orderid, payid, status);
+                        //if (!response)
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalParty", "orderid=" + orderid + ",payid=" + payid + ",status=" + status);
+                        //}
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -406,6 +541,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse RefundByCreditCard(int paymenttransactionid, bool irefund)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -415,8 +558,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.RefundByCreditCard(paymenttransactionid, irefund);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RefundByCreditCard(paymenttransactionid, irefund);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -432,6 +579,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid,
             string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -441,8 +596,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.LogPayment(orderID, paymentMetodID, email, cardBrand, cardNo, alias, uid, orderDescription, items, callbackData);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.LogPayment(orderID, paymentMetodID, email, cardBrand, cardNo, alias, uid, orderDescription, items, callbackData);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -458,6 +617,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentTransactionsResponse GetPaymentTransactionById(int paymenttransactionid)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -467,13 +634,17 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetPaymentTransactionById(paymenttransactionid);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetPaymentTransactionById(paymenttransactionid);
 
-                    //if (response != null && string.IsNullOrEmpty(response.CardNumber))
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionById", "paymenttransactionid=" + paymenttransactionid);
-                    //}
-                    return response;
+                        //if (response != null && string.IsNullOrEmpty(response.CardNumber))
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionById", "paymenttransactionid=" + paymenttransactionid);
+                        //}
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -489,6 +660,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse PayByPal(int cardID, PaymentItem[] items)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -498,8 +677,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByPal(cardID, items);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByPal(cardID, items);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -515,6 +698,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse CompletePayPalPayment(int paymentTransactionID, string payerID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -524,12 +715,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.CompletePayByPalPayment(paymentTransactionID, payerID);
-                    if ((response != null && response.CARD_ID != 0) || response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CompletePayPalPayment", "paymentTransactionID=" + paymentTransactionID + ",payerID=" + payerID);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.CompletePayByPalPayment(paymentTransactionID, payerID);
+                        if ((response != null && response.CARD_ID != 0) || response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CompletePayPalPayment", "paymentTransactionID=" + paymentTransactionID + ",payerID=" + payerID);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -546,6 +741,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public CreditCardRegistrationResponse GetCreditCardInfo(int CreditID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -555,12 +758,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetSavedCardById(CreditID);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCreditCardInfo", "CreditID=" + CreditID);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetSavedCardById(CreditID);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCreditCardInfo", "CreditID=" + CreditID);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -574,6 +781,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public CardLimit GetCardLimit(int cardid)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -583,12 +798,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetCardLimit(cardid);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardLimit", "cardid=" + cardid);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetCardLimit(cardid);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardLimit", "cardid=" + cardid);
+                        }
+                        return response;
                     }
-                    return response;
                 }
 
             }
@@ -601,6 +820,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool UpdateCardLimit(int cardid, decimal limit, eSetLimitPeriod limitPeriod)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -610,12 +837,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.UpdateCardLimit(cardid, limit, limitPeriod);
-                    if (!response)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UpdateCardLimit", "cardid=" + cardid + ",limit=" + limit + ",limitPeriod=" + limitPeriod.ToString());
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.UpdateCardLimit(cardid, limit, limitPeriod);
+                        if (!response)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-UpdateCardLimit", "cardid=" + cardid + ",limit=" + limit + ",limitPeriod=" + limitPeriod.ToString());
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -627,6 +858,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool ReplaceCreditCard(int oldCreditCardID, int newCreditCardID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -636,12 +875,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.ReplaceCreditCard(oldCreditCardID, newCreditCardID);
-                    if (!response)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ReplaceCreditCard", "oldCreditCardID=" + oldCreditCardID + ",newCreditCardID=" + newCreditCardID);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.ReplaceCreditCard(oldCreditCardID, newCreditCardID);
+                        if (!response)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ReplaceCreditCard", "oldCreditCardID=" + oldCreditCardID + ",newCreditCardID=" + newCreditCardID);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -654,6 +897,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public CreditCardRegistrationResponse ConfirmUIPaymentAsync(string orderId, string status)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -663,12 +914,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.ProcessPaymentResponseFromExternalPartySync(orderId, string.Empty, status);
-                    if (response != null && response.ID == 0)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + orderId + ",status=" + status, "ID=" + response.ID);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.ProcessPaymentResponseFromExternalPartySync(orderId, string.Empty, status);
+                        if (response != null && response.ID == 0)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + orderId + ",status=" + status, "ID=" + response.ID);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -680,6 +935,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public int[] GetCardIDByCardProperties(string firstSixDigts, string lasFourDigits, DateTime expiry)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -689,12 +952,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    int[] response = client.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry);
-                    //if (response.Count() != 0)
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardIDByCardProperties", "firstSixDigts=" + firstSixDigts + ",lasFourDigits=" + lasFourDigits + ",expiry=" + expiry);
-                    //}
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        int[] response = client.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry);
+                        //if (response.Count() != 0)
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardIDByCardProperties", "firstSixDigts=" + firstSixDigts + ",lasFourDigits=" + lasFourDigits + ",expiry=" + expiry);
+                        //}
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -716,6 +983,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string PResponse)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -725,8 +1000,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc, PResponse);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc, PResponse);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -738,6 +1017,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentTransaction CheckPaymentStatus(int paymentTransactionID)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -747,8 +1034,12 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.CheckPaymentStatus(paymentTransactionID);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.CheckPaymentStatus(paymentTransactionID);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -760,6 +1051,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -769,12 +1068,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetPaymentTransactionsAllStatuses(creditCardIDs, uid, fromDate, toDate);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatuses", "creditCardIDs=" + creditCardIDs);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetPaymentTransactionsAllStatuses(creditCardIDs, uid, fromDate, toDate);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatuses", "creditCardIDs=" + creditCardIDs);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -787,6 +1090,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesWithDetails(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -796,12 +1107,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetPaymentTransactionsAllStatusesWithDetails(creditCardIDs, uid, fromDate, toDate);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetails", "creditCardIDs=" + creditCardIDs);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetPaymentTransactionsAllStatusesWithDetails(creditCardIDs, uid, fromDate, toDate);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetails", "creditCardIDs=" + creditCardIDs);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -816,6 +1131,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public int GetCardBlockingByBin(string cardBin)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -825,7 +1148,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    return client.GetCardBlockingByPin(cardBin);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        return client.GetCardBlockingByPin(cardBin);
+                    }
                 }
             }
             catch (Exception ex)
@@ -838,6 +1165,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public int GetCardBlockingById(int CardId)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -847,7 +1182,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    return client.GetCardBlockingByID(CardId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        return client.GetCardBlockingByID(CardId);
+                    }
                 }
             }
             catch (Exception ex)
@@ -863,7 +1202,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
             try
             {
-
+                string Brand = null;
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                    Brand = HttpClientContext.Get("Virgin-Brand");
+                else
+                {
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                        Brand = HttpClientContext.Get("Brand");
+                }
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -871,7 +1217,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    paymenttransactions = client.GetPending3DSecurePaymentTransaction(cardId).ToList();
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        paymenttransactions = client.GetPending3DSecurePaymentTransaction(cardId).ToList();
+                    }
                 }
             }
             catch (Exception ex)
@@ -886,6 +1236,15 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs(List<string> orderIDs)
         {
             List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
+           
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
 
@@ -896,7 +1255,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    paymenttransactions = client.GetPaymentTransactionsByOrderIDs(orderIDs.ToArray()).ToList();
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        paymenttransactions = client.GetPaymentTransactionsByOrderIDs(orderIDs.ToArray()).ToList();
+                    }
                 }
             }
             catch (Exception ex)
@@ -910,6 +1273,15 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string OrderID)
         {
+            
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             LP.WSC.Core.wsPaymentGateWay.PaymentTransaction paymenttransactions = new LP.WSC.Core.wsPaymentGateWay.PaymentTransaction();
             try
             {
@@ -921,7 +1293,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    paymenttransactions = client.GetPaymentTransactionByOrderID(OrderID);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        paymenttransactions = client.GetPaymentTransactionByOrderID(OrderID);
+                    }
                 }
             }
             catch (Exception ex)
@@ -934,6 +1310,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesWithDetailsByUID(string uid, DateTime fromDate, System.DateTime toDate)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -943,12 +1327,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetPaymentTransactionsAllStatusesWithDetailsByUID(uid, fromDate, toDate);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetailsByUID", "uid=" + uid);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.GetPaymentTransactionsAllStatusesWithDetailsByUID(uid, fromDate, toDate);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetailsByUID", "uid=" + uid);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -1041,6 +1429,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         #region ApplePay
         public PaymentClientResponse RegisterWithPayment(RegisterPaymentRequest request)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                Brand = HttpClientContext.Get("Brand");
+            else
+                Brand = "Virgin";
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1051,10 +1444,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
-                    var response = client.RegisterWithPayment(request);
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RegisterWithPayment(request);
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -1066,6 +1463,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse RegisterWithVerification(RegisterPaymentRequest request)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                Brand = HttpClientContext.Get("Brand");
+            else
+                Brand = "Virgin";
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1076,10 +1478,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
-                    var response = client.RegisterWithVerification(request);
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RegisterWithVerification(request);
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                        return response;
+                    }
                 }
             }
             catch (Exception ex)
@@ -1091,6 +1497,14 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse Pay(PaymentRequest request, string msisdn)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1101,15 +1515,21 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
-                    var response = client.Pay(request);
-                    if (response == null)
+
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + msisdn + "email=" + request.EmailAddresss);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        //OperationContext.Current.RequestContext.RequestMessage.Headers.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.Pay(request);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + msisdn + "email=" + request.EmailAddresss);
+                        }
+                        return response;
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+
                     }
-                    return response;
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -1122,6 +1542,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         #region DebitCard
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                Brand = HttpClientContext.Get("Brand");
+            else
+                Brand = "Virgin";
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1132,15 +1557,19 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
-                    var response = client.PayByDebitCardOnLine(com, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
-                    if (response == null)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + ownertelno + "email=" + Email);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.PayByDebitCardOnLine(com, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + ownertelno + "email=" + Email);
+                        }
+                        return response;
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                        return response;
                     }
-                    return response;
-                    //  if (response.STATUS != "9" && response.STATUS != "2")
-                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
-                    return response;
                 }
             }
             catch (Exception ex)
@@ -1152,6 +1581,11 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string OrderId, string status)
         {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                Brand = HttpClientContext.Get("Brand");
+            else
+                Brand = "Virgin";
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1161,12 +1595,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.ProcessDebitCardPaymentResponse(OrderId);
-                    if (response == null || response.response.IsSuccess == false)
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + OrderId + ",status=" + status);
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.ProcessDebitCardPaymentResponse(OrderId);
+                        if (response == null || response.response.IsSuccess == false)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", "orderId=" + OrderId + ",status=" + status);
+                        }
+                        return response;
                     }
-                    return response;
                 }
             }
             catch (Exception ex)

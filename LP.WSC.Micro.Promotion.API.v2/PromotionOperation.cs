@@ -254,7 +254,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
-                PromoCode PromoDetails = db.PromoCode.FirstOrDefault(x => x.Code == Code);
+                PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code);
 
                 if (PromoDetails != null)
                 {

@@ -39,6 +39,8 @@ namespace LP.WSC.Micro.Login.API.V2
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string AllowedChannel = System.Configuration.ConfigurationManager.AppSettings["AllowedChannel"];
+        private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
+        private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -314,6 +316,9 @@ namespace LP.WSC.Micro.Login.API.V2
                         {
                             if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
+                                string Language = HttpClientContext.Get("Lang");
+                                if (string.IsNullOrEmpty(Language))
+                                    Language = "en";
 
                                 UserProfileData.BirthDate = CustomerData.Data.birthdate;
                                 UserProfileData.SpokenLanguage = CustomerData.Data.languagepreference;
@@ -328,6 +333,17 @@ namespace LP.WSC.Micro.Login.API.V2
                                 if (CustomerData?.Data?.VATDetails?.TRN != null)
                                 {
                                     UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
+                                }
+
+                                if (UpdateCRMLANG)
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.UpdateCustomer(new LP.WSC.Core.CRMIntegration.UpdateCustomerRequest() { contactid = CustomerData.Data.contactid, emailaddress = Email, LanguagePreference = Language }));
+
+                                if (UpdateNobillLANG)
+                                {
+                                    if (Language.ToLower() == "ar")
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
+                                    else
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en_GB));
                                 }
                             }
                             else
