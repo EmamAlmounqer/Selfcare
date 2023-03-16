@@ -128,33 +128,47 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.GetClient Client = new ActivationService.GetClient();
-                    try
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false"))
                     {
-                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
+                        {
 
-                        Client.ClientCredentials.UserName.UserName = _activationUsername;
-                        Client.ClientCredentials.UserName.Password = _activationPassword;
+                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                            {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                Client.ClientCredentials.UserName.UserName = _activationUsername;
+                                Client.ClientCredentials.UserName.Password = _activationPassword;
+                            }
 
-                        var ActivationData = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                        UserActivationDateTime = ActivationData.ActivationDate;
-                        //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
-                        //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
-                        //if (ChangeOwnerHistoryDetails != null)
-                        //{
-                        //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
-                        //    {
-                        //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
-                        //    }
-                        //}
-                        //------------------------------------------------------------------------------------------------------------------------
+                            try
+                            {
+                                UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return Response;
+                            }
+                        }
                     }
-                    catch
+                    else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return Response;
+                        ActivationService.GetClient Client = new ActivationService.GetClient();
+                        try
+                        {
+                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                            UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+
+
+                        }
+                        catch
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                            Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                            return Response;
+                        }
                     }
                 }
                 else

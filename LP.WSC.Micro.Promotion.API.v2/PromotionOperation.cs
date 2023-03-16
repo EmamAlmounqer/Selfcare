@@ -183,15 +183,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID);
 
-                    //if (PromoDetails.IsMGM == true && UserPromoDetails.ReservationTime != null)
-                    //{
-                    //    if (UserPromoDetails.ExpiryTime <= DateTime.Now)
-                    //    {
-                    //        Result.PromoCode = string.Empty;
-                    //        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    //        return Result;
-                    //    }
-                    //}
+                    if (PromoDetails.IsMGM == true && UserPromoDetails.ReservationTime != null)
+                    {
+                        if (UserPromoDetails.ExpiryTime <= DateTime.Now)
+                        {
+                            Result.PromoCode = string.Empty;
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                    }
                 }
 
                 else
@@ -412,8 +412,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
             if (ClientContext.Instance != null)
             {
                 WSCEntities db = new WSCEntities();
-                List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
-
+                //List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
+                List<AvailableEventsLookUps> availableEventsLookUps = db.AvailableEventsLookUps.Include("AvailableEventParams").Where(x => x.EventName.ToLower() == EventName.ToLower()).OrderByDescending(p => p.OrderId).ToList();
                 if (availableEventsLookUps != null && availableEventsLookUps.Count > 0)
                 {
 
@@ -449,28 +449,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                 if (promo != null && promo.IsAllowed & promo.IsApplicable)
                                 {
-                                    AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
-                                    {
-                                        Type = Event.Type,
-                                        DTO = promo.PromotionDTO?.Value,
-                                        Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
-                                        MediaType = Event.MediaType
-                                    };
-                                    Response.Add(AvEvents);
+                                    AddEvent(Event, Response);
 
                                 }
                             }
                         }
                         else
                         {
-                            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
-                            {
-                                Type = Event.Type,
-                                DTO = null,
-                                Code = Event.promoId.ToString() + '_' + Event.plugincode,
-                                MediaType = Event.MediaType
-                            };
-                            Response.Add(AvEvents);
+                            AddEvent(Event, Response);
                         }
 
                     };
@@ -490,6 +476,32 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
         }
 
+        public void AddEvent(AvailableEventsLookUps Event, List<AvailableEventsPromotionResponse> Response)
+        {
+            Dictionary<string, string> PositiveParams = new Dictionary<string, string>();
+            Dictionary<string, string> NegativeParams = new Dictionary<string, string>();
+
+            foreach (AvailableEventParams Param in Event.AvailableEventParams)
+            {
+                if (Param.IsPositiveAction)
+                    PositiveParams.Add(Param.ParamKey, Param.ParamValue);
+                else
+                    NegativeParams.Add(Param.ParamKey, Param.ParamValue);
+            }
+            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+            {
+                Type = Event.Type,
+                DTO = null,
+                Code = Event.promoId.ToString() + '_' + Event.plugincode,
+                MediaType = Event.MediaType,
+                PositiveAction = Event.PositiveAction,
+                NegativeAction = Event.NegativeAction,
+                PositiveExtras = PositiveParams,
+                NegativeExtras = NegativeParams,
+                OrderID = Event.OrderId
+            };
+            Response.Add(AvEvents);
+        }
 
         public List<AvailableEventsResponse> AvailableEvents(string EventName, string MSISDN, out ResponseResult ListResult)
         {
@@ -621,7 +633,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                                 AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                                 {
                                                     Type = availableEventsLookUps.FirstOrDefault().Type,
-                                                    DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type== "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                                                    DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
                                                     Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
                                                     MediaType = null
                                                 };
@@ -671,7 +683,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         AvailableEventsResponse AvEvents = new AvailableEventsResponse()
                                         {
                                             Type = availableEventsLookUps.FirstOrDefault().Type,
-                                            DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type== "PlanPrice")?.Value }, { "DiscountPercentage", promo.PromotionDTO?.Value}, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "EndDate")?.Value).ToWSCFormat() }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
+                                            DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PlanPrice")?.Value }, { "DiscountPercentage", promo.PromotionDTO?.Value }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "EndDate")?.Value).ToWSCFormat() }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
                                             Code = promo.PromotionId + "_" + promo.PluginCode,
                                             MediaType = null
                                         };

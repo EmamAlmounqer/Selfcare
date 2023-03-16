@@ -1730,7 +1730,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             using (var db = new WSCEntities())
             {
                 var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookednumber == null || bookednumber.RegId == 0)
                 {
                     bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == defaultRecordforUnreigesterdUsers && x.BookingStatus == 1);
@@ -1813,8 +1813,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         uid = crmresponse.AccountNo;
                     else
                         uid = accountDetails.AccountNum;
+                    string brand = HttpClientContext.Get("Virgin-Brand");
 
-                    paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE", string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID, uid);
+                    PaymentRequest paymentRequest = new PaymentRequest();
+                    paymentRequest.CardAlias = alias;
+                    paymentRequest.CVV = "";
+                    paymentRequest.EmailAddresss = emailAddresss;
+                    paymentRequest.UserIp = userIp;
+                    paymentRequest.UID = uid;
+                    paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "friendi" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
+                    paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                    paymentRequest.IsOnlinePayment = true;
+                    paymentRequest.Benefited_UID = uid;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                    paymentRequest.PaymentTransActionId = -1;
+                    paymentRequest.Items = lstpayment.ToArray();
+                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString();
+                    paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                    //paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE",string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID, uid);
                     if (Convert.ToInt32(paymentresponse.Status) == -100)
                     {
                         responseCode = 27;
@@ -2090,6 +2106,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     {
                         balance = Convert.ToDecimal(accountDetails.Balance);
                     }
+                    if (servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                    {
+                        HttpClientContext.Add("ResponseCode", "Qucik_Topup");
+                        HttpClientContext.Add("uniqueDeviceId", servicepayment.MSISDN.ToString());
+                        HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
+                        HttpClientContext.Add("Balance", balance.ToString());
+                    }
                     //string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
                     //string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
                     //int aggCounterID = int.Parse(AggWalletCounter);
@@ -2121,9 +2144,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     //    }
                     //}
                     rechargeAmountWithVAT = servicepayment.Amount;
-                    HttpClientContext.Add("ResponseCode", "Qucik_Topup");
-                    HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
-                    HttpClientContext.Add("Balance", balance.ToString());
                 }
 
                 responseCode = 0;

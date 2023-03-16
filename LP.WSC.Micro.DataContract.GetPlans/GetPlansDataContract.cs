@@ -549,6 +549,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool? IsEligible { set; get; }
+        
+        [DataMember]
+        public string Weight { set; get; }
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
@@ -640,6 +643,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public QuotaInfo QuotaInfo { get; set; }
+
+        [DataMember]
+        public string PromotionEndDate { set; get; }
 
 
     }
@@ -1036,6 +1042,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [EnumMember]
         validity_desc = 4,
+
+        [EnumMember]
+        weight_asc = 5,
+
+        [EnumMember]
+        weight_desc = 6,
 
 
     }

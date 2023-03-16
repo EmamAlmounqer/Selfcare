@@ -173,6 +173,9 @@
     <Compile Include="AuditLogBackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AvailableEventParams.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AvailableEventsLookUps.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -6140,7 +6140,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
-                                                                                                                        //{
+                                    //{
                                     if (responseCode == 0)
                                     {
                                         onetimerechargebycardlog.Status = 1;

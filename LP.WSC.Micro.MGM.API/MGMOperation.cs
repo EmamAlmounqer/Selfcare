@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.MGM.API
 {
     public class MGMOperation : OperationBase
     {
+        private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
         private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DefaultProduct") ?? "1");
         private int PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID"));
 
@@ -46,21 +47,51 @@ namespace LP.WSC.Micro.MGM.API
                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NobillResult == 0)
                         {
+
                             string accountNumber = subscribtionDetails.account_number;
-                            ActivationService.GetClient Client = new ActivationService.GetClient();
-                            try
+                            if (IsITGMAConnection)
                             {
-                                var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+                                using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
+                                {
+
+                                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                                    {
+                                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                        Client.ClientCredentials.UserName.UserName = _activationUsername;
+                                        Client.ClientCredentials.UserName.Password = _activationPassword;
+                                    }
+
+                                    try
+                                    {
+                                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));                               
+                                    }
+                                    catch(Exception ex)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + NumbersDetails.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + NumbersDetails.BookedNumber);
+                                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                        return Response;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                ActivationService.GetClient Client = new ActivationService.GetClient();
+                                try
+                                {
+                                    var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                    UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
 
 
+                                }
+                                catch
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + NumbersDetails.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + NumbersDetails.BookedNumber);
+                                    Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                    return Response;
+                                }
                             }
-                            catch
-                            {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + NumbersDetails.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + NumbersDetails.BookedNumber);
-                                Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                                return Response;
-                            }
+
                         }
                         else
                         {
@@ -328,17 +359,56 @@ namespace LP.WSC.Micro.MGM.API
                 if (NobillResult == 0)
                 {
                     int accountNumber = Convert.ToInt32(subscribtionDetails.account_number);
-                    ActivationService.GetClient Client = new ActivationService.GetClient();
-                    try
+                    if (IsITGMAConnection)
                     {
-                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(accountNumber);
-                        UserActivationDateTime = ActivationDetails.ActivationDate;
+                        using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
+                        {
+
+                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                            {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                Client.ClientCredentials.UserName.UserName = _activationUsername;
+                                Client.ClientCredentials.UserName.Password = _activationPassword;
+                            }
+
+                            try
+                            {
+                                UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber.ToString()));
+                                //-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
+                                //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
+                                //if (ChangeOwnerHistoryDetails != null)
+                                //{
+                                //    if (ChangeOwnerHistoryDetails.CreationDate != null && UserActivationDateTime <= ChangeOwnerHistoryDetails.CreationDate)
+                                //    {
+                                //        UserActivationDateTime = ChangeOwnerHistoryDetails.CreationDate ?? DateTime.Now;
+                                //    }
+                                //}
+                                //------------------------------------------------------------------------------------------------------------------------
+                            }
+                            catch
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return Result;
+                            }
+                        }
                     }
-                    catch
+                    else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return Result;
+
+                        ActivationService.GetClient Client = new ActivationService.GetClient();
+                        try
+                        {
+                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(accountNumber);
+                            UserActivationDateTime = ActivationDetails.ActivationDate;
+                        }
+                        catch
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                            Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                            return Result;
+                        }
                     }
                 }
                 else
@@ -433,10 +503,10 @@ namespace LP.WSC.Micro.MGM.API
             {
                 List<string> countryList = new List<string>();
                 PromotionService.PromotionDetails[] promotionEligibilityDetails = client.GetPromotionEligibilityDetails(productCode, PromoID);
-               
-                  
-                
-                    
+
+
+
+
 
                 foreach (var item in promotionEligibilityDetails)
                 {
@@ -455,9 +525,9 @@ namespace LP.WSC.Micro.MGM.API
 
                     using (POPlanServices POclient = new POPlanServices())
                     {
-                        PredefinedServices = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = POclient.GetProductCode(regId),PackageTypeID=7 }, out resultCode);
+                        PredefinedServices = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = POclient.GetProductCode(regId), PackageTypeID = 7 }, out resultCode);
                         Services = POclient.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
-                        
+
                         ResultCode ResultCode;
                         var CountriesWithOperators = POclient.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
                         foreach (var availableService in Services)
@@ -522,7 +592,7 @@ namespace LP.WSC.Micro.MGM.API
 
                         }
 
-                        if(strList!=null )
+                        if (strList != null)
                         {
                             PredefinedServices = PredefinedServices.Where(x => strList.Contains(x.Code)).ToList();
                             foreach (var Predefinedplan in PredefinedServices)
@@ -595,7 +665,7 @@ namespace LP.WSC.Micro.MGM.API
 
                             }
                         }
-                       
+
 
 
                     }

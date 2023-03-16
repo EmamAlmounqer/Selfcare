@@ -433,6 +433,33 @@ namespace LP.WSC.Micro.CheckEmail.API
                             }
                             else
                             {
+                                if (BookedNumber.BookingStatus == 1)
+                                {
+                                    string subscriptionType = string.Empty;
+                                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                    {
+                                        brand = HttpClientContext.Get("Virgin-Brand");
+                                        if (brand != null && brand.ToLower() == "friendi")
+                                        {
+                                            //Validate the subscription type before proceed with registrtion
+                                            if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            {
+                                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotFRiENDiDigital].Result;
+                                                return checkmsisdnresp;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            {
+                                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                                return checkmsisdnresp;
+                                            }
+                                        }
+
+                                    }
+                                }
                                 status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
                             }
 

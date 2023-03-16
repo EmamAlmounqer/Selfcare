@@ -219,10 +219,17 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string MediaType { get; set; }
         [DataMember]
-        public string Action { set; get; }
+        public string PositiveAction { set; get; }
         [DataMember]
-        public Dictionary<string, string> Extras { set; get; }
+        public string NegativeAction { set; get; }
+        [DataMember]
+        public int? OrderID { set; get; }
 
+        [DataMember]
+        public Dictionary<string, string> PositiveExtras { set; get; } 
+        
+        [DataMember]
+        public Dictionary<string, string> NegativeExtras { set; get; }
 
     }
 

@@ -141,8 +141,585 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\ITGMAActivationService\ActivationService.wsdl" />
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.AccountDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateByIAMTokenResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateByIAMTokenResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateMerchantResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateVASCOCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivateVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationDetailsReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationGradeReportSummary.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ActivationSummaryReportFPE.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ArrayOfKeyValueOfstringstringKeyValueOfstringstring.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.AssociateScannedSimResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.AvailableNumber.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.BaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.BatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.BookNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CallNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CancelBookingNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CancelCustomerSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CancelPortInRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CancelPortInResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ChangeActivationSubtypeInSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ChangeOfOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ChangeSubscriptionTypeDSTResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ChangeSubscriptionTypeResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckActivationStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckEligibilityServiceByMSISDNResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckEligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckEligibilityServiceV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckProductSellingEligibilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CheckSematiAuthenticationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.City.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CommissionReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CountryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CustomerActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CustomerActivePlanDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.CustomerSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DealerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DealerActivationByCreationDate.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DeliveryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DeliveryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DoActivationProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.DoSIMSwapProvisioningResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.EligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ErrorLog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GenderContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAccountBalanceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAccountDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationCountersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationDataForCRMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationDateByAccountNoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationDetailsReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationFPESummaryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationGradeSummaryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationsByDealerListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAllNumbersRealtedByNumberIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAllowedIDTypesByIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAndReserveESIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAssociatedShopsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAvailableNumbersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAvailableProductsBySubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetAvailableProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetBorderNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCommissionReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCountryListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCustomerActivationCountByIdNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCustomerActivationCountResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetCustomerSubscriptionInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetDailyActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetDealerActivationCountForTheMonthResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetDealerActivationCountForTodayResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetFailedOwnerChangeRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetGenderListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetIdTypeListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetNationalityListByIDTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetNationalityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetServiceProvidersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetSMDPByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetSubscriptionBrandResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetSubscriptionTypesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetTerminationReasonsListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetTopupAmountsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetTotalSIMsCashCollectionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetVanityActivationRatePlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetVanityTypesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetVASCOActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.GetVirginKitStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IdTypeContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IdVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IMSIStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsActiveCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsCustomerEligibleForDSTOnboardingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsIdTypeEligibleForAbsherResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsIdVerifiedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsNumberQuarantinedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsOwnerChangedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.LogFingerprintNFIQTrialsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.LoginToSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.M2MActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.M2MActivationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.MobileTrasnferResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.MTDataCustomeMTReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyActivateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyChangeOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyFirstActivityEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyFirstChargeableEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyPapersEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NotifyRequestActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.NumberInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.OTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.RequesterClass.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ResendEsimQRResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ReservationInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ReSubmitFailedOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ResubmitRejectedRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ResubmitRejectedRequestVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.RollbackActivationByFormResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.RollbackOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SearchLogsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SearchModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SelfCareReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SelfCareSIMTerminationResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SendEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SendOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SubmitOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.SubmitProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TelecomProvider.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminateSubscriptionEXResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminateSubscriptionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminateSubscriptionUponPortInCancelationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminateSubscriptionWithDetailedResponseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminationReasonModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.TerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UmrahBatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UmrahIMSIActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UmrahOperationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UpdateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UpdateEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.UpdateNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateCancelPortInRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateCityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateGeoLocationTestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateIDBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateIDBookingResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateOTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateSimCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateSimCardResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.ValidateUpateIdentityMasterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VanityRatePlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VanityTypeDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VASCOActivationDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerfityChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyMFSusersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyMFSusersResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyVirginCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VerifyVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.VirginKitStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ITGMAActivationService\LP.WSC.Micro.MGM.API.ITGMAActivationService.WriteToLocalFolderResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\ITGMAActivationService\configuration91.svcinfo" />
+    <None Include="Connected Services\ITGMAActivationService\configuration.svcinfo" />
+    <None Include="Connected Services\ITGMAActivationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Connected Services\PromotionService\LP.WSC.Micro.MGM.API.PromotionService.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -196,6 +773,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="CodeGenerator\CodeGenerator.cs" />
     <Compile Include="Connected Services\ActivationService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ITGMAActivationService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -258,6 +840,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\ActivationService\" />
+    <WCFMetadataStorage Include="Connected Services\ITGMAActivationService\" />
     <WCFMetadataStorage Include="Connected Services\PromotionService\" />
   </ItemGroup>
   <PropertyGroup>
