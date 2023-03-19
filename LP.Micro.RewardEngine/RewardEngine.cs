@@ -80,7 +80,7 @@ namespace LP.Micro.RewardEngine
                 RewardList = ModifyRewardChances(rewardChancesList);
                 //----------------------------------------------------
 
-                var RewardListWithChancesGreaterThanZero = RewardList.Where(x=>x.Chance > 0).ToList();
+                var RewardListWithChancesGreaterThanZero = RewardList.Where(x => x.Chance > 0).ToList();
                 var RewardChances = GetRewardChanceRange(RewardListWithChancesGreaterThanZero);
                 LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
 
@@ -116,7 +116,7 @@ namespace LP.Micro.RewardEngine
                         {
                             var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                             returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
-                            int duration = Convert.ToInt32(returnParam.PromotionDetails.PromotionDuration);
+                            double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
                             returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
                         }
                         RewardHistory _rewardHistory = new RewardHistory();
@@ -285,7 +285,7 @@ namespace LP.Micro.RewardEngine
 
             decimal Total = DataCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
             decimal DataPercentage = 0, CallsPercentage = 0, CreditPercentage = 0, RewardPercentage = 0, JackpotPercentage = 0;
-           
+
             if (Total > 0)
             {
                 DataPercentage = (DataCounter / Total) * 100;
