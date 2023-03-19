@@ -2445,42 +2445,62 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
 
                         List<PromoCode> BTLList = db.PromoCode.ToList();
+                        List<PromoForLater> BTLPromotion = null;
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
+                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && /*x.BookedNumberID == NumberDetails.ID &&*/ x.IsReserved == true).ToList();
                         ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
-                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) || (BTLPromotion != null && BTLPromotion.Count > 0))
                         {
-                            foreach (var offre in ApplayedOffer)
+                            if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                             {
-                                PromotionRequest PoPromo = new PromotionRequest();
-                                var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
-                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                if (Offerdetails != null)
+                                foreach (var offre in ApplayedOffer)
                                 {
-                                    PoPromo.PluginCode = Offerdetails.PluginCode;
-                                    PoPromo.PromotionId = Offerdetails.PromotionId;
-                                }
-                                else
-                                {
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate > DateTime.Now);
-                                    if (PromoDetails != null)
+                                    PromotionRequest PoPromo = new PromotionRequest();
+                                    var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
+                                    Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    if (Offerdetails != null)
                                     {
-                                        PoPromo.PluginCode = PromoDetails.PluginCode;
-                                        PoPromo.PromotionId = PromoDetails.PromoID;
+                                        PoPromo.PluginCode = Offerdetails.PluginCode;
+                                        PoPromo.PromotionId = Offerdetails.PromotionId;
+                                    }
+                                    else
+                                    {
+                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate > DateTime.Now);
+                                        if (PromoDetails != null)
+                                        {
+                                            PoPromo.PluginCode = PromoDetails.PluginCode;
+                                            PoPromo.PromotionId = PromoDetails.PromoID;
+                                        }
+                                    }
+
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
+                                    PoPromo.PromotionDetails = _PromotionDetails;
+                                    PoPromoList.Add(PoPromo);
+                                }
+                            }
+                               
+                            if(BTLPromotion != null && BTLPromotion.Count > 0)
+                            {
+                                foreach (var BTLpromo in BTLPromotion)
+                                {
+                                    PromotionRequest poPromo = new PromotionRequest();
+                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == BTLpromo.PromoCodeID && x.ExpiryDate > DateTime.Now);
+                                    if (PromoDetails != null && !PoPromoList.Any(x => x.PromotionId == PromoDetails.PromoID && x.PluginCode == PromoDetails.PluginCode))
+                                    {
+                                        poPromo.PromotionId = PromoDetails.PromoID;
+                                        poPromo.PluginCode = PromoDetails.PluginCode;
+                                        PoPromoList.Add(poPromo);
                                     }
                                 }
-
-                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                                if (simDetails != null && simDetails.IsESIM == true)
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                }
-                                else
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                                }
-                                PoPromo.PromotionDetails = _PromotionDetails;
-                                PoPromoList.Add(PoPromo);
                             }
                             packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotions = PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
@@ -2994,7 +3014,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     if (packs.Code == null) packs.Code = packs.packCode;
-           
+
                     packs.ChargingType = promotionClass == Reward_PromotionClass ? Reward_ChargingType : Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
 

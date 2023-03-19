@@ -183,7 +183,7 @@ namespace LP.WSC.NobillCommunicator
                                 }
                             }
                             //end of details
-                            else if ((m == "adjustment_details" && arr[4] == "5%_AppRechargeBonus_July2020") && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
+                            else if ((m == "adjustment_details" /*&& arr[4] == "5%_AppRechargeBonus_July2020"*/) && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
                             {
                                 UserAccountHistoryObj.InternalReferenceId = arr[9];
 
