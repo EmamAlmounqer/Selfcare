@@ -53,6 +53,7 @@ namespace LP.Micro.DataContact.RewardEngine
         public string Type { get; set; }
         public string Unit { get; set; }
         public string Value { get; set; }
+        public string Duration { get; set; }
         public string PromotionDuration { get; set; }
         public DateTime Validity { get; set; }
 

@@ -116,7 +116,7 @@ namespace LP.Micro.RewardEngine
                         {
                             var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                             returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
-                            int duration = Convert.ToInt32(returnParam.PromotionDetails.PromotionDuration);
+                            double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
                             returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
                         }
                         RewardHistory _rewardHistory = new RewardHistory();
@@ -242,7 +242,7 @@ namespace LP.Micro.RewardEngine
             decimal DataCounter50 = 0;
             decimal DataCounter100 = 0;
             decimal DataCounter1024 = 0;
-            decimal OnNetVoice = 0;
+            decimal OnNetVoiceCounter = 0;
             decimal CallsCounter = 0;
             decimal CreditCounter = 0;
             decimal RewardCounter = 0;
@@ -288,7 +288,7 @@ namespace LP.Micro.RewardEngine
                             DataCounter1024 = DataCounter1024 + _history.Count();
                             break;
                         case 6:
-                            OnNetVoice = OnNetVoice + _history.Count();
+                            OnNetVoiceCounter = OnNetVoiceCounter + _history.Count();
                             break;
                         case 7:
                             CallsCounter = CallsCounter + _history.Count();
@@ -297,29 +297,29 @@ namespace LP.Micro.RewardEngine
                             CreditCounter = CreditCounter + _history.Count();
                             break;
                         case 9:
-                            CreditCounter = RewardCounter + _history.Count();
+                            RewardCounter = RewardCounter + _history.Count();
                             break;
                         case 10:
-                            CreditCounter = JackpotCounter + _history.Count();
+                            JackpotCounter = JackpotCounter + _history.Count();
                             break;
 
 
                     }
                 }
 
-
+                Total = DataCounter10 + DataCounter20 + DataCounter50 + DataCounter100 + DataCounter1024+ OnNetVoiceCounter + CallsCounter+ CreditCounter+ RewardCounter+JackpotCounter;
                 decimal DataPercentage10 = 0, DataPercentage20 = 0, DataPercentage50 = 0, DataPercentage100 = 0, DataPercentage1024 = 0, OnNetVoicePercentage = 0, CallsPercentage = 0, CreditPercentage = 0, RewardPercentage = 0, JackpotPercentage = 0;
 
                 if (Total > 0)
                 {
 
 
-                    DataPercentage10 = (DataPercentage10 / Total) * 100;
-                    DataPercentage20 = (DataPercentage20 / Total) * 100;
-                    DataPercentage50 = (DataPercentage50 / Total) * 100;
-                    DataPercentage100 = (DataPercentage100 / Total) * 100;
-                    DataPercentage1024 = (DataPercentage1024 / Total) * 100;
-                    OnNetVoicePercentage = (OnNetVoicePercentage / Total) * 100;
+                    DataPercentage10 = (DataCounter10 / Total) * 100;
+                    DataPercentage20 = (DataCounter20 / Total) * 100;
+                    DataPercentage50 = (DataCounter50 / Total) * 100;
+                    DataPercentage100 = (DataCounter100 / Total) * 100;
+                    DataPercentage1024 = (DataCounter1024 / Total) * 100;
+                    OnNetVoicePercentage = (OnNetVoiceCounter / Total) * 100;
                     CallsPercentage = (CallsCounter / Total) * 100;
                     CreditPercentage = (CreditCounter / Total) * 100;
                     RewardPercentage = (RewardCounter / Total) * 100;

@@ -47,6 +47,9 @@ namespace LP.WSC.Micro.DataContract.Ads
 
         [DataMember]
         public Dictionary<string, string> Extras { set; get; }
+
+        [DataMember]
+        public string DTO { set; get; }
     }
 
     [Serializable]

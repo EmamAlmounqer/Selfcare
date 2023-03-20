@@ -193,6 +193,22 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 }
                             }
                         }
+                        else if(ad.ID == 18 || ad.ID == 17)
+                        {
+                            Params = new Dictionary<string, string>();
+                            foreach (ProAdsParams Param in ad.ProAdsParams)
+                            {
+                                Params.Add(Param.ParamKey, Param.ParamValue);
+                            }
+                            GetAdS _listOfAds = new GetAdS();
+
+                            _listOfAds.UID = ad.ID;
+                            _listOfAds.Action = ad.Action;
+                            _listOfAds.Extras = Params;
+                            _listOfAds.DTO = "{\"ID\":342,\"Type\":\"Promotion\",\"Unit\":\"BYTES\",\"Value\":10000,\"Duration\":30.0,\"planId\":576,792}";
+
+                            Results.ListOfAds.Add(_listOfAds);
+                        }
                         else
                         {
                             Params = new Dictionary<string, string>();
@@ -205,6 +221,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                             _listOfAds.UID = ad.ID;
                             _listOfAds.Action = ad.Action;
                             _listOfAds.Extras = Params;
+                            _listOfAds.DTO = "{\"ID\":342,\"Type\":\"Promotion\",\"Unit\":\"BYTES\",\"Value\":10000,\"Duration\":30.0,\"planId\":576,792}";
 
                             Results.ListOfAds.Add(_listOfAds);
                         }
