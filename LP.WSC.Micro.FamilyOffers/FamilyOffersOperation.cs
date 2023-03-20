@@ -192,8 +192,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true,
-                                    GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
+                                    IsOfferRemovable = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising?? true,
+                                    GroupName =OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
                                     PromoCode = null,
                                     IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
@@ -216,7 +216,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,
                                     IsApplied=_IsApplied,//SimType?.IsESIM??false,
                                     IsEligible=true,
-                                    IsOfferRemovable = true,
+                                    IsOfferRemovable = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??true,
                                     GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
                                     PromoCode = null,
                                     IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan?.Value,
                                     IsApplied=_IsApplied,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true,
+                                    IsOfferRemovable = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??true,
                                     GroupName = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
                                     PromoCode = null,
                                     IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
@@ -294,7 +294,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//SimType?.IsESIM ?? false,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true,
+                                    IsOfferRemovable = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??true,
                                     GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
                                     PromoCode = null,
                                     IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
@@ -349,7 +349,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 _IsApplied = false;
 
                             }
-                            if (MSISDN != null)
+                            if (MSISDN != null && NumbersDetails.BookingStatus==0)
                             {
                                 //PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                                 using (new OperationContextScope(client.InnerChannel))
@@ -370,7 +370,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 }
                             }
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null || NumbersDetails.BookingStatus == 0)))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -394,7 +394,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.IsEligible = Offer.OfferType == "Amount_Discount" ? oPromotionDetails.IsAllowed : true;
 
                                 oNewFamilyOffer.OfferType = Offer.OfferType;
-                                oNewFamilyOffer.IsOfferRemovable = false;
+                                oNewFamilyOffer.IsOfferRemovable = Offer.IsAdvertising ?? true;
                                 oNewFamilyOffer.GroupName = Offer.GroupName;
                                 oNewFamilyOffer.PromoCode = null;
                                 oNewFamilyOffer.IsAdvertising = Offer.IsAdvertising ?? false;
@@ -755,7 +755,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
-                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN/* && x.RegId == MainRegId*/ && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus != 0) || x.ReservationStatus == (int)ReservationType.initial));
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN/* && x.RegId == MainRegId*/ && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial));
                         if (oBooked_Numbers != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
@@ -859,9 +859,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                 else
                                 {
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Response;
+                                   
                                 }
                             }
+                            return Response;
 
                         }
                     }

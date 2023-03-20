@@ -32,7 +32,6 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         private string Validity = ConfigurationManager.AppSettings.Get("Validity") ?? "30";
         private int MGMExpiryPeriodInMin = Convert.ToInt32(ConfigurationManager.AppSettings.Get("MGMExpiryPeriodInMin"));
-        private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -88,6 +87,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                   
                     if (promocode != null && promocode.PluginCode != null)
                     {
                         bool isMGM = promocode.IsMGM ?? false;
@@ -100,46 +100,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             if (NobillResult == 0)
                             {
                                 string accountNumber = subscribtionDetails.account_number;
-                                if (IsITGMAConnection)
+                                ActivationService.GetClient Client = new ActivationService.GetClient();
+                                try
                                 {
-                                    using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
-                                    {
-
-                                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
-                                        {
-                                            string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                                            string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                                            Client.ClientCredentials.UserName.UserName = _activationUsername;
-                                            Client.ClientCredentials.UserName.Password = _activationPassword;
-                                        }
-
-                                        try
-                                        {
-                                            UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
-                                        }
-                                        catch (Exception ex)
-                                        {
-                                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                            Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                                            return Results;
-                                        }
-                                    }
+                                    var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                    UserActivationDateTime = ActivationDetails.ActivationDate;
                                 }
-                                else
+                                catch
                                 {
-
-                                    ActivationService.GetClient Client = new ActivationService.GetClient();
-                                    try
-                                    {
-                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                        UserActivationDateTime = ActivationDetails.ActivationDate;
-                                    }
-                                    catch
-                                    {
-                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                        Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                                        return Results;
-                                    }
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                    Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                    return Results;
                                 }
                             }
                             else
@@ -455,47 +426,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 if (NobillResult == 0)
                                 {
                                     string accountNumber = subscribtionDetails.account_number;
-                                    if (IsITGMAConnection)
+                                    ActivationService.GetClient Client = new ActivationService.GetClient();
+                                    try
                                     {
-                                        using (ITGMAActivationService.ActivationServiceClient Client = new ITGMAActivationService.ActivationServiceClient())
-                                        {
-
-                                            if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
-                                            {
-                                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                                                Client.ClientCredentials.UserName.UserName = _activationUsername;
-                                                Client.ClientCredentials.UserName.Password = _activationPassword;
-                                            }
-
-                                            try
-                                            {
-                                                UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
-                                            }
-                                            catch (Exception ex)
-                                            {
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                                responseCode = ResponseCode.LpGeneralerror;
-                                                return promotion;
-                                            }
-                                        }
+                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                        UserActivationDateTime = ActivationDetails.ActivationDate;
                                     }
-                                    else
+                                    catch
                                     {
-
-
-                                        ActivationService.GetClient Client = new ActivationService.GetClient();
-                                        try
-                                        {
-                                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                            UserActivationDateTime = ActivationDetails.ActivationDate;
-                                        }
-                                        catch
-                                        {
-                                            LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                            responseCode = ResponseCode.UnknownErrorFromNobil;
-                                            return promotion;
-                                        }
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                        responseCode = ResponseCode.UnknownErrorFromNobil;
+                                        return promotion;
                                     }
                                 }
                                 else
@@ -561,6 +502,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                             if (!promotionBenefit.IsApplicable)
                                             {
                                                 responseCode = ResponseCode.TheMGMPromoReachedTheMax;
+                                                //responseCode = ResponseCode.Success;
                                                 return promotion;
                                             }
                                             else
@@ -643,15 +585,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                             }
 
-                            //CustomersOffers offer = new CustomersOffers
-                            //{
-                            //    BookedNumberId = bookednumber?.ID,
-                            //    RegId = regId,
-                            //    GroupName = null,
-                            //    PromotionId = promocode.PromoID
-                            //};
-                            //db.CustomersOffers.Add(offer);
-                            //db.SaveChanges();
+                       
 
                             responseCode = ResponseCode.Success;
 

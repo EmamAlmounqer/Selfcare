@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.Utilites;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.Utilites;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
@@ -131,6 +132,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         UpdateUserIdentityResponse UpdateUserIdentity(UserIdentitys UserIdentity);
+
+        [OperationContract]
+        DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorForSupportTool(string screenName, string operationType, List<@params> Param);
 
 
     }

@@ -42,6 +42,9 @@ namespace LP.WSC.Micro.Login.API
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
         private string AllowedChannel = ConfigurationManager.AppSettings["AllowedChannel"];
+        private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
+        private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
+
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -200,7 +203,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 else
                 {
-                    
+
                     if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
@@ -357,6 +360,9 @@ namespace LP.WSC.Micro.Login.API
 
                         if (!string.IsNullOrWhiteSpace(user.CustomerID))
                         {
+                            string Language = HttpClientContext.Get("Lang");
+                            if (string.IsNullOrEmpty(Language))
+                                Language = "en";
                             if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
                                 bool IsCRM_Name = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsCRMname"] ?? "false");
@@ -374,6 +380,18 @@ namespace LP.WSC.Micro.Login.API
                                 if (CustomerData?.Data?.VATDetails?.TRN != null)
                                 {
                                     UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
+                                }
+
+                                //-------update CRM With The Customer Lang ---------------------------
+                                if (UpdateCRMLANG)
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.UpdateCustomer(new LP.WSC.Core.CRMIntegration.UpdateCustomerRequest() { contactid = CustomerData.Data.contactid, emailaddress = Email, LanguagePreference = Language }));
+
+                                if (UpdateNobillLANG)
+                                {
+                                    if (Language.ToLower() == "ar")
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
+                                    else
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en_GB));
                                 }
                             }
                             else
@@ -566,10 +584,10 @@ namespace LP.WSC.Micro.Login.API
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
                     if (OTPValidation || OTP == testOTP)
                     {
-                        if(OTPValidation)
+                        if (OTPValidation)
                         {
                             VerificationOTP _otp = db.VerificationOTP.FirstOrDefault(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
-                            if(_otp!=null)
+                            if (_otp != null)
                             {
                                 _otp.Status = 0;
                                 db.SaveChanges();
@@ -663,6 +681,9 @@ namespace LP.WSC.Micro.Login.API
 
                         if (!string.IsNullOrWhiteSpace(user.CustomerID))
                         {
+                            string Language = HttpClientContext.Get("Lang");
+                            if (string.IsNullOrEmpty(Language))
+                                Language = "en";
                             if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
 
@@ -679,6 +700,17 @@ namespace LP.WSC.Micro.Login.API
                                 if (CustomerData?.Data?.VATDetails?.TRN != null)
                                 {
                                     UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
+                                }
+                                //-------update CRM With The Customer Lang ---------------------------
+                                if (UpdateCRMLANG)
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.UpdateCustomer(new LP.WSC.Core.CRMIntegration.UpdateCustomerRequest() { contactid = CustomerData.Data.contactid, emailaddress = Email, LanguagePreference = Language }));
+
+                                if (UpdateNobillLANG)
+                                {
+                                    if (Language.ToLower() == "ar")
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
+                                    else
+                                        Task.Run(() => NobillCustomerDetails.ModifySubscription(bookedNumberId.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en_GB));
                                 }
                             }
                             else
@@ -918,6 +950,8 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                   ));
+
+
                 //-----------------------Block Push Notification
                 WSCEntities db = new WSCEntities();
                 var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);

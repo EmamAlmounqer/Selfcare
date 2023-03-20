@@ -254,7 +254,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
-                PromoCode PromoDetails = db.PromoCode.FirstOrDefault(x => x.Code == Code);
+                PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code);
 
                 if (PromoDetails != null)
                 {
@@ -832,15 +832,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);
                     }
-                    //else if (promo.adjustmenttype == "voucher")
-                    //{
-                    //    reward.Amount = Convert.ToDouble(promo.amount);
-                    //    reward.Datetime = promo.timestamp.ToWSCFormat();
-                    //    reward.Percentage = 0.05;
-                    //    reward.Type = "TopUp";
-                    //    totalAmount += Convert.ToDouble(promo.amount);
-                    //    Response.Rewards.Add(reward);
-                    //}
+                   
 
 
                 }

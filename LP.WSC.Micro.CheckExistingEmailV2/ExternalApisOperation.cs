@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             GetPromoCodeResponse result = new GetPromoCodeResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                PromoCode a = db.PromoCode.Where(x => x.ID == id).FirstOrDefault();
+                PromoCode a = db.PromoCode.Include("ExtraPromoCode").Where(x => x.ID == id).FirstOrDefault();
                 if (a != null)
                 {
                     result.PromoCode = new GetPromoCodeModel
@@ -36,8 +36,23 @@ namespace LP.WSC.Micro.ExternalApisV2
                         PluginCode = a.PluginCode,
                         PluginID = a.PromoID,
                         StatusID = a.Status,
-                        StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+                        StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status),
+                        Deeplink = a.Deeplink
+
                     };
+
+                    if (a.ExtraPromoCode != null && a.ExtraPromoCode.Count > 0)
+                    {
+                        result.PromoCode.ExtraPromoCode = new List<ExtraPromoCode>();
+                        foreach (var promo in a.ExtraPromoCode)
+                        {
+                            ExtraPromoCode _extraPromoCode = new ExtraPromoCode();
+                            _extraPromoCode.PluginCode = promo.PluginCode;
+                            _extraPromoCode.PluginID = promo.PromoID ?? 0;
+                            result.PromoCode.ExtraPromoCode.Add(_extraPromoCode);
+
+                        }
+                    }
                 }
                 var redeemedQuery = db.RedeemedPromotion;
                 var bookedQuery = db.Booked_Numbers;
@@ -95,8 +110,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                         using (TransactionScope scope = new TransactionScope())
                         {
                             List<PromoCode> insertedList = new List<PromoCode>();
+                            List<LP.WSC.DataAccess.ExtraPromoCode> insertedExtraList = new List<LP.WSC.DataAccess.ExtraPromoCode>();
                             list.ForEach(p =>
                             {
+                                insertedList = new List<PromoCode>();
                                 insertedList.Add(new PromoCode
                                 {
                                     PromoTypeID = 1,
@@ -105,10 +122,37 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     ExpiryDate = p.ExpiryDate,
                                     MaxNumberOfUses = p.NumberOfUses,
                                     PluginCode = p.PluginCode,
-                                    PromoID = p.PluginID
+                                    PromoID = p.PluginID,
+                                    Deeplink = p.Deeplink,
+                                    IsRemovable = false,
+
                                 });
+                                db.PromoCode.AddRange(insertedList);
+                                db.SaveChanges();
+                                PromoCode SPromo = db.PromoCode.FirstOrDefault(x => x.Code == p.Code && x.PromoID == p.PluginID);
+
+                                if (p.ExtraPromoCode != null)
+                                {
+                                    insertedExtraList = new List<DataAccess.ExtraPromoCode>();
+                                    foreach (var Extra in p.ExtraPromoCode)
+                                    {
+                                        insertedExtraList.Add(new LP.WSC.DataAccess.ExtraPromoCode
+                                        {
+                                            PromoCodeId = SPromo.ID,
+                                            PromoID = Extra.PluginID,
+                                            PluginCode = Extra.PluginCode
+
+                                        });
+                                    }
+
+                                    db.ExtraPromoCode.AddRange(insertedExtraList);
+                                    db.SaveChanges();
+                                }
                             });
-                            db.PromoCode.AddRange(insertedList); db.SaveChanges(); scope.Complete();
+
+
+
+                            scope.Complete();
                         }
                     }
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -129,7 +173,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 else
                 {
-                    PromoCode entity = db.PromoCode.FirstOrDefault(x => x.ID == promoCode.ID);
+                    PromoCode entity = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.ID == promoCode.ID);
                     if (entity == null)
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.ThisPromoCodeWasDeleted].Result;
@@ -141,7 +185,31 @@ namespace LP.WSC.Micro.ExternalApisV2
                         entity.PluginCode = promoCode.PluginCode;
                         entity.PromoID = promoCode.PluginID;
                         entity.MaxNumberOfUses = promoCode.NumberOfUses;
+                        entity.Deeplink = promoCode.Deeplink;
                         if (promoCode.StatusID > 0) entity.Status = promoCode.StatusID;
+                        if (promoCode.ExtraPromoCode != null && promoCode.ExtraPromoCode.Count > 0)
+                        {
+                            if (entity.ExtraPromoCode != null && entity.ExtraPromoCode.Count > 1)
+                            {
+                                List<int> ExtraIds = entity.ExtraPromoCode.Select(x => x.Id).ToList();
+                                List<LP.WSC.DataAccess.ExtraPromoCode> extra = db.ExtraPromoCode.Where(x => ExtraIds.Contains(x.Id)).ToList();
+                                db.ExtraPromoCode.RemoveRange(extra);
+                                db.SaveChanges();
+                            }
+
+                            foreach (var Extrapromo in promoCode.ExtraPromoCode)
+                            {
+                                DataAccess.ExtraPromoCode Extra = new DataAccess.ExtraPromoCode()
+                                {
+                                    PluginCode = Extrapromo.PluginCode,
+                                    PromoID = Extrapromo.PluginID,
+                                    PromoCodeId = entity.ID
+
+                                };
+                                db.ExtraPromoCode.Add(Extra);
+
+                            }
+                        }
                         db.SaveChanges();
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
@@ -232,6 +300,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                                          PluginID = a.PromoID,
                                          StatusID = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == 0 ? 1 : usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == a.MaxNumberOfUses ? 3 : 2,
                                          ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0,
+                                         Deeplink = a.Deeplink,
+
                                      }).ToList();
                 result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
             }
@@ -2050,7 +2120,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         if (UserIdentity.Documents != null)
                         {
-                            foreach (LP.WSC.Micro.DataContact.ExternalApis.Documents Doc in UserIdentity.Documents)
+                            foreach (Documents Doc in UserIdentity.Documents)
                             {
                                 if (oUserIdentity.IdentityImages.FirstOrDefault(x => x.Type == Doc.TypeID) != null)
                                 {
@@ -2107,6 +2177,24 @@ namespace LP.WSC.Micro.ExternalApisV2
 
 
             return Result;
+        }
+
+
+        public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorForSupportTool(string screenName, string operationType, List<@params> Param)
+        {
+            DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorByIdResponseobj = new DeepLinkingGeneratorByIdResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            DeepLinkingGeneratorByIdResponseobj.URL = ExternalApisObj.DeepLinkingGeneratorForSupportTool(screenName, operationType, Param, out responseCode);
+            if (responseCode == 0)
+            {
+                DeepLinkingGeneratorByIdResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                DeepLinkingGeneratorByIdResponseobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return DeepLinkingGeneratorByIdResponseobj;
         }
     }
 }

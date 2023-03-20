@@ -6,6 +6,7 @@ using LP.WSC.Micro.DataContract.GetCurrentBalance;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.GetCurrentBalance.API
 {
@@ -29,6 +30,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         /// <returns></returns>
         public CurrentBalanceResponse GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
         {
+
+            string brand = HttpClientContext.Get("Virgin-Brand");
             LP.WSC.Core.POPlanServices.PromotionBenefit _evaluatePromotionOneOff = new LP.WSC.Core.POPlanServices.PromotionBenefit();
             responseCode = 0;
             CurrentBalanceResponse result = new CurrentBalanceResponse();
@@ -83,7 +86,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         if (getAccountCountersResult == 0)
                         {
                             Counter aggWalletCounter ;
-                            if (BookedNumbersDetails.ProductCode == "5")
+                            if (brand!=null && brand.ToLower()== "friendi")
                                 aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == FRiENDiaggCounterID.ToString());
                             else
                                 aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
@@ -108,7 +111,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
-                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString()).ExpiryDate;
+                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString())?.ExpiryDate??null;
 
                                 if (ThreSholdDetails != null)
                                 {

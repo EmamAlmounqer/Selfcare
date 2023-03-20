@@ -209,6 +209,8 @@ namespace LP.WSC.Micro.DataContract.Promotion
     public class AvailableEventsPromotionResponse : ReturnResponse
     {
         [DataMember]
+        public int OrderID { get; set; }
+        [DataMember]
         public string Code { get; set; }
         [DataMember]
         public string Type { get; set; }

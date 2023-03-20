@@ -37,10 +37,16 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
         public decimal Price { get; set; }
 
         [DataMember]
+        public decimal Discountprice { get; set; }
+
+        [DataMember]
         public int VanityID { get; set; }
 
         [DataMember]
         public string Vanity_Name { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
         #endregion Public Properties
     }
@@ -80,6 +86,9 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
         public decimal Price { get; set; }
 
         [DataMember]
+        public decimal Discountprice { get; set; }
+
+        [DataMember]
         public int SubscriptionID { get; set; }
 
         [DataMember]
@@ -97,8 +106,22 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
         [DataMember]
         public string ChargingType { get; set; }
 
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
         #endregion Public Properties
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+        [DataMember] public string PromoDTO { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public int ExtendedValidity { get; set; }
 
     }
 }
