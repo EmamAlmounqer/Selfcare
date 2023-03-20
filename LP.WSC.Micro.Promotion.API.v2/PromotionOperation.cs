@@ -498,7 +498,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 NegativeAction = Event.NegativeAction,
                 PositiveExtras = PositiveParams,
                 NegativeExtras = NegativeParams,
-                OrderID = Event.OrderId
+                OrderID = Event.OrderId??0
             };
             Response.Add(AvEvents);
         }
@@ -778,7 +778,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
                 request.MSISDN = MSISDN;
                 request.fromDate = toDateNobill.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                request.toDate = toDateNobill;
+                request.toDate = toDateNobill.AddHours(1);
                 List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
                 foreach (NobilAccountHistory.UserAccountHistory item in finalData)
                 {
@@ -807,6 +807,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         reward.Type = "AutoTopUp";
 
                         totalAmount += Convert.ToDouble(promo.amount);
+                        Response.Rewards.Add(reward);
+                    }
+                    else if (promo.adjustment_reason == "Counter added")
+                    {
+                        reward.Amount = 1;//Convert.ToDouble(promo.amount);
+                        reward.Datetime = promo.timestamp.ToWSCFormat();
+                        reward.Percentage = 0;
+                        reward.Type = "Airtime";
+                        reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(1).ToWSCFormat();
+
+                        totalAmount += Convert.ToDouble(1);
                         Response.Rewards.Add(reward);
                     }
                     else if (promo.adjustment_reason == adjustmenttypeForTopUp)
