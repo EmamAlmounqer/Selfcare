@@ -2487,8 +2487,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PoPromoList.Add(PoPromo);
                                 }
                             }
-                               
-                            if(BTLPromotion != null && BTLPromotion.Count > 0)
+
+                            if (BTLPromotion != null && BTLPromotion.Count > 0)
                             {
                                 foreach (var BTLpromo in BTLPromotion)
                                 {
@@ -2669,14 +2669,14 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         nextrenewaldetails = client.GetNextRenewalDetails(MSISDN, 0, out resultCode);
                     },
-                    //() =>
-                    //{
-                    //    packagePriceTables = client.GetAllPackagePriceListByCustomer(1, true, MSISDN, out resultCode);
-                    //},
-                    //() =>
-                    //{
-                    //    FullPredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = 1, ChannelID = 4, Filters = null, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
-                    //},
+                    () =>
+                    {
+                        packagePriceTables = client.GetAllPackagePriceListByCustomer(1, true, MSISDN, out resultCode);
+                    },
+                    () =>
+                    {
+                        FullPredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = 1, ChannelID = 4, Filters = null, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
+                    },
                     () =>
                     {
                         CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
@@ -2903,97 +2903,63 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
 
-                            //var lstPredefinedPlanService = FullPredefinedPlanService.Where(x => x.ServiceList.Any(e => e.Id == Services.ID) && x.PlanPrice.Promotions.Any(e => e.FreePlan.PromotionClass == "Repurchase_Bonus"));
+                            var lstPredefinedPlanService = FullPredefinedPlanService.Where(x => x.ServiceList.Any(e => e.Id == Services.ID) && x.PlanPrice.Promotions.Any(e => e.FreePlan.PromotionClass == "Repurchase_Bonus"));
                             ////var lstServiceList = FullPredefinedPlanService.SelectMany(x => x.ServiceList.Where(x => x.Id == Service.Id));
                             ////lstServiceList = lstServiceList.Where(x => x.Id == Service.Id);
                             var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
-                            //RepurchaseBonus oRepurchaseBonus = new RepurchaseBonus();
-                            //oRepurchaseBonus.Details = new List<RepurchaseBonusDetails>();
-                            //bool isMixPlan = false;
-                            //foreach (PredefinedPlan plan in lstPredefinedPlanService)
-                            //{
-                            //    foreach (PromotionBenefit oService in plan.PlanPrice.Promotions)
-                            //    {
-                            //        if (oService.FreePlan.PromotionClass == "Repurchase_Bonus")
-                            //        {
-                            //            RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
-                            //            oRepurchaseBonusDetails.Type = "RepurchaseBonus";
-                            //            oRepurchaseBonusDetails.Value = oService.FreePlan.Value;
-                            //            oRepurchaseBonusDetails.Unit = oService.FreePlan.Unit;
-                            //            oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
-                            //            oRepurchaseBonus.PromotionEndDate = Service.FreePlanSubscription != null ? Service.FreePlanSubscription.PromotionExpiryDate.ToWSCFormat() : string.Empty;
-                            //            isMixPlan = true;
-                            //        }
-                            //    }
-                            //}
-                            //Services.RepurchaseBonus = oRepurchaseBonus;
+                            RepurchaseBonus oRepurchaseBonus = new RepurchaseBonus();
+                            oRepurchaseBonus.Details = new List<RepurchaseBonusDetails>();
+                            bool isMixPlan = false;
+                            foreach (PredefinedPlan plan in lstPredefinedPlanService)
+                            {
+                                foreach (PromotionBenefit oService in plan.PlanPrice.Promotions)
+                                {
+                                    if (oService.FreePlan.PromotionClass == "Repurchase_Bonus")
+                                    {
+                                        RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
+                                        oRepurchaseBonusDetails.Type = "RepurchaseBonus";
+                                        oRepurchaseBonusDetails.Value = oService.FreePlan.Value;
+                                        oRepurchaseBonusDetails.Unit = oService.FreePlan.Unit;
+                                        oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
+                                        isMixPlan = true;
+                                        oRepurchaseBonus.PromotionEndDate = Convert.ToDateTime(oService.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat();
+                                    }
+                                }
+                            }
+                            Services.RepurchaseBonus = oRepurchaseBonus;
 
-                            //foreach (var item in mappingList)
-                            //{
-                            //    if (Services.PromotionClass == item[0])
-                            //    {
-                            //        RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
-                            //        oRepurchaseBonusDetails.Type = Services.Type;
-                            //        oRepurchaseBonusDetails.Value = Service.InitialBalance;
-                            //        oRepurchaseBonusDetails.Unit = UnitMaping(Service.MeasurementUnit);
-                            //        oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
-                            //        oRepurchaseBonus.PromotionEndDate = Service.FreePlanSubscription != null ? Service.FreePlanSubscription.PromotionExpiryDate.ToWSCFormat() : string.Empty;
-                            //        isMixPlan = true;
-                            //    }
-                            //}
 
-                            //if (FullPredefinedPlanService.Where(x => x.Id == Services.ID) != null && FullPredefinedPlanService.Where(x => x.Id == Services.ID).Count() > 0)
-                            //{
-                            //    if (freePlanService != null)
-                            //    {
-                            //        RepurchaseBonus oRepurchaseBonus = new RepurchaseBonus();
-                            //        oRepurchaseBonus.Details = new List<RepurchaseBonusDetails>();
-                            //        foreach (var _freePlanService in freePlanService)
-                            //        {
-                            //            if (_freePlanService != null)
-                            //            {
-                            //                RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
-                            //                oRepurchaseBonusDetails.Type = _freePlanService.Type;
-                            //                oRepurchaseBonusDetails.Value = Service.InitialBalance;
-                            //                oRepurchaseBonusDetails.Unit = UnitMaping(Service.MeasurementUnit);
-                            //                oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
-                            //            }
-                            //        }
-                            //        oRepurchaseBonus.PromotionEndDate = Service.FreePlanSubscription != null ? Service.FreePlanSubscription.PromotionExpiryDate.ToWSCFormat() : string.Empty;
-                            //        Services.RepurchaseBonus = oRepurchaseBonus;
-                            //    }
-                            //}
-                            //if (!isMixPlan)
-                            //{
-                            //    PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(Services.ID));
-                            //    if (freePlan != null)
-                            //    {
-                            //        List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
+                            if (!isMixPlan)
+                            {
+                                PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(Services.ID));
+                                if (freePlan != null)
+                                {
+                                    List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
 
-                            //        if (freePlanService != null)
-                            //        {
-                            //            foreach (var _freePlanService in freePlanService)
-                            //            {
-                            //                if (_freePlanService != null)
-                            //                {
-                            //                    foreach (var item in mappingList)
-                            //                    {
-                            //                        if (_freePlanService.PromotionClass == item[0])
-                            //                        {
-                            //                            RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
-                            //                            oRepurchaseBonusDetails.Type = _freePlanService.Type;
-                            //                            oRepurchaseBonusDetails.Value = Service.InitialBalance;
-                            //                            oRepurchaseBonusDetails.Unit = UnitMaping(Service.MeasurementUnit);
-                            //                            oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
-                            //                        }
-                            //                    }
-                            //                }
-                            //            }
-                            //            oRepurchaseBonus.PromotionEndDate = Service.FreePlanSubscription != null ? Service.FreePlanSubscription.PromotionExpiryDate.ToWSCFormat() : string.Empty;
-                            //            Services.RepurchaseBonus = oRepurchaseBonus;
-                            //        }
-                            //    }
-                            //}
+                                    if (freePlanService != null)
+                                    {
+                                        foreach (var _freePlanService in freePlanService)
+                                        {
+                                            if (_freePlanService != null)
+                                            {
+                                                foreach (var item in mappingList)
+                                                {
+                                                    if (_freePlanService.PromotionClass == item[0])
+                                                    {
+                                                        RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
+                                                        oRepurchaseBonusDetails.Type = _freePlanService.Type;
+                                                        oRepurchaseBonusDetails.Value = _freePlanService.Value;
+                                                        oRepurchaseBonusDetails.Unit = _freePlanService.Unit;
+                                                        oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
+                                                        oRepurchaseBonus.PromotionEndDate = Convert.ToDateTime(freePlan.Promotions.FirstOrDefault(x => x.FreeServiceId == _freePlanService.ID).ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat();
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        Services.RepurchaseBonus = oRepurchaseBonus;
+                                    }
+                                }
+                            }
                             if (Service.FreePlan != null)
                             {
                                 Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? null;
@@ -3007,11 +2973,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Services.ChargingType = item[1];
                                     }
                                 }
-                                //if (Services.PromotionClass == Reward_PromotionClass)
-                                //{
-                                //    promotionClass = Reward_PromotionClass;
-                                //    Services.ChargingType = Reward_ChargingType;
-                                //}
                             }
                             if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
                             {

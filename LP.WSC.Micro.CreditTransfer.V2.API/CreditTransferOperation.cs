@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
                 {
                     int clientResult = client.GetDenominations(senderMSISDN, out products);
-                    if (clientResult == 0 && products != null)
+                    if (clientResult != 0 && products == null)
                     {
                         HttpClientContext.Add("ResponseCode", "Failed");
                         //predefined error codes
@@ -603,24 +603,21 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                     return results;
                 }
-                Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && verficationTbl.Code == TestEnviromentRegisterationOTP))
+                if (!(AllowTestEnviromentRegisterationOTP == true && OTP == TestEnviromentRegisterationOTP))
                 {
-                    if (!(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                    Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                    if (verficationTbl == null)
                     {
                         results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return results;
                     }
-
+                    else
+                    {
+                        verficationTbl.Status = 0;
+                        db.SaveChanges();
+                    }
                 }
-                else
-                {
 
-                    verficationTbl.Status = 0;
-                    db.SaveChanges();
-
-
-                }
 
 
                 if (!senderMSISDN.StartsWith(COUNTRY_CODE))
