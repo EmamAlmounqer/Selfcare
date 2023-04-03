@@ -683,7 +683,15 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal Value { set; get; }
         [DataMember]
+        public int ValidityInDays { set; get; }
+        [DataMember]
         public string Unit { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string TimeSegment { set; get; }  
+        [DataMember]
+        public int ID { set; get; }
     }
 
 

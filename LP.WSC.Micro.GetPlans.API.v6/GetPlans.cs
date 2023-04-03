@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
         private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
         private string SRE_PromotionClass = ConfigurationManager.AppSettings["SRE_PromotionClass"];
+        private string RepurchaseBonusChargingType = ConfigurationManager.AppSettings["RepurchaseBonusChargingType"];
+        private string RepurchaseBonusPromotionClass = ConfigurationManager.AppSettings["RepurchaseBonusPromotionClass"];
         private string Reward_ChargingType = ConfigurationManager.AppSettings["Reward.ChargingType"];
         private string Reward_PromotionClass = ConfigurationManager.AppSettings["Reward.PromotionClass"];
 
@@ -950,8 +952,10 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (EnableNewPoService)
                     {
-                        //planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
-                        planPrice = client.GetLastSubscriptionPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
+                        if (IsKuwait)
+                            planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
+                        else
+                            planPrice = client.GetLastSubscriptionPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
                     }
                     else
                     {
@@ -2910,19 +2914,26 @@ namespace LP.WSC.Micro.GetPlans.API
                             RepurchaseBonus oRepurchaseBonus = new RepurchaseBonus();
                             oRepurchaseBonus.Details = new List<RepurchaseBonusDetails>();
                             bool isMixPlan = false;
+
+
                             foreach (PredefinedPlan plan in lstPredefinedPlanService)
                             {
                                 foreach (PromotionBenefit oService in plan.PlanPrice.Promotions)
                                 {
-                                    if (oService.FreePlan.PromotionClass == "Repurchase_Bonus")
+                                    if (oService.FreePlan.PromotionClass == RepurchaseBonusPromotionClass)
                                     {
                                         RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
-                                        oRepurchaseBonusDetails.Type = "RepurchaseBonus";
+                                        int RepurchaseBounsinDay = Convert.ToInt32(oService.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "ActivePlanSinceDays")?.Value);
+                                        oRepurchaseBonusDetails.Type = oService.FreePlan.Type;
+                                        oRepurchaseBonusDetails.ValidityInDays = RepurchaseBounsinDay;
+                                        oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
+                                        oRepurchaseBonusDetails.ID = oService.FreePlan.ID;
+                                        oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
                                         oRepurchaseBonusDetails.Value = oService.FreePlan.Value;
                                         oRepurchaseBonusDetails.Unit = oService.FreePlan.Unit;
                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
                                         isMixPlan = true;
-                                        oRepurchaseBonus.PromotionEndDate = Convert.ToDateTime(oService.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat();
+                                        oRepurchaseBonus.PromotionEndDate = Service.CreationDate.AddDays(RepurchaseBounsinDay).ToWSCFormat();
                                     }
                                 }
                             }
@@ -2947,11 +2958,16 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     if (_freePlanService.PromotionClass == item[0])
                                                     {
                                                         RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
+                                                        int RepurchaseBounsinDay = Convert.ToInt32(freePlan.Promotions.FirstOrDefault(x => x.FreeServiceId == _freePlanService.ID).ExtraPromotionDetails.FirstOrDefault(x => x.Type == "ActivePlanSinceDays")?.Value);
                                                         oRepurchaseBonusDetails.Type = _freePlanService.Type;
+                                                        oRepurchaseBonusDetails.ValidityInDays = RepurchaseBounsinDay;
+                                                        oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
+                                                        oRepurchaseBonusDetails.ID = _freePlanService.ID;
+                                                        oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
                                                         oRepurchaseBonusDetails.Value = _freePlanService.Value;
                                                         oRepurchaseBonusDetails.Unit = _freePlanService.Unit;
                                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
-                                                        oRepurchaseBonus.PromotionEndDate = Convert.ToDateTime(freePlan.Promotions.FirstOrDefault(x => x.FreeServiceId == _freePlanService.ID).ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat();
+                                                        oRepurchaseBonus.PromotionEndDate = Service.CreationDate.AddDays(RepurchaseBounsinDay).ToWSCFormat();
                                                     }
                                                 }
                                             }

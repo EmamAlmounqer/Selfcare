@@ -207,3 +207,4 @@ FakesAssemblies/
 *.opt
 
 /LP.WSC.MiddleWare/LP.WSC.Core/Service References/POPlanServices
+/LP.WSC.Micro.CheckExistingEmail/Service References/SREServices
