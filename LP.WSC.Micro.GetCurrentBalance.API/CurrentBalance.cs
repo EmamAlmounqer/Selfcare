@@ -7,6 +7,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.SessionsManagement;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.GetCurrentBalance.API
 {
@@ -80,6 +81,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         {
 
                             _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
+                            string a =JsonConvert.SerializeObject(_evaluatePromotionOneOff);
                         };
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
