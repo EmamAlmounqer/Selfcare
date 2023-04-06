@@ -26,7 +26,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public List<SMS_Details> SMS { set; get; }
         [DataMember]
-        public List<Calls_INT_Details> InternationalCalls { set; get; }
+        public List<Calls_INT_Details> InternationalCalls { set; get; }   
+        [DataMember]
+        public List<SMS_INT_Details> InternationalSMS { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -130,6 +132,39 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     [Serializable]
     [DataContract]
     public class SMS_Details
+    {
+        //[DataMember]
+        //public string Name { get; set; }
+        //[DataMember]
+        //public string Type { get; set; }
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public string Timestamp { get; set; }
+        [DataMember]
+        public string Destination { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public string TrafficRecordType { get; set; }
+        [DataMember]
+        public string SourceChannel { get; set; }
+        [DataMember]
+        public double Duration { get; set; }
+
+
+    }
+   
+    
+    [Serializable]
+    [DataContract]
+    public class SMS_INT_Details
     {
         //[DataMember]
         //public string Name { get; set; }
