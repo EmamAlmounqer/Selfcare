@@ -83,10 +83,6 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                     }
 
-
-
-
-
                     if (details == null)
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

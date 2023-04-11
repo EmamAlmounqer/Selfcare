@@ -43,6 +43,9 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal NumberPrice { set; get; }
 
         [DataMember]
+        public decimal NumberDiscountedPrice { set; get; }
+
+        [DataMember]
         public decimal Allowance { set; get; }
 
         [DataMember]

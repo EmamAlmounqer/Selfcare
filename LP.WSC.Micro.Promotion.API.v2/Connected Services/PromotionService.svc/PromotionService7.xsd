@@ -65,15 +65,18 @@
       <xs:element minOccurs="0" name="AlreadyStarted" type="xs:boolean" />
       <xs:element minOccurs="0" name="AlreadyUsed" type="xs:boolean" />
       <xs:element minOccurs="0" name="Commitment" type="xs:int" />
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
       <xs:element minOccurs="0" name="ExtensionPeriodInDays" type="xs:int" />
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsMetrics" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
       <xs:element minOccurs="0" name="PromotionClass" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SelectedPackages" nillable="true" type="q2:ArrayOfArrayOfint" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:long" />
@@ -86,7 +89,7 @@
   <xs:complexType name="RenewablePackage">
     <xs:sequence>
       <xs:element minOccurs="0" name="RemaningfRenewals" type="xs:int" />
-      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q2:ArrayOfint" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q3:ArrayOfint" />
       <xs:element minOccurs="0" name="TotalRenewals" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -140,6 +143,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+      <xs:element minOccurs="0" name="PromotionExpiryDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingDays" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="RemaningCycles" nillable="true" type="xs:int" />

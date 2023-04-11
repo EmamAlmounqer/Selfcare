@@ -70,6 +70,7 @@
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsMetrics" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
       <xs:element minOccurs="0" name="PromotionClass" nillable="true" type="xs:string" />
@@ -140,6 +141,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+      <xs:element minOccurs="0" name="PromotionExpiryDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingDays" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="RemaningCycles" nillable="true" type="xs:int" />

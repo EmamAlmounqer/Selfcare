@@ -12,14 +12,17 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class AvailableEventParams
+    public partial class AvailableEventsLookUps_Preprod
     {
         public int ID { get; set; }
-        public int AvailableEventID { get; set; }
-        public string ParamKey { get; set; }
-        public string ParamValue { get; set; }
-        public bool IsPositiveAction { get; set; }
-    
-        public virtual AvailableEventsLookUps AvailableEventsLookUps { get; set; }
+        public int promoId { get; set; }
+        public string plugincode { get; set; }
+        public string Type { get; set; }
+        public string EventName { get; set; }
+        public string MediaType { get; set; }
+        public Nullable<int> OrderId { get; set; }
+        public string PositiveAction { get; set; }
+        public string NegativeAction { get; set; }
+        public string PromoNature { get; set; }
     }
 }

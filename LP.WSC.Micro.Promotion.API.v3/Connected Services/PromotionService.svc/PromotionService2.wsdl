@@ -90,6 +90,15 @@
   <wsdl:message name="IPromotionService_GetCustomerPromotions_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q9:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPromotionService_GetCustomerPendingPromotions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerPendingPromotions" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetCustomerPendingPromotions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerPendingPromotionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPromotionService_GetCustomerPendingPromotions_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q10:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPromotionService">
     <wsdl:operation name="EvaluatePromotion">
       <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/EvaluatePromotion" message="tns:IPromotionService_EvaluatePromotion_InputMessage" />
@@ -135,6 +144,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPromotions" message="tns:IPromotionService_GetCustomerPromotions_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPromotionsResponse" message="tns:IPromotionService_GetCustomerPromotions_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPromotionsResultCodeFault" name="ResultCodeFault" message="tns:IPromotionService_GetCustomerPromotions_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerPendingPromotions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotions" message="tns:IPromotionService_GetCustomerPendingPromotions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotionsResponse" message="tns:IPromotionService_GetCustomerPendingPromotions_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotionsResultCodeFault" name="ResultCodeFault" message="tns:IPromotionService_GetCustomerPendingPromotions_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IPromotionService" type="tns:IPromotionService">
@@ -237,6 +251,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerPromotions">
       <soap:operation soapAction="http://tempuri.org/IPromotionService/GetCustomerPromotions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerPendingPromotions">
+      <soap:operation soapAction="http://tempuri.org/IPromotionService/GetCustomerPendingPromotions" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

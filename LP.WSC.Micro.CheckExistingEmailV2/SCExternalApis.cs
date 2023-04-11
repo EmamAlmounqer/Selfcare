@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, DateTime? fromExpiryDate, DateTime? toExpiryDate, string code = "", int pageSize = 0, int pageIndex = 0, string sortBy = "", bool getActualNumberOfUses = true)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "plugins", plugins }, { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex }, { "toExpiryDate", toExpiryDate }, { "fromExpiryDate", fromExpiryDate }, { "getActualNumberOfUses", getActualNumberOfUses } };
+            var param = new Dictionary<string, object> { /*{ "plugins", plugins },*/ { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex }, { "toExpiryDate", toExpiryDate }, { "fromExpiryDate", fromExpiryDate }, { "getActualNumberOfUses", getActualNumberOfUses } };
             SearchPromoCodesResponse returnParam = new SearchPromoCodesResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -205,12 +205,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
-      
-        
-        
-        
-        
-        
         /// <summary>
         /// if the email already registered
         /// </summary>

@@ -27,6 +27,7 @@ namespace LP.WSC.Core.General
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -73,6 +74,7 @@ namespace LP.WSC.Core.General
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -117,6 +119,7 @@ namespace LP.WSC.Core.General
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -194,6 +197,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
 
@@ -238,6 +242,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -299,6 +304,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -339,6 +345,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -378,6 +385,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -423,6 +431,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -464,6 +473,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -505,6 +515,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
 
@@ -549,6 +560,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -587,6 +599,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -625,6 +638,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -668,6 +682,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -706,6 +721,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -749,6 +765,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -789,6 +806,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -828,6 +846,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -866,6 +885,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -905,6 +925,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -943,6 +964,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -991,6 +1013,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1025,6 +1048,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1059,6 +1083,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1098,6 +1123,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1139,6 +1165,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1173,6 +1200,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1210,6 +1238,8 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                         Brand = HttpClientContext.Get("Brand");
                 }
+
+                if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -1236,7 +1266,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs(List<string> orderIDs)
         {
             List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
-           
+
             string Brand = null;
             if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
                 Brand = HttpClientContext.Get("Virgin-Brand");
@@ -1245,6 +1275,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
 
@@ -1273,7 +1304,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string OrderID)
         {
-            
+
             string Brand = null;
             if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
                 Brand = HttpClientContext.Get("Virgin-Brand");
@@ -1282,6 +1313,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             LP.WSC.Core.wsPaymentGateWay.PaymentTransaction paymenttransactions = new LP.WSC.Core.wsPaymentGateWay.PaymentTransaction();
             try
             {
@@ -1318,6 +1350,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1429,11 +1462,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         #region ApplePay
         public PaymentClientResponse RegisterWithPayment(RegisterPaymentRequest request)
         {
+
             string Brand = null;
-            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
-                Brand = HttpClientContext.Get("Brand");
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
             else
-                Brand = "Virgin";
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1463,11 +1501,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public PaymentClientResponse RegisterWithVerification(RegisterPaymentRequest request)
         {
+
             string Brand = null;
-            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
-                Brand = HttpClientContext.Get("Brand");
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
             else
-                Brand = "Virgin";
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1505,6 +1548,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
                     Brand = HttpClientContext.Get("Brand");
             }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1542,11 +1586,16 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         #region DebitCard
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items)
         {
+
             string Brand = null;
-            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
-                Brand = HttpClientContext.Get("Brand");
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
             else
-                Brand = "Virgin";
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())
@@ -1581,11 +1630,17 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
 
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string OrderId, string status)
         {
+
             string Brand = null;
-            if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
-                Brand = HttpClientContext.Get("Brand");
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
             else
-                Brand = "Virgin";
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
             try
             {
                 using (var client = new PaymentAPIsClient())

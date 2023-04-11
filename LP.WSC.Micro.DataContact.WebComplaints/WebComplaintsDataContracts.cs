@@ -39,6 +39,21 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         [DataMember]
         public string Category { set; get; }
 
+        [DataMember]
+        public List<Method> Method { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Method
+    {
+        [DataMember]
+        public string Id { set; get; }
+        [DataMember]
+        public string Category { set; get; }
+
 
     }
 

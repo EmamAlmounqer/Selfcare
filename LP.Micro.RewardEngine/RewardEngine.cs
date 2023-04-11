@@ -625,7 +625,7 @@ namespace LP.Micro.RewardEngine
                         }
                     }
 
-                  
+
 
 
                 }
