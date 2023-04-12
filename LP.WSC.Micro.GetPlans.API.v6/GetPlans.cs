@@ -2929,7 +2929,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                         oRepurchaseBonusDetails.ID = oService.FreePlan.ID;
                                         oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
-                                        oRepurchaseBonusDetails.Value = oService.FreePlan.Value;
+                                        oRepurchaseBonusDetails.Value = oRepurchaseBonusDetails.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(oService.FreePlan.Value) / 100 : oService.FreePlan.Value;
                                         oRepurchaseBonusDetails.Unit = oService.FreePlan.Unit;
                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
                                         isMixPlan = true;
@@ -2964,7 +2964,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                                         oRepurchaseBonusDetails.ID = _freePlanService.ID;
                                                         oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
-                                                        oRepurchaseBonusDetails.Value = _freePlanService.Value;
+                                                        oRepurchaseBonusDetails.Value = oRepurchaseBonusDetails.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(_freePlanService.Value) / 100 : _freePlanService.Value;
                                                         oRepurchaseBonusDetails.Unit = _freePlanService.Unit;
                                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
                                                         oRepurchaseBonus.PromotionEndDate = Service.CreationDate.AddDays(RepurchaseBounsinDay).ToWSCFormat();

@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.AdvanceCredit.API
             int nRegId = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                nRegId = Convert.ToInt32(ClientContext.Instance["Regid"].Trim());
+                nRegId = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
             }
             else
             {
