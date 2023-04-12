@@ -179,6 +179,12 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public decimal TotalAmountVatExcluded { set; get; }
         [DataMember]
+        public decimal TotalOriginalAmountVatIncluded { set; get; }
+        [DataMember]
+        public decimal TotalOriginalAmountVatExcluded { set; get; }
+        [DataMember]
+        public decimal TotalDiscountAmount { set; get; }
+        [DataMember]
         public decimal VATAmount { set; get; }
         [DataMember]
         public List<SubscriptionType> Promotions { set; get; }

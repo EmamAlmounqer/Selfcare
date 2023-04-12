@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                     //plan Price Detaile 
                     decimal planCost = 0;
+                    decimal planCostwithDisc = 0;
                     ResultCode priceResultCode;
                     List<int> ListIDs = new List<int>();
                     CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == FatherRegidInt);
@@ -52,10 +53,13 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
                             {
                                 planCost = 0;
+                                planCostwithDisc = 0;
                                 foreach (var Simplan in details)
                                 {
                                     Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                     planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
+                                    planCostwithDisc= (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
+
                                 }
                             }
                             else
@@ -69,10 +73,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         if (priceResultCode.ErrorCode == "000")
                                         {
                                             planCost = (decimal)planprice.NetCostVATExc;
+                                            planCostwithDisc = (decimal)planprice.TotalCost;
                                             foreach (var Simplan in details)
                                             {
                                                 planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                                 Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
+                                                planCostwithDisc= (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
                                             }
 
                                         }
@@ -90,8 +96,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     decimal TotalExtrasPrice = 0;
                     decimal TotalnumberPrice = 0;
+                    decimal TotalnumberPriceWithoutDisc = 0;
                     CartTotal payment = new CartTotal();
-                    if (details.Any(x => x.Extras!=null) && details.Any(x => x.Extras.Count > 0))
+                    if (details.Any(x => x.Extras != null) && details.Any(x => x.Extras.Count > 0))
                     {
                         List<Extra> LExtra = details.Select(x => x.Extras).FirstOrDefault();
                         if (LExtra.Count > 0)
@@ -102,15 +109,25 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
                     }
+
+                    foreach (FamilySimCard numberPrice in details)
+                    {
+                        TotalnumberPriceWithoutDisc = numberPrice.totalWithoutDisc + TotalnumberPrice;
+                    }
                     decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost + TotalExtrasPrice) * multiplier) / multiplier;
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
+
+                    decimal _totalOriginalAmountVatIncluded = Math.Ceiling(((TotalnumberPriceWithoutDisc) + planCostwithDisc + TotalExtrasPrice) * multiplier) / multiplier;
 
                     Response.Payment = new CartTotal
                     {
                         PaymnetAmount = _paymnetAmount,
                         VatAmount = _vatAmount,
-                        TotalVatIncluded = _totalVatIncluded
+                        TotalVatIncluded = _totalVatIncluded,
+                        TotalOriginalAmountVatIncluded= _totalOriginalAmountVatIncluded,
+                        TotalDiscountAmount= _totalOriginalAmountVatIncluded - _totalVatIncluded
+
                     };
                     Response.SimCards = details;
 

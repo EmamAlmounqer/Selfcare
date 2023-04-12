@@ -1177,15 +1177,15 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (OffersDetails != null)
                                         db.CustomersOffers.Remove(OffersDetails);
                                     var SelectedBtlPromo = BTLPromotiones.Where(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]).ToList();
-                                    if (SelectedBtlPromo != null && SelectedBtlPromo.Count > 0)
-                                    {
-                                        foreach (PromoCode SelectedPromo in SelectedBtlPromo)
-                                        {
-                                            BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedPromo.ID);
-                                            if (BTLPromo != null)
-                                                db.PromoForLater.Remove(BTLPromo);
-                                        }
-                                    }
+                                    //if (SelectedBtlPromo != null && SelectedBtlPromo.Count > 0)
+                                    //{
+                                    //    foreach (PromoCode SelectedPromo in SelectedBtlPromo)
+                                    //    {
+                                    //        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedPromo.ID);
+                                    //        if (BTLPromo != null)
+                                    //            db.PromoForLater.Remove(BTLPromo);
+                                    //    }
+                                    //}
                                     db.SaveChanges();
 
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

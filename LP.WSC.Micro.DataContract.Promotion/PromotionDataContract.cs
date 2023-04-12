@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public bool IsPromotion { set; get; }
 
         [DataMember]
-        public string PromoCode { set; get; }
+        public string Code { set; get; }
 
         [DataMember]
         public string ExpiryDate { set; get; }

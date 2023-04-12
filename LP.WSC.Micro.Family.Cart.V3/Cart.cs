@@ -173,20 +173,32 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.IsMonthlyTopup = true;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
-                        bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                        bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                        bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else if (userAddonDetails != null || Convert.ToBoolean(ConfigurationManager.AppSettings["IsKWT"]))
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails?.Value);
                         bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+
+                        bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = 0;
-                        if (IsEsim) bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
-                        else bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
+                        if (IsEsim)
+                        {
+                            bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.totalWithoutDisc = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                        }
+                        else
+                        {
+                            bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice +  bookedNumber.DevicePrice + 0;
+                        }
+
 
                     }
                     DateTime ModifyBookingExpiryDate = (DateTime)number.BookingExpiryDate;
@@ -377,19 +389,19 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
 
 
-                        if ((ApplayedOffer != null && ApplayedOffer.Count>0)/*|| (BTLPromotion!=null && BTLPromotion.Count>0)*/)
+                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0)/*|| (BTLPromotion!=null && BTLPromotion.Count>0)*/)
                         {
                             Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
                             ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID == bookednumber.ID);
-                            if(ApplayedOffer != null && ApplayedOffer.Count > 0)
+                            if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode==promo.PluginCode);
+                                    OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
 
 
 
-                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode== promo.PluginCode);
+                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == promo.PluginCode);
                                     var PoPromo = new PromotionRequest();
                                     if (Offerdetails != null)
                                     {
@@ -498,7 +510,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                             }
 
-                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null ))
+                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
 
                                                 if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
@@ -510,7 +522,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             {
                                                 result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
-                                            else if (p.FreePlan != null && (!p.FreePlan.IsOptional || ApplayedOffer.FirstOrDefault(x=>x.PromotionId== p.PromotionId)!=null))
+                                            else if (p.FreePlan != null && (!p.FreePlan.IsOptional || ApplayedOffer.FirstOrDefault(x => x.PromotionId == p.PromotionId) != null))
                                             {
                                                 result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
@@ -561,8 +573,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
-                                if (responseResult.ErrorCode == "000" && benefit != null && benefit.PromotionDTO != null)
-                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                                if (responseResult.ErrorCode == "000" && benefit != null && benefit.PromotionDTO != null && !promoCode.PluginCode.ToLower().Contains("warba"))
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                                else if (promoCode.PluginCode.ToLower().Contains("warba") && ApplayedOffer != null && ApplayedOffer.Count > 0 && ApplayedOffer.Any(x => x.PromotionId == benefit.PromotionId && x.PluginCode == benefit.PluginCode))
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
                             }
 
 
@@ -815,14 +829,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
         #endregion
 
 
-        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity,  Booked_Numbers number)
+        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, Booked_Numbers number)
         {
 
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
             WSCEntities db = new WSCEntities();
             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
             _promotionDetails.Add("VanityLevel", vanity.Id.ToString());
-            List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID== number.ID && x.IsReserved==true).ToList();
+            List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == number.ID && x.IsReserved == true).ToList();
             List<CustomersOffers> UserSelectedOffers = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
             List<PromoCode> AvPromoCode = db.PromoCode.Where(x => x.ExpiryDate > DateTime.Now).ToList();
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
@@ -830,7 +844,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 foreach (var promo in UserSelectedPromos)
                 {
                     PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
-                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 && UserSelectedOffers.Any(x=>x.PluginCode== promoDetails.PluginCode && x.PromotionId==promoDetails.PromoID))
+                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 && UserSelectedOffers.Any(x => x.PluginCode == promoDetails.PluginCode && x.PromotionId == promoDetails.PromoID))
                     {
                         promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)

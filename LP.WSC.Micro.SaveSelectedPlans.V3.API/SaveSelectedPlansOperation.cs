@@ -181,8 +181,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = 0;
+                decimal OriginalplanCost = 0;
                 //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
                 planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                OriginalplanCost = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc);
 
                 // we need to add flge to return the price in ksa and not kwat Afer the payment 
 
@@ -190,18 +192,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 if (!Response.NumberDetails.IsNumberPaid)
                 {
                     Response.TotalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.DiscountedPrice==0? Response.NumberDetails.PriceWithoutPlan: Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price: Response.NumberDetails.DiscountedPrice)  ) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
                 }
                 if (!isPlanPaid)
                 {
                     Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(OriginalplanCost * multiplier) / multiplier;
                 }
                 else
                 {
                     Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.DiscountedPrice)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded = Math.Ceiling(((OriginalplanCost + (planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
                 }
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
-
+                Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
                 // fix to return the full Amount After Success Payment for display purposes
                 if (planCost == 0)
                 {
