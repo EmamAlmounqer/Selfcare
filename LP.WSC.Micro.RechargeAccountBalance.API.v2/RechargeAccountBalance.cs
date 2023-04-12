@@ -1210,11 +1210,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <param name="status"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode, out decimal? balance)
         {
             bool result = false;
+            AccountData accountDetails = null;
             responseCode = 1;
             string comment = string.Empty;
+            balance = 0;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1252,8 +1254,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     servicepayment.Status = 1;
                                     servicepayment.IsConfirmed = true;
                                     servicepayment.IsServiceDelivered = true;
+                                    //int Code = CreditManagementAPIs.GetAccountData(servicepayment.MSISDN, out accountDetails);
+                                    //if (Code == CreditManagementAPIs.NobillSuccessCode)
+                                    //{
+                                    //    balance = Convert.ToDecimal(accountDetails.Balance);
+                                    //}
 
-
+                                    balance = GetBalance(servicepayment.MSISDN);
+                                    if (servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "Qucik_Topup");
+                                        HttpClientContext.Add("uniqueDeviceId", servicepayment.MSISDN.ToString());
+                                        HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
+                                        HttpClientContext.Add("Balance", balance.ToString());
+                                    }
 
 
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
@@ -2087,7 +2101,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                         // RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
-                            ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode, out balance);
 
                         //if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
                         //{
@@ -2101,48 +2115,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         }
                         //}
                     }
-                    int Code = CreditManagementAPIs.GetAccountData(servicepayment.MSISDN, out accountDetails);
-                    if (Code == CreditManagementAPIs.NobillSuccessCode)
-                    {
-                        balance = Convert.ToDecimal(accountDetails.Balance);
-                    }
-                    if (servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
-                    {
-                        HttpClientContext.Add("ResponseCode", "Qucik_Topup");
-                        HttpClientContext.Add("uniqueDeviceId", servicepayment.MSISDN.ToString());
-                        HttpClientContext.Add("Amount", servicepayment.Amount.ToString());
-                        HttpClientContext.Add("Balance", balance.ToString());
-                    }
-                    //string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
-                    //string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
-                    //int aggCounterID = int.Parse(AggWalletCounter);
-
-                    //Counter[] counterStrike = null;
-                    //int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(servicepayment.MSISDN, out counterStrike);
-                    //if (getAccountCountersResult == 0)
-                    //{
-                    //    decimal RemainingBalance;
-                    //    decimal BounsWallet;
-                    //    decimal RemainingBalanceValue;
-                    //    var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
-                    //    var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
-
-                    //    if (aggWalletCounter != null)
-                    //    {
-                    //        if (BonusWalletCounter != null && Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]))
-                    //        {
-                    //            RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
-                    //            BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
-                    //            RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
-                    //        }
-                    //        else
-                    //        {
-                    //            RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
-                    //            RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
-                    //            BounsWallet = 0;
-                    //        }
-                    //    }
-                    //}
+                    balance = GetBalance(servicepayment.MSISDN);
                     rechargeAmountWithVAT = servicepayment.Amount;
                 }
 
@@ -3325,5 +3298,40 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return paymentonetimeresults;
         }
 
+
+        public decimal GetBalance(string MSISDN)
+        {
+            string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
+            string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
+            int aggCounterID = int.Parse(AggWalletCounter);
+
+            decimal RemainingBalance;
+            decimal BounsWallet;
+            decimal RemainingBalanceValue = 0;
+            Counter[] counterStrike = null;
+            int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
+            if (getAccountCountersResult == 0)
+            {
+                var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
+                var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+
+                if (aggWalletCounter != null)
+                {
+                    if (BonusWalletCounter != null && Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]))
+                    {
+                        RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                        BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                        RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                    }
+                    else
+                    {
+                        RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                        RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                        BounsWallet = 0;
+                    }
+                }
+            }
+            return RemainingBalanceValue;
+        }
     }
 }

@@ -347,7 +347,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public Extension Extension { set; get; }
-        
+
 
     }
 
@@ -356,12 +356,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class Extension
     {
-       
+
         [DataMember]
         public string ExtensionStartDate { get; set; }
         [DataMember]
         public string ExtensionExpiryDate { get; set; }
-        
+
 
 
     }
@@ -551,9 +551,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool? IsEligible { set; get; }
-        
+
         [DataMember]
-        public string Weight { set; get; }
+        public int? Weight { set; get; }
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
@@ -645,9 +645,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public QuotaInfo QuotaInfo { get; set; }
+         [DataMember]
+        public RepurchaseBonus RepurchaseBonus { get; set; }
 
-        [DataMember]
-        public string PromotionEndDate { set; get; }
 
 
     }
@@ -665,6 +665,36 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public long Limit { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class RepurchaseBonus
+    {
+        [DataMember]
+        public List<RepurchaseBonusDetails> Details { get; set; }
+
+        [DataMember]
+        public string PromotionEndDate { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RepurchaseBonusDetails
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public int ValidityInDays { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string TimeSegment { set; get; }  
+        [DataMember]
+        public int ID { set; get; }
+    }
 
 
     [Serializable]
@@ -701,7 +731,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-        
+
 
     }
     [Serializable]
@@ -934,7 +964,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ServiceStatus { get; set; }
 
-  
+
 
     }
 
@@ -1076,7 +1106,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public long PromoExtendValidity { get; set; }
 
-        
+
 
     }
 

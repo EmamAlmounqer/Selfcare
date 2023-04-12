@@ -1356,7 +1356,7 @@
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="VisibilityRole" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="VoucherType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Weight" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Weight" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
       <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q13:ArrayOfint" />
       <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />

@@ -116,7 +116,7 @@ namespace LP.Micro.RewardEngine
                         {
                             var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                             returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
-                            int duration = Convert.ToInt32(returnParam.PromotionDetails.PromotionDuration);
+                            double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
                             returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
                         }
                         RewardHistory _rewardHistory = new RewardHistory();

@@ -445,27 +445,60 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     responseCode = ResponseCode.UnknownErrorFromNobil;
                                     return promotion;
                                 }
-                                int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
-                                if (!((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime))
-                                {
+                                //int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                                //if (!((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime))
+                                //{
                                     if (UserActivationDateTime > DateTime.ParseExact(ConfigurationManager.AppSettings.Get("MGMDateOfUserActivation"), "yyyy-MM-dd HH:mm:ss,fff", System.Globalization.CultureInfo.InvariantCulture))
                                     {
                                         if (promocode.ExpiryDate > DateTime.Now)
                                         {
-                                            promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
-                                            promotion.Value = "";
-                                            promotion.PromotionCategory = "MGM";
-                                            using (new OperationContextScope(client.InnerChannel))
+                                            try
                                             {
-                                                Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
-                                                var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
-                                                promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
-                                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
+                                                promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                                promotion.Value = "";
+                                                promotion.PromotionCategory = "MGM";
+                                                using (new OperationContextScope(client.InnerChannel))
+                                                {
+                                                    Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                                                    var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
+                                                    promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
+                                                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                                    promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
+                                                }
                                             }
+                                            catch (FaultException<PromotionService.svc.ResultCode> ex)
+                                            {
 
+                                                switch (ex.Detail.ErrorCode)
+                                                {
+                                                    case "150":
+                                                        {
+                                                            responseCode = ResponseCode.TheMGMPromoReachedTheMax;
+                                                            return promotion;
+                                                        }
+                                                    case "152":
+                                                        {
+                                                            responseCode = ResponseCode.RefereeOlderThanReferrer;
+                                                            return promotion;
+                                                        }
+                                                    case "153":
+                                                        {
+                                                            responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
+                                                            return promotion;
+                                                        }
+                                                    case "154":
+                                                        {
+                                                            responseCode = ResponseCode.MustBeActiveFromMonthAgo;
+                                                            return promotion;
+                                                        }
+                                                    case "171":
 
-
+                                                        {
+                                                            responseCode = ResponseCode.Noteligibleredemptionforthisduration;
+                                                            return promotion;
+                                                        }
+                                                }
+                                            }
                                             if (!promotionBenefit.IsApplicable)
                                             {
                                                 responseCode = ResponseCode.TheMGMPromoReachedTheMax;
@@ -492,13 +525,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         responseCode = ResponseCode.TheUserActivationDateBeforeTheAllowedPeriod;
                                         return promotion;
                                     }
-                                }
-                                else
-                                {
+                                //}
+                                //else
+                                //{
 
-                                    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
-                                    return promotion;
-                                }
+                                //    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
+                                //    return promotion;
+                                //}
                             }
                             if (string.IsNullOrWhiteSpace(MSISDN))
                             {

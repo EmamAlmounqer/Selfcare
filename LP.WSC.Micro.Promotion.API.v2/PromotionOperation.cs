@@ -28,6 +28,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string adjustmenttypeForAutoTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForAutoTopUp"];
         private string adjustmenttypeForTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForTopUp"];
         private string Currency = System.Configuration.ConfigurationManager.AppSettings["Currency"];
+        private string AppBonus_Credit = System.Configuration.ConfigurationManager.AppSettings["AppBonus_Credit"].ToString();
+        private string STW_RO1 = System.Configuration.ConfigurationManager.AppSettings["STW_RO1"].ToString();
         private bool AllowedPreprodEvent = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private int MGMExpiryPeriodInMin = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MGMExpiryPeriodInMin"]);
 
@@ -1073,7 +1075,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
                     {
-                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
                     }
                 }
                 // --------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1098,15 +1100,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustment_reason == "Counter added")
+                    else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1))
                     {
-                        reward.Amount = 1;//Convert.ToDouble(promo.amount);
+                        reward.Amount = Convert.ToDouble(promo.additional_info);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0;
-                        reward.Type = "Airtime";
+                        reward.Type = promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
                         reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(1).ToWSCFormat();
 
-                        totalAmount += Convert.ToDouble(1);
+                        totalAmount += Convert.ToDouble(promo.additional_info);
                         Response.Rewards.Add(reward);
                     }
                     else if (promo.adjustment_reason == adjustmenttypeForTopUp)

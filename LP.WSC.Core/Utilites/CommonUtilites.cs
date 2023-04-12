@@ -4817,6 +4817,7 @@ namespace LP.WSC.Core.Utilites
         public const string autoRenew = "autorenew";
         public const string ActivateChangedPlanWithRefund = "activatechangedplanwithrefund";
         public const string EarlyRenew = "earlyrenew";
+        public const string SupportRenew = "supportrenew";
 
 
     }

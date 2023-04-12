@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.Reward.API.V1
                             Unit = result.PromotionDetails.Unit,
                             PromotionDuration = result.PromotionDetails.PromotionDuration,
                             Value = result.PromotionDetails.Value,
-                            Validity = validity.ToWSCFormat(true)
+                            Validity = validity.ToWSCFormat()
                         },
                         Response = (new ValidationMsg())[ResponseCode.Success].Result,
                     };

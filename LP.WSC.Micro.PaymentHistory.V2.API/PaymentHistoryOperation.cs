@@ -155,11 +155,11 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     }
                     else
                     {
-                        ActivationService.GetClient Client = new ActivationService.GetClient();
+                        ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                         try
                         {
-                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                            UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+                            UserActivationDateTime = Client.GetActivationDateByAccountNo(accountNumber) ?? DateTime.MinValue;
+                            //UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
 
 
                         }
@@ -420,7 +420,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                         string GroupingKey = Guid.NewGuid().ToString();
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-
+                        AllowAdd = true;
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                         transaction.CardType = "VISA";
                         transaction.CardNumber = "4111111111111111";
@@ -739,6 +739,13 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                                 }
 
+                            }
+                        }
+                        else if (item.Action.ToLower() == SREPaymentActions.SupportRenew)
+                        {
+                            foreach (Service service in item.Services)
+                            {
+                                AllowAdd = service.ChargingType != eServiceChargingType.PAYG;
                             }
                         }
                         List<LP.WSC.Core.POPlanServices.PaymentHistory> paymentHistory = item.PaymentHistory.Where(p => p.PaidAmount > 0).ToList();
