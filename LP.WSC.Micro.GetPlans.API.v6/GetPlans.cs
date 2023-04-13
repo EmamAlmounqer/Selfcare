@@ -1277,7 +1277,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
                                 subscribedPlan.simType = _simType;
+                                subscribedPlan.PromotionCode = ContentService.PromotionId.ToString() + '_' + ContentService.PluginCode;
                                 subscribedPlan.CanSwitch = ContentService.CanSwitch;
+                                subscribedPlan.IsScheduled = ContentService.IsScheduled;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 CurrentPlan.Add(subscribedPlan);
@@ -1319,13 +1321,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.Commitment = 1;
                                 subscribedPlan.simType = _simType;
                                 subscribedPlan.CanSwitch = ContentService.CanSwitch;
+                                subscribedPlan.IsScheduled = ContentService.IsScheduled;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
-
-
-
-
 
                                 ListOfAvailableServiceThatLeft = ListOfAvailableService;
                                 foreach (Service AvailableService in ListOfAvailableService)
@@ -1359,7 +1358,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             purchasablePlan.ID = AvailableService.Id;
                                             purchasablePlan.simType = _simType;
                                             purchasablePlan.ServiceStatus = "NextRenew";
-
+                                           
                                             SubscriptionContentService.NextRenew.Add(purchasablePlan);
                                             SubscriptionContentService.ServiceType = purchasablePlan.Type;//(int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
                                                                                                           // ListOfAvailableServiceThatLeft.Remove(AvailableService);
@@ -1438,8 +1437,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         ZoneID = PlansService.ZoneId ?? 0,
                                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
                                                         PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode,
-                                                        simType = _simType
-
+                                                        simType = _simType,
+                                                        
 
                                                     });
                                                 }
@@ -2497,12 +2496,25 @@ namespace LP.WSC.Micro.GetPlans.API
                                 foreach (var BTLpromo in BTLPromotion)
                                 {
                                     PromotionRequest poPromo = new PromotionRequest();
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == BTLpromo.PromoCodeID && x.ExpiryDate > DateTime.Now);
+                                    var PromoDetails = BTLList.FirstOrDefault(x => x.ID == BTLpromo.PromoCodeID && x.ExpiryDate > DateTime.Now);
                                     if (PromoDetails != null && !PoPromoList.Any(x => x.PromotionId == PromoDetails.PromoID && x.PluginCode == PromoDetails.PluginCode))
                                     {
                                         poPromo.PromotionId = PromoDetails.PromoID;
                                         poPromo.PluginCode = PromoDetails.PluginCode;
                                         PoPromoList.Add(poPromo);
+                                    }
+                                    if (PromoDetails.ExtraPromoCode != null)
+                                    {
+                                        foreach (var extra in PromoDetails.ExtraPromoCode)
+                                        {
+                                            PromotionRequest ExtrapoPromo = new PromotionRequest();
+                                            if (PromoDetails.ExtraPromoCode.Count() > 0 && !PoPromoList.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
+                                            {
+                                                ExtrapoPromo.PromotionId = extra.PromoID ?? 0;
+                                                ExtrapoPromo.PluginCode = extra.PluginCode;
+                                                PoPromoList.Add(ExtrapoPromo);
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -2929,7 +2941,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                         oRepurchaseBonusDetails.ID = oService.FreePlan.ID;
                                         oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
-                                        oRepurchaseBonusDetails.Value = oService.FreePlan.Value;
+                                        oRepurchaseBonusDetails.Value = oRepurchaseBonusDetails.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(oService.FreePlan.Value) / 100 : oService.FreePlan.Value;
                                         oRepurchaseBonusDetails.Unit = oService.FreePlan.Unit;
                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
                                         isMixPlan = true;
@@ -2964,7 +2976,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                                         oRepurchaseBonusDetails.ID = _freePlanService.ID;
                                                         oRepurchaseBonusDetails.TimeSegment = Service.TimeSegment.ToString();
-                                                        oRepurchaseBonusDetails.Value = _freePlanService.Value;
+                                                        oRepurchaseBonusDetails.Value = oRepurchaseBonusDetails.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(_freePlanService.Value) / 100 : _freePlanService.Value;
                                                         oRepurchaseBonusDetails.Unit = _freePlanService.Unit;
                                                         oRepurchaseBonus.Details.Add(oRepurchaseBonusDetails);
                                                         oRepurchaseBonus.PromotionEndDate = Service.CreationDate.AddDays(RepurchaseBounsinDay).ToWSCFormat();

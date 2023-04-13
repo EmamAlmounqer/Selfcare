@@ -43,10 +43,16 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal NumberPrice { set; get; }
 
         [DataMember]
+        public decimal NumberDiscountedPrice { set; get; }
+
+        [DataMember]
         public decimal Allowance { set; get; }
 
         [DataMember]
         public decimal total { set; get; }
+
+        [DataMember]
+        public decimal totalWithoutDisc { set; get; }
 
         [DataMember]
         public bool IsMonthlyTopup { set; get; }
@@ -312,6 +318,17 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public decimal TotalVatIncluded { set; get; }
+
+
+        [DataMember]
+        public decimal TotalOriginalAmountVatIncluded { set; get; }
+
+       
+
+        [DataMember]
+        public decimal TotalDiscountAmount { set; get; }
+
+       
     }
 
     [Serializable]

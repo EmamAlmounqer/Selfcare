@@ -2748,8 +2748,22 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 }
                 if (UsageDailyDetailsRespon.InternationalSMS.Count != 0)
                 {
-                    //if (Details.SMS.Count() == 0)
-                    //    Details.SMS = UsageDailyDetailsRespon.InternationalSMS.ToArray();
+                    foreach (SMS_INT_Details item in UsageDailyDetailsRespon.InternationalSMS)
+                    {
+                        SMS_Details oLocalSMS = new SMS_Details();
+                        oLocalSMS.Id = item.Id++;
+                        oLocalSMS.Source = item.Source;
+                        oLocalSMS.Cost = item.Cost;
+                        oLocalSMS.Destination = item.Destination;
+                        oLocalSMS.Duration = item.Duration;
+                        oLocalSMS.SourceChannel = item.SourceChannel;
+                        oLocalSMS.Timestamp = item.Timestamp;
+                        oLocalSMS.TrafficRecordType = item.TrafficRecordType;
+                        oLocalSMS.Unit = item.Unit;
+                        oLocalSMS.Value = item.Value;
+                        UsageDailyDetailsRespon.SMS.Add(oLocalSMS);
+                    }
+                    Details.SMS = UsageDailyDetailsRespon.SMS.ToArray();
                 }
                 //else
                 //{

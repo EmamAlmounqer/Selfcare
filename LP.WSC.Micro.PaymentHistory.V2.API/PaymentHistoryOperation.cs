@@ -155,11 +155,11 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     }
                     else
                     {
-                        ActivationService.GetClient Client = new ActivationService.GetClient();
+                        ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                         try
                         {
-                            var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                            UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
+                            UserActivationDateTime = Client.GetActivationDateByAccountNo(accountNumber) ?? DateTime.MinValue;
+                            //UserActivationDateTime = /*ActivationDetails.ActivationDate;*/ new DateTime(ActivationDetails.ActivationDate.Year, ActivationDetails.ActivationDate.Month, ActivationDetails.ActivationDate.Day, ActivationDetails.ActivationDate.Hour, ActivationDetails.ActivationDate.Minute, ActivationDetails.ActivationDate.Second, ActivationDetails.ActivationDate.Kind);
 
 
                         }

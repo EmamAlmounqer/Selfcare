@@ -643,6 +643,10 @@ namespace LP.WSC.Micro.Family.V2
                 userAddOns.ForEach(x => x.BookedNumberId = booked_id);
                 //-------------------ReAssigne Extras ----//
 
+                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
+                if (_promoforlater != null)
+                    _promoforlater.BookedNumberID = booked_id; _promoforlater.RegID = registration.ID;
+
                 db.SaveChanges();
 
 
@@ -728,6 +732,11 @@ namespace LP.WSC.Micro.Family.V2
                     userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = booked_id);
 
                 //---------------------------------------------------------------//
+
+
+                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
+                if (_promoforlater != null)
+                    _promoforlater.BookedNumberID = booked_id; _promoforlater.RegID = registration.ID;
 
                 db.SaveChanges();
             }

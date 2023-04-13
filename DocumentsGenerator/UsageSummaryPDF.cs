@@ -1223,7 +1223,7 @@ namespace DocumentsGenerator
                 float[] SMSSwidth = new float[] { 60f, 475f };
                 SMSSHeadtable.SetWidths(CALLSwidth);
                 AddEmptyHeaderCell(SMSSHeadtable, "", false, false, PdfPCell.ALIGN_CENTER);
-                AddHeaderCell(SMSSHeadtable, "SMS", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(SMSSHeadtable, "SMS (LOCAL & INTERNATIONAL)", true, false, PdfPCell.ALIGN_CENTER);
                 document.Add(SMSSHeadtable);
 
                 PdfPTable SMSstable = new PdfPTable(4);

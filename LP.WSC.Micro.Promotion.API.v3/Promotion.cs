@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                         if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus == 1 && promocode.IsMGM != true)
                         {
                             var CustomerSubscripthioninfo = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                            if (promocode.ExtraPromoCode!= null)
+                            if (promocode.ExtraPromoCode != null)
                             {
 
                                 if (resultCode.ErrorCode == "000" && CustomerSubscripthioninfo != null)
@@ -295,7 +295,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null)
+                            if (planDetails != null && bookednumber.BookingStatus!=1)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
@@ -351,9 +351,20 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                         ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                         _Promo.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                         string PromoID = _promotionBenefit.PromotionDTO.Value;
-                                        string Promo = PromoID.Split(':')[1].Split(',')[0];
+                                        string Promo = "0";
+                                        try
+                                        {
+                                             Promo = PromoID.Split(':')[1].Split(',')[0];
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            Promo = PromoID;
+                                        }
                                         int IntPromo = Convert.ToInt16(Promo);
                                         _Promo.Value = IntPromo;
+                                        _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                        _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
+
                                         promotion.Add(_Promo);
                                     }
                                     else
@@ -364,6 +375,8 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                             ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                             _Promo.Type = _promotionBenefit?.PromotionDTO.Type;
                                             _Promo.Value = _promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                            _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                            _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
                                             promotion.Add(_Promo);
                                         }
                                         else

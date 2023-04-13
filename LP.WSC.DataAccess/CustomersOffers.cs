@@ -19,5 +19,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> PromotionId { get; set; }
         public string GroupName { get; set; }
         public Nullable<int> BookedNumberId { get; set; }
+        public string PluginCode { get; set; }
     }
 }

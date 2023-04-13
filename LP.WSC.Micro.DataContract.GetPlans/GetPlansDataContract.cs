@@ -41,6 +41,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool IsScheduled { get; set; }
         [DataMember]
         public int promotionDuration { get; set; }
+
+
         public SubscribedPlan()
         {
             Region = new Region();

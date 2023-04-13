@@ -460,6 +460,9 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
         private bool IsDoubleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsMetricsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -599,6 +602,19 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
                 if ((this.IsDoubleField.Equals(value) != true)) {
                     this.IsDoubleField = value;
                     this.RaisePropertyChanged("IsDouble");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsMetrics {
+            get {
+                return this.IsMetricsField;
+            }
+            set {
+                if ((this.IsMetricsField.Equals(value) != true)) {
+                    this.IsMetricsField = value;
+                    this.RaisePropertyChanged("IsMetrics");
                 }
             }
         }
@@ -1701,6 +1717,9 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
         private LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDTO PromotionDTOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PromotionExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1835,6 +1854,19 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
                 if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
                     this.PromotionDTOField = value;
                     this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PromotionExpiryDate {
+            get {
+                return this.PromotionExpiryDateField;
+            }
+            set {
+                if ((this.PromotionExpiryDateField.Equals(value) != true)) {
+                    this.PromotionExpiryDateField = value;
+                    this.RaisePropertyChanged("PromotionExpiryDate");
                 }
             }
         }
@@ -2032,6 +2064,13 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetCustomerPromotions", ReplyAction="http://tempuri.org/IPromotionService/GetCustomerPromotionsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[]> GetCustomerPromotionsAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotions", ReplyAction="http://tempuri.org/IPromotionService/GetCustomerPendingPromotionsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.ResultCode), Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotionsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[] GetCustomerPendingPromotions(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetCustomerPendingPromotions", ReplyAction="http://tempuri.org/IPromotionService/GetCustomerPendingPromotionsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[]> GetCustomerPendingPromotionsAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2131,6 +2170,14 @@ namespace LP.WSC.Micro.Promotion.API.v3.PromotionService.svc {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[]> GetCustomerPromotionsAsync(string MSISDN) {
             return base.Channel.GetCustomerPromotionsAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[] GetCustomerPendingPromotions(string MSISDN) {
+            return base.Channel.GetCustomerPendingPromotions(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionDetails[]> GetCustomerPendingPromotionsAsync(string MSISDN) {
+            return base.Channel.GetCustomerPendingPromotionsAsync(MSISDN);
         }
     }
 }

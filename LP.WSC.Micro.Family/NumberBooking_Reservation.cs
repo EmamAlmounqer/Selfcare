@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.Family
 
             db.SaveChanges();
 
-            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1)   );
+            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
             if (chickIfHavePrimaryNumber == false)
             {
                 IRestResponse response = null;
@@ -608,6 +608,15 @@ namespace LP.WSC.Micro.Family
                 List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
                 userAddOns.ForEach(x => x.BookedNumberId = NewNumber.ID);
                 //-------------------ReAssigne Extras ----//
+
+                // Check if there is a promo for later //
+
+                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
+                if (_promoforlater != null)
+                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID; 
+
+
+
 
                 db.SaveChanges();
             }
@@ -684,6 +693,13 @@ namespace LP.WSC.Micro.Family
                     userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = NewNumber.ID);
 
                 //---------------------------------------------------------------//
+
+
+                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
+                if (_promoforlater != null)
+                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID;
+
+
 
                 db.SaveChanges();
 

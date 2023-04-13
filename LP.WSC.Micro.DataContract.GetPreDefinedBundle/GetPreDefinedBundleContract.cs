@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<PreDefinedPlan> Plan { set; get; }
 
-      
+
         //[DataMember]
         //public List<PackagePromotion> Promotions { get; set; }
     }
@@ -129,8 +129,10 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public decimal MonthlyNetCost { get; set; }
         [DataMember]
+        public decimal MonthlyDiscountedPrice { get; set; }
+        [DataMember]
         public string simType { get; set; }
-       
+
 
     }
 
@@ -144,6 +146,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public string PromotionCode { get; set; }
         [DataMember] public bool IsMetrics { get; set; }
         [DataMember] public int ExtendedValidity { get; set; }
+        [DataMember] public int Validity { get; set; }
 
     }
 

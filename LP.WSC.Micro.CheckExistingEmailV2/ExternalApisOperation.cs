@@ -129,6 +129,35 @@ namespace LP.WSC.Micro.ExternalApisV2
                                 });
                                 db.PromoCode.AddRange(insertedList);
                                 db.SaveChanges();
+                                if (p.Deeplink != null && !string.IsNullOrEmpty(p.Deeplink))
+                                {
+                                    //--------------We need to Ad t as ads and Events 
+
+                                    //---------------ADS------------
+                                    int lastId = db.PromotionalAds.OrderByDescending(x => x.ID).FirstOrDefault().ID;
+                                    PromotionalAds WarbaAD = new PromotionalAds();
+                                    WarbaAD.Action = System.Configuration.ConfigurationManager.AppSettings["WarbaADSAction"];
+                                    WarbaAD.PluginCode = p.PluginCode;
+                                    WarbaAD.PromotionId = p.PluginID;
+                                    WarbaAD.StartDate = DateTime.Now;
+                                    WarbaAD.EndDate = p.ExpiryDate;
+                                    WarbaAD.PromoNature = "Warba";
+                                    WarbaAD.ID = lastId + 1;
+                                    db.PromotionalAds.Add(WarbaAD);
+                                    db.SaveChanges();
+                                    //------------Events------------
+                                    AvailableEventsLookUps warbaEvent = new AvailableEventsLookUps();
+                                    warbaEvent.EventName = System.Configuration.ConfigurationManager.AppSettings["WarbaEventName"];
+                                    warbaEvent.plugincode = p.PluginCode;
+                                    warbaEvent.promoId = p.PluginID;
+                                    warbaEvent.Type = "FreePlan";
+                                    warbaEvent.PromoNature = "Warba";
+                                    db.AvailableEventsLookUps.Add(warbaEvent);
+                                    db.SaveChanges();
+
+
+                                }
+                                //db.SaveChanges();
                                 PromoCode SPromo = db.PromoCode.FirstOrDefault(x => x.Code == p.Code && x.PromoID == p.PluginID);
 
                                 if (p.ExtraPromoCode != null)
@@ -301,6 +330,16 @@ namespace LP.WSC.Micro.ExternalApisV2
                                          StatusID = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == 0 ? 1 : usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == a.MaxNumberOfUses ? 3 : 2,
                                          ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0,
                                          Deeplink = a.Deeplink,
+                                         ExtraPromoCode = new List<ExtraPromoCode>()
+                                         {
+                                             new ExtraPromoCode()
+                                             {
+                                                 PluginCode=a.ExtraPromoCode.Select(x=>x.PluginCode).FirstOrDefault(),
+                                                 PluginID=a.ExtraPromoCode.Select(x=>x.PromoID).FirstOrDefault()??0,
+                                             }
+                                         }
+
+
 
                                      }).ToList();
                 result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));

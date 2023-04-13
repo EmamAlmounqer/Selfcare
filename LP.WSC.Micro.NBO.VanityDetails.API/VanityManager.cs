@@ -89,19 +89,28 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                             _promotionDetails.Add("VanityLevel", level.VanityID.ToString());
                             List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId).ToList();
                             List<PromoCode> AvPromoCode = db.PromoCode.Where(x => x.ExpiryDate > DateTime.Now).ToList();
+
                             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
                             {
                                 foreach (var promo in UserSelectedPromos)
                                 {
                                     PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
+
                                     if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                     {
-                                        promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
+                                        try
+                                        {
+                                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
+                                        }
+                                        catch (Exception e)
+                                        {
+
+                                        }
                                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                         {
-                                            if (promotionBenefit.Name == "PercentDiscount")
+                                            if (promotionBenefit.Name == "VanityPercentDiscount")
                                             {
-                                                vanity.Discountprice = vanity.Price- ((vanity.Price/100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                 vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -111,9 +120,9 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                             };
                                             }
-                                            else if (promotionBenefit.Name == "AmountDiscount")
+                                            else if (promotionBenefit.Name == "VanityAmountDiscount")
                                             {
-                                                vanity.Discountprice = vanity.Price -(Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                 vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -125,14 +134,18 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                             }
                                         }
 
-                                        foreach(var extra in promoDetails.ExtraPromoCode)
+                                        foreach (var extra in promoDetails.ExtraPromoCode)
                                         {
-                                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
+                                            try
+                                            {
+                                                promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
+                                            }
+                                            catch (Exception e) { }
                                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                             {
-                                                if (promotionBenefit.PromotionDTO.Type == "PercentDiscount")
+                                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                                 {
-                                                    vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                    vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                     vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -142,9 +155,9 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                             };
                                                 }
-                                                else if (promotionBenefit.PromotionDTO.Type == "AmountDiscount")
+                                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                                 {
-                                                    vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                    vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                     vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -156,16 +169,25 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                             }
                                         }
+
+
                                     }
+
+
+
                                     else
                                     {
+                                        try
+                                        {
+                                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
+                                        }
+                                        catch (Exception e) { };
 
-                                        promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                         {
-                                            if (promotionBenefit.Name == "PercentDiscount")
+                                            if (promotionBenefit.Name == "VanityPercentDiscount")
                                             {
-                                                vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                 vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -175,9 +197,9 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                             };
                                             }
-                                            else if (promotionBenefit.Name == "AmountDiscount")
+                                            else if (promotionBenefit.Name == "VanityAmountDiscount")
                                             {
-                                                vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) ;
+                                                vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                 vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -188,9 +210,11 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                             };
                                             }
                                         }
+
                                     }
                                 }
                             }
+
 
 
                         }

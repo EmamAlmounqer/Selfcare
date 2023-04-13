@@ -531,6 +531,8 @@ namespace LP.WSC.Core.CRMIntegration
         public string FileName { get; set; }
         public int Brand { get; set; }
         public string Email { get; set; }
+        public string RefundMethod { get; set; }
+
 
 
     }
@@ -560,8 +562,19 @@ namespace LP.WSC.Core.CRMIntegration
 
         [JsonProperty("Name")]
         public string Name { get; set; }
+
+        [JsonProperty("RefundMethods")]
+        public List<RefundMethods> RefundMethods { get; set; }
     }
 
+    public class RefundMethods
+    {
+        [JsonProperty("ID")]
+        public int ID { get; set; }
+
+        [JsonProperty("Name")]
+        public string Name { get; set; }
+    }
 
 
 
