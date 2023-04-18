@@ -102,11 +102,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
-                        client.BaseAddress = new Uri(NotificationDataURL);
+                        client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"NotificationData?msisdn={msisdn}&email={email}&Categories={Categories}&Status={status}&IsPopUp=false&pageSize={pageSize}&pageNumber={pageNumber}");
+                        var response = client.GetAsync($"GetMessagesList?msisdn={msisdn}&email={email}&pageSize={pageSize}&pageNumber={pageNumber}");
+                        //var response = client.GetAsync($"GetMessagesList?msisdn={msisdn}&email={email}&Categories={Categories}&Status={status}&IsPopUp=false&pageSize={pageSize}&pageNumber={pageNumber}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -169,7 +170,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"api/NotificationData/GetLatestMessages?msisdn={msisdn}&email={email}&count={count}&status={status}&IsPopUp={isPopUp}&Categories={Categories}");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/GetLatestMessages?msisdn={msisdn}&email={email}&count={count}&status={status}&IsPopUp={isPopUp}&Categories={Categories}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -233,7 +234,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                       
 
-                        var response = client.GetAsync($"NotificationData/GetTotalMessagesByStatus?msisdn={msisdn}&email={email}&status={status}&Categories={Categories}");
+                        var response = client.GetAsync($"/api/v1/NotificationMGM/GetTotalMessagesByStatus?msisdn={msisdn}&email={email}&status={status}&Categories={Categories}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -295,7 +296,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"NotificationData/GetMessageDetails?id={id}&GetDeleted={GetDeleted}");
+                        var response = client.GetAsync($"/api/v1/NotificationMGM/GetMessageDetails?id={id}&GetDeleted={GetDeleted}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -369,7 +370,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
 
 
-                    //var client = new RestClient("http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/api/NotificationData/UpdateMessage?msisdn=966570721293&email=dubai@mailinator.com&id=78&action=Delete&Categories=");
+                    //var client = new RestClient("http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/api/v1/NotificationMGM/UpdateMessage?msisdn=966570721293&email=dubai@mailinator.com&id=78&action=Delete&Categories=");
                     //client.Timeout = -1;
                     //var request = new RestRequest(Method.GET);
                     //request.AddHeader("Content-Type", "application/json");
@@ -433,7 +434,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"api/NotificationData/ChangeEmail?oldEmail={oldEmail}&newEmail={newEmail}&WaitResponse=true");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/ChangeEmail?oldEmail={oldEmail}&newEmail={newEmail}&WaitResponse=true");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -480,7 +481,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"api/NotificationData/ChangeNumber?Oldmsisdn={oldmsisdn}&newmsisdn={newmsisdn}&WaitResponse=true");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/ChangeNumber?Oldmsisdn={oldmsisdn}&newmsisdn={newmsisdn}&WaitResponse=true");
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
                         {
@@ -526,7 +527,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"api/NotificationMGMT/GetUserTags?eventSource={msisdn}");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/GetUserTags?eventSource={msisdn}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
