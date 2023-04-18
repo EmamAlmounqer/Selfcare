@@ -2041,6 +2041,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int CommitmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private double DurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2051,6 +2054,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCVMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsDoubleField;
@@ -2065,10 +2071,16 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsStandAloneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PromotionClassField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionDurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<System.Collections.Generic.List<int>> SelectedPackagesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
@@ -2138,6 +2150,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountAmount {
+            get {
+                return this.DiscountAmountField;
+            }
+            set {
+                if ((this.DiscountAmountField.Equals(value) != true)) {
+                    this.DiscountAmountField = value;
+                    this.RaisePropertyChanged("DiscountAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public double Duration {
             get {
                 return this.DurationField;
@@ -2185,6 +2210,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCVM {
+            get {
+                return this.IsCVMField;
+            }
+            set {
+                if ((this.IsCVMField.Equals(value) != true)) {
+                    this.IsCVMField = value;
+                    this.RaisePropertyChanged("IsCVM");
                 }
             }
         }
@@ -2242,6 +2280,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsStandAlone {
+            get {
+                return this.IsStandAloneField;
+            }
+            set {
+                if ((this.IsStandAloneField.Equals(value) != true)) {
+                    this.IsStandAloneField = value;
+                    this.RaisePropertyChanged("IsStandAlone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string PromotionClass {
             get {
                 return this.PromotionClassField;
@@ -2263,6 +2314,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PromotionDurationField.Equals(value) != true)) {
                     this.PromotionDurationField = value;
                     this.RaisePropertyChanged("PromotionDuration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<System.Collections.Generic.List<int>> SelectedPackages {
+            get {
+                return this.SelectedPackagesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SelectedPackagesField, value) != true)) {
+                    this.SelectedPackagesField = value;
+                    this.RaisePropertyChanged("SelectedPackages");
                 }
             }
         }
