@@ -696,16 +696,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             if (AutoRenew)
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
-                            else
-                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
+                            else// Change requsted by osama to kwt
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code, PostSubscriptionActions= new List<eSubscriptionAction>() { eSubscriptionAction.Pause} }, out result);
                         }
 
                         else
                         {
                             if (AutoRenew)
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
-                            else
-                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Stop, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
+                            else// Change requsted by osama to kwt
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId }, PostSubscriptionActions = new List<eSubscriptionAction>() { eSubscriptionAction.Pause } }, out result);
                         }
 
 

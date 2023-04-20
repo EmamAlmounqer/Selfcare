@@ -1079,7 +1079,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
                 using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
-                                                                                                                                                                                                                                                                                                                                                                  // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
                 // -------------------------------------------Nobill call------------------------------------------------------------ -
                 DateTime toDateNobill = DateTime.Now;
@@ -1092,7 +1092,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
                     {
-                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, amount = Convert.ToDecimal(item.amountField), /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
                     }
                 }
                 // --------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1117,9 +1117,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1))
+                    else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1 || promo.additional_info == "Counter of type AC.STW_RO1_24H added"))
                     {
-                        reward.Amount = Convert.ToDouble(promo.additional_info);
+                        reward.Amount = Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0;
                         reward.Type = promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
