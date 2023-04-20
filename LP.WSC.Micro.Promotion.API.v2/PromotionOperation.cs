@@ -452,7 +452,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         if (Event.PromoNature == "Warba")
                         {
-                            List<PromoCode> promocode = db.PromoCode.ToList();
+                            List<PromoCode> promocode = db.PromoCode.Include("ExtraPromoCode").ToList();
                             List<PromoForLater> promo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true).ToList();
 
                             if (promo != null && promo.Count > 0)
@@ -467,8 +467,25 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         {
                                             LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _Promo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode).PromotionBenefit;
                                             AddEvent(Event, _Promo, Response);
+
+                                            if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                            {
+                                                foreach (var extra in promoDetails.ExtraPromoCode)
+                                                {
+                                                    //Event.plugincode = extra.PluginCode;
+                                                    //Event.promoId= extra.PromoID??0;
+                                                    LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _ExtraPromo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), extra.PromoID ?? 0, extra.PluginCode).PromotionBenefit;
+                                                    AddEvent(Event, _ExtraPromo, Response);
+
+                                                }
+                                            }
+
+                                            ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
                                         }
                                     }
+
+
                                 }
 
                             }
@@ -538,7 +555,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
             if (Promotion != null && Promotion.PromotionDTO != null)
             {
-                if (Promotion.PromotionDTO.Type == "AmountDiscount" || Promotion.PromotionDTO.Type == "PercentDiscount")
+                if (Promotion.PromotionDTO.Type == "AmountDiscount" || Promotion.PromotionDTO.Type == "PercentDiscount" || Promotion.PromotionDTO.Type == "VanityAmountDiscount" || Promotion.PromotionDTO.Type == "VanityPercentDiscount")
                     PromoDTO = "{\"Type\":" + '"' + Promotion.PromotionDTO.Type + '"' + ",\"DiscountAmount\":" + Promotion.PromotionDTO.Value + ",\"ExpiryDate\":" + '"' + Promotion.ExpiryDate.ToWSCFormat() + '"' + "}";
                 else
                     PromoDTO = Promotion.PromotionDTO.Value;

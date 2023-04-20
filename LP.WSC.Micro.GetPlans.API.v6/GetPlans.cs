@@ -1277,11 +1277,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                                 subscribedPlan.Commitment = 1;
                                 subscribedPlan.simType = _simType;
-                                subscribedPlan.PromotionCode = ContentService.PromotionId.ToString() + '_' + ContentService.PluginCode;
+                                subscribedPlan.PromotionCode = ContentService.PromotionId.ToString() + '_'; /*+ ContentService.PluginCode;*/
                                 subscribedPlan.CanSwitch = ContentService.CanSwitch;
                                 subscribedPlan.IsScheduled = ContentService.IsScheduled;
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
+                                subscribedPlan.IsNeedTopUp = ContentService.IsNeedTopup;
+
+
                                 CurrentPlan.Add(subscribedPlan);
 
                             }
@@ -1325,6 +1328,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
                                 subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
+                                subscribedPlan.IsNeedTopUp = ContentService.IsNeedTopup;
 
                                 ListOfAvailableServiceThatLeft = ListOfAvailableService;
                                 foreach (Service AvailableService in ListOfAvailableService)

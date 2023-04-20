@@ -453,7 +453,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             oPromotionDetails = Poclient.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
 
                             var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
-                            if (Offer != null)
+                            if (Offer != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
                             {
                                 FamilyOffer oNewOffer = new FamilyOffer();
                                 oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -477,7 +477,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
                                 Response.Offers.Add(oNewOffer);
                             }
-                            else
+                            else if((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
                             {
                                 FamilyOffer oNewOffer = new FamilyOffer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
@@ -499,26 +499,26 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
 
-                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (ApplayedOffer == null || ApplayedOffer.Count() == 0))
-                                {
+                                //if ( SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (ApplayedOffer == null || ApplayedOffer.Count() == 0))
+                                //{
 
-                                    oNewOffer.IsApplied = true;
+                                //    oNewOffer.IsApplied = true;
 
-                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                //    CustomersOffers AddCustomerOffer = new CustomersOffers();
 
-                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                                    if (bookednumber != null)
-                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
-                                    else
-                                        AddCustomerOffer.BookedNumberId = null;
+                                //    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                //    if (bookednumber != null)
+                                //        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                //    else
+                                //        AddCustomerOffer.BookedNumberId = null;
 
-                                    AddCustomerOffer.RegId = RegID;
-                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
-                                    AddCustomerOffer.GroupName = null;
+                                //    AddCustomerOffer.RegId = RegID;
+                                //    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                //    AddCustomerOffer.GroupName = null;
                                     
-                                    db.CustomersOffers.Add(AddCustomerOffer);
-                                    db.SaveChanges();
-                                }
+                                //    db.CustomersOffers.Add(AddCustomerOffer);
+                                //    db.SaveChanges();
+                                //}
 
 
                                 Response.Offers.Add(oNewOffer);
