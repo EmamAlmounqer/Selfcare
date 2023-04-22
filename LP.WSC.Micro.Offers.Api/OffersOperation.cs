@@ -573,7 +573,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 Response.Offers.Add(oNewOffer);
                             }
-                            else if((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
+                            else if ((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
@@ -645,7 +645,50 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 Response.Offers.Add(oNewOffer);
                             }
+                            if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                            {
+                                foreach (var extraprom in promoDetails.ExtraPromoCode)
+                                {
+                                    oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                    if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
+                                    {
+                                        Offer oNewOffer = new Offer();
+                                        oNewOffer.PromotionId = extraprom.PromoID.ToString() + '_' + extraprom.PluginCode;
 
+
+                                        oNewOffer.Name = extraprom.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
+
+
+                                        oNewOffer.Unit = "";
+                                        oNewOffer.Value = 0;
+                                        oNewOffer.NavigationKey = "";
+                                        oNewOffer.IsApplied = _IsApplied;
+
+                                        oNewOffer.IsEligible = true;
+                                        if (oPromotionDetails != null)
+                                            oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
+                                        oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                        oNewOffer.GroupName = null;
+                                        if (extraprom.PromoID == 29)
+                                        {
+                                            oNewOffer.GroupName = "Group_A";
+                                        }
+                                        else
+                                        {
+                                            oNewOffer.GroupName = null;
+                                        }
+                                        oNewOffer.PromoCode = promoDetails.Code;
+                                        oNewOffer.IsAdvertising = false;
+                                        if (oPromotionDetails != null)
+                                            oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                        else oNewOffer.PromotionDuration = 30;
+
+                                        if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
+                                            oNewOffer.IsApplied = true;
+                                        Response.Offers.Add(oNewOffer);
+                                    }
+                                }
+                            }
 
 
                         }
