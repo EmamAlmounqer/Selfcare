@@ -334,8 +334,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         foreach (var offer in ApplayedOffer)
                                         {
                                             PromotionRequest poPromo = new PromotionRequest();
-
-                                            var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode==offer.PluginCode);
+                                            OfferListOb Offerdetails;
+                                            if (offer.PluginCode != null)
+                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                            else
+                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId );
                                             if (Offerdetails != null)
                                             {
                                                 poPromo.PromotionId = Offerdetails.PromotionId;
@@ -343,7 +346,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                             }
                                             else
                                             {
-                                                var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode== offer.PluginCode);
+                                                var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == offer.PluginCode);
                                                 if (PromoDetails != null)
                                                 {
                                                     poPromo.PromotionId = PromoDetails.PromoID;
@@ -417,7 +420,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         foreach (var offer in ApplayedOffer)
                                         {
                                             PromotionRequest poPromo = new PromotionRequest();
-                                            var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                            OfferListOb Offerdetails;
+                                            if (offer.PluginCode != null)
+                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                            else
+                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                             if (Offerdetails != null)
                                             {
                                                 poPromo.PromotionId = Offerdetails.PromotionId;
@@ -540,7 +547,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     foreach (var offer in ApplayedOffer)
                                     {
                                         PromotionRequest poPromo = new PromotionRequest();
-                                        var OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode && x.PluginCode == offer.PluginCode);
+
+                                        OfferListOb OfferDetails;
+                                        if (offer.PluginCode != null)
+                                            OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                        else
+                                            OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                        //var OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode && x.PluginCode == offer.PluginCode);
                                         if (OfferDetails != null)
                                         {
                                             poPromo.PromotionId = OfferDetails.PromotionId;

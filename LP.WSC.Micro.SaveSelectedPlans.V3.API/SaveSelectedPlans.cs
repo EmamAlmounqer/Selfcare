@@ -504,6 +504,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
                                 result.VATPercentage = VATPercent;//planprice.VATPercentage??;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                                result.MonthlyNetCost = (float)planprice.MonthlyNetCost;
                                 result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                 result.PlanCode = planCode;
                             }
@@ -1491,7 +1492,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 foreach (var promo in UserSelectedPromos)
                 {
                     PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
-                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 && UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
+                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
                     {
                         promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
@@ -1530,14 +1531,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
 
                         promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
-                        if (promotionBenefit != null && promotionBenefit.IsAllowed == true && UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
+                        if (promotionBenefit != null && promotionBenefit.IsAllowed == true /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
                         {
-                            if (promotionBenefit.Name == "PercentDiscount")
+                            if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                             {
                                 return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
-                            else if (promotionBenefit.Name == "AmountDiscount")
+                            else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
                                 return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 

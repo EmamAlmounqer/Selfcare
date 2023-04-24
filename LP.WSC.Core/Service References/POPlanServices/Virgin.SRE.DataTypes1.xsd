@@ -671,6 +671,7 @@
       <xs:element minOccurs="0" name="InitialBalance" type="xs:long" />
       <xs:element minOccurs="0" name="IsBonus" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsNeedTopup" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsScheduled" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />

@@ -42,6 +42,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public int promotionDuration { get; set; }
 
+        [DataMember]
+        public bool IsNeedTopUp { get; set; }
+
 
         public SubscribedPlan()
         {

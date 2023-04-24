@@ -96,6 +96,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     decimal TotalExtrasPrice = 0;
                     decimal TotalnumberPrice = 0;
+                     decimal TotalnumberPriceWithoutDiscount = 0;
                     decimal TotalnumberPriceWithoutDisc = 0;
                     CartTotal payment = new CartTotal();
                     if (details.Any(x => x.Extras != null) && details.Any(x => x.Extras.Count > 0))
@@ -112,7 +113,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                     foreach (FamilySimCard numberPrice in details)
                     {
-                        TotalnumberPriceWithoutDisc = numberPrice.totalWithoutDisc + TotalnumberPrice;
+                        TotalnumberPriceWithoutDisc = numberPrice.totalWithoutDisc + TotalnumberPriceWithoutDiscount;
                     }
                     decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost + TotalExtrasPrice) * multiplier) / multiplier;
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;

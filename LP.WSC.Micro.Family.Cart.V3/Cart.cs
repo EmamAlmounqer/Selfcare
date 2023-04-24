@@ -482,6 +482,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            result.MonthlyNetCost= (float)planprice.MonthlyNetCost;
 
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
@@ -614,6 +615,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     result.DiscountValue = float.Parse(selectedBundle.DiscountValue.ToString());
                     result.DiscountPercentage = float.Parse(selectedBundle.DiscountPercentage.ToString());
                     result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
+                   
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
                     result.IsPlanPaid = false;
@@ -885,12 +887,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                         {
-                            if (promotionBenefit.Name == "PercentDiscount")
+                            if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                             {
                                 return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
-                            else if (promotionBenefit.Name == "AmountDiscount")
+                            else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
                                 return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
