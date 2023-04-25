@@ -577,7 +577,14 @@ namespace LP.WSC.Core.CRMIntegration
     }
 
 
+    public class TicketCategory
+    {
+        [JsonProperty("ID")]
+        public int ID { get; set; }
 
+        [JsonProperty("Name")]
+        public string Name { get; set; }
+    }
 
 
     //public class TicketCategory
@@ -620,14 +627,7 @@ namespace LP.WSC.Core.CRMIntegration
     //}
 
 
-    public class TicketCategory
-    {
-        [JsonProperty("ID")]
-        public int ID { get; set; }
 
-        [JsonProperty("Name")]
-        public string Name { get; set; }
-    }
 
 }
 

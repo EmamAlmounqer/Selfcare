@@ -295,7 +295,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null && bookednumber.BookingStatus!=1)
+                            if (planDetails != null && bookednumber.BookingStatus!=1 && promocode.Deeplink==null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();

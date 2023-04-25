@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.Offers.Api
                             oPromotionDetails = client.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
 
                             var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
-                            if (Offer != null)
+                            if (Offer != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -573,7 +573,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 Response.Offers.Add(oNewOffer);
                             }
-                            else
+                            else if ((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
@@ -612,40 +612,83 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                                 //-------------Add BTL on CustomersOffers if there is offers in the list and it is the only prom --------------
-                                if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (lstApplayedOffer == null || lstApplayedOffer.Count() == 0))
-                                {
-                                    oNewOffer.IsApplied = true;
+                                //if (SelectedBTLPromo.Count == 1 && OffersList.Count() == 0 && (lstApplayedOffer == null || lstApplayedOffer.Count() == 0))
+                                //{
+                                //    oNewOffer.IsApplied = true;
 
-                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                //    CustomersOffers AddCustomerOffer = new CustomersOffers();
 
-                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                                    if (bookednumber != null)
-                                        AddCustomerOffer.BookedNumberId = bookednumber.ID;
-                                    else
-                                        AddCustomerOffer.BookedNumberId = null;
+                                //    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                                //    if (bookednumber != null)
+                                //        AddCustomerOffer.BookedNumberId = bookednumber.ID;
+                                //    else
+                                //        AddCustomerOffer.BookedNumberId = null;
 
-                                    AddCustomerOffer.RegId = RegID;
-                                    AddCustomerOffer.PromotionId = promoDetails.PromoID;
-                                    if (promoDetails.PromoID == 29)
-                                    {
-                                        AddCustomerOffer.GroupName = "Group_A";
-                                    }
-                                    else
-                                    {
-                                        AddCustomerOffer.GroupName = null;
-                                    }
+                                //    AddCustomerOffer.RegId = RegID;
+                                //    AddCustomerOffer.PromotionId = promoDetails.PromoID;
+                                //    if (promoDetails.PromoID == 29)
+                                //    {
+                                //        AddCustomerOffer.GroupName = "Group_A";
+                                //    }
+                                //    else
+                                //    {
+                                //        AddCustomerOffer.GroupName = null;
+                                //    }
 
-                                    db.CustomersOffers.Add(AddCustomerOffer);
-                                    db.SaveChanges();
+                                //    db.CustomersOffers.Add(AddCustomerOffer);
+                                //    db.SaveChanges();
 
 
-                                }
+                                //}
 
                                 //-------------------------------------------------------------------------------------------------------------
 
                                 Response.Offers.Add(oNewOffer);
                             }
+                            if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                            {
+                                foreach (var extraprom in promoDetails.ExtraPromoCode)
+                                {
+                                    oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                    if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
+                                    {
+                                        Offer oNewOffer = new Offer();
+                                        oNewOffer.PromotionId = extraprom.PromoID.ToString() + '_' + extraprom.PluginCode;
 
+
+                                        oNewOffer.Name = extraprom.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
+
+
+                                        oNewOffer.Unit = "";
+                                        oNewOffer.Value = 0;
+                                        oNewOffer.NavigationKey = "";
+                                        oNewOffer.IsApplied = _IsApplied;
+
+                                        oNewOffer.IsEligible = true;
+                                        if (oPromotionDetails != null)
+                                            oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
+                                        oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                        oNewOffer.GroupName = null;
+                                        if (extraprom.PromoID == 29)
+                                        {
+                                            oNewOffer.GroupName = "Group_A";
+                                        }
+                                        else
+                                        {
+                                            oNewOffer.GroupName = null;
+                                        }
+                                        oNewOffer.PromoCode = promoDetails.Code;
+                                        oNewOffer.IsAdvertising = false;
+                                        if (oPromotionDetails != null)
+                                            oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                        else oNewOffer.PromotionDuration = 30;
+
+                                        if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
+                                            oNewOffer.IsApplied = true;
+                                        Response.Offers.Add(oNewOffer);
+                                    }
+                                }
+                            }
 
 
                         }

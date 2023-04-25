@@ -2603,8 +2603,8 @@ namespace LP.WSC.Core.Utilites
                                             flowStatusFlags.Add(item.FlagsName, false);
                                         break;
                                     }
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    //else
+                                    //    flowStatusFlags.Add(item.FlagsName, false);
 
                                 }
 
