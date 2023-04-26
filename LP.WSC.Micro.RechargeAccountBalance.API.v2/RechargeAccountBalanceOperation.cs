@@ -18,7 +18,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         {
 
             var paymentgateway = new PaymentGateWayAPIs();
-            var stat = paymentgateway.CheckPaymentStatus(83138);
             booleanResult result = new booleanResult();
             int responseCode;
             RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();

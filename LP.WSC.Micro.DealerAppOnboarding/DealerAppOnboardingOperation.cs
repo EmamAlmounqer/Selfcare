@@ -1469,7 +1469,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             using (WSCEntities db = new WSCEntities())
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
