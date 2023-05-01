@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
 
         [DataMember]
         public List<LookupItem> LookupItems { set; get; }
-
+       
 
 
     }
@@ -51,6 +51,8 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         [DataMember]
         public int RequestTypeID { set; get; }
 
+        [DataMember]
+        public string FraudGenericType { set; get; }
 
 
 
@@ -71,14 +73,14 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
     {
         public string ReportingMSISDN { get; set; }
         public string ReportedMSISDN { get; set; }
-        public int ReportedOperatorID { get; set; }
+    ///    public int ReportedOperatorID { get; set; }
 
         public string UserName { get; set; }
         public bool IsReportedByOtherOperator { get; set; }
         public int FraudRequestTypeID { get; set; }
 
-        public int FraudRequestSubTypeID { get; set; }
-        public int CategoryID { get; set; }
+     //   public int FraudRequestSubTypeID { get; set; }
+    //    public int CategoryID { get; set; }
         public DateTime ReceivedDate { get; set; }
 
         public string Notes { get; set; }
@@ -109,9 +111,15 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         public string NameEN { get; set; }
         [JsonProperty("RequestTypeID")]
         public int? RequestTypeID { get; set; }
+        [JsonProperty("FraudGenericType")]
+        public string FraudGenericType { get; set; }
     }
 
-
+    public enum FraudGenericType
+    {
+        Call = 1,
+        SMS = 2
+    }
 
 
 
