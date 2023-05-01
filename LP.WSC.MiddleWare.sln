@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.1800
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32802.440
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -996,7 +996,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FraudManagement", "FraudMan
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.FraudManagement.API", "LP.WSC.Micro.FraudManagement.API\LP.WSC.Micro.FraudManagement.API.csproj", "{8652C725-976E-4278-A373-E919B11D98F0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.FraudManagement", "LP.WSC.Micro.DataContract.FraudManagement.\LP.WSC.Micro.DataContract.FraudManagement.csproj", "{2A851DEA-2C01-450D-9781-F61A6E8CDB59}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.FraudManagement", "LP.WSC.Micro.DataContract.FraudManagement\LP.WSC.Micro.DataContract.FraudManagement.csproj", "{2A851DEA-2C01-450D-9781-F61A6E8CDB59}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19663,7 +19663,7 @@ Global
 		{3B77C9C4-2090-4368-9E13-B035F8D2357C} = {C3EF9CEC-2746-40C4-AF0C-E08F16B7EE7C}
 		{F00D35AB-8B2A-4931-B48D-5433E42FF03D} = {7C9D70D2-7F08-422D-A001-5B5665A0C126}
 		{65F44500-6A3D-47B9-8A33-192F90E16CF6} = {75C98E8D-6890-458A-8CE5-285B8188C714}
-		{C97FEF7C-9672-45DC-B49C-89603D6B2C12} = {65F44500-6A3D-47B9-8A33-192F90E16CF6}
+		{C97FEF7C-9672-45DC-B49C-89603D6B2C12} = {F154F948-618F-40FD-AE08-7D5608F7E844}
 		{83CAA408-C101-4EBD-9683-A39A8657FFBA} = {C97FEF7C-9672-45DC-B49C-89603D6B2C12}
 		{E76A3EAC-5DC7-43FF-A0EC-2386A942852E} = {D387B333-9B17-4340-9C6C-EBA7372BC615}
 		{346748B6-BBD8-44D0-AFA1-6F1B79807377} = {E3213858-2A80-4581-B905-C004B87AF1CF}
@@ -20067,8 +20067,8 @@ Global
 		{2A851DEA-2C01-450D-9781-F61A6E8CDB59} = {4B798B0C-D0E3-432C-93F8-43E585AA5C69}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

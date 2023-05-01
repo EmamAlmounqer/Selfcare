@@ -94,7 +94,12 @@ namespace LP.WSC.Micro.Promotion.API.v3
                         return promotion;
                     }
                 }
+                if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promocode.ID && x.RegID == regId))
+                {
+                    responseCode = ResponseCode.ThisPromoCodeIsAlreadyUsed;
+                    return promotion;
 
+                }
 
                 if (promocode != null && promocode.PluginCode != null)
                 {
@@ -295,7 +300,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null && bookednumber.BookingStatus!=1 && promocode.Deeplink==null)
+                            if (planDetails != null && bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
@@ -354,7 +359,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                         string Promo = "0";
                                         try
                                         {
-                                             Promo = PromoID.Split(':')[1].Split(',')[0];
+                                            Promo = PromoID.Split(':')[1].Split(',')[0];
                                         }
                                         catch (Exception e)
                                         {

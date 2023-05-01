@@ -39,8 +39,10 @@ namespace LP.WSC.Micro.GetPlans.API
         private static List<string> ServiceChargingTypeList = ConfigurationManager.AppSettings["ServiceChargingTypeList"]?.Split(',').ToList();
         private bool AggregateRoamingVoiceServices = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AggregateRoamingVoiceServices"));
         private bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsKSA"));
+        private bool EnableOnNet = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableOnNet"));
         private List<int> ContentServicesId = ConfigurationManager.AppSettings.Get("ContentServicesId").ToIntegerList();
         private string SRE_PromotionClass = ConfigurationManager.AppSettings["SRE_PromotionClass"];
+        private string FriendiCommitment = ConfigurationManager.AppSettings["FriendiCommitment"];
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -193,15 +195,15 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     ResultCode ResultCode;
                     var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
-
+                    var ProdcutCodes = client.GetProductsByCategory(FriendiCommitment);
                     if (filter != null)
                     {
 
-                        if (IsKSA)
+                        if (IsKSA || EnableOnNet)
                         {
                             packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
-                            if (productCodes == 5)
+                            if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                             {
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             }
@@ -221,7 +223,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (!string.IsNullOrEmpty(MSISDN))
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
-                                if (productCodes == 5)
+                                if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                                 {
                                     AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                                 }
@@ -234,7 +236,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             else
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
-                                if (productCodes == 5)
+                                if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                                 {
                                     AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                                 }
@@ -253,12 +255,12 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
 
-                        if (IsKSA)
+                        if (IsKSA || EnableOnNet)
                         {
                             packagePriceTables = client.GetAllPackagePriceListByCustomer(productCodes, true, MSISDN, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel }, out resultCode);
 
-                            if (productCodes == 5)
+                            if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                             {
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             }
@@ -281,7 +283,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7, MSISDN = MSISDN }, out resultCode);
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs/*, ProductCode = productCodes*/ }, out resultCode);
 
-                                if (productCodes == 5)
+                                if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                                 {
                                     AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable }, ProductCode = productCodes }, out resultCode);
                                 }
@@ -294,7 +296,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode); if (MSISDN != null)
                                     //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
-                                    if (productCodes == 5)
+                                    if (productCodes == 5 || ProdcutCodes.Any(x => x.ProductId == productCodes))
                                     {
                                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                                     }
