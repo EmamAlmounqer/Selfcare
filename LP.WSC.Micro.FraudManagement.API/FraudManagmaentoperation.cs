@@ -131,7 +131,8 @@ namespace LP.WSC.Micro.FraudManagement.API
                 ReportingChannel = 4;
             }
 
-            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE)) ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
+            /* if (!ReportedMSISDN.StartsWith(COUNTRY_CODE))*/
+            ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
             if (!ReportingMSISDN.StartsWith(COUNTRY_CODE)) ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
@@ -145,8 +146,12 @@ namespace LP.WSC.Micro.FraudManagement.API
                     }
 
                 }
-                Results.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                return Results;
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return Results;
+                }
+
             }
 
 

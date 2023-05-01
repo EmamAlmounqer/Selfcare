@@ -540,15 +540,30 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null)
+                            if (planDetails != null )
                             {
+                                if(bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
+                                { 
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
                                 promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ArServicesList, null);
+                                }
+                                else
+                                {
+                                    promotionBenefit = client.GetPromotionDetails(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
+                                }
                             }
                             else
                             {
-                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                                if ( promocode.Deeplink == null)
+                                {
+                                    promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                                }
+                                else
+                                {
+                                    promotionBenefit = client.GetPromotionDetails(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
+                                }
+                                   
                             }
 
                         }
@@ -576,6 +591,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 {
                                     promotion.Type = promotionBenefit?.PromotionDTO.Type;
                                     promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                    promotion.ExpiryDate = promotionBenefit.ExpiryDate.ToWSCFormat();
+                                    promotion.Code = promotionBenefit.PromotionId + "_" + promotionBenefit.PluginCode;
                                 }
                                 else
                                 {
