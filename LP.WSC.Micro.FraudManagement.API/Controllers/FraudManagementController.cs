@@ -180,19 +180,23 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
 
 
         [Route("InsertFraud")]
+        [APIResponse(-1001, "Data validation error.")]
+        [APIResponse(-97, "The session has been logged off or has expired.")]
+        [APIResponse(-999, "LoginIdExpired")]
+        [APIResponse(-29, "General error.")]
         [HttpPost]
-        public booleanResult InsertFraud(string ReportingMSISDN, string ReportedMSISDN, int ReportedOperatorID, string UserName, int FraudRequestTypeID, int FraudRequestSubTypeID, int CategoryID, string Notes, string OTP)
+        public booleanResult InsertFraud(string ReportingMSISDN, string ReportedMSISDN,/* int ReportedOperatorID,*/ string UserName, int FraudRequestTypeID, /*int FraudRequestSubTypeID,*/ /*int CategoryID,*/ string Notes, string OTP)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
                 { "ReportingMSISDN", ReportingMSISDN },
                 { "ReportedMSISDN", ReportedMSISDN },
-                { "ReportedOperatorID", ReportedOperatorID },
+                //{ "ReportedOperatorID", ReportedOperatorID },
                 { "UserName", UserName },
                 { "FraudRequestTypeID", FraudRequestTypeID },
-                { "FraudRequestSubTypeID", FraudRequestSubTypeID },
-                { "CategoryID", CategoryID } ,
+                //{ "FraudRequestSubTypeID", FraudRequestSubTypeID },
+                //{ "CategoryID", CategoryID } ,
                 { "Notes", Notes },
                  { "OTP", OTP } };
 
@@ -207,7 +211,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 {
                     using (FraudManagmaentoperation opration = new FraudManagmaentoperation())
                     {
-                        returnParam = opration.InsertFraud(ReportingMSISDN, ReportedMSISDN, ReportedOperatorID, UserName, FraudRequestTypeID, FraudRequestSubTypeID, CategoryID, Notes, OTP);
+                        returnParam = opration.InsertFraud(ReportingMSISDN, ReportedMSISDN, UserName, FraudRequestTypeID,  Notes, OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InsertFraud");
                         //returnParam.Response.Code = 8;
