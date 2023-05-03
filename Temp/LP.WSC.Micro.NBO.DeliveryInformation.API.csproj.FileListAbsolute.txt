@@ -1027,3 +1027,5 @@ C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryIn
 C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll

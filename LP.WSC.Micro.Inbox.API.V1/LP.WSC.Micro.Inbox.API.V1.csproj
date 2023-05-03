@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.Inbox.API.V1</RootNamespace>
     <AssemblyName>LP.WSC.Micro.Inbox.API.V1</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44392</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
@@ -141,10 +141,7 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="ReminderDb">
-      <HintPath>..\..\..\..\..\Downloads\ReminderDb.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

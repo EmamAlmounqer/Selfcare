@@ -39,6 +39,7 @@ namespace LP.WSC.Micro.FraudManagement.API
                         item.NameAR = lookupitem.NameAR;
                         item.NameEN = lookupitem.NameEN;
                         item.RequestTypeID = lookupitem.RequestTypeID ?? 0;
+                        item.FraudGenericType = Convert.ToInt16(lookupitem.FraudGenericType) == (int)FraudGenericType.Call ? FraudGenericType.Call.ToString() : FraudGenericType.SMS.ToString();
                         _lookup.LookupItems.Add(item);
 
                     }
@@ -112,7 +113,12 @@ namespace LP.WSC.Micro.FraudManagement.API
         }
 
 
-        public booleanResult InsertFraud(string ReportingMSISDN, string ReportedMSISDN, int ReportedOperatorID, string UserName, int FraudRequestTypeID, int FraudRequestSubTypeID, int CategoryID, string Notes, string OTP)
+        public booleanResult InsertFraud(string ReportingMSISDN,
+            string ReportedMSISDN,
+            /* int ReportedOperatorID,*/ string UserName, 
+            int FraudRequestTypeID,
+            /*int FraudRequestSubTypeID,*/ 
+            /*int CategoryID,*/ string Notes, string OTP)
         {
             int Brand;
             string subscriptionType;
@@ -157,13 +163,12 @@ namespace LP.WSC.Micro.FraudManagement.API
             {
                 ReportingMSISDN = ReportingMSISDN,
                 ReportedMSISDN = ReportedMSISDN,
-                ReportedOperatorID = ReportedOperatorID,
+                //ReportedOperatorID = ReportedOperatorID,
                 UserName = UserName,
                 IsReportedByOtherOperator = false,
                 FraudRequestTypeID = FraudRequestTypeID,
-                FraudRequestSubTypeID = FraudRequestSubTypeID,
-                CategoryID = CategoryID,
-
+               // FraudRequestSubTypeID = FraudRequestSubTypeID,
+               //  CategoryID = CategoryID,
                 ReceivedDate = DateTime.Now,
                 Notes = Notes,
                 reportingChannel = ReportingChannel

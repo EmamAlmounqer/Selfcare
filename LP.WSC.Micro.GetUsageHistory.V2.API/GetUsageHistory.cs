@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 }
                 return DataHistory;
             }
-            return null; 
+            return null;
         }
 
 
@@ -163,9 +163,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         {
 
             //TODO: Aham to remove the following line on the time of provisioning integration
-             //request.MSISDN = "966570001122";
+            //request.MSISDN = "966570001122";
 
-            if(UseTestNumber)
+            if (UseTestNumber)
             {
                 request.MSISDN = TestNumber;
             }
@@ -221,8 +221,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamingSMS){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
                 System.Threading.Tasks.Task.Factory.StartNew(() => {if(type=="DATA" ||type=="DATA_SOCIAL" ){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
                 System.Threading.Tasks.Task.Factory.StartNew(() => {if(type=="DATA_ROM"){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
-                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.CallsHistory = db.Database.SqlQuery<GetCallHistory_Result>("exec GetCallHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } }),
-                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.SMSHistory = db.Database.SqlQuery<GetSMSHistory_Result>("exec GetSMSHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } })
+                System.Threading.Tasks.Task.Factory.StartNew(() => {if(type =="VOICE_LCL" || type =="VOICE_INT") using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.CallsHistory = db.Database.SqlQuery<GetCallHistory_Result>("exec GetCallHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } }),
+                System.Threading.Tasks.Task.Factory.StartNew(() => {if(type =="SMS_LCL" || type =="SMS_INT") using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.SMSHistory = db.Database.SqlQuery<GetSMSHistory_Result>("exec GetSMSHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } })
                 //System.Threading.Tasks.Task.Factory.StartNew(() =>{if(type=="VOICE_INT" && IsOMAN ){using (DWHStagingDataEntities db = new DWHStagingDataEntities()) DataHistory.CallsHistory = db.Database.SqlQuery<GetCallHistory_Result>("exec GetCallHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } })
         });
             return DataHistory;

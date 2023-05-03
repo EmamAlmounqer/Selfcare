@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.FraudManagement.API
     public class FraudmanagmentWrapper
     {
         private static string _baseAddress = string.Empty;
+        private static string lookupTypes = System.Configuration.ConfigurationManager.AppSettings["lookupTypes.fraudTypes"].ToString();
 
         static HttpClient client = new HttpClient(new FMHandler());
         static FraudmanagmentWrapper()
@@ -37,7 +38,7 @@ namespace LP.WSC.Micro.FraudManagement.API
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "FraudManagementService/GetLookups");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "FraudManagementService/GetLookups?lookupTypes=" + lookupTypes);
 
                 
 

@@ -7,6 +7,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.SessionsManagement;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.GetCurrentBalance.API
 {
@@ -38,7 +39,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             using (WSCEntities db = new WSCEntities())
             {
-                PromotionDenominations Denominations = db.PromotionDenominations.FirstOrDefault();
+                //PromotionDenominations Denominations = db.PromotionDenominations.FirstOrDefault();
                 Booked_Numbers BookedNumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (BookedNumbersDetails != null)
                 {
@@ -80,6 +81,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         {
 
                             _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
+                            string a =JsonConvert.SerializeObject(_evaluatePromotionOneOff);
                         };
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
@@ -109,7 +111,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.Currency = BalanceCurrency;
 
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
-                                result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
+                                //result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
                                 result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString())?.ExpiryDate??null;
 
@@ -145,7 +147,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.Currency = accountDetails.BalanceCurrency;
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
                             result.BonusPercentage = BonusPercentage;
-                            result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
+                          //  result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                             result.BounsWallet = 0;
                             result.ExpiringBonusAmount = 0;
                             result.ExpiringBonusDate = "2021-07-28T09:57:06Z";

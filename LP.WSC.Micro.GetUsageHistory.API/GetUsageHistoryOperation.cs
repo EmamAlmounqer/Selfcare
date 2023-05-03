@@ -468,18 +468,18 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------InternationalSMS----------
 
-            //string InternationalSMS_Count = "0";
-            //if (GetDWHData.InitSMSs.Count > 0)
-            //{
-            //    InternationalSMS_Count = GetDWHData.InitSMSs.Count.ToString();
-            //}
-            //UsagePlan.Add(new UsageHistorySummary()
-            //{
-            //    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-            //    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-            //    Unit = "sms",
-            //    Value = Convert.ToDouble(InternationalSMS_Count)
-            //});
+            string InternationalSMS_Count = "0";
+            if (GetDWHData.InitSMSs.Count > 0)
+            {
+                InternationalSMS_Count = GetDWHData.InitSMSs.Count.ToString();
+            }
+            UsagePlan.Add(new UsageHistorySummary()
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                Unit = "sms",
+                Value = Convert.ToDouble(InternationalSMS_Count)
+            });
 
             #endregion ---------InternationalSMS----------
 

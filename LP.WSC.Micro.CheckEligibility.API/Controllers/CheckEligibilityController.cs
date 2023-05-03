@@ -9,7 +9,6 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CheckEligibility;
 
-
 namespace LP.WSC.Micro.CheckEligibility.API.Controllers
 {
     [RoutePrefix("")]
