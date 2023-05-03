@@ -577,7 +577,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 _IsPromotion = false;
                             }
-                            if (bookednumber != null && bookednumber.BookingStatus == 1)
+                            if (bookednumber != null && bookednumber.BookingStatus == 1 && promocode.Deeplink==null)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;

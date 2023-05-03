@@ -256,6 +256,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         return Result;
                     }
                 }
+                else
+                {
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                }
 
                 PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code);
 

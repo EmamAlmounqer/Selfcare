@@ -494,7 +494,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-
+                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                        oNewOffer.VanityId = NumbersDetails.VanityLevelId ?? 0;
 
                                     Response.Offers.Add(oNewOffer);
                                 }
@@ -540,7 +541,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     //    db.CustomersOffers.Add(AddCustomerOffer);
                                     //    db.SaveChanges();
                                     //}
-
+                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                        oNewOffer.VanityId = NumbersDetails.VanityLevelId ?? 0;
 
                                     Response.Offers.Add(oNewOffer);
                                 }
@@ -613,6 +615,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                         //    oNewOffer.IsApplied = true;
                                         //Response.Offers.Add(oNewOffer);
                                         //}
+
+                                        if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                            oNewOffer.VanityId = NumbersDetails.VanityLevelId??0;
+
 
                                         Response.Offers.Add(oNewOffer);
                                     }
