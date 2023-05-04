@@ -450,15 +450,15 @@ namespace LP.WSC.Micro.FamilyOffers
                                     }
                                     else
                                     {
-                                       if(promoDetails.ExtraPromoCode!=null && promoDetails.ExtraPromoCode.Count>0)
+                                        if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                         {
-                                            foreach( var applayedOffer in ApplayedOffer)
+                                            foreach (var applayedOffer in ApplayedOffer)
                                             {
-                                               isApplied = promoDetails.ExtraPromoCode.Any(x => x.PromoID == applayedOffer.PromotionId && x.PluginCode == applayedOffer.PluginCode);
+                                                isApplied = promoDetails.ExtraPromoCode.Any(x => x.PromoID == applayedOffer.PromotionId && x.PluginCode == applayedOffer.PluginCode);
                                                 if (isApplied) break;
-                                                
+
                                             }
-                                           
+
                                         }
                                         _IsApplied = false;
                                     }
@@ -494,7 +494,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                         oNewOffer.VanityId = NumbersDetails.VanityLevelId ?? 0;
 
                                     Response.Offers.Add(oNewOffer);
@@ -541,7 +541,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     //    db.CustomersOffers.Add(AddCustomerOffer);
                                     //    db.SaveChanges();
                                     //}
-                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                         oNewOffer.VanityId = NumbersDetails.VanityLevelId ?? 0;
 
                                     Response.Offers.Add(oNewOffer);
@@ -616,8 +616,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                         //Response.Offers.Add(oNewOffer);
                                         //}
 
-                                        if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
-                                            oNewOffer.VanityId = NumbersDetails.VanityLevelId??0;
+                                        if (NumbersDetails != null && oPromotionDetails.PromotionBenefit != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
+                                            oNewOffer.VanityId = NumbersDetails.VanityLevelId ?? 0;
 
 
                                         Response.Offers.Add(oNewOffer);
@@ -754,7 +754,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
                                         db.SaveChanges();
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
+                                        //return Response;
                                     }
                                     else
                                     {
@@ -775,9 +775,11 @@ namespace LP.WSC.Micro.FamilyOffers
 
                                         db.SaveChanges();
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
+                                        //return Response;
                                     }
                                 }
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Response;
                             }
                             else
                             {

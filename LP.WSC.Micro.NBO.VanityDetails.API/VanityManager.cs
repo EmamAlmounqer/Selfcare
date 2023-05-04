@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                                 else if (promotionBenefit.Name == "VanityAmountDiscount")
                                                 {
-                                                    vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                    vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                     vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                     }
                                                     else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                                     {
-                                                        vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                        vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 :  vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                         vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -208,7 +208,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                                 {
-                                                    vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                    vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                     vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()

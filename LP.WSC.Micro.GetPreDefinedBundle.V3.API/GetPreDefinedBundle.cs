@@ -338,7 +338,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                             if (offer.PluginCode != null)
                                                 Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
                                             else
-                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId );
+                                                Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                             if (Offerdetails != null)
                                             {
                                                 poPromo.PromotionId = Offerdetails.PromotionId;
@@ -502,11 +502,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             List<CustomersOffers> ApplayedOffer = null;
                             List<PromoForLater> BTLPromotion = null;
                             Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                            if (PendingNumberDetails != null && PendingNumberDetails.Booked_Numbers == null)
+                            if (PendingNumberDetails != null)
                             {
-                                //Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                POPlanServices POClient = new POPlanServices();
+                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                var productcodes = POFamilyProdact.ConvertAll<int>(y => y.ProductCode);
+
                                 ESimDetails simDetails = new ESimDetails();
-                                if (productCode == 2)
+
+                                if (productcodes.Contains(productCode))
                                 {
                                     ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == PendingNumberDetails.SubRegId).ToList();
                                     simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.SubRegId && x.IsValid == true && x.BookedNumberID == null);

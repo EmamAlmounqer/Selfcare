@@ -2390,29 +2390,29 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                string brand = HttpClientContext.Get("Virgin-Brand");
 
                 if (number.RegId == FatherRegidInt || access != null)
                 {
                     Parallel.Invoke(() =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
-
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt, brand));
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt, brand));
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt, brand));
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt, brand));
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("5", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("5", MSISDN, 2, FatherRegidInt, brand));
                     }
                     );
                     Response.ServicesSummary = new List<ServiceSummary>();
@@ -2925,7 +2925,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
                     if (filterId == (int)FilterIdType.CurrentMonth /*&& renewalHistoryList.Count >= 1*/)
                     {
-                        if (IsOMAN)
+                        string brand = HttpClientContext.Get("Virgin-Brand");
+                        if (IsOMAN || (brand != null && brand.ToLower() == "friendi"))
                         {
                             var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
@@ -2989,7 +2990,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         }
 
 
-        public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId, int regId)
+        public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId, int regId, string brand)
         {
 
             UsageHistorySummaryResponse Response = new UsageHistorySummaryResponse();
@@ -3033,7 +3034,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
-                        string brand = HttpClientContext.Get("Virgin-Brand");
                         if (IsOMAN || (brand != null && brand.ToLower() == "friendi"))
                         {
                             //var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
@@ -3046,8 +3046,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         }
                         else
                         {
-
-
                             if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
                             {
                                 FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;

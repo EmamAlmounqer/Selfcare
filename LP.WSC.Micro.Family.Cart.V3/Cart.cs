@@ -343,6 +343,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
             result.Promotion = null;
             PlanPrice planprice = null;
             string Channelid = (string)HttpClientContext.Get("ChannelID");
+            string planCode = string.Empty;
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
@@ -475,6 +476,22 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                         if (priceResultCode.ErrorCode == "000")
                         {
+
+                            try
+                            {
+                                List<int> ServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+                                ResultCode resultCode;
+                                var PredefinedPlanService = Client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = null, ServiceIds = ServiceIds }, out resultCode);
+                                if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                                {
+                                    planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                                }
+                            }
+                            catch
+                            {
+
+                            };
+
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
                             result.DiscountValue = (float)planprice.PromotionDiscountAmount;
@@ -483,6 +500,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
                             result.MonthlyNetCost= (float)planprice.MonthlyNetCost;
+                            result.PlanCode= planCode;
 
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
@@ -858,7 +876,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -875,7 +893,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 }
                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                    return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
                             }
@@ -894,7 +912,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }

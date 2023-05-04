@@ -2940,7 +2940,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
                                         int RepurchaseBounsinDay = Convert.ToInt32(oService.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "ActivePlanSinceDays")?.Value);
-                                        oRepurchaseBonusDetails.Type = oService.FreePlan.Type;
+                                        oRepurchaseBonusDetails.Type = oService.FreePlan.Type.Replace('_', '-');
                                         oRepurchaseBonusDetails.ValidityInDays = RepurchaseBounsinDay;
                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                         oRepurchaseBonusDetails.ID = oService.FreePlan.ID;
@@ -2975,7 +2975,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     {
                                                         RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
                                                         int RepurchaseBounsinDay = Convert.ToInt32(freePlan.Promotions.FirstOrDefault(x => x.FreeServiceId == _freePlanService.ID).ExtraPromotionDetails.FirstOrDefault(x => x.Type == "ActivePlanSinceDays")?.Value);
-                                                        oRepurchaseBonusDetails.Type = _freePlanService.Type;
+                                                        oRepurchaseBonusDetails.Type = _freePlanService.Type.Replace('_', '-');
                                                         oRepurchaseBonusDetails.ValidityInDays = RepurchaseBounsinDay;
                                                         oRepurchaseBonusDetails.ChargingType = RepurchaseBonusChargingType;
                                                         oRepurchaseBonusDetails.ID = _freePlanService.ID;

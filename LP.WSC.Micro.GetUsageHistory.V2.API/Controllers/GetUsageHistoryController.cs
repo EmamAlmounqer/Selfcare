@@ -8,7 +8,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetUsageHistory;
 using VMSA.Common.AuditLog;
 using System.IO;
-
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 {
@@ -117,7 +117,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
         #endregion
         [Route("Details")]
         [HttpGet]
-        public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId )
+        public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "filterId", filterId }, };
@@ -129,7 +129,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
                 {
                     using (GetUsageHistoryOperation opration = new GetUsageHistoryOperation())
                     {
-                        if (IsOMAN)
+                        string brand = HttpClientContext.Get("Virgin-Brand");
+                        if (IsOMAN || (brand != null && brand.ToLower() == "friendi"))
                         {
                             returnParam = opration.GetUsageHistoryDetailsForOman(planTypes, MSISDN, filterId);
                         }
@@ -300,7 +301,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 
 
         #region API Validation MSG
-       
+
         #endregion
         [HttpGet]
         [Route("DownloadUsageSummary")]

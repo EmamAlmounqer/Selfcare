@@ -289,6 +289,8 @@ namespace LP.WSC.Micro.DataContract.Cart
         public List<String> PromotionIDs { set; get; }
         [DataMember]
         public bool IsPlanPaid { set; get; }
+        [DataMember]
+        public string PlanCode { set; get; }
 
     }
 
