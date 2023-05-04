@@ -125,7 +125,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                 List<PromotionalAds_Preprod> ads_Preprod = null;
 
 
-                if (AllowedPreprodEvent)
+                if (!AllowedPreprodEvent)
                     ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand).OrderByDescending(p => p.ID).ToList();
                 else
                     ads_Preprod = db.PromotionalAds_Preprod./*Include("ProAdsParams").*/Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand).OrderByDescending(p => p.ID).ToList();
@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                     _promotionDetails = client.GetCustomerPendingPromotions(MSISDN);
                 }
 
-                if(AllowedPreprodEvent)
+                if (AllowedPreprodEvent)
                 {
                     if (ads_Preprod != null && ads_Preprod.Count >= 1)
                     {
@@ -294,7 +294,14 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 _listOfAds.Action = ad.Action;
                                 _listOfAds.Extras = Params;
                                 if (promotion != null && promotion.PromotionDTO != null)
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value;
+                                {
+                                    if(ad.PromoNature== "Warba" && promotion.Name == "VanityPercentDiscount"  )
+                                    _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
+
+                                    else
+                                        _listOfAds.DTO = promotion.PromotionDTO.Value;
+                                }
+
 
                                 if (promotion != null && promotion.PromotionDTO != null)
                                     _listOfAds.DTO = promotion.PromotionDTO.Value;
@@ -345,7 +352,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                             }
                                         }
                                     }
-                                    else if (ad.PromoNature == "Warba")
+                                    else if (ad.PromoNature.Replace(" ", "") == "Warba")
                                     {
                                         if (promoForLater != null && promoForLater.Count > 0)
                                         {
@@ -357,7 +364,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                                 {
                                                     using (PromotionService.PromotionServiceClient POclient = new PromotionService.PromotionServiceClient())
                                                     {
-                                                        PromotionService.PromotionBenefit _Promo = POclient.GetPromotionDetails(productCode, ad.PromotionId ?? 0, ad.PluginCode).PromotionBenefit;
+                                                        /*PromotionService.PromotionBenefit*/ promotion = POclient.GetPromotionDetails(productCode, ad.PromotionId ?? 0, ad.PluginCode).PromotionBenefit;
 
                                                     }
                                                 }
@@ -442,11 +449,17 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 _listOfAds.UID = ad.ID;
                                 _listOfAds.Action = ad.Action;
                                 _listOfAds.Extras = Params;
-                                if (promotion != null && promotion.PromotionDTO != null)
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value;
+                               if (promotion != null && promotion.PromotionDTO != null)
+                                {
+                                    if(ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount"|| promotion.PromotionDTO.Type == "PercentDiscount")  )
+                                    _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
 
-                                if (promotion != null && promotion.PromotionDTO != null)
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value;
+                                    else
+                                        _listOfAds.DTO = promotion.PromotionDTO.Value;
+                                }
+
+                                //if (promotion != null && promotion.PromotionDTO != null)
+                                //    _listOfAds.DTO = promotion.PromotionDTO.Value;
 
                                 Results.ListOfAds.Add(_listOfAds);
                             }
@@ -454,7 +467,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                     }
                 }
 
-               
+
             }
 
             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

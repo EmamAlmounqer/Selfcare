@@ -256,6 +256,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         return Result;
                     }
                 }
+                else
+                {
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                }
 
                 PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code);
 
@@ -454,34 +458,36 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         {
                             List<PromoCode> promocode = db.PromoCode.Include("ExtraPromoCode").ToList();
                             List<PromoForLater> promo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true).ToList();
-
                             if (promo != null && promo.Count > 0)
                             {
                                 foreach (var _promo in promo)
                                 {
                                     var promoDetails = promocode.FirstOrDefault(x => x.ID == _promo.PromoCodeID);
-
-                                    if (promoDetails != null && promoDetails.PluginCode == Event.plugincode && promoDetails.PromoID == Event.promoId)
+                                    if (!db.RedeemedPromotion.Any(x => x.PromoCodeID == promoDetails.ID && x.RegID == RegID))
                                     {
-                                        using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                                        if (promoDetails != null && promoDetails.PluginCode == Event.plugincode && promoDetails.PromoID == Event.promoId)
                                         {
-                                            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _Promo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode).PromotionBenefit;
-                                            AddEvent(Event, _Promo, Response);
-
-                                            if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                            using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                                             {
-                                                foreach (var extra in promoDetails.ExtraPromoCode)
+                                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _Promo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode).PromotionBenefit;
+                                                _Promo.ExpiryDate = promoDetails.ExpiryDate;
+                                                AddEvent(Event, _Promo, Response);
+
+                                                if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                                 {
-                                                    //Event.plugincode = extra.PluginCode;
-                                                    //Event.promoId= extra.PromoID??0;
-                                                    LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _ExtraPromo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), extra.PromoID ?? 0, extra.PluginCode).PromotionBenefit;
-                                                    AddEvent(Event, _ExtraPromo, Response);
-
+                                                    foreach (var extra in promoDetails.ExtraPromoCode)
+                                                    {
+                                                        //Event.plugincode = extra.PluginCode;
+                                                        //Event.promoId= extra.PromoID??0;
+                                                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _ExtraPromo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), extra.PromoID ?? 0, extra.PluginCode).PromotionBenefit;
+                                                        _ExtraPromo.ExpiryDate = promoDetails.ExpiryDate;
+                                                        AddEvent(Event, _ExtraPromo, Response);
+                                                    }
                                                 }
-                                            }
 
-                                            ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Response;
+                                                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Response;
+                                            }
                                         }
                                     }
 

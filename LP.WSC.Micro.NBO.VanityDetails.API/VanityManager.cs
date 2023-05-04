@@ -88,59 +88,110 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
                             _promotionDetails.Add("VanityLevel", level.VanityID.ToString());
                             List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId).ToList();
+                            List<RedeemedPromotion> redeemedPromotions = db.RedeemedPromotion.Where(x => x.RegID == regId).ToList();
                             List<PromoCode> AvPromoCode = db.PromoCode.Where(x => x.ExpiryDate > DateTime.Now).ToList();
 
                             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
                             {
                                 foreach (var promo in UserSelectedPromos)
                                 {
-                                    PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
-
-                                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                    RedeemedPromotion redemeed = null;
+                                    if (redeemedPromotions != null)
                                     {
-                                        try
-                                        {
-                                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
-                                        }
-                                        catch (Exception e)
-                                        {
+                                        redemeed = redeemedPromotions.FirstOrDefault(x => x.PromoCodeID == promo.PromoCodeID);
+                                    }
+                                    if (redemeed == null)
+                                    {
 
-                                        }
-                                        if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
-                                        {
-                                            if (promotionBenefit.Name == "VanityPercentDiscount")
-                                            {
-                                                vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                                vanity.Promotions = new List<PackagePromotion>()
-                                            {
-                                                new PackagePromotion()
-                                                {
-                                                    Type=promotionBenefit.PromotionDTO.Type,
-                                                    Value=promotionBenefit.PromotionDTO.Value
-                                                }
-                                            };
-                                            }
-                                            else if (promotionBenefit.Name == "VanityAmountDiscount")
-                                            {
-                                                vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                                vanity.Promotions = new List<PackagePromotion>()
-                                            {
-                                                new PackagePromotion()
-                                                {
-                                                    Type=promotionBenefit.PromotionDTO.Type,
-                                                    Value=promotionBenefit.PromotionDTO.Value
-                                                }
-                                            };
-                                            }
-                                        }
+                                        PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
 
-                                        foreach (var extra in promoDetails.ExtraPromoCode)
+                                        if (promoDetails != null && promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                         {
                                             try
                                             {
-                                                promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
+                                                promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                                             }
-                                            catch (Exception e) { }
+                                            catch (Exception e)
+                                            {
+
+                                            }
+                                            if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
+                                            {
+                                                if (promotionBenefit.Name == "VanityPercentDiscount")
+                                                {
+                                                    vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                    vanity.Promotions = new List<PackagePromotion>()
+                                            {
+                                                new PackagePromotion()
+                                                {
+                                                    Type=promotionBenefit.PromotionDTO.Type,
+                                                    Value=promotionBenefit.PromotionDTO.Value
+                                                }
+                                            };
+                                                }
+                                                else if (promotionBenefit.Name == "VanityAmountDiscount")
+                                                {
+                                                    vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                    vanity.Promotions = new List<PackagePromotion>()
+                                            {
+                                                new PackagePromotion()
+                                                {
+                                                    Type=promotionBenefit.PromotionDTO.Type,
+                                                    Value=promotionBenefit.PromotionDTO.Value
+                                                }
+                                            };
+                                                }
+                                            }
+
+                                            foreach (var extra in promoDetails.ExtraPromoCode)
+                                            {
+                                                try
+                                                {
+                                                    promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
+                                                }
+                                                catch (Exception e) { }
+                                                if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
+                                                {
+                                                    if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
+                                                    {
+                                                        vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                        vanity.Promotions = new List<PackagePromotion>()
+                                            {
+                                                new PackagePromotion()
+                                                {
+                                                    Type=promotionBenefit.PromotionDTO.Type,
+                                                    Value=promotionBenefit.PromotionDTO.Value
+                                                }
+                                            };
+                                                    }
+                                                    else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                                    {
+                                                        vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 :  vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                        vanity.Promotions = new List<PackagePromotion>()
+                                            {
+                                                new PackagePromotion()
+                                                {
+                                                    Type=promotionBenefit.PromotionDTO.Type,
+                                                    Value=promotionBenefit.PromotionDTO.Value
+                                                }
+                                            };
+                                                    }
+                                                }
+                                            }
+
+
+                                        }
+
+
+
+                                        else
+                                        {
+                                            try
+                                            {
+                                                promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
+                                            }
+                                            catch (Exception e) { };
+
                                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                             {
                                                 if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
@@ -157,7 +208,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                 }
                                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                                 {
-                                                    vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                    vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                     vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()
@@ -168,49 +219,8 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                             };
                                                 }
                                             }
+
                                         }
-
-
-                                    }
-
-
-
-                                    else
-                                    {
-                                        try
-                                        {
-                                            promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(registration.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
-                                        }
-                                        catch (Exception e) { };
-
-                                        if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
-                                        {
-                                            if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
-                                            {
-                                                vanity.Discountprice = vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                                vanity.Promotions = new List<PackagePromotion>()
-                                            {
-                                                new PackagePromotion()
-                                                {
-                                                    Type=promotionBenefit.PromotionDTO.Type,
-                                                    Value=promotionBenefit.PromotionDTO.Value
-                                                }
-                                            };
-                                            }
-                                            else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
-                                            {
-                                                vanity.Discountprice = vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                                vanity.Promotions = new List<PackagePromotion>()
-                                            {
-                                                new PackagePromotion()
-                                                {
-                                                    Type=promotionBenefit.PromotionDTO.Type,
-                                                    Value=promotionBenefit.PromotionDTO.Value
-                                                }
-                                            };
-                                            }
-                                        }
-
                                     }
                                 }
                             }

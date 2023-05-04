@@ -367,7 +367,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                         }
                                         int IntPromo = Convert.ToInt16(Promo);
                                         _Promo.Value = IntPromo;
-                                        _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                        _Promo.ExpiryDate = promocode.ExpiryDate.ToWSCFormat();
                                         _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
 
                                         promotion.Add(_Promo);
@@ -380,7 +380,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                             ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                             _Promo.Type = _promotionBenefit?.PromotionDTO.Type;
                                             _Promo.Value = _promotionBenefit.PromotionDTO.Value.Replace("_", "-");
-                                            _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                            _Promo.ExpiryDate = promocode.ExpiryDate.ToWSCFormat();
                                             _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
                                             promotion.Add(_Promo);
                                         }

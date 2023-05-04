@@ -61,6 +61,9 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string PromoCode { set; get; }
 
+        [DataMember]
+        public int VanityId { set; get; }
+
     }
 
 

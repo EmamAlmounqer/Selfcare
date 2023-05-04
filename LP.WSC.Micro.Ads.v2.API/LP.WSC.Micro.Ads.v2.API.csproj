@@ -25,6 +25,7 @@
     <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
 =======
     <UseIISExpress>false</UseIISExpress>
+<<<<<<< HEAD
     <IISExpressSSLPort>
     </IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>
@@ -34,6 +35,12 @@
     <IISExpressUseClassicPipelineMode>
     </IISExpressUseClassicPipelineMode>
 >>>>>>> 566f144016989e932efb0e24b62a98077003a70a
+=======
+    <IISExpressSSLPort>44374</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+>>>>>>> 92eee7f216a213dc3823c0878973abdb25fd4241
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
@@ -170,9 +177,6 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="App_Start\BundleConfig.cs" />
-    <Compile Include="App_Start\FilterConfig.cs" />
-    <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Connected Services\PromotionService\Reference.cs">
       <AutoGen>True</AutoGen>

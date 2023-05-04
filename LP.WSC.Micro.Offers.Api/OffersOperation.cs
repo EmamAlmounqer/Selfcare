@@ -536,6 +536,16 @@ namespace LP.WSC.Micro.Offers.Api
                                 }
                                 else
                                 {
+                                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                    {
+                                        foreach (var applayedOffer in lstApplayedOffer)
+                                        {
+                                            isApplied = promoDetails.ExtraPromoCode.Any(x => x.PromoID == applayedOffer.PromotionId && x.PluginCode == applayedOffer.PluginCode);
+                                            if (isApplied) break;
+
+                                        }
+
+                                    }
                                     _IsApplied = false;
                                 }
                             }
@@ -545,7 +555,7 @@ namespace LP.WSC.Micro.Offers.Api
                             oPromotionDetails = client.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
 
                             var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
-                            if (Offer != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
+                            if (Offer != null /*&& (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")*/)
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -571,9 +581,16 @@ namespace LP.WSC.Micro.Offers.Api
                                 if (Response.Offers == null)
                                     Response.Offers = new List<Offer>();
 
+                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                {
+                                    Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
+                                    if (numberdetails != null)
+                                        oNewOffer.VanityId = numberdetails.VanityLevelId ?? 0;
+                                }
+
                                 Response.Offers.Add(oNewOffer);
                             }
-                            else if ((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))
+                            else /*if ((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))*/
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
@@ -642,51 +659,84 @@ namespace LP.WSC.Micro.Offers.Api
                                 //}
 
                                 //-------------------------------------------------------------------------------------------------------------
-
+                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                {
+                                    Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
+                                    if (numberdetails != null)
+                                        oNewOffer.VanityId = numberdetails.VanityLevelId ?? 0;
+                                }
                                 Response.Offers.Add(oNewOffer);
                             }
                             if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                             {
                                 foreach (var extraprom in promoDetails.ExtraPromoCode)
                                 {
-                                    oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
-                                    if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
+
+
+                                    if (lstApplayedOffer.Where(x => x.PromotionId == extraprom.PromoID && x.PluginCode == extraprom.PluginCode) != null && lstApplayedOffer.Where(x => x.PromotionId == extraprom.PromoID && x.PluginCode == extraprom.PluginCode).Count() > 0)
                                     {
-                                        Offer oNewOffer = new Offer();
-                                        oNewOffer.PromotionId = extraprom.PromoID.ToString() + '_' + extraprom.PluginCode;
-
-
-                                        oNewOffer.Name = extraprom.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
-
-
-                                        oNewOffer.Unit = "";
-                                        oNewOffer.Value = 0;
-                                        oNewOffer.NavigationKey = "";
-                                        oNewOffer.IsApplied = _IsApplied;
-
-                                        oNewOffer.IsEligible = true;
-                                        if (oPromotionDetails != null)
-                                            oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                        oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
-                                        oNewOffer.GroupName = null;
-                                        if (extraprom.PromoID == 29)
-                                        {
-                                            oNewOffer.GroupName = "Group_A";
-                                        }
-                                        else
-                                        {
-                                            oNewOffer.GroupName = null;
-                                        }
-                                        oNewOffer.PromoCode = promoDetails.Code;
-                                        oNewOffer.IsAdvertising = false;
-                                        if (oPromotionDetails != null)
-                                            oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
-                                        else oNewOffer.PromotionDuration = 30;
-
-                                        if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
-                                            oNewOffer.IsApplied = true;
-                                        Response.Offers.Add(oNewOffer);
+                                        _IsApplied = true;
                                     }
+                                    else
+                                    {
+                                        if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                        {
+                                            foreach (var applayedOffer in lstApplayedOffer)
+                                            {
+                                                isApplied = promoDetails.ExtraPromoCode.Any(x => x.PromoID == applayedOffer.PromotionId && x.PluginCode == applayedOffer.PluginCode);
+                                                if (isApplied) break;
+
+                                            }
+
+                                        }
+                                        _IsApplied = false;
+                                    }
+
+                                    oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                    //if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
+                                    //{
+                                    Offer oNewOffer = new Offer();
+                                    oNewOffer.PromotionId = extraprom.PromoID.ToString() + '_' + extraprom.PluginCode;
+
+
+                                    oNewOffer.Name = extraprom.PluginCode;//oPromotionDetails.PromotionBenefit.Name;
+
+
+                                    oNewOffer.Unit = "";
+                                    oNewOffer.Value = 0;
+                                    oNewOffer.NavigationKey = "";
+                                    oNewOffer.IsApplied = _IsApplied;
+
+                                    oNewOffer.IsEligible = true;
+                                    if (oPromotionDetails != null)
+                                        oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
+                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                    oNewOffer.GroupName = null;
+                                    if (extraprom.PromoID == 29)
+                                    {
+                                        oNewOffer.GroupName = "Group_A";
+                                    }
+                                    else
+                                    {
+                                        oNewOffer.GroupName = null;
+                                    }
+                                    oNewOffer.PromoCode = promoDetails.Code;
+                                    oNewOffer.IsAdvertising = false;
+                                    if (oPromotionDetails != null)
+                                        oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                    else oNewOffer.PromotionDuration = 30;
+
+                                    if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
+                                        oNewOffer.IsApplied = true;
+
+                                    if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    {
+                                        Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
+                                        if (numberdetails != null)
+                                            oNewOffer.VanityId = numberdetails.VanityLevelId ?? 0;
+                                    }
+                                    Response.Offers.Add(oNewOffer);
+                                    //}
                                 }
                             }
 
@@ -918,7 +968,7 @@ namespace LP.WSC.Micro.Offers.Api
                     }
                     else
                     {
-
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == nRegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                         List<OfferListOb> OffersList = new List<OfferListOb>();
                         if (EnablePreProdOffers)
                         {
@@ -1008,7 +1058,8 @@ namespace LP.WSC.Micro.Offers.Api
                                 else
                                 {
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                    AddCustomerOffer.BookedNumberId = null;
+                                    if (oBooked_Numbers != null)
+                                        AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                     AddCustomerOffer.RegId = nRegID;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.GroupName = offer.GroupName;
@@ -1022,7 +1073,8 @@ namespace LP.WSC.Micro.Offers.Api
                             {
 
                                 CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                AddCustomerOffer.BookedNumberId = null;
+                                if (oBooked_Numbers != null)
+                                    AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                 AddCustomerOffer.RegId = nRegID;
                                 AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                 AddCustomerOffer.PluginCode = PromoDetailsList[1];
@@ -1033,7 +1085,8 @@ namespace LP.WSC.Micro.Offers.Api
                             else if (offer == null)
                             {
                                 CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                AddCustomerOffer.BookedNumberId = null;
+                                if (oBooked_Numbers != null)
+                                    AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                 AddCustomerOffer.RegId = nRegID;
                                 AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                 AddCustomerOffer.PluginCode = PromoDetailsList[1];

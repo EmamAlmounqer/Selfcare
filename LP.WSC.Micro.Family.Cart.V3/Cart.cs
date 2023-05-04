@@ -876,7 +876,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -893,7 +893,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 }
                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                    return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
                             }
@@ -912,7 +912,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
