@@ -3858,7 +3858,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         if (summaryResponse.IsNumberPaid == false)
                         {
-                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice > 0 ? (decimal)summaryResponse.NumberDetails.DiscountedPrice : (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;

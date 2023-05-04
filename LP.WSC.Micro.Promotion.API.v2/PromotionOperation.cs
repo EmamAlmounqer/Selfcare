@@ -275,6 +275,21 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
                     foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.ID).ToList())
                     {
+                        var promocode = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.ID == code.PromoCodeID);
+                        var oCustomersOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode);
+                        if (oCustomersOffers != null)
+                        {
+                            var lstExtraPromoCode = promocode.ExtraPromoCode.ToList();
+                            foreach (ExtraPromoCode item in lstExtraPromoCode)
+                            {
+                                var oExtraCustomersOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.PromotionId == item.PromoID && x.PluginCode == item.PluginCode);
+                                if (oExtraCustomersOffers != null)
+                                    db.CustomersOffers.Remove(oExtraCustomersOffers);
+                            }
+                            db.SaveChanges();
+                            db.CustomersOffers.Remove(oCustomersOffers);
+                            db.SaveChanges();
+                        }
                         code.IsReserved = false;
                     }
                     if (IfHadpromo == null)
