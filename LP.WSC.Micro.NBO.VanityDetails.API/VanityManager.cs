@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
 
                                         PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
 
-                                        if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                        if (promoDetails!=null && promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                         {
                                             try
                                             {
