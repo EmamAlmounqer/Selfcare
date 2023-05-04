@@ -2927,6 +2927,10 @@ namespace LP.WSC.Core.General
         [Description("Referee Older Than Referrer")]
         [WSCEnumAttribute("-7294")]
         RefereeOlderThanReferrer,
+
+        [Description("Cutomer reached the maximum number of standalone subscriptions")]
+        [WSCEnumAttribute("-183")]
+        CutomerReachedMaxNumberOfStandaloneSubscriptions,
     }
 
     public class ValidationMsg
