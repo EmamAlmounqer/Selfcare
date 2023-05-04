@@ -182,7 +182,6 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PromotionId", PromotionId } };
-
             RemoveOfferResponse returnParam = new RemoveOfferResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
