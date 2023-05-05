@@ -77,6 +77,9 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                         return requestChatData;
                     }
 
+                    //---------Active Booked Number Details ----------------
+                    Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    //---------------------------------------------------------
 
                     // Check Agent Availability
                     ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
@@ -115,6 +118,9 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     requsetChatRequest.AddParameter("userDataValue1", userDataValue1);
                     requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
                     requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
+
+                    if(numberdetails!=null)
+                        requsetChatRequest.AddParameter("PhoneNumber", numberdetails.BookedNumber);
                     IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
                     if (requsetChatResponse.IsSuccessful)
                     {
@@ -128,6 +134,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                             msgIndex = requestChatResult.nextPosition,
                             nextRefreshTimestamp = DateTime.Now.AddMinutes(1),
                             secureKey = requestChatResult.secureKey,
+                                                       
                         };
                         SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
                         requestChatResult.Response.IsSuccess = true;
