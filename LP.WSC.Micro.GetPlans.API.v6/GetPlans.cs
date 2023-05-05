@@ -2456,8 +2456,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
                         BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && /*x.BookedNumberID == NumberDetails.ID &&*/ x.IsReserved == true).ToList();
-                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
-                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) || (BTLPromotion != null && BTLPromotion.Count > 0))
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId /*&& x.BookedNumberId == null*/).ToList();
+                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
                         {
                             if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                             {
@@ -2495,33 +2495,33 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
                             }
 
-                            if (BTLPromotion != null && BTLPromotion.Count > 0)
-                            {
-                                foreach (var BTLpromo in BTLPromotion)
-                                {
-                                    PromotionRequest poPromo = new PromotionRequest();
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.ID == BTLpromo.PromoCodeID && x.ExpiryDate > DateTime.Now);
-                                    if (PromoDetails != null && !PoPromoList.Any(x => x.PromotionId == PromoDetails.PromoID && x.PluginCode == PromoDetails.PluginCode))
-                                    {
-                                        poPromo.PromotionId = PromoDetails.PromoID;
-                                        poPromo.PluginCode = PromoDetails.PluginCode;
-                                        PoPromoList.Add(poPromo);
-                                    }
-                                    if (PromoDetails.ExtraPromoCode != null)
-                                    {
-                                        foreach (var extra in PromoDetails.ExtraPromoCode)
-                                        {
-                                            PromotionRequest ExtrapoPromo = new PromotionRequest();
-                                            if (PromoDetails.ExtraPromoCode.Count() > 0 && !PoPromoList.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
-                                            {
-                                                ExtrapoPromo.PromotionId = extra.PromoID ?? 0;
-                                                ExtrapoPromo.PluginCode = extra.PluginCode;
-                                                PoPromoList.Add(ExtrapoPromo);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                            //if (BTLPromotion != null && BTLPromotion.Count > 0)
+                            //{
+                            //    foreach (var BTLpromo in BTLPromotion)
+                            //    {
+                            //        PromotionRequest poPromo = new PromotionRequest();
+                            //        var PromoDetails = BTLList.FirstOrDefault(x => x.ID == BTLpromo.PromoCodeID && x.ExpiryDate > DateTime.Now);
+                            //        if (PromoDetails != null && !PoPromoList.Any(x => x.PromotionId == PromoDetails.PromoID && x.PluginCode == PromoDetails.PluginCode))
+                            //        {
+                            //            poPromo.PromotionId = PromoDetails.PromoID;
+                            //            poPromo.PluginCode = PromoDetails.PluginCode;
+                            //            PoPromoList.Add(poPromo);
+                            //        }
+                            //        if (PromoDetails.ExtraPromoCode != null)
+                            //        {
+                            //            foreach (var extra in PromoDetails.ExtraPromoCode)
+                            //            {
+                            //                PromotionRequest ExtrapoPromo = new PromotionRequest();
+                            //                if (PromoDetails.ExtraPromoCode.Count() > 0 && !PoPromoList.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
+                            //                {
+                            //                    ExtrapoPromo.PromotionId = extra.PromoID ?? 0;
+                            //                    ExtrapoPromo.PluginCode = extra.PluginCode;
+                            //                    PoPromoList.Add(ExtrapoPromo);
+                            //                }
+                            //            }
+                            //        }
+                            //    }
+                            //}
                             packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotions = PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
                         else
