@@ -1262,7 +1262,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         VanityLevelID = vanity.VanityID,
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
-                        DiscountedPrice = VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode)),
+                        DiscountedPrice = VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode), vanity.Price),
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
@@ -1477,7 +1477,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode)
+        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode, decimal VanityPrice)
         {
 
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
@@ -1548,7 +1548,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 }
             }
 
-            return 0;
+            return VanityPrice;
 
         }
 

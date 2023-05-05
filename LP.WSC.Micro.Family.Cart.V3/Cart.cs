@@ -180,7 +180,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails?.Value);
-                        bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                        bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
 
                         bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
@@ -195,7 +195,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                         else
                         {
-                            bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
                             bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
                         }
 
