@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += ExtrasPriceCostVatIncluded;
                             }
 
-                            decimal NumberCost = sim.NumberPrice;
+                            decimal NumberCost = sim.NumberDiscountedPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -584,7 +584,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += ExtrasPriceCostVatIncluded;
                             }
 
-                            decimal NumberCost = sim.NumberPrice;
+                            decimal NumberCost = sim.NumberDiscountedPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -893,7 +893,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += ExtrasPriceCostVatIncluded;
                             }
 
-                            decimal NumberCost = sim.NumberPrice;
+                            decimal NumberCost = sim.NumberDiscountedPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -1238,7 +1238,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += DevicePriceCostVatIncluded;
                             }
 
-                            decimal NumberCost = sim.NumberPrice;
+                            decimal NumberCost = sim.NumberDiscountedPrice;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;

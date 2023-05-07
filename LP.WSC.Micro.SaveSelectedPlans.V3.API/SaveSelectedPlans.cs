@@ -646,7 +646,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         else if (promoCode.PluginCode.ToLower().Contains("merchant"))
                                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = "FreePlan", Value = null, PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
 
-                                        else if ( promoCode.PluginCode.ToLower().Contains("warba") && ApplayedOffer!=null && ApplayedOffer.Count>0 && ApplayedOffer.Any(x=>x.PromotionId== benefit.PromotionId && x.PluginCode== benefit.PluginCode))
+                                        else if (promoCode.PluginCode.ToLower().Contains("warba") && ApplayedOffer != null && ApplayedOffer.Count > 0 && ApplayedOffer.Any(x => x.PromotionId == benefit.PromotionId && x.PluginCode == benefit.PluginCode))
                                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
                                     }
 
@@ -1262,7 +1262,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         VanityLevelID = vanity.VanityID,
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
-                        DiscountedPrice = VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode)),
+                        DiscountedPrice = VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode), vanity.Price),
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
@@ -1477,7 +1477,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode)
+        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode, decimal VanityPrice)
         {
 
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
@@ -1504,7 +1504,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             }
                             else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -1521,7 +1521,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 }
                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                    return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
                             }
@@ -1540,7 +1540,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             }
                             else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -1548,7 +1548,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 }
             }
 
-            return 0;
+            return VanityPrice;
 
         }
 

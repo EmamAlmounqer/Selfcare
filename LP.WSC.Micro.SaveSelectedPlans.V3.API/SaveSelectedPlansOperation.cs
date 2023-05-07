@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalAmountVatExcluded = 0;
                 if (!Response.NumberDetails.IsNumberPaid)
                 {
-                    Response.TotalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.DiscountedPrice==0? Response.NumberDetails.PriceWithoutPlan: Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price: Response.NumberDetails.DiscountedPrice)  ) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                    Response.TotalAmountVatExcluded += Math.Ceiling(Response.NumberDetails.DiscountedPrice * multiplier) / multiplier;
                     Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
                 }
                 if (!isPlanPaid)
@@ -697,7 +697,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             if (AutoRenew)
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
                             else// Change requsted by osama to kwt
-                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code, PostSubscriptionActions= new List<eSubscriptionAction>() { eSubscriptionAction.Pause} }, out result);
+                                payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code, PostSubscriptionActions = new List<eSubscriptionAction>() { eSubscriptionAction.Pause } }, out result);
                         }
 
                         else
@@ -1179,7 +1179,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         }
 
-      
+
 
 
 

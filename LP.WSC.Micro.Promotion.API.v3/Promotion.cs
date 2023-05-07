@@ -94,7 +94,12 @@ namespace LP.WSC.Micro.Promotion.API.v3
                         return promotion;
                     }
                 }
+                if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promocode.ID && x.RegID == regId))
+                {
+                    responseCode = ResponseCode.ThisPromoCodeIsAlreadyUsed;
+                    return promotion;
 
+                }
 
                 if (promocode != null && promocode.PluginCode != null)
                 {
@@ -295,7 +300,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if (planDetails != null && bookednumber.BookingStatus!=1 && promocode.Deeplink==null)
+                            if (planDetails != null && bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
@@ -354,7 +359,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                         string Promo = "0";
                                         try
                                         {
-                                             Promo = PromoID.Split(':')[1].Split(',')[0];
+                                            Promo = PromoID.Split(':')[1].Split(',')[0];
                                         }
                                         catch (Exception e)
                                         {
@@ -362,7 +367,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                         }
                                         int IntPromo = Convert.ToInt16(Promo);
                                         _Promo.Value = IntPromo;
-                                        _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                        _Promo.ExpiryDate = promocode.ExpiryDate.ToWSCFormat();
                                         _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
 
                                         promotion.Add(_Promo);
@@ -375,7 +380,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                             ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                             _Promo.Type = _promotionBenefit?.PromotionDTO.Type;
                                             _Promo.Value = _promotionBenefit.PromotionDTO.Value.Replace("_", "-");
-                                            _Promo.ExpiryDate = _promotionBenefit.ExpiryDate.ToWSCFormat();
+                                            _Promo.ExpiryDate = promocode.ExpiryDate.ToWSCFormat();
                                             _Promo.Code = _promotionBenefit.PromotionId + "_" + _promotionBenefit.PluginCode;
                                             promotion.Add(_Promo);
                                         }

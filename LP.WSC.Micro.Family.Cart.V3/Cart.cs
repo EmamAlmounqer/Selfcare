@@ -167,20 +167,20 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     //else
                     //{
                     bookedNumber.NumberPrice = vanity.Price;
-                    bookedNumber.NumberDiscountedPrice = VanityDiscountedPriceCalculation(userReg.ID, vanity, number);
+                    bookedNumber.NumberDiscountedPrice = VanityDiscountedPriceCalculation(userReg.ID, vanity, number, vanity.Price);
                     //}
                     if (userAddonDetails != null && threshold != null)
                     {
                         bookedNumber.IsMonthlyTopup = true;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
-                        bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                        bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                         bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else if (userAddonDetails != null || Convert.ToBoolean(ConfigurationManager.AppSettings["IsKWT"]))
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails?.Value);
-                        bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                        bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
 
                         bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
@@ -195,8 +195,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                         else
                         {
-                            bookedNumber.total = bookedNumber.NumberDiscountedPrice == 0 ? bookedNumber.NumberPrice : bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
-                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice +  bookedNumber.DevicePrice + 0;
+                            bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
                         }
 
 
@@ -343,6 +343,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
             result.Promotion = null;
             PlanPrice planprice = null;
             string Channelid = (string)HttpClientContext.Get("ChannelID");
+            string planCode = string.Empty;
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
@@ -475,6 +476,22 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                         if (priceResultCode.ErrorCode == "000")
                         {
+
+                            try
+                            {
+                                List<int> ServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+                                ResultCode resultCode;
+                                var PredefinedPlanService = Client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = null, ServiceIds = ServiceIds }, out resultCode);
+                                if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                                {
+                                    planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                                }
+                            }
+                            catch
+                            {
+
+                            };
+
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
                             result.DiscountValue = (float)planprice.PromotionDiscountAmount;
@@ -482,7 +499,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             result.OriginalPriceVATExc = (decimal)planprice.NetCostVATExc + (decimal)planprice.PromotionDiscountAmount;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-                            result.MonthlyNetCost= (float)planprice.MonthlyNetCost;
+                            result.MonthlyNetCost = (float)planprice.MonthlyNetCost;
+                            result.PlanCode = planCode;
 
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
@@ -615,7 +633,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     result.DiscountValue = float.Parse(selectedBundle.DiscountValue.ToString());
                     result.DiscountPercentage = float.Parse(selectedBundle.DiscountPercentage.ToString());
                     result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
-                   
+
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
                     result.IsPlanPaid = false;
@@ -831,7 +849,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         #endregion
 
 
-        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, Booked_Numbers number)
+        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, Booked_Numbers number, decimal VanityPrice)
         {
 
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
@@ -858,7 +876,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -875,7 +893,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 }
                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                    return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
                             }
@@ -894,7 +912,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                             {
-                                return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
                         }
@@ -902,7 +920,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 }
             }
 
-            return 0;
+            return vanity.Price;
 
         }
     }

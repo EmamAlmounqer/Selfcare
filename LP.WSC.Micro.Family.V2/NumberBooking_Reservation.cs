@@ -558,8 +558,10 @@ namespace LP.WSC.Micro.Family.V2
             //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
             //vanity change 
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
-            //------------------------------
+            //--------promo code list ----------------------
 
+            List<PromoCode> promocods = db.PromoCode.ToList();
+            //----------------------------
             Booked_Numbers booked_numbers = new Booked_Numbers();
             booked_numbers.RegId = registration.ID;
             booked_numbers.BookedNumber = MSISDN;
@@ -675,11 +677,26 @@ namespace LP.WSC.Micro.Family.V2
                     oCustomerAgeRange.BookedNumberId = booked_id;
                     if (Customeroffers != null)
                     {
+                        List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                        List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
                         foreach (var Customeroffer in Customeroffers)
                         {
                             if (Customeroffer.BookedNumberId == null)
                             {
-                                Customeroffer.BookedNumberId = booked_id;
+                                PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                if (promocode != null)
+                                {
+                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                    if (!_redeemed)
+                                        Customeroffer.BookedNumberId = booked_id;
+                                }
+                            }
+                            else
+                            {
+                                // get Booked number detais
+                                bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                if (isNumberValed)
+                                    Customeroffer.BookedNumberId = booked_id;
                             }
                         }
                     }
@@ -698,11 +715,29 @@ namespace LP.WSC.Micro.Family.V2
                             BookedNumber.ProductCode = UserPlan.ProductCode;
                         if (Customeroffers != null)
                         {
+                            List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                            List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
                             foreach (var Customeroffer in Customeroffers)
                             {
                                 if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
                                 {
                                     Customeroffer.BookedNumberId = booked_id;
+                                }
+                                else
+                                {
+                                    // get Booked number detais
+                                    bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                    if (isNumberValed)
+                                    {
+
+                                        PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                        if (promocode != null)
+                                        {
+                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                            if (!_redeemed)
+                                                Customeroffer.BookedNumberId = booked_id;
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -716,11 +751,84 @@ namespace LP.WSC.Micro.Family.V2
                             if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
                                 UserPlan.BookedNumberId = booked_id;
                         }
+
+                        if (Customeroffers != null)
+                        {
+                            List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                            List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
+                            foreach (var Customeroffer in Customeroffers)
+                            {
+                                if (Customeroffer.BookedNumberId == null)
+                                {
+                                    PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                    if (promocode != null)
+                                    {
+                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                        if (!_redeemed)
+                                            Customeroffer.BookedNumberId = booked_id;
+                                    }
+
+                                }
+                                else
+                                {
+                                    // get Booked number detais
+                                    bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                    if (isNumberValed)
+                                    {
+
+                                        PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                        if (promocode != null)
+                                        {
+                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                            if (!_redeemed)
+                                                Customeroffer.BookedNumberId = booked_id;
+                                        }
+                                    }
+
+                                }
+                            }
+                        }
                     }
                 }
                 else if (UserPlan == null && oCustomerAgeRange != null)
                 {
                     oCustomerAgeRange.BookedNumberId = booked_id;
+
+                    if (Customeroffers != null)
+                    {
+                        List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                        List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
+                        foreach (var Customeroffer in Customeroffers)
+                        {
+                            if (Customeroffer.BookedNumberId == null)
+                            {
+
+                                PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                if (promocode != null)
+                                {
+                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                    if (!_redeemed)
+                                        Customeroffer.BookedNumberId = booked_id;
+                                }
+                            }
+                            else
+                            {
+                                // get Booked number detais
+                                bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                if (isNumberValed)
+                                {
+
+                                    PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                    if (promocode != null)
+                                    {
+                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                        if (!_redeemed)
+                                            Customeroffer.BookedNumberId = booked_id;
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
 
                 //-------------------------ReAssigned Extras ---------------------//
@@ -740,8 +848,16 @@ namespace LP.WSC.Micro.Family.V2
                 PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
                 if (_promoforlater != null)
                 {
-                    _promoforlater.BookedNumberID = booked_id;
-                    _promoforlater.RegID = registration.ID;
+
+
+                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == _promoforlater.PromoCodeID);
+
+                    if (!_redeemed)
+                    {
+                        _promoforlater.BookedNumberID = booked_id;
+                        _promoforlater.RegID = registration.ID;
+                    }
+
                 }
 
                 db.SaveChanges();
