@@ -1000,6 +1000,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.Notallowedbecuaseofthresholdvalidation].Result;
                             }
+                            else if (result.ErrorCode == "183")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CutomerReachedMaxNumberOfStandaloneSubscriptions].Result;
+                            }
                             else
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

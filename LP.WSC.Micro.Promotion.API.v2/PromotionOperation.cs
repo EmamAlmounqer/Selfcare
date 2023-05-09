@@ -252,8 +252,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (BookedNumberDetails == null)
                     {
-                        Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
-                        return Result;
+                        BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && /*x.RegId == regId &&*/ (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (BookedNumberDetails == null)
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                            return Result;
+                        }
+                        else
+                        {
+                            regId = BookedNumberDetails.RegId??0;
+                        }
                     }
                 }
                 else
