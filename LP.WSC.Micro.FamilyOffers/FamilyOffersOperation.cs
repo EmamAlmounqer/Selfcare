@@ -420,9 +420,16 @@ namespace LP.WSC.Micro.FamilyOffers
                     {
                         if (NumbersDetails != null)
                             SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == pendingNumber.SubRegId && x.IsReserved == true && (x.BookedNumberID == 0 || x.BookedNumberID == NumbersDetails.ID)).ToList();
-
                         else
-                            SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == pendingNumber.SubRegId && x.IsReserved == true && x.BookedNumberID == 0).ToList();
+                        {
+
+                            if (pendingNumber.BookedNumberId != null)
+                                SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == pendingNumber.SubRegId && x.IsReserved == true && x.BookedNumberID == pendingNumber.BookedNumberId).ToList();
+                            else
+                                SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == pendingNumber.SubRegId && x.IsReserved == true /*&& x.BookedNumberID == 0*/).ToList();
+
+
+                        }
                     }
                     if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
