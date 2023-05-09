@@ -484,20 +484,37 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         {
                                             using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                                             {
-                                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _Promo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode).PromotionBenefit;
-                                                _Promo.ExpiryDate = promoDetails.ExpiryDate;
-                                                AddEvent(Event, _Promo, Response);
-
-                                                if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                                POPlanServices POClient = new POPlanServices();
+                                                var POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+                                                var ProductsCodes = POProducts.ConvertAll<int>(y => y.ProductCode);
+                                                foreach (int ProductCode in ProductsCodes)
                                                 {
-                                                    foreach (var extra in promoDetails.ExtraPromoCode)
+                                                    bool IsAdded = false;
+                                                    LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _Promo = client.GetPromotionDetails(ProductCode, Event.promoId, Event.plugincode)?.PromotionBenefit;
+                                                    if (_Promo != null)
                                                     {
-                                                        //Event.plugincode = extra.PluginCode;
-                                                        //Event.promoId= extra.PromoID??0;
-                                                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _ExtraPromo = client.GetPromotionDetails(GetProductCodeByMSISDN(RegID, MSISDN), extra.PromoID ?? 0, extra.PluginCode).PromotionBenefit;
-                                                        _ExtraPromo.ExpiryDate = promoDetails.ExpiryDate;
-                                                        AddEvent(Event, _ExtraPromo, Response);
+                                                        _Promo.ExpiryDate = promoDetails.ExpiryDate;
+                                                        AddEvent(Event, _Promo, Response);
+                                                        IsAdded = true;
                                                     }
+
+                                                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                                    {
+                                                        foreach (var extra in promoDetails.ExtraPromoCode)
+                                                        {
+                                                            //Event.plugincode = extra.PluginCode;
+                                                            //Event.promoId= extra.PromoID??0;
+                                                            LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit _ExtraPromo = client.GetPromotionDetails(ProductCode, extra.PromoID ?? 0, extra.PluginCode)?.PromotionBenefit;
+                                                            if (_ExtraPromo != null)
+                                                            {
+                                                                _ExtraPromo.ExpiryDate = promoDetails.ExpiryDate;
+                                                                AddEvent(Event, _ExtraPromo, Response);
+                                                                IsAdded = true;
+                                                            }
+                                                        }
+                                                    }
+                                                    if (IsAdded)
+                                                        break;
                                                 }
 
                                                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
