@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                     if (MSISDN != null)
                     {
                         if (promocode.IsMGM != true)
-                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => /*x.RegId == regId &&*/ x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                         else
                         {
 

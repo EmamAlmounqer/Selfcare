@@ -2473,7 +2473,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
                                     else
                                     {
-                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.ExpiryDate > DateTime.Now);
+                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.PluginCode== offre.PluginCode && x.ExpiryDate > DateTime.Now);
                                         if (PromoDetails != null)
                                         {
                                             PoPromo.PluginCode = PromoDetails.PluginCode;

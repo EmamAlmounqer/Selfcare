@@ -246,7 +246,10 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             IsPrimary = false;
                                         }
 
-
+                                        if (product.ProductCode.ToString() == "2")
+                                        {
+                                            product.ProductCode = 1;
+                                        }
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
                                             RegId = UserRegistration.ID,
@@ -280,7 +283,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         }
 
                                         //----------------------------------Add new Check If there is Anuther number paied For the same Number -------------
-                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null &&  x.ServicePayment.IsConfirmed == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
+                                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == UserRegistration.ID && x.ServicePaymentId != null && x.ServicePayment.IsConfirmed == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.VanityLevelId == 0 && x.BookingStatus != 1).OrderByDescending(x => x.ReservationStatus).FirstOrDefault();
                                         if (paidNumber != null && !db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3 && x.BookingStatus == 1))
                                         {
                                             var paidplan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
@@ -364,6 +367,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             {
                                                 pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
+                                                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsReserved == true);
                                                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
                                                 UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == pendingCustomer.SubRegId);
                                                 if (Customeroffer != null && Customeroffer.Count > 0)
@@ -381,6 +385,11 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     UserPlan.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserPlan.ProductCode;
                                                     db.SaveChanges();
+                                                }
+
+                                                if (_promoforlater != null)
+                                                {
+                                                    _promoforlater.BookedNumberID = MNPBookedNumber.ID;
                                                 }
 
 
@@ -407,7 +416,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             {
 
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel));
-                                                if (IsNumberExpired || UserplansDetails.BookedNumberId==0 || UserplansDetails.BookedNumberId == null)
+                                                if (IsNumberExpired || UserplansDetails.BookedNumberId == 0 || UserplansDetails.BookedNumberId == null)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     MNPBookedNumber.ProductCode = UserplansDetails.ProductCode;
@@ -430,8 +439,14 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                             else if (offer.BookedNumberId != null)
                                                             {
                                                                 Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
+
                                                                 if (bookedNumberDetais != null)
                                                                 {
+                                                                    PromoForLater promo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistration.ID && x.BookedNumberID == offer.BookedNumberId);
+                                                                    if (promo != null)
+                                                                    {
+                                                                        promo.BookedNumberID = MNPBookedNumber.ID;
+                                                                    }
                                                                     offer.BookedNumberId = MNPBookedNumber.ID;
                                                                 }
                                                             }
@@ -491,8 +506,60 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                 db.SaveChanges();
                                                 //---------------------------------------------------------------//
 
+                                                List<CustomersOffers> Customeroffer_family = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+                                                if (Customeroffer_family != null && Customeroffer_family.Count > 0)
+                                                {
+                                                    foreach (var offer in Customeroffer_family)
+                                                    {
+                                                        if (offer.BookedNumberId == null)
+                                                            offer.BookedNumberId = MNPBookedNumber.ID;
+                                                        else if (offer.BookedNumberId != null)
+                                                        {
+                                                            Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
 
+                                                            if (bookedNumberDetais != null)
+                                                            {
+                                                                PromoForLater promo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistration.ID && x.BookedNumberID == offer.BookedNumberId);
+                                                                if (promo != null)
+                                                                {
+                                                                    promo.BookedNumberID = MNPBookedNumber.ID;
+                                                                }
+                                                                offer.BookedNumberId = MNPBookedNumber.ID;
+                                                            }
+                                                        }
+                                                        db.SaveChanges();
+                                                    }
+                                                }
                                             }
+                                            else
+                                            {
+
+                                                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+                                                if (Customeroffer != null && Customeroffer.Count > 0)
+                                                {
+                                                    foreach (var offer in Customeroffer)
+                                                    {
+                                                        if (offer.BookedNumberId == null)
+                                                            offer.BookedNumberId = MNPBookedNumber.ID;
+                                                        else if (offer.BookedNumberId != null)
+                                                        {
+                                                            Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
+
+                                                            if (bookedNumberDetais != null)
+                                                            {
+                                                                PromoForLater promo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistration.ID && x.BookedNumberID == offer.BookedNumberId);
+                                                                if (promo != null)
+                                                                {
+                                                                    promo.BookedNumberID = MNPBookedNumber.ID;
+                                                                }
+                                                                offer.BookedNumberId = MNPBookedNumber.ID;
+                                                            }
+                                                        }
+                                                        db.SaveChanges();
+                                                    }
+                                                }
+                                            }
+
                                         }
 
                                         //--------------------------------------------------------------------------------------------------------------------------------------------------

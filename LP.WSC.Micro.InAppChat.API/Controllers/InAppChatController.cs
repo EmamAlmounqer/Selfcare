@@ -45,6 +45,10 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             param.Add("subject", subject);
             param.Add("nickname", nickname);
             param.Add("emailAddress", emailAddress);
+            param.Add("userDataKey1", userDataKey1);
+            param.Add("userDataValue1", userDataValue1);
+            param.Add("userDataKey2", userDataKey2);
+            param.Add("userDataValue2", userDataValue2);
 
             var outParam = new Dictionary<string, object>();
             RequestChatResponse returnParam = new RequestChatResponse();

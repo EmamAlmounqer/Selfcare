@@ -569,7 +569,10 @@ public class BookedNumberV2
     public int? VanityID { set; get; }
 
     [DataMember]
-    public decimal VanityPrice { set; get; }
+    public decimal VanityPrice { set; get; } 
+    
+    [DataMember]
+    public decimal DiscountedAmount { set; get; }
 
     [DataMember]
     public decimal VanityDiscountedPrice { set; get; }
