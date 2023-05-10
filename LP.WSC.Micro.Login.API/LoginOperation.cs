@@ -1678,7 +1678,7 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null || user.ProductCode == "0" || process == "Friendi") user.ProductCode = product.ProductCode.ToString();
+                    if (user.ProductCode == null || user.ProductCode == "0" || process == "Friendi" || process == "Virgin") user.ProductCode = product.ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

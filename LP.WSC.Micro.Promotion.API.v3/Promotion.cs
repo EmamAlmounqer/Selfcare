@@ -300,6 +300,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     MSISDN = bookednumber.BookedNumber;
                             }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+
                             if (planDetails != null && bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
@@ -322,19 +323,32 @@ namespace LP.WSC.Micro.Promotion.API.v3
                             }
                             else
                             {
-                                if (promocode.ExtraPromoCode != null)
+                                POPlanServices POClient = new POPlanServices();
+                                var POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+                                var ProductsCodes = POProducts.ConvertAll<int>(y => y.ProductCode);
+                                foreach (int ProductCode in ProductsCodes)
                                 {
-                                    //promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
-                                    promotionBenefit = client.GetPromotionDetails(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
-                                    ListOfpromotionBenefit.Add(promotionBenefit);
-                                    foreach (var promo in promocode.ExtraPromoCode)
+                                    bool IsAdded = false;
+                                    if (promocode.ExtraPromoCode != null && promocode.ExtraPromoCode.Count() > 0)
                                     {
-                                        promotionBenefit = client.GetPromotionDetails(POclient.GetProductCode(regId), Convert.ToInt16(promo.PromoID), promo.PluginCode)?.PromotionBenefit;
+                                        //promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
+                                        promotionBenefit = client.GetPromotionDetails(ProductCode, Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
                                         ListOfpromotionBenefit.Add(promotionBenefit);
+                                        foreach (var promo in promocode.ExtraPromoCode)
+                                        {
+                                            promotionBenefit = client.GetPromotionDetails(ProductCode, Convert.ToInt16(promo.PromoID), promo.PluginCode)?.PromotionBenefit;
+                                            ListOfpromotionBenefit.Add(promotionBenefit);
+                                            IsAdded = promotionBenefit != null;
+                                        }
                                     }
+                                    else
+                                    {
+                                        promotionBenefit = client.GetPromotionDetails(ProductCode, Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
+                                        IsAdded = promotionBenefit != null;
+                                    }
+                                    if (IsAdded)
+                                        break;
                                 }
-                                else
-                                    promotionBenefit = client.GetPromotionDetails(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode)?.PromotionBenefit;
                             }
 
                         }
@@ -422,6 +436,8 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                     _Promo.Type = promotionBenefit?.PromotionDTO.Type;
                                     _Promo.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                    _Promo.Code = promotionBenefit.PromotionId + "_" + promotionBenefit.PluginCode;
+
                                     promotion.Add(_Promo);
                                 }
                                 else
