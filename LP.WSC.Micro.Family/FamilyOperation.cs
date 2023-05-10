@@ -582,11 +582,12 @@ namespace LP.WSC.Micro.Family
                                 bookednumber.IsPrimary = true;
                                 db.SaveChanges();
                                 //----------------------Update Notification engine with new Primary Number ---------------------------------------------
-                                try{
-                                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                                bool callNotification = UpdateCustomerPreferences.ToParent(bookednumber.Email, MSISDN, false);
+                                try
+                                {
+                                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                                    bool callNotification = UpdateCustomerPreferences.ToParent(bookednumber.Email, MSISDN, false);
                                 }
-                                catch (Exception e )
+                                catch (Exception e)
                                 {
 
                                 }
@@ -1771,6 +1772,14 @@ namespace LP.WSC.Micro.Family
                                         }
                                     }
                                 }
+                                List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId && x.BookedNumberID == null).ToList();
+                                if (lstPromoForLater != null)
+                                {
+                                    foreach (var oPromoForLater in lstPromoForLater)
+                                    {
+                                        db.PromoForLater.Remove(oPromoForLater);
+                                    }
+                                }
                                 db.CustomerAgeRange.Remove(PendingCustomer);
 
 
@@ -1800,6 +1809,14 @@ namespace LP.WSC.Micro.Family
                                             }
                                         }
                                     }
+                                    List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId && x.BookedNumberID == PendingCustomer.BookedNumberId).ToList();
+                                    if (lstPromoForLater != null)
+                                    {
+                                        foreach (var oPromoForLater in lstPromoForLater)
+                                        {
+                                            db.PromoForLater.Remove(oPromoForLater);
+                                        }
+                                    }
                                     if (PendingCustomer.Booked_Numbers != null)
                                         db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
                                     db.CustomerAgeRange.Remove(PendingCustomer);
@@ -1818,6 +1835,14 @@ namespace LP.WSC.Micro.Family
                                             {
                                                 db.CustomersOffers.Remove(Customeroffer);
                                             }
+                                        }
+                                    }
+                                    List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId && x.BookedNumberID == null).ToList();
+                                    if (lstPromoForLater != null)
+                                    {
+                                        foreach (var oPromoForLater in lstPromoForLater)
+                                        {
+                                            db.PromoForLater.Remove(oPromoForLater);
                                         }
                                     }
                                     db.CustomerAgeRange.Remove(PendingCustomer);
@@ -1868,11 +1893,17 @@ namespace LP.WSC.Micro.Family
 
                                     }
                                 }
+                                List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId).ToList();
+                                if (lstPromoForLater != null)
+                                {
+                                    foreach (var oPromoForLater in lstPromoForLater)
+                                    {
+                                        db.PromoForLater.Remove(oPromoForLater);
+                                    }
+                                }
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }
-
-
                         }
 
                         if (PendingCustomer != null)
@@ -2224,7 +2255,7 @@ namespace LP.WSC.Micro.Family
                     Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                     return Result;
                 }
-                
+
 
 
 

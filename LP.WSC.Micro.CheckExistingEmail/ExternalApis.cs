@@ -350,18 +350,24 @@ namespace LP.WSC.Micro.ExternalApis
                                 {
                                     if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
                                     {
-                                        PromotionIDs Promotion = new PromotionIDs();
-                                        Promotion.PluginCode = promocode.PluginCode;
-                                        Promotion.PromotionId = promocode.PromoID;
-                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
-                                        if(promocode.ExtraPromoCode!=null && promocode.ExtraPromoCode.Count>0)
+                                        if (!SavedPlanResponseObj.PromotionIDs.Any(x => x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
+                                        {
+                                            PromotionIDs Promotion = new PromotionIDs();
+                                            Promotion.PluginCode = promocode.PluginCode;
+                                            Promotion.PromotionId = promocode.PromoID;
+                                            SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                        }
+                                        if (promocode.ExtraPromoCode != null && promocode.ExtraPromoCode.Count > 0)
                                         {
                                             foreach (var extra in promocode.ExtraPromoCode)
                                             {
-                                                PromotionIDs ExtraPromotion = new PromotionIDs();
-                                                Promotion.PluginCode = extra.PluginCode;
-                                                Promotion.PromotionId = extra.PromoID??0;
-                                                SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
+                                                if (!SavedPlanResponseObj.PromotionIDs.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
+                                                {
+                                                    PromotionIDs ExtraPromotion = new PromotionIDs();
+                                                    ExtraPromotion.PluginCode = extra.PluginCode;
+                                                    ExtraPromotion.PromotionId = extra.PromoID ?? 0;
+                                                    SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
+                                                }
                                             }
                                         }
 
@@ -378,8 +384,8 @@ namespace LP.WSC.Micro.ExternalApis
                                             foreach (var extra in promocode.ExtraPromoCode)
                                             {
                                                 PromotionIDs ExtraPromotion = new PromotionIDs();
-                                                Promotion.PluginCode = extra.PluginCode;
-                                                Promotion.PromotionId = extra.PromoID ?? 0;
+                                                ExtraPromotion.PluginCode = extra.PluginCode;
+                                                ExtraPromotion.PromotionId = extra.PromoID ?? 0;
                                                 SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
                                             }
                                         }
@@ -767,6 +773,7 @@ namespace LP.WSC.Micro.ExternalApis
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == number.ID && x.IsReplaced != true);
                     bool hasSimReplacement = number.SimReplacement != null && number.SimReplacement.IsBlocked == true;
                     string PAYID = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PAYID : "";
+                    decimal DiscountedAmount = 0;
                     BookedNumberV2 bookedNumber = new BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -779,7 +786,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
-                        VanityDiscountedPrice= VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode)),
+                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
+                        DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,/*vanitydetails.NOBILL_CS_Name*/
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
@@ -867,6 +875,7 @@ namespace LP.WSC.Micro.ExternalApis
                     bool hasSimReplacement = access.Booked_Numbers.SimReplacement != null && access.Booked_Numbers.SimReplacement.IsBlocked == true;
                     bool hasLostSIM = context.LostSIMsLogs.Any(x => x.BookedNumberId == access.Booked_Numbers.ID && x.IsReplaced != true);
                     string PAYID = hasSimReplacement && access.Booked_Numbers.SimReplacement.ServesPaymentId != null ? context.ServicePayment.FirstOrDefault(x => x.ID == access.Booked_Numbers.SimReplacement.ServesPaymentId).PAYID : "";
+                    decimal DiscountedAmount = 0;
                     BookedNumberV2 bookedNumber = new BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -879,7 +888,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = access.Booked_Numbers.VanityLevels.Id,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = _vanityPrice,//price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(access.Booked_Numbers.ProductCode)),
+                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(access.Booked_Numbers.ProductCode), out DiscountedAmount),
+                        DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,//vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
@@ -6592,17 +6602,23 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
                                     {
                                         PromotionIDs Promotion = new PromotionIDs();
-                                        Promotion.PluginCode = promocode.PluginCode;
-                                        Promotion.PromotionId = promocode.PromoID;
-                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                        if (!SavedPlanResponseObj.PromotionIDs.Any(x => x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
+                                        {
+                                            Promotion.PluginCode = promocode.PluginCode;
+                                            Promotion.PromotionId = promocode.PromoID;
+                                            SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                        }
                                         if (promocode.ExtraPromoCode != null && promocode.ExtraPromoCode.Count > 0)
                                         {
                                             foreach (var extra in promocode.ExtraPromoCode)
                                             {
-                                                PromotionIDs ExtraPromotion = new PromotionIDs();
-                                                Promotion.PluginCode = extra.PluginCode;
-                                                Promotion.PromotionId = extra.PromoID ?? 0;
-                                                SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
+                                                if (!SavedPlanResponseObj.PromotionIDs.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
+                                                {
+                                                    PromotionIDs ExtraPromotion = new PromotionIDs();
+                                                    ExtraPromotion.PluginCode = extra.PluginCode;
+                                                    ExtraPromotion.PromotionId = extra.PromoID ?? 0;
+                                                    SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
+                                                }
                                             }
                                         }
 
@@ -6866,7 +6882,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode)
+        public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode, out decimal DiscountAmount)
         {
 
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
@@ -6885,13 +6901,15 @@ namespace LP.WSC.Micro.ExternalApis
                         promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                         {
-                            if (promotionBenefit.Name == "PercentDiscount")
+                            if (promotionBenefit.Name == "VanityPercentDiscount")
                             {
+                                DiscountAmount = ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                 return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
-                            else if (promotionBenefit.Name == "AmountDiscount")
+                            else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
+                                DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                 return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
@@ -6902,13 +6920,15 @@ namespace LP.WSC.Micro.ExternalApis
                             promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                             {
-                                if (promotionBenefit.PromotionDTO.Type == "PercentDiscount")
+                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
+                                    DiscountAmount = ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.PromotionDTO.Type == "AmountDiscount")
+                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
+                                    DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                     return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
@@ -6921,13 +6941,15 @@ namespace LP.WSC.Micro.ExternalApis
                         promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                         if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                         {
-                            if (promotionBenefit.Name == "PercentDiscount")
+                            if (promotionBenefit.Name == "VanityPercentDiscount")
                             {
+                                DiscountAmount = ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                 return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
-                            else if (promotionBenefit.Name == "AmountDiscount")
+                            else if (promotionBenefit.Name == "VanityAmountDiscount")
                             {
+                                DiscountAmount = Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
                                 return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                             }
@@ -6935,7 +6957,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                 }
             }
-
+            DiscountAmount = 0;
             return 0;
 
         }

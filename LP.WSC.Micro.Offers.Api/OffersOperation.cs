@@ -581,7 +581,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 if (Response.Offers == null)
                                     Response.Offers = new List<Offer>();
 
-                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                 {
                                     Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                     if (numberdetails != null)
@@ -659,7 +659,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 //}
 
                                 //-------------------------------------------------------------------------------------------------------------
-                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" ||  oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                 {
                                     Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                     if (numberdetails != null)
@@ -729,7 +729,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                         oNewOffer.IsApplied = true;
 
-                                    if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                     {
                                         Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                         if (numberdetails != null)

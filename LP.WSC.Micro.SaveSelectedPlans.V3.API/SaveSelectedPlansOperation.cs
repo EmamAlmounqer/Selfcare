@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
                 // fix to return the full Amount After Success Payment for display purposes
-                if (planCost == 0)
+                if (planCost == 0 && Response.NumberDetails.IsNumberPaid)
                 {
                     using (WSCEntities context = new WSCEntities())
                     {
@@ -696,7 +696,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             if (AutoRenew)
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code }, out result);
-                            else// Change requsted by osama to kwt
+                            else// Change requsted by osama to kwt and KSA
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int>(), PackCode = Code, PostSubscriptionActions = new List<eSubscriptionAction>() { eSubscriptionAction.Pause } }, out result);
                         }
 
@@ -704,7 +704,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             if (AutoRenew)
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
-                            else// Change requsted by osama to kwt
+                            else// Change requsted by osama to kwt and KSA
                                 payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId }, PostSubscriptionActions = new List<eSubscriptionAction>() { eSubscriptionAction.Pause } }, out result);
                         }
 

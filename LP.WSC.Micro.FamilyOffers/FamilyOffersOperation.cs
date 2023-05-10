@@ -47,7 +47,8 @@ namespace LP.WSC.Micro.FamilyOffers
                         }
 
                         NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == NumbersDetails.RegId && x.BookedNumberId == NumbersDetails.ID).ToList();
+                        if (NumbersDetails != null)
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == NumbersDetails.RegId && x.BookedNumberId == NumbersDetails.ID).ToList();
                     }
 
 
@@ -83,7 +84,6 @@ namespace LP.WSC.Micro.FamilyOffers
                             Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
                             return Response;
                         }
-
                         if (pendingNumber.SubRegId != RegID)
                         {
                             ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.SubRegId).ToList();
