@@ -1023,6 +1023,15 @@ namespace LP.WSC.Micro.FamilyOffers
                                     }
                                 }
                             }
+                            if (oCustomerAgeRange.BookedNumberId == null)
+                            {
+                                var promoforlater = db.PromoForLater.FirstOrDefault(x => x.RegID == oCustomerAgeRange.MainRegId);
+                                if (promoforlater != null)
+                                {
+                                    promoforlater.RegID = (int)oCustomerAgeRange.SubRegId;
+                                    db.SaveChanges();
+                                }
+                            }
                             foreach (string promo in PromosList)
                             {
                                 string[] strPromo = promo.Split('_');

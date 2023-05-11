@@ -4276,7 +4276,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                         amount += DevicePriceCostVatIncluded;
                                     }
 
-                                    decimal NumberCost = sim.NumberPrice;
+                                    decimal NumberCost = sim.NumberDiscountedPrice;
                                     decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                                     decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                                     decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
