@@ -69,7 +69,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                     if (!isPlanPaid)
                                     {
-                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                        var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails?.PromotionId ?? 0 } }, true, out priceResultCode);
                                         if (priceResultCode.ErrorCode == "000")
                                         {
                                             planCost = (decimal)planprice.NetCostVATExc;
@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             {
                                                 planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                                 Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
-                                                planCostwithDisc= (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
+                                                planCostwithDisc = (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
                                             }
 
                                         }
@@ -194,6 +194,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             //Response.Payment.TotalVatIncluded += (decimal)Response.OutstandingAmount;
                                             Response.Payment.VatAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                                             Response.Payment.TotalVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.Payment.VatAmount) * multiplier) / multiplier;
+                                            Response.Payment.PaymnetAmount = Response.Payment.TotalVatIncluded;
                                         }
                                     }
                                 }

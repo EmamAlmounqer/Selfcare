@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
                 // fix to return the full Amount After Success Payment for display purposes
-                if (planCost == 0)
+                if (planCost == 0 && Response.NumberDetails.IsNumberPaid)
                 {
                     using (WSCEntities context = new WSCEntities())
                     {

@@ -552,8 +552,16 @@ namespace LP.WSC.Micro.Offers.Api
 
                             PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                             LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails();
-                            oPromotionDetails = client.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
 
+                            POPlanServices POClient = new POPlanServices();
+                            var POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+                            var ProductsCodes = POProducts.ConvertAll<int>(y => y.ProductCode);
+                            foreach (int productCode in ProductsCodes)
+                            {
+                                oPromotionDetails = client.GetPromotionDetails(productCode, promoDetails.PromoID, promoDetails.PluginCode);
+                                if (oPromotionDetails != null)
+                                    break;
+                            }
                             var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
                             if (Offer != null /*&& (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")*/)
                             {
@@ -581,7 +589,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 if (Response.Offers == null)
                                     Response.Offers = new List<Offer>();
 
-                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                 {
                                     Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                     if (numberdetails != null)
@@ -659,7 +667,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 //}
 
                                 //-------------------------------------------------------------------------------------------------------------
-                                if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                 {
                                     Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                     if (numberdetails != null)
@@ -691,8 +699,12 @@ namespace LP.WSC.Micro.Offers.Api
                                         }
                                         _IsApplied = false;
                                     }
-
-                                    oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                    foreach (int productCode in ProductsCodes)
+                                    {
+                                        oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                        if (oPromotionDetails != null)
+                                            break;
+                                    }
                                     //if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
                                     //{
                                     Offer oNewOffer = new Offer();
@@ -729,7 +741,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                         oNewOffer.IsApplied = true;
 
-                                    if (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    if (oPromotionDetails != null && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityPercentDiscount" || oPromotionDetails.PromotionBenefit.PromotionDTO.Type == "VanityAmountDiscount"))
                                     {
                                         Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
                                         if (numberdetails != null)
