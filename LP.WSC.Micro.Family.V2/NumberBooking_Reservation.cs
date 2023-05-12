@@ -690,6 +690,17 @@ namespace LP.WSC.Micro.Family.V2
                                     if (!_redeemed)
                                         Customeroffer.BookedNumberId = booked_id;
                                 }
+                                else
+                                {
+                                    var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                    if (oExtraPromoCode != null)
+                                    {
+                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                        if (!_redeemed)
+                                            Customeroffer.BookedNumberId = booked_id;
+                                    }
+                                }
+
                             }
                             else
                             {
@@ -737,6 +748,16 @@ namespace LP.WSC.Micro.Family.V2
                                             if (!_redeemed)
                                                 Customeroffer.BookedNumberId = booked_id;
                                         }
+                                        else
+                                        {
+                                            var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                            if (oExtraPromoCode != null)
+                                            {
+                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                                if (!_redeemed)
+                                                    Customeroffer.BookedNumberId = booked_id;
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -765,7 +786,17 @@ namespace LP.WSC.Micro.Family.V2
                                     {
                                         bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                         if (!_redeemed)
-                                            Customeroffer.BookedNumberId = booked_id;
+                                            Customeroffer.BookedNumberId = booked_id;                                     
+                                    }
+                                    else
+                                    {
+                                        var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                        if (oExtraPromoCode != null)
+                                        {
+                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                            if (!_redeemed)
+                                                Customeroffer.BookedNumberId = booked_id;
+                                        }
                                     }
 
                                 }
@@ -781,7 +812,17 @@ namespace LP.WSC.Micro.Family.V2
                                         {
                                             bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                             if (!_redeemed)
-                                                Customeroffer.BookedNumberId = booked_id;
+                                                Customeroffer.BookedNumberId = booked_id;                                           
+                                        }
+                                        else
+                                        {
+                                            var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                            if (oExtraPromoCode != null)
+                                            {
+                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                                if (!_redeemed)
+                                                    Customeroffer.BookedNumberId = booked_id;
+                                            }
                                         }
                                     }
 
@@ -810,6 +851,16 @@ namespace LP.WSC.Micro.Family.V2
                                     if (!_redeemed)
                                         Customeroffer.BookedNumberId = booked_id;
                                 }
+                                else
+                                {
+                                    var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                    if (oExtraPromoCode != null)
+                                    {
+                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                        if (!_redeemed)
+                                            Customeroffer.BookedNumberId = booked_id;
+                                    }
+                                }
                             }
                             else
                             {
@@ -824,6 +875,16 @@ namespace LP.WSC.Micro.Family.V2
                                         bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                         if (!_redeemed)
                                             Customeroffer.BookedNumberId = booked_id;
+                                    }
+                                    else
+                                    {
+                                        var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                        if (oExtraPromoCode != null)
+                                        {
+                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                            if (!_redeemed)
+                                                Customeroffer.BookedNumberId = booked_id;
+                                        }
                                     }
                                 }
                             }
