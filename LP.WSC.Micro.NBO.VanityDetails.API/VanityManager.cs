@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     {
                         if (regId != 0)
                         {
-                            var oCustomerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == regId);
+                            var oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
                             regId = oCustomerAgeRange != null ? (int)oCustomerAgeRange.SubRegId : regId;
                             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
                             _promotionDetails.Add("VanityLevel", level.VanityID.ToString());

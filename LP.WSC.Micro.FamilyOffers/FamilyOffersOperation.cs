@@ -433,6 +433,11 @@ namespace LP.WSC.Micro.FamilyOffers
                     }
                     if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
+                        if(NumbersDetails == null)
+                        {
+                            NumbersDetails = new Booked_Numbers();
+                            NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == pendingNumber.BookedNumberId);
+                        }
                         List<RedeemedPromotion> _redeemedPromotion = db.RedeemedPromotion.Where(x => x.RegID == pendingNumber.MainRegId).ToList();
                         foreach (var promo in SelectedBTLPromo)
                         {
@@ -719,7 +724,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     PromoForLater BTLPromo = null;
                                     var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
                                     if (SelectedBtlPromo != null)
-                                        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
+                                        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.PromoCodeID == SelectedBtlPromo.ID);
 
                                     db.CustomersOffers.Remove(OffersDetails);
                                     //if (BTLPromo != null)
