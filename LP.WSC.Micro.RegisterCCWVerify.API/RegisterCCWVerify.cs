@@ -1061,19 +1061,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                 }
                                             }
 
-                                            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
-                                            if (userSelectedPlan != null)
-                                            {
-                                                if (transaction != null && transaction.PaymentItems != null)
-                                                {
-                                                    string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
-                                                    if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
-                                                    {
-                                                        userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
-                                                        db.SaveChanges();
-                                                    }
-                                                }
-                                            }
+                                            //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                            //if (userSelectedPlan != null)
+                                            //{
+                                                
+                                            //    if (transaction != null && transaction.PaymentItems != null)
+                                            //    {
+                                            //        string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
+                                            //        if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                            //        {
+                                            //            userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                            //            db.SaveChanges();
+                                            //        }
+                                            //    }
+                                            //}
 
                                             //------------------------------------------------------------
 
