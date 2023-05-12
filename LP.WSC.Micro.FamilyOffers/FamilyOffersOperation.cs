@@ -1034,6 +1034,12 @@ namespace LP.WSC.Micro.FamilyOffers
                                 if (promoforlater != null)
                                 {
                                     promoforlater.RegID = (int)oCustomerAgeRange.SubRegId;
+                                    if(promoforlater!=null)
+                                    {
+                                        Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == promoforlater.BookedNumberID && x.RegId == (int)oCustomerAgeRange.SubRegId);
+                                        if (numberdetails == null)
+                                            promoforlater.BookedNumberID = null;
+                                    }
                                     db.SaveChanges();
                                 }
                             }
