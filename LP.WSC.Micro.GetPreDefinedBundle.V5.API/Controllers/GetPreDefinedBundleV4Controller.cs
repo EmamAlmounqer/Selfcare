@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API.Controllers
         #endregion
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false , bool? iS5GPlan = false)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? iS5GPlan = false)
         {
             var param = new Dictionary<string, object>();
 
@@ -37,13 +37,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API.Controllers
                     {
                         getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
                         #region Static code
-                        
+
 
                         #endregion
-                        // getPreDefinedBundlesResponse.Response.Code = 8;
+
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV3");
-                        //return getPreDefinedBundlesResponse;
+
                     }
                 }
                 catch (SessionTimeOutException stoe)

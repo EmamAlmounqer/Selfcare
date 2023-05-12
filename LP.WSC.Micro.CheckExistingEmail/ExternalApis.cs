@@ -6945,13 +6945,13 @@ namespace LP.WSC.Micro.ExternalApis
                             promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                             {
-                                if (promotionBenefit.Name == "VanityPercentDiscount")
+                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
                                     DiscountAmount = ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.Name == "VanityAmountDiscount")
+                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
                                     DiscountAmount = Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
                                     return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
