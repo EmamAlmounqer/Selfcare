@@ -867,7 +867,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
 
                     PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
-                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 && UserSelectedOffers.Any(x => x.PluginCode == promoDetails.PluginCode && x.PromotionId == promoDetails.PromoID))
+                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 /*&& UserSelectedOffers.Any(x => x.PluginCode == promoDetails.PluginCode && x.PromotionId == promoDetails.PromoID)*/)
                     {
                         if (UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
                         {
