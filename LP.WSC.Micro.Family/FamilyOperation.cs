@@ -1552,7 +1552,7 @@ namespace LP.WSC.Micro.Family
                             {
                                 if (!MainAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
                                 else responseCode = 0;
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 20)
                                 {
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
@@ -1589,7 +1589,7 @@ namespace LP.WSC.Micro.Family
                             {
                                 if (!SubAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
                                 else responseCode = 0;
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 20)
                                 {
                                     SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     SubAccountNumber.CancelReservationTime = DateTime.Now;

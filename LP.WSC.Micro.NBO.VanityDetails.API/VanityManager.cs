@@ -84,7 +84,8 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     {
                         if (regId != 0)
                         {
-
+                            var oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
+                            regId = oCustomerAgeRange != null ? (int)oCustomerAgeRange.SubRegId : regId;
                             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
                             _promotionDetails.Add("VanityLevel", level.VanityID.ToString());
                             List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId).ToList();
@@ -105,7 +106,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
 
                                         PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
 
-                                        if (promoDetails!=null && promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
+                                        if (promoDetails != null && promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                                         {
                                             try
                                             {
@@ -166,7 +167,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                                     }
                                                     else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                                     {
-                                                        vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 :  vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                                        vanity.Discountprice = vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                                         vanity.Promotions = new List<PackagePromotion>()
                                             {
                                                 new PackagePromotion()

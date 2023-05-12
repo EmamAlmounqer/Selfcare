@@ -433,6 +433,11 @@ namespace LP.WSC.Micro.FamilyOffers
                     }
                     if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
+                        if(NumbersDetails == null)
+                        {
+                            NumbersDetails = new Booked_Numbers();
+                            NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == pendingNumber.BookedNumberId);
+                        }
                         List<RedeemedPromotion> _redeemedPromotion = db.RedeemedPromotion.Where(x => x.RegID == pendingNumber.MainRegId).ToList();
                         foreach (var promo in SelectedBTLPromo)
                         {
@@ -478,8 +483,15 @@ namespace LP.WSC.Micro.FamilyOffers
 
                                 PromotionService.PromotionServiceClient Poclient = new PromotionService.PromotionServiceClient();
                                 LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails();
-                                oPromotionDetails = Poclient.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
-
+                                POPlanServices POClient = new POPlanServices();
+                                var POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+                                var ProductsCodes = POProducts.ConvertAll<int>(y => y.ProductCode);
+                                foreach (int productCode in ProductsCodes)
+                                {
+                                    oPromotionDetails = client.GetPromotionDetails(productCode, promoDetails.PromoID, promoDetails.PluginCode);
+                                    if (oPromotionDetails != null)
+                                        break;
+                                }
                                 var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
                                 if (Offer != null/* && (oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")*/)
                                 {
@@ -584,7 +596,12 @@ namespace LP.WSC.Micro.FamilyOffers
                                             _IsApplied = false;
 
                                         }
-                                        oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                        foreach (int productCode in ProductsCodes)
+                                        {
+                                            oPromotionDetails = client.GetPromotionDetails(ProductCode, extraprom.PromoID ?? 0, extraprom.PluginCode);
+                                            if (oPromotionDetails != null)
+                                                break;
+                                        }
                                         //if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
                                         //{
                                         FamilyOffer oNewOffer = new FamilyOffer();
@@ -707,7 +724,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     PromoForLater BTLPromo = null;
                                     var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
                                     if (SelectedBtlPromo != null)
-                                        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
+                                        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.PromoCodeID == SelectedBtlPromo.ID);
 
                                     db.CustomersOffers.Remove(OffersDetails);
                                     //if (BTLPromo != null)
@@ -1009,6 +1026,15 @@ namespace LP.WSC.Micro.FamilyOffers
                                         SelectedOffers = new CustomersOffers();
                                         SelectedOffers = item;
                                     }
+                                }
+                            }
+                            if (oCustomerAgeRange.BookedNumberId == null)
+                            {
+                                var promoforlater = db.PromoForLater.FirstOrDefault(x => x.RegID == oCustomerAgeRange.MainRegId);
+                                if (promoforlater != null)
+                                {
+                                    promoforlater.RegID = (int)oCustomerAgeRange.SubRegId;
+                                    db.SaveChanges();
                                 }
                             }
                             foreach (string promo in PromosList)
