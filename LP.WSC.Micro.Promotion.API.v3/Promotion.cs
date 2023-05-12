@@ -100,7 +100,19 @@ namespace LP.WSC.Micro.Promotion.API.v3
                     return promotion;
 
                 }
+                var lstCustomerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
+                if (lstCustomerAgeRange != null)
+                {
+                    foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
+                    {
+                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promocode.ID && x.RegID == oCustomerAgeRange.SubRegId))
+                        {
+                            responseCode = ResponseCode.ThisPromoCodeIsAlreadyUsed;
+                            return promotion;
+                        }
+                    }
 
+                }
                 if (promocode != null && promocode.PluginCode != null)
                 {
                     if (MSISDN != null)
