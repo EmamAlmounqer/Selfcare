@@ -220,7 +220,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                     if (ChannelID.ToLower() != "web")
                                     {
                                         string APISessionId = ClientContext.APISessionId();
-                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId));
+                                       /* System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId)/*)*/;
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -270,7 +270,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
+                                           /* System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId())/*)*/;
                                         }
                                     }
                                     else

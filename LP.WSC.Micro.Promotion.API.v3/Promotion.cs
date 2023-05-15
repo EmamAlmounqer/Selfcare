@@ -100,7 +100,18 @@ namespace LP.WSC.Micro.Promotion.API.v3
                     return promotion;
 
                 }
-
+                var lstCustomerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
+                if (lstCustomerAgeRange != null)
+                {
+                    foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
+                    {
+                        if (db.RedeemedPromotion.Any(x => x.PromoCodeID == promocode.ID && x.RegID == oCustomerAgeRange.SubRegId))
+                        {
+                            responseCode = ResponseCode.ThisPromoCodeIsAlreadyUsed;
+                            return promotion;
+                        }
+                    }
+                }
                 if (promocode != null && promocode.PluginCode != null)
                 {
                     if (MSISDN != null)
@@ -423,7 +434,15 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                 ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                 _Promo.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
-                                string Promo = PromoID.Split(':')[1].Split(',')[0];
+                                string Promo = "0";
+                                try
+                                {
+                                    Promo = PromoID.Split(':')[1].Split(',')[0];
+                                }
+                                catch (Exception e)
+                                {
+                                    Promo = PromoID;
+                                }
                                 int IntPromo = Convert.ToInt16(Promo);
                                 _Promo.Value = IntPromo;
                                 promotion.Add(_Promo);

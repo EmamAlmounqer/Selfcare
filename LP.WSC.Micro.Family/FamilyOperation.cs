@@ -1552,7 +1552,7 @@ namespace LP.WSC.Micro.Family
                             {
                                 if (!MainAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
                                 else responseCode = 0;
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 20)
                                 {
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
@@ -1589,7 +1589,7 @@ namespace LP.WSC.Micro.Family
                             {
                                 if (!SubAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
                                 else responseCode = 0;
-                                if (responseCode == 0)
+                                if (responseCode == 0 || responseCode == 20)
                                 {
                                     SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     SubAccountNumber.CancelReservationTime = DateTime.Now;
@@ -1903,6 +1903,56 @@ namespace LP.WSC.Micro.Family
                                 }
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
+                            }
+                            if (PendingCustomer.BookedNumberId != null && PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)
+                            {
+                                ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
+                                if (esimDetails != null)
+                                {
+                                    esimDetails.IsValid = false;
+                                }
+
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == PendingCustomer.BookedNumberId).ToList();
+                                if (Customeroffers != null)
+                                {
+                                    foreach (var Customeroffer in Customeroffers)
+                                    {
+                                        if (Customeroffer.BookedNumberId == PendingCustomer.BookedNumberId)
+                                        {
+                                            db.CustomersOffers.Remove(Customeroffer);
+                                        }
+                                    }
+                                }
+                                List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId && x.BookedNumberID == PendingCustomer.BookedNumberId).ToList();
+                                if (lstPromoForLater != null)
+                                {
+                                    foreach (var oPromoForLater in lstPromoForLater)
+                                    {
+                                        db.PromoForLater.Remove(oPromoForLater);
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == null).ToList();
+                                if (Customeroffers != null)
+                                {
+                                    foreach (var Customeroffer in Customeroffers)
+                                    {
+                                        if (Customeroffer.BookedNumberId == null)
+                                        {
+                                            db.CustomersOffers.Remove(Customeroffer);
+                                        }
+                                    }
+                                }
+                                List<PromoForLater> lstPromoForLater = db.PromoForLater.Where(x => x.RegID == PendingCustomer.SubRegId && x.BookedNumberID == null).ToList();
+                                if (lstPromoForLater != null)
+                                {
+                                    foreach (var oPromoForLater in lstPromoForLater)
+                                    {
+                                        db.PromoForLater.Remove(oPromoForLater);
+                                    }
+                                }
                             }
                         }
 

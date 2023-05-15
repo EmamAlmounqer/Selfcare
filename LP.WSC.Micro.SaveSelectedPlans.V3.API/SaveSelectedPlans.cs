@@ -1515,10 +1515,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         foreach (var extra in promoDetails.ExtraPromoCode)
                         {
-                            if (lstCustomersOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
+                            if (lstCustomersOffers.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
                             {
                                 promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
-                                if (promotionBenefit != null && promotionBenefit.IsAllowed == true && UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
+                                if (promotionBenefit != null && promotionBenefit.IsAllowed == true && UserSelectedOffers.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
                                 {
                                     if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                     {

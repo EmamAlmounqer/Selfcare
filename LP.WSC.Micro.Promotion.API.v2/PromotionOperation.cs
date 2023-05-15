@@ -239,6 +239,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         {
             Booked_Numbers BookedNumberDetails = new Booked_Numbers();
             booleanResult Result = new booleanResult();
+            int FatherRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (!string.IsNullOrWhiteSpace(MSISDN) && !MSISDN.StartsWith(COUNTRY_CODE))
             {
@@ -260,7 +261,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         }
                         else
                         {
-                            regId = BookedNumberDetails.RegId??0;
+                            regId = BookedNumberDetails.RegId ?? 0;
                         }
                     }
                 }
@@ -279,7 +280,12 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                         return Result;
                     }
-
+                    var lstCustomerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
+                    bool isChildRedeemedPromotion = false;
+                    foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
+                    {
+                        isChildRedeemedPromotion = db.RedeemedPromotion.Any(x => x.PromoCodeID == PromoDetails.ID && x.RegID == oCustomerAgeRange.SubRegId);
+                    }
                     PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
                     foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.ID).ToList())
                     {
@@ -300,7 +306,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         }
                         code.IsReserved = false;
                     }
-                    if (IfHadpromo == null)
+                    if (IfHadpromo == null && !isChildRedeemedPromotion)
                     {
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
@@ -335,7 +341,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                     }
-                    else
+                    else if (IfHadpromo != null && !isChildRedeemedPromotion)
                     {
                         IfHadpromo.BookedNumberID = BookedNumberDetails?.ID ?? 0;
                         IfHadpromo.PromoCodeID = PromoDetails.ID;
@@ -362,6 +368,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         }
 
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeAlreadyReserved].Result;
 
                     }
                     db.SaveChanges();
@@ -486,7 +497,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 foreach (var _promo in promo)
                                 {
                                     var promoDetails = promocode.FirstOrDefault(x => x.ID == _promo.PromoCodeID);
-                                    if (!db.RedeemedPromotion.Any(x => x.PromoCodeID == promoDetails.ID && x.RegID == RegID))
+                                    var lstCustomerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == RegID).ToList();
+                                    bool isChildRedeemedPromotion = false;
+                                    foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
+                                    {
+                                        isChildRedeemedPromotion = db.RedeemedPromotion.Any(x => x.PromoCodeID == promoDetails.ID && x.RegID == oCustomerAgeRange.SubRegId);
+                                    }
+                                    if (!db.RedeemedPromotion.Any(x => x.PromoCodeID == promoDetails.ID && x.RegID == RegID) && !isChildRedeemedPromotion)
                                     {
                                         if (promoDetails != null && promoDetails.PluginCode == Event.plugincode && promoDetails.PromoID == Event.promoId)
                                         {

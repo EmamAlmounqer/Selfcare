@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
         private static string _eSBSubscriberURL = ConfigurationManager.AppSettings["ESBSubscriberURL"];
         private static int CheckOldPaymentperiod = Convert.ToInt16(ConfigurationManager.AppSettings["CheckOldPaymentperiod"]);
-        
+
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -786,7 +786,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             }
                                             IsSavedCardId = true;
                                             CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
-                                           
+
                                         }
                                     }
 
@@ -934,7 +934,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                 }
                                             }
 
-                                          
+
                                         }
                                     }
                                 }
@@ -1061,16 +1061,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                 }
                                             }
 
-                                            UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
-                                            if (userSelectedPlan != null)
-                                            {
-                                                string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
-                                                if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
-                                                {
-                                                    userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
-                                                    db.SaveChanges();
-                                                }
-                                            }
+                                            //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                            //if (userSelectedPlan != null)
+                                            //{
+                                                
+                                            //    if (transaction != null && transaction.PaymentItems != null)
+                                            //    {
+                                            //        string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
+                                            //        if (paymentPlanIds != null && userSelectedPlan.SubscriptionTypeIDs != paymentPlanIds)
+                                            //        {
+                                            //            userSelectedPlan.SubscriptionTypeIDs = paymentPlanIds;
+                                            //            db.SaveChanges();
+                                            //        }
+                                            //    }
+                                            //}
 
                                             //------------------------------------------------------------
 
@@ -2059,7 +2063,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     //----------------------Check for Another Payment done or in process ------------------------------
 
-                   
+
                     ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment);
                     if (oldPayment != null)
                     {
@@ -3858,7 +3862,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         if (summaryResponse.IsNumberPaid == false)
                         {
-                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice ; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -4276,7 +4280,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                         amount += DevicePriceCostVatIncluded;
                                     }
 
-                                    decimal NumberCost = sim.NumberPrice;
+                                    decimal NumberCost = sim.NumberDiscountedPrice;
                                     decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                                     decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                                     decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -4722,7 +4726,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         if (summaryResponse.IsNumberPaid == false)
                         {
-                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice ; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                            decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
                             decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                             decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
