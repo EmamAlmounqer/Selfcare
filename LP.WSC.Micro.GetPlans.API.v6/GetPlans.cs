@@ -2450,14 +2450,38 @@ namespace LP.WSC.Micro.GetPlans.API
                                 OffersList.Add(ObOffer);
                             }
                         }
-
+                        CustomerAgeRange oCustomerAgeRange = null;
                         List<PromoCode> BTLList = db.PromoCode.ToList();
                         List<PromoForLater> BTLPromotion = null;
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
-                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && /*x.BookedNumberID == NumberDetails.ID &&*/ x.IsReserved == true).ToList();
-                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId /*&& x.BookedNumberId == null*/).ToList();
-                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
+
+
+
+                        POPlanServices POClient = new POPlanServices();
+                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                        oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
+                        bool isDifferentEmail = false;
+                        var lstproductcodes = POFamilyProdact.ConvertAll<int>(y => y.ProductCode);
+                        if (lstproductcodes.Contains(productCode))
+                            isDifferentEmail = lstproductcodes.Contains(productCode);
+                        if (oCustomerAgeRange != null && isDifferentEmail)
+                        {
+                            BTLPromotion = db.PromoForLater.Where(x => x.RegID == oCustomerAgeRange.SubRegId && /*x.BookedNumberID == NumberDetails.ID &&*/ x.IsReserved == true).ToList();
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == oCustomerAgeRange.SubRegId /*&& x.BookedNumberId == null*/).ToList();
+                        }
+                        else if (oCustomerAgeRange != null && !isDifferentEmail)
+                        {
+                            BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == oCustomerAgeRange.BookedNumberId && x.IsReserved == true).ToList();
+                            if (BTLPromotion != null && BTLPromotion.Count > 0)
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == oCustomerAgeRange.BookedNumberId).ToList();
+                        }
+                        else
+                        {
+                            BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.IsReserved == true).ToList();
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
+                        }
+                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) && BTLPromotion != null /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
                         {
                             if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                             {
@@ -2473,7 +2497,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
                                     else
                                     {
-                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.PluginCode== offre.PluginCode && x.ExpiryDate > DateTime.Now);
+                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.PluginCode == offre.PluginCode && x.ExpiryDate > DateTime.Now);
                                         if (PromoDetails != null)
                                         {
                                             PoPromo.PluginCode = PromoDetails.PluginCode;
