@@ -1815,7 +1815,8 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                         if (promocode != null && promocode.PluginCode != null)
                         {
-                            bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == number.RegId);
+                            UserPromation.IsReserved = false;
+                            bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == number.RegId && x.PromoCodeID == promocode.ID);
                             if (!UserHadPromo)
                             {
                                 using (POPlanServices client = new POPlanServices())
@@ -1859,7 +1860,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                     HttpClientContext.Add("Redeem", param);
@@ -1878,7 +1879,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     //}
                                 }
                             }
-
+                            db.SaveChanges();
                         }
 
                     }
@@ -6595,9 +6596,8 @@ namespace LP.WSC.Micro.ExternalApis
                             PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
                             if (UserPromation != null)
                             {
-
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                                if (promocode != null/* && promocode.PluginCode != null*/)
+                                if (promocode != null && db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                 {
                                     if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
                                     {
@@ -6623,7 +6623,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
 
                                     }
-                                    else
+                                    else if(db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                     {
                                         SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                         PromotionIDs Promotion = new PromotionIDs();
@@ -6635,8 +6635,8 @@ namespace LP.WSC.Micro.ExternalApis
                                             foreach (var extra in promocode.ExtraPromoCode)
                                             {
                                                 PromotionIDs ExtraPromotion = new PromotionIDs();
-                                                Promotion.PluginCode = extra.PluginCode;
-                                                Promotion.PromotionId = extra.PromoID ?? 0;
+                                                ExtraPromotion.PluginCode = extra.PluginCode;
+                                                ExtraPromotion.PromotionId = extra.PromoID ?? 0;
                                                 SavedPlanResponseObj.PromotionIDs.Add(ExtraPromotion);
                                             }
                                         }

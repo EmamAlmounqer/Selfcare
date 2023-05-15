@@ -922,7 +922,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         CustomersOffers AddCustomerOffer = new CustomersOffers();
                                         AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                        AddCustomerOffer.RegId = MainRegId;
+                                        AddCustomerOffer.RegId = oBooked_Numbers.RegId ?? 0;
                                         AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                         AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                         AddCustomerOffer.GroupName = offer.GroupName;
@@ -936,7 +936,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                    AddCustomerOffer.RegId = MainRegId;
+                                    AddCustomerOffer.RegId = oBooked_Numbers.RegId ?? 0;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                     AddCustomerOffer.GroupName = offer.GroupName;
@@ -947,7 +947,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 {
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                    AddCustomerOffer.RegId = MainRegId;
+                                    AddCustomerOffer.RegId = oBooked_Numbers.RegId ?? 0;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                     AddCustomerOffer.GroupName = null;

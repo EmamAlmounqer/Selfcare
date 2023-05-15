@@ -111,7 +111,6 @@ namespace LP.WSC.Micro.Promotion.API.v3
                             return promotion;
                         }
                     }
-
                 }
                 if (promocode != null && promocode.PluginCode != null)
                 {
@@ -435,7 +434,15 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                 ValidatePromoCodeV5 _Promo = new ValidatePromoCodeV5();
                                 _Promo.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
-                                string Promo = PromoID.Split(':')[1].Split(',')[0];
+                                string Promo = "0";
+                                try
+                                {
+                                    Promo = PromoID.Split(':')[1].Split(',')[0];
+                                }
+                                catch (Exception e)
+                                {
+                                    Promo = PromoID;
+                                }
                                 int IntPromo = Convert.ToInt16(Promo);
                                 _Promo.Value = IntPromo;
                                 promotion.Add(_Promo);
