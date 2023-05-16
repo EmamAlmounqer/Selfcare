@@ -591,13 +591,27 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (PromoForLater != null)
                             {
                                 List<int> serviceId = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
-                                var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
+                                var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);                                
                                 ResultCode responseResult;
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
                                 if (responseResult.ErrorCode == "000" && benefit != null && benefit.PromotionDTO != null && !promoCode.PluginCode.ToLower().Contains("warba"))
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
                                 else if (promoCode.PluginCode.ToLower().Contains("warba") && ApplayedOffer != null && ApplayedOffer.Count > 0 && ApplayedOffer.Any(x => x.PromotionId == benefit.PromotionId && x.PluginCode == benefit.PluginCode))
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = benefit.PromotionId + "_" + benefit.PluginCode });
+                                else if (promoCode.ExtraPromoCode != null && promoCode.ExtraPromoCode.Count > 0)
+                                {
+                                    PromotionBenefit ExtraBenefit = null;
+                                    foreach (ExtraPromoCode item in promoCode.ExtraPromoCode)
+                                    {
+                                        ResultCode ExtraresponseResult;
+                                        ExtraBenefit = new PromotionBenefit();
+                                        ExtraBenefit = Client.EvalutePromotion(productCode, (int)item.PromoID, item.PluginCode, null, serviceId, out ExtraresponseResult);
+                                        if (ExtraresponseResult.ErrorCode == "000" && ExtraBenefit != null && ExtraBenefit.PromotionDTO != null && !item.PluginCode.ToLower().Contains("warba"))
+                                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = ExtraBenefit.PromotionDTO.Type, Value = ExtraBenefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = ExtraBenefit.PromotionId + "_" + ExtraBenefit.PluginCode });
+                                        else if (item.PluginCode.ToLower().Contains("warba") && ApplayedOffer != null && ApplayedOffer.Count > 0 && ApplayedOffer.Any(x => x.PromotionId == ExtraBenefit.PromotionId && x.PluginCode == ExtraBenefit.PluginCode))
+                                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = ExtraBenefit.PromotionDTO.Type, Value = ExtraBenefit.PromotionDTO.Value.Replace("_", "-"), PromotionCode = ExtraBenefit.PromotionId + "_" + ExtraBenefit.PluginCode });
+                                    }
+                                }
                             }
 
 
