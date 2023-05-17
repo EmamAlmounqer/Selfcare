@@ -180,14 +180,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN,bool Is5G, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCodeV3>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, out responseCode1));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, Is5G, out responseCode1));
             }
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, out string responseCode1)
+        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN,bool Is5G, out string responseCode1)
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;

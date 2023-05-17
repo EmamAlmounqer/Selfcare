@@ -18,11 +18,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5.Controllers
     {
         [Route("SaveSelected")]
         [HttpPost]
-        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode)
+        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode, bool Is5G)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs }, { "PromotionCodes", PromotionCodes }, { "productCode",productCode}
-    };
+            var param = new Dictionary<string, object> { { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs }, { "PromotionCodes", PromotionCodes }, { "productCode", productCode }, { "Is5G", Is5G } };
 
             SaveSelectedPlanResponse returnParam = new SaveSelectedPlanResponse();
             WebAPIResponse faildresponse;
@@ -32,10 +31,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.SaveSelectedPlans(selectedSubscriptionTypeIDs, PromotionCodes, productCode);
+                        returnParam = opration.SaveSelectedPlans(selectedSubscriptionTypeIDs, PromotionCodes, productCode, Is5G);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlansV4");
-                        // return returnParam;
+                        audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlansV5");
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
 

@@ -21,10 +21,10 @@ namespace LP.WSC.Micro.FamilyOffers.Controllers
         #endregion
         [HttpGet]
         [Route("List")]
-        public FamilyOffersListResponse OffersList(string MSISDN)
+        public FamilyOffersListResponse OffersList(string MSISDN,bool? Is5G=false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Is5G", Is5G } };
 
             FamilyOffersListResponse returnParam = new FamilyOffersListResponse();
             WebAPIResponse faildresponse;
@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.FamilyOffers.Controllers
                 {
                     using (FamilyOffersOperation oOffersOperation = new FamilyOffersOperation())
                     {
-                        returnParam = oOffersOperation.OffersList(MSISDN);
+                        returnParam = oOffersOperation.OffersList(MSISDN, Is5G??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilyListOffers");
                     }
