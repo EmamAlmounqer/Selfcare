@@ -823,6 +823,7 @@ namespace LP.WSC.Micro.Offers.Api
                     {
                         PromosList.Add(strList[i].Trim());
                     }
+                    UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.Where(x => x.RegId == nRegID).FirstOrDefault();
                     if (MSISDN != null)
                     {
 
@@ -916,16 +917,19 @@ namespace LP.WSC.Micro.Offers.Api
                                     else
                                     {
                                         vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), null, PromoDetailsList[1], nRegID, db);
+                                        vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                                     }
                                 }
 
                                 else if (offer != null && SelectedOffers == null)
                                 {
                                     vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), null, PromoDetailsList[1], nRegID, db);
+                                    vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                                 }
                                 else if (offer == null && SelectedOffers == null)
                                 {
                                     vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), null, PromoDetailsList[1], nRegID, db);
+                                    vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                                 }
                                 else if (SelectedOffers != null)
                                 {
@@ -1083,12 +1087,14 @@ namespace LP.WSC.Micro.Offers.Api
                                 else
                                 {
                                     vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), offer.GroupName, PromoDetailsList[1], nRegID, db);
+                                    vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                                 }
                             }
 
                             else if (offer != null)
                             {
                                 vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), offer.GroupName, PromoDetailsList[1], nRegID, db);
+                                vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                             }
                             else if (offer == null)
                             {
@@ -1100,6 +1106,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 else if (SelectedOffers == null || (SelectedOffers != null && SelectedOffers.Count() == 0) || (oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3) || (oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 1 && !SelectedOffers.Any(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1] && x.BookedNumberId == oBooked_Numbers.ID)))
                                 {
                                     vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), null, PromoDetailsList[1], nRegID, db);
+                                    vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
                                 }
                                 else if (oBooked_Numbers == null)
                                 {
@@ -1121,7 +1128,10 @@ namespace LP.WSC.Micro.Offers.Api
                                         }
                                     }
                                     if (AllowAdd)
+                                    {
                                         vAddCustomerOffer(oBooked_Numbers, Convert.ToInt16(PromoDetailsList[0]), null, PromoDetailsList[1], nRegID, db);
+                                        vUpdateUserSelectedPlan(oUserSelectedPlan, nRegID, PromotionId, db);
+                                    }
                                 }
                             }
                             else
@@ -1447,6 +1457,15 @@ namespace LP.WSC.Micro.Offers.Api
             AddCustomerOffer.PluginCode = PluginCode;
             db.CustomersOffers.Add(AddCustomerOffer);
             db.SaveChanges();
+        }
+
+        public void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, int RegId, string PromotionId, WSCEntities db)
+        {
+            if (oUserSelectedPlan != null)
+            {
+                oUserSelectedPlan.PromotionIDs = PromotionId;
+                db.SaveChanges();
+            }
         }
 
         public int GetProductCodeByRegid(int regId)
