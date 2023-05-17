@@ -193,7 +193,7 @@ namespace LP.WSC.Micro.FraudManagement.API
             else
             {
                 // ---------- i need error code 
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return Results;
             }
 

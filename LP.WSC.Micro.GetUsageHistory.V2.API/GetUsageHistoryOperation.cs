@@ -484,7 +484,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
                     Unit = "sms",
-                    Value = GetDWHData.InitSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.InitSMSs.Count() : GetDWHData.InitSMSs.Sum(x => x.SMS)
+                    Value = GetDWHData.InitSMSs.Sum(x => x.sms) == 0 ? GetDWHData.InitSMSs.Count() : GetDWHData.InitSMSs.Sum(x => x.sms)
                 });
             }
             #endregion ---------InternationalSMS----------
