@@ -38,10 +38,10 @@ namespace LP.WSC.Micro.Family.V3.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        //returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes, ProductCode, Is5G);
+                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes, ProductCode, Is5G);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilySaveSelectedPlanV3");
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                     }
 
                 }

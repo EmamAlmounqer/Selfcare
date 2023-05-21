@@ -119,6 +119,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
 
+
                     decimal _totalOriginalAmountVatIncluded = Math.Ceiling(((TotalnumberPriceWithoutDisc) + planCostwithDisc + TotalExtrasPrice) * multiplier) / multiplier;
 
                     Response.Payment = new CartTotal
@@ -126,8 +127,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         PaymnetAmount = _paymnetAmount,
                         VatAmount = _vatAmount,
                         TotalVatIncluded = _totalVatIncluded,
-                        TotalOriginalAmountVatIncluded= _totalOriginalAmountVatIncluded,
-                        TotalDiscountAmount= _totalOriginalAmountVatIncluded - _totalVatIncluded
+                        TotalOriginalAmountVatIncluded= _totalVatIncluded,
+                        TotalDiscountAmount= _totalVatIncluded
 
                     };
                     Response.SimCards = details;

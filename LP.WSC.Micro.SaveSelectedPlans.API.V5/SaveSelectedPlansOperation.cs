@@ -89,6 +89,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                 Response.Response = (new ValidationMsg())[ResponseCode.TheSelectedplannotAvailableUnderTheSelectedProduct].Result;
                 return Response;
             }
+            if (responseCode == 11)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NoAvailable5Gnumbers].Result;
+                return Response;
+            }
             else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;

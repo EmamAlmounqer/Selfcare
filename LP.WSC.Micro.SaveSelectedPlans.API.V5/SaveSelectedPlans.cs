@@ -15,6 +15,9 @@ using System.Text.RegularExpressions;
 using System.Runtime.Remoting.Messaging;
 using System.Threading.Tasks;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
 {
@@ -30,7 +33,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
-        private int FiveGCategory = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["5GCategory"]);
+        private int FiveGCategory = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["FiveGCategory"]);
+        private string searchPattern = System.Configuration.ConfigurationManager.AppSettings["searchPattern"];
+        private List<int> lstVanityIds = System.Configuration.ConfigurationManager.AppSettings["lstVanityIds"].ToIntegerList();
+        private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
+        private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
+
+
 
         /// Save User Selected Plans
         /// </summary>
@@ -58,11 +67,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     return saveSelectedPlanResponse;
                 }
 
-                if (NumberPlansCanBeSelectedFromUser != 0 && selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
+                if (NumberPlansCanBeSelectedFromUser != 0 && (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser))
                 {
-                    responseCode = 5;
-                    LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
-                    return saveSelectedPlanResponse;
+                    if (!(Is5G && selectedSubscriptionTypeIDs.Split(',').Count() < NumberPlansCanBeSelectedFromUser))
+                    {
+                        responseCode = 5;
+                        LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
+                        return saveSelectedPlanResponse;
+                    }
+
                 }
 
                 if (ReplaceSubscriptionTypeIDsWith50)
@@ -88,6 +101,135 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     {
                         bookedNumberId = bookednumber.ID;
                     }
+                    //---------------------------5G changes------------------------------ 
+                    Booked_Numbers booked_number = null;
+                    if (bookedNumberId != 0)
+                        booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == bookedNumberId && x.RegId == RegID);
+
+                    if (Is5G)
+                    {
+                        if (bookedNumberId != 0)
+                        {
+                            NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
+                            if (numberDetails.Number.Category != FiveGCategory)
+                            {
+                                NobillCommunicator.NumberManagementCalls.Response Available5GNumbers;
+                                Available5GNumbers = NobillCommunicator.NumberBookingAPIs.SearchNumbersWithVanity(searchPattern, lstVanityIds.ToArray(), pageSize, pageIndex);
+                                if (Available5GNumbers.Code == 0 && Available5GNumbers.Numbers.Count() >= 1)
+                                {
+                                    responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
+                                    if (responseCode == 0)
+                                    {
+                                        booked_number.ReservationStatus = (int)ReservationType.cancel;
+                                        booked_number.CancelReservationTime = DateTime.Now;
+                                        db.SaveChanges();
+
+                                        //----------------Reserve 5G Numbers -----------------------------------------//
+                                        string ChannelID = "Android";
+                                        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+                                        {
+                                            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+                                        }
+                                        string DeviceID = string.Empty;
+                                        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                                        {
+                                            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                                        }
+                                        IRestResponse response = null;
+                                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseReservationURL"]);
+                                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], RestSharp.Method.POST);
+                                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                        request.AddParameter("MSISDN", Available5GNumbers.Numbers.FirstOrDefault().Value, ParameterType.QueryString);
+
+                                        request.AddParameter("lang", "en", ParameterType.QueryString);
+
+
+                                        response = client.Execute(request);
+                                        ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+
+                                        //----------------Reserve 5G Numbers -----------------------------------------//
+                                    }
+                                    else
+                                    {
+                                        responseCode = 11;
+                                        return saveSelectedPlanResponse;
+                                    }
+                                }
+                                else
+                                {
+                                    responseCode = 11;
+                                    return saveSelectedPlanResponse;
+                                }
+
+                            }
+
+                        }
+                        else
+                        {
+                            NobillCommunicator.NumberManagementCalls.Response Available5GNumbers;
+                            Available5GNumbers = NobillCommunicator.NumberBookingAPIs.SearchNumbersWithVanity(searchPattern, lstVanityIds.ToArray(), pageSize, pageIndex);
+                            if (Available5GNumbers.Code == 0 && Available5GNumbers.Numbers.Count() >= 1)
+                            {
+
+                                //----------------Reserve 5G Numbers -----------------------------------------//
+                                string ChannelID = "Android";
+                                if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+                                {
+                                    ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+                                }
+                                string DeviceID = string.Empty;
+                                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                                {
+                                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                                }
+                                IRestResponse response = null;
+                                RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseReservationURL"]);
+                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], RestSharp.Method.POST);
+                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+
+                                request.AddHeader("Channelid", ChannelID);
+                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+
+                                request.AddParameter("MSISDN", Available5GNumbers.Numbers.FirstOrDefault().Value, ParameterType.QueryString);
+
+                                request.AddParameter("lang", "en", ParameterType.QueryString);
+
+
+                                response = client.Execute(request);
+                                ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+
+                                //----------------Reserve 5G Numbers -----------------------------------------//
+
+
+                            }
+                            else
+                            {
+                                responseCode = 11;
+                                return saveSelectedPlanResponse;
+                            }
+                        }
+                    }
+
+                    if (!Is5G && bookedNumberId != 0)
+                    {
+                        NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
+                        if (numberDetails.Number.Category == FiveGCategory)
+                        {
+                            responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
+                            if (responseCode == 0)
+                            {
+                                booked_number.ReservationStatus = (int)ReservationType.cancel;
+                                booked_number.CancelReservationTime = DateTime.Now;
+                                db.SaveChanges();
+                            }
+                        }
+                    }
+                    //--------------------------------------------------------------------
                     using (POPlanServices Client = new POPlanServices())
                     {
                         ResultCode oResultCode = new ResultCode();
@@ -244,36 +386,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                         return saveSelectedPlanResponse;
                     }
 
-                    //---------------------------5G changes------------------------------ 
-                    Booked_Numbers booked_number = null;
-                    if (bookedNumberId != 0)
-                        booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == bookedNumberId && x.RegId == RegID);
 
-                    if (Is5G)
-                    {
-                        if (bookedNumberId != 0)
-                        {
-                            NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
-                            if (numberDetails.Number.Category != FiveGCategory)
-                            {
-                                responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
-                                if (responseCode == 0)
-                                {
-                                    booked_number.ReservationStatus = (int)ReservationType.cancel;
-                                    booked_number.CancelReservationTime = DateTime.Now;
-                                    db.SaveChanges();
-
-                                }
-                               
-                            }
-
-                        }
-                        else
-                        {
-
-                        }
-                    }
-                    //--------------------------------------------------------------------
                     if (bookedNumberId != 0)
                     {
 

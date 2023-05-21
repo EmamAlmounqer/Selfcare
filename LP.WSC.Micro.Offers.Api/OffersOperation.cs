@@ -448,8 +448,8 @@ namespace LP.WSC.Micro.Offers.Api
 
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && x.PluginCode == Offer.PluginCode) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && x.PluginCode == Offer.PluginCode).Count() > 0)
-                                {
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode|| string.IsNullOrWhiteSpace(x.PluginCode)  )) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode || string.IsNullOrWhiteSpace(x.PluginCode))).Count() > 0)
+                                { 
                                     _IsApplied = true;
                                 }
                                 else
