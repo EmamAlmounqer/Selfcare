@@ -243,5 +243,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         booleanResult notifyProductChange(string MSISDN, string ProductCode);
+        [OperationContract]
+        EvaluateDealerAppPromoResponse EvaluateDealerAppPromo(string MSISDN, string promoCode, int DummyID);
+        [OperationContract]
+        booleanResult RedeemDealerAppPromoCode(string MSISDN, string promoCode);
+        [OperationContract]
+        booleanResult AssignPromo(string MSISDN, int UID, int DummyID);
     }
 }

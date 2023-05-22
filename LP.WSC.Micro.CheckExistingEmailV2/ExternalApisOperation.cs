@@ -125,6 +125,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     PromoID = p.PluginID,
                                     Deeplink = p.Deeplink,
                                     IsRemovable = false,
+                                    Permission= p.Permission,
 
                                 });
                                 db.PromoCode.AddRange(insertedList);
@@ -337,7 +338,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                                                  PluginCode=a.ExtraPromoCode.Select(x=>x.PluginCode).FirstOrDefault(),
                                                  PluginID=a.ExtraPromoCode.Select(x=>x.PromoID).FirstOrDefault()??0,
                                              }
-                                         }
+                                         },
+                                         Permission= a.Permission,
 
 
 

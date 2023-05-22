@@ -6623,7 +6623,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
 
                                     }
-                                    else if(db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
+                                    else if (db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                     {
                                         SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                         PromotionIDs Promotion = new PromotionIDs();
@@ -6967,8 +6967,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-
-
+     
 
     }
 }

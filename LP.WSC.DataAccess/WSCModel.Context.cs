@@ -263,5 +263,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
         public virtual DbSet<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
+        public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
     }
 }

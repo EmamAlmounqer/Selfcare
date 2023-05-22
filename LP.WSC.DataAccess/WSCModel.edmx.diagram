@@ -412,6 +412,9 @@
         <EntityTypeShape EntityType="WSCModel.PromotionalAds_Preprod" Width="1.5" PointX="9.2183169262569" PointY="31.921541616284074" />
         <EntityTypeShape EntityType="WSCModel.ProAdsParams_Preprod" Width="1.5" PointX="2.7457827342421668" PointY="23.179858605926789" />
         <AssociationConnector Association="WSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" />
+        <EntityTypeShape EntityType="WSCModel.DealerAppReservePromo" Width="1.5" PointX="4.0337240267702024" PointY="9.1735620988409785" />
+        
+        
         
         
         
@@ -421,6 +424,12 @@
         
         
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
         &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
         </Diagram>
     </edmx:Diagrams>

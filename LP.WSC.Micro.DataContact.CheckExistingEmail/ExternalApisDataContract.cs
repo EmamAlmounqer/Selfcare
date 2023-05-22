@@ -92,6 +92,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<ExtraPromoCode> ExtraPromoCode { get; set; }
+
+        [DataMember]
+        public string Permission { get; set; }
     }
 }
 
@@ -192,6 +195,9 @@ public class PromoCodeEditModel
 
     [DataMember]
     public List<ExtraPromoCode> ExtraPromoCode { get; set; }
+
+    [DataMember]
+    public string Permission { get; set; }
 }
 
 [Serializable]
@@ -2660,3 +2666,23 @@ public class Documents
     [DataMember]
     public string Base64String { get; set; }
 }
+
+[Serializable]
+[DataContract]
+public class EvaluateDealerAppPromoResponse : ReturnResponse
+{
+    [DataMember]
+    public int PromoID { get; set; }
+    [DataMember]
+    public string PluginCode { get; set; }
+    //[DataMember]
+    //public string DummyUserID { get; set; }
+}
+
+[Serializable]
+[DataContract]
+public class RedeemDealerAppPromoCodeResponse : ReturnResponse
+{
+   
+}
+
